@@ -4,7 +4,7 @@ import {pendingPanelSettlement} from './panel-settlement.js';
 import {pendingSchoolEvent} from './campus.js';
 import {pCareerDaySettled} from './p-career-state.js';
 import {tgCareerProgress,tgCareerStatus} from './tg-career-state.js';
-import {nextProgression} from './progression.js';
+import {nextProgression} from './progression-core.js';
 
 export function retainRescueDayEnd(world,states=world.numeric.evolution.world.teacherStates){
  return (rescueCardInventory(world)?.count??0)>0&&rescueCardEligibleStates(states).length>0&&rescueCardFinalSlot(world);
@@ -49,6 +49,10 @@ export function rescueCardSupplyOpportunity(world){
 
 export function rescueCardOptions(world){
  const inv=rescueCardInventory(world);
- return retainRescueDayEnd(world)&&!inv.supply.pending&&!inv.pendingUse&&legalRescueDayEnd(world)&&
-  !rescueCardSupplyOpportunity(world)?rescueCardEligibleStates(world.numeric.evolution.world.teacherStates):[];
+ if(!retainRescueDayEnd(world)||inv.supply.pending||inv.pendingUse||!legalRescueDayEnd(world)||rescueCardSupplyOpportunity(world))return [];
+ const states=world.numeric.evolution.world.teacherStates;
+ return rescueCardEligibleStates(states);
 }
+
+export const rescueReminderDeferred=world=>world.extensions['teacher-hell/world'].history.some(
+ h=>h.type==='rescue-reminder-defer'&&h.at.date===world.position.date);

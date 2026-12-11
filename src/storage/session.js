@@ -1,8 +1,8 @@
 import {isDirectCareer,isIntegratedDirectCareer} from '../runtime/phase20-rules.js';
 import { semesterRetry,captureRetryCheckpoint,validateRetryCheckpoint } from '../runtime/retry-checkpoint.js';
 const PHASE20_PLAYER_OPS=new Set(['academic','advance-time','admit-event','aftercare-week','campus','finish-slot',
- 'p-adopt','p-complete','p-draw','p-page','panel-settlement-read','phase20-avg-finish','phase20-avg-page','plan-vacation',
- 'read-semester-review','rescue-card-use','rescue-card-ack','rescue-supply-draw','rescue-supply-ack','register-event-catalogue','school-action','settle-school-year','story','tg-career-confirm',
+ 'p-adopt','p-complete','p-draw','p-page','panel-settlement-read','phase20-avg-finish','phase20-avg-page','phase21d-narration-page','plan-vacation',
+ 'read-semester-review','rescue-card-use','rescue-card-ack','rescue-reminder-defer','rescue-supply-draw','rescue-supply-ack','register-event-catalogue','school-action','settle-school-year','story','tg-career-confirm',
  'tg-career-draw','tg-career-finish','tg-career-start','transition-school-year']);
 const allowedDirectOp=op=>PHASE20_PLAYER_OPS.has(op?.type)&&
  (op.type!=='register-event-catalogue'||op.catalogueId==='aftercare:representatives-v1'&&op.engineering===false)&&

@@ -1,6 +1,8 @@
+import {pendingPhase21dNarration} from '../src/runtime/phase21d-narration.js';
 import {rescueCardInventory,rescueCardEligibleStates} from '../src/runtime/rescue-card-state.js';
-import {rescueCardOptions,rescueCardSupplyOpportunity} from '../src/runtime/rescue-card-window.js';
-import {rescueCardButton,renderRescueOptions,renderRescueUse,renderRescueSupply} from './rescue-card-view.js';
+import {hasBalance21D} from '../src/player/phase21d-balance.js';
+import {rescueCardOptions,rescueCardSupplyOpportunity,rescueReminderDeferred} from '../src/runtime/rescue-card-window.js';
+import {rescueCardButton,renderRescueOptions,renderRescueUse,renderRescueSupply,renderRescueReminder} from './rescue-card-view.js';
 import {labelParts} from './ui-label.js';
 import {mountStudioEntry} from './studio-entry.js';
 import {seatLabel} from './seat-label.js';
@@ -188,7 +190,10 @@ const taipeiDate=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',yea
 const seed=()=>crypto.getRandomValues(new Uint32Array(1))[0];
 const value=displayPlayerValue;
 function panelBars(p,names){return `<div class="bars">${names.map(n=>`<div class="bar"><span>${n}</span><progress max="100" value="${p[n]}"></progress><span>${value(p[n],n)}</span></div>`).join('')}</div>`;}
-function set(html,track='school'){app.innerHTML=html;music.sync();music.select(track);}
+function set(html,track='school'){
+ const dock=document.querySelector('.music-dock');if(app.querySelector('.rescue-layer')&&dock)dock.inert=false;
+ app.innerHTML=html;music.sync();music.select(track);
+}
 /** Retain the student's list scroll within an open notebook; a new notebook
  * always starts at the top. Avoid scrollIntoView (which can move the modal).
  */
@@ -293,7 +298,7 @@ async function create(){if(screen!=='review'||!proposal)return;return storageAct
   if(summary&&!confirm('再次確認：要以新生涯覆蓋這個存檔嗎？'))return;
   set('<main class="screen"><p role="status">正在安全寫入存檔，請稍候…</p></main>');
   const operation=summary?(summary.completed?{restart:proposal}:{replaceOpening:proposal}):{initialize:proposal};
-  const {record,nameMemoryWarning}=await workerRead({slot,...operation,expectedToken:token,confirmed:true});current={snapshot:()=>record};draft=null;proposal=null;resetNotebook();openingPage=1;ceremonyPage=0;showGame();if(nameMemoryWarning)alert('生涯已成功儲存，但姓名歷史暫時無法更新；下次重玩可能再次出現相同名字。');
+  const {record,nameMemoryWarning}=await workerRead({slot,...operation,expectedToken:token,confirmed:true});current={snapshot:()=>record};draft=null;proposal=null;resetNotebook();openingPage=hasBalance21D(record.payload.world)?0:1;ceremonyPage=0;showGame();if(nameMemoryWarning)alert('生涯已成功儲存，但姓名歷史暫時無法更新；下次重玩可能再次出現相同名字。');
  }catch(error){await showReview();throw error;}
 });}
 async function load(i){resetNotebook();slot=i;set('<main class="screen"><p role="status">正在讀取並驗證存檔…</p></main>');try{const {record}=await workerRead({slot:i});if(!record.payload)throw Error('存檔是空的');current={snapshot:()=>record};openingPage=0;ceremonyPage=0;showGame();}catch(error){showHome();throw error;}}
@@ -330,6 +335,24 @@ function showGame(){screen='game';const w=gameData();
    set(`<main class="screen"><section class="panel stack"><h2>新版生涯開局已保存</h2><p>${esc(teacherDisplayName(w))}・${esc(w.position.date)}</p><h3>六項能力</h3>${panelBars(p,ABILITY_NAMES)}<h3>四項狀態</h3>${panelBars(p,STATE_NAMES)}<p class="notice">可查閱、匯出此開局；故事與時間推進尚未開放。</p><div class="row">${button('返回存檔','slots')}</div></section></main>`);
    return;
   }
+ }
+ const narration=!pendingPanelSettlement(w)&&!pendingSemesterReview(w)&&!rescueCardInventory(w)?.pendingUse&&
+  !rescueCardInventory(w)?.supply.pending?pendingPhase21dNarration(w):null;
+ if(narration){
+  const {page,pages,kind}=narration,last=page===pages.length-1;
+  const title=kind==='opening'?'開場':kind.startsWith('semester')?'新學期開始':kind.startsWith('year2')?'高二暑輔':'高三暑輔';
+  const body=renderStoryView({page:{text:pages[page].join('\n\n'),paragraphs:pages[page],speaker:null,presentation:'narration'},
+   pageIndex:page,pageCount:pages.length,canPrevious:page>0,canNext:!last,canFinish:last,nextOnSurface:false});
+  const day=runtimeCalendarDay(w),slotId=w.position.slotId;
+  const context={opening:kind==='opening',slotId,dayKind:day.kind,activityKinds:slotActivityKinds(day,slotId),
+   grade:day.grade,termId:day.term?.id??day.courseSemesterId};
+  const scene=selectScene(context);
+  set(`<main class="game game--story game--active-dialogue" data-phase21d-narration aria-label="${title}">${body}</main>`,gameMusic(w,null,context));
+  app.dataset.sceneName=scene?.filename??'neutral';
+  mountSceneBackground(app,scene);
+  app.querySelector('.story-reader')?.setAttribute('tabindex','0');
+  app.querySelector(last?'[data-story-action="finish"]':'[data-story-action="next"]')?.focus({preventScroll:true});
+  return;
  }
  const failed=!!failureResult(w),activeStory=currentStory(w),plan=w.extensions['teacher-hell/world'].plan,n=w.numeric.evolution.world,day=runtimeCalendarDay(w),panel=careerPanelForDisplay(w),done=!!careerResult(w),grade=gradeAt(w.position.date,plan.startYear),period=periodLabel(w.position.date,day),aftercarePhase=!!aftercareWindow(w)&&w.position.date>=aftercareWindow(w).startDate,slotText=({early:'早自習',lunch:'午餐',noon:'午休',private:'私人時間',morning:'上午',afternoon:'下午',evening:'晚間',dinner:'晚餐','vacation-day':'假期','festival-day':'春節'})[w.position.slotId]??(w.position.slotId.startsWith('p')?`第 ${w.position.slotId.slice(1)} 節`:w.position.slotId);
 const sceneContext={opening:openingPage>0,completed:done,failed,aftercare:aftercarePhase,
@@ -415,7 +438,7 @@ function resetNotebook(){
 }
 function optionalDeskAllowed(){
  return screen==='game'&&current&&!storyBusy&&!pVacationRunning&&!openingPage&&
-  !app.querySelector('.overlay,[data-phase20-avg], [data-p-career-auto], [data-p-career-loading], [data-tg-career-loading], .operation-status')&&
+  !app.querySelector('.overlay,[data-phase20-avg], [data-phase21d-narration], [data-p-career-auto], [data-p-career-loading], [data-tg-career-loading], .operation-status')&&
   !app.querySelector('main.game .story-view')&&!pendingSemesterReview(gameData());
 }
 function deskDialog(title,body,name,trigger){
@@ -541,11 +564,14 @@ async function closePanelSettlement(){
   attemptId:w.identity.attemptId,expectedRevision,actorId:w.identity.playerId,preconditions:[],
   calendarContext:{kind:'routine'},operations:[{type:'panel-settlement-read',receiptId:pending.receiptId}]});
 }
-let rescueDismissed=null,rescueSupplyView=null,rescueAutoFor=null;
+let rescueDismissed=null,rescueSupplyView=null,rescueAutoFor=null,rescueContinue=null;
 const rescueKey=w=>[w.identity.careerId,w.identity.attemptId,w.position.date].join('/');
 function cardDialog(title,html,kind){
  const old=app.querySelector('.rescue-layer');
  if(old){
+  old.dataset.rescueKind=kind;
+  const root=old.querySelector('.dialog');root.setAttribute('aria-label',title);
+  root.querySelector('h2').textContent=title;
   old.querySelector('[data-rescue-body]').innerHTML=html;
   const copy=old.querySelector('.rescue-copy');if(copy)copy.scrollTop=copy.scrollHeight;
   old.querySelector('button:not([disabled])')?.focus({preventScroll:true});return;
@@ -555,22 +581,32 @@ function cardDialog(title,html,kind){
  layer.classList.add('rescue-layer');layer.dataset.rescueKind=kind;
  root.classList.add('rescue-dialog');root.querySelector('[data-action="close"]').remove();
  app.querySelector('main').inert=true;
- focusDeskDialog(root,{onClose:()=>{if(kind==='options')dismissRescue();}});
+ const dock=document.querySelector('.music-dock');if(dock)dock.inert=true;
+ focusDeskDialog(root,{onClose:()=>{if(['options','reminder'].includes(layer.dataset.rescueKind))void deferRescue().catch(error=>alert(error.message));}});
  root.querySelector('button:not([disabled])')?.focus({preventScroll:true});
 }
 function dismissRescue(){
  rescueDismissed=rescueKey(gameData());app.querySelector('.rescue-layer')?.remove();
  const main=app.querySelector('main');if(main)main.inert=false;
+ const dock=document.querySelector('.music-dock');if(dock)dock.inert=false;
  app.querySelector('[data-action="rescue-open"]')?.focus({preventScroll:true});
+}
+async function deferRescue(){
+ if(storyBusy)return;
+ const w=gameData();rescueContinue=null;
+ if(hasBalance21D(w)&&!rescueReminderDeferred(w)&&rescueCardOptions(w).length){
+  await executeProgress(makeRescueRequest(w,'rescue-reminder-defer'));
+  app.querySelector('[data-action="rescue-open"]')?.focus({preventScroll:true});
+ }else dismissRescue();
 }
 function openRescue(w){
  const inv=rescueCardInventory(w);if(!inv||!isIntegratedDirectCareer(w))return;
- cardDialog('教師救命卡',renderRescueOptions(inv,w.numeric.evolution.world.teacherStates,rescueCardOptions(w)),'options');
+ cardDialog('教師救命卡',renderRescueOptions(inv,w.numeric.evolution.world.teacherStates,rescueCardOptions(w),{recovery:hasBalance21D(w)?6:5}),'options');
 }
 function syncRescueDialogs(w){
  const inv=rescueCardInventory(w);
  if(!inv||app.querySelector('.overlay'))return;
- if(inv.pendingUse){cardDialog('使用救命卡',renderRescueUse(inv.pendingUse),'use');return;}
+ if(inv.pendingUse){cardDialog('使用救命卡',renderRescueUse(inv.pendingUse,{recovery:hasBalance21D(w)?6:5}),'use');return;}
  if(inv.supply.pending){
   const p=inv.supply.pending;
   if(rescueSupplyView?.id!==p.resultId)rescueSupplyView={id:p.resultId,lines:1,revealed:false};
@@ -585,7 +621,11 @@ function syncRescueDialogs(w){
   },0);}
   return;
  }
- if(rescueDismissed!==rescueKey(w)&&rescueCardOptions(w).length)openRescue(w);
+ if(!rescueCardOptions(w).length){rescueContinue=null;return;}
+ if(rescueContinue===rescueKey(w)){rescueContinue=null;openRescue(w);return;}
+ if(hasBalance21D(w)){
+  if(!rescueReminderDeferred(w))cardDialog('教師狀態提醒',renderRescueReminder(),'reminder');
+ }else if(rescueDismissed!==rescueKey(w))openRescue(w);
 }
 function makeRescueRequest(w,type,parameters={}){
  const revision=w.extensions['teacher-hell/world'].revision;
@@ -595,8 +635,8 @@ function makeRescueRequest(w,type,parameters={}){
 async function actRescue(action){
  const w=gameData(),inv=rescueCardInventory(w);
  if(!inv)return;
- if(action==='rescue-open'){openRescue(w);return;}
- if(action==='rescue-dismiss'){dismissRescue();return;}
+ if(action==='rescue-open'||action==='rescue-select'){openRescue(w);return;}
+ if(action==='rescue-dismiss'){await deferRescue();return;}
  if(action==='rescue-next'||action==='rescue-reveal'){
   if(!inv.supply.pending||rescueSupplyView?.id!==inv.supply.pending.resultId)return;
   if(action==='rescue-reveal'){rescueSupplyView.revealed=true;rescueSupplyView.lines=1;}
@@ -611,10 +651,13 @@ async function actRescue(action){
  if(type==='rescue-supply-draw'){await executeProgress(makeRescueRequest(w,type));return;}
  if(type==='rescue-card-ack'||type==='rescue-supply-ack'){
   const pending=type==='rescue-card-ack'?inv.pendingUse:inv.supply.pending;
-  if(pending)await executeProgress(makeRescueRequest(w,type,{resultId:pending.resultId}));
+  if(pending){
+   if(type==='rescue-card-ack')rescueContinue=rescueKey(w);
+   await executeProgress(makeRescueRequest(w,type,{resultId:pending.resultId}));
+  }
  }
 }
-function close(){if(app.querySelector('.rescue-layer')){if(app.querySelector('[data-rescue-kind="options"]'))dismissRescue();return;}clearRosterArt();if(app.querySelector('[data-panel-settlement]'))return;if(current&&!failureResult(gameData())&&!careerResult(gameData())&&pendingSemesterReview(gameData())&&document.querySelector('.overlay .notebook-reviews'))return;const layer=document.querySelector('.overlay'),wasCalendar=layer?.querySelector('.career-calendar');
+function close(){if(app.querySelector('.rescue-layer')){if(app.querySelector('[data-rescue-kind="options"],[data-rescue-kind="reminder"]'))void deferRescue().catch(error=>alert(error.message));return;}clearRosterArt();if(app.querySelector('[data-panel-settlement]'))return;if(current&&!failureResult(gameData())&&!careerResult(gameData())&&pendingSemesterReview(gameData())&&document.querySelector('.overlay .notebook-reviews'))return;const layer=document.querySelector('.overlay'),wasCalendar=layer?.querySelector('.career-calendar');
  const topic=layer?.querySelector('.phase20-notebook');if(topic)notebookScroll.set(topic.dataset.notebookTopic,topic.querySelector('.phase20-notebook__content')?.scrollTop??0);
  layer?.remove();const recover=returnDeskFocus;returnDeskFocus=null;recover?.();
  if(screen==='game'&&current&&app.querySelector('[data-tg-career-loading]'))showGame();
@@ -861,6 +904,13 @@ app.addEventListener('click',async event=>{
    const optionId=action==='select'?control?.dataset.optionId:null;
    try{storyBusy=true;
     const w=gameData();
+    if(app.querySelector('[data-phase21d-narration]')){
+     const pending=pendingPhase21dNarration(w);
+     if(pending&&['previous','next','finish'].includes(action))
+      await executeProgress(makeRescueRequest(w,'phase21d-narration-page',
+       {sourceId:pending.sourceId,page:pending.page+(action==='previous'?-1:1)}));
+     return;
+    }
     if(app.querySelector('[data-phase20-avg]')){await executeProgress(requestPhase20Avg(w,action));return;}
     const view=currentStory(w),record=view?null:currentPCareerStory(w);
     if(!view&&app.querySelector('[data-tg-career]')&&careerTGState){

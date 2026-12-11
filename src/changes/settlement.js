@@ -1,3 +1,4 @@
+import {BALANCE_21D,FLOOR_21D} from '../player/phase21d-balance.js';
 import {hasDirectTeacher,withDirectAbilities} from '../player/direct-abilities.js';
 import {cStoryAbilityTransition} from '../player/c-story-abilities.js';
 import {P_STATE_VERSION,pTeacherTransition,validatePTeacherDelta,validateTgTeacherDelta,tgTeacherTransition,zeroPOffset,directTeacherTransition,teacherPolicyTransition,storyAbilityAverage,scaledStoryStateTransition,rescueCardTransition} from '../player/p-state.js';
@@ -49,6 +50,8 @@ function requestShape(request) {
   if (!Number.isSafeInteger(request.sequence)||request.sequence<1) throw new RangeError('Positive confirmation sequence required');
 }
 function validateOperation(world,operation,receiptDate=null) {
+  const balanced=Object.hasOwn(operation,'balance');
+  if(balanced&&(operation.balance!==BALANCE_21D||!hasDirectTeacher(world)))throw new RangeError('Unknown direct balance policy');
   if (operation.type==='direct') {
     assertShape(operation,['type','changes']);
     if(!Array.isArray(operation.changes)) throw new TypeError('Changes required');
@@ -64,16 +67,20 @@ function validateOperation(world,operation,receiptDate=null) {
     assertShape(operation,['type','context']);validateRecovery(operation.context);
   } else if(operation.type==='p-teacher-state'||operation.type==='tg-teacher-state'){
     const p=operation.type==='p-teacher-state',scaled=Object.hasOwn(operation,'abilityAverage');
-    assertShape(operation,['type',p?'category':'storyType','raw',...(scaled?['abilityAverage']:[])]);
+    assertShape(operation,['type',p?'category':'storyType','raw',...(scaled?['abilityAverage']:[]),...(balanced&&scaled?['balance']:[])]);
     if(scaled&&(!hasDirectTeacher(world)||!Number.isFinite(operation.abilityAverage)||operation.abilityAverage<0||operation.abilityAverage>100))
       throw new RangeError('Story state scaling requires a direct profile and a legal ability average');
     (p?validatePTeacherDelta:validateTgTeacherDelta)(p?operation.category:operation.storyType,operation.raw);
 
   } else if(operation.type==='rescue-card-use'){
-    assertShape(operation,['type','state']);
+    assertShape(operation,['type','state',...(balanced?['balance']:[])]);
     if(!hasDirectTeacher(world)||!STATE_NAMES.includes(operation.state))throw new RangeError('Invalid rescue card target');
   } else if(operation.type==='teacher-state-policy'){
-    assertShape(operation,['type','kind']);if(!['adopt','holiday','semester'].includes(operation.kind))throw new RangeError('Unknown teacher state policy');
+    const hasDifficulty=Object.hasOwn(operation,'difficulty');
+    assertShape(operation,['type','kind',...(hasDifficulty?['difficulty']:[])]);
+    if(!['adopt','holiday','semester'].includes(operation.kind))throw new RangeError('Unknown teacher state policy');
+    if(hasDifficulty&&(!hasDirectTeacher(world)||operation.kind!=='semester'||!Object.hasOwn(FLOOR_21D,operation.difficulty)))
+      throw new RangeError('Invalid semester difficulty');
   } else if(operation.type==='tg-teacher-abilities'){
     assertShape(operation,['type','raw']);
     if(!hasDirectTeacher(world))throw new RangeError('Direct story abilities require the direct teacher contract');
@@ -106,7 +113,7 @@ export function validateSettlement(state,{historical=false,openingAbilities=null
       // so the current ability chain here is the pre-result authority.
       if(scaled&&op.abilityAverage!==storyAbilityAverage(lastAbilities??initialAbilities))
         throw new RangeError('Story state multiplier differs from pre-result abilities');
-      const expected=scaled?scaledStoryStateTransition(op.raw,receipt.before,op.abilityAverage):
+      const expected=scaled?scaledStoryStateTransition(op.raw,receipt.before,op.abilityAverage,op.balance):
         receipt.version===2?directTeacherTransition(op.raw,receipt.before):
         (type==='p-teacher-state'?pTeacherTransition:tgTeacherTransition)(op.category??op.storyType,op.raw,receipt.base,receipt.previousOffset);
       if(canonicalData(receipt)!==canonicalData(expected))throw new RangeError('Story teacher state receipt changed');
@@ -119,10 +126,10 @@ export function validateSettlement(state,{historical=false,openingAbilities=null
       throw new RangeError('T/G teacher ability receipt changed');
     if(abilities)lastAbilities=abilities.after;
     if((request.operation.type==='teacher-state-policy')!==Object.hasOwn(r,'teacherStatePolicy')||
-       r.teacherStatePolicy&&(r.changes.length!==0||canonicalData(r.teacherStatePolicy)!==canonicalData(teacherPolicyTransition(request.operation.kind,r.teacherStatePolicy.before))))throw new RangeError('Invalid teacher state policy receipt');
+       r.teacherStatePolicy&&(r.changes.length!==0||canonicalData(r.teacherStatePolicy)!==canonicalData(teacherPolicyTransition(request.operation.kind,r.teacherStatePolicy.before,request.operation.difficulty))))throw new RangeError('Invalid teacher state policy receipt');
     if((request.operation.type==='rescue-card-use')!==Object.hasOwn(r,'rescueCardState')||
        Object.hasOwn(r,'rescueCardState')&&(!r.rescueCardState||r.changes.length||
-        canonicalData(r.rescueCardState)!==canonicalData(rescueCardTransition(request.operation.state,r.rescueCardState.before))))
+        canonicalData(r.rescueCardState)!==canonicalData(rescueCardTransition(request.operation.state,r.rescueCardState.before,request.operation.balance))))
       throw new RangeError('Invalid rescue card numerical receipt');
     if (request.operation.type==='direct' && canonicalData(request.operation.changes)!==canonicalData(r.changes)) throw new RangeError('Direct receipt changed');
     if (request.operation.type==='recovery') {
@@ -183,23 +190,23 @@ function resolveOperation(world,operation,rng) {
     const direct=hasDirectTeacher(world);
     if(direct&&operation.abilityAverage!==storyAbilityAverage(world.player.abilities))
       throw new RangeError('New direct story effects require the pre-result ability average');
-    const transition=direct?scaledStoryStateTransition(operation.raw,world.teacherStates,operation.abilityAverage):
+    const transition=direct?scaledStoryStateTransition(operation.raw,world.teacherStates,operation.abilityAverage,operation.balance):
       directTeacherTransition(operation.raw,world.teacherStates);
     world.teacherStates=transition.after;
     return {changes:[],recovery:null,[p?'pTeacherState':'tgTeacherState']:transition};
   }
   if(operation.type==='rescue-card-use'){
     validateOperation(world,operation);
-    const transition=rescueCardTransition(operation.state,world.teacherStates);
+    const transition=rescueCardTransition(operation.state,world.teacherStates,operation.balance);
     world.teacherStates=transition.after;
     return {changes:[],recovery:null,rescueCardState:transition};
   }
   if(operation.type==='teacher-state-policy'){
-    assertShape(operation,['type','kind']);
+    validateOperation(world,operation);
     const adopting=operation.kind==='adopt';
     if(adopting===!!world.teacherStates)throw new RangeError('Invalid teacher state adoption or recovery');
     const panel=adopting?deriveWorldPanel(world):null;
-    const transition=teacherPolicyTransition(operation.kind,adopting?Object.fromEntries(STATE_NAMES.map(k=>[k,panel[k]])):world.teacherStates);
+    const transition=teacherPolicyTransition(operation.kind,adopting?Object.fromEntries(STATE_NAMES.map(k=>[k,panel[k]])):world.teacherStates,operation.difficulty);
     delete world.pTeacherState;
     world.teacherStates=transition.after;
     return {changes:[],recovery:null,teacherStatePolicy:transition};

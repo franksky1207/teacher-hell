@@ -1,9 +1,10 @@
 import {tgCastOptions,tgDrawWeighted,tgStoryExposureWeight,tgZeroExposureCandidates} from './tg-exposure-selection.js';
 // Formal 19-B selection. The legacy event-selection and K weights are intentionally not used.
 export const TG_DAILY_WEIGHTS=Object.freeze([10,15,25,30,15,5]);
-export function drawTgTarget(rng){
+export const TG_DAILY_WEIGHTS_21D=Object.freeze([9,15,25,31,15,5]);
+export function drawTgTarget(rng,balanced=false){
  let n=rng.integer(1,100);
- return TG_DAILY_WEIGHTS.findIndex(weight=>(n-=weight)<=0);
+ return (balanced?TG_DAILY_WEIGHTS_21D:TG_DAILY_WEIGHTS).findIndex(weight=>(n-=weight)<=0);
 }
 export function drawTgCategories(rng,count,hasTWindow){
  return Array.from({length:count},(_,i)=>!hasTWindow?'G':i<2||rng.chance(.5)?'T':'G');
@@ -16,9 +17,9 @@ export function drawTgCategories(rng,count,hasTWindow){
 export function tgSlotOrder(slots){return slots.map(s=>({...s,nightStudy:s.nightStudy??/^study[1-3]$/.test(s.id)}));}
 /** Formal inputs are supplied from one read-only world snapshot. The date and
  * role prefilter remains the existing eligibility engine, not a second pool. */
-export function planTgDraw(rng,{hasTWindow,candidates,slots,casting}){
+export function planTgDraw(rng,{hasTWindow,candidates,slots,casting,balanced=false}){
  slots=tgSlotOrder(slots);
- const target=drawTgTarget(rng),categories=drawTgCategories(rng,target,hasTWindow);
+ const target=drawTgTarget(rng,balanced),categories=drawTgCategories(rng,target,hasTWindow);
  const ordered=[...candidates].sort((a,b)=>a.storyId.localeCompare(b.storyId));
  if(new Set(ordered.map(c=>c.storyId)).size!==ordered.length)throw new RangeError('Duplicate formal T/G candidate');
  const selected=[],used=new Set(),pending=new Set(casting.reservedStudentIds);

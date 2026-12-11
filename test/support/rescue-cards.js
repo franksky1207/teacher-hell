@@ -20,7 +20,8 @@ const n=w=>w.numeric.evolution.world;
 const options={enablePCareer:true,enableTGCareer:true,enableP6:true};
 const args={abilityDraft:createDirectAbilityDraft(75,'normal'),seed:75,difficulty:'normal',subject:'數學',
  careerKey:'21-a-isolated-0',taipeiDate:'2026-12-10'};
-const baseline=()=>createIntegratedDirectOpening(args);
+// The 21-A–C suites intentionally exercise the retained manual-use rule generation.
+const baseline=()=>createIntegratedDirectOpening({...args,legacyBalance:true});
 const op=(w,o,kind='routine',name=o[0].type)=>({...request(w,name+'-'+runtimeOf(w).revision,o),calendarContext:{kind}});
 const apply=(w,o,kind,name)=>prepareWorldOperation(w,op(w,o,kind,name)).world;
 const use=(w,state='精神')=>op(w,[{type:'rescue-card-use',state}]);
@@ -52,14 +53,14 @@ function chooseZeroTg(w,first='2026-07-20'){
  }
  throw new Error('Fixed sample lacks a zero-draw summer class day');
 }
-function opened(careerKey=args.careerKey){
- const opening=createIntegratedDirectOpening({...args,careerKey});
+function opened(careerKey=args.careerKey,legacyBalance=true){
+ const opening=createIntegratedDirectOpening({...args,careerKey,legacyBalance});
  let w=apply(opening,[{type:'p-adopt'}],'formal-event');
  w=apply(w,[{type:'academic',action:'open'}]);
  return {opening,w};
 }
-function daily(value=4,rest=100){
- const {opening,w}=opened();const drawn=chooseZeroTg(w);
+function daily(value=4,rest=100,legacyBalance=true){
+ const {opening,w}=opened(args.careerKey,legacyBalance);const drawn=chooseZeroTg(w);
  const thin=lowFixture(drawn,lowValues(value,rest));
  // Date/slot isolation follows the project's existing academic test helper.
  // The real hold/window is established by school-action → finish-slot below.

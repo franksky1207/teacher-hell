@@ -1,3 +1,4 @@
+import {BALANCE_21D,FLOOR_21D} from './phase21d-balance.js';
 import {validateAbilities} from './direct-abilities.js';
 /** V1 offset transitions below exist only to validate historical receipts, not
  * to compute new formal outcomes. V2 direct transitions are defined separately
@@ -68,23 +69,23 @@ export function storyAbilityAverage(abilities){
 }
 /** V3 records the formula inputs and the pre-clamp delta. Existing receipts
  * keep their original V1 offset or V2 direct (unscaled) interpretation. */
-export function scaledStoryStateTransition(raw,before,abilityAverage){
+export function scaledStoryStateTransition(raw,before,abilityAverage,balance){
  inRange(abilityAverage,0,100);validateTeacherStates(before);assertShape(raw,STATE_NAMES);
- const negative=1+(60-abilityAverage)/200,positive=1+(abilityAverage-60)/400;
+ const negative=1+((balance===BALANCE_21D?98:60)-abilityAverage)/200,positive=1+(abilityAverage-60)/400;
  const scaled=Object.fromEntries(STATE_NAMES.map(k=>[k,raw[k]===0?0:raw[k]*(raw[k]<0?negative:positive)]));
  return {...directTeacherTransition(scaled,before),version:3,abilityAverage,negative,positive,scaled};
 }
-export function teacherPolicyTransition(kind,before){
+export function teacherPolicyTransition(kind,before,difficulty){
  validateTeacherStates(before);
  if(!['adopt','holiday','semester'].includes(kind))throw new RangeError('Unknown teacher state policy');
  return {version:2,before:structuredClone(before),after:Object.fromEntries(STATE_NAMES.map(k=>[k,
-  kind==='adopt'||STATE_NAMES.some(n=>before[n]===0)?before[k]:kind==='holiday'?applyDelta(before[k],1):Math.max(40,before[k])]))};
+  kind==='adopt'||STATE_NAMES.some(n=>before[n]===0)?before[k]:kind==='holiday'?applyDelta(before[k],1):Math.max(FLOOR_21D[difficulty]??40,before[k])]))};
 }
 
 /** Independent direct effect, never passed through the story multiplier. */
-export function rescueCardTransition(state,before){
+export function rescueCardTransition(state,before,balance){
  validateTeacherStates(before);
  if(!STATE_NAMES.includes(state)||STATE_NAMES.some(k=>before[k]===0)||before[state]>=10)
   throw new RangeError('Rescue cards require all states above zero and the target below 10');
- return {...directTeacherTransition(Object.fromEntries(STATE_NAMES.map(k=>[k,k===state?5:0])),before),state};
+ return {...directTeacherTransition(Object.fromEntries(STATE_NAMES.map(k=>[k,k===state?(balance===BALANCE_21D?6:5):0])),before),state};
 }

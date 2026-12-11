@@ -1,3 +1,4 @@
+import {BALANCE_21D,hasBalance21D} from '../player/phase21d-balance.js';
 import {isDirectCareer} from './phase20-rules.js';
 /** The P-v1 journal is part of the existing world transaction history (not a
  * parallel save). A semester checkpoint retains only its effective prefix.
@@ -335,7 +336,7 @@ export function validatePCareerHistory(world,commits,receipts){
      const id=createId('effect',[h.attemptId,'p-career',d.occurrenceKey,draw.storyId]),key=pCareerReceiptKey(h.attemptId,id),receipt=receipts.get(key);
      const transition=receipt?.pTeacherState;
      const operation={type:'p-teacher-state',category:draw.category,raw,
-      ...(transition?.version===3&&isDirectCareer(world)?{abilityAverage:transition.abilityAverage}:{})};
+      ...(transition?.version===3&&isDirectCareer(world)?{abilityAverage:transition.abilityAverage,...(hasBalance21D(world)?{balance:BALANCE_21D}:{})}:{})};
      need(d.receiptId===id&&!owned.has(key)&&commit.numericReceiptIds.includes(id)&&receipt?.date===h.at.date&&transition&&
       equal(JSON.parse(receipt.request).operation,operation)&&(transition.version>=2||equal(transition.previousOffset,state.offset)),'P 數值結算重複、錯位或缺少合法收據');
      if(receipt.pTeacherState.version===1){state.offset=receipt.pTeacherState.offset;state.numericReceiptCount++;}owned.add(key);

@@ -1,3 +1,4 @@
+import {BALANCE_21D,hasBalance21D} from '../player/phase21d-balance.js';
 import {storyAbilityAverage} from '../player/p-state.js';
 import {isDirectCareer} from './phase20-rules.js';
 import {createId} from '../contracts/foundation.js';
@@ -63,7 +64,7 @@ export function tgDrawRecord(w){
  const {day,hasTWindow,candidates}=buildTgCareerEligibility(w,TG_CAREER_CATALOG,{usedStoryIds:[...state.used]});
  need(day.eligible,'非正式 T/G 日期');
  const randomBefore=state.latest?.attemptId===w.identity.attemptId?state.latest.data.randomAfter:initialRandom(w.identity.attemptId);
- const rng=restoreRandom(randomBefore),plan=planTgDraw(rng,{hasTWindow,candidates,slots:day.slots,casting:tgCastingContext(w)});
+ const rng=restoreRandom(randomBefore),plan=planTgDraw(rng,{hasTWindow,candidates,slots:day.slots,casting:tgCastingContext(w),balanced:hasBalance21D(w)});
  return {version:qualificationDrawVersion,catalogueVersion:TG_CAREER_CATALOG_VERSION,date,hasTWindow,randomBefore,randomAfter:rng.snapshot(),...plan,
   selected:plan.selected.map(s=>({...s,sourceSha256:tgCareerStory(s.storyId).sha256})),
   zero:plan.selected.length===0?state.zeroIndex:null};
@@ -117,7 +118,7 @@ export function validateTgCareerHistory(w,commits){
   need(day.eligible,'T/G 抽選日期不合法');
   const before=latest?.attemptId===h.attemptId?latest.data.randomAfter:initialRandom(h.attemptId);
   need(compare(d.randomBefore,before),'T/G 亂數鏈不一致');
-  const rng=restoreRandom(before),target=drawTgTarget(rng),categories=drawTgCategories(rng,target,d.hasTWindow);
+  const rng=restoreRandom(before),target=drawTgTarget(rng,hasBalance21D(w)),categories=drawTgCategories(rng,target,d.hasTWindow);
   need(d.target===target&&compare(d.categories,categories)&&Array.isArray(d.selected),'T/G 件數或分類與固定亂數不符');
   const slots=tgSlotOrder(day.slots);let order=-1,next=slots.findIndex(s=>s.id===h.at.slotId),night=false;
   need(next>=0,'T/G 日鎖所在時段不合法');
@@ -212,7 +213,7 @@ function validateTgLifecycle(w,commits){
     const stateId=createId('effect',[h.eventId,'formal-states']),stateReceipt=numericReceipts.get(stateId);
     need(stateReceipt?.tgTeacherState&&owner.numericReceiptIds.includes(stateId),'缺少正式四狀態收據');
     const effect=stateReceipt.tgTeacherState;
-    if(effect.version===3)need(stateReceipt.sequence<receipt.sequence&&
+    if(effect.version===3)need(JSON.parse(stateReceipt.request).operation.balance===(hasBalance21D(w)?BALANCE_21D:undefined)&&stateReceipt.sequence<receipt.sequence&&
      effect.abilityAverage===storyAbilityAverage(receipt.tgTeacherAbilities.before)&&
      STATE_NAMES.every(k=>effect.before[k]===h.data.panelBefore[k]&&effect.after[k]===h.data.panelAfter[k]),
      '四狀態倍率與同一結果前六能力不符');

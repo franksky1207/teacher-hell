@@ -1,5 +1,6 @@
-import {RESCUE_CARD_KEY,openingRescueCards,rescueCardInventory,rescueCardReceiptId,rescueSupplyRoll} from './rescue-card-state.js';
-import {completedRescueSupplyDay,rescueCardOptions,rescueCardSupplyOpportunity} from './rescue-card-window.js';
+import {BALANCE_21D,BALANCE_21D_KEY,hasBalance21D,openingStates21D} from '../player/phase21d-balance.js';
+import {RESCUE_CARD_KEY,annualRescueAward,annualRescueDay,openingRescueCards,rescueCardInventory,rescueCardReceiptId,rescueSupplyRoll} from './rescue-card-state.js';
+import {automaticRescueTarget,completedRescueSupplyDay,rescueCardOptions,rescueCardSupplyOpportunity} from './rescue-card-window.js';
 import {pendingPhase20Avg,planPhase20Avg,isPhase20AvgOperation} from './phase20-avg-state.js';
 import {movementAt,planAcademicMovement,academicMovementOperations} from './academic-movement.js';
 import {storyAbilityAverage} from '../player/p-state.js';
@@ -91,13 +92,20 @@ function applyTeacherPolicy(world,command,numericSession,receipt,kind) {
   const states=numericSession.teacherStates();
   if(kind!=='adopt'&&(!states||STATE_NAMES.some(k=>states[k]===0)))return;
   const id=teacherStatePolicyId(attemptId,command.id,kind,date);
-  const saved=numericSession.settle({attemptId,id,date,sequence:numericSession.cursor().nextSequence,operation:{type:'teacher-state-policy',kind}});
+  const saved=numericSession.settle({attemptId,id,date,sequence:numericSession.cursor().nextSequence,operation:{type:'teacher-state-policy',kind,...(kind==='semester'&&hasBalance21D(world)?{difficulty:runtimeOf(world).plan.career.difficulty}:{})}});
   // Some internal operations replace the settlement session by restoring the
   // draft; keep its checkpoint and the in-flight receipt visible to them.
   syncNumeric(world,numericSession);
   if(!world.numeric.receipts.some(r=>r.id===id))world.numeric.receipts.push(saved);
   receipt.numericReceiptIds.push(id);
   history(world,command,'teacher-state-policy',null,null,[],{kind,receiptId:id});
+}
+function applyDepartureHoliday(world,command,numericSession,receipt) {
+  if(!hasBalance21D(world)||!finalHolidaySlot(world))return;
+  const {history:rows,plan}=runtimeOf(world),date=world.position.date;
+  if(rows.some(h=>h.type==='slot-complete'&&h.cursor===plan.cursor)&&
+     !rows.some(h=>h.type==='teacher-state-policy'&&h.data.kind==='holiday'&&h.at.date===date))
+    applyTeacherPolicy(world,command,numericSession,receipt,'holiday');
 }
 function preconditions(world,conditions) {
   ensure(Array.isArray(conditions),'SCHEMA','Preconditions required');
@@ -168,7 +176,7 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
     ensure(rescueCardOptions(world).includes(op.state),'RESCUE_CARD','此狀態或目前時段無法使用救命卡');
     const inventory=rescueCardInventory(world),beforeCount=inventory.count,receiptId=rescueCardReceiptId(command.attemptId,command.id);
     const saved=numericSession.settle({attemptId:command.attemptId,id:receiptId,date:world.position.date,
-      sequence:numericSession.cursor().nextSequence,operation:{type:op.type,state:op.state}});
+      sequence:numericSession.cursor().nextSequence,operation:{type:op.type,state:op.state,...(hasBalance21D(world)?{balance:BALANCE_21D}:{})}});
     syncNumeric(world,numericSession);
     if(!world.numeric.receipts.some(r=>r.id===receiptId))world.numeric.receipts.push(saved);
     inventory.version=2;inventory.count--;
@@ -227,7 +235,7 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
       // State uses the verified pre-result panel. Keep it before the C effect
       // in the same atomic result so the receipt verifier sees the same head.
       effects.push({id:createId('effect',[eventId,'formal-states']),operation:{type:'tg-teacher-state',storyType:reservation.type,raw:outcome.states,
-        ...(direct?{abilityAverage:storyAbilityAverage(Object.fromEntries(ABILITY_NAMES.map(k=>[k,panelBefore[k]])))}:{})}});
+        ...(direct?{abilityAverage:storyAbilityAverage(Object.fromEntries(ABILITY_NAMES.map(k=>[k,panelBefore[k]]))),...(hasBalance21D(world)?{balance:BALANCE_21D}:{})}:{})}});
       if(direct)effects.push({id:createId('effect',[eventId,'formal-abilities']),
         operation:{type:'tg-teacher-abilities',raw:outcome.teacherRaw}});
       world.random.events=result.randomAfter;
@@ -261,7 +269,7 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
       if(compiled.numericOperation){
         naturalAt(world,numericSession,world.position);
         const settled=numericSession.settle({attemptId:world.identity.attemptId,id:data.receiptId,sequence:numericSession.cursor().nextSequence,date:world.position.date,operation:{...compiled.numericOperation,
-          ...(isDirectCareer(world)?{abilityAverage:storyAbilityAverage(numericSession.world().player.abilities)}:{})}});
+          ...(isDirectCareer(world)?{abilityAverage:storyAbilityAverage(numericSession.world().player.abilities),...(hasBalance21D(world)?{balance:BALANCE_21D}:{})}:{})}});
         // Keep the ordered draft's receipt view current, as in the v3 worker.
         // Otherwise an earlier P panel appears only at final replay and makes
         // a later acknowledgement incorrectly jump the required FIFO order.
@@ -290,6 +298,7 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
     ensure(world.extensions[ANNUAL_KEY]&&annualResult(world),'ANNUAL_PENDING','A verified annual success is required');
     ensure(next.date===y.summerCamp&&isCampOpeningPosition(r.plan,next)&&r.history.some(h=>h.type==='slot-complete'&&h.cursor===r.plan.cursor),'TIME','Transition immediately before the next summer camp');
     ensure(world.position.serviceYear<3,'ANNUAL','The original cohort ends after its third year; no new cohort opens');
+    applyDepartureHoliday(world,command,numericSession,receipt);
     numericSession=execute(world,command,{type:'school',basisFactId:null,change:{type:'school-year',academicYear:target}},numericSession,receipt,false,false,true);
     history(world,command,'year-transition',null,null,[],{academicYear:target,previousClassId:n.registry.homeClassId,classId:numericSession.world().registry.homeClassId,successId:annualResult(world).id});
     return numericSession;
@@ -584,7 +593,7 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
     numericSession=execute(world,command,{type:'institution-tick'},numericSession,receipt);
     numericSession=execute(world,command,{type:'npc-update'},numericSession,receipt);
     finishCalendarSlot(world,op);naturalAt(world,numericSession,world.position);history(world,command,'slot-complete',null,null,[],{activityIds:op.completedActivityIds});
-    if(finalHolidaySlot(world))applyTeacherPolicy(world,command,numericSession,receipt,'holiday');
+    if(!hasBalance21D(world)&&finalHolidaySlot(world))applyTeacherPolicy(world,command,numericSession,receipt,'holiday');
     syncNumeric(world,numericSession);
     if(schoolEnabled(world)){const term=teachingTerm(world.position.date),saved=term&&academicTermStatus(world,term.id);if(saved?.assessmentPolicy&&saved.closed&&world.position.date===saved.assessmentWindow.studyCompletionDate&&formalSlot(world).day.slots.at(-1).id===world.position.slotId&&!saved.review){
       if(!saved.studyCompletedAt)numericSession=execute(world,command,{type:'academic',action:'complete-study',termId:term.id},numericSession,receipt,false,false,true);
@@ -600,6 +609,8 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
       (rescueCardSupplyOpportunity(world)||rescueCardOptions(world).length))return numericSession;
     if(directStateCareer(world)&&world.extensions[HOMEROOM_KEY]&&STATE_NAMES.some(k=>numericSession.teacherStates()?.[k]===0))return numericSession;
     ensure(!rescueCardSupplyOpportunity(world),'RESCUE_SUPPLY_PENDING','請先完成今日的小確幸補給');
+    ensure(!automaticRescueTarget(world),'RESCUE_CARD_PENDING','先結算今日救命卡');
+    applyDepartureHoliday(world,command,numericSession,receipt);
     const previousDate=world.position.date;
     ensure(!pendingSemesterReview(world),'REVIEW_PENDING','Read the saved semester review before advancing');
     if(world.extensions[ANNUAL_KEY]&&calendarMilestones(world).annualSettlementReady)ensure(annualResult(world),'ANNUAL_PENDING','Settle the academic year before continuing');
@@ -622,6 +633,14 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
     }
     if(schoolEnabled(world)){const term=teachingTerm(world.position.date),saved=term?academicTermStatus(world,term.id):null;if(saved&&!saved.closed&&(isolatedHeadless.has(world)?numericSession.classroomStudentIds():numericSession.world().classroom.studentIds).some(id=>!saved.rows.some(row=>row.id===id)))numericSession=execute(world,command,{type:'academic',action:'sync',termId:term.id},numericSession,receipt,false,false,true);}
     history(world,command,'time',null,null,[],{planId:r.plan.id,steps:op.steps});
+    const annualAward=world.position.date!==previousDate&&annualRescueDay(world);
+    if(annualAward){
+      const inventory=rescueCardInventory(world),beforeCount=inventory.count;
+      ensure(!r.history.some(h=>h.type==='rescue-annual-award'&&h.at.date===world.position.date),'RESCUE_CARD','年度獎勵已結算');
+      const award=annualRescueAward(beforeCount);
+      inventory.count=award.afterCount;
+      history(world,command,'rescue-annual-award',null,null,[],award);
+    }
     if(world.position.date!==previousDate)numericSession=applyAcademicMovement(world,command,numericSession,receipt,'enter');
     if(directStateCareer(world)&&world.position.date!==previousDate&&stateOpening('summer',world.position.date,r.plan.calendarVersion))
       applyTeacherPolicy(world,command,numericSession,receipt,'semester');
@@ -660,7 +679,7 @@ export function startWorld(foundation,plan) {
   ensure(world.events.length===0,'MIGRATION','Reference-only events require explicit domain import, not invented facts');
   const supplied=isFormal(plan)?clone(plan):{...clone(plan),cursor:0};validatePlan(supplied);ensure(same(planPosition(supplied),world.position),'TIME','Plan must begin at the existing position');
   world.extensions[WORLD_KEY]={version:1,revision:0,plan:supplied,facts:[],claims:[],knowledge:[],disclosures:[],history:[],commits:[],stages:[],effects:[],numericArchives:[]};
-  if(directStateCareer(world))world.numeric.evolution.world.teacherStates={...INITIAL_STATES};
+  if(directStateCareer(world))world.numeric.evolution.world.teacherStates=hasBalance21D(world)?openingStates21D(supplied.career.difficulty):{...INITIAL_STATES};
   return restoreWorldState(world);
 }
 
@@ -681,7 +700,7 @@ function prepareDraft(world,request,ownedNumeric=null,tgSource=null,initializing
     const pendingRescue=inventory?.pendingUse?'rescue-card-ack':inventory?.supply.pending?'rescue-supply-ack':null;
     ensure(!pendingRescue||request.operations.length===1&&request.operations[0].type===pendingRescue,
       'RESCUE_CARD_PENDING','請先確認已保存的救命卡旁白');
-    if(request.operations[0].type==='transition-school-year')ensure(!rescueCardSupplyOpportunity(world),'RESCUE_SUPPLY_PENDING','請先完成今日的小確幸補給');
+    if(request.operations[0].type==='transition-school-year')ensure(!automaticRescueTarget(world)&&!rescueCardSupplyOpportunity(world),'RESCUE_SUPPLY_PENDING','請先完成今日的小確幸補給');
     const show=pendingPhase20Avg(world);
     ensure(!show||request.operations.length===1&&isPhase20AvgOperation(request.operations[0]),'PHASE20_AVG_PENDING','請先完成已保存的制度演出');
     if(request.operations.some(op=>op.type==='read-semester-review'))ensure(request.operations.length===1,'REVIEW_READ','Acknowledge a report in its own timeless transaction');
@@ -877,7 +896,7 @@ export function startSchoolCareer(foundation,{startYear,subject,seed,career=null
  ensure(foundation.enrollments.length===0,'MIGRATION','Reference-only affiliations need explicit migration');
  ensure(career!==null,'MODE','A three-year career identity is required');
  const baseline=startCalendarWorld(foundation,{startYear,subject,seed,career});
- const request={id:createId('operation',[baseline.identity.careerId,'initialize-three-year-school',String(startYear),career.difficulty,...(career.version===2?['background-v1',String(career.backgroundSeed)]:[])]),attemptId:baseline.identity.attemptId,expectedRevision:0,actorId:baseline.identity.playerId,preconditions:[],calendarContext:{kind:'procedure'},operations:[{type:'school',basisFactId:null,change:{type:'school-initialize',academicYear:startYear}}]};
+ const request={id:createId('operation',[baseline.identity.careerId,'initialize-three-year-school',String(startYear),career.difficulty,...(career.version===2?['background-v1',String(career.backgroundSeed)]:[]),...(hasBalance21D(baseline)?[BALANCE_21D]:[])]),attemptId:baseline.identity.attemptId,expectedRevision:0,actorId:baseline.identity.playerId,preconditions:[],calendarContext:{kind:'procedure'},operations:[{type:'school',basisFactId:null,change:{type:'school-initialize',academicYear:startYear}}]};
  return isDirectCareer(baseline)?restoreWorldState(prepareDraft(baseline,request,null,null,true).world):prepareWorldOperation(baseline,request).world;
 }
 
@@ -892,9 +911,10 @@ export function startFailureSchoolCareer(foundation,options){return restoreWorld
 
 /** Formal entry: explicit Taiwan civil date and an opt-in T2 background identity.
  * The existing school initialization transaction completes all sources before the first slot. */
-export function startThreeYearSchoolCareer(foundation,{taipeiDate,difficulty,subject,seed,integrated=false}){
+export function startThreeYearSchoolCareer(foundation,{taipeiDate,difficulty,subject,seed,integrated=false,legacyBalance=false}){
  const {startYear}=newThreeYearStart(taipeiDate);
  const options={startYear,subject,seed,career:{version:2,mode:THREE_YEAR,difficulty,backgroundSeed:(seed^0x54325032)>>>0}};
+ if(isDirectCareer(foundation)&&integrated&&!legacyBalance)foundation={...foundation,extensions:{...foundation.extensions,[BALANCE_21D_KEY]:BALANCE_21D}};
  const world=isDirectCareer(foundation)&&!integrated?startReviewedSchoolCareer(foundation,options):startFailureSchoolCareer(foundation,options);
  if(!isIntegratedDirectCareer(world))return world;
  world.extensions[RESCUE_CARD_KEY]=openingRescueCards();

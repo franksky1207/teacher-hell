@@ -1,10 +1,11 @@
+import {hasBalance21D} from '../player/phase21d-balance.js';
 /** Read-only player eligibility; the world transaction checks it again. */
-import {RESCUE_CARD_LIMIT,rescueCardInventory,rescueCardEligibleStates,rescueCardFinalSlot} from './rescue-card-state.js';
+import {RESCUE_CARD_LIMIT,rescueCardInventory,rescueCardEligibleStates,rescueCardFinalSlot,lowestRescueState} from './rescue-card-state.js';
 import {pendingPanelSettlement} from './panel-settlement.js';
 import {pendingSchoolEvent} from './campus.js';
 import {pCareerDaySettled} from './p-career-state.js';
 import {tgCareerProgress,tgCareerStatus} from './tg-career-state.js';
-import {nextProgression} from './progression.js';
+import {nextProgression} from './progression-core.js';
 
 export function retainRescueDayEnd(world,states=world.numeric.evolution.world.teacherStates){
  return (rescueCardInventory(world)?.count??0)>0&&rescueCardEligibleStates(states).length>0&&rescueCardFinalSlot(world);
@@ -49,6 +50,12 @@ export function rescueCardSupplyOpportunity(world){
 
 export function rescueCardOptions(world){
  const inv=rescueCardInventory(world);
- return retainRescueDayEnd(world)&&!inv.supply.pending&&!inv.pendingUse&&legalRescueDayEnd(world)&&
-  !rescueCardSupplyOpportunity(world)?rescueCardEligibleStates(world.numeric.evolution.world.teacherStates):[];
+ if(!retainRescueDayEnd(world)||inv.supply.pending||inv.pendingUse||!legalRescueDayEnd(world)||rescueCardSupplyOpportunity(world))return [];
+ const states=world.numeric.evolution.world.teacherStates;
+ if(!hasBalance21D(world))return rescueCardEligibleStates(states);
+ if(world.extensions['teacher-hell/world'].history.some(h=>h.at.date===world.position.date&&h.type==='rescue-card-use'))return [];
+ return [lowestRescueState(states)];
+}
+export function automaticRescueTarget(world){
+ return hasBalance21D(world)?rescueCardOptions(world)[0]??null:null;
 }

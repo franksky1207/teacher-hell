@@ -1,3 +1,4 @@
+import {BALANCE_21D,BALANCE_21D_KEY,hasBalance21D} from '../player/phase21d-balance.js';
 import {validatePhase20Avg} from './phase20-avg-state.js';
 import {validateAcademicMovements} from './academic-movement.js';
 import {isDirectCareer} from './phase20-rules.js';
@@ -224,11 +225,12 @@ export function validateWorldState(world) {
   const initialization=r.commits[0];
   if(initialization){
     validateId(initialization.id,'operation');const parts=JSON.parse(initialization.id.slice('operation:'.length)),marked=parts[1]==='initialize-three-year-school';
-    if(r.plan.validation==='fixed-calendar-v2')ensure(initialization.id===createId('operation',[world.identity.careerId,'initialize-three-year-school',String(r.plan.startYear),r.plan.career.difficulty,...(r.plan.career.version===2?['background-v1',String(r.plan.career.backgroundSeed)]:[])]),'MODE','Three-year identity differs from its initialization ledger');
+    if(r.plan.validation==='fixed-calendar-v2')ensure(initialization.id===createId('operation',[world.identity.careerId,'initialize-three-year-school',String(r.plan.startYear),r.plan.career.difficulty,...(r.plan.career.version===2?['background-v1',String(r.plan.career.backgroundSeed)]:[]),...(hasBalance21D(world)?[BALANCE_21D]:[])]),'MODE','Three-year identity differs from its initialization ledger');
     else ensure(!marked,'MODE','Three-year initialization cannot become a legacy world');
   }
   const numericWorld=world.numeric.evolution.world,experienced=numericWorld.player.version===2;
   const direct=isDirectCareer(world);
+  ensure(!Object.hasOwn(world.extensions,BALANCE_21D_KEY)||direct&&hasBalance21D(world),'VERSION','Invalid 21-D balance identity');
   ensure(direct===hasDirectTeacher(numericWorld),'VERSION','Teacher profile and save rule generation differ');
   if(direct&&r.revision>0){
     ensure(r.plan.validation==='fixed-calendar-v2'&&r.plan.career,'MODE','Direct profiles require the formal three-year calendar');

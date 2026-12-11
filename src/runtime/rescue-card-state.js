@@ -1,3 +1,4 @@
+import {hasBalance21D} from '../player/phase21d-balance.js';
 /** One versioned inventory for use, supply, and presentation. */
 import {createId} from '../contracts/foundation.js';
 import {STATE_NAMES} from '../player/panel.js';
@@ -19,6 +20,21 @@ export function rescueCardFinalSlot(world,{date,slotId}=world.position,cursor=nu
  const day=runtimeCalendarDay(world,date,cursor,order),h4=aftercareWindow(world,date);
  return day.kind!=='long-vacation'&&day.kind!=='aftercare'&&
   !(h4&&date>=h4.startDate&&date<=h4.endDate)&&day.slots.at(-1)?.id===slotId;
+}
+
+const ANNUAL_RESCUE_DAYS=Object.freeze({'2027-07-19':2,'2028-07-24':3});
+export function annualRescueDay(world,at=world.position,cursor=null,order=null){
+ if(!hasBalance21D(world)||!Object.hasOwn(ANNUAL_RESCUE_DAYS,at.date)||!isIntegratedDirectCareer(world))return false;
+ const day=runtimeCalendarDay(world,at.date,cursor,order);
+ return day.kind==='summer-camp'&&day.grade===ANNUAL_RESCUE_DAYS[at.date]&&day.slots[0]?.id===at.slotId;
+}
+export function annualRescueAward(beforeCount){
+ if(!Number.isInteger(beforeCount)||beforeCount<0||beforeCount>RESCUE_CARD_LIMIT)throw new RangeError('Invalid rescue balance');
+ const granted=Number(beforeCount<RESCUE_CARD_LIMIT);
+ return {beforeCount,afterCount:beforeCount+granted,granted};
+}
+export function lowestRescueState(states){
+ return rescueCardEligibleStates(states).reduce((lowest,k)=>lowest===null||states[k]<states[lowest]?k:lowest,null);
 }
 
 export function rescueSupplyRoll(careerId,before,attempts){

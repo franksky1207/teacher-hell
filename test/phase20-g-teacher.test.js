@@ -22,11 +22,11 @@ test('20-G real career teacher record projects saved opening without students, h
  const before=JSON.stringify(w);
  const d=projectNotebookTeacher(w);
  assert.equal(d.name,'林明哲');assert.equal(d.difficulty,'普通');assert.equal(d.tenure,10);
- assert.equal(d.subject,'數學');assert.equal(d.current.精神,100);
+ assert.equal(d.subject,'數學');assert.equal(d.current.精神,93);
  assert.deepEqual(d.current,d.opening);assert.deepEqual(d.daily,[]);
  assert.equal(d.extrema.精神.min.date,'2026-07-20');
  assert.equal(JSON.stringify(w),before);
  assert.doesNotMatch(JSON.stringify(d),/numeric|careerKey|personId/);
- assert.match(renderNotebookTeacher(d,'精神','week'),/100\.0/);
+ assert.match(renderNotebookTeacher(d,'精神','week'),/93\.0/);
  assert.match(renderNotebookTeacher(d),/尚無可查閱資料/);
 });

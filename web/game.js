@@ -1,4 +1,5 @@
 import {rescueCardInventory,rescueCardEligibleStates} from '../src/runtime/rescue-card-state.js';
+import {hasBalance21D} from '../src/player/phase21d-balance.js';
 import {rescueCardOptions,rescueCardSupplyOpportunity} from '../src/runtime/rescue-card-window.js';
 import {rescueCardButton,renderRescueOptions,renderRescueUse,renderRescueSupply} from './rescue-card-view.js';
 import {labelParts} from './ui-label.js';
@@ -84,10 +85,10 @@ function schedulePCareerAction(world,next){
  requestAnimationFrame(()=>{
   if(screen!=='game'||!current||storyBusy||pVacationRunning||document.querySelector('.overlay')||gameData()!==world)return;
   const retry=nextProgression(world,progressionOptions);
-  if(!(retry.automaticP||retry.automaticTG)||retry.request.id!==request.id)return;
+  if(!(retry.automaticP||retry.automaticTG||retry.automaticRescue)||retry.request.id!==request.id)return;
   void executeProgress(request,{automaticP:true}).catch(()=>{});
  });
- return '<p role="status" data-p-career-auto>正在確認本時段的故事…</p>';
+ return '<p role="status" data-p-career-auto>'+(next.automaticRescue?'正在結算救命卡…':'正在確認本時段的故事…')+'</p>';
 }
 const careerPStories=new Map();
 const careerPKey=(world,record)=>world.identity.attemptId+':'+record.occurrenceKey;
@@ -395,7 +396,7 @@ function progressionControls(w){
  const inv=rescueCardInventory(w);
  if(inv?.pendingUse||inv?.supply.pending)return '<p role="status">請先完成已保存的救命卡提示。</p>';
  if(rescueCardSupplyOpportunity(w))return '<p>'+button('處理今日的小確幸','rescue-supply-draw')+'</p>';
- const next=nextProgression(w,progressionOptions);if(next.automaticP||next.automaticTG)return schedulePCareerAction(w,next);if(w.extensions['teacher-hell/world'].plan.vacation&&next.status==='action'){const controls=vacationControls(w);if(controls)return controls;}if(next.status==='review-required')return `<p>${button('閱讀學期報告','review-open')}</p>`;return next.status==='action'?`<p>${button(next.label,'progress')}</p>`+vacationControls(w):`<p role="status">${esc(next.label??({ 'review-required':'請先閱讀學期報告','attention-required':'請先處理事件','failed':'本次任期已結束',boundary:'已到結算邊界' }[next.status]??''))}</p>`;}
+ const next=nextProgression(w,progressionOptions);if(next.automaticP||next.automaticTG||next.automaticRescue)return schedulePCareerAction(w,next);if(w.extensions['teacher-hell/world'].plan.vacation&&next.status==='action'){const controls=vacationControls(w);if(controls)return controls;}if(next.status==='review-required')return `<p>${button('閱讀學期報告','review-open')}</p>`;return next.status==='action'?`<p>${button(next.label,'progress')}</p>`+vacationControls(w):`<p role="status">${esc(next.label??({ 'review-required':'請先閱讀學期報告','attention-required':'請先處理事件','failed':'本次任期已結束',boundary:'已到結算邊界' }[next.status]??''))}</p>`;}
 function forgetCurrentView(){resetNotebook();current=null;displayedSession=null;displayedWorld=null;displayedToken=null;notebookCache.clear();notebookOwner=null;}
 function workerRead(data){return new Promise((resolve,reject)=>{const worker=new Worker(new URL('./progress-worker.js',import.meta.url),{type:'module'});worker.onmessage=({data})=>{worker.terminate();data.ok?resolve(data):reject(Object.assign(Error(data.message),{code:data.code}));};worker.onerror=e=>{worker.terminate();reject(Error(e.message));};worker.postMessage({...data,storySourceBase:document.baseURI});});}
 let notebookOwner=null,notebookCache=new Map();
@@ -565,12 +566,12 @@ function dismissRescue(){
 }
 function openRescue(w){
  const inv=rescueCardInventory(w);if(!inv||!isIntegratedDirectCareer(w))return;
- cardDialog('教師救命卡',renderRescueOptions(inv,w.numeric.evolution.world.teacherStates,rescueCardOptions(w)),'options');
+ cardDialog('教師救命卡',renderRescueOptions(inv,w.numeric.evolution.world.teacherStates,hasBalance21D(w)?[]:rescueCardOptions(w),{automatic:hasBalance21D(w)}),'options');
 }
 function syncRescueDialogs(w){
  const inv=rescueCardInventory(w);
  if(!inv||app.querySelector('.overlay'))return;
- if(inv.pendingUse){cardDialog('使用救命卡',renderRescueUse(inv.pendingUse),'use');return;}
+ if(inv.pendingUse){cardDialog('使用救命卡',renderRescueUse(inv.pendingUse,{automatic:hasBalance21D(w)}),'use');return;}
  if(inv.supply.pending){
   const p=inv.supply.pending;
   if(rescueSupplyView?.id!==p.resultId)rescueSupplyView={id:p.resultId,lines:1,revealed:false};
@@ -585,7 +586,7 @@ function syncRescueDialogs(w){
   },0);}
   return;
  }
- if(rescueDismissed!==rescueKey(w)&&rescueCardOptions(w).length)openRescue(w);
+ if(!hasBalance21D(w)&&rescueDismissed!==rescueKey(w)&&rescueCardOptions(w).length)openRescue(w);
 }
 function makeRescueRequest(w,type,parameters={}){
  const revision=w.extensions['teacher-hell/world'].revision;

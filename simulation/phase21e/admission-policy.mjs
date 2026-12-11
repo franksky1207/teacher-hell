@@ -11,13 +11,14 @@ export function keyedRandom(seed,node,who,programme=''){
  return createRandom(phase(JSON.stringify([seed,node,who,programme])));
 }
 export const tierOf=c=>c.kind==='technical'?Math.floor(Number(c.id.at(-1))/2):Number(c.id.at(-1));
-export function policy(c) {
+export function policy(c,tuning=globalThis.__admissionTuning) {
  const tier=tierOf(c), tech=c.kind==='technical', med=c.group===8;
  const subjects=tech?(Number(c.id.at(-1))%2?['國文','英文','數學B']:['英文','數學A','自然']):subjectSets[c.group];
  const weights=tech?[.7,.3,0]:med?[.5,.2,.3]:c.group>=4?[.3,.35,.35]:tier===2?[.5,.3,.2]:[.4,.3,.3];
- const screenFloor=(tech?[2,4,6]:med?[8,10,11]:[3,5,8])[tier];
+ const screenFloor=(tech?[2,4,6]:med?[8,10,11]:[3,5,8])[tier]-
+  (tuning==='six-micro-v1'&&tech&&tier===1?1:0);
  return {tier,subjects,weights,screenFloor,
-  meritFloor:(tech?[46,54,63]:med?[67,75,82]:[51,60,70])[tier],
+  meritFloor:(tech?[46,54,63]:med?[67,75,82]:[51,60,70])[tier]+(tuning==='six-micro-v1'&&!tech&&!med&&tier===2?2:0),
   originalThreshold:c.threshold,capacity:c.capacity,screenFactor:(med?[3,3,2]:[4,4,3])[tier]};
 }
 export function testScore(p,c){

@@ -7,11 +7,19 @@ import {policy,tierOf} from './admission-policy.mjs';
 const [capture,previousLive,previousC,out]=process.argv.slice(2);
 const read=path=>JSON.parse(readFileSync(path));
 const cohorts=read(capture);
+const rescore=process.env.SIX_SCORES?read(process.env.SIX_SCORES):null;
+const gradeWidths=rescore?read(new URL('./ceec-111-115.json',import.meta.url)):null;
+const makeExam=(gsat,s)=>{
+ const g=Object.fromEntries(gradeWidths.subjects.map((k,i)=>[k,Math.min(15,Math.ceil(s[k]/gradeWidths.normalizedMean[i]))]));
+ assert(Object.values(s).every(v=>Number.isFinite(v)&&v>=0&&v<=100));
+ return {...gsat,subjectPerformance:s,subjects:g,score:Math.round(Object.values(s).reduce((a,b)=>a+b,0)/6)};
+};
+const exports={};
 const control=Object.fromEntries([['live',previousLive],['C',previousC]].map(([m,p])=>[m,new Map(read(p).paths.filter(x=>!x.sharedReplay).map(x=>[x.seed,x.students]))]));
 const seeds=Object.keys(cohorts).map(Number).sort((a,b)=>a-b);
 assert.equal(seeds.length,4);
 const by=new Map(PROGRAMMES.map(c=>[c.id,c]));
-const modes=[['live-original',null,'live'],['C-original',null,'C'],['C-original-keyed','control','C'],['C-strata','strata','C'],['C-subjects','subjects','C']];
+const modes=rescore?[['old-C-subjects','subjects','C'],['new-C-subjects','subjects','C'],['new-C-micro','subjects','C']]:[['live-original',null,'live'],['C-original',null,'C'],['C-original-keyed','control','C'],['C-strata','strata','C'],['C-subjects','subjects','C']];
 const elapsed=performance.now(),summaries={};
 const ensure=(o,k,v={})=>o[k]??=v;
 const count=(o,k)=>o[k]=(o[k]??0)+1;
@@ -22,8 +30,11 @@ function update(s,phase,c,band){
 }
 for(const [name,rule,exam] of modes){
  globalThis.__admissionMode=rule;
+ globalThis.__admissionTuning=name==='new-C-micro'?'six-micro-v1':null;
+ const regrade=rescore&&name.startsWith('new-C');
+ if(rescore)exports[name]={cohorts:[]};
  const start=performance.now(),sums={tierAllocation:{},programmes:{},seedCounts:{},unchangedQualifications:0};
- const capturedKeyed={};
+ const capturedKeyed={}, examAudit=new Map();
  for(const seed of seeds){
   const co=cohorts[seed], entrance=structuredClone(co.start);
   assert.equal(co.ids.length,40);
@@ -36,11 +47,13 @@ for(const [name,rule,exam] of modes){
    const p=entrance.students[id];
    if(exam==='live')p.gsat=structuredClone(original[i].gsat);
    else assert.deepEqual(p.gsat,original[i].gsat);
+   if(regrade)p.gsat=makeExam(p.gsat,rescore[seed][id]);
+   examAudit.set(id,structuredClone(p.gsat));
    assert.deepEqual(Object.values(p.gsat.subjects).map(g=>[Number.isInteger(g),g>=0&&g<=15]),Array(6).fill([true,true]));
    const g=Object.values(comparison[i].gsat.subjects).reduce((a,b)=>a+b,0)/6, band=g<7?'low:avg<7':g<10?'mid:7≤avg<10':'high:avg≥10';
    fixedGrades.set(id,band);count(attempts.grades,band);
   }
-  const pending=new Set();
+  const pending=new Set(),programmeStages={};
   for(const {i,students,terms} of co.steps){
    const state={entrance,students,terms};
    applyEntrance(state,i);
@@ -70,7 +83,7 @@ for(const [name,rule,exam] of modes){
   const eligibility=new Map(cont.eligibility.map(row=>[row.personId,row]));
   for(const [j,id] of co.ids.entries()){
    const p=entrance.students[id],placement=placements.get(id),band=fixedGrades.get(id);
-   assert.deepEqual(p.gsat,original[j].gsat,'replay must not change exam');
+   assert.deepEqual(p.gsat,examAudit.get(id),'replay must not change exam');
    if(!rule){assert.deepEqual(placement?.placement??null,original[j].finalPlacement,'exact control terminal placement');
     assert.equal(p.confirmed?.route,original[j].confirmed,'exact control formal confirmation');}
    assert.equal(eligibility.get(id).secondarySchool.graduated,original[j].graduate);
@@ -89,6 +102,13 @@ for(const [name,rule,exam] of modes){
    }
    if(pending.has(id))update(sums,'registeredPending','distribution',band);
    if(p.confirmed)update(sums,'confirmed',routeOf(p.confirmed.route),band);
+   for(const a of p.applications){
+    const v=ensure(ensure(sums,'programmeStages'),a.programmeId);
+    count(v,'registered');if(a.reviewedAt)count(v,'screened');
+    const o=p.offers.find(o=>o.programmeId===a.programmeId&&o.route===a.route);
+    if(o)count(v,o.publishedStatus);
+    if(p.confirmed?.programmeId===a.programmeId)count(v,'confirmed');
+   }
    const route=routeOf(placement?.placement?.route??(placement?.flow==='employment'?'employment':'undetermined'));
    assert(!setFinal.has(id));setFinal.add(id);count(attempts,route);
    update(sums,'final',route,band);
@@ -102,12 +122,20 @@ for(const [name,rule,exam] of modes){
   for(const [k,v] of Object.entries(attempts))if(typeof v==='number'&&!['cohortRankingSize','appChoices','final','eligibleUndetermined'].includes(k))attempts.final+=v;
   assert.equal(attempts.final,40);
   sums.seedCounts[seed]=attempts;
+  if(rescore)exports[name].cohorts.push({seed,students:co.ids.map((id,i)=>{
+   const p=entrance.students[id], placement=placements.get(id)?.placement??null;
+   return {personId:id,gsat:p.gsat,subject:p.subject??null,preparation:p.preparation,
+    intent:p.intent,group:p.group,secondaryGroup:p.secondaryGroup,graduationFlow:p.graduationFlow,
+    confirmed:p.confirmed??null,listening:p.listening??null,skills:p.skills??null,academicSubjects:co.steps.at(-1).students[id].subjects,
+    eligibility:eligibility.get(id),placement,band:fixedGrades.get(id)};
+  })});
  }
- if(rule==='control')globalThis.__keyedEvidence=capturedKeyed;
+ if(rule==='control'||name==='old-C-subjects')globalThis.__keyedEvidence=capturedKeyed;
  else if(rule)sums.keyedComparisonsAgainstControl=Object.keys(capturedKeyed).filter(k=>Object.hasOwn(globalThis.__keyedEvidence,k)).length;
  assert.equal(sums.unchangedQualifications,160);
  sums.elapsedMs=Math.round(performance.now()-start);
  summaries[name]=sums;
 }
 writeFileSync(out,JSON.stringify({seeds,n:160,elapsedMs:Math.round(performance.now()-elapsed),programmes:PROGRAMMES.map(c=>({id:c.id,kind:c.kind,group:c.group,originalThreshold:c.threshold,originalInterviewThreshold:c.interviewThreshold,...policy(c)})),models:summaries},null,2)+'\n');
-console.log('5 matched admission replays, 160 students each; archive controls match and all academic/GSAT invariants verified');
+if(rescore)writeFileSync(process.env.SIX_EXPORT,JSON.stringify(exports));
+console.log(modes.length+' matched admission replays, 160 students each; per-case academic/GSAT invariants verified');

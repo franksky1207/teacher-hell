@@ -1,0 +1,339 @@
+{
+  "schema": 1,
+  "controls": {
+    "baseline": "d726f1f6c6ea4c1307fba2251c7fbd001992e3ea",
+    "sourceLabel": "79-15-48",
+    "sourceId": "0f4d93bbeeba0ec087e0",
+    "modelSha": "81bbe9b6a73d53245206bad91bec3e8d324a0bfb0691b9adf2893a4927c532ac",
+    "originSha": "6eae7f2b2323cd61752562b0ac1bd3b8f751c8123bf88c1bab8b8f11ad2fd20b",
+    "originRef": "af57017f88751563049594427f2c082220d47974",
+    "originId": "0a01a155cf06d8646e24",
+    "baselineMetrics": {
+      "out": {
+        "easy": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 77,
+          "zeros": [
+            45,
+            6,
+            5,
+            22
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            72,
+            5
+          ],
+          "zeroRetries": 89,
+          "maxRetries": 48
+        },
+        "normal": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 153,
+          "zeros": [
+            79,
+            9,
+            10,
+            62
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            147,
+            6
+          ],
+          "zeroRetries": 68,
+          "maxRetries": 24
+        },
+        "hard": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 495,
+          "zeros": [
+            236,
+            38,
+            36,
+            194
+          ],
+          "semesters": [
+            0,
+            0,
+            10,
+            4,
+            480,
+            1
+          ],
+          "zeroRetries": 43,
+          "maxRetries": 87
+        }
+      },
+      "E": 77,
+      "M": 153,
+      "H": 495,
+      "full": true,
+      "N": 0.77,
+      "r1": 1.9870129870129871,
+      "r2": 3.235294117647059
+    },
+    "holidayPolicySha": "2aff8fbee571a3d69072521d1e789942b064f22d3f37dccefac58169e435f77e",
+    "seedDigest": "a78e4d7be6cd9c5d5e59e69788e6f2971bfbd30c58842611bfd2251363568c17",
+    "recoveryVersion": 1
+  },
+  "result": {
+    "id": "e352d0ee0db4f021e2a5",
+    "label": "79-15-49",
+    "parameters": {
+      "easy": {
+        "opening": [
+          95,
+          95,
+          95,
+          95
+        ],
+        "floor": [
+          46,
+          46,
+          46,
+          46
+        ],
+        "negativeCenter": 98,
+        "negativeDenominator": 200,
+        "positiveCenter": 60,
+        "positiveDenominator": 400,
+        "cardHeal": 6,
+        "cardThreshold": 10,
+        "eventWeights": [
+          9,
+          15,
+          25,
+          31,
+          15,
+          5
+        ]
+      },
+      "normal": {
+        "opening": [
+          95,
+          95,
+          95,
+          95
+        ],
+        "floor": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "negativeCenter": 98,
+        "negativeDenominator": 200,
+        "positiveCenter": 60,
+        "positiveDenominator": 400,
+        "cardHeal": 6,
+        "cardThreshold": 10,
+        "eventWeights": [
+          9,
+          15,
+          25,
+          31,
+          15,
+          5
+        ]
+      },
+      "hard": {
+        "opening": [
+          95,
+          95,
+          95,
+          95
+        ],
+        "floor": [
+          56,
+          56,
+          56,
+          56
+        ],
+        "negativeCenter": 98,
+        "negativeDenominator": 200,
+        "positiveCenter": 60,
+        "positiveDenominator": 400,
+        "cardHeal": 6,
+        "cardThreshold": 10,
+        "eventWeights": [
+          9,
+          15,
+          25,
+          31,
+          15,
+          5
+        ]
+      }
+    },
+    "retryCap": 100,
+    "route": "floor",
+    "routeName": "只調高簡單四狀態保底到46",
+    "factorNames": [
+      "floor"
+    ],
+    "phase": "manual",
+    "reason": "從79-15-48只改簡單保底45→46，初值95、普通保底50、困難保底56及其他設定不變。",
+    "proposalFrom": [
+      "79-15-48"
+    ],
+    "activeModelSha": "81bbe9b6a73d53245206bad91bec3e8d324a0bfb0691b9adf2893a4927c532ac",
+    "round": 1,
+    "changes": {
+      "easy": {
+        "floor": {
+          "before": [
+            45,
+            45,
+            45,
+            45
+          ],
+          "after": [
+            46,
+            46,
+            46,
+            46
+          ]
+        }
+      },
+      "normal": {},
+      "hard": {}
+    },
+    "baselineChanges": {
+      "easy": {
+        "floor": {
+          "before": [
+            45,
+            45,
+            45,
+            45
+          ],
+          "after": [
+            46,
+            46,
+            46,
+            46
+          ]
+        }
+      },
+      "normal": {},
+      "hard": {}
+    },
+    "testedPairs": 100,
+    "roundStatus": "COMPLETE_300",
+    "summary": {
+      "out": {
+        "easy": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 9,
+          "zeros": [
+            5,
+            0,
+            1,
+            3
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            7,
+            2
+          ],
+          "zeroRetries": 96,
+          "maxRetries": 3
+        },
+        "normal": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 153,
+          "zeros": [
+            79,
+            9,
+            10,
+            62
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            147,
+            6
+          ],
+          "zeroRetries": 68,
+          "maxRetries": 24
+        },
+        "hard": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 495,
+          "zeros": [
+            236,
+            38,
+            36,
+            194
+          ],
+          "semesters": [
+            0,
+            0,
+            10,
+            4,
+            480,
+            1
+          ],
+          "zeroRetries": 43,
+          "maxRetries": 87
+        }
+      },
+      "E": 9,
+      "M": 153,
+      "H": 495,
+      "full": true,
+      "N": 0.09,
+      "r1": 17,
+      "r2": 3.235294117647059
+    },
+    "capEvidence": [],
+    "nextDirection": null
+  },
+  "verification": {
+    "pairCount": 100,
+    "threeWorkerOverlapVerified": 100,
+    "technicalInterruptedAttempts": 0,
+    "journalFinalDigest": "bce2cc19690dd06150e7e69044178285893db5862bd2ef1f67859afa32fb0c9f"
+  },
+  "currentAssessment": {
+    "targetRatio": [
+      1,
+      3,
+      9
+    ],
+    "simpleLowerBound": 0.5,
+    "simpleUpperBoundExclusive": 5,
+    "eligible": false,
+    "targetOrdinary": 27,
+    "targetHard": 81,
+    "ratiosToEasy": [
+      1,
+      17,
+      55
+    ]
+  }
+}

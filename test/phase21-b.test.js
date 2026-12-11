@@ -144,7 +144,9 @@ test('a real unsuccessful day saves the loss, rotates once, and never retries or
 });
 
 test('real state-zero retry restores the opening and rewinds supply RNG, rotation and five-event evidence',async()=>{
- const {opening,closed}=await fiveEventDay();
+ // Choose an initial state low enough for the locked real stories to reach zero.
+ // The previous history-driven 8.96 setup no longer reliably failed in five dates.
+ const {opening,closed}=await fiveEventDay({mentalStart:2.96});
  let w=ackSupply(prepareWorldOperation(closed,supplyRequest(closed)).world);
  const {forkWorldAttempt}=await import('../src/runtime/transactions.js');
  const {tgCurrentCareerReservation}=await import('../src/runtime/tg-career-state.js');
@@ -171,7 +173,7 @@ test('real state-zero retry restores the opening and rewinds supply RNG, rotatio
    w=ack(w);
   }
  }
- assert.ok(failureResult(w));
+ assert.ok(failureResult(w)?.data.kinds.includes('state-zero'));
  assert.equal(rescueCardInventory(w).supply.attempts,1);
  while(pendingPhase20Avg(w)){
   const a=pendingPhase20Avg(w);

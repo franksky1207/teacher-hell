@@ -10,9 +10,9 @@ import {currentPCareerOccurrence} from '../../src/runtime/p-career-state.js';
 import {academicAt} from './senior-academic.js';
 import {ack,apply,op,opened,lowFixture,lowValues,readUse,use} from './rescue-cards.js';
 
-export async function fiveEventDay({spend=true,limit=5,careerKey='21-b-supply-41'}={}){
+export async function fiveEventDay({spend=true,limit=5,careerKey='21-b-supply-41',mentalStart=8.96}={}){
  const {opening,w:from}=opened(careerKey);
- let w=lowFixture(from,lowValues(8.96));
+ let w=lowFixture(from,lowValues(mentalStart));
  if(spend){
   w=apply(academicAt(w,'2026-07-25'),[{type:'p-draw'}],'formal-event');
   assert.equal(currentPCareerOccurrence(w).status,'zero');

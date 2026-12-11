@@ -238,7 +238,7 @@ test('21-D actual state-zero T/G failure restores the inventory and 21-E academi
 test('narration reads the six approved branches verbatim and uses raw receipts, not display rounding',async()=>{
  const {readFile}=await import('node:fs/promises');
  const {PHASE21D_NARRATION_COPY:copy}=await import('../src/runtime/phase21d-narration-copy.js');
- const {pendingPhase21dNarration:pending}=await import('../src/runtime/phase21d-narration.js');
+ const {pendingPhase21dNarration:pending,phase21dNarrationStep}=await import('../src/runtime/phase21d-narration.js');
  const doc=await readFile(new URL('../docs/21-D-救命卡手動使用與系統旁白正式紀錄-20261211.md',import.meta.url),'utf8');
  for(const [section,prefix] of [['五','semester'],['六','year2'],['七','year3']]){
   const text=doc.split('## '+section+'、')[1].split('\n## ')[0];
@@ -255,8 +255,17 @@ test('narration reads the six approved branches verbatim and uses raw receipts, 
    runtimeOf(w).history.push({id:'award',at:{date},type:'rescue-annual-award',data:{granted}},
     {id:'semester',at:{date},type:'teacher-state-policy',data:{kind:'semester',receiptId:'test-only-policy'}});
    const p=pending(w);assert.equal(p.kind,delta?'semesterA':'semesterB');
-   runtimeOf(w).history.push({at:{date},type:'phase21d-narration-page',data:{sourceId:p.sourceId,page:p.pages.length}});
-   assert.equal(pending(w).kind,year+(granted?'A':'B'));
+   assert.throws(()=>phase21dNarrationStep(w,{type:'phase21d-narration-page',sourceId:'award',page:1}));
+   const beforeCount=rescueCardInventory(w).count, beforeStates=structuredClone(n(w).teacherStates);
+   const read=(source,page)=>runtimeOf(w).history.push({at:{date},type:'phase21d-narration-page',
+    data:phase21dNarrationStep(w,{type:'phase21d-narration-page',sourceId:source.sourceId,page})});
+   for(let page=1;page<=p.pages.length;page++)read(p,page);
+   const reward=pending(w);assert.equal(reward.kind,year+(granted?'A':'B'));
+   for(let page=1;page<=reward.pages.length;page++)read(reward,page);
+   assert.equal(pending(w),null);
+   assert.deepEqual(w.position.date,date);assert.deepEqual(n(w).teacherStates,beforeStates);
+   assert.equal(rescueCardInventory(w).count,beforeCount);
+   assert.equal(runtimeOf(w).history.filter(h=>h.type==='rescue-annual-award').length,1);
   }
  }
 });
@@ -285,4 +294,30 @@ test('opening reader saves its place and cannot leap past unread pages',async()=
  assert.equal(pending(roundtrip(w,base)),null);
  assert.deepEqual(n(w).teacherStates,n(base).teacherStates);
  assert.deepEqual(rescueCardInventory(w),rescueCardInventory(base));
+});
+
+test('new and retained legacy rescue amounts agree across admission, formal receipt, UI and v3 reload',async()=>{
+ const {renderRescueOptions,renderRescueUse,renderRescueReminder}=await import('../web/rescue-card-view.js');
+ const {rescueCardOptions}=await import('../src/runtime/rescue-card-window.js');
+ for(const [legacyBalance,recovery] of [[false,6],[true,5]]){
+  const {opening,closed}=daily(4,100,legacyBalance);
+  assert.equal(hasBalance21D(closed),!legacyBalance);
+  const before=n(closed).teacherStates;
+  const request=use(closed),result=prepareWorldOperation(closed,request);
+  const w=roundtrip(result.world,opening),inv=rescueCardInventory(w),pending=inv.pendingUse;
+  assert.equal(inv.count,19);
+  assert.equal(pending.before,4);assert.equal(pending.after,4+recovery);
+  assert.deepEqual(n(w).teacherStates,{...before,精神:4+recovery});
+  const records=runtimeOf(w).history.filter(h=>h.type==='rescue-card-use');
+  assert.equal(records.length,1);assert.equal(records[0].data.beforeCount,20);assert.equal(records[0].data.afterCount,19);
+  const numericReceipt=w.numeric.receipts.find(row=>row.id===records[0].data.receiptId);
+  assert.equal(numericReceipt.rescueCardState.before.精神,4);assert.equal(numericReceipt.rescueCardState.after.精神,4+recovery);
+  assert.match(renderRescueOptions(rescueCardInventory(closed),before,rescueCardOptions(closed),{recovery}),new RegExp('恢復 \\+'+recovery));
+  assert.match(renderRescueUse(pending,{recovery}),new RegExp('（\\+'+recovery+'）'));
+  if(!legacyBalance)assert.match(renderRescueReminder(),/恢復 6 點/);
+  assert.equal(prepareWorldOperation(w,request).duplicate,true);
+  const ack=readUse(w);
+  assert.equal(rescueCardOptions(ack).includes('精神'),legacyBalance);
+  assert.equal(rescueCardInventory(roundtrip(ack,opening)).count,19);
+ }
 });

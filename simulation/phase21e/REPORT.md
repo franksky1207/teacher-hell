@@ -266,3 +266,9 @@ PHASE21E=paper node --expose-gc --import ./simulation/phase21e/candidates.mjs si
 python simulation/phase21e/approved-followup-summary.py /tmp/phase21e-compare.json /tmp/phase21e-{A,B,C,D}.json
 PHASE21E_ADOPTED=1 node --expose-gc simulation/phase21e/academic.mjs 1 /tmp/phase21e-adopted.json
 ```
+
+## 8. 學測原始得分校準（只供審核）
+
+最新 U(45,95) 裁決已定案；本輪依指示**只在隔離試算**使用，未接正式新生涯程式，不再列為待選方案。新增 [學測原始得分校準報告](GSAT-CALIBRATION.md) 與 [逐科試算數據](gsat-calibration-results.json)：同四種子、160 人、人科逐格配對，比較直接對應、固定偏移及線性校準，保留 111–115 五年真實級距、65/20/15 與原 ±5。
+
+線性候選 C 的國文、社會 13–15 級分由直接對應的 160/160 降到 43/160、32/160，但若直接替換既有招生內部分數，兜底升學由 1/160 增至 105/160，且級分相近的故事資格也會明顯收窄。建議審閱 C 的原始分數候選與這兩項影響後，再決定是否採用及如何銜接，不自行變更正式學測、升學、故事或開啟 21-F。

@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {academicState} from '../src/runtime/academics.js';
+import {prepareWorldOperation} from '../src/runtime/transactions.js';
+import {nextProgression} from '../src/runtime/progression.js';
+import {runtimeOf} from '../src/runtime/model.js';
 import {createIntegratedDirectOpening} from '../src/runtime/opening.js';
 import {createDirectAbilityDraft} from '../src/player/direct-ability-draft.js';
 import {createSave,encodeSave,restoreSave} from '../src/storage/format.js';
@@ -70,4 +73,22 @@ test('GSAT distinguishes absent zero and not registered, with one noise draw per
  assert.equal(result.自然.rawMax,128);
  const H=Object.values(learner.subjects).reduce((sum,p)=>sum+(p.state+p.participation+p.attendance)/3,0)/Object.keys(learner.subjects).length;
  assert.deepEqual(result.國文,gsatSubjectResult('國文',.65*learner.subjects.國文.mastery+.20*65+.15*H,0));
+});
+
+test('first real calendar progression journals the new policy and deduplicates after v3 reload',()=>{
+ const seed=221,difficulty='normal';
+ const opening=createIntegratedDirectOpening({seed,difficulty,subject:'數學',careerKey:'22-b-calendar-real',taipeiDate:'2026-12-12',abilityDraft:createDirectAbilityDraft(seed,difficulty)});
+ const {request}=nextProgression(opening);
+ const {world,receipt}=prepareWorldOperation(opening,request);
+ const journal=runtimeOf(world).history.find(row=>row.type==='academic'&&row.data.input.action==='open');
+ assert.equal(journal.data.input.date,'2026-07-20');
+ assert.equal(journal.data.input.initialLevel,INITIAL_ACADEMIC_LEVEL);
+ const academic=academicState(world);
+ assert.equal(Object.keys(academic.students).length,40);
+ assert.equal(Object.keys(academic.anonymousStudents).length,360);
+ const reloaded=restoreSave(encodeSave(createSave(world,opening))).world;
+ const resent=prepareWorldOperation(reloaded,request);
+ assert.equal(resent.duplicate,true);
+ assert.deepEqual(resent.receipt,receipt);
+ assert.deepEqual(academicState(resent.world),academic);
 });

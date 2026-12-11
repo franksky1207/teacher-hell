@@ -1,6 +1,5 @@
-// Exact source: approved 21-D decision record, sections IV–VII.
-// Only paragraph-to-page grouping changes. Opening page 1 of the new draft
-// remains in the decision record pending a decision on the duplicate opening.
+// Approved decision record sections IV–VII, including the 17:38 opening line.
+// The original draft page 1 remains in the decision record and is not played.
 export const PHASE21D_NARRATION_COPY = {
  "opening": [
   [

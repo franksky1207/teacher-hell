@@ -188,7 +188,8 @@ test('holiday day-end checks the lowest raw value before the separate +1 holiday
  assert.equal(rt.filter(h=>h.type==='teacher-state-policy'&&h.data.kind==='holiday'&&h.at.date===date).length,1);
 });
 
-test('21-D actual state-zero T/G failure restores the same checkpoint inventory and discards the spend',async()=>{
+test('21-D actual state-zero T/G failure restores the inventory and 21-E academic projection',async()=>{
+ const {academicState}=await import('../src/runtime/academics.js');
  const {forkWorldAttempt}=await import('../src/runtime/transactions.js');
  const {academicAt}=await import('./support/senior-academic.js');
  const {apply}=await import('./support/rescue-cards.js');
@@ -225,6 +226,10 @@ test('21-D actual state-zero T/G failure restores the same checkpoint inventory 
   failureId:failureResult(w).id,failedAttemptId:w.identity.attemptId,schoolYearId:w.position.schoolYearId,
   expectedRevision:runtimeOf(w).revision,seeds:{settlement:1,streams:Object.fromEntries(Object.keys(opening.random).map(k=>[k,2]))}},w);
  assert.deepEqual(rescueCardInventory(roundtrip(reset,opening)),rescueCardInventory(opening));
+ const restoredAcademic=academicState(reset);
+ assert.equal(Object.keys(academicState(w).anonymousStudents??{}).length,360);
+ assert.deepEqual(restoredAcademic,academicState(opening));
+ assert.deepEqual(academicState(roundtrip(reset,opening)),restoredAcademic);
  assert.deepEqual(n(reset).teacherStates,n(opening).teacherStates);
  assert.ok(hasBalance21D(reset));
  assert.ok(!runtimeOf(reset).history.some(h=>h.type==='rescue-card-use'));

@@ -31,11 +31,11 @@ registerHooks({load(url,context,next){
  if(url.endsWith('/learning.js')){
   if(selected('initial'))s=edit(s,'(rng.uniform(35,85)+rng.uniform(35,85)+rng.uniform(35,85))/3','((a,b)=>(rng.uniform(35,85),(a+b)/2))(rng.uniform(25,95),rng.uniform(25,95))');
   if(selected('forgetting'))s=edit(s,'(100-subject.mastery)*.045*(subject.state/100)*(subject.participation/100)*(subject.attendance/100)','(.08*(100-subject.mastery)*(subject.state/100)*(subject.participation/100)-.03*subject.mastery*(1-(subject.state/100)*(subject.participation/100)))');
-  if(selected('paper'))s=edit(s,'s.mastery-difficulty','s.mastery-difficulty*(1.5-s.mastery/100)');
+  if(selected('paper'))s=edit(s,'s.mastery-(paperPolicy===MASTERY_PAPER?difficulty*(1.5-s.mastery/100):difficulty)','s.mastery-difficulty*(1.5-s.mastery/100)');
   if(selected('exam-noise')){
-   s=edit(s,'ordinary=false){','ordinary=false,common=0){');
+   s=edit(s,'ordinary=false,paperPolicy=null){','ordinary=false,paperPolicy=null,common=0){');
    s=edit(s,'jitter(rng,ordinary?2:6));return','jitter(rng,ordinary?2:10)+common);return');
-   s=edit(s,'difficulty[c.subject],rng,input.round===0)','difficulty[c.subject],rng,input.round===0,input.round===0?0:globalThis.__phase21eHelpers.triangle(5,"exam",t.termId,input.round,row.id))');
+   s=edit(s,'difficulty[c.subject],rng,input.round===0,input.paperPolicy)','difficulty[c.subject],rng,input.round===0,input.paperPolicy,input.round===0?0:globalThis.__phase21eHelpers.triangle(5,"exam",t.termId,input.round,row.id))');
   }
   if(selected('peer-continuity'))s=edit(s,' state.terms[termId]={',' globalThis.__phase21eHelpers.carry(state,light);\n state.terms[termId]={');
  }else{

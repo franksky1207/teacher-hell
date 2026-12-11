@@ -7,8 +7,8 @@ import {addDays,weekday} from '../../src/calendar/civil.js';
 import {assessmentCalendar,semester,teachingTerm,calendarDay,gradeAt,SENIOR_CALENDAR_VERSION as V} from '../../src/calendar/calendar.js';
 import {admissionCalendar,ADMISSIONS_POLICY} from '../../src/calendar/admissions.js';
 import {restoreRandom} from '../../src/numeric/random.js';
-import {emptyAcademics,FIXED_ANONYMOUS_TERM,ranking} from '../../src/academics/learning.js';
-import {schoolRanking,publicEntrance,GENERAL_ENTRANCE_POLICY,postCareerPlacements} from '../../src/academics/admissions.js';
+import {emptyAcademics,FIXED_ANONYMOUS_TERM,STABLE_ANONYMOUS_COHORT,MASTERY_PAPER,ranking} from '../../src/academics/learning.js';
+import {schoolRanking,publicEntrance,GENERAL_ENTRANCE_POLICY,postCareerPlacements,postCareerContinuation} from '../../src/academics/admissions.js';
 import {academicInput,applyAcademic,academicSupportDue} from '../../src/runtime/academics.js';
 import {createIntegratedDirectOpening} from '../../src/runtime/opening.js';
 import {createDirectAbilityDraft} from '../../src/player/direct-ability-draft.js';
@@ -18,7 +18,8 @@ const mean=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;
 const mastery=l=>Object.fromEntries(Object.entries(l.subjects).map(([k,v])=>[k,v.mastery]));
 const mapRows=(s,ids)=>Object.fromEntries(ids.map(id=>[id,mastery(s.students[id])]));
 const phases=admissionCalendar(2026,V);
-const scenarios=process.env.PHASE21E||'base';
+const adopted=process.env.PHASE21E_ADOPTED==='1';
+const scenarios=adopted?'adopted-21e':process.env.PHASE21E||'base';
 const outputs=process.argv[3]??'/tmp/21e-academics.json';
 const n=Number(process.argv[2]??'1');
 assert(Number.isInteger(n)&&n>=1&&n<=manifest.seeds.length);
@@ -43,7 +44,7 @@ for(const {seed,seedIndex} of manifest.seeds.slice(0,n))for(const difficulty of 
   const grade=gradeAt(date,2026),term=teachingTerm(date,V),day=calendarDay(date,grade,V);
   if(term&&!s.terms[term.id]&&terms.includes(term.id)){
    const {id:termId}=term,meta=semester(termId,V),policy=assessmentCalendar(termId,grade,V);
-   apply({...base,termId,date,year:meta.academicYear,grade,anonymousPolicy:FIXED_ANONYMOUS_TERM,...(policy.assessmentPolicy?{assessmentPolicy:policy.assessmentPolicy,assessmentWindow:policy}:{})});
+   apply({...base,termId,date,year:meta.academicYear,grade,anonymousPolicy:adopted?STABLE_ANONYMOUS_COHORT:FIXED_ANONYMOUS_TERM,...(policy.assessmentPolicy?{assessmentPolicy:policy.assessmentPolicy,assessmentWindow:policy}:{})});
    current=termId;
    records[termId]={opening:date,assessmentDates:policy.examPublications,initial:mapRows(s,ids),exams:[]};
   }
@@ -53,7 +54,7 @@ for(const {seed,seedIndex} of manifest.seeds.slice(0,n))for(const difficulty of 
    for(const {round,dates} of [...policy.exams,{round:0,dates:policy.ordinaryAssessmentDates}]){
     if(date!==dates?.at(-1))continue;
     const before=mapRows(s,ids);
-    const {marks,difficulty:paper}=apply({action:'assess',termId:t.termId,date,round,activeIds:ids});
+    const {marks,difficulty:paper}=apply({action:'assess',termId:t.termId,date,round,activeIds:ids,...(adopted&&round!==0?{paperPolicy:MASTERY_PAPER}:{})});
     const ranks=ranking(t,round),byId=new Map(ranks.map(r=>[r.id,r]));
     if(round!==0)records[t.termId].exams.push({round,date,published:policy.examPublications.find(p=>p.round===round).date,paper,marks:marks.filter(r=>r.classId===home).map(r=>({...r,id:ids.indexOf(r.id)+1,classRank:byId.get(r.id).classRank,gradeRank:byId.get(r.id).gradeRank,gradePopulation:byId.get(r.id).gradePopulation})),natural:marks.filter(r=>r.classId===home).flatMap(r=>Object.keys(r.marks).map(k=>{const old=before[r.id][k];return [old,s.students[r.id].subjects[k].mastery-old];}))});
    }
@@ -93,10 +94,14 @@ for(const {seed,seedIndex} of manifest.seeds.slice(0,n))for(const difficulty of 
  const compact=(r)=>Object.fromEntries(ids.map((id,i)=>[i+1,r[id]]));
  for(const r of Object.values(records)){r.initial=compact(r.initial);r.final=compact(r.final);}
  const rank5=schoolRanking(s,2026);
- const graduateIds=s.terms['2029:spring'].review.outcomes.filter(x=>x.qualification.eligible).map(x=>x.personId);
- const outcomes=new Map(postCareerPlacements(s.entrance,graduateIds).map(o=>[o.personId,o]));
+ const reviewed=s.terms['2029:spring'].review.outcomes;
+ const graduateIds=reviewed.filter(x=>x.qualification.eligible).map(x=>x.personId);
+ const continuation=adopted?postCareerContinuation(s,reviewed):null;
+ const outcomes=new Map((continuation?.placements??postCareerPlacements(s.entrance,graduateIds)).map(o=>[o.personId,o]));
+ const qualifications=new Map(reviewed.map(x=>[x.personId,x.qualification]));
+ const entry=new Map(continuation?.eligibility.map(x=>[x.personId,x])??[]);
  const students=ids.map((id,i)=>{const p=publicEntrance(s.entrance).students[id];const {mocks,preparation,intent,route,confirmed,gsat,stars}=p??{};
- return {id:i+1,mock:mocks?.filter(x=>x.family==='gsat').map(x=>x.score),preparation,intent,route,confirmed:confirmed?.route,registered:!!gsat?.registered,sat:!!gsat?.examDate,flow:outcomes.get(id)?.flow??null,finalPlacement:outcomes.get(id)?.placement??null,gsat:gsat?.published?{...gsat}:null,stars:stars?.status,
+ return {id:i+1,...adopted?{qualification:qualifications.get(id),universityEntry:entry.get(id)}:{},mock:mocks?.filter(x=>x.family==='gsat').map(x=>x.score),preparation,intent,route,confirmed:confirmed?.route,registered:!!gsat?.registered,sat:!!gsat?.examDate,flow:outcomes.get(id)?.flow??null,finalPlacement:outcomes.get(id)?.placement??null,gsat:gsat?.published?{...gsat}:null,stars:stars?.status,
  schoolRank:rank5.find(x=>x.personId===id)?.rank,schoolPopulation:rank5.length,graduate:s.terms['2029:spring'].review?.outcomes.find(x=>x.personId===id)?.qualification.eligible};});
  assert(students.every(x=>x.registered&&x.sat&&x.gsat?.published));
  assert(students.filter(x=>x.gsat).every(x=>Object.values(x.gsat.subjects).every(v=>Number.isInteger(v)&&v>=0&&v<=15)));

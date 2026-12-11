@@ -133,3 +133,41 @@ export function postCareerPlacements(e,graduateIds){
   return {personId,flow:'education',placement:{route:'post-career-placement',programmeId:c.id,source:'guaranteed-continuation',meritSource:p.gsat?.published?'published-gsat':'recorded-academic-average'}};
  });
 }
+
+/** Finalized domestic senior-high track only. University Act Art. 23 and the
+ * equivalence standard Art. 2(1)(3) are not a credit waiver: a full prescribed
+ * period with an official transcript is independent evidence. Other equivalence
+ * routes are not inferred from an incomplete in-game record. */
+export function postCareerContinuation(academic,outcomes){
+ const e=academic.entrance;
+ if(e?.policy!==GENERAL_ENTRANCE_POLICY)return null;
+ const graduatePlacements=postCareerPlacements(e,outcomes.filter(x=>x.qualification.eligible).map(x=>x.personId));
+ const placements=new Map(graduatePlacements.map(x=>[x.personId,x]));
+ const requiredTerms=Array.from({length:3},(_,year)=>[`${e.cohort+year}:autumn`,`${e.cohort+year+1}:spring`]).flat();
+ const eligibility=[...outcomes].sort((a,b)=>a.personId.localeCompare(b.personId)).map(({personId,qualification:q})=>{
+  const transcriptTermIds=requiredTerms.filter(id=>{
+   const t=academic.terms[id];
+   return t?.closed&&(!t.assessmentPolicy||t.publishedAt)&&t.results?.some(r=>r.id===personId&&r.courses?.length>0);
+  });
+  const diploma=q.eligible===true;
+  const equivalent=!diploma&&q.version===2&&q.complete===true&&transcriptTermIds.length===requiredTerms.length&&!!academic.terms[requiredTerms.at(-1)].studyCompletedAt;
+  const educationEligibility=diploma?'high-school-diploma':equivalent?'equivalent-full-study-transcript':'not-established';
+  const credential=diploma?'graduation-certificate':q.certificateEligible===true?'completion-certificate':'no-certificate';
+  const p=e.students[personId],confirmed=p?.confirmed;
+  const offer=confirmed?p.offers.find(o=>o.id===confirmed.offerId&&o.route===confirmed.route&&o.programmeId===confirmed.programmeId&&o.status==='confirmed'&&o.confirmedAt===confirmed.date):null;
+  const programme=offer?PROGRAMMES.find(c=>c.id===confirmed.programmeId):null;
+  let routeEligibility=confirmed?'not-established':'no-confirmation';
+  if(offer&&programme){
+   if(diploma)routeEligibility='confirmed';
+   else if(equivalent&&['stars','stars8'].includes(confirmed.route))routeEligibility='requires-graduation';
+   else if(equivalent&&p.gsat?.registered&&p.gsat.published&&
+     (confirmed.route==='application'&&programme.kind==='university'||confirmed.route==='technical'&&programme.kind==='technical')){
+    routeEligibility='confirmed';
+    placements.set(personId,{personId,flow:'education',placement:{route:confirmed.route,programmeId:confirmed.programmeId,source:'confirmed-offer'}});
+   }
+  }
+  return {personId,secondarySchool:{graduated:diploma,credential,transcriptTermIds},educationEligibility,
+   admission:{route:confirmed?.route??null,offerId:confirmed?.offerId??null,routeEligibility},flow:placements.get(personId)?.flow??'undetermined'};
+ });
+ return {placements:[...placements.values()].sort((a,b)=>a.personId<b.personId?-1:a.personId>b.personId?1:0),eligibility};
+}

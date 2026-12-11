@@ -1,4 +1,5 @@
-import {postCareerPlacements} from '../academics/admissions.js';
+import {postCareerContinuation,postCareerPlacements} from '../academics/admissions.js';
+import {STABLE_ANONYMOUS_COHORT} from '../academics/learning.js';
 import {isDirectCareer} from './phase20-rules.js';
 import {PHASE20_RATING_KEY,validatePhase20RatingData} from './phase20-rating-data.js';
 import {projectPhase20Rating} from './phase20-rating.js';
@@ -147,10 +148,15 @@ function completeDirect(w){
    h.filter(x=>x.type==='p-career-complete'&&x.data.storyId?.startsWith('P6-')).length===4,'direct completion requires four completed P6 weeks');
  need(archive&&terminal?.classId===archive.data.classId&&registry.homeClassId===archive.data.classId&&
    w.numeric.evolution.world.classroom.studentIds.length===0,'direct completion lacks the original class archive');
- const placement=postCareerPlacements(academicState(w).entrance,archive.data.outcomes.filter(o=>o.qualification.eligible).map(o=>o.personId));
+ const academic=academicState(w),seniorSpring=academic.terms[`${academic.entrance?.cohort+3}:spring`];
+ // The enrolled academic contract is journaled at term opening. Preserve
+ // old terminal receipts on replay; new careers use the revised eligibility.
+ const continuation=seniorSpring?.anonymousPolicy===STABLE_ANONYMOUS_COHORT?
+  postCareerContinuation(academic,archive.data.outcomes):null;
+ const placement=continuation?.placements??postCareerPlacements(academic.entrance,archive.data.outcomes.filter(o=>o.qualification.eligible).map(o=>o.personId));
  const summary='已完成三年導師任期，六學期與結屆紀錄已封存；尚未計算三年總評。';
  return {version:2,careerId:w.identity.careerId,years:3,mode:THREE_YEAR,at:structuredClone(w.position),
-   ...(placement?{postCareerPlacements:placement}:{}),annualIds:reports.map(row=>row.id),rating:{status:'pending',grade:null,score:null},cohorts:[{classId:archive.data.classId,
+   ...(placement?{postCareerPlacements:placement}:{}),...(continuation?{postCareerEligibility:continuation.eligibility}:{}),annualIds:reports.map(row=>row.id),rating:{status:'pending',grade:null,score:null},cohorts:[{classId:archive.data.classId,
     qualificationRef:archive.id,qualification:cohortQualification(w,archive.data.outcomes.map(row=>row.personId),archive,null,reports.at(-1).id)}],
    reviewIds:reviews.map(row=>row.id),states:structuredClone(terminal.states),abilities:Object.fromEntries(ABILITY_NAMES.map(k=>{
     const start=w.extensions['teacher-hell/semester-reviews'].abilities[k],end=terminal.abilities[k];return [k,{start,end,delta:end-start}];

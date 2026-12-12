@@ -58,3 +58,9 @@ export function scoreGsatSitting(learner,preparation,attendance,rng){
   return [subject,gsatSubjectResult(subject,.65*mastery+.20*preparation+.15*overall,rng.uniform(-5,5))];
  }));
 }
+
+export function validGsatMark(subject,row){
+ if(!row||row.status!=='present'||!SCALE[subject]||row.rawMax!==SCALE[subject].rawMax||!inRange(row.raw,0,row.rawMax))return false;
+ const expected=rowForRaw(subject,cents(row.raw),'present');
+ return expected.raw===row.raw&&expected.grade15===row.grade15&&expected.grade60===row.grade60;
+}

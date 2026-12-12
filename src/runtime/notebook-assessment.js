@@ -44,7 +44,7 @@ export function projectPublishedAssessments(world,academic,students,selectedId=n
     subjects[name]={classAverage:average(scores),gradeAverage:available?average(scoped.map(value)):null,
      gradeClassRank:classCompare.find(row=>row.id===classId)?.rank??null,
      gradeClassCount:classCompare.length||null,bins,
-     rows:students.map(s=>({id:s.id,seat:s.seatNo,name:s.name,mark:homeroom.has(s.id)?value(homeroom.get(s.id))??null:null,rank:classRanks.get(s.id)??null}))};
+     rows:(t.completeRecords?students.filter(s=>homeroom.has(s.id)&&valid(value(homeroom.get(s.id)))):students).map(s=>({id:s.id,seat:s.seatNo,name:s.name,mark:homeroom.has(s.id)?value(homeroom.get(s.id))??null:null,rank:classRanks.get(s.id)??null}))};
    }
    const row=selectedId?ranked.get(selectedId):null;
    outcomes.push({key:t.termId+':'+sample.round,termId:t.termId,label:sample.label,date:sample.date,subjects,

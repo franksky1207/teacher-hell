@@ -49,3 +49,27 @@ export function renderAcademicIndividual(data){
  return '<section><h4>正式排名｜'+esc(recent.date)+' '+esc(recent.label)+'</h4><p>班排名 '+recent.classRank+'／'+recent.classPopulation+'・校排名（同年級） '+recent.gradeRank+'／'+recent.gradePopulation+'</p>'+
   '<div class="phase20-split">'+graph('classRank','班排名歷程','classPopulation')+graph('gradeRank','校排名歷程','gradePopulation')+'</div>'+radar+renderPublicAcademicSummary(data.publicSummary,true)+'</section>';
 }
+
+const asInteger=n=>Number.isFinite(n)?String(Math.round(n)):'—';
+export function renderClassSummary(exams,{examKey=null,students=[]}={}){
+ const selected=exams.find(e=>e.key===examKey)??exams.filter(e=>e.published).at(-1)??exams[0];
+ if(!selected)return '<h3>班級總表</h3><p>尚未公布</p>';
+ const mark=(value,kind)=>{
+  if(Number.isFinite(value))return asInteger(value);
+  if(value?.status==='absent')return '舊制：缺考';
+  if(!Number.isFinite(value?.raw))return '—';
+  return kind==='gsat'?asInteger(value.raw)+'／'+asInteger(value.rawMax)+'・'+asInteger(value.grade15)+' 級分':asInteger(value.raw)+' 分・'+asInteger(value.grade)+' 級分';
+ };
+ const names=new Set(students.map(s=>s.id));
+ return '<section aria-label="班級總表"><h3>班級總表</h3><label>考試或結算 <select data-phase20-academic="exam">'+
+  options(exams.map(e=>[e.key,e.date+'・'+e.label]),selected.key)+'</select></label>'+
+  (!selected.published?'<p>尚未公布</p>':selected.rows.length===0?'<p>'+ (selected.key==='ast'?'本班沒有分科應考紀錄。':'沒有可查閱的歷史成績。')+'</p>':
+   (selected.key==='ast'?'<p>只列實際參加分科測驗者；「—」代表該列不適用此考科。</p>':
+    '<p>各欄只顯示該生適用的正式成績；「—」不等於零分。</p>')+
+   '<div class="phase20-scroll-x" tabindex="0" aria-label="可橫向捲動的成績總表"><table class="notebook-academic-table"><thead><tr><th scope="col">座號</th><th scope="col">姓名</th>'+
+   selected.subjects.map(s=>'<th scope="col">'+esc(s)+'</th>').join('')+'</tr></thead><tbody>'+
+   selected.rows.map(r=>'<tr><td>'+esc(seatLabel(r.seatNo)||'—')+'</td><th scope="row">'+(names.has(r.id)?
+    '<button type="button" data-action="notebook-academic-student:'+esc(r.id)+'">'+esc(r.name)+'</button>':esc(r.name))+'</th>'+
+    selected.subjects.map(s=>'<td>'+esc(mark(r.marks[s],selected.key))+'</td>').join('')+'</tr>').join('')+
+   '</tbody></table></div>')+'</section>';
+}

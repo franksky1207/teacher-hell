@@ -3,6 +3,8 @@ import {readStudentSummerDestination} from './summer-admissions-view.js';
 import {careerResult} from '../src/runtime/career.js';
 import {labelParts} from './ui-label.js';
 import {seatNameMarkup} from './seat-label.js';
+import {projectClassSummary} from '../src/runtime/notebook-class-summary.js';
+import {renderClassSummary} from './phase20-academics.js';
 import {projectPublishedAssessments} from '../src/runtime/notebook-assessment.js';
 import {renderAcademicClass,renderAcademicIndividual} from './phase20-academics.js';
 import {readAssessmentWeights,admissionProgrammeLabel,earlierAdmissionLabel} from '../src/runtime/academics.js';
@@ -10,6 +12,7 @@ import {readAssessmentWeights,admissionProgrammeLabel,earlierAdmissionLabel} fro
 import {notebookRoster} from './notebook-roster.js';
 import {academicState,readGrades,readAcademicQualification,readAdmissions} from '../src/runtime/academics.js';
 import {semester,assessmentCalendar,examSchedule} from '../src/calendar/calendar.js';
+import {POST_GRADUATION_MILESTONES} from '../src/calendar/post-graduation.js';
 import {addDays} from '../src/calendar/civil.js';
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const finite=value=>typeof value==='number'&&Number.isFinite(value)?String(value):'—';
@@ -76,7 +79,7 @@ export function projectNotebookAcademics(world,studentId=null,termId=null,{playe
  }
  const finalPath=selected?careerResult(world)?.data.postCareerPlacements?.find(x=>x.personId===selected.id)??null:null;
  const summerDestination=selected?readStudentSummerDestination(summer,selected.id):null;
- return {students,classTable,finalPath,...(summerDestination?{summerDestination}:{}),...(player?{published:projectPublishedAssessments(world,academic,students,studentId),publicSummary:publicSummary()}:{}),legacyEntrance:selected?(academic.admissions??[]).filter(a=>a.personId===selected.id&&a.date<=world.position.date).map(a=>({date:a.date,node:a.node,accepted:a.accepted})):[],entrance:selected?readAdmissions(world,selected.id,academic):null,selectedId:selected?.id??null,terms,selectedTerm:term?.id??null,
+ return {students,classTable,finalPath,ast:selected&&summer?.date>=POST_GRADUATION_MILESTONES.find(node=>node.kind==='publication').date?summer.publication?.[selected.id]??null:null,...(summerDestination?{summerDestination}:{}),...(player?{classSummary:selected?null:projectClassSummary({world,academic,students,summer}),published:projectPublishedAssessments(world,academic,students,studentId),publicSummary:publicSummary()}:{}),legacyEntrance:selected?(academic.admissions??[]).filter(a=>a.personId===selected.id&&a.date<=world.position.date).map(a=>({date:a.date,node:a.node,accepted:a.accepted})):[],entrance:selected?readAdmissions(world,selected.id,academic):null,selectedId:selected?.id??null,terms,selectedTerm:term?.id??null,
   pendingPublication:!!term&&!!term.closed&&!finalReleased,
   transcript:transcript?{
    closed:!!term.closed&&finalReleased,
@@ -111,11 +114,14 @@ export function renderNotebookAcademics(data,{mode='class',examKey=null,subject=
   const entranceStatus={registered:'已報名',screened:'通過一階',reviewed:'二階已完成',regular:'正取',waitlist:'備取',rejected:'未錄取',allocated:'分發待確認',confirmed:'已確認',declined:'放棄或不列入志願',withdrawn:'已依法放棄'};
   const exam=p?.gsat;
   const recorded=exam?.registration;
-  const examSummary=recorded?'<p>學測：六科已報名。'+(exam.published?'成績已公布。':exam.examEvidenceIncomplete?'考試紀錄不完整，沒有公布成績。':'尚無已公布成績。')+'</p>'+
+  const examSummary=recorded?'<p>學測：六科已報名。'+(exam.published?'成績已公布。':exam.examEvidenceIncomplete?'舊制考試紀錄未完整，未公布成績。':'尚未公布。')+'</p>'+
    (exam.published&&exam.results?'<div class="notebook-academic-table-wrap"><table class="notebook-academic-table"><caption>正式學測成績</caption><thead><tr><th scope="col">考科</th><th scope="col">原始分數</th><th scope="col">級分</th></tr></thead><tbody>'+
     Object.entries(exam.results).map(([name,mark])=>'<tr><th scope="row">'+esc(name)+'</th><td>'+finite(mark.raw)+'／'+finite(mark.rawMax)+(mark.status==='absent'?'（缺考）':'')+'</td><td>'+finite(mark.grade15)+'</td></tr>').join('')+'</tbody></table></div>':''):
    '<p>學測表現指標（0–100）：'+(exam?.published?finite(exam.score):'尚無已公布成績')+'</p>';
-  const entrance=p?`<section aria-label="升學已知狀態"><h4>升學進度</h4><p>${esc(routeLabels[p.route]??p.route)}${p.confirmed?'・已有確認錄取；高中畢業資格另行判定':''}</p>${examSummary}${p.planningProgrammes?.length?'<p>升學探索：'+p.planningProgrammes.map(c=>esc(c.programmeLabel)).join('；')+'</p>':''}${p.special?.programmeLabel?'<p>特殊選才：'+esc(p.special.programmeLabel)+'</p>':''}${p.stars?.programmeLabel?'<p>繁星推薦：'+esc(p.stars.programmeLabel)+'</p>':''}<p>英聽：${esc(p.listening?.published?p.listening.level:'尚無已公布成績')}</p><p>模考紀錄：${p.mocks.map(m=>`${esc(m.date)} ${m.family==='gsat'?'學測':'分科'} ${finite(m.score)}`).join('、')||'無'}（不計入學期成績）</p>${p.applications.length?'<p>申請：'+p.applications.map(a=>esc(a.programmeLabel)+'・'+esc(entranceStatus[a.status]??a.status)).join('；')+'</p>':''}${p.offers.length?'<p>已公布結果：'+p.offers.map(o=>esc(o.programmeLabel)+'・'+esc(entranceStatus[o.publishedStatus])+'（'+esc(entranceStatus[o.status])+'）').join('；')+'</p>':''}${p.pending.length?'<p>待辦：'+p.pending.map(x=>esc(({'july-subject-exam':'七月分科測驗，尚未應試','august-distribution':'八月分發，結果未知','employment-counselling':'就業輔導','next-year-exam-planning':'明年度考試規劃，尚無結果','alternative-route-counselling':'其他出路輔導','subject-registration':'分科報名','verified-subject-choice':'等待學生的正式分科報名紀錄','no-eligible-subject-route':'已檢核送件，暫無合格分科管道'})[x]??x)).join('、')+'</p>':''}</section>`:'';
+  const ast=data.ast?.published?'<h4>分科測驗</h4><ul>'+Object.entries(data.ast.subjects).map(([name,mark])=>
+   '<li>'+esc(name)+'：'+(mark.status==='absent'?'舊制：缺考':finite(Math.round(mark.raw))+' 分・'+finite(mark.grade)+' 級分')+'</li>').join('')+'</ul>':
+   (p?.subject?.registered===true?'<p>分科測驗：尚未公布</p>':'');
+  const entrance=p?`<section aria-label="升學已知狀態"><h4>升學進度</h4><p>${esc(routeLabels[p.route]??p.route)}${p.confirmed?'・已有確認錄取；高中畢業資格另行判定':''}</p>${examSummary}${ast}${p.planningProgrammes?.length?'<p>升學探索：'+p.planningProgrammes.map(c=>esc(c.programmeLabel)).join('；')+'</p>':''}${p.special?.programmeLabel?'<p>特殊選才：'+esc(p.special.programmeLabel)+'</p>':''}${p.stars?.programmeLabel?'<p>繁星推薦：'+esc(p.stars.programmeLabel)+'</p>':''}<p>英聽：${esc(p.listening?.published?p.listening.level:'尚無已公布成績')}</p><p>模考紀錄：${p.mocks.map(m=>`${esc(m.date)} ${m.family==='gsat'?'學測':'分科'} ${finite(m.score)}`).join('、')||'無'}（不計入學期成績）</p>${p.applications.length?'<p>申請：'+p.applications.map(a=>esc(a.programmeLabel)+'・'+esc(entranceStatus[a.status]??a.status)).join('；')+'</p>':''}${p.offers.length?'<p>已公布結果：'+p.offers.map(o=>esc(o.programmeLabel)+'・'+esc(entranceStatus[o.publishedStatus])+'（'+esc(entranceStatus[o.status])+'）').join('；')+'</p>':''}${p.pending.length?'<p>待辦：'+p.pending.map(x=>esc(({'july-subject-exam':'七月分科測驗，尚未應試','august-distribution':'八月分發，結果未知','employment-counselling':'就業輔導','next-year-exam-planning':'明年度考試規劃，尚無結果','alternative-route-counselling':'其他出路輔導','subject-registration':'分科報名','verified-subject-choice':'等待學生的正式分科報名紀錄','no-eligible-subject-route':'已檢核送件，暫無合格分科管道'})[x]??x)).join('、')+'</p>':''}</section>`:'';
   const finalPath=data.finalPath,summer=data.summerDestination;
   const summerText=summer?.status==='employment'?'畢業後直接就業':summer?.status==='not-enrolled'?'就業流向（未取得合法升學結果）':summer?
    (summer.programmeDisplayLabel??fictionalProgrammeLabel(summer.programmeBinding)??admissionProgrammeLabel(summer.programmeId))+
@@ -128,14 +134,14 @@ export function renderNotebookAcademics(data,{mode='class',examKey=null,subject=
   const rounds=examColumns.map(e=>t?.assessments.find(a=>a.round===e.round)?.marks??null);
   const regular=t?.assessments.find(a=>a.round===0)?.marks??null;
   const courses=t?.closed?t.courses:t?.planned??[];
-  const rows=courses.map(c=>`<tr><th scope="row">${esc(c.subject)}</th><td>${finite(regular?.[c.subject])}</td>${rounds.map(r=>`<td>${finite(r?.[c.subject])}</td>`).join('')}<td>${t?.closed?finite(c.mark):'—'}</td><td>${t?.closed?(c.creditPending?'待修習完成':finite(c.earned)):'—'}／${finite(c.credits)}</td></tr>`).join('');
+  const rows=courses.map(c=>`<tr><th scope="row">${esc(c.subject)}</th><td>${finite(regular?.[c.subject])}</td>${rounds.map(r=>`<td>${r?finite(r[c.subject]):'尚未公布'}</td>`).join('')}<td>${t?.closed?finite(c.mark):'尚未公布'}</td><td>${t?.closed?(c.creditPending?'待修習完成':finite(c.earned)):'—'}／${finite(c.credits)}</td></tr>`).join('');
   content=`<h3>${seatNameMarkup(student?.seatNo,student?.name??'學生')}</h3>${data.pendingPublication?'<p class="notebook-hint">本期成績已計算，尚未完成正式公布。</p>':''}${credit}${data.pendingRemedies?.length?'<p>學業後續：'+data.pendingRemedies.map(r=>esc(r.subject)+'・'+esc(({retake:'重修',makeup:'補考',supplement:'補修'})[r.kind]??r.kind)+' '+finite(r.studiedPeriods)+'／'+finite(r.requiredPeriods)+' 節').join('、')+'</p>':''}${entrance}${panel}${data.legacyEntrance?.length?'<section aria-label="原保存升學階段"><h4>原保存政策的升學階段紀錄</h4>'+data.legacyEntrance.map(a=>'<p>'+esc(a.date)+'・'+esc(({gsat:'學測',stars:'繁星',application:'申請',subject:'分科',other:'其他出路'})[a.node]??'其他階段')+'：原階段判定'+(a.accepted?'達成':'未達成')+'</p>').join('')+'<p>不推定新制錄取或確認。</p></section>':''}<div class="notebook-academic-terms" aria-label="選擇學期">${termButtons}</div>${t?`<p>${t.weights===null?'評量政策待正式校務接續':'正式權重：'+(t.weights??[40,20,20,20]).map(n=>n+'％').join('／')+'（平時／正式考試依序）'}</p><p class="notebook-hint">${t.closed?(t.studyComplete===false?'學期成績已確認；學分仍待實際修習完成及資格審查。':'正式學期成績與已取得學分'):'本學期尚未結算，未提供最終成績或學分判定。'}</p><div class="notebook-academic-table-wrap"><table class="notebook-academic-table"><thead><tr><th>科目</th><th>平時</th>${examColumns.map(e=>`<th>${esc(e.label)}</th>`).join('')}<th>學期</th><th>學分</th></tr></thead><tbody>${rows||'<tr><td colspan="${examColumns.length+4}">尚無已建立課程</td></tr>'}</tbody></table></div>`:'<p>目前尚無正式學期成績紀錄。</p>'}`;
  }
  if(data.published){
   const choose=(key,label)=>'<button type="button" data-action="notebook-academic-mode:'+key+'" aria-pressed="'+(key===mode)+'">'+label+'</button>';
   return '<section class="notebook-academics phase20-academic" aria-label="學業成績與學分"><div class="roster-controls">'+
-   choose('class','班級成績')+choose('individual','個人成績')+'</div>'+
-   (mode==='class'?renderAcademicClass(data,{examKey,subject}):
+   choose('summary','班級總表')+choose('class','班級成績')+choose('individual','個人成績')+'</div>'+
+   (mode==='summary'?renderClassSummary(data.classSummary??[],{examKey,students:data.students}):mode==='class'?renderAcademicClass(data,{examKey,subject}):
     '<div class="notebook-academic-layout"><div class="notebook-academic-list" aria-label="導師班學生名單">'+roster+
     '</div><div class="notebook-academic-details">'+content+(data.selectedId?renderAcademicIndividual(data):'')+'</div></div>')+'</section>';
  }

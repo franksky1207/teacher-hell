@@ -111,7 +111,7 @@ export function officialSummerOfValidatedWorld(world,anchor){
  const seed=hash(JSON.stringify([anchor.careerId,anchor.completionId]));
  const authority=officialSummerAuthority(anchor,intake.candidates,seats,{unresolved:intake.unresolved,campusPolicy:intake.campusPolicy,
   finalApplicants:intake.finalApplicants,seed,campusPreferenceSeed:intake.campusPreferenceSeed,ordinaryFinalPolicy:intake.ordinaryFinalPolicy,campusTierFitPolicy:intake.campusTierFitPolicy,campusCompetitionPolicy:intake.campusCompetitionPolicy});
- const policy=summerAdmissionsPolicy({frozenAcademic:{...anchor,seed,candidates:intake.candidates},authority,vacancyRound:true,finalRound:{unresolved:intake.unresolved,oneSeat:!intake.campusPolicy,campusPolicy:intake.campusPolicy,applicants:intake.finalApplicants,campusPreferenceSeed:intake.campusPreferenceSeed,ordinaryFinalPolicy:intake.ordinaryFinalPolicy,campusTierFitPolicy:intake.campusTierFitPolicy,campusCompetitionPolicy:intake.campusCompetitionPolicy},
+ const policy=summerAdmissionsPolicy({frozenAcademic:{...anchor,seed,candidates:intake.candidates},authority,vacancyRound:true,completeRecords:intake.completeRecords,finalRound:{unresolved:intake.unresolved,oneSeat:!intake.campusPolicy,campusPolicy:intake.campusPolicy,applicants:intake.finalApplicants,campusPreferenceSeed:intake.campusPreferenceSeed,ordinaryFinalPolicy:intake.ordinaryFinalPolicy,campusTierFitPolicy:intake.campusTierFitPolicy,campusCompetitionPolicy:intake.campusCompetitionPolicy},
   seasonComplete:s=>verifiedSummerSeasonComplete(s,intake.candidates,intake.unresolved)});
  return {policy,authority,...intake};
 }

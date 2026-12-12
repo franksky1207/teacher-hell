@@ -1,3 +1,4 @@
+import {COMPLETE_RECORDS_KEY} from '../academics/complete-records.js';
 import {INITIAL_ACADEMIC_KEY} from '../academics/learning.js';
 import {RESCUE_CARD_KEY} from './rescue-card-state.js';
 import {pendingPhase20Avg} from './phase20-avg-state.js';
@@ -44,6 +45,7 @@ export function validateRetryCheckpoint(w){
 }
 export function validateRetryPair(checkpoint,world){
  validateRetryCheckpoint(checkpoint);
+ need(checkpoint.extensions[COMPLETE_RECORDS_KEY]===world.extensions[COMPLETE_RECORDS_KEY],'Opening and current world disagree on exam completeness policy');
  need(checkpoint.extensions[INITIAL_ACADEMIC_KEY]===world.extensions[INITIAL_ACADEMIC_KEY],'Opening and current world disagree on initial academic level');
  if(!semesterRetry(world)){
   need(checkpoint.position.openingId===world.position.openingId&&checkpoint.position.schoolYearId===world.position.schoolYearId,'Opening belongs to another year');return;

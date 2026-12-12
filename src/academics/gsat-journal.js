@@ -1,6 +1,7 @@
 /** Evidence and publication for the six-registered-subject 22-B contract.
  * These functions consume authoritative academic inputs, never a UI command. */
-import {GSAT_SUBJECTS,GSAT_CALIBRATED_V1,scoreGsatSitting} from './gsat-score.js';
+import {completeSubjects} from './complete-records.js';
+import {GSAT_SUBJECTS,GSAT_CALIBRATED_V1,scoreGsatSitting,validGsatMark} from './gsat-score.js';
 import {createRandom} from '../numeric/random.js';
 import {need} from './rules.js';
 
@@ -16,7 +17,9 @@ const keyed=(seed,personId)=>{
  for(let i=0;i<key.length;i++)n=Math.imul(n^key.charCodeAt(i),16777619)>>>0;
  return createRandom(n);
 };
-export function compileGsatRecord(gsat,learner,preparation,{days,attendance,personId,seed,date}){
+export const completeGsatResults=marks=>completeSubjects(marks,GSAT_SUBJECTS,(mark,subject)=>validGsatMark(subject,mark));
+
+export function compileGsatRecord(gsat,learner,preparation,{days,attendance,personId,seed,date,complete=false}){
  need(gsat?.registered&&gsat.registration?.date<date&&!gsat.examDate,'valid prior GSAT registration required');
  need(days?.length===3&&days.at(-1).date===date&&days.every((d,i)=>order(d.sourceOrder)&&
   (i===0||d.date>days[i-1].date&&d.sourceOrder>days[i-1].sourceOrder)),'GSAT requires all three actual exam day receipts');
@@ -29,6 +32,7 @@ export function compileGsatRecord(gsat,learner,preparation,{days,attendance,pers
  'GSAT attendance differs from the exam schedule or duplicates a subject');
  // Unknown is not zero and not participation. Report the missing evidence
  // instead of assigning marks from another student's day or inventing absence.
+ if(complete)need(facts.size===6&&rows.every(row=>row.status==='present'),'incomplete scheduled GSAT sitting');
  if(facts.size!==6)return null;
  const status=Object.fromEntries(GSAT_SUBJECTS.map(subject=>[subject,facts.get(subject).status]));
  return {examDate:date,examDates:days.map(day=>day.date),sittings:structuredClone(rows),

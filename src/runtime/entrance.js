@@ -1,3 +1,4 @@
+import {COMPLETE_RECORDS_KEY} from '../academics/complete-records.js';
 import {EIGHT_CAMPUS_POLICY} from '../academics/campus-competition.js';
 import {ORDINARY_FINAL_POLICY} from '../academics/ordinary-campus-entry.js';
 import {CAMPUS_PREFERENCE_POLICY,CAMPUS_TIER_FIT_POLICY} from '../academics/campus-preferences.js';
@@ -62,7 +63,7 @@ export function entranceInput(w,op,s,{historicalInit=false,useFictionalCatalogue
  const people=[...new Set([...roster.people.map(p=>p.id).filter(id=>s.students[id]),...graduates])].sort();
  const continuousIds=people.filter(id=>{if(graduates.includes(id))return s.entrance.students[id]?.continuous===true;const entries=registry.enrollments.filter(e=>e.personId===id&&knownEnrollments.has(e.id)).sort((a,b)=>a.from.localeCompare(b.from));return entries[0]?.from<=semester(`${cohort}:autumn`).start&&entries.every(e=>registry.classes[e.classId].cohortStart===cohort)&&entries.every((e,n)=>!e.until||e.until>=date||e.status==='change-class'&&entries[n+1]?.from<=e.until);});
  if(op.node==='init'){
-  return {...input,cohort,people,continuousIds,...(policy===GENERAL_ENTRANCE_POLICY&&isIntegratedDirectCareer(w)?{gsatPolicy:GSAT_JOURNAL_POLICY,...(historicalInit?{}:{studentFlowPolicy:STUDENT_FLOW_POLICY}),...(useFictionalCatalogue?{fictionalProgrammePolicy:FICTIONAL_PROGRAMME_POLICY,...(useNamedCampus?{campusAdmissionPolicy:CAMPUS_ADMISSION_POLICY,...(useIndividualCampusPreferences?{campusPreferencePolicy:CAMPUS_PREFERENCE_POLICY,...(useOrdinaryFinal?{ordinaryFinalPolicy:ORDINARY_FINAL_POLICY}:{}),...(useCampusTierFit?{campusTierFitPolicy:CAMPUS_TIER_FIT_POLICY,...(useEightCampus?{campusCompetitionPolicy:EIGHT_CAMPUS_POLICY}:{})}:{})}:{})}:{})}:{})}:{}),seed:`${w.identity.careerId}:${cohort}:${ADMISSIONS_POLICY}`};
+  return {...input,cohort,people,continuousIds,...(policy===GENERAL_ENTRANCE_POLICY&&isIntegratedDirectCareer(w)?{gsatPolicy:GSAT_JOURNAL_POLICY,...(w.extensions[COMPLETE_RECORDS_KEY]?{completeRecords:w.extensions[COMPLETE_RECORDS_KEY]}:{}),...(historicalInit?{}:{studentFlowPolicy:STUDENT_FLOW_POLICY}),...(useFictionalCatalogue?{fictionalProgrammePolicy:FICTIONAL_PROGRAMME_POLICY,...(useNamedCampus?{campusAdmissionPolicy:CAMPUS_ADMISSION_POLICY,...(useIndividualCampusPreferences?{campusPreferencePolicy:CAMPUS_PREFERENCE_POLICY,...(useOrdinaryFinal?{ordinaryFinalPolicy:ORDINARY_FINAL_POLICY}:{}),...(useCampusTierFit?{campusTierFitPolicy:CAMPUS_TIER_FIT_POLICY,...(useEightCampus?{campusCompetitionPolicy:EIGHT_CAMPUS_POLICY}:{})}:{})}:{})}:{})}:{})}:{}),seed:`${w.identity.careerId}:${cohort}:${ADMISSIONS_POLICY}`};
  }
  need(s.entrance,'admissions not initialized');
  if(['guidance','withdraw','decision','eligibility'].includes(op.node)){

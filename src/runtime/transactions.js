@@ -1,3 +1,4 @@
+import {COMPLETE_RECORDS,COMPLETE_RECORDS_KEY} from '../academics/complete-records.js';
 import {INITIAL_ACADEMIC_LEVEL,INITIAL_ACADEMIC_KEY} from '../academics/learning.js';
 import {phase21dNarrationStep} from './phase21d-narration.js';
 import {BALANCE_21D,BALANCE_21D_KEY,hasBalance21D,openingStates21D} from '../player/phase21d-balance.js';
@@ -933,7 +934,7 @@ export function startThreeYearSchoolCareer(foundation,{taipeiDate,difficulty,sub
  if(isDirectCareer(foundation)&&integrated&&!legacyBalance)foundation={...foundation,extensions:{...foundation.extensions,[BALANCE_21D_KEY]:BALANCE_21D}};
  const world=isDirectCareer(foundation)&&!integrated?startReviewedSchoolCareer(foundation,options):startFailureSchoolCareer(foundation,options);
  if(!isIntegratedDirectCareer(world))return world;
- if(!legacyBalance)world.extensions[INITIAL_ACADEMIC_KEY]=INITIAL_ACADEMIC_LEVEL;
+ if(!legacyBalance){world.extensions[INITIAL_ACADEMIC_KEY]=INITIAL_ACADEMIC_LEVEL;world.extensions[COMPLETE_RECORDS_KEY]=COMPLETE_RECORDS;}
  world.extensions[RESCUE_CARD_KEY]=openingRescueCards();
  return restoreWorldState(world);
 }

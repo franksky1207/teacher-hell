@@ -184,7 +184,7 @@ let yearResultPage=0;
 let notebookTab='teacher',notebookPersonId=null,notebookPersonCategory='student',notebookPersonSearch='';
 let rosterMode='list',relationMetric='5-1',relationSort=false,rosterObserver=null;
 let rosterJobs=[],rosterActive=0;
-let academicMode='class',academicExam=null,academicSubject='加權平均';
+let academicMode='summary',academicExam=null,academicSubject='加權平均';
 const freshJournal=()=>({mode:'time',date:'',termFilter:'',person:'',search:'',page:1,month:null});
 const notebookScroll=new Map();
 let returnDeskFocus=null;
@@ -502,7 +502,7 @@ let teacherMetric=ABILITY_NAMES[0],teacherRange='semester';
 function resetNotebook(){
  notebookTab='teacher';notebookScroll.clear();teacherMetric=ABILITY_NAMES[0];teacherRange='semester';
  notebookPersonId=null;notebookPersonCategory='student';notebookPersonSearch='';rosterMode='list';relationMetric='5-1';relationSort=false;
- academicMode='class';academicExam=null;academicSubject='加權平均';notebookAcademicStudent=null;notebookAcademicTerm=null;
+ academicMode='summary';academicExam=null;academicSubject='加權平均';notebookAcademicStudent=null;notebookAcademicTerm=null;
  journalOptions=freshJournal();careerOptions={mode:'timeline',stageIndex:null,albumId:null};
 }
 function optionalDeskAllowed(){
@@ -912,7 +912,7 @@ if(['notebook-career-mode','notebook-career-stage','notebook-album-person','note
   notebookPersonSearch='';
   notebookPersonId=arg;
  }
- if(cmd==='notebook-academic-mode'&&['class','individual'].includes(arg))academicMode=arg;
+ if(cmd==='notebook-academic-mode'&&['summary','class','individual'].includes(arg))academicMode=arg;
  if(cmd==='notebook-academic-exam'){academicExam=arg;academicSubject='加權平均';}
  if(cmd==='notebook-academic-subject')academicSubject=arg;
  if(cmd==='notebook-academic-student'||cmd==='notebook-academic-term'){

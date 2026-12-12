@@ -1,3 +1,4 @@
+import {COMPLETE_RECORDS,validMark} from '../academics/complete-records.js';
 import {EIGHT_CAMPUS_POLICY} from '../academics/campus-competition.js';
 import {ORDINARY_FINAL_POLICY,ordinaryFinalStudents,ordinaryChoiceRows,ordinaryBlockedChoices,ordinaryFinalAllocation} from '../academics/ordinary-campus-entry.js';
 import {CAMPUS_PREFERENCE_POLICY,CAMPUS_TIER_FIT_POLICY} from '../academics/campus-preferences.js';
@@ -9,7 +10,7 @@ import {fictionalProgrammeCompatible} from '../academics/fictional-programmes.js
  * verified institutional records. A caller-supplied submission or mark is not
  * authority; the public game must not instantiate this with fabricated data. */
 import {POST_GRADUATION_CALENDAR,POST_GRADUATION_MILESTONES,AUGUST_RESULT_DAY,inAugustPreferenceWindow,VACANCY_MILESTONES,inVacancyPreferenceWindow,FINAL_SCORE_MILESTONES,FINAL_SCORE_ONE_SEAT_MILESTONES,ORDINARY_FINAL_MILESTONES} from '../calendar/post-graduation.js';
-import {AST_SUBJECTS,scoreAstSitting} from '../academics/ast-score.js';
+import {AST_SUBJECTS,scoreAstSitting,astGrade60} from '../academics/ast-score.js';
 import {DISTRIBUTION_PROGRAMMES} from '../academics/distribution-programmes.generated.js';
 import {finalScoreProjection,canRecordNoAdmission,finalScoreOneSeat} from './final-score-round.js';
 import {distributionCandidateScore} from '../academics/distribution-score.js';
@@ -46,7 +47,7 @@ function uniqueReceipt(receipts,id){
 /** Provider inputs have to come from verified school/test-centre/distribution
  * records for this career. The provider is captured by code and not serialized.
  * The admission receipt stores its references and the resulting marks/results. */
-export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=()=>false,vacancyRound=false,finalRound=null}){
+export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=()=>false,vacancyRound=false,finalRound=null,completeRecords=null}){
  const snapshot=copy(frozenAcademic);
  need(nonempty(snapshot?.careerId)&&nonempty(snapshot.completionId)&&validSeed(snapshot.seed)&&typeof authority==='function','verified frozen academic inputs required');
  const candidates=keyedRows(snapshot.candidates,'personId'),unresolved=copy(finalRound?.unresolved??[]);
@@ -85,7 +86,7 @@ export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=
   const marks=[];
   for(const row of [...proof.rows].sort((a,b)=>compare(key([a.personId,a.subject]),key([b.personId,b.subject])))){
    const k=key([row.personId,row.subject]),p=expected.get(k);
-   need(p&&['present','absent'].includes(row.status)&&row.registrationReceiptId===p.registration.receiptId,'unregistered subject or conflicting sitting evidence');
+   need(p&&(completeRecords===COMPLETE_RECORDS?row.status==='present':['present','absent'].includes(row.status))&&row.registrationReceiptId===p.registration.receiptId,'unregistered subject or conflicting sitting evidence');
    uniqueReceipt(state.evidenceIds,row.id);
    expected.delete(k);
    const {subject,status}=row;
@@ -101,6 +102,13 @@ export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=
  function publishExam(state,node,proof){
   const expected=[...candidates.values()].reduce((n,p)=>n+p.registration.subjects.length,0);
   need(state.sealed.length===expected,'cannot publish without both official exam days');
+  if(completeRecords===COMPLETE_RECORDS){
+   const marks=new Map(state.sealed.map(m=>[key([m.personId,m.subject]),m.result]));
+   need(marks.size===expected&&[...candidates.values()].every(p=>p.registration.subjects.every(subject=>{
+    const mark=marks.get(key([p.personId,subject]));
+    return mark?.status==='present'&&validMark(mark.raw)&&Number.isInteger(mark.grade)&&validMark(mark.grade,60)&&mark.grade===astGrade60(subject,mark.raw);
+   })),'cannot publish incomplete official AST marks');
+  }
   const published=Object.fromEntries([...candidates.keys()].sort(compare).map(personId=>[personId,{
    date:node.date,receiptRef:proof.id,published:true,subjects:Object.fromEntries(state.sealed.filter(m=>m.personId===personId).map(m=>[m.subject,m.result])),
   }]));
@@ -363,7 +371,7 @@ export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=
    return {id:'distribution-confirmation',kind:'confirmation',date:row.date};
  }
  return {
-  id:campus?POST_GRADUATION_CALENDAR+':'+CAMPUS_ADMISSION_POLICY+(finalRound.campusPreferenceSeed?':'+CAMPUS_PREFERENCE_POLICY:'')+(ordinary?':'+ORDINARY_FINAL_POLICY:'')+(campusCompetitionPolicy?':'+EIGHT_CAMPUS_POLICY:(finalRound.campusTierFitPolicy===CAMPUS_TIER_FIT_POLICY?':'+CAMPUS_TIER_FIT_POLICY:'')):POST_GRADUATION_CALENDAR,
+  id:(campus?POST_GRADUATION_CALENDAR+':'+CAMPUS_ADMISSION_POLICY+(finalRound.campusPreferenceSeed?':'+CAMPUS_PREFERENCE_POLICY:'')+(ordinary?':'+ORDINARY_FINAL_POLICY:'')+(campusCompetitionPolicy?':'+EIGHT_CAMPUS_POLICY:(finalRound.campusTierFitPolicy===CAMPUS_TIER_FIT_POLICY?':'+CAMPUS_TIER_FIT_POLICY:'')):POST_GRADUATION_CALENDAR)+(completeRecords===COMPLETE_RECORDS?':'+COMPLETE_RECORDS:''),
   initial(anchor){
    need(anchor.careerId===snapshot.careerId&&anchor.completionId===snapshot.completionId,'frozen academic roster belongs to another career');
    return {index:0,evidenceIds:[...used],sealed:[],publication:null,preferences:null,outcomes:null,allocationRef:null,confirmation:null};

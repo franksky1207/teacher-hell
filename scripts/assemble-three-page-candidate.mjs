@@ -55,6 +55,12 @@ try{
 }catch(e){document.documentElement.dataset.releaseError='true';const target=document.getElementById('app')??document.body;target.textContent='候選版本驗證未通過：'+e.message;}
 `;
 }
+// Engineering smoke fixtures and asset documentation stay in the local build only.
+const localOnly=new Set(['health.html','health.css','health.js','assets/README.md']);
+export function skipWebCopy(path){
+ return localOnly.has(path)||['index.html','studio.html','game.js','studio.js','progress-worker.js'].includes(path);
+}
+
 export async function assembleThreePageCandidate(dataDir,output){
  const a=workPath(dataDir), b=workPath(output);
  need(!(await lstat(b).then(()=>true,e=>{if(e.code==='ENOENT')return false;throw e;})),'destination already exists');
@@ -67,7 +73,7 @@ export async function assembleThreePageCandidate(dataDir,output){
  need(p.manifest.stories.length===618&&p.manifest.stories.every(r=>expected.get(r.id)?.sha256===r.sha256),'P release differs from canonical P source');
  const preview=join(b,'preview'),stories=join(b,'stories'),studio=join(b,'studio');
  await hardlinkTree(join(root,'src'),join(preview,'src'));
- await hardlinkTree(join(root,'web'),join(preview,'web'),r=>['index.html','studio.html','game.js','studio.js','progress-worker.js'].includes(r));
+ await hardlinkTree(join(root,'web'),join(preview,'web'),skipWebCopy);
  await hardlinkTree(join(root,'story-reader'),stories,r=>r==='index.html'||r==='reader-core.js');
  await hardlinkTree(join(a,'tg-reader'),join(stories,'data'));
  await writeV1PData(p,join(stories,'p-data'));

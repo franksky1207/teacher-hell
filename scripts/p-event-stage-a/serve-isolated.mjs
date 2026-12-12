@@ -1,4 +1,5 @@
 /** Loopback-only QA overlay. Reuses pinned Pages assets through read-only Git; never copies or deploys them. */
+import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
@@ -40,7 +41,20 @@ createServer(async(req,res)=>{
       bytes=published.toString('utf8').includes('export const BACKGROUND_PREVIEW_STATES')?published:
         Buffer.concat([published,Buffer.from('\nexport const BACKGROUND_PREVIEW_STATES=Object.freeze({});\n')]);
     }
-    else if(p.startsWith('preview/web/assets/')||p==='preview/web/portrait-calibration.json'||p==='preview/preview-release.json'||p==='preview/manifest.json')
+    // Older synthetic fixtures may predate the seal. Resolve it only for release requests.
+    else if(p==='three-page-release.json'||/^preview\/manifest-[a-f0-9]{16}\.json$/.test(p)){
+      const sealBytes=await git('three-page-release.json');
+      const seal=JSON.parse(sealBytes);
+      if(!/^[a-f0-9]{64}$/.test(seal.releaseId)||seal.moduleManifest!=='preview/manifest-'+seal.releaseId.slice(0,16)+'.json')
+        throw new Error('Invalid sealed module path');
+      if(p==='three-page-release.json')bytes=sealBytes;
+      else {
+        if(p!==seal.moduleManifest)throw new Error('Unpinned module manifest');
+        bytes=await git(p);
+        if(createHash('sha256').update(bytes).digest('hex')!==seal.moduleManifestSHA256)throw new Error('Module digest mismatch');
+      }
+    }
+    else if(p.startsWith('preview/web/assets/')||p==='preview/web/portrait-calibration.json'||p==='preview/preview-release.json')
       bytes=await git(p);
     else if(/^preview\/(?:web|src|data)\/.*\.(?:js|css|json)$/.test(p))bytes=await local(p.slice('preview/'.length));
     else if(p==='stories/p-story-library.js')bytes=await local('web/p-story-library.js');

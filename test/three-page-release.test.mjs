@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {assembleSourceContract,verifyThreePageReferences} from '../scripts/three-page-release.mjs';
-import {candidatePageEntry} from '../scripts/assemble-three-page-candidate.mjs';
+import {candidatePageEntry,skipWebCopy} from '../scripts/assemble-three-page-candidate.mjs';
 const commit='a'.repeat(40), h='b'.repeat(64);
 const rows=[];const pad=(n,l=3)=>String(n).padStart(l,'0');
 for(const [kind,n] of Object.entries({P1:243,P2:63,P3:87,P4:111,P5:102,P6:12}))
@@ -52,4 +52,9 @@ test('rollout inventory rejects protected files, partial inventories, deletion a
  assert.throws(()=>inspectThreePageOverlay({...x,after:{...inv(good),truncated:true}}),/incomplete/);
  assert.throws(()=>inspectThreePageOverlay({...x,replace:[...x.replace,'preview-p/index.html'],after:inv([row('preview-p/index.html','c'.repeat(40)),...good.slice(1)])}),/protected/);
  assert.throws(()=>inspectThreePageOverlay({...x,after:inv([...good,row('stories/old/path.json')])}),/outside immutable/);
+});
+
+test('Pages skips engineering pages and asset notes without excluding school artwork',()=>{
+ for(const path of ['health.html','health.js','health.css','assets/README.md'])assert.equal(skipWebCopy(path),true,path);
+ for(const path of ['assets/backgrounds/desktop/school-health-room-shared.webp','player-resource-sw.js','story-performance-demo.js'])assert.equal(skipWebCopy(path),false,path);
 });

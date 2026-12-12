@@ -405,7 +405,7 @@ function setTab(id){
  if(id==='special'){showUi4Preview();return;}
  if(id==='music'){showMusicPreview();return;}
  screen='art';set('<main class="screen studio-art"><h1>美術素材庫</h1>'+renderArtPreview()+'</main>');
- mountArtPreview(stage.querySelector('.art-preview'),{allowOcclusionDemo:false});
+ mountArtPreview(stage.querySelector('.art-preview'));
 }
 let lastMode='formal';
 function openAvgMode(mode){

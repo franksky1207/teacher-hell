@@ -71,3 +71,12 @@ body.studio{--studio-chrome:calc(3.2rem + env(safe-area-inset-top));background:#
 .system-preview .phase20-rating {max-width:36rem;margin:0 auto;padding:1rem;background:#f2e8d2;color:#253042;border-radius:8px;}
 .system-preview .phase20-rating dl {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem .65rem;}
 .system-preview .phase20-rating dd {margin:0;text-align:right;}
+
+/* The demo silhouettes and textbox must cover the actual picture, not the
+   letterbox left by an independent width and height cap on short screens. */
+.studio-art .background-frame--desktop{width:min(100%,calc(62dvh * 16 / 9),calc(690px * 16 / 9))}
+.studio-art .background-image-wrap:fullscreen .background-frame--desktop{width:min(calc(100vw - 2rem),calc(94vh * 16 / 9));max-width:none}
+.studio-art .background-image-wrap:fullscreen .background-frame--mobile{height:min(94vh,calc((100vw - 2rem) * 16 / 9));max-width:none}
+@media(max-width:650px){
+ .studio-art .background-frame--desktop{width:min(100%,calc(56dvh * 16 / 9))}
+}

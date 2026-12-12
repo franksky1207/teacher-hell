@@ -48,5 +48,6 @@ export function readFormalEndingSequence(world){
  const archive=archives[0];
  const registry=world.numeric.evolution.world.registry,seats=seatNumbers(registry,archive.data.classId);
  const students=endingStudents(registry,archive.data.classId,archive.at.date).map(row=>({...row,seat:seats.get(row.id)??null}));
- return {completionId:completion.id,archiveId:archive.id,teacherEnd:END,students,pages:endingSequenceForStudents(students)};
+ return {completionId:completion.id,archiveId:archive.id,teacherEnd:END,students,
+  graduatingIds:archive.data.outcomes.map(o=>o.personId),pages:endingSequenceForStudents(students)};
 }

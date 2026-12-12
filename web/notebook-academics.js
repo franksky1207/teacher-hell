@@ -1,17 +1,15 @@
-import {fictionalProgrammeLabel} from '../src/runtime/academics.js';
-import {readStudentSummerDestination} from './summer-admissions-view.js';
+import {careerDestinationLabel,currentCareerPending,readPublishedSubjectResult,readStudentCareerDestination} from './summer-admissions-view.js';
 import {careerResult} from '../src/runtime/career.js';
 import {labelParts} from './ui-label.js';
 import {seatNameMarkup} from './seat-label.js';
 import {projectClassAdmissions,projectClassSummary} from '../src/runtime/notebook-class-summary.js';
 import {projectPublishedAssessments} from '../src/runtime/notebook-assessment.js';
 import {renderAcademicIndividual} from './phase20-academics.js';
-import {readAssessmentWeights,admissionProgrammeLabel,earlierAdmissionLabel} from '../src/runtime/academics.js';
+import {readAssessmentWeights} from '../src/runtime/academics.js';
 /** Phase 14-D: display-only projection of official homeroom transcripts and qualification. */
 import {notebookRoster} from './notebook-roster.js';
 import {academicState,readGrades,readAcademicQualification,readAdmissions} from '../src/runtime/academics.js';
 import {semester,assessmentCalendar,examSchedule} from '../src/calendar/calendar.js';
-import {POST_GRADUATION_MILESTONES} from '../src/calendar/post-graduation.js';
 import {addDays} from '../src/calendar/civil.js';
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const finite=value=>typeof value==='number'&&Number.isFinite(value)?String(value):'—';
@@ -29,12 +27,13 @@ export function isSemesterResultPublished(termId,viewDate,grade=1,version){
  return viewDate>=addDays(assessmentCalendar(termId,grade,version).ordinaryAssessmentDates.at(-1),1);
 }
 export function projectNotebookAcademics(world,studentId=null,termId=null,{player=false,summer=null,summary=false}={}){
- const roster=notebookRoster(world),academic=academicState(world);
+ const roster=notebookRoster(world),academic=academicState(world),completion=careerResult(world)?.data;
+ const destinationFor=(state,id)=>readStudentCareerDestination(completion,state,id);
  const students=(roster?.students??[]).map(({id,name,seatNo})=>({id,name,seatNo:seatNo??null})).sort((a,b)=>(a.seatNo??Infinity)-(b.seatNo??Infinity));
  if(summary){
   const exams=projectClassSummary({world,academic,students,summer});
   const studentsWithHistory=[...new Map([...students,...exams.flatMap(exam=>exam.rows.map(({id,name,seatNo})=>({id,name,seatNo})))].map(s=>[s.id,s])).values()];
-  return {exams,students:studentsWithHistory,admissions:projectClassAdmissions({academic,students,now:world.position.date,summer,readSummerDestination:readStudentSummerDestination})};
+  return {exams,students:studentsWithHistory,admissions:projectClassAdmissions({academic,students,now:world.position.date,summer,readSummerDestination:destinationFor})};
  }
  const registry=world.numeric.evolution.world.registry;
  if(studentId&&!students.some(s=>s.id===studentId)&&registry?.profiles?.[studentId]&&
@@ -80,9 +79,9 @@ export function projectNotebookAcademics(world,studentId=null,termId=null,{playe
   graduation:final?students.map(s=>({name:s.name,
    status:StudentStatuses.get(s.id)?.status??null,reasons:StudentStatuses.get(s.id)?.reasons??[]})):null};
  }
- const finalPath=selected?careerResult(world)?.data.postCareerPlacements?.find(x=>x.personId===selected.id)??null:null;
- const summerDestination=selected?readStudentSummerDestination(summer,selected.id):null;
- return {students,finalPath,ast:selected&&summer?.date>=POST_GRADUATION_MILESTONES.find(node=>node.kind==='publication').date?summer.publication?.[selected.id]??null:null,...(summerDestination?{summerDestination}:{}),...(player?{published:projectPublishedAssessments(world,academic,students,studentId),publicSummary:publicSummary()}:{}),legacyEntrance:selected?(academic.admissions??[]).filter(a=>a.personId===selected.id&&a.date<=world.position.date).map(a=>({date:a.date,node:a.node,accepted:a.accepted})):[],entrance:selected?readAdmissions(world,selected.id,academic):null,selectedId:selected?.id??null,terms,selectedTerm:term?.id??null,
+ const finalPath=selected?completion?.postCareerPlacements?.find(x=>x.personId===selected.id)??null:null;
+ const summerDestination=selected?destinationFor(summer,selected.id):null;
+ return {students,finalPath,ast:selected?readPublishedSubjectResult(summer,selected.id):null,...(summerDestination?{summerDestination}:{}),...(player?{published:projectPublishedAssessments(world,academic,students,studentId),publicSummary:publicSummary()}:{}),legacyEntrance:selected?(academic.admissions??[]).filter(a=>a.personId===selected.id&&a.date<=world.position.date).map(a=>({date:a.date,node:a.node,accepted:a.accepted})):[],entrance:selected?readAdmissions(world,selected.id,academic):null,selectedId:selected?.id??null,terms,selectedTerm:term?.id??null,
   pendingPublication:!!term&&!!term.closed&&!finalReleased,
   transcript:transcript?{
    closed:!!term.closed&&finalReleased,
@@ -110,7 +109,8 @@ export function renderNotebookAcademics(data){
   const student=data.students.find(s=>s.id===data.selectedId);
   const q=data.qualification;
   const credit=q?`<section class="notebook-academic-credits" aria-label="學分與資格"><h4>累積學分及修業狀態</h4><p>已取得學分：${finite(q.earned)}・必修：${finite(q.requiredEarned)}・選修：${finite(q.electiveEarned)}</p><p>${q.reviewed||q.complete?esc(statusLabel[q.status]??(q.eligible?'符合畢業條件':'尚未符合畢業條件')):'尚在學或修業程序未完成，非最終畢業判定'}</p>${(q.reviewed||q.complete)&&!q.eligible&&q.reasons.length?`<p>待完成條件：${q.reasons.map(r=>esc(reasonLabel[r]??'其他正式審查條件')).join('、')}</p>`:''}</section>`:'';
-  const p=data.entrance;
+  const p=data.entrance,destination=data.summerDestination;
+  const activePending=currentCareerPending(p?.pending,destination,data.ast);
   const routeLabels={special:'特殊選才',stars:'繁星推薦',stars8:'繁星第八類',application:'申請入學',technical:'四技申請','technical-application':'四技申請準備','subject-preparing':'分科準備',work:'就業',exploring:'探索中',planning:'規劃中','vocational-or-other':'技職或其他',other:'其他出路',allocated:'待確認',reconsidering:'重新規劃','retake-planning':'重考規劃'};
   const entranceStatus={registered:'已報名',screened:'通過一階',reviewed:'二階已完成',regular:'正取',waitlist:'備取',rejected:'未錄取',allocated:'分發待確認',confirmed:'已確認',declined:'放棄或不列入志願',withdrawn:'已依法放棄'};
   const exam=p?.gsat;
@@ -120,16 +120,11 @@ export function renderNotebookAcademics(data){
     Object.entries(exam.results).map(([name,mark])=>'<tr><th scope="row">'+esc(name)+'</th><td>'+finite(mark.raw)+'／'+finite(mark.rawMax)+(mark.status==='absent'?'（缺考）':'')+'</td><td>'+finite(mark.grade15)+'</td></tr>').join('')+'</tbody></table></div>':''):
    '<p>學測表現指標（0–100）：'+(exam?.published?finite(exam.score):'尚無已公布成績')+'</p>';
   const ast=data.ast?.published?'<h4>分科測驗</h4><ul>'+Object.entries(data.ast.subjects).map(([name,mark])=>
-   '<li>'+esc(name)+'：'+(mark.status==='absent'?'舊制：缺考':finite(Math.round(mark.raw))+' 分・'+finite(mark.grade)+' 級分')+'</li>').join('')+'</ul>':
+   '<li>'+esc(name)+'：'+(mark.status==='absent'?'舊制：缺考':finite(mark.raw)+' 分・'+finite(mark.grade)+' 級分')+'</li>').join('')+'</ul>':
    (p?.subject?.registered===true?'<p>分科測驗：尚未公布</p>':'');
-  const entrance=p?`<section aria-label="升學已知狀態"><h4>升學進度</h4><p>${esc(routeLabels[p.route]??p.route)}${p.confirmed?'・已有確認錄取；高中畢業資格另行判定':''}</p>${examSummary}${ast}${p.planningProgrammes?.length?'<p>升學探索：'+p.planningProgrammes.map(c=>esc(c.programmeLabel)).join('；')+'</p>':''}${p.special?.programmeLabel?'<p>特殊選才：'+esc(p.special.programmeLabel)+'</p>':''}${p.stars?.programmeLabel?'<p>繁星推薦：'+esc(p.stars.programmeLabel)+'</p>':''}<p>英聽：${esc(p.listening?.published?p.listening.level:'尚無已公布成績')}</p><p>模考紀錄：${p.mocks.map(m=>`${esc(m.date)} ${m.family==='gsat'?'學測':'分科'} ${finite(m.score)}`).join('、')||'無'}（不計入學期成績）</p>${p.applications.length?'<p>申請：'+p.applications.map(a=>esc(a.programmeLabel)+'・'+esc(entranceStatus[a.status]??a.status)).join('；')+'</p>':''}${p.offers.length?'<p>已公布結果：'+p.offers.map(o=>esc(o.programmeLabel)+'・'+esc(entranceStatus[o.publishedStatus])+'（'+esc(entranceStatus[o.status])+'）').join('；')+'</p>':''}${p.pending.length?'<p>待辦：'+p.pending.map(x=>esc(({'july-subject-exam':'七月分科測驗，尚未應試','august-distribution':'八月分發，結果未知','employment-counselling':'就業輔導','next-year-exam-planning':'明年度考試規劃，尚無結果','alternative-route-counselling':'其他出路輔導','subject-registration':'分科報名','verified-subject-choice':'等待學生的正式分科報名紀錄','no-eligible-subject-route':'已檢核送件，暫無合格分科管道'})[x]??x)).join('、')+'</p>':''}</section>`:'';
-  const finalPath=data.finalPath,summer=data.summerDestination;
-  const summerText=summer?.status==='employment'?'畢業後直接就業':summer?.status==='not-enrolled'?'就業流向（未取得合法升學結果）':summer?
-   (summer.programmeDisplayLabel??fictionalProgrammeLabel(summer.programmeBinding)??admissionProgrammeLabel(summer.programmeId))+
-   (summer.status==='confirmed'?'（分發入學，已確認）':'（已放榜，待確認）'):'';
-  const panel=summerText?'<section aria-label="結屆後續去向"><h4>結屆後續去向</h4><p>'+esc(summerText)+'</p></section>':finalPath?'<section aria-label="結屆後續去向"><h4>結屆後續去向</h4><p>'+
-    (finalPath.flow==='employment'?'畢業後直接就業':'升學錄取：'+esc(fictionalProgrammeLabel(finalPath.placement.programmeBinding)??earlierAdmissionLabel(finalPath.placement.programmeId,finalPath.placement.route))+
-      (finalPath.placement.route==='post-career-placement'?'（結局後續分發，非六月招生公告）':''))+'</p></section>':'';
+  const entrance=p?`<section aria-label="升學已知狀態"><h4>升學進度</h4><p>${esc(destination?careerDestinationLabel(destination):(routeLabels[p.route]??p.route))}${!destination&&p.confirmed?'・已有確認錄取；高中畢業資格另行判定':''}</p>${examSummary}${ast}${p.planningProgrammes?.length?'<p>升學探索：'+p.planningProgrammes.map(c=>esc(c.programmeLabel)).join('；')+'</p>':''}${p.special?.programmeLabel?'<p>特殊選才：'+esc(p.special.programmeLabel)+'</p>':''}${p.stars?.programmeLabel?'<p>繁星推薦：'+esc(p.stars.programmeLabel)+'</p>':''}<p>英聽：${esc(p.listening?.published?p.listening.level:'尚無已公布成績')}</p><p>模考紀錄：${p.mocks.map(m=>`${esc(m.date)} ${m.family==='gsat'?'學測':'分科'} ${finite(m.score)}`).join('、')||'無'}（不計入學期成績）</p>${p.applications.length?'<p>申請：'+p.applications.map(a=>esc(a.programmeLabel)+'・'+esc(entranceStatus[a.status]??a.status)).join('；')+'</p>':''}${p.offers.length?'<p>'+(destination?'六月前已公布的各管道紀錄：':'已公布結果：')+p.offers.map(o=>esc(o.programmeLabel)+'・'+esc(entranceStatus[o.publishedStatus])+'（'+esc(entranceStatus[o.status])+'）').join('；')+'</p>':''}${activePending.length?'<p>待辦：'+activePending.map(x=>esc(({'july-subject-exam':'七月分科測驗，尚未應試','august-distribution':'八月分發，結果未知','employment-counselling':'就業輔導','next-year-exam-planning':'明年度考試規劃，尚無結果','alternative-route-counselling':'其他出路輔導','subject-registration':'分科報名','verified-subject-choice':'等待學生的正式分科報名紀錄','no-eligible-subject-route':'已檢核送件，暫無合格分科管道'})[x]??x)).join('、')+'</p>':''}</section>`:'';
+  const panel=destination?'<section aria-label="結屆後續去向"><h4>結屆後續去向</h4><p>'+esc(careerDestinationLabel(destination))+'</p></section>':
+   data.finalPath?.placement?.source==='guaranteed-continuation'?'<p>舊版結局有後續規劃，未記為正式確認錄取。</p>':'';
   const t=data.transcript;
   const examColumns=t?.examColumns??[1,2,3].map(round=>({round,label:({1:'一段',2:'二段',3:'三段'})[round]}));
   const rounds=examColumns.map(e=>t?.assessments.find(a=>a.round===e.round)?.marks??null);

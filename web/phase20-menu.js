@@ -14,6 +14,7 @@ export function playerSlotLabel(slot){
 }
 export function careerSlotStage(summary){
  const pending=['teacher-frozen','admissions-pending'].includes(summary?.graduationStage);
+ if(pending&&summary.summerNextId==='seal')return {readOnly:false,action:'查看結局並封存',status:'升學已完成・等待封存'};
  if(pending)return {readOnly:false,action:'繼續升學與結局',status:'教師任期完成・升學未封存'};
  if(summary?.completed)return {readOnly:true,action:'唯讀查閱',status:'三年完成・唯讀'};
  return summary?.prepared?{readOnly:false,action:'查閱開局',status:'新版開局・尚未開放遊玩'}:
@@ -31,7 +32,7 @@ export function renderPhase20Menu({slot,position=null,summary=null,savedToken=nu
  return '<section class="phase20-menu"><p class="phase20-menu__date">'+esc(at)+'</p>'+
   '<div class="phase20-menu__save"><strong>存檔 '+(validSlot?slot:'—')+'</strong>'+(confirmed&&summary.completed?'<span>'+esc(stage.readOnly?'完成槽・唯讀':stage.status)+'</span>':'')+
   '<p aria-live="polite">'+esc(status)+'</p></div>'+
-  '<nav class="phase20-menu__actions" aria-label="暫停選單">'+row('close','繼續遊戲')+row('settings','遊戲設定')+
+  '<nav class="phase20-menu__actions" aria-label="暫停選單">'+row('close',stage.readOnly?'返回唯讀查閱':summary?.completed?'返回任期成果':'繼續遊戲')+row('settings','遊戲設定')+
   row('help','導師生涯指南')+row('export:'+slot,'匯出目前存檔',!confirmed)+
   row('menu-choose-slot','選擇存檔',!confirmed)+row('menu-return-title','返回標題畫面',!confirmed)+'</nav></section>';
 }

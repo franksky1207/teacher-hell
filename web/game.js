@@ -1,5 +1,6 @@
-import {renderSummerAdmissions} from './summer-admissions-view.js';
-import {admissionProgrammeLabel,fictionalProgrammeLabel,earlierAdmissionLabel} from '../src/runtime/academics.js';
+import {careerProgrammeLabel,renderSummerAdmissions} from './summer-admissions-view.js';
+import {renderCompletionSummary} from './phase20-career-view.js';
+import {admissionProgrammeLabel} from '../src/runtime/academics.js';
 import {installGameDevice} from './game-device.js';
 import {renderPlannedSummerCalendar} from './summer-admissions-calendar-view.js';
 import {savedEndingView,savedEndingPageIndex,readEndingBookmark,storeEndingBookmark} from './phase22-ending-view.js';
@@ -11,7 +12,6 @@ import {rescueCardOptions,rescueCardSupplyOpportunity,rescueReminderDeferred} fr
 import {rescueCardButton,renderRescueOptions,renderRescueUse,renderRescueSupply,renderRescueReminder} from './rescue-card-view.js';
 import {labelParts} from './ui-label.js';
 import {mountStudioEntry} from './studio-entry.js';
-import {seatLabel} from './seat-label.js';
 import {mountCareerGuide} from './career-guide.js';
 import {renderPhase20Menu,careerSlotStage} from './phase20-menu.js';
 import {readAvgTextSize,setAvgTextSize,renderPlayerSettings} from './player-preferences.js';
@@ -20,7 +20,7 @@ import {sameToken} from '../src/storage/format.js';
 import {RELATION_LABELS} from './phase20-people.js';
 import {displayPlayerValue,playerPanelChanges} from './phase20-panel-format.js';
 import {TEACHER_RANGES} from './notebook-teacher.js';
-import {projectPhase20Avg,requestPhase20Avg} from './phase20-avg-view.js';
+import {projectPhase20Avg,requestPhase20Avg,renderPhase20AvgHeading} from './phase20-avg-view.js';
 import {retrySemester} from '../src/runtime/retry-checkpoint.js';
 import {pendingPanelSettlement} from '../src/runtime/panel-settlement.js';
 import {renderPanelSettlement} from './panel-settlement-view.js';
@@ -32,7 +32,7 @@ import {loadTGCareerAvg,projectTGCareerAvg,tgCareerPresentationKey,tgCareerAvgAc
 import {tgCurrentCareerReservation,tgCareerStatus} from '../src/runtime/tg-career-state.js';
 import {currentPCareerStory,currentPCareerOccurrence,pCareerSpringSummary,pCareerStoryMetadata} from '../src/runtime/p-career-state.js';
 import {MusicPlayer} from './music-player.js';
-import {gameMusic,slotActivityKinds} from './music-context.js';
+import {gameMusic} from './music-context.js';
 import {nextProgression} from '../src/runtime/progression.js';
 import {makeTeacherProfile,teacherDisplayName} from '../src/runtime/teacher-profile.js';
 import { readAftercare } from '../src/runtime/aftercare.js';
@@ -45,7 +45,8 @@ import {projectYearResult,renderYearResult} from './year-result.js';
 import {createId} from '../src/contracts/foundation.js';
 import {PHASE20_TABS,renderPhase20Notebook} from './phase20-notebook.js';
 import {focusDeskDialog} from './phase20-dialog.js';
-import {periodLabel,scheduledPhase} from './presentation.js';
+import {periodLabel} from './presentation.js';
+import {slotDisplayName,systemSceneContext,routineNotice,renderScheduledNotice,ceremonyNarrativePages,renderCeremonyNarrative,renderAftercareSummary,renderVacationPlanner} from './system-calendar-view.js';
 import {renderStoryView} from './story-view.js';
 import {selectScene} from './scene-context.js';
 import {studentArtForActor} from './story-scene.js';
@@ -447,7 +448,7 @@ function showGame(){screen='game';const w=gameData();
  if(isDirectCareer(w)){
   const special=projectPhase20Avg(w);
   if(special){
-   set(`<main class="game game--story game--active-dialogue" data-phase20-avg><header><h2>${esc(special.title)}</h2>${special.personName?`<p>${special.firstIntroduction?'新同學介紹・':''}${esc(special.personName)}・${special.firstIntroduction?'新座號：':'座號：'}${seatLabel(special.seat)}</p>`:''}</header>${renderStoryView(special.view)}</main>`);
+   set(`<main class="game game--story game--active-dialogue" data-phase20-avg>${renderPhase20AvgHeading(special)}${renderStoryView(special.view)}</main>`);
    mountGameScene(special.background);void mountStoryPortraits(app);return;
   }
   const failure=failureResult(w);
@@ -474,8 +475,7 @@ function showGame(){screen='game';const w=gameData();
   const body=renderStoryView({page:{text:pages[page].join('\n\n'),paragraphs:pages[page],speaker:null,presentation:'narration'},
    pageIndex:page,pageCount:pages.length,canPrevious:page>0,canNext:!last,canFinish:last,nextOnSurface:false});
   const day=runtimeCalendarDay(w),slotId=w.position.slotId;
-  const context={opening:kind==='opening',slotId,dayKind:day.kind,activityKinds:slotActivityKinds(day,slotId),
-   grade:day.grade,termId:day.term?.id??day.courseSemesterId};
+  const context=systemSceneContext(day,slotId,{opening:kind==='opening'});
   const scene=selectScene(context);
   set(`<main class="game game--story game--active-dialogue" data-phase21d-narration aria-label="${title}">${body}</main>`,gameMusic(w,null,context));
   app.dataset.sceneName=scene?.filename??'neutral';
@@ -484,10 +484,8 @@ function showGame(){screen='game';const w=gameData();
   app.querySelector(last?'[data-story-action="finish"]':'[data-story-action="next"]')?.focus({preventScroll:true});
   return;
  }
- const failed=!!failureResult(w),activeStory=currentStory(w),plan=w.extensions['teacher-hell/world'].plan,n=w.numeric.evolution.world,day=runtimeCalendarDay(w),panel=careerPanelForDisplay(w),done=!!careerResult(w),grade=gradeAt(w.position.date,plan.startYear),period=periodLabel(w.position.date,day),aftercarePhase=!!aftercareWindow(w)&&w.position.date>=aftercareWindow(w).startDate,slotText=({early:'早自習',lunch:'午餐',noon:'午休',private:'私人時間',morning:'上午',afternoon:'下午',evening:'晚間',dinner:'晚餐','vacation-day':'假期','festival-day':'春節'})[w.position.slotId]??(w.position.slotId.startsWith('p')?`第 ${w.position.slotId.slice(1)} 節`:w.position.slotId);
-const sceneContext={opening:openingPage>0,completed:done,failed,aftercare:aftercarePhase,
- slotId:w.position.slotId,dayKind:day.kind,
- activityKinds:slotActivityKinds(day,w.position.slotId),grade,termId:day.term?.id??day.courseSemesterId};
+ const failed=!!failureResult(w),activeStory=currentStory(w),plan=w.extensions['teacher-hell/world'].plan,n=w.numeric.evolution.world,day=runtimeCalendarDay(w),panel=careerPanelForDisplay(w),done=!!careerResult(w),grade=gradeAt(w.position.date,plan.startYear),period=periodLabel(w.position.date,day),aftercarePhase=!!aftercareWindow(w)&&w.position.date>=aftercareWindow(w).startDate,slotText=slotDisplayName(w.position.slotId);
+const sceneContext=systemSceneContext(day,w.position.slotId,{opening:openingPage>0,completed:done,failed,aftercare:aftercarePhase,grade});
 const visibleStory=!done&&!failed&&!openingPage?activeStory:null;
 const mayShowP=!visibleStory&&!done&&!failed&&!openingPage;
 const pCandidate=mayShowP?currentPCareerStory(w):null;
@@ -507,7 +505,7 @@ if(!pView&&!tgView)previewQueue.clear();
 const visualScene=tgView?tgView.entry:pView?pView.entry:selectScene({...sceneContext,sceneTag:visibleStory?.page?.scene??null,presentation:visibleStory?.page?.presentation??null});
 app.dataset.sceneName=visualScene?.filename??'neutral';
 const lowRescueStates=rescueCardInventory(w)?rescueCardEligibleStates(n.teacherStates):[];
-set(`<main class="game game--story ${done?'phase20-completion':''} ${visibleStory||pView||tgView||done?'game--active-dialogue':''}" data-revision="${w.extensions['teacher-hell/world'].revision}"${visibleStory||!!pView?.entry||!!tgView?.entry?' data-phase20-story':''}><div class="top">${labelParts(w.position.date,'星期'+'一二三四五六日'[weekday(w.position.date)-1],'任教第 '+teacherTenure(w)+' 年','導師 '+teacherDisplayName(w),'高'+'一二三'[grade-1])}${labelParts('遊玩第 '+w.position.serviceYear+' 學年',aftercarePhase?'六月教師善後':period,aftercarePhase?'週進度':pView&&pRecord?.interlude?'午餐':slotText)}</div><nav class="game-nav">${button('月曆','calendar')}${button('筆記本','notebook')}${button('選單','menu')}</nav><section class="states" aria-label="教師當前狀態">${STATE_NAMES.map(k=>`<div class="state-meter"><span class="state-meter__head"><span class="state-meter__name">${esc(k)}${lowRescueStates.includes(k)?'<span class="rescue-state-low" title="真實值低於 10">偏低</span>':''}</span><span class="state-meter__value">${value(panel[k],k)}</span></span><progress max="100" value="${Math.max(0,Math.min(100,Number(panel[k])||0))}" aria-label="${esc(k)}"></progress></div>`).join('')}<div class="rescue-state-actions">${!done?rescueCardButton(rescueCardInventory(w)): ''}${button('<span aria-hidden="true">▤</span> 教師能力與狀態 <span aria-hidden="true">›</span>','panel','class="state-detail-button" aria-label="查看教師六項長期能力與四項當前狀態"')}</div></section>${tgView?tgView.html:pView?pView.html:visibleStory?renderStoryView(visibleStory):`<div class="story ${!done&&!failed?'story--idle':''}">${done?completionCard(w):failed?failureCard(w):openingPage===1?'【開場 1／2】暑輔的第一天，你站在校門前。新的三年，從這裡開始。':openingPage===2?'【開場 2／2】走進校園，準備迎接你的導師班。接下來依校曆與班級近況展開。':aftercareWindow(w)&&w.position.date>=aftercareWindow(w).startDate?'學生已離校，導師繼續處理六月善後。':aftercareWindow(w)&&w.position.date===aftercareWindow(w).ceremonyDate?'畢業典禮依正式校曆進行。':'依正式校曆處理課程、校務及事件。'}${!done&&!failed&&!openingPage?(scheduledPhase(day,w.position.slotId)?'<p>'+esc(scheduledPhase(day,w.position.slotId))+'</p>':'')+pAftermath+(tgZero?'<p data-tg-career-zero>'+esc(tgZero)+'</p>':'')+h4Controls(w)+progressionControls(w):''}${openingPage?`<p>${button(openingPage===1?'下一頁':'結束開場','opening-next')}</p>`:''}</div>`}</main>`,tgView?.music??gameMusic(w,visibleStory,sceneContext));mountGameScene(visualScene);
+set(`<main class="game game--story ${done?'phase20-completion':''} ${visibleStory||pView||tgView||done?'game--active-dialogue':''}" data-revision="${w.extensions['teacher-hell/world'].revision}"${visibleStory||!!pView?.entry||!!tgView?.entry?' data-phase20-story':''}><div class="top">${labelParts(w.position.date,'星期'+'一二三四五六日'[weekday(w.position.date)-1],'任教第 '+teacherTenure(w)+' 年','導師 '+teacherDisplayName(w),'高'+'一二三'[grade-1])}${labelParts('遊玩第 '+w.position.serviceYear+' 學年',aftercarePhase?'六月教師善後':period,aftercarePhase?'週進度':pView&&pRecord?.interlude?'午餐':slotText)}</div><nav class="game-nav">${button('月曆','calendar')}${button('筆記本','notebook')}${button('選單','menu')}</nav><section class="states" aria-label="教師當前狀態">${STATE_NAMES.map(k=>`<div class="state-meter"><span class="state-meter__head"><span class="state-meter__name">${esc(k)}${lowRescueStates.includes(k)?'<span class="rescue-state-low" title="真實值低於 10">偏低</span>':''}</span><span class="state-meter__value">${value(panel[k],k)}</span></span><progress max="100" value="${Math.max(0,Math.min(100,Number(panel[k])||0))}" aria-label="${esc(k)}"></progress></div>`).join('')}<div class="rescue-state-actions">${!done?rescueCardButton(rescueCardInventory(w)): ''}${button('<span aria-hidden="true">▤</span> 教師能力與狀態 <span aria-hidden="true">›</span>','panel','class="state-detail-button" aria-label="查看教師六項長期能力與四項當前狀態"')}</div></section>${tgView?tgView.html:pView?pView.html:visibleStory?renderStoryView(visibleStory):`<div class="story ${!done&&!failed?'story--idle':''}">${done?completionCard(w):failed?failureCard(w):openingPage===1?'【開場 1／2】暑輔的第一天，你站在校門前。新的三年，從這裡開始。':openingPage===2?'【開場 2／2】走進校園，準備迎接你的導師班。接下來依校曆與班級近況展開。':routineNotice(aftercarePhase?'aftercare':w.position.date===aftercareWindow(w)?.ceremonyDate?'graduation':null)}${!done&&!failed&&!openingPage?renderScheduledNotice(day,w.position.slotId)+pAftermath+(tgZero?'<p data-tg-career-zero>'+esc(tgZero)+'</p>':'')+h4Controls(w)+progressionControls(w):''}${openingPage?`<p>${button(openingPage===1?'下一頁':'結束開場','opening-next')}</p>`:''}</div>`}</main>`,tgView?.music??gameMusic(w,visibleStory,sceneContext));mountGameScene(visualScene);
 if(tgView?.evidence&&!careerTGState.seen.has(tgView.evidence.id)&&app.querySelector('[data-tg-career] .story-view'))
  careerTGState.seen.set(tgView.evidence.id,tgView.evidence);
 if(visibleStory||pView||tgView)void mountStoryPortraits(app);if(!done&&!openingPage)showPanelSettlement(w);showPendingReview();if(!openingPage&&!visibleStory&&!pView&&!tgView&&!done&&!failed)syncRescueDialogs(w);}
@@ -515,22 +513,22 @@ function h4Controls(w){
  const bounds=aftercareWindow(w);if(!bounds)return '';
  const fact=w.extensions['teacher-hell/world'].facts.findLast(f=>f.data.graduationSummary);
  if(w.position.date===bounds.ceremonyDate){
-  const summary=fact?.data.graduationSummary,pages=[summary?.description??'畢業典禮依正式校曆進行；資格與錄取仍以當時正式紀錄為準。',...(summary?.representatives??[]).map(p=>(w.numeric.evolution.world.registry.profiles[p.personId]?.displayName??p.personId)+'：'+p.interaction)];
+  const pages=ceremonyNarrativePages(fact?.data.graduationSummary,id=>w.numeric.evolution.world.registry.profiles[id]?.displayName);
   ceremonyPage=Math.min(ceremonyPage,pages.length-1);
-  return `<p>${esc(pages[ceremonyPage])}</p>${pages.length>1?`<nav aria-label="畢典敘事分頁">${button('上一頁','ceremony-page:-1',ceremonyPage===0?'disabled':'')} ${ceremonyPage+1}／${pages.length} ${button('下一頁','ceremony-page:1',ceremonyPage===pages.length-1?'disabled':'')}</nav>`:''}`;
+  return renderCeremonyNarrative(pages,ceremonyPage);
  }
  if(w.position.date<bounds.startDate)return '';
- const state=readAftercare(w),last=state.weeks.at(-1);
- return `<p>${esc(state.adoption?.notice??'從目前日期接續六月教師善後，保留先前歷史。')}</p>${last?`<p>${last.startDate}～${last.endDate}：${esc(last.summary)}</p>`:''}${state.next.status==='boundary'?'<p>已到六月教師結算邊界。</p>':''}`;
+ return renderAftercareSummary(readAftercare(w));
 }
 function failureCard(w){const result=failureResult(w);return `<h3>本學年導師職務中斷</h3><p>${esc(result?.data?.summary??'本學年已依正式事件紀錄結束。')}</p><p>${button('閱讀失敗結果與重試安排','year-result')}</p>`;}
 function completionCard(w){
- const d=readCareerCompletion(w),years=d.years===3?'三年':`${d.years}年`,{graduationStage:stage,summer}=current.snapshot().payload;
- const frozen=['teacher-frozen','admissions-pending'].includes(stage);
+ const d=readCareerCompletion(w),{graduationStage:stage,summer}=current.snapshot().payload;
+ const status=careerSlotStage({completed:true,graduationStage:stage,summerNextId:summer?.next?.id});
+ const frozen=!status.readOnly;
  const school=w.numeric.evolution.world.registry;
  const endingButton=readEndingBookmark(preferenceStorage(),d.id);
- const summary=!frozen?`<p>${esc(d.rating.status==='pending'?'三年總評尚未開放':d.rating.grade??'證據不足，未評等')}${d.rating.score===null?'':'・'+value(d.rating.score)}</p>`:'';
- return `<h3>${years}任期完成</h3>${summary}<p>完成於 ${esc(w.position.date)}。${frozen?'教師成果已凍結；升學後續尚未封存。':'此槽為唯讀。'}</p><p>${!frozen?button('結局與任期成果','completion-details'):''}${isIntegratedDirectCareer(w)&&d.years===3&&w.position.date==='2029-06-29'?button(endingButton.read?'重看回憶與謝幕':endingButton.page?'繼續回憶與謝幕':'閱讀回憶與謝幕','ending-open'):''}</p>${renderPlannedSummerCalendar(stage)}${renderSummerAdmissions(summer,{studentName:id=>school.profiles[id]?.displayName,programmeName:admissionProgrammeLabel})}`;
+ return `${renderCompletionSummary(d,{graduationStage:stage,summerNextId:summer?.next?.id})}<p>${!frozen?button('結局與任期成果','completion-details'):''}${isIntegratedDirectCareer(w)&&d.years===3&&w.position.date==='2029-06-29'?button(endingButton.read?'重看回憶與謝幕':endingButton.page?'繼續回憶與謝幕':'閱讀回憶與謝幕','ending-open'):''}</p>${renderPlannedSummerCalendar(stage)}${renderSummerAdmissions(summer,{studentName:id=>school.profiles[id]?.displayName,programmeName:admissionProgrammeLabel,
+  completion:d,students:d.postCareerEligibility?.map(x=>x.personId)??[],readOnly:status.readOnly})}`;
 }
 function vacationControls(w){
  if(pVacationRunning)return '<p data-p-career-vacation role="status">正在依校曆推進假期…</p>';
@@ -598,7 +596,9 @@ async function paintNotebook({initial=false,trigger}={}){
  const people=notebookTab==='people'?await notebookData('people'):null;
  const events=notebookTab==='events'?await notebookData('events'):null;
  if(!current||gameData()!==keep)return;
- const html=renderPhase20Notebook({date:w.position.date,readonly:!!careerResult(w),tab:notebookTab,teacher,teacherMetric,teacherRange,people,
+ const {graduationStage,summer}=current.snapshot().payload;
+ const state=careerSlotStage({completed:!!careerResult(w),graduationStage,summerNextId:summer?.next?.id});
+ const html=renderPhase20Notebook({date:w.position.date,readonly:state.readOnly,careerStatus:graduationStage&&!state.readOnly?state.status:null,tab:notebookTab,teacher,teacherMetric,teacherRange,people,
   selectedPersonId:notebookPersonId,personCategory:notebookPersonCategory,personSearch:notebookPersonSearch,rosterMode,relationMetric,relationSort,
   portrait:notebookStudentPortrait(w,people),events,journalOptions,academics,classSummary,classSummaryOptions,career,careerOptions});
  if(initial){
@@ -821,9 +821,7 @@ async function act(action,el){if(resourceBlocked||!gameDevice.allowed())return;i
  music.sync();return;
 }
 if(action==='p-vacation-open'){
- dialog('假期週快轉',`<p>快轉會停下來等你讀完本週的 P2 故事，也不會越過目前假期。</p>
- <label>週數 <input type="number" data-vacation-weeks min="1" max="52" step="1" value="1" required></label>
- <p>${button('休息','p-vacation-start:rest')} ${button('私人生活','p-vacation-start:private-life')}</p>`);return;
+ dialog('假期週快轉',renderVacationPlanner());return;
 }
 if(action.startsWith('p-vacation-start:')){
  const w=gameData(),direction=action.slice('p-vacation-start:'.length),weeks=document.querySelector('[data-vacation-weeks]')?.valueAsNumber;
@@ -891,7 +889,7 @@ if(cmd==='career-guide-chapter'){
   const {summer}=current.snapshot().payload,sequence=withEndingAfterword(raw,summer);
   const bookmark=readEndingBookmark(preferenceStorage(),sequence.completionId);
   endingPlayback={sequence,page:bookmark.page<sequence.pages.length?bookmark.page:0,replay:bookmark.read,
-   context:{summer,completion:readCareerCompletion(gameData()),programmeName:(id,binding,route)=>fictionalProgrammeLabel(binding)??earlierAdmissionLabel(id,route)}};
+   context:{summer,completion:readCareerCompletion(gameData()),programmeName:careerProgrammeLabel}};
   showGame();
  }finally{unlock();}
  return;

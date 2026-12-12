@@ -431,5 +431,5 @@ export const publicSummerAdmissionView=state=>copy({
  ...(state.finalScore?{finalScore:{outcomes:state.finalScore.outcomes,dispositions:state.finalScore.dispositions??null}}:{}),
  ...(state.vacancy?{vacancy:{preferences:state.vacancy.submissions.map(row=>({personId:row.personId,preferences:row.preferences,programmeBindings:row.programmeBindings})),
   outcomes:state.vacancy.outcomes??null,confirmation:state.vacancy.confirmation??null,closed:!!state.vacancy.confirmation}}:{}),
- ...(state.preferences?.some(row=>row.programmeBindings)?{preferences:state.preferences.map(row=>({personId:row.personId,preferences:row.preferences,programmeBindings:row.programmeBindings}))}:{}),
+ ...(state.preferences?{preferences:state.preferences.map(row=>({personId:row.personId,preferences:row.preferences,...(row.programmeBindings?{programmeBindings:row.programmeBindings}:{})}))}:{}),
 });

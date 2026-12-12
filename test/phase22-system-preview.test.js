@@ -66,7 +66,7 @@ test('rescue UI reproduces each use line and all ten full pre-reveal/success/fai
  assert.doesNotMatch(renderSystemPreview(epilogue,last).html,/ending-seal|summer-advance/);
 });
 
-test('approved ending preview is pinned to the document, covers all 40–44 names once, then ceremony and classroom',()=>{
+test('approved ending preview is pinned to the document, covers all 40–44 names once and plays formal afterword order',()=>{
  execFileSync(process.execPath,['scripts/phase22-ending-preview.mjs','--check']);
  for(let count=40;count<=44;count++){
   const pages=endingPreviewPages('system/ending-full',count),groups=Math.ceil(count/2);
@@ -76,7 +76,8 @@ test('approved ending preview is pinned to the document, covers all 40–44 name
   if(count%2)assert.equal(cast.at(-1).cast[0].position,'center');
   assert.ok(cast.every(p=>p.cast.every(a=>a.wear==='uniform-summer'&&a.expression==='happy')));
   assert.equal(pages[6+groups].background,'school-auditorium-graduation-day.webp');
-  assert.equal(pages.at(-1).background,'school-classroom-dusk.webp');
+  assert.equal(pages.findLast(page=>page.act==='classroom').background,'school-classroom-dusk.webp');
+  assert.deepEqual(pages.slice(-5).map(page=>page.act),['july','august','destinations','last-narration','rating']);
   assert.ok(pages.slice(6+groups).every(p=>p.cast===undefined));
   for(const p of pages.filter(p=>p.background))for(const orientation of ['mobile','desktop']){
    assert.ok(existsSync(new URL('../web/assets/backgrounds/'+orientation+'/'+p.background,import.meta.url)),p.background);

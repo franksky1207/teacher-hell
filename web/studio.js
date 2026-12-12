@@ -81,7 +81,7 @@ async function openSystemCatalog(){
 }
 function systemRender({enter=false}={}){
  const preview=renderSystemPreview(systemActive,systemState,ui4FixtureBody);
- set(preview.html,'school');
+ set(preview.html,preview.track);
  const surface=stage.querySelector('[data-system-preview]');
  if(enter)surface.classList.add('system-preview--arriving');
  if(preview.entry)mountSceneBackground(surface,preview.entry,{preview:true});
@@ -89,7 +89,8 @@ function systemRender({enter=false}={}){
 }
 async function systemAction(action){
  if(systemTurning)return;
- const next=updateSystemPreview(systemActive,systemState,action);
+ const owner=systemState;
+ const next=updateSystemPreview(systemActive,owner,action);
  if(next===systemState)return;
  const transition=systemActive.kind==='ending'&&next.page!==systemState.page&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(transition){
@@ -98,7 +99,7 @@ async function systemAction(action){
   surface?.classList.add('system-preview--leaving');
   await new Promise(resolve=>setTimeout(resolve,180));
   systemTurning=false;
-  if(tab!=='avg'||lastMode!=='formal'||systemActive?.id!==next.id)return;
+  if(tab!=='avg'||lastMode!=='formal'||systemActive?.id!==next.id||systemState!==owner)return;
  }
  systemState=next;systemRender({enter:transition});
  if(action==='next'||action==='previous'){
@@ -470,7 +471,7 @@ app.addEventListener('change',event=>{
  if(systemActive&&field.matches('[data-system-field]')&&!systemTurning){
   const key=field.dataset.systemField;
   if(key==='count')systemState={...systemState,count:Number(field.value),page:0,ended:false};
-  if(key==='page')systemState={...systemState,page:Number(field.value)};
+  if(['page','context','milestone'].includes(key))systemState={...systemState,[key]:Number(field.value)};
   if(key==='success')systemState={...systemState,success:field.value==='true',revealed:false,lines:1};
   if(key==='optionMode'||key==='settlement')systemState={...systemState,[key]:field.value};
   systemRender();stage.querySelector('[data-system-field="'+key+'"]')?.focus();return;

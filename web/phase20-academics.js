@@ -68,7 +68,7 @@ export function renderClassSummary(data,{kind='exams',termId=null,examKey=null}=
     if(!has)return '不適用';
     if(value?.status==='absent')return '舊制：缺考';
     if(kind==='gsat')return whole(Number.isFinite(value)?value:value?.grade15);
-    if(kind==='ast')return Number.isFinite(value?.raw)?whole(value.raw)+' 分／'+whole(value.grade)+' 級分':'—';
+    if(kind==='ast')return Number.isFinite(value?.raw)?String(value.raw)+' 分／'+whole(value.grade)+' 級分':'—';
     return whole(value);
    };
    const cols=selected.subjects.map(subject=>subject.replace(/^數學([AB])$/,'數學 $1'));

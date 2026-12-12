@@ -1,18 +1,19 @@
-import {fictionalProgrammeLabel} from '../src/runtime/academics.js';
-import {readStudentSummerDestination} from './summer-admissions-view.js';
+import {careerDestinationLabel,readStudentCareerDestination} from './summer-admissions-view.js';
 import {labelParts} from './ui-label.js';
 import {seatNameMarkup} from './seat-label.js';
 import {retrySemester} from '../src/runtime/retry-checkpoint.js';
 import {PHASE20_RATING_WEIGHTS} from '../src/runtime/phase20-rating.js';
 import {readCareerCompletion} from '../src/runtime/career.js';
 import {readSemesterReviews,REVIEW_KEY} from '../src/runtime/reviews.js';
-import {readAdmissions,academicState,admissionProgrammeLabel} from '../src/runtime/academics.js';
+import {readAdmissions,academicState} from '../src/runtime/academics.js';
 import {yearData} from '../src/calendar/calendar.js';
 import {seasonForDate} from '../src/calendar/season.js';
 import {seatNumbers} from '../src/runtime/seats.js';
+import {readHomeCompletionArchive} from './notebook-roster.js';
+import {careerSlotStage} from './phase20-menu.js';
 import {studentArtForActor} from './story-scene.js';
 import {projectNotebookTeacher} from './notebook-teacher.js';
-import {playerValueComparison} from './phase20-panel-format.js';
+import {displayPlayerValue,playerValueComparison} from './phase20-panel-format.js';
 import {STATE_NAMES} from '../src/player/panel.js';
 const esc=value=>String(value??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const score=n=>Number.isFinite(n)?n.toLocaleString('zh-TW',{maximumFractionDigits:2}):'—';
@@ -26,23 +27,24 @@ export function projectPhase20CareerView(world,{summer=null}={}){
  const history=rt.history;
  const first=rt.plan.startYear;
  const active=retrySemester(world);
+ const homeroomChanges=(r?.enrollments??[]).filter(e=>e.classId===r.homeClassId);
+ const arrivals=homeroomChanges.filter(e=>e.reason!=='initial');
+ const departures=homeroomChanges.filter(e=>e.until&&!['graduated','course-completed','incomplete','delayed'].includes(e.status));
  const receipts=new Map([...rt.numericArchives.flatMap(a=>a.receipts),...world.numeric.receipts].map(r=>[r.id,r]));
  const stages=Array.from({length:6},(_,i)=>{
   const y=first+Math.floor(i/2),period=i%2===0?y+':autumn':y+1+':spring';
   const start=i%2===0?yearData(y,rt.plan.calendarVersion).summerCamp:yearData(y+1,rt.plan.calendarVersion).winterFinal;
   const report=reviews.find(t=>t.periodId===period);
   if(!report)return {title:label(i),status:period===active?'進行中':now>start?'無正式回顧':'未開始'};
-  const position=history.find(h=>h.id===report.id);
   const before=teacher.reports.find(x=>x.phase===period);
   const issuance=history.find(h=>h.type==='teacher-state-policy'&&h.data.kind==='semester'&&h.at.date===start);
   const baseline=i===0?teacher.opening:receipts.get(issuance?.data.receiptId)?.teacherStatePolicy?.after;
-  const moves=history.filter(h=>h.at.date>=start&&h.order<=(position?.order??0)&&h.type==='school'&&
-   ['school-leave','school-enroll'].includes(h.data.change?.type));
+  const within=date=>date>=start&&date<=report.at.date;
   const t=academic.terms[period],published=t?.closed&&(t.assessmentPolicy?!!t.publishedAt:t.closedAt<now);
   return {title:label(i),status:'已完成',date:report.at.date,summary:report.summary,abilities:report.abilities,
    states:Object.fromEntries(STATE_NAMES.map(name=>[name,{start:baseline?.[name]??null,end:before?.states?.[name]??null}])),
-   events:report.events.map(e=>e.summary),arrivals:moves.filter(m=>m.data.change.type==='school-enroll').length,
-   departures:moves.filter(m=>m.data.change.type==='school-leave').length,
+   events:report.events.map(e=>e.summary),arrivals:arrivals.filter(row=>within(row.from)).length,
+   departures:departures.filter(row=>within(row.until)).length,
    classGrades:published&&t.results?.length?t.results.filter(x=>x.classId===r?.homeClassId).length:null};
  });
  const markers=[];
@@ -50,33 +52,49 @@ export function projectPhase20CareerView(world,{summer=null}={}){
  if(started)markers.push({date:started,title:'導師生涯開始'});
  for(const h of history){
   if(h.type==='academic-opening')markers.push({date:h.at.date,title:'升學年・班級進入下一階段'});
-  if(h.type==='school'&&h.data.change?.type==='school-leave'&&h.data.change.status==='transferred-out')markers.push({date:h.at.date,title:'本班學生轉出'});
-  if(h.type==='school'&&h.data.change?.type==='school-enroll'&&h.data.change.action==='transfer-in')markers.push({date:h.at.date,title:'本班新生轉入'});
  }
+ for(const row of departures)markers.push({date:row.until,title:'本班學生離班'});
+ for(const row of arrivals)markers.push({date:row.from,title:'本班學生入班'});
  for(const t of Object.values(academic.terms))for(const a of t.assessments.filter(x=>x.round!==0)){
   const journal=history.find(h=>h.type==='academic'&&h.data.input?.termId===t.termId&&h.data.input?.action==='assess'&&h.data.input?.round===a.round);
   if(journal)markers.push({date:journal.at.date,title:t.grade===3&&t.assessmentPolicy&&a.round===2?'畢業考':'完成正式段考'});
  }
  if(career)markers.push({date:career.at?.date??now,title:'三年導師任期結束'});
- const archive=career&&history.findLast(h=>h.type==='cohort-completion'&&h.data.classId===r?.homeClassId);
- const seats=archive?seatNumbers(r,archive.data.classId):new Map();
- const album=archive?.data.outcomes.map(o=>{
-  const id=o.personId,student=release?.students[id],validOffers=student?.offers.filter(x=>x.publishedAt&&x.publishedAt<=now)??[];
-  const accepted=student?.confirmed&&validOffers.find(x=>x.id===student.confirmed.offerId);
-  const later=readStudentSummerDestination(summer,id);
-  const destination=later?.status==='employment'?'畢業後直接就業':later?.status==='not-enrolled'?'就業流向（未取得合法升學結果）':later?
-   (later.programmeDisplayLabel??fictionalProgrammeLabel(later.programmeBinding)??admissionProgrammeLabel(later.programmeId))+
-   (later.status==='confirmed'?'（已確認）':'（已放榜，待確認）'):null;
-  return {id,name:r.profiles[id]?.displayName??'班級成員',seat:seats.get(id)??null,art:studentArtForActor(r,id),
-   graduate:o.qualification.eligible?'符合畢業資格':o.qualification.certificateEligible?'符合修業證明條件':'尚未符合畢業資格',
-   admissions:destination??accepted?.programmeLabel??(validOffers.length?'已有公開結果，未顯示為確認錄取':null)};
- }).sort((a,b)=>(a.seat??Infinity)-(b.seat??Infinity))??null;
+ const archive=readHomeCompletionArchive(world);
+ const album=projectCompletionAlbum(archive,r,release,career,summer,now);
  return {stages,markers:markers.sort((a,b)=>a.date.localeCompare(b.date)),date:now,season:seasonForDate(now),album,
-  terminal:career?{date:career.at?.date??now,status:career.rating.status,score:career.rating.score,grade:career.rating.grade,
-   breakdown:career.ratingBreakdown?Object.entries(PHASE20_RATING_WEIGHTS).map(([key,w],i)=>({
-    label:['教師專業能力','教師身心狀態','班級經營成果','師生與親師關係'][i],
-    score:career.ratingBreakdown.components[key],weight:Math.round(w*100)})):null,
-   ending:career.ending?.text??''}:null};
+  stage:careerSlotStage({completed:!!career,graduationStage:summer?.stage,summerNextId:summer?.next?.id}),
+  terminal:projectCompletionRating(career)};
+}
+/** Join the frozen class membership and public receipts by durable student ID. */
+export function projectCompletionAlbum(archive,registry,release,career,summer,at){
+ if(!archive)return null;
+ const seats=seatNumbers(registry,archive.data.classId);
+ return archive.data.outcomes.map(o=>{
+  const id=o.personId,student=release?.students[id],validOffers=student?.offers.filter(x=>x.publishedAt&&x.publishedAt<=at)??[];
+  const accepted=student?.confirmed&&validOffers.find(x=>x.id===student.confirmed.offerId);
+  const destination=readStudentCareerDestination(career,summer,id)??(accepted?{...accepted,status:'confirmed'}:null);
+  return {id,name:registry.profiles[id]?.displayName??'班級成員',seat:seats.get(id)??null,art:studentArtForActor(registry,id),
+   graduate:o.qualification.eligible?'符合畢業資格':o.qualification.certificateEligible?'符合修業證明條件':'尚未符合畢業資格',
+   admissions:destination?careerDestinationLabel(destination):(validOffers.length?'已有公開結果，未顯示為確認錄取':null)};
+ }).sort((a,b)=>(a.seat??Infinity)-(b.seat??Infinity));
+}
+/** Both the archived notebook and formal ending project the same frozen receipt. */
+export function projectCompletionRating(career,{withEnding=true}={}){
+ if(!career)return null;
+ return {date:career.at?.date,status:career.rating.status,score:career.rating.score,grade:career.rating.grade,
+  breakdown:career.ratingBreakdown?Object.entries(PHASE20_RATING_WEIGHTS).map(([key,w],i)=>({
+   label:['教師專業能力','教師身心狀態','班級經營成果','師生與親師關係'][i],
+   score:career.ratingBreakdown.components[key],weight:Math.round(w*100)})):null,
+  ending:withEnding?career.ending?.text??'':''};
+}
+export function renderCompletionSummary(completion,{graduationStage,summerNextId}={}){
+ const status=careerSlotStage({completed:true,graduationStage,summerNextId});
+ const years=completion?.years&&completion.years!==3?completion.years+'年':'三年';
+ const grade=completion?.rating,statusLine=completion?.at?.date?'完成於 '+completion.at.date+'。':'';
+ const result=status.readOnly&&grade?'<p>'+esc(grade.status==='pending'?'三年總評尚未開放':grade.grade??'證據不足，未評等')+
+  (grade.score===null?'':'・'+esc(displayPlayerValue(grade.score)))+'</p>':'';
+ return '<h3>'+esc(years)+'任期完成</h3>'+result+'<p>'+esc(statusLine+status.status)+'。</p>';
 }
 const btn=(title,action,pressed)=>'<button type="button" data-action="'+esc(action)+'"'+(pressed===undefined?'':' aria-pressed="'+String(pressed)+'"')+'>'+esc(title)+'</button>';
 const changeRows=table=>Object.entries(table??{}).map(([name,{start,end}])=>{
@@ -95,7 +113,7 @@ export function renderPhase20Career(data,{stageIndex=null,mode='timeline',albumI
  if(!data)return '<p>正在查閱正式生涯歷程。</p>';
  const index=stageIndex??data.stages.findLastIndex(s=>s.status==='已完成');
  const stage=data.stages[index];
- const header='<h3>生涯回顧</h3><div class="roster-controls">'+
+ const header='<h3>生涯回顧</h3>'+(data.stage?'<p>'+esc(data.stage.status)+'</p>':'')+'<div class="roster-controls">'+
   btn('六學期歷程','notebook-career-mode:timeline',mode==='timeline')+
   btn('畢業紀念冊','notebook-career-mode:album',mode==='album')+
   btn('三年總評','notebook-career-mode:rating',mode==='rating')+'</div>';

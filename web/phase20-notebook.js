@@ -11,7 +11,7 @@ export const PHASE20_TABS=Object.freeze([
 ]);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function renderPhase20Notebook({
- date,readonly=false,tab='teacher',teacher=null,teacherMetric,teacherRange,
+ date,readonly=false,careerStatus=null,tab='teacher',teacher=null,teacherMetric,teacherRange,
  people=null,selectedPersonId=null,personCategory='student',personSearch='',portrait=null,rosterMode='list',relationMetric,relationSort=false,
  academics=null,classSummary=null,classSummaryOptions,events=null,journalOptions,career=null,careerOptions
 }){
@@ -27,5 +27,5 @@ export function renderPhase20Notebook({
  return '<div class="notebook phase20-notebook" data-notebook-topic="'+active[0]+'">'+
   '<nav class="phase20-notebook__tabs" role="tablist" aria-label="筆記本主題">'+nav+'</nav>'+
   '<section class="phase20-notebook__content" id="phase20-notebook-content" role="tabpanel" aria-labelledby="phase20-notebook-'+active[0]+'">'+
-  '<header class="phase20-notebook__page"><h3>'+active[1]+'</h3><p>'+esc(date)+(readonly?'・完成槽唯讀':'')+'</p></header>'+body+'</section></div>';
+  '<header class="phase20-notebook__page"><h3>'+active[1]+'</h3><p>'+esc(date)+(readonly?'・完成槽唯讀':careerStatus?'・'+esc(careerStatus):'')+'</p></header>'+body+'</section></div>';
 }

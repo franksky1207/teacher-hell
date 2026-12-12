@@ -83,13 +83,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /** Read-only P3 recap: actual selected stories from the effective save, never
  * a candidate or guessed event, and no new operation or bonus. */
-export function pFestivalRecap(summary){
+export function pFestivalRecap(summary,{readOnlySample=false}={}){
  if(!summary)return '';
  const delta=record=>teacherKeys.map(k=>k+' '+signed(record[k])).join('、');
  const cards=summary.days.map((row,i)=>
   `<li><strong>${festivalLabels[i]}｜${esc(row.title)}</strong><p>${esc(row.summary??'')}</p>
-   <p>實際變動：${delta(row.actual)}</p></li>`
+   <p>${readOnlySample?'未載入正式結算紀錄。':'實際變動：'+delta(row.actual)}</p></li>`
  ).join('');
  return `<details class="p-festival-recap" open><summary>春節六日回顧</summary><ol>${cards}</ol>
-  <p>六日故事實際變動：${delta(summary.actual)}。此處不另結算。</p></details>`;
+  <p>${readOnlySample?'此處只展示各日可選的正式故事，不代表讀過或結算。':'六日故事實際變動：'+delta(summary.actual)+'。此處不另結算。'}</p></details>`;
 }

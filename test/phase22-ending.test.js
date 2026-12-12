@@ -140,7 +140,7 @@ test('22-E destination sheet separates legitimate results, unconfirmed offers, a
  const html=renderEndingDestinations(rows,id=>'<'+id+'>');
  assert.match(html,/&lt;同學&gt;：繁星推薦・&lt;u1&gt;（已確認）/);
  assert.match(html,/august：分發入學・&lt;u2&gt;（已確認）/);
- assert.match(html,/offer：&lt;u2&gt;（已放榜，待確認）/);
+ assert.match(html,/offer：分發入學・&lt;u2&gt;（已放榜，待確認）/);
  assert.match(html,/transfer：未列於本班結屆紀錄/);
  assert.doesNotMatch(html,/historic-fallback|<button|<select/);
  assert.equal(JSON.stringify({sequence,completion,summer}),before);

@@ -1,5 +1,5 @@
 import {EIGHT_CAMPUS_POLICY,competitionLabel} from '../src/runtime/academics.js';
-import {fictionalProgrammeLabel} from '../src/runtime/academics.js';
+import {admissionProgrammeLabel,earlierAdmissionLabel,fictionalProgrammeLabel} from '../src/runtime/academics.js';
 /** Only published institutional information. No student decisions are
  * rendered as player choices and no outcome is inferred from the calendar. */
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -41,13 +41,55 @@ const barriers={'no-entrance-profile':'缺升學紀錄','no-valid-registration':
  'student-declined-subject-exam':'本人未選填分科，保留其他本人志願',
  'no-eligible-programme':'暫無合格校系','no-eligible-subject-route':'已送件檢核，暫無合格考科管道','missing-official-gsat':'已檢核送件，但缺正式學測成績'};
 const finite=n=>Number.isFinite(n)?String(n):'—';
-export function renderSummerAdmissions(state,{studentName=()=>null,programmeName=id=>id}={}){
+const routes={stars:'繁星推薦',stars8:'繁星推薦第八學群',application:'一般申請',technical:'四技申請',
+ special:'特殊選才',distribution:'分發入學',vacancy:'缺額補錄','final-score':'最後成績分發',
+ 'final-score-one-seat':'單席補強','ordinary-final':'普通校系末段管道'};
+const examPending=new Set(['july-subject-exam','subject-registration','verified-subject-choice']);
+const resolvedPathPending=new Set(['no-eligible-subject-route','alternative-route-counselling','next-year-exam-planning']);
+/** Display chronology only. A published exam is not an admission result. */
+export function currentCareerPending(pending=[],destination=null,ast=null){
+ const terminal=['confirmed','employment','not-enrolled'].includes(destination?.status);
+ const announced=terminal||destination?.status==='published';
+ return pending.filter(x=>!((announced||ast)&&examPending.has(x))&&
+  !(announced&&x==='august-distribution')&&!(terminal&&resolvedPathPending.has(x)));
+}
+export function careerDestinationLabel(row,programmeName=careerProgrammeLabel){
+ if(row?.status==='confirmed'||row?.status==='published')return [
+  routes[row.route]??'正式升學管道',
+  row.programmeDisplayLabel??programmeName(row.programmeId,row.programmeBinding,row.route),
+ ].join('・')+(row.status==='confirmed'?'（已確認）':'（已放榜，待確認）');
+ if(row?.status==='employment')return '畢業後直接就業';
+ if(row?.status==='not-enrolled')return '就業流向（未取得合法升學結果，非自主就業）';
+ if(row?.status==='outside-class')return '未列於本班結屆紀錄';
+ return '尚待正式升學結果';
+}
+export function careerProgrammeLabel(id,binding,route){
+ return fictionalProgrammeLabel(binding)??(['stars','stars8','application','special','technical'].includes(route)
+  ?earlierAdmissionLabel(id,route):admissionProgrammeLabel(id));
+}
+/** Prefer frozen June confirmation over later lanes. Only public receipt projections are accepted. */
+export function readStudentCareerDestination(completion,state,id){
+ const prior=completion?.postCareerPlacements?.find(x=>x.personId===id);
+ const p=prior?.placement;
+ if(prior?.flow==='education'&&p?.source==='confirmed-offer'&&p.programmeId){
+  const programmeDisplayLabel=state?.campusCompetitionPolicy===EIGHT_CAMPUS_POLICY?competitionLabel(p.programmeBinding):null;
+  return {status:'confirmed',programmeId:p.programmeId,programmeBinding:p.programmeBinding,route:p.route,
+   ...(programmeDisplayLabel?{programmeDisplayLabel}:{})};
+ }
+ if(prior?.flow==='employment')return {status:'employment'};
+ return readStudentSummerDestination(state,id);
+}
+export function readPublishedSubjectResult(state,id){
+ const row=state?.publication?.[id];
+ return row?.published===true&&row.date<=state.date?row:null;
+}
+export function renderSummerAdmissions(state,{studentName=()=>null,programmeName=id=>id,readOnly=false,completion=null,students=[]}={}){
  if(!state)return '';
  const namedLabel=b=>(state.campusCompetitionPolicy===EIGHT_CAMPUS_POLICY?competitionLabel(b):null)??fictionalProgrammeLabel(b);
  const name=id=>esc(studentName(id)??'學生');
  const section='<section class="summer-admissions" aria-label="暑期升學紀錄"><h4>暑期升學紀錄</h4>'+
   '<p>教師任期於 2029-06-29 結束。學生自行提交；導師只查看正式紀錄。</p>';
- const published=state.publication?Object.entries(state.publication).flatMap(([id,row])=>row.published===true?
+ const published=state.publication?Object.entries(state.publication).flatMap(([id,row])=>readPublishedSubjectResult(state,id)?
   ['<li>'+name(id)+'<ul>'+Object.entries(row.subjects).map(([subject,mark])=>
    '<li>'+esc(subject)+'：'+finite(mark.raw)+' 分／'+finite(mark.grade)+' 級分'+(mark.status==='absent'?'（缺考）':'')+'</li>').join('')+'</ul></li>']:[]):[];
  const scores=published.length?'<details><summary>已公布分科成績</summary><ul>'+published.join('')+'</ul></details>':'';
@@ -70,7 +112,7 @@ export function renderSummerAdmissions(state,{studentName=()=>null,programmeName
  }).join('')+'</ul>':'';
  const vacancyDetails=vacancy?'<details open><summary>缺額補錄</summary><p>8/16～18 收件、8/20 放榜、8/22 確認。</p>'+
   (vacancyChoices||'<p>沒有符合條件的缺額志願。</p>')+vacancyOutcomes+
-  (vacancy.closed?'<p>本輪已結束；尚未取得有效結果者仍待處理。</p>':'')+'</details>':'';
+  (vacancy.closed?'<p>缺額補錄已結束；結果以本輪及後續確認紀錄為準。</p>':'')+'</details>':'';
  const finalRound=state.finalScore,extra=state.oneSeat,ordinary=state.ordinary;
  const finalResults=finalRound?'<details open><summary>最後成績分發</summary>'+
   (finalRound.outcomes.length?'<ul>'+finalRound.outcomes.map(row=>{
@@ -99,11 +141,16 @@ export function renderSummerAdmissions(state,{studentName=()=>null,programmeName
  const stillUnresolved=state.unresolved?.filter(row=>!finalRound?.dispositions?.some(r=>r.personId===row.personId))??[];
  const pending=stillUnresolved.length?'<details><summary>待補正式紀錄（'+stillUnresolved.length+' 人）</summary><ul>'+
   stillUnresolved.map(row=>'<li>'+name(row.personId)+'：'+esc(barriers[row.reason]??'尚待合法升學程序')+'</li>').join('')+'</ul></details>':'';
- const next=state.stage==='sealed'?'<p>完整生涯已封存，這個存檔槽為唯讀。</p>':state.next?.id==='seal'?'<p>正式升學程序已完成。請接續閱讀結局，最後在三年總評封存生涯。</p>':state.next&&Object.hasOwn(nextLabels,state.next.id)?
+ const next=state.stage==='sealed'?'<p>完整生涯已封存，這個存檔槽為唯讀。</p>':state.next?.id==='seal'?'<p>正式升學程序已完成。請接續閱讀結局，最後在三年總評封存生涯。</p>':state.next&&Object.hasOwn(nextLabels,state.next.id)&&!readOnly?
   '<p><time datetime="'+esc(state.next.date)+'">'+esc(state.next.date)+'</time> '+
    '<button type="button" data-action="summer-advance:'+esc(state.next.id)+'">'+nextLabels[state.next.id]+'</button></p>':
    '<p>升學後續尚未封存。未取得合法錄取或確認者保持待處理。</p>';
- return section+scores+preferences+outcomes+vacancyDetails+finalResults+extraSummary+ordinaryDetails+pending+next+'</section>';
+ const destinations=students.flatMap(id=>{
+  const row=readStudentCareerDestination(completion,state,id);
+  return row?['<li>'+name(id)+'：'+esc(careerDestinationLabel(row))+'</li>']:[];
+ });
+ const destinationsView=destinations.length?'<details><summary>目前正式去向</summary><ul>'+destinations.join('')+'</ul></details>':'';
+ return section+destinationsView+scores+preferences+outcomes+vacancyDetails+finalResults+extraSummary+ordinaryDetails+pending+next+'</section>';
 }
 
 /** Shared projection of the same verified v3 lane for all player surfaces. */
@@ -136,7 +183,7 @@ export function readStudentSummerDestination(state,id){
  const offered=backupOffer??state?.outcomes?.find(x=>x.personId===id&&x.status==='offered');
  const disposition=(backupOffer?state?.vacancy?.confirmation:state?.confirmation)?.find(x=>x.personId===id);
  if(offered?.programmeId){
-  const choice={programmeId:offered.programmeId,programmeBinding:offered.programmeBinding,...labelled(offered.programmeBinding),...(backupOffer?{route:'vacancy'}:{})};
+  const choice={programmeId:offered.programmeId,programmeBinding:offered.programmeBinding,...labelled(offered.programmeBinding),route:backupOffer?'vacancy':'distribution'};
   if(disposition?.status==='confirmed'&&disposition.programmeId===offered.programmeId&&disposition.evidenceId)
    return {status:'confirmed',...choice};
   if(!disposition)return {status:'published',...choice};

@@ -1,3 +1,4 @@
+import {validateSummerSection} from './summer.js';
 import {careerResult} from '../runtime/career.js';
 import {frozenTeacherArchiveOfValidatedWorld,frozenTeacherSaveSection} from '../runtime/post-graduation.js';
 import {DIRECT_RULES,LEGACY_RULES,isDirectCareer,isIntegratedDirectCareer} from '../runtime/phase20-rules.js';
@@ -46,12 +47,14 @@ function checkedSave(input,detach,fromLiveCommit=false) {
   }
   const frozen=isIntegratedDirectCareer(world)&&Boolean(careerResult(world));
   if(frozen)ensure(!careerResult(opening),'SNAPSHOT','June completion must preserve the earlier opening checkpoint');
-  const finalSection=frozen?frozenTeacherSaveSection(frozenTeacherArchiveOfValidatedWorld(world)):null;
+  const anchor=frozen?frozenTeacherArchiveOfValidatedWorld(world):null;
+  const finalSection=anchor?(value.postGraduation?.admissions?
+    validateSummerSection(value,anchor):frozenTeacherSaveSection(anchor)):null;
   // Only creation from a verified live transaction may add the June section.
   // Imported payloads cannot omit it, invent receipts, or change the rating.
   if(!fromLiveCommit||Object.hasOwn(value,'postGraduation'))
     ensure(finalSection?same(value.postGraduation??null,finalSection):!Object.hasOwn(value,'postGraduation'),
-      'POST_GRADUATION','Save has no valid frozen June section or contains unsupported admission receipts');
+      'POST_GRADUATION','Save has no valid frozen June section or has invalid admission receipts');
   return {kind:SAVE_KIND,version:SAVE_VERSION,world:detach?structuredClone(world):world,opening:opening===null?null:detach?structuredClone(opening):opening,
     ...(finalSection?{postGraduation:finalSection}:{})};
 }

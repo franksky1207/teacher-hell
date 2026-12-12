@@ -1,3 +1,5 @@
+import {renderSummerAdmissions} from './summer-admissions-view.js';
+import {admissionProgrammeLabel} from '../src/runtime/academics.js';
 import {installGameDevice} from './game-device.js';
 import {renderPlannedSummerCalendar} from './summer-admissions-calendar-view.js';
 import {savedEndingView,savedEndingPageIndex} from './phase22-ending-view.js';
@@ -270,7 +272,7 @@ async function showSlots(){
    }
    const finished=w.completed,grade=w.grade,validGrade=[1,2,3].includes(grade)?'高'+'一二三'[grade-1]:'年級未確認';
    const totalYears='三年';
-   const status=w.graduationStage==='teacher-frozen'?'教師任期完成・升學未封存':finished?`${totalYears}完成・唯讀`:w.prepared?'新版開局・尚未開放遊玩':'生涯進行中';
+   const status=['teacher-frozen','admissions-pending'].includes(w.graduationStage)?'教師任期完成・升學未封存':finished?`${totalYears}完成・唯讀`:w.prepared?'新版開局・尚未開放遊玩':'生涯進行中';
    rows.push(`<article class="panel slot ui4-slot-card"><header class="ui4-slot-card__top"><span class="ui4-slot-card__number">SLOT ${i}</span><span class="ui4-slot-card__status ${finished?'ui4-slot-card__status--done':''}">${status}</span></header><div class="ui4-slot-card__identity"><h2>${esc(w.teacherName)}</h2><p>${esc(w.subject)}教師 <span aria-hidden="true">・</span> 任教第 ${w.tenure} 年</p></div><div class="ui4-slot-card__meta"><div><span>遊戲日期</span><strong>${esc(w.date)}</strong></div><div><span>班級年級</span><strong>${validGrade}</strong></div><div><span>生涯進度</span><strong>第 ${w.serviceYear} 年／${totalYears}</strong></div></div><div class="ui4-slot-card__actions">${button(finished?'唯讀查閱':w.prepared?'查閱開局':'繼續遊戲',`load:${i}`,'class="ui4-slot-card__primary"')}<details class="ui4-slot-card__more"><summary>存檔管理</summary><div class="ui4-slot-card__more-actions">${button('匯出備份',`export:${i}`)}${button('覆蓋建立新生涯',`new:${i}`)}${button('匯入覆蓋',`import:${i}`)}${button('刪除存檔',`delete:${i}`,'class="ui4-slot-card__danger"')}</div></details></div></article>`);
   }catch(e){rows.push(`<article class="panel slot ui4-slot-card"><header class="ui4-slot-card__top"><span class="ui4-slot-card__number">SLOT ${i}</span></header><p class="error">無法讀取：${esc(e.code==='VERSION'?'此槽保留舊版存檔，新版使用 v3，不會自動覆蓋。':e.message)}</p></article>`);}
  }
@@ -442,7 +444,12 @@ function h4Controls(w){
  return `<p>${esc(state.adoption?.notice??'從目前日期接續六月教師善後，保留先前歷史。')}</p>${last?`<p>${last.startDate}～${last.endDate}：${esc(last.summary)}</p>`:''}${state.next.status==='boundary'?'<p>已到六月教師結算邊界。</p>':''}`;
 }
 function failureCard(w){const result=failureResult(w);return `<h3>本學年導師職務中斷</h3><p>${esc(result?.data?.summary??'本學年已依正式事件紀錄結束。')}</p><p>${button('閱讀失敗結果與重試安排','year-result')}</p>`;}
-function completionCard(w){const d=readCareerCompletion(w),years=d.years===3?'三年':`${d.years}年`,stage=current.snapshot().payload.graduationStage;return `<h3>${years}任期完成</h3><p>${esc(d.rating.status==='pending'?'三年總評尚未開放':d.rating.grade??'證據不足，未評等')}${d.rating.score===null?'':'・'+value(d.rating.score)}</p><p>完成於 ${esc(w.position.date)}。${stage==='teacher-frozen'?'教師成果已凍結；升學後續尚未封存。':'此槽為唯讀。'}</p><p>${button('結局與任期成果','completion-details')}${isIntegratedDirectCareer(w)&&d.years===3&&w.position.date==='2029-06-29'?button('重看回憶與謝幕','ending-open'):''}</p>${renderPlannedSummerCalendar(stage)}`;}
+function completionCard(w){
+ const d=readCareerCompletion(w),years=d.years===3?'三年':`${d.years}年`,{graduationStage:stage,summer}=current.snapshot().payload;
+ const frozen=['teacher-frozen','admissions-pending'].includes(stage);
+ const school=w.numeric.evolution.world.registry;
+ return `<h3>${years}任期完成</h3><p>${esc(d.rating.status==='pending'?'三年總評尚未開放':d.rating.grade??'證據不足，未評等')}${d.rating.score===null?'':'・'+value(d.rating.score)}</p><p>完成於 ${esc(w.position.date)}。${frozen?'教師成果已凍結；升學後續尚未封存。':'此槽為唯讀。'}</p><p>${button('結局與任期成果','completion-details')}${isIntegratedDirectCareer(w)&&d.years===3&&w.position.date==='2029-06-29'?button('重看回憶與謝幕','ending-open'):''}</p>${renderPlannedSummerCalendar(stage)}${renderSummerAdmissions(summer,{studentName:id=>school.profiles[id]?.displayName,programmeName:admissionProgrammeLabel})}`;
+}
 function vacationControls(w){
  if(pVacationRunning)return '<p data-p-career-vacation role="status">正在依校曆推進假期…</p>';
  if(w.position.slotId!=='vacation-day')return '';
@@ -773,6 +780,13 @@ if(cmd==='career-guide-chapter'){
 }if(cmd==='new'){draftStart(Number(arg));return;}if(cmd==='load'){await load(Number(arg));return;}if(cmd==='difficulty'){if(arg&&Object.hasOwn(labels,arg)){if(draft.difficulty!==arg)draft.abilityDraft=rerollDirectAbilityDraft(draft.abilityDraft,arg);draft.difficulty=arg;proposal=null;showDifficulty();}else showDifficulty();return;}if(cmd==='teacher'){try{makeTeacherProfile(draft.surname,draft.givenName);}catch(e){alert(e.message);return;}await showTeacher();return;}if(cmd==='reroll'){if(screen==='teacher'&&draft){draft.abilityDraft=rerollDirectAbilityDraft(draft.abilityDraft);proposal=null;await showTeacher();}return;}if(cmd==='subjects'){showSubjects();return;}if(cmd==='subject'){draft.subject=arg;proposal=null;showSubjects();return;}if(cmd==='review'){await showReview();return;}if(cmd==='create'){await create();return;}if(cmd==='opening-next'){openingPage=openingPage===1?2:0;showGame();return;}if(cmd==='ceremony-page'){ceremonyPage=Math.max(0,ceremonyPage+Number(arg));showGame();return;}if(cmd==='progress'){const next=nextProgression(gameData(),progressionOptions);if(next.status==='action')await executeProgress(next.request);else showGame();return;}if(cmd==='completion-details'){
  if(!current||!careerResult(gameData())||app.querySelector('.overlay'))return;
  notebookTab='career';careerOptions={...careerOptions,mode:'rating'};await paintNotebook({initial:true,trigger:el});return;
+}if(cmd==='summer-advance'){
+ if(!current||!careerResult(gameData())||current.snapshot().payload.summer?.next?.id!==arg)return;
+ await storageAction('正在確認並保存正式升學紀錄…',async()=>{
+  const {record}=await workerRead({slot,summerAdvance:arg,expectedToken:displayedToken});
+  current={snapshot:()=>record};showGame();
+ });
+ return;
 }if(cmd==='ending-open'){
  if(!current||app.querySelector('.overlay'))return;
  const sequence=await notebookData('ending');

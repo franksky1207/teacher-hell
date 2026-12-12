@@ -1,3 +1,4 @@
+import {SUMMER_STUDENT_CHOICE} from '../academics/summer-student-choice.js';
 import {GSAT_JOURNAL_POLICY} from '../academics/gsat-journal.js';
 import {gsatExamDays} from '../calendar/gsat.js';
 import {isIntegratedDirectCareer} from './phase20-rules.js';
@@ -77,7 +78,7 @@ export function entranceInput(w,op,s){
  need(complete,'admissions phase requires actual completed day (mock morning and afternoon included)');
  const portfolio=node.kind==='application-review'?Object.fromEntries(Object.keys(s.entrance.students).map(id=>[id,{courseTermIds:Object.values(s.terms).filter(t=>t.closed&&t.rows.some(row=>row.id===id)).map(t=>t.termId),activityOrders:r.facts.filter(f=>f.order<=r.history.length&&f.occurredAt.date<=date&&f.subjectIds.includes(id)&&f.data.type==='campus-outcome'&&f.data.activityIds.length).map(f=>f.order),personalHistoryOrders:r.history.filter(h=>h.at.date<=date&&h.type==='event-exposure'&&h.data.participantIds?.includes(id)).map(h=>h.order)}])):null;
  const gsat=node.kind==='gsat-exam'&&s.entrance.gsatPolicy===GSAT_JOURNAL_POLICY?gsatEvidence(w,s,node,people):null;
- return {...input,nodeId:node.id,sourceOrder:complete.order,...(gsat?{gsat}:{}),...(node.dates?{examDates:[...node.dates]}:{}),...(portfolio?{portfolio}:{}),people,continuousIds};
+ return {...input,nodeId:node.id,sourceOrder:complete.order,...(node.kind==='subject-register'&&s.entrance.gsatPolicy===GSAT_JOURNAL_POLICY?{studentChoicePolicy:SUMMER_STUDENT_CHOICE}:{}),...(gsat?{gsat}:{}),...(node.dates?{examDates:[...node.dates]}:{}),...(portfolio?{portfolio}:{}),people,continuousIds};
 }
 export function nextEntranceOperations(w,s){
  if(!entranceCompatible(w,s))return [];

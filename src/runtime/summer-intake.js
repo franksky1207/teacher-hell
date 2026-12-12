@@ -1,6 +1,6 @@
-/** Read the completed class's real institutional sources; never derive AST
- * registration from a profile's intent, fallback ranking or school marks. */
-import {readFrozenTeacherArchive} from './post-graduation.js';
+/** Read only the completed class's accepted institutional sources. Do not
+ * generate any registration here; the formal June journal owns that step. */
+import {readFrozenTeacherArchive,frozenTeacherArchiveOfValidatedWorld} from './post-graduation.js';
 import {careerResult} from './career.js';
 import {academicState} from './academics.js';
 import {runtimeOf} from './model.js';
@@ -25,19 +25,22 @@ export function projectSummerIntake({anchor,completion,academic,eligibilityRecei
    unresolved.push({personId:id,reason:'credential-not-established'});continue;
   }
   const r=p.subject?.registration;
-  if(!r){unresolved.push({personId:id,reason:'june-subject-choice-unverified'});continue;}
+  if(!r){unresolved.push({personId:id,reason:p.astSubmissionAttempt?.status??'june-subject-choice-unverified',
+   ...(p.astSubmissionAttempt?{receiptId:p.astSubmissionAttempt.receiptId}:{})});continue;}
   if(p.subject.registered===false&&r.subjects.length===0){excluded.push({personId:id,reason:'explicit-non-registration',receiptId:r.receiptId});continue;}
   need(p.graduationFlow==='education'&&p.subject.registered===true&&r.subjects.length&&p.gsat?.published&&p.gsat.results&&academic.students[id],
    'registered candidate lacks required academic records');
   if(p.confirmed){unresolved.push({personId:id,reason:'prior-confirmation-not-cleared'});continue;}
   candidates.push({personId:id,credential,credentialReceiptId:eligibilityReceiptId,graduationFlow:'education',confirmed:false,
    registration:{receiptId:r.receiptId,date:r.date,subjects:r.subjects},gsat:{published:true,subjects:p.gsat.results},listening:p.listening,
+   ...(Number.isInteger(p.group)?{group:p.group}:{}),...(Number.isInteger(p.secondaryGroup)?{secondaryGroup:p.secondaryGroup}:{}),
    academic:academic.students[id],preparation:p.preparation});
  }
  return copy({candidates,unresolved,excluded});
 }
-export function readVerifiedSummerIntake(world){
- const anchor=readFrozenTeacherArchive(world),completion=careerResult(world),rt=runtimeOf(world);
+export function readVerifiedSummerIntake(world){return summerIntakeOfValidatedWorld(world,readFrozenTeacherArchive(world));}
+export function summerIntakeOfValidatedWorld(world,anchor=frozenTeacherArchiveOfValidatedWorld(world)){
+ const completion=careerResult(world),rt=runtimeOf(world);
  const archives=rt.history.filter(h=>h.type==='cohort-completion'&&h.operationId===completion.operationId&&h.attemptId===completion.attemptId&&h.order<completion.order);
  need(archives.length===1,'unique verified original cohort archive required');
  const academic=academicState(world);

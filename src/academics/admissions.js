@@ -1,3 +1,4 @@
+import {chooseJuneSubjects,SUMMER_STUDENT_CHOICE} from './summer-student-choice.js';
 import {AST_SUBJECTS} from './ast-score.js';
 import {subjectAdmissionGrades,firstStageSubjectOrder,secondStageSubjectMerit,subjectAdmissionRules,selectSubjectApplicationAllocations} from './subject-admission-rules.js';
 /** Admissions is a projection inside the academic journal. No marks/credits mutation.
@@ -182,14 +183,29 @@ export function applyEntrance(s,i){
   if(node==='stars8-result'&&p.stars?.status==='interviewed'){const c=PROGRAMMES.find(c=>c.id===p.stars.programmeId);p.stars.status=p.stars.interview>=c.interviewThreshold?'admitted':'rejected';if(p.stars.status==='admitted'){const o=offer(p,'stars8',c,p.stars.interview,'regular',date);p.offers.push(o);p.restrictions.application=true;p.restrictions.technical=true;if(active(p))confirm(p,o,date);}}
   if(node==='application-allocation'&&active(p)&&!p.restrictions.application&&!e.gsatPolicy){const candidates=p.offers.filter(o=>['application','technical'].includes(o.route)&&o.status==='regular');const preferences=(p.preferences??p.applications.map(a=>a.programmeId)).map(id=>p.applications.find(a=>a.programmeId===id));const o=preferences.map(a=>candidates.find(o=>o.programmeId===a.programmeId)).find(Boolean)??preferences.map(a=>p.offers.find(o=>o.programmeId===a.programmeId&&o.status==='waitlist'&&o.merit>=PROGRAMMES.find(c=>c.id===o.programmeId).interviewThreshold-2)).find(Boolean);if(o){if(o.status==='waitlist')o.advancedAt=date;o.status='allocated';p.allocation=o.id;p.route='allocated';}else p.route=p.intent==='work'?'work':'subject-preparing';}
   if(node==='application-confirm'&&p.allocation&&active(p)){const o=p.offers.find(o=>o.id===p.allocation&&o.status==='allocated');if(o)confirm(p,o,date);}
-  if(node==='subject-register'&&e.gsatPolicy&&active(p)&&p.graduationFlow==='education'&&p.astChoice){
+  if(node==='subject-register'&&e.gsatPolicy&&active(p)&&p.graduationFlow==='education'&&i.studentChoicePolicy===SUMMER_STUDENT_CHOICE){
+   const receiptId=JSON.stringify([i.nodeId,i.sourceOrder,p.personId,SUMMER_STUDENT_CHOICE]);
+   if(!p.astChoice?.subjects.length){
+    const chosen=chooseJuneSubjects(p);
+    if(chosen?.subjects.length)p.astChoice={date,sourceOrder:i.sourceOrder,receiptId,
+     subjects:chosen.subjects,programmeIds:chosen.programmeIds,submittedBy:p.personId,basis:SUMMER_STUDENT_CHOICE};
+   }
+   // Mandatory means a sourced attempt even if legitimate criteria exclude every
+   // option. Never convert an invalid school/subject into an eligible submission.
+   p.astSubmissionAttempt={date,receiptId,submittedBy:p.personId,
+    status:p.astChoice?.subjects.length?'submitted':p.gsat?.published?'no-eligible-subject-route':'missing-official-gsat'};
+  }
+  if(node==='subject-register'&&e.gsatPolicy&&active(p)&&p.graduationFlow==='education'&&p.astChoice&&
+   (p.astChoice.subjects.length||i.studentChoicePolicy!==SUMMER_STUDENT_CHOICE)){
    const choice=p.astChoice;
    p.subject={registration:structuredClone(choice),registered:choice.subjects.length>0,observedAt:date,officialScore:null,distribution:null};
    if(p.subject.registered){p.route='subject-preparing';p.pending=['july-subject-exam','august-distribution'];}
    else p.pending=[];
   }
   if(node==='subject-register'&&!e.gsatPolicy&&subjectEligible(p)){p.route='subject-preparing';p.subject={registered:true,preparation:clamp(ability(l)*0.6+p.preparation*0.4),observedAt:date,officialScore:null,distribution:null};p.pending=['july-subject-exam','august-distribution'];}
-  if(node==='subject-register'&&e.gsatPolicy&&active(p)&&p.graduationFlow==='education'&&!p.astChoice){p.pending=['verified-subject-choice'];}
+  if(node==='subject-register'&&e.gsatPolicy&&active(p)&&p.graduationFlow==='education'&&!p.subject){
+   p.pending=[i.studentChoicePolicy===SUMMER_STUDENT_CHOICE?'no-eligible-subject-route':'verified-subject-choice'];
+  }
   if(node==='subject-register'&&active(p)&&(!e.gsatPolicy&&!subjectEligible(p)||e.gsatPolicy&&p.graduationFlow==='employment')){p.route=p.graduationFlow==='employment'?'exploring':p.intent==='work'?'work':p.intent==='retake'?'retake-planning':p.intent==='technical'?'vocational-or-other':'other';p.pending=p.graduationFlow==='employment'?[]:p.intent==='work'?['employment-counselling']:p.intent==='retake'?['next-year-exam-planning']:['alternative-route-counselling'];}
   if(before!==JSON.stringify(p))changes.push(p.personId);
  }

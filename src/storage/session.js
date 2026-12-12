@@ -1,3 +1,4 @@
+import {summerState,advanceSummer} from './summer.js';
 import {isDirectCareer,isIntegratedDirectCareer} from '../runtime/phase20-rules.js';
 import { semesterRetry,captureRetryCheckpoint,validateRetryCheckpoint } from '../runtime/retry-checkpoint.js';
 const PHASE20_PLAYER_OPS=new Set(['academic','advance-time','admit-event','aftercare-week','campus','finish-slot',
@@ -45,6 +46,17 @@ export async function createStoredSession(storage,slot,{afterPersist,loadTgSourc
       return publish(fresh,expectedToken);
     }),
     snapshot(){ready();return copyStored(current);},
+    summerState(){ready();return summerState(current.payload);},
+    advanceSummer:({nodeId,expectedToken})=>serial(async()=>{
+      ready();ensure(current.payload?.postGraduation,'POST_GRADUATION','Complete teacher career before summer admissions');
+      const disk=await storage.read(slot);
+      ensure(disk.token?.careerId===current.token.careerId&&expectedToken?.careerId===disk.token.careerId&&expectedToken?.attemptId===disk.token.attemptId,
+        'STALE','Summer admissions belong to another slot');
+      const next=advanceSummer(disk.payload,nodeId);
+      if(next.duplicate){current=disk;return {committed:true,recoveryRequired:false,receipt:next.settled,duplicate:true,token:structuredClone(disk.token)};}
+      ensure(sameToken(disk.token,expectedToken)&&sameToken(current.token,expectedToken),'STALE','Summer milestone changed; recover first');
+      return publish(next.payload,expectedToken,next.settled);
+    }),
     // Tiny name-only projection prevents cloning the entire three-year save
     // merely to detect newly generated people for the independent LRU ledger.
     savedGivenNames(){ready();return generatedGivenNames(current.payload?.world);},

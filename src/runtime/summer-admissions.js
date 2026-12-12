@@ -37,7 +37,7 @@ function uniqueReceipt(receipts,id){
 /** Provider inputs have to come from verified school/test-centre/distribution
  * records for this career. The provider is captured by code and not serialized.
  * The admission receipt stores its references and the resulting marks/results. */
-export function summerAdmissionsPolicy({frozenAcademic,authority}){
+export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=()=>false}){
  const snapshot=copy(frozenAcademic);
  need(nonempty(snapshot?.careerId)&&nonempty(snapshot.completionId)&&validSeed(snapshot.seed)&&typeof authority==='function','verified frozen academic inputs required');
  const candidates=keyedRows(snapshot.candidates,'personId');
@@ -52,8 +52,8 @@ export function summerAdmissionsPolicy({frozenAcademic,authority}){
     reg.subjects.every(s=>Object.hasOwn(AST_SUBJECTS,s)), 'verified June subject registration required');
   used.add(reg.receiptId);
  }
- function currentEvidence(node,submittedId){
-  const proof=authority(node.id);
+ function currentEvidence(node,submittedId,state){
+  const proof=authority(node.id,state);
   need(nonempty(submittedId)&&proof?.id===submittedId&&proof.nodeId===node.id&&proof.date===node.date&&
    proof.careerId===snapshot.careerId&&proof.completionId===snapshot.completionId&&proof.final===true,
    'missing or conflicting official evidence');
@@ -99,6 +99,10 @@ export function summerAdmissionsPolicy({frozenAcademic,authority}){
    need(row?.registrationReceiptId===p.registration.receiptId,'preference must match the student registration');
    uniqueReceipt(state.evidenceIds,row.id);
    dispositions.push({personId:id,evidenceId:row.id,reportedAt:row.date,status:row.status});
+   if(row.status==='no-eligible-programme'){
+    need(row.date===node.date&&row.choices?.length===0&&row.submittedBy===id,'student submission attempt must exist on the official close');
+    continue;
+   }
    if(row.status==='not-submitted'){
     need(row.date===node.date&&row.choices===null,'unsubmitted entry cannot contain a choice');
     continue;
@@ -108,8 +112,9 @@ export function summerAdmissionsPolicy({frozenAcademic,authority}){
      DISTRIBUTION_PROGRAMMES[c].route==='general-distribution'),'late, ineligible or fabricated preference');
    submissions.push({personId:id,preferenceReceiptId:row.id,preferences:[...row.choices]});
   }
+  state.dispositions=dispositions.sort((a,b)=>compare(a.personId,b.personId));
   state.preferences=submissions.sort((a,b)=>compare(a.personId,b.personId));
-  return {evidenceId:proof.id,submissions:state.preferences,dispositions:dispositions.sort((a,b)=>compare(a.personId,b.personId))};
+  return {evidenceId:proof.id,submissions:state.preferences,dispositions:state.dispositions};
  }
  function releaseResults(state,node,proof){
   need(state.preferences&&state.publication,'verified preferences and published AST marks required');
@@ -123,7 +128,7 @@ export function summerAdmissionsPolicy({frozenAcademic,authority}){
   const admitted=new Map(placement.map(x=>[x.personId,x]));
   state.outcomes=[...candidates.keys()].sort(compare).map(personId=>{
    const match=admitted.get(personId);
-   return match?{...match,status:'offered',publishedAt:node.date}:{personId,status:rows.some(r=>r.personId===personId)?'not-placed':'not-submitted',publishedAt:node.date};
+   return match?{...match,status:'offered',publishedAt:node.date}:{personId,status:rows.some(r=>r.personId===personId)?'not-placed':state.dispositions.find(r=>r.personId===personId)?.status??'not-submitted',publishedAt:node.date};
   });
   state.allocationRef=proof.id;
   return {evidenceId:proof.id,seats:proof.availableSeats,outcomes:state.outcomes};
@@ -142,15 +147,17 @@ export function summerAdmissionsPolicy({frozenAcademic,authority}){
    uniqueReceipt(state.evidenceIds,row.id);
    confirmed.push({personId:p.personId,programmeId:p.programmeId,status:row.status,date:row.date,evidenceId:row.id});
   }
-  state.confirmation=confirmed;
+  state.confirmation=confirmed;state.confirmationDate=node.date;
   return {evidenceId:proof.id,confirmation:confirmed};
  }
  function validAugustConfirmation(date){return typeof date==='string'&&/^2029-08-(1[3-9]|2[0-9]|3[01])$/.test(date)&&date>=AUGUST_RESULT_DAY;}
+ function sealReady(s){return !!s.confirmation&&seasonComplete(s)===true;}
  function next(s){
+  if(s.index===POST_GRADUATION_MILESTONES.length+1&&sealReady(s))return {id:'seal',kind:'seal',date:s.confirmationDate};
   const fixed=POST_GRADUATION_MILESTONES[s.index];
   if(fixed)return fixed;
   if(s.index!==POST_GRADUATION_MILESTONES.length)return undefined;
-  const row=authority('distribution-confirmation');
+  const row=authority('distribution-confirmation',s);
   // No synthetic acceptance, date or transition. Advance only when the
   // confirmed institutional record actually exists within this civil month.
   if(row?.final===true&&validAugustConfirmation(row.date))
@@ -165,7 +172,7 @@ export function summerAdmissionsPolicy({frozenAcademic,authority}){
   next,
   apply(state,node,data){
    need(data&&Object.keys(data).length===1&&nonempty(data.evidenceId)&&same(node,next(state)),'only the next official evidence reference may be submitted');
-   const proof=currentEvidence(node,data.evidenceId);
+   const proof=currentEvidence(node,data.evidenceId,state);
    uniqueReceipt(state.evidenceIds,proof.id);
    const handlers={exam:doExam,publication:publishExam,preference:closePreferences,allocation:releaseResults,confirmation:confirmResults};
    const result=handlers[node.kind](state,node,proof);state.index++;
@@ -173,7 +180,7 @@ export function summerAdmissionsPolicy({frozenAcademic,authority}){
   },
   // This reducer does not decide legal alternate routes or the season-end
   // readiness of other pupils, so it cannot authorize slot sealing.
-  canSeal:()=>false,
+  canSeal:sealReady,
  };
 }
 

@@ -6,7 +6,7 @@ const release=POST_GRADUATION_MILESTONES.find(node=>node.kind==='publication').d
 const allocation=POST_GRADUATION_MILESTONES.find(node=>node.kind==='allocation').date;
 const date=value=>'<time datetime="'+value+'">'+value+'</time>';
 export function renderPlannedSummerCalendar(stage){
- if(stage!=='teacher-frozen')return '';
+ if(!['teacher-frozen','admissions-pending'].includes(stage))return '';
  return '<details data-summer-admissions-calendar><summary>查看分科與分發時程</summary>'+
   '<p>以下是遊戲內時程，升學結果尚未封存。</p><dl>'+
   '<dt>分科測驗</dt><dd>'+date(examDays[0])+'～'+date(examDays[1])+'</dd>'+

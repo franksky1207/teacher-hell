@@ -51,7 +51,7 @@ self.onmessage=async({data})=>{
    };
    return self.navigator?.locks?.request?self.navigator.locks.request('teacher-hell:development:career-names',work):work();
   }
-  if(['request','initialize','restart','replaceOpening','import','delete','retry'].filter(k=>Object.hasOwn(data,k)).length>1)throw Error('One stored operation per worker request');
+  if(['request','initialize','restart','replaceOpening','import','delete','retry','summerAdvance'].filter(k=>Object.hasOwn(data,k)).length>1)throw Error('One stored operation per worker request');
   if(data.request){await session.execute(data.request,{expectedToken:data.expectedToken});
    const after=session.savedGivenNames();const fresh=after.filter(name=>!before.has(name));
    if(fresh.length)await rememberCommitted(fresh);
@@ -63,6 +63,7 @@ self.onmessage=async({data})=>{
    await session.retry(data.retry);
    // Retry restores saved people; no new names enter the cross-slot ledger.
   }
+  if(data.summerAdvance)await session.advanceSummer({nodeId:data.summerAdvance,expectedToken:data.expectedToken});
   if(data.initialize)await saveNewCareer(data.initialize,()=>session.initialize(data.initialize));
   if(data.restart)await saveNewCareer(data.restart,()=>session.restart(data.restart,{expectedToken:data.expectedToken,confirmed:data.confirmed}));
   if(data.replaceOpening)await saveNewCareer(data.replaceOpening,()=>session.import(encodeSave(createSave(data.replaceOpening,data.replaceOpening)),{expectedToken:data.expectedToken,confirmed:data.confirmed}));
@@ -80,7 +81,7 @@ self.onmessage=async({data})=>{
   }else if(data.summary){
    const plan=w?.extensions['teacher-hell/world'].plan;
    self.postMessage({ok:true,token:snap.token,summary:w?{prepared:isDirectCareer(w)&&!isIntegratedDirectCareer(w),completed:!!careerResult(w),graduationStage:snap.payload.postGraduation?.stage??null,maxYears:careerYears(planMode(plan)),subject:plan.subject,date:w.position.date,slotId:w.position.slotId,statisticsPeriodId:w.position.statisticsPeriodId,grade:gradeAt(w.position.date,plan.startYear),serviceYear:w.position.serviceYear,tenure:teacherTenure(w),teacherName:teacherDisplayName(w)}:null});
-  }else self.postMessage({ok:true,record:{payload:w?{world:w,graduationStage:snap.payload.postGraduation?.stage??null}:null,token:snap.token,retryStreams:Object.keys(snap.payload?.opening?.random??{})},nameMemoryWarning});
+  }else self.postMessage({ok:true,record:{payload:w?{world:w,graduationStage:snap.payload.postGraduation?.stage??null,summer:snap.payload.postGraduation?session.summerState():null}:null,token:snap.token,retryStreams:Object.keys(snap.payload?.opening?.random??{})},nameMemoryWarning});
  }catch(error){self.postMessage({ok:false,message:error.message,code:error.code});}
  finally{await storage?.close();}
 };

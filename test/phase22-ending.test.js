@@ -83,3 +83,23 @@ test('22-E frozen teacher calendar uses approved dates without declaring live ad
  assert.match(calendar,/升學結果尚未封存/);
  assert.doesNotMatch(calendar,/已錄取|已放榜|確認日期|<button/);
 });
+
+test('22-E summer UI exposes only available institutional step, and confirmation separately',async()=>{
+ const {renderSummerAdmissions}=await import('../web/summer-admissions-view.js');
+ const studentName=()=>'<學生>';
+ const programmeName=()=>'某系';
+ const frozen=renderSummerAdmissions({stage:'teacher-frozen',next:{id:'ast-sitting-1',date:'2029-07-14'},sealed:{secret:33},outcomes:null},{studentName,programmeName});
+ assert.match(frozen,/summer-advance:ast-sitting-1/);
+ assert.doesNotMatch(frozen,/secret|<select|<input|已確認錄取|正式分科成績/);
+ const offered={personId:'a',programmeId:'g1',status:'offered'};
+ const state={stage:'admissions-pending',next:{id:'distribution-confirmation',date:'2029-08-13'},outcomes:[offered]};
+ const html=renderSummerAdmissions(state,{studentName,programmeName});
+ assert.match(html,/&lt;學生&gt;：某系・已放榜，待確認/);
+ assert.doesNotMatch(html,/已確認錄取/);
+ const sealed=renderSummerAdmissions({...state,stage:'sealed',confirmation:[{personId:'a',status:'confirmed'}]},{studentName,programmeName});
+ assert.match(sealed,/已確認錄取/);
+ assert.doesNotMatch(sealed,/summer-advance/);
+ const pending=renderSummerAdmissions({stage:'admissions-pending',next:null,outcomes:[{personId:'a',status:'no-eligible-programme'}]},{studentName,programmeName});
+ assert.match(pending,/暫無符合採計條件/);
+ assert.doesNotMatch(pending,/已確認錄取|summer-advance/);
+});

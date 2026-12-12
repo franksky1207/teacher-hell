@@ -286,3 +286,68 @@ test('22-D June subject decision requires student submission and dates; unknown 
  assert.deepEqual(result.excluded,[{personId:'declined',reason:'explicit-non-registration',receiptId:'office-choice-11'}]);
  assert.deepEqual(result.unresolved,[{personId:'unknown',reason:'june-subject-choice-unverified'}]);
 });
+
+test('22-D formal NPC choices submit in-window, preserve direct employment, and never assign an unearned offer',async()=>{
+ const {applyEntrance,GENERAL_ENTRANCE_POLICY}=await import('../src/academics/admissions.js');
+ const {emptyAcademics,createLearner,GENERAL_HIGH_SCHOOL_PATHS}=await import('../src/academics/learning.js');
+ const {createRandom}=await import('../src/numeric/random.js');
+ const {GSAT_JOURNAL_POLICY}=await import('../src/academics/gsat-journal.js');
+ const {SUMMER_STUDENT_CHOICE}=await import('../src/academics/summer-student-choice.js');
+ const {projectSummerIntake}=await import('../src/runtime/summer-intake.js');
+ const {officialSummerAuthority}=await import('../src/runtime/official-summer.js');
+ const {summerAdmissionsPolicy,publicSummerAdmissionView}=await import('../src/runtime/summer-admissions.js');
+ const {DISTRIBUTION_PROGRAMMES}=await import('../src/academics/distribution-programmes.generated.js');
+ const {createPostGraduationSection:start,applyPostGraduationSection:apply,replayPostGraduationSection:replay}=await import('../src/runtime/post-graduation.js');
+ const s=emptyAcademics(2),people=['candidate','worker','blocked','prior'];s.paths=GENERAL_HIGH_SCHOOL_PATHS;
+ const full={raw:100,rawMax:100,grade15:15,grade60:60,status:'present'};
+ const zero={raw:0,rawMax:100,grade15:0,grade60:0,status:'absent'};
+ for(const [i,id] of people.entries()){
+  s.students[id]=createLearner(createRandom(754+i),2,s.paths);
+  for(const x of Object.values(s.students[id].subjects))Object.assign(x,{mastery:100,state:100,participation:100,attendance:100});
+ }
+ applyEntrance(s,{node:'init',date:'2028-07-24',cohort:2026,policy:GENERAL_ENTRANCE_POLICY,gsatPolicy:GSAT_JOURNAL_POLICY,people,continuousIds:people,seed:'npc-registered'});
+ for(const p of Object.values(s.entrance.students))Object.assign(p,{group:1,secondaryGroup:1,preparation:100,
+  graduationFlow:p.personId==='worker'?'employment':'education',gsat:{registered:true,published:true,results:{英文:full,國文:full}}});
+ Object.assign(s.entrance.students.blocked.gsat,{results:{}});
+ s.entrance.students.prior.confirmed={programmeId:'group1-tier1'};
+ s.entrance.students.candidate.astChoice={date:'2029-06-10',sourceOrder:8,receiptId:'earlier-optional-opt-out',subjects:[]};
+ applyEntrance(s,{node:'subject-register',nodeId:'subject-register',date:'2029-06-19',sourceOrder:10,people,
+  continuousIds:people,studentChoicePolicy:SUMMER_STUDENT_CHOICE});
+ assert.deepEqual(s.entrance.students.candidate.subject.registration.subjects,['歷史','地理','公民與社會']);
+ assert.equal(s.entrance.students.candidate.subject.registration.submittedBy,'candidate');
+ assert.equal(s.entrance.students.worker.subject,undefined);
+ assert.equal(s.entrance.students.prior.subject,undefined);
+ const completion={id:anchor.completionId,at:{date:anchor.at},data:{careerId:anchor.careerId,postCareerEligibility:people.map(personId=>({
+  personId,educationEligibility:'high-school-diploma',admission:{routeEligibility:personId==='prior'?'confirmed':'no-confirmation'},
+ }))}};
+ const intake=projectSummerIntake({anchor,completion,academic:s,eligibilityReceiptId:'cohort'});
+ assert.deepEqual(intake.excluded.map(x=>x.reason),['employment','earlier-confirmation']);
+ assert.equal(s.entrance.students.blocked.astSubmissionAttempt.submittedBy,'blocked');
+ assert.deepEqual(intake.unresolved,[{personId:'blocked',reason:'no-eligible-subject-route',receiptId:s.entrance.students.blocked.astSubmissionAttempt.receiptId}]);
+ const inventory=Object.fromEntries(Object.keys(DISTRIBUTION_PROGRAMMES).filter(id=>DISTRIBUTION_PROGRAMMES[id].route==='general-distribution').map(id=>[id,id==='group1-tier0'?1:0]));
+ const run=(candidates,seats)=>{
+  const authority=officialSummerAuthority(anchor,candidates,seats);
+  const policy=summerAdmissionsPolicy({frozenAcademic:{...anchor,seed:123,candidates},authority,seasonComplete:x=>x.confirmation.every(r=>r.status==='confirmed')&&x.confirmation.length===candidates.length});
+  let lane=start(anchor,policy),result=replay(lane,anchor,policy);
+  const step=()=>{
+   const n=policy.next(result.state);
+   const req={id:n.id,nodeId:n.id,kind:n.kind,date:n.date,data:n.kind==='seal'?null:{evidenceId:authority(n.id,result.state).id}};
+   result=apply(JSON.parse(JSON.stringify(lane)),anchor,req,policy);lane=result.section;
+   assert.equal(apply(lane,anchor,req,policy).duplicate,true);
+  };
+  step();step();assert.equal(publicSummerAdmissionView(result.state).publication,null);
+  step();step();assert.equal(publicSummerAdmissionView(result.state).outcomes,null);
+  step();step();
+  if(policy.next(result.state))step();
+  return result;
+ };
+ const valid=run(intake.candidates,inventory);
+ assert.equal(valid.state.outcomes[0].programmeId,'group1-tier0');
+ assert.equal(valid.state.confirmation[0].status,'confirmed');assert.equal(valid.status,'sealed');
+ assert.deepEqual(valid.section.anchor,anchor);
+ assert.equal(run(intake.candidates,Object.fromEntries(Object.keys(inventory).map(id=>[id,0]))).state.outcomes[0].status,'not-placed');
+ const invalid=run([{...intake.candidates[0],gsat:{published:true,subjects:{英文:zero,國文:zero}},
+  preparation:0,academic:{subjects:Object.fromEntries(Object.keys(s.students.candidate.subjects).map(k=>[k,{mastery:0,state:0,participation:0,attendance:0}]))}}],inventory);
+ assert.equal(invalid.state.outcomes[0].status,'no-eligible-programme');
+ assert.equal(invalid.status,'admissions-pending');
+});

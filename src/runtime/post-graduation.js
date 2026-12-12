@@ -1,4 +1,4 @@
-/** 22-A: a replayable, admissions-only section for a future v3 activation.
+/** 22-A: a replayable, admissions-only section for the same v3 slot.
  * Date/qualification evidence belongs to a trusted 21-E transaction policy,
  * never to the caller or the serialized section. No teacher-world writes here.
  */
@@ -33,8 +33,8 @@ export function readFrozenTeacherArchive(world){
  return frozenTeacherArchiveOfValidatedWorld(world);
 }
 
-/** The official June checkpoint of the v3 envelope. Future admissions receipts
- * have no trusted runtime owner yet, so this stage only accepts an empty lane. */
+/** The official June checkpoint of the v3 envelope, before any independent
+ * summer admission receipts have been accepted. */
 export function frozenTeacherSaveSection(anchor){
  checkAnchor(anchor);
  return {version:POST_GRADUATION_VERSION,stage:'teacher-frozen',anchor:copy(anchor),admissions:null};

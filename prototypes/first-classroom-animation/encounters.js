@@ -17,15 +17,15 @@ function register(art,title,seconds,music,students,locations,dates,names,words,w
 register('gate','新學年開學',6,'school',[1,21],gate,
  '2026-08-24 2027-08-23 2028-08-28',grades,
  ['從今天起，是高中生了。','又走過這道校門。','最後一次，迎接新學年。'],summer);
-register('thanks','教師節活動',6,'touching',[2,3,22],hall,
+register('thanks','教師節活動',7,'touching',[2,3,22],hall,
  '2026-10-01 2027-09-30 2028-09-27',grades,['老師，謝謝您。'],summer);
 register('night','萬聖節活動',6,'absurd',[4,5,23],'school-courtyard-day',
  '2026-10-27 2027-10-26 2028-10-30',grades,['今天的校園，有點不一樣。'],summer);
-register('stars','聖誕晚會',7,'touching',[6,7,24],'school-auditorium-christmas',
+register('stars','聖誕晚會',9,'touching',[6,7,24],'school-auditorium-christmas',
  '2026-12-24 2027-12-23 2028-12-21',grades,['燈亮了，晚會開始。'],winter);
-register('fair','春季園遊會',6,'playful',[8,25,26],'school-spring-fair-stalls-day',
+register('fair','春季園遊會',7,'playful',[8,25,26],'school-spring-fair-stalls-day',
  '2027-05-14 2028-05-19 2029-05-18',grades,['商家攤位前，先逛哪一攤？'],summerSport);
-register('visit','日本學校參訪',6,'school',[9,27,28],gate,
+register('visit','日本學校參訪',8,'school',[9,27,28],gate,
  '2026-11-11',['高一上'],['歡迎來到我們的學校！'],summer);
 register('clubs','社團成果發表',6,'playful',[10,29],day,
  '2027-01-08 2027-06-04 2028-01-07 2028-06-16',terms,
@@ -33,7 +33,7 @@ register('clubs','社團成果發表',6,'playful',[10,29],day,
 register('parents','家長日／親師座談',6,'school',[11,30],day,
  '2026-09-05 2027-02-27 2027-09-04 2028-02-26 2028-09-09 2029-03-03',terms,
  ['留一點時間，聽彼此說。'],[summer,winter,summer,winter,summer,winter]);
-register('future','升學輔導／大學博覽會',6.5,'school',[12,31,32],'school-auditorium-university-fair-day',
+register('future','升學輔導／大學博覽會',8,'school',[12,31,32],'school-auditorium-university-fair-day',
  '2027-03-15 2028-03-13',['高一下','高二下'],['有好多條路，慢慢看。'],winter);
 register('camp','寒暑輔開始',5.5,'school',[13,33],
  [gate,day,gate,day,gate],'2026-07-20 2027-01-25 2027-07-19 2028-02-07 2028-07-24',
@@ -46,13 +46,13 @@ register('year','新年跨年',7,'touching',[15,35],'school-classroom-night',
 register('mock','學測模擬考',5.5,'serious',[16,36],day,
  '2028-07-27 2028-09-06 2028-10-26 2028-12-13',['第一次','第二次','第三次','第四次'],
  ['第一天，沉住氣。'],[summerSport,summer,summerSport,winter]);
-register('gsat','正式學測開考',6.5,'serious',[17,37],entrance,
+register('gsat','正式學測開考',8,'serious',[17,37],entrance,
  '2029-01-20',['首日'],['考場入口　・　開考在即'],winter);
 register('subject','分科模擬考',5.5,'serious',[18,38],day,
  '2029-03-01 2029-05-02',['第一次','第二次'],['分科模考　・　應試同學準備'],[winterSport,summer]);
 register('last','高三畢業考',6,'serious',[19,39],day,
  '2029-05-09',['高三下'],['畢業考首日，準備作答。'],summer);
-register('ast','分科測驗開考',6.5,'serious',[20,40],[entrance,lounge],
+register('ast','分科測驗開考',8,'serious',[20,40],[entrance,lounge],
  '2029-07-14 2029-07-15',['第一天','第二天'],['只限當日報考科目'],summer);
 
 // Photos are shown in a separate album prologue, not composited as attendees.
@@ -101,7 +101,7 @@ function dial(x,y,t,art){
   label(code,x,y+153,34);
 }
 function accents(art,w,h,t,u){
-  if(art==='fair')festival(w,h,t,true);
+  if(art==='fair'&&t>1.4)festival(w,h,t-1.4,true);
   if(art==='clubs'||art==='stars'){
     for(const side of [-1,1]){
       ctx.save();ctx.translate(w*(.5+side*.4),0);ctx.rotate(side*(.28+.12*Math.sin(t*2)));
@@ -139,18 +139,21 @@ function encounter(t){
   const {art,title}=program[index];
   const {image,people,caption}=shots[0];
   const u=t/duration, memory=album.has(art),exam=exams.has(art);
-  const phase=ease((u-.04)/.9),zoom=1.09+.075*phase;
+  const special=art==='ast'||art==='gsat';
+  const phase=ease((u-.04)/.9),zoom=1.09+.075*phase+(special ? .16*(1-ease((t-3)/3)):0);
   const pan=(phase-.5)*.075;
   ctx.drawImage(image,w*((1-zoom)/2+(tall?0:pan)),h*((1-zoom)/2+(tall?pan:0)),w*zoom,h*zoom);
   ctx.save();
   accents(art,w,h,t,u);
+  if(art==='stars') stage(w,h,t,true);
   if(memory){
     ctx.fillStyle=art==='year'?'#082232af':'#08223255';
     ctx.fillRect(0,0,w,h);
   }else{
     const trio=people.length===3;
     people.forEach((person,i)=>{
-      const enter=ease((u-.12-i*.085)/.23);
+      const delay={thanks:2.4,stars:1.6,fair:1.8,visit:3,future:4.25}[art]||0;
+      const enter=ease(((t-delay)/(duration-delay)-.12-i*.085)/.23);
       const middle=trio&&i===2;
       const side=middle?0:i?1:-1;
       const spread=tall?(trio ? .264:.215):(trio||exam ? .29:.19);
@@ -164,7 +167,7 @@ function encounter(t){
   }
   ctx.globalAlpha=1;
   ctx.shadowColor='#071c22';ctx.shadowBlur=12;
-  if(exam)dial(w/2,h*(memory ? .43:tall ? .15:.31),t,art);
+  if(exam)dial(w/2,h*(special ? .5:memory ? .43:tall ? .15:.31),t,art);
   if(art==='year'){
     const turn=ease((u-.55)/.17);
     ctx.save();ctx.translate(w/2,h*.48);
@@ -193,7 +196,8 @@ function encounter(t){
   ctx.globalAlpha=Math.abs(1-2*swap);
   label(swap<.5?title:caption,center,h*.921,tall?50:54);
   ctx.restore();
-  if(memory)photoIntro(people,w,h,u);
+  schoolCue(art,w,h,t);
+  if(memory)photoIntro(people,w,h,special?t/6.5:u);
   if(art==='gate'){
     const curtain=w*.5*(1-ease(u*5));
     ctx.fillStyle='#112e2f';ctx.fillRect(0,0,curtain,h);ctx.fillRect(w-curtain,0,curtain,h);

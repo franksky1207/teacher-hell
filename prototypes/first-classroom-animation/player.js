@@ -9,8 +9,8 @@ let index=0,variant=0,versionData,shots=[],ticket=0,ready=false,muted=false;
 function paint(t){
   time=t;
   // Reduced motion uses stills at each cut, including all three travel days.
-  const length=duration/(index?shots.length:1);
-  const at=!reduced?t:!index?duration:(Math.min(shots.length-1,Math.floor(t/length))+.8)*length;
+  const {start:begin,end}=cutAt(t);
+  const at=!reduced?t:!index?duration:begin+(end-begin)*.88;
   if(index===0) classroom(at);
   else if(program[index].art) encounter(at);
   else montage(at);
@@ -58,8 +58,21 @@ async function prepare(){
   const item=program[index];
   versionData=item.versions[variant];
   duration=item.seconds;range.max=duration;
-  audio.src=new URL('assets/music/'+item.music+'.ogg',web);
+  const source=new URL('assets/music/'+item.music+'.ogg',web).href;
   audio.preload='auto';
+  if(audio.src!==source)audio.src=source;
+  // Buffer alongside image decoding, never block a silent preview indefinitely.
+  const musicReady=muted||audio.readyState>=3?null:new Promise(resolve=>{
+    const done=()=>{
+      clearTimeout(timeout);
+      audio.removeEventListener('canplay',done);
+      audio.removeEventListener('error',done);
+      resolve();
+    };
+    const timeout=setTimeout(done,1800);
+    audio.addEventListener('canplay',done);
+    audio.addEventListener('error',done);
+  });
   const cache=new Map();
   function get(path){
     if(!cache.has(path))cache.set(path,load(path));
@@ -79,6 +92,8 @@ async function prepare(){
       const image=await get('backgrounds/'+mode+'/'+shot.bg+'.webp');
       return {...shot,image,people};
     }));
+    if(id!==ticket)return;
+    await musicReady;
     if(id!==ticket)return;
     shots=result;
     const view=layouts[mode];

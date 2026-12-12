@@ -2,7 +2,7 @@
 const $ = selector => document.querySelector(selector);
 const canvas = $('canvas');
 const ctx = canvas.getContext('2d');
-let duration = 7.5;
+let duration = program[0].seconds;
 const layouts = {
   desktop: { w:1600, h:900, board:.377, font:63, pan:[.06,0],
     // horizontal centre, baseline, scale by depth
@@ -39,15 +39,22 @@ function classroom(t) {
   ctx.save();
   ctx.translate(x+w*zoom/2,y+h*zoom*board);
   ctx.scale(zoom,zoom);
-  ctx.globalAlpha = ease((t-.35)/.6)*(1-ease((t-2)/.55));
+  ctx.globalAlpha = ease((t-.45)/.5)*(1-ease((t-3.45)/.6));
   ctx.textAlign = 'center';
   ctx.fillStyle = '#fffce6';
   ctx.font = 'bold '+font+'px "Noto Serif CJK TC",serif';
-  ctx.fillText('第一次進教室',0,0);
+  const title='第一次進教室';
+  [...title].forEach((letter,i)=>{
+    ctx.save();ctx.globalAlpha*=ease((t-.55-i*.18)/.25);
+    ctx.fillText(letter,(i-2.5)*font,0);ctx.restore();
+  });
+  ctx.globalAlpha*=ease((t-1.75)/.8);
   ctx.font = font*.47+'px serif';
   ctx.fillText('二〇二六・夏　｜　三年的開始',0,font*.85);
   ctx.restore();
 
+  const sunrise=ease(t/3.8),door=ease(t/1.15);
+  t=Math.max(0,t-1.5);
   cast.forEach((student,i) => {
     const enter = ease((t-2.22-i*.51)/.95);
     if (!enter) return;
@@ -63,10 +70,10 @@ function classroom(t) {
       cx*w+shift-(left+width/2)*s,base*h-(top+height)*s+nod*h*.011,512*s,1152*s);
   });
   ctx.globalAlpha = 1;
-  const light = ctx.createRadialGradient(0,h*.27,0,0,h*.27,w*.85);
+  const light = ctx.createRadialGradient(w*sunrise*.58,h*.22,0,w*sunrise*.58,h*.22,w*.72);
   light.addColorStop(0,'#fff2bf');
   light.addColorStop(1,'#fff2bf00');
-  ctx.globalAlpha = .12+.47*Math.sin(Math.PI*ease(t/2));
+  ctx.globalAlpha = .12+.47*Math.sin(Math.PI*sunrise);
   ctx.fillStyle = light;
   ctx.fillRect(0,0,w,h);
   ctx.fillStyle = '#fffadd';
@@ -78,7 +85,7 @@ function classroom(t) {
   }
   ctx.globalAlpha = 1;
   ctx.fillStyle = '#142826';
-  ctx.fillRect(w*ease(t/.86),0,w,h);
+  ctx.fillRect(w*door,0,w,h);
 }
 
 // 共用的鏡頭座標。長邊 1600，短邊 900，字級以短邊為準。
@@ -114,28 +121,21 @@ function festival(w,h,t,flags){
 }
 function montage(t){
   const {w,h}=layouts[mode], tall=h>w;
-  const count=shots.length, length=duration/count;
-  const n=Math.min(count-1,Math.floor(t/length)),u=(t-n*length)/length;
+  const count=shots.length;
+  const {n,u,start}=cutAt(t);
   const {image,people,cell,caption}=shots[n];
   const move=reduced?0:ease(u), sign=n%2?1:-1;
-  const zoom=1.09+.075*move;
+  const zoom=1.09+.075*move+(index===6 ? .19*ease((t-1)/3)*(1-ease((t-5)/2)):0);
   const dx=tall?0:sign*(move-.5)*.075,dy=tall?(move-.5)*.08:0;
   ctx.drawImage(image,w*((1-zoom)/2+dx),h*((1-zoom)/2+dy),w*zoom,h*zoom);
-  if(index===2){
-    ctx.fillStyle='#101d4166';ctx.fillRect(0,0,w,h);
-    for(const s of [-1,1]){
-      ctx.save();ctx.translate(w*(.5+s*.38),0);
-      ctx.rotate(s*(.27+.14*Math.sin(t*2)));
-      const light=ctx.createLinearGradient(0,0,0,h);
-      light.addColorStop(0,'#fff5bfc9');light.addColorStop(1,'#fff7cd00');
-      ctx.fillStyle=light;ctx.beginPath();ctx.moveTo(0,0);
-      ctx.lineTo(210,h);ctx.lineTo(-210,h);ctx.fill();ctx.restore();
-    }
-  }
+  if(index===2||index===7&&n===0)stage(w,h,t,false);
+  if(index===1&&n===0)race(w,h,t);
   const finale=index===8;
-  const enterAt=index===4 ? .04 : .15;
+  const enterAt=index===4 ? .04 : index===2 ? .29 : finale ? .37 : .15;
   people.forEach((person,i)=>{
-    const enter=ease((u-enterAt-i*.065)/.21);
+    // Let the date leaf clear before the first pair enters each travel day.
+    const dateLeaf=index===4&&[0,3,5].includes(n);
+    const enter=dateLeaf?ease((t-start-1.42-i*.14)/.46):ease((u-enterAt-i*.065)/.21);
     const side=i?1:-1;
     const scale=tall ? .76 : 1.09;
     const spread=tall ? .222 : (finale || index===5 || index===6 ? .29 : .18);
@@ -145,7 +145,12 @@ function montage(t){
       h*scale,cell??(u>.53+i*.07?(index===6?4:1):0));
   });
   ctx.globalAlpha=1;
-  if(index===1||index===2&&u>.67||index===7&&n===2)festival(w,h,t,index===1);
+  if(index===1&&t>=8.4||index===2&&u>.67||index===7&&n===2)festival(w,h,t,index===1);
+  if(index===1&&t>=2.55&&t<4)ribbon(w,h,t);
+  if(index===2)rhythm(w,h,t);
+
+  if(index===4)travel(w,h,n,t,u);
+  if(index===7)memories(w,h,n,t);
   if(index===3||index===4){
     ctx.strokeStyle='#fff9ecdd';ctx.lineWidth=8;
     ctx.strokeRect(24,24,w-48,h-48);
@@ -167,31 +172,28 @@ function montage(t){
   const shade=ctx.createLinearGradient(0,h*.65,0,h);
   shade.addColorStop(0,'#06232700');shade.addColorStop(1,'#061f26f7');
   ctx.fillStyle=shade;ctx.fillRect(0,0,w,h);
-  const reveal=ease((u-.32)/.17);
+  const reveal=finale?ease((t-5.4)/1.45):ease((t-3.4)/1.9);
   if(index===6||finale){
     ctx.fillStyle='rgba(8,32,44,'+(.55*(1-reveal))+')';ctx.fillRect(0,0,w,h);
     const cy=h*(tall ? .15 : .33);
     ctx.save();ctx.translate(w/2,cy);
     ctx.fillStyle='#123533ed';ctx.strokeStyle='#edcd89';ctx.lineWidth=3;
     if(finale){
-      const r=(tall?127:140)*(.65+.35*reveal);
-      ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill();ctx.stroke();
-      ctx.globalAlpha=reveal;
-      label('SABCDE'[variant],0,31,130,'#ffe1a0');
-      label('展示範例',0,82,28);
+      award(w,h,t,reveal);
     }else{
-      ctx.fillRect(-190,-48,380,96);ctx.strokeRect(-190,-48,380,96);
-      label(reveal<.5?'等待公布'+'.'.repeat(Math.floor(t*3)%4):'成績已公布',0,16,43);
+      bulletin(t,reveal);
     }
     ctx.restore();
   }
   ctx.save();
   ctx.shadowColor='#072322';ctx.shadowBlur=9;
-  const sub=finale?'展示範例・未讀取存檔':index===5?'學期回顧':versionData.date;
+  const sub=index===7&&n===1?'三年的回憶':index===4?'2028.05.'+[10,10,10,11,11,12,12][n]:finale?'展示範例・未讀取存檔':index===5?'學期回顧':versionData.date;
   label(sub,w/2,h*.835,tall?34:28,'#ffdf9c');
   label(index===6&&reveal<.5?'查詢前的幾秒鐘':caption,w/2,h*.915,tall?54:56);
   ctx.restore();
-  const fade=Math.min(ease(u*9),n===count-1?1:ease((1-u)*9));
+  const join=index===1&&t>=4&&t<=5.3;
+  if(join)wipe(w,h,(t-4)/1.3,'校　慶');
+  const fade=join?1:Math.min(ease(u*9),n===count-1?1:ease((1-u)*9));
   ctx.globalAlpha=1-fade;ctx.fillStyle=index===7?'#fff5da':'#0b2a2c';
   ctx.fillRect(0,0,w,h);ctx.globalAlpha=1;
 }

@@ -1,75 +1,189 @@
-import hashlib,json,os,re,sys,shutil
-from pathlib import Path
-base,candidate,out,legacy=[Path(p) for p in sys.argv[1:5]]
-def sha(b):return hashlib.sha256(b).hexdigest()
-def blob(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
-inv=json.loads(base.read_bytes()); assert not inv['truncated']
-assert all(x['type'] in ('tree','blob') for x in inv['tree'])
-before={x['path']:x for x in inv['tree'] if x['type']=='blob'}
-assert len(before)==sum(x['type']=='blob' for x in inv['tree'])
-assert all(x['mode'] in ('100644','100755') for x in before.values())
-after=dict(before); changes=[]; reused=[]
-assert not out.exists()
-common=json.loads((candidate/'three-page-release.json').read_bytes())
-assert common['status']=='isolated-candidate-do-not-publish'
-rid=common['releaseId']
-assert re.fullmatch(r'[a-f0-9]{64}',rid)
-assert blob(legacy.read_bytes())==before['stories/data/index.json']['sha']
-common.update(schema='teacher-hell-three-page-release/1',status='verified-source-public-layout')
-commonbytes=(json.dumps(common,ensure_ascii=False,indent=2)+'\n').encode()
-releasefiles={}
-def add(rel,b):
-    old=before.get(rel); h=blob(b)
-    if old and old['sha']==h:
-        reused.append(rel); assert old['size']==len(b); return
-    assert re.fullmatch(
-        r'(?:preview/(?:index\.html|preview-release\.json|release\.json|release-entry-[a-f0-9]+\.js|src/[\w./-]+\.js|web/[\w./-]+\.(?:js|css|json)|content/events-v1/(?:T/.+/T[1-6]-\d{3}\.md|G/.+/G\d{4}\.md|P/P[1-6]/(?:P[1-6]-\d{3}|零事件旁白)\.json))'
-        r'|stories/(?:index\.html|release\.json|release-entry-[a-f0-9]+\.js|(?:p-)?reader(?:-core)?\.(?:js|css)|p-story-library\.js|formal-data/index\.json|p-data/(?:index\.json|story/P[1-6]-\d{3}\.[a-f0-9]{64}\.json))'
-        r'|studio/(?:index\.html|release\.json|release-entry-[a-f0-9]+\.js)|three-page-release\.json)', rel), rel
-    assert not rel.startswith('preview-p/')
-    assert not rel.startswith('preview/web/assets/') or (not old and rel=='preview/web/assets/zero-tg-day-lines.json')
-    assert not re.match(r'studio/v-',rel)
-    assert not old or old['mode']=='100644'
-    if rel.startswith('stories/p-data/story/') and old: raise AssertionError('would overwrite immutable P story: '+rel)
-    p=out/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b)
-    after[rel]={'path':rel,'size':len(b),'sha':h,'mode':'100644','type':'blob'}
-    changes.append({'path':rel,'sha':h,'bytes':len(b),'oldSha':old['sha'] if old else None,'oldBytes':old['size'] if old else 0})
-for page in ['preview','stories','studio']:
-    p=candidate/page
-    for f in sorted(p.rglob('*')):
-        if not f.is_file():continue
-        rel=page+'/'+f.relative_to(p).as_posix()
-        if rel.startswith('stories/data/'):continue
-        # No unrelated manual preview tools or documentation on the public site.
-        if rel in ('stories/README.md','preview/web/health.html','preview/web/health.js','preview/web/health.css','preview/web/p-background-preview.html','preview/web/p-background-preview.css'):continue
-        b=f.read_bytes()
-        if rel.endswith('/candidate-entry.js'):
-            s=b.decode()
-            guard=" if(!['localhost','127.0.0.1','[::1]'].includes(location.hostname))throw Error('隔離候選版不得在公開站啟用');\n"
-            assert s.count(guard)==1
-            s=s.replace(guard,'').replace('候選版本驗證未通過：','發布版本驗證未通過：')
-            s=s.replace('if(r.releaseId!==meta.releaseId', "if(r.status!=='verified-source-public-layout'||r.releaseId!==meta.releaseId")
-            b=s.encode()
-            rel=rel.replace('candidate-entry.js','release-entry-'+rid[:16]+'.js')
-        elif rel.endswith('/index.html'):
-            b=b.replace(b'candidate-entry.js',('release-entry-'+rid[:16]+'.js').encode())
-        elif rel.endswith('/release.json'):
-            m=json.loads(b);m['commonSHA256']=sha(commonbytes);b=(json.dumps(m,ensure_ascii=False,indent=2)+'\n').encode()
-        elif rel=='preview/preview-release.json':
-            m=json.loads(b);m['sourceBranch']='work/phase19-22-integration';b=(json.dumps(m,ensure_ascii=False,indent=2)+'\n').encode()
-        elif rel in ['preview/web/game.js','preview/web/progress-worker.js']:
-            anchor=b'three-page-formal-candidate-v1';assert b.count(anchor)==1
-            b=b.replace(anchor,b'three-page-formal-v1')
-        add(rel,b)
-add('three-page-release.json',commonbytes)
-assert all(x in after and after[x]['sha']==before[x]['sha'] for x in before if x.startswith(('preview-p/','preview/web/assets/','studio/v-')))
-start=sum(x['size'] for x in before.values()); end=sum(x['size'] for x in after.values())
-assert end<=1_000_000_000, 'Pages operational budget exceeded'
+"""Compute a non-deploying, additive public Pages overlay against a pinned tree."""
+import hashlib
+import json
+import posixpath
+import re
+import subprocess
+import sys
 from collections import Counter
-cats=Counter()
-for x in changes:
-    p=x['path']; cat=next((v for v in ('preview/content/events-v1/T','preview/content/events-v1/G','preview/content/events-v1/P','preview/web/assets','preview/web','preview/src','stories/data','stories/p-data','stories','studio') if p.startswith(v+'/')),'metadata')
-    cats[cat]+=1
-receipt={'base':inv['sha'],'releaseId':rid,'beforeBytes':start,'afterBytes':end,'growthBytes':end-start,'add':sum(x['oldSha'] is None for x in changes),'replace':sum(x['oldSha'] is not None for x in changes),'delete':0,'reuse':len(reused),'assetReuse':sum(p.startswith('preview/web/assets/') for p in reused),'changedByArea':dict(cats),'changes':changes,'reused':reused}
-(out.parent/(out.name+'-plan.json')).write_text(json.dumps(receipt,ensure_ascii=False,indent=2))
-print(json.dumps({k:v for k,v in receipt.items() if k not in ('changes','reused')},indent=2))
+from pathlib import Path
+
+base, candidate, out, legacy = [Path(p) for p in sys.argv[1:5]]
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+def blob(b):
+    return hashlib.sha1(b'blob ' + str(len(b)).encode() + b'\0' + b).hexdigest()
+def dump(v):
+    return (json.dumps(v, ensure_ascii=False, indent=2) + '\n').encode()
+
+inv = json.loads(base.read_bytes())
+assert not inv['truncated']
+assert all(x['type'] in ('tree','blob') for x in inv['tree'])
+before = {x['path']: x for x in inv['tree'] if x['type'] == 'blob'}
+assert len(before) == sum(x['type'] == 'blob' for x in inv['tree'])
+assert all(x['mode'] in ('100644','100755') for x in before.values())
+assert not out.exists()
+common = json.loads((candidate/'three-page-release.json').read_bytes())
+assert common['status'] == 'isolated-candidate-do-not-publish'
+rid = common['releaseId']
+assert re.fullmatch(r'[a-f0-9]{64}',rid)
+assert re.fullmatch(r'[a-f0-9]{40}',common['sourceCommit'])
+assert blob(legacy.read_bytes()) == before['stories/data/index.json']['sha']
+read_index = (candidate/'stories/formal-data/index.json').read_bytes()
+p_index = (candidate/'stories/p-data/index.json').read_bytes()
+assert sha(read_index) == common['tgIndexSHA256'] and sha(p_index) == common['pIndexSHA256']
+assert sha(legacy.read_bytes()) == common['tgBaseIndexSHA256']
+assert json.loads(read_index)['sourceBranch'] == 'main'
+assert json.loads(read_index)['sourceCommit'] == common['sourceCommit']
+
+# Leave the previous module graph intact. Publish changed modules and all
+# importers that refer to them as immutable siblings. This keeps relative asset
+# / data base URLs, and lets cache keep the old bytes under the old paths.
+pages = ('preview','stories','studio')
+entry = {'preview':'preview/web/game.js', 'stories':'stories/reader.js', 'studio':'preview/web/studio.js'}
+code = {}
+for directory in ('preview/src','preview/web','stories'):
+    for f in sorted((candidate/directory).rglob('*')):
+        if not f.is_file() or f.suffix not in ('.js','.css'):
+            continue
+        p = f.relative_to(candidate).as_posix()
+        if p.startswith(('preview/web/assets/','stories/data/','stories/p-data/')) or f.name in ('candidate-entry.js','health.js','health.css'):
+            continue
+        b = f.read_bytes()
+        if p in ('preview/web/game.js','preview/web/progress-worker.js'):
+            old = b'three-page-formal-candidate-v1'
+            assert b.count(old) == 1
+            b = b.replace(old, b'three-page-formal-integrated-v1')
+        code[p] = b
+
+# Resolve static ESM exports/imports and explicit new URL('./*.js', import.meta.url)
+# in the Worker, dynamic reader and story library. Parse actual JS, not comments.
+js_files = [str(candidate/p) for p in code if p.endswith('.js')]
+raw_refs = json.loads(subprocess.check_output(
+    ['node', str(Path(__file__).with_name('module-refs.mjs').resolve())],
+    input=json.dumps(js_files).encode()))
+deps = {}
+for f, refs in raw_refs.items():
+    p = Path(f).relative_to(candidate).as_posix()
+    deps[p] = []
+    for start,end,spec in refs:
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(p),spec))
+        assert target in code, (p, target)
+        deps[p].append((start,end,target))
+for p,b in code.items():
+    if p.endswith('.css'):
+        assert not re.search(rb'@import\b', b), ('CSS @import needs version graph support',p)
+versioned = {p for p,b in code.items() if before.get(p,{}).get('sha') != blob(b)}
+while True:
+    new = {p for p,rows in deps.items() if any(t in versioned for _,_,t in rows)} - versioned
+    if not new:
+        break
+    versioned |= new
+def release_path(p):
+    if p not in versioned:
+        return p
+    stem, ext = posixpath.splitext(p)
+    return f'{stem}.r-{rid[:16]}{ext}'
+staged = {}
+for p in sorted(code):
+    b = code[p]
+    for start,end,target in reversed(deps.get(p,[])):
+        if target not in versioned:
+            continue
+        relative = posixpath.relpath(release_path(target),posixpath.dirname(p))
+        if not relative.startswith('.'):
+            relative = './' + relative
+        b = b[:start] + json.dumps(relative).encode() + b[end:]
+    staged[release_path(p)] = b
+
+manifest_path = 'preview/manifest-'+rid[:16]+'.json'
+manifest = dump({p:sha(b) for p,b in sorted(staged.items())})
+common.update(schema='teacher-hell-three-page-release/1', status='verified-source-public-layout',
+              moduleManifest=manifest_path, moduleManifestSHA256=sha(manifest))
+commonbytes = dump(common)
+staged[manifest_path] = manifest
+staged['three-page-release.json'] = commonbytes
+replaceable = {'three-page-release.json','preview/preview-release.json',
+               'stories/formal-data/index.json','stories/p-data/index.json'}
+replaceable |= {f'{p}/{name}' for p in pages for name in ('index.html','release.json')}
+for page in pages:
+    p = candidate/page
+    gate = 'release-entry-'+rid[:16]+'.js'
+    h = (p/'index.html').read_text().replace('candidate-entry.js',gate)
+    assert '</head>' in h
+    h = h.replace('</head>',f'<meta name="preview-version" content="{rid[:12]}"></head>',1)
+    def stylesheet(m):
+        basedir = 'preview' if page == 'studio' else page
+        path = posixpath.normpath(posixpath.join(basedir,m[1]))
+        assert path in code, (page,path)
+        return f'href="./{posixpath.relpath(release_path(path),basedir)}"'
+    h = re.sub(r'href="(\./[^"]+\.css)"',stylesheet,h)
+    s = (p/'candidate-entry.js').read_text()
+    guard = " if(!['localhost','127.0.0.1','[::1]'].includes(location.hostname))throw Error('隔離候選版不得在公開站啟用');\n"
+    assert s.count(guard) == 1
+    s = s.replace(guard,'').replace('候選版本驗證未通過：','發布版本驗證未通過，請重新整理：')
+    s = s.replace('if(r.releaseId!==meta.releaseId',"if(r.status!=='verified-source-public-layout'||r.releaseId!==meta.releaseId")
+    basedir = 'preview' if page == 'studio' else page
+    old = './' + posixpath.relpath(entry[page],basedir)
+    actual = './' + posixpath.relpath(release_path(entry[page]),basedir)
+    assert s.count(json.dumps(old)) == 1
+    s = s.replace(json.dumps(old),json.dumps(actual))
+    anchor = ' document.documentElement.dataset.releaseId=r.releaseId;'
+    assert s.count(anchor) == 1
+    manifest_url = '../' + manifest_path
+    s = s.replace(anchor,
+       f' if(r.moduleManifest!=={json.dumps(manifest_path)}||await hex(await (await load({json.dumps(manifest_url)})).arrayBuffer())!==r.moduleManifestSHA256)throw Error("程式清冊與發布不符");\n'+anchor)
+    meta = json.loads((p/'release.json').read_bytes())
+    assert meta['sourceCommit'] == common['sourceCommit'] and meta['releaseId'] == rid
+    meta['commonSHA256'] = sha(commonbytes)
+    staged[f'{page}/{gate}'] = s.encode()
+    staged[f'{page}/index.html'] = h.encode()
+    staged[f'{page}/release.json'] = dump(meta)
+
+meta = json.loads((candidate/'preview/preview-release.json').read_bytes())
+meta['sourceBranch'] = 'main'
+staged['preview/preview-release.json'] = dump(meta)
+staged['stories/formal-data/index.json'] = read_index
+staged['stories/p-data/index.json'] = p_index
+# This publication procedure preserves approved live raw content and assets.
+# Any mismatch must be reviewed as an independent content/assets release.
+immutable_names = []
+for pattern in ('preview/web/assets/**/*','preview/content/events-v1/**/*','stories/p-data/story/*'):
+    for f in (candidate).glob(pattern):
+        if f.is_file():
+            p = f.relative_to(candidate).as_posix()
+            b = f.read_bytes()
+            assert before.get(p,{}).get('sha') == blob(b), ('unexpected asset or manuscript delta',p)
+            immutable_names.append(p)
+after = dict(before)
+changes = []
+reused = list(immutable_names)
+for p,b in sorted(staged.items()):
+    prev = before.get(p)
+    h = blob(b)
+    if prev and prev['sha'] == h:
+        assert prev['size'] == len(b)
+        reused.append(p)
+        continue
+    is_versioned = p in {release_path(x) for x in versioned} or p == manifest_path or p in {f'{page}/release-entry-{rid[:16]}.js' for page in pages}
+    assert p in replaceable or (is_versioned and prev is None), ('unapproved path or immutable collision',p)
+    assert prev is None or prev['mode'] == '100644'
+    after[p] = {'path':p,'size':len(b),'sha':h,'mode':'100644','type':'blob'}
+    changes.append({'path':p,'sha':h,'bytes':len(b),'oldSha':prev['sha'] if prev else None,'oldBytes':prev['size'] if prev else 0})
+start = sum(x['size'] for x in before.values())
+end = sum(x['size'] for x in after.values())
+assert end <= 1_000_000_000, 'Pages operational budget exceeded'
+assert all(x in after and after[x]['sha'] == before[x]['sha'] for x in before
+           if x.startswith(('preview-p/','preview/web/assets/','studio/v-')))
+for c in changes:
+    f=out/c['path']
+    f.parent.mkdir(parents=True,exist_ok=True)
+    f.write_bytes(staged[c['path']])
+counts=Counter(c['path'].split('/')[0] for c in changes)
+receipt={'base':inv['sha'], 'sourceCommit':common['sourceCommit'], 'releaseId':rid,
+    'beforeBytes':start,'afterBytes':end,'growthBytes':end-start,
+    'add':sum(x['oldSha'] is None for x in changes),'replace':sum(x['oldSha'] is not None for x in changes),'delete':0,
+    'reuse':len(reused),'assetReuse':sum(p.startswith('preview/web/assets/') for p in reused),
+    'changedByArea':dict(counts),'changes':changes,'reused':reused}
+(out.parent/(out.name+'-plan.json')).write_bytes(dump(receipt))
+print(dump({k:v for k,v in receipt.items() if k not in ('changes','reused')}).decode())

@@ -15,6 +15,7 @@ with sync_playwright() as p:
   errors=[]
   pg.on('pageerror',lambda err:errors.append(str(err)))
   pg.goto(os.environ.get('STUDIO_URL','http://127.0.0.1:4173/studio/'),wait_until='domcontentloaded')
+  expect(pg.locator('.studio-art .art-preview')).to_be_visible(timeout=30000)
   pg.locator('[data-studio-tab=avg]').click()
   pg.locator('[data-action="avg-kind:system"]').click()
   search=pg.locator('[data-avg-search]')

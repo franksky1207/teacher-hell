@@ -12,7 +12,11 @@ from playwright.sync_api import expect, sync_playwright
 
 
 ORIGIN = os.environ.get("PREVIEW_ORIGIN", "http://127.0.0.1:4173").rstrip("/")
-assert urlsplit(ORIGIN).hostname in ("127.0.0.1", "localhost", "::1")
+PUBLIC = "https://franksky1207.github.io/teacher-hell"
+assert urlsplit(ORIGIN).hostname in ("127.0.0.1", "localhost", "::1") or (
+    ORIGIN == PUBLIC and os.environ.get("VERIFY_PUBLIC_PAGES") == "1"
+)
+# This browser always uses fresh contexts, including for the allowed public host.
 RESULTS = []
 GAME = []
 
@@ -162,7 +166,7 @@ def game_backgrounds(browser):
         page.goto(f"{ORIGIN}/preview/")
         page.locator('[data-action="slots"]').click()
         expect(page.locator(".ui4-slots-screen")).to_be_visible()
-        # A fresh local browser profile, never a real player's slot.
+        # A fresh isolated browser profile, never a real player's slot.
         page.locator('[data-action="new:1"]').click()
         page.locator('input[name="teacher-surname"]').fill("林")
         page.locator('input[name="teacher-given-name"]').fill("之恆")

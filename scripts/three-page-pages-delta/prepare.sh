@@ -11,11 +11,7 @@ candidate="$(realpath -- "$1")"; inventory="$(realpath -- "$2")"; index="$(realp
 tmp="$(mktemp -d "$(dirname -- "$candidate")/.pages-delta.XXXXXX")"
 trap 'rm -rf -- "$tmp"' EXIT
 cp -al -- "$candidate/." "$tmp/"
-# The 21-D trial performance layer is not released by this procedure. This
-# inverse patch is exact; if the candidate has evolved, fail for a scope review.
-git diff --binary a3462e533^ a3462e533 -- src > "$tmp-21d.patch"
-trap 'rm -rf -- "$tmp"; rm -f -- "$tmp-21d.patch"' EXIT
-( unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE; cd "$tmp/preview"; git apply --reverse --check "$tmp-21d.patch"; git apply --reverse "$tmp-21d.patch" )
+# Deploy the accepted main tree; never reverse the historical 21-D patch.
 python3 "$self/refine-package.py" "$tmp"
 node "$self/index-delta.mjs" "$tmp" "$index" "$@"
 python3 "$self/minimal-overlay.py" "$inventory" "$tmp" "$output" "$index"

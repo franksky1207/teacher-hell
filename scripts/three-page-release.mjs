@@ -74,7 +74,7 @@ function gitTree(sourceCommit){
 }
 const tuple=s=>s.replaceAll(String.fromCharCode(96),'').split(/[,，]/).map(v=>Number(v.trim()));
 
-export async function prepareThreePageInputs({sourceCommit,sourceBranch='work/phase19-22-integration',output}={}){
+export async function prepareThreePageInputs({sourceCommit,sourceBranch='main',output}={}){
  no(checkHex(sourceCommit),'provide the pinned full source commit');
  no(typeof output==='string'&&output.startsWith('work/')&&!output.split('/').some(s=>s==='..'||s==='.'||s===''),'output must be a new work/ directory');
  const dest=resolve(root,output);

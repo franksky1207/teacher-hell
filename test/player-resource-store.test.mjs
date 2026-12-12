@@ -130,3 +130,19 @@ test('before activation freshness failure keeps prior release and the verified s
   assert.deepEqual(await (await cache.match(markerKey(root,'previous'))).json(),{releaseId:'8'.repeat(64)});
   assert.equal(await cache.match(markerKey(root,'pending')),undefined);
 });
+test('quota failure preserves the previously active release and does not loop retries', async () => {
+  const {cache,available,make,calls}=harness();
+  const a=await row('a.js','good'), b=await row('b.js','new');
+  available.set('a.js','good');available.set('b.js','new');
+  await make().install(manifest('a',a));
+  const original=cache.put;
+  cache.put=async (key,response)=>{
+    if(key===resourceKey(root,b.sha256))throw new DOMException('storage limit','QuotaExceededError');
+    return original(key,response);
+  };
+  calls.length=0;
+  await assert.rejects(make().install(manifest('b',a,b)),{name:'QuotaExceededError'});
+  assert.deepEqual(calls,['b.js']);
+  assert.equal((await make().active()).manifest.releaseId,'a'.repeat(64));
+  assert.ok(await cache.match(resourceKey(root,a.sha256)));
+});

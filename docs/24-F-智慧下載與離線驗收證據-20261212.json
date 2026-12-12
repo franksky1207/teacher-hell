@@ -1,0 +1,146 @@
+{
+  "candidateSource": "c1ede5f1f3ccf56c1877e36a030ac918b25ba7b0",
+  "stages": {
+    "24-A": "24c572508ab2792e6e48e6fb0203b710f90b0c98",
+    "24-B": "0a79cc6034cc4ccae5de8e47c171f973e55a1230",
+    "24-C": "54a7da450cc91c40a5709fc011b4a8f3a3c93632",
+    "24-D": "c73b61bedeec0f8bddc8581034228e10d10827b9",
+    "24-E": "bd9585fe4822fe43ddf8b2f9e180226557a194cf"
+  },
+  "unchangedPages": "4a25c7c059200193167aa705d13f55ab39c02fb8",
+  "manifestSha256": "16051776041c526c7d5bc8025e6d95a2b073946c9aa185882c94353ea64ef461",
+  "filesChecked": 4353,
+  "bytesSelected": {
+    "phone": 694209381,
+    "tablet": 694017383,
+    "computer": 694017383
+  },
+  "checks": {
+    "node": "24.24.0",
+    "javascriptFiles": 522,
+    "runtimeModules": 251,
+    "buildFiles": 3801,
+    "directedTests": 80,
+    "controlledTerminalTests": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  "commands": [
+    "npm run check",
+    "npm run build",
+    "node --test test/{player-resource-store,player-resources,three-page-release}.test.mjs test/{player-preload,phase22-device,phase22-ending,phase20-g-guide,phase21d-formal-balance,phase22-class-summary,phase22-complete-records,phase22-campus-eight,tg-career-avg,p-career-view,background-unified,music-player}.test.js",
+    "node --experimental-test-module-mocks --test test/phase22-same-slot-controlled.test.mjs",
+    "node scripts/verify-player-resources.mjs candidate-site/teacher-hell",
+    "PLAYER_SITE_DIR=candidate-site PLAYER_DEVICE=computer|tablet|phone CHROMIUM_BIN=chromium python3 scripts/verify-player-device-browser.py",
+    "PLAYER_SITE_DIR=candidate-site PLAYER_TEST_SETTINGS=1 PLAYER_TEST_OFFLINE=1 CHROMIUM_BIN=chromium python3 scripts/verify-player-download-browser.py",
+    "PLAYER_RELEASE_A=prior-site PLAYER_RELEASE_B=updated-site CHROMIUM_BIN=chromium python3 scripts/verify-player-update-browser.py"
+  ],
+  "deviceBrowser": [
+    {
+      "profile": "computer",
+      "release": "d472b256fd53db17faa7a8cbd30dd7643348a96186a68d1f98a1135256734af6",
+      "chosenBackground": "desktop",
+      "backgrounds": 108,
+      "downloadSeconds": 32.02,
+      "mainJSHeapAtHome": 10522216,
+      "sameVersionReaderStudio": true,
+      "shortOfflineCareer": {
+        "newDaySaved": true,
+        "pauseMenuGuide": true,
+        "exportImport": true,
+        "networkResponses": 0
+      }
+    },
+    {
+      "profile": "tablet",
+      "release": "d472b256fd53db17faa7a8cbd30dd7643348a96186a68d1f98a1135256734af6",
+      "chosenBackground": "desktop",
+      "backgrounds": 108,
+      "downloadSeconds": 31.19,
+      "mainJSHeapAtHome": 10154768
+    },
+    {
+      "profile": "phone",
+      "release": "d472b256fd53db17faa7a8cbd30dd7643348a96186a68d1f98a1135256734af6",
+      "chosenBackground": "mobile",
+      "backgrounds": 108,
+      "downloadSeconds": 30.19,
+      "mainJSHeapAtHome": 10164240
+    }
+  ],
+  "priorColdOfflineBrowser": {
+    "releaseId": "a79ab2d15e25a9c088da0dc55eb2eac1dff6531c5695f33d74fb5c50c6b2810c",
+    "count": 4245,
+    "bytes": 694017383,
+    "desktop": 108,
+    "mobile": 0,
+    "pausedFiles": 73,
+    "durationSeconds": 20.22,
+    "browser": "158.0.8127.0",
+    "runtimeFromCache": true,
+    "errors": [],
+    "sameVersionReload": true,
+    "workerReadThreeSlots": true,
+    "resourceSettings": {
+      "verified": true,
+      "blockedWithSecondTab": true,
+      "explicitRedownload": true,
+      "threeV3Saves": true,
+      "appearanceNamesAndPreferences": true
+    },
+    "offlineColdRestart": {
+      "guide": true,
+      "officialBoundSources": {
+        "tg": [
+          [
+            "T1-023",
+            3,
+            8
+          ],
+          [
+            "G0904",
+            5,
+            4
+          ]
+        ],
+        "p": [
+          "P1-001",
+          3
+        ]
+      },
+      "allResponsesFromWorker": true,
+      "sameV3Saves": true
+    },
+    "offlineMissingAsset": {
+      "blocked": true,
+      "recoveredOnline": true
+    }
+  },
+  "priorAtomicUpdateBrowser": {
+    "mixedIndexRejected": true,
+    "initialRelease": "14939c74faab26be048e48c83dc538caad4b2a68737afb8ca6c9957e88fb9d48",
+    "updatedRelease": "a79ab2d15e25a9c088da0dc55eb2eac1dff6531c5695f33d74fb5c50c6b2810c",
+    "rejectedBadBytes": true,
+    "oldWindowPinned": true,
+    "offlineKnownUpdateBlocked": true,
+    "repairedAndSwitched": true,
+    "retryCount": 3,
+    "backgroundRedownloads": 0
+  },
+  "webkit": {
+    "environment": "WPE WebKit 26.5",
+    "width": 390,
+    "height": 844,
+    "completeDownloadAndHome": true,
+    "coldOfflineNotMeasured": true
+  },
+  "notRun": [
+    "physical devices",
+    "three-year long progression",
+    "public deployment",
+    "exhaustive manual story review"
+  ],
+  "newBranch": false,
+  "pullRequest": false,
+  "deployed": false
+}

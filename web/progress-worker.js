@@ -10,6 +10,8 @@ import {createIndexedDBStorage} from '../src/storage/indexeddb.js';
 import {rememberNames,readNameMemory} from '../src/storage/name-memory.js';
 import {preferUnusedOpeningNames} from '../src/runtime/opening-name-memory.js';
 import {createStoredSession} from '../src/storage/session.js';
+import {reviewDamagedSlotBackup,restoreDamagedSlotBackup} from './save-recovery-worker.js';
+import {assessSaveWrite} from './save-write-reconcile.js';
 import {sameToken,createSave,encodeSave} from '../src/storage/format.js';
 import {teacherTenure} from '../src/runtime/schedule.js';
 import {careerResult} from '../src/runtime/career.js';
@@ -24,6 +26,13 @@ self.onmessage=async({data})=>{
  try{
   // Separate clean preview saves do not overwrite older development careers.
   storage=createIndexedDBStorage({factory:indexedDB,namespace:'test',testId:'preview-no-events'});
+  if(['request','initialize','restart','replaceOpening','import','delete','retry','summerAdvance','recoveryReview','recoveryImport','writeCheck'].filter(k=>Object.hasOwn(data,k)).length>1)throw Error('One stored operation per worker request');
+  if(Object.hasOwn(data,'recoveryReview')){
+   self.postMessage({ok:true,review:await reviewDamagedSlotBackup(storage,data.slot,await inputText(data.recoveryReview))});return;
+  }
+  if(Object.hasOwn(data,'recoveryImport')){
+   self.postMessage({ok:true,...await restoreDamagedSlotBackup(storage,data.slot,await inputText(data.recoveryImport),{expectedToken:data.expectedToken,confirmed:data.confirmed})});return;
+  }
   const session=await createStoredSession(storage,data.slot,{async loadTgSource(world){
    const base=new URL(data.storySourceBase??'../',self.location.href);
    if(base.origin!==self.location.origin)throw Error('正式故事來源必須同源');
@@ -51,7 +60,6 @@ self.onmessage=async({data})=>{
    };
    return self.navigator?.locks?.request?self.navigator.locks.request('teacher-hell:development:career-names',work):work();
   }
-  if(['request','initialize','restart','replaceOpening','import','delete','retry','summerAdvance'].filter(k=>Object.hasOwn(data,k)).length>1)throw Error('One stored operation per worker request');
   if(data.request){await session.execute(data.request,{expectedToken:data.expectedToken});
    const after=session.savedGivenNames();const fresh=after.filter(name=>!before.has(name));
    if(fresh.length)await rememberCommitted(fresh);
@@ -83,7 +91,7 @@ self.onmessage=async({data})=>{
    const plan=w?.extensions['teacher-hell/world'].plan;
    const summerNextId=snap.payload?.postGraduation?.stage==='admissions-pending'?session.summerState()?.next?.id??null:null;
    self.postMessage({ok:true,token:snap.token,summary:w?{prepared:isDirectCareer(w)&&!isIntegratedDirectCareer(w),completed:!!careerResult(w),graduationStage:snap.payload.postGraduation?.stage??null,summerNextId,maxYears:careerYears(planMode(plan)),subject:plan.subject,date:w.position.date,slotId:w.position.slotId,statisticsPeriodId:w.position.statisticsPeriodId,grade:gradeAt(w.position.date,plan.startYear),serviceYear:w.position.serviceYear,tenure:teacherTenure(w),teacherName:teacherDisplayName(w)}:null});
-  }else self.postMessage({ok:true,record:{payload:w?{world:w,graduationStage:snap.payload.postGraduation?.stage??null,summer:snap.payload.postGraduation?session.summerState():null}:null,token:snap.token,retryStreams:Object.keys(snap.payload?.opening?.random??{})},nameMemoryWarning});
+  }else self.postMessage({ok:true,record:{payload:w?{world:w,graduationStage:snap.payload.postGraduation?.stage??null,summer:snap.payload.postGraduation?session.summerState():null}:null,token:snap.token,retryStreams:Object.keys(snap.payload?.opening?.random??{})},nameMemoryWarning,...(data.writeCheck?{writeOutcome:assessSaveWrite(snap,data.writeCheck)}:{})});
  }catch(error){self.postMessage({ok:false,message:error.message,code:error.code});}
  finally{await storage?.close();}
 };

@@ -59,6 +59,7 @@ test('controlled single-slot lifecycle: restore certified results and seal exact
    return {policy,authority,candidates,unresolved,excluded:[]};
   }},cache:true});
  const {createStoredSession}=await import('../src/storage/session.js');
+ const {assessSaveWrite}=await import('../web/save-write-reconcile.js');
  const {createSave,restoreSave,encodeSave,saveToken,sameToken}=await import('../src/storage/format.js');
  const {packStoredText,unpackStoredText}=await import('../src/storage/indexeddb.js');
  // Same fencing contract as the slot adapter; genuine v3 JSON is parsed
@@ -85,7 +86,12 @@ test('controlled single-slot lifecycle: restore certified results and seal exact
  await command(peer,'ast-sitting-2',beforeSecond);
  await assert.rejects(command(session,'ast-score-release',beforeSecond),{code:'STALE'});
  await session.recover();
- await command(session,'ast-score-release');
+ const publicationCheck={kind:'summer',expectedToken:session.snapshot().token,completionId:anchor.completionId,nodeId:'ast-score-release'};
+ const beforePublicationWrites=writes.get(1);
+ assert.equal(assessSaveWrite(await db.read(1),publicationCheck),'not-committed');
+ await command(session,'ast-score-release'); // Deliberately discard the UI acknowledgement.
+ assert.equal(assessSaveWrite(await db.read(1),publicationCheck),'committed');
+ assert.equal(writes.get(1),beforePublicationWrites+1);
  const mid=await session.export(),packed=await packStoredText(mid);
  assert.equal(await unpackStoredText(packed.metadata,packed.pages),mid);
  const tampered=JSON.parse(mid),receipt=tampered.postGraduation.admissions.receipts[0];
@@ -177,7 +183,12 @@ test('controlled single-slot lifecycle: restore certified results and seal exact
  assert.equal(writes.get(3),writeCount+1);
  assert.equal(resumed.summerState().finalScore.dispositions[0].status,'confirmed');
  assert.equal(resumed.summerState().next.id,'seal');
- await command(resumed,'seal');
+ const sealCheck={kind:'summer',expectedToken:resumed.snapshot().token,completionId:anchor.completionId,nodeId:'seal'};
+ const beforeSealWrites=writes.get(3);
+ assert.equal(assessSaveWrite(await db.read(3),sealCheck),'not-committed');
+ await command(resumed,'seal'); // Lost acknowledgement: the application only rereads.
+ assert.equal(assessSaveWrite(await db.read(3),sealCheck),'committed');
+ assert.equal(writes.get(3),beforeSealWrites+1);
  assert.equal(resumed.summerState().stage,'sealed');
  assert.deepEqual(resumed.snapshot().payload.world,world);
  assert.deepEqual(resumed.snapshot().payload.postGraduation.anchor,anchor);
@@ -286,5 +297,17 @@ test('controlled single-slot lifecycle: restore certified results and seal exact
  assert.ok(enrolled.postGraduation.admissions.policy.endsWith(CAMPUS_ADMISSION_POLICY+':'+CAMPUS_PREFERENCE_POLICY+':'+ORDINARY_FINAL_POLICY+':'+EIGHT_CAMPUS_POLICY));
  assert.deepEqual(enrolled.postGraduation.anchor,anchor);
  assert.deepEqual(enrolled.world,world);
+ const sealedToken=ordinary.snapshot().token,freshSeed=225;
+ const fresh=createIntegratedDirectOpening({seed:freshSeed,difficulty,subject:'數學',
+  careerKey:'controlled-v3-new-opening-only',taipeiDate:'2026-12-12',abilityDraft:createDirectAbilityDraft(freshSeed,difficulty)});
+ const openingCheck={kind:'opening',expectedToken:sealedToken,careerId:fresh.identity.careerId,attemptId:fresh.identity.attemptId};
+ const beforeRestart=writes.get(1);
+ assert.equal(assessSaveWrite(await db.read(1),openingCheck),'not-committed');
+ await assert.rejects(ordinary.restart(fresh,{expectedToken:sealedToken}),{code:'CONFIRM'});
+ await ordinary.restart(fresh,{expectedToken:sealedToken,confirmed:true}); // Drop acknowledgement.
+ assert.equal(assessSaveWrite(await db.read(1),openingCheck),'committed');
+ assert.equal(writes.get(1),beforeRestart+1);
+ assert.deepEqual(ordinary.snapshot().payload.world,ordinary.snapshot().payload.opening);
+ assert.equal(ordinary.snapshot().payload.postGraduation,undefined);
 
 });

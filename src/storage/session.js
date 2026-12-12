@@ -9,6 +9,7 @@ const allowedDirectOp=op=>PHASE20_PLAYER_OPS.has(op?.type)&&
  (op.type!=='register-event-catalogue'||op.catalogueId==='aftercare:representatives-v1'&&op.engineering===false)&&
  (op.type!=='academic'||op.action==='open');
 import {generatedGivenNames} from '../runtime/opening-name-memory.js';
+import {teacherDisplayName} from '../runtime/teacher-profile.js';
 import { careerResult } from '../runtime/career.js';
 import { authorizeRetry } from '../runtime/homeroom.js';
 /** Application boundary: serialize prepare → disk CAS → memory publication per session.
@@ -112,7 +113,7 @@ export async function createStoredSession(storage,slot,{afterPersist,loadTgSourc
  * and CAS the reviewed generation. Never clear the old slot to try loading it. */
 export async function reviewRecoveryImport(storage,slot,input){
   const incoming=restoreSave(input),existing=await storage.inspect(slot);
-  return {incoming:{identity:structuredClone(incoming.world.identity),position:structuredClone(incoming.world.position)},replacing:existing.token,token:existing.token};
+  return {incoming:{identity:structuredClone(incoming.world.identity),position:structuredClone(incoming.world.position),teacherName:teacherDisplayName(incoming.world)},replacing:existing.token,token:existing.token};
 }
 export async function importRecoveryBackup(storage,slot,input,{expectedToken,confirmed=false}={}){
   const incoming=restoreSave(input);ensure(confirmed===true,'CONFIRM','Recovery overwrite requires review and confirmation');

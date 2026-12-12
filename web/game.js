@@ -1,3 +1,4 @@
+import {renderPlannedSummerCalendar} from './summer-admissions-calendar-view.js';
 import {savedEndingView,savedEndingPageIndex} from './phase22-ending-view.js';
 import {pendingPhase21dNarration} from '../src/runtime/phase21d-narration.js';
 import {rescueCardInventory,rescueCardEligibleStates} from '../src/runtime/rescue-card-state.js';
@@ -432,7 +433,7 @@ function h4Controls(w){
  return `<p>${esc(state.adoption?.notice??'從目前日期接續六月教師善後，保留先前歷史。')}</p>${last?`<p>${last.startDate}～${last.endDate}：${esc(last.summary)}</p>`:''}${state.next.status==='boundary'?'<p>已到六月教師結算邊界。</p>':''}`;
 }
 function failureCard(w){const result=failureResult(w);return `<h3>本學年導師職務中斷</h3><p>${esc(result?.data?.summary??'本學年已依正式事件紀錄結束。')}</p><p>${button('閱讀失敗結果與重試安排','year-result')}</p>`;}
-function completionCard(w){const d=readCareerCompletion(w),years=d.years===3?'三年':`${d.years}年`;return `<h3>${years}任期完成</h3><p>${esc(d.rating.status==='pending'?'三年總評尚未開放':d.rating.grade??'證據不足，未評等')}${d.rating.score===null?'':'・'+value(d.rating.score)}</p><p>完成於 ${esc(w.position.date)}。${current.snapshot().payload.graduationStage==='teacher-frozen'?'教師成果已凍結；升學後續尚未封存。':'此槽為唯讀。'}</p><p>${button('結局與任期成果','completion-details')}${isIntegratedDirectCareer(w)&&d.years===3&&w.position.date==='2029-06-29'?button('重看回憶與謝幕','ending-open'):''}</p>`;}
+function completionCard(w){const d=readCareerCompletion(w),years=d.years===3?'三年':`${d.years}年`,stage=current.snapshot().payload.graduationStage;return `<h3>${years}任期完成</h3><p>${esc(d.rating.status==='pending'?'三年總評尚未開放':d.rating.grade??'證據不足，未評等')}${d.rating.score===null?'':'・'+value(d.rating.score)}</p><p>完成於 ${esc(w.position.date)}。${stage==='teacher-frozen'?'教師成果已凍結；升學後續尚未封存。':'此槽為唯讀。'}</p><p>${button('結局與任期成果','completion-details')}${isIntegratedDirectCareer(w)&&d.years===3&&w.position.date==='2029-06-29'?button('重看回憶與謝幕','ending-open'):''}</p>${renderPlannedSummerCalendar(stage)}`;}
 function vacationControls(w){
  if(pVacationRunning)return '<p data-p-career-vacation role="status">正在依校曆推進假期…</p>';
  if(w.position.slotId!=='vacation-day')return '';

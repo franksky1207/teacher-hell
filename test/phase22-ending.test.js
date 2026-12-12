@@ -72,3 +72,14 @@ test('archive player can only turn pages with explicit controls and never skips 
  assert.equal(savedEndingPageIndex(seq,last,'next'),last);
  assert.equal(savedEndingPageIndex(seq,last,'finish'),null);
 });
+
+test('22-E frozen teacher calendar uses approved dates without declaring live admissions results',async()=>{
+ const {renderPlannedSummerCalendar}=await import('../web/summer-admissions-calendar-view.js');
+ assert.equal(renderPlannedSummerCalendar(null),'');
+ assert.equal(renderPlannedSummerCalendar('sealed'),'');
+ const calendar=renderPlannedSummerCalendar('teacher-frozen');
+ assert.deepEqual([...calendar.matchAll(/<time datetime="([^"]+)"/g)].map(m=>m[1]),
+  ['2029-07-14','2029-07-15','2029-07-30','2029-08-01','2029-08-05','2029-08-13']);
+ assert.match(calendar,/升學結果尚未封存/);
+ assert.doesNotMatch(calendar,/已錄取|已放榜|確認日期|<button/);
+});

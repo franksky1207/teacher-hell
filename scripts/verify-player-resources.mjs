@@ -1,0 +1,36 @@
+// Independent verification against a materialized three-page tree.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {createHash} from 'node:crypto';
+import {resourcesFor,validateManifest} from './player-resources.mjs';
+const root=process.argv[2];
+const read=p=>readFileSync(join(root,p));
+const digest=b=>createHash('sha256').update(b).digest('hex');
+const seal=JSON.parse(read('three-page-release.json'));
+const data=read('preview/player-resources-'+seal.releaseId.slice(0,16)+'.json');
+const m=validateManifest(JSON.parse(data));
+assert.equal(m.releaseId,seal.releaseId);
+assert.equal(m.sourceCommit,seal.sourceCommit);
+const counts={};
+for(const f of m.files){
+ assert(!/(^|\/)(?:preview-p|evidence|scripts|simulation|docs|test|research|studio|health[^/]*)\//i.test(f.path),f.path);
+ const bytes=read(f.path);
+ assert.equal(bytes.length,f.size,f.path);
+ assert.equal(digest(bytes),f.sha256,f.path);
+ counts[f.category]=(counts[f.category]??0)+1;
+}
+const shared=m.files.filter(f=>f.background==='all');
+console.log(digest(data),m.files.length,counts,'shared',shared.length,shared.reduce((s,f)=>s+f.size,0));
+for(const userAgent of ['iPhone','iPad','Desktop']){
+ const {files,missing,bytes}=resourcesFor(m,{userAgent});
+ assert.deepEqual(missing,[]);
+ const byPath=new Map(files.map(f=>[f.path,f]));
+ const reachable=new Set(['preview/index.html']);
+ for(const p of reachable) for(const dep of byPath.get(p).dependencies) reachable.add(dep);
+ assert.equal(reachable.size,files.length);
+ for(const row of shared) assert(byPath.has(row.path));
+ const backgrounds=files.filter(f=>f.category==='background');
+ assert(backgrounds.length && backgrounds.every(f=>f.background===(userAgent==='iPhone'?'mobile':'desktop')));
+ console.log(userAgent,files.length,bytes);
+}

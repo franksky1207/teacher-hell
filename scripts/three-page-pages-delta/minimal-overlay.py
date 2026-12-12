@@ -5,6 +5,7 @@ import posixpath
 import re
 import subprocess
 import sys
+import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -188,6 +189,20 @@ for pattern in ('preview/web/assets/**/*','preview/content/events-v1/**/*','stor
             b = f.read_bytes()
             assert before.get(p,{}).get('sha') == blob(b), ('unexpected asset or manuscript delta',p)
             immutable_names.append(p)
+# Resolve the player closure only after immutable module names are final.
+calibration = 'preview/web/portrait-calibration.json'
+assert before[calibration]['sha'] == blob((candidate/calibration).read_bytes())
+player_path = 'preview/player-resources-'+rid[:16]+'.json'
+with tempfile.TemporaryDirectory(dir=candidate.parent) as directory:
+    for path, data in staged.items():
+        target = Path(directory)/path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+    graph = {'paths': {p:release_path(p) for p in code},
+             'edges': {p:[target for _,_,target in refs] for p,refs in deps.items()}}
+    staged[player_path] = subprocess.check_output(
+        ['node', str(Path(__file__).resolve().parents[1]/'build-player-resources.mjs'),
+         directory, candidate, legacy], input=json.dumps(graph).encode())
 after = dict(before)
 changes = []
 reused = list(immutable_names)
@@ -198,7 +213,7 @@ for p,b in sorted(staged.items()):
         assert prev['size'] == len(b)
         reused.append(p)
         continue
-    is_versioned = p in {release_path(x) for x in versioned} or p == manifest_path or p in {f'{page}/release-entry-{rid[:16]}.js' for page in pages}
+    is_versioned = p in {release_path(x) for x in versioned} or p in (manifest_path, player_path) or p in {f'{page}/release-entry-{rid[:16]}.js' for page in pages}
     assert p in replaceable or (is_versioned and prev is None), ('unapproved path or immutable collision',p)
     assert prev is None or prev['mode'] == '100644'
     after[p] = {'path':p,'size':len(b),'sha':h,'mode':'100644','type':'blob'}
@@ -217,7 +232,8 @@ generated_js = [str(out/c['path']) for c in changes if c['path'].endswith('.js')
 subprocess.run(['node', str(Path(__file__).with_name('module-refs.mjs').resolve())],
                input=json.dumps(generated_js).encode(),stdout=subprocess.DEVNULL,check=True)
 counts=Counter(c['path'].split('/')[0] for c in changes)
-receipt={'base':inv['sha'], 'sourceCommit':common['sourceCommit'], 'releaseId':rid,
+receipt={'playerManifest':player_path, 'playerManifestSHA256':sha(staged[player_path]),
+    'base':inv['sha'], 'sourceCommit':common['sourceCommit'], 'releaseId':rid,
     'beforeBytes':start,'afterBytes':end,'growthBytes':end-start,
     'add':sum(x['oldSha'] is None for x in changes),'replace':sum(x['oldSha'] is not None for x in changes),'delete':0,
     'reuse':len(reused),'assetReuse':sum(p.startswith('preview/web/assets/') for p in reused),

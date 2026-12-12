@@ -2,12 +2,12 @@
  * Date/qualification evidence belongs to a trusted 21-E transaction policy,
  * never to the caller or the serialized section. No teacher-world writes here.
  */
+import {FROZEN_TEACHER_END as END} from '../calendar/post-graduation.js';
 import {createId} from '../contracts/foundation.js';
 import {canonicalData} from '../changes/settlement.js';
 import {careerResult,readCareerCompletion} from './career.js';
 import {validateWorldState} from './model.js';
 
-const END='2029-06-29';
 export const POST_GRADUATION_VERSION=1;
 const need=(ok,msg)=>{if(!ok)throw new RangeError('POST_GRADUATION: '+msg);};
 const eq=(a,b)=>canonicalData(a)===canonicalData(b);

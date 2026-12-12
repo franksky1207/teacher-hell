@@ -62,10 +62,13 @@ export function entranceInput(w,op,s){
   need(people.includes(op.personId),'currently enrolled student required');
   const f=r.facts.find(f=>f.id===op.basisFactId&&f.order<=r.history.length);need(f&&f.subjectIds.includes(op.personId)&&f.data.type===`entrance-${op.node}`,'verified student guidance/decision required');
   need(canonicalData(f.data.change)===canonicalData({personId:op.personId,...(op.node==='guidance'?{delta:op.delta}:op.node==='decision'?{decision:op.decision}:op.node==='eligibility'?{groups:op.groups}:{})}),'entrance source mismatch');
+  if(op.node==='decision'&&op.decision?.kind==='subject-choice')
+   need(f.data.reviewed===true&&f.data.scope==='admissions-office'&&f.data.submittedBy===op.personId&&f.occurredAt.date===date,
+    'subject choices require the student and same-day admissions office evidence');
   if(op.node==='eligibility')need(f.data.reviewed===true&&f.data.scope==='school','school eligibility review required');
   if(op.node==='withdraw')need(s.entrance.students[op.personId]?.confirmed&&f.occurredAt.date>=s.entrance.students[op.personId].confirmed.date,'withdrawal fact must concern an existing confirmation');
   const route=s.entrance.students[op.personId]?.confirmed?.route;const deadlines={special:`${cohort+3}-03-03`,stars:`${cohort+3}-03-22`,stars8:`${cohort+3}-06-14`,application:`${cohort+3}-06-18`,technical:`${cohort+3}-06-18`};const deadline=deadlines[route]??date;
-  return {...input,personId:op.personId,...(op.node==='guidance'?{delta:op.delta}:op.node==='decision'?{decision:op.decision}:op.node==='eligibility'?{groups:op.groups}:{}),basisFactId:op.basisFactId,sourceOrder:f.order,deadline,windows:admissionCalendar(cohort,r.plan.calendarVersion).filter(n=>['application-register','application-result','application-allocation'].includes(n.kind)).map(n=>({kind:n.kind,date:n.date}))};
+  return {...input,personId:op.personId,...(op.node==='guidance'?{delta:op.delta}:op.node==='decision'?{decision:op.decision}:op.node==='eligibility'?{groups:op.groups}:{}),basisFactId:op.basisFactId,sourceOrder:f.order,deadline,windows:admissionCalendar(cohort,r.plan.calendarVersion).filter(n=>['application-register','application-result','application-allocation'].includes(n.kind)||op.decision?.kind==='subject-choice'&&n.kind==='subject-register').map(n=>({kind:n.kind,date:n.date,...(n.kind==='subject-register'?{window:n.window}: {})}))};
  }
  const node=admissionCalendar(cohort,r.plan.calendarVersion).find(n=>n.id===op.nodeId);
  need(node&&node.kind===op.node&&date===node.date,'admissions calendar mismatch');

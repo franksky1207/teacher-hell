@@ -1,0 +1,16 @@
+/** Approved GAME dates only. Keep every post-career node off the ordinary
+ * teacher schedule; use the independent 22-A / 22-D admission journal. */
+import {freezeData} from './civil.js';
+export const POST_GRADUATION_CALENDAR='tw-school-2029-post-graduation-v1';
+export const FROZEN_TEACHER_END='2029-06-29';
+export const AUGUST_PREFERENCE_WINDOW=freezeData({start:'2029-08-01',end:'2029-08-05'});
+export const POST_GRADUATION_MILESTONES=freezeData([
+ {id:'ast-sitting-1',kind:'exam',date:'2029-07-14',subjects:['物理','化學','數學甲','生物']},
+ {id:'ast-sitting-2',kind:'exam',date:'2029-07-15',subjects:['歷史','地理','數學乙','公民與社會']},
+ {id:'ast-score-release',kind:'publication',date:'2029-07-30'},
+ {id:'distribution-preferences-close',kind:'preference',date:AUGUST_PREFERENCE_WINDOW.end,window:AUGUST_PREFERENCE_WINDOW},
+ {id:'distribution-result-release',kind:'allocation',date:'2029-08-13'},
+]);
+export const AUGUST_RESULT_DAY=POST_GRADUATION_MILESTONES.at(-1).date;
+export const inAugustPreferenceWindow=date=>typeof date==='string'&&/^2029-08-0[1-5]$/.test(date)&&
+ date>=AUGUST_PREFERENCE_WINDOW.start&&date<=AUGUST_PREFERENCE_WINDOW.end;

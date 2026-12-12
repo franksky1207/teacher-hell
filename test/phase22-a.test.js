@@ -166,3 +166,123 @@ test('actual v3 input refuses a forged June checkpoint or an invented admissions
   assert.throws(()=>restoreSave({...current,postGraduation}),{code:'POST_GRADUATION'});
  }
 });
+
+test('22-D approved game dates are immutable, ordered, and not regular teacher days',async()=>{
+ const {POST_GRADUATION_MILESTONES,AUGUST_PREFERENCE_WINDOW,inAugustPreferenceWindow,FROZEN_TEACHER_END}=await import('../src/calendar/post-graduation.js');
+ const {admissionCalendar}=await import('../src/calendar/admissions.js');
+ const {SENIOR_CALENDAR_VERSION}=await import('../src/calendar/calendar.js');
+ assert.equal(FROZEN_TEACHER_END,'2029-06-29');
+ assert.deepEqual(POST_GRADUATION_MILESTONES.map(n=>[n.kind,n.date]),[
+  ['exam','2029-07-14'],['exam','2029-07-15'],['publication','2029-07-30'],
+  ['preference','2029-08-05'],['allocation','2029-08-13'],
+ ]);
+ assert.deepEqual(AUGUST_PREFERENCE_WINDOW,{start:'2029-08-01',end:'2029-08-05'});
+ assert.throws(()=>{POST_GRADUATION_MILESTONES[0].date='2029-06-29';},TypeError);
+ for(const date of ['2029-08-01','2029-08-05'])assert.equal(inAugustPreferenceWindow(date),true);
+ for(const date of ['2029-07-31','2029-08-06','2029-08-1','2029-08-05T16:00:00','2030-08-05'])assert.equal(inAugustPreferenceWindow(date),false);
+ assert(admissionCalendar(2026,SENIOR_CALENDAR_VERSION).every(n=>n.date<=FROZEN_TEACHER_END));
+ assert(!POST_GRADUATION_MILESTONES.some(n=>n.kind==='seal'||n.kind==='confirmation'));
+});
+
+test('22-D stages require attested records on approved dates; an August offer is not confirmation or sealing',async()=>{
+ const {summerAdmissionsPolicy,publicSummerAdmissionView}=await import('../src/runtime/summer-admissions.js');
+ const {POST_GRADUATION_MILESTONES}=await import('../src/calendar/post-graduation.js');
+ const {DISTRIBUTION_PROGRAMMES}=await import('../src/academics/distribution-programmes.generated.js');
+ const subjects=Object.fromEntries(['數學A','歷史','地理','公民','物理','化學','生物','數學B'].map(s=>[s,
+  {mastery:94,state:95,participation:95,attendance:96}]));
+ const g=Object.fromEntries(['國文','英文'].map(s=>[s,{raw:88,rawMax:100,grade15:14,grade60:57,status:'present'}]));
+ const p={personId:'a',credentialReceiptId:'credential-a',credential:'high-school-diploma',graduationFlow:'education',confirmed:false,gsat:{published:true,subjects:g},preparation:94,academic:{subjects},
+  registration:{receiptId:'reg-a',date:'2029-06-12',subjects:['物理','歷史','地理','公民與社會']}};
+ const second={...p,personId:'b',credential:'equivalent-full-study-transcript',credentialReceiptId:'credential-b',registration:{receiptId:'reg-b',date:'2029-06-12',subjects:['歷史']}};
+ const frozenAcademic={careerId:anchor.careerId,completionId:anchor.completionId,seed:3155,candidates:[p,second]};
+ const m=POST_GRADUATION_MILESTONES,inventory=Object.fromEntries(Object.entries(DISTRIBUTION_PROGRAMMES).filter(([,d])=>d.route==='general-distribution').map(([id])=>[id,id==='group1-tier0'?1:0]));
+ const records=m.map((n,i)=>({id:'office-'+i,nodeId:n.id,date:n.date,careerId:anchor.careerId,completionId:anchor.completionId,final:true}));
+ records[0].rows=[{personId:'a',subject:'物理',status:'present',id:'sit-a-0',registrationReceiptId:'reg-a'}];
+ records[1].rows=[
+  {personId:'a',subject:'歷史',status:'present',id:'sit-a-1',registrationReceiptId:'reg-a'},
+  {personId:'a',subject:'地理',status:'absent',id:'sit-a-2',registrationReceiptId:'reg-a'},
+  {personId:'a',subject:'公民與社會',status:'present',id:'sit-a-3',registrationReceiptId:'reg-a'},
+  {personId:'b',subject:'歷史',status:'present',id:'sit-b-1',registrationReceiptId:'reg-b'},
+ ];
+ records[3].rows=[
+  {personId:'a',status:'submitted',date:'2029-08-01',submittedBy:'a',choices:['group1-tier0'],id:'pref-a',registrationReceiptId:'reg-a'},
+  {personId:'b',status:'not-submitted',date:'2029-08-05',choices:null,id:'pref-b',registrationReceiptId:'reg-b'},
+ ];
+ records[4].availableSeats=inventory;
+ const policy=summerAdmissionsPolicy({frozenAcademic,authority:id=>records.find(r=>r.nodeId===id)});
+ const cmd=i=>({id:'step-'+i,nodeId:m[i].id,kind:m[i].kind,date:m[i].date,data:{evidenceId:records[i].id}});
+ const source=start(anchor,policy);
+ assert.throws(()=>apply(source,anchor,cmd(1),policy),/out-of-order/);
+ assert.throws(()=>apply(source,anchor,{...cmd(0),data:{evidenceId:'fake'}},policy),/official evidence/);
+ let after=apply(source,anchor,cmd(0),policy);
+ assert(!Object.hasOwn(after.receipt.result,'published'));
+ assert.equal(after.receipt.result.sealed.length,1,'private receipt proves the exact mark');
+ assert.deepEqual(publicSummerAdmissionView(after.state),{publication:null,outcomes:null,confirmation:null});
+ const firstSaved=JSON.parse(JSON.stringify(after.section));
+ assert.equal(apply(firstSaved,anchor,cmd(0),policy).duplicate,true);
+ records[0].rows[0].status='absent';
+ assert.throws(()=>replay(firstSaved,anchor,policy),/receipt differs from legal replay/);
+ records[0].rows[0].status='present';
+ after=apply(firstSaved,anchor,cmd(1),policy);
+ assert.equal(after.state.publication,null);
+ after=apply(after.section,anchor,cmd(2),policy);
+ assert.deepEqual(after.receipt.result.published.a.subjects.地理,{raw:0,grade:0,status:'absent'});
+ assert.equal(after.receipt.result.published.a.subjects.公民,undefined);
+ const beforePref=after.section,choices=records[3].rows[0];
+ choices.submittedBy='teacher';assert.throws(()=>apply(beforePref,anchor,cmd(3),policy),/fabricated/);
+ choices.submittedBy='a';choices.date='2029-08-06';assert.throws(()=>apply(beforePref,anchor,cmd(3),policy),/late/);
+ choices.date='2029-08-05';
+ after=apply(beforePref,anchor,cmd(3),policy);
+ after=apply(after.section,anchor,cmd(4),policy);
+ assert.deepEqual(after.receipt.result.outcomes.map(({personId,status})=>[personId,status]),[['a','offered'],['b','not-submitted']]);
+ assert.equal(after.status,'admissions-pending');
+ assert.deepEqual(after.section.anchor,anchor);
+ assert.equal(policy.canSeal(after.state),false);
+ assert.deepEqual(replay(JSON.parse(JSON.stringify(after.section)),anchor,policy).state,after.state);
+ assert.throws(()=>apply(after.section,anchor,{id:'new',nodeId:'confirm-now',kind:'confirmation',date:'2029-08-13',data:null},policy),/out-of-order/);
+ const confirmation={id:'office-confirm',nodeId:'distribution-confirmation',date:'2029-08-17',careerId:anchor.careerId,completionId:anchor.completionId,final:true,
+  rows:[{id:'confirm-a',personId:'a',submittedBy:'a',programmeId:'group1-tier0',allocationReceiptId:'office-4',preferenceReceiptId:'pref-a',status:'confirmed',date:'2029-08-17'}]};
+ records.push(confirmation);
+ const confirm={id:'confirm',nodeId:confirmation.nodeId,kind:'confirmation',date:confirmation.date,data:{evidenceId:confirmation.id}};
+ confirmation.rows[0].submittedBy='teacher';
+ assert.throws(()=>apply(after.section,anchor,confirm,policy),/come from the student/);
+ confirmation.rows[0].submittedBy='a';
+ const accepted=apply(after.section,anchor,confirm,policy);
+ assert.equal(accepted.state.outcomes[0].status,'offered','the historical announcement stays immutable');
+ assert.equal(publicSummerAdmissionView(accepted.state).confirmation[0].status,'confirmed');
+ assert.equal(policy.canSeal(accepted.state),false);
+ assert.throws(()=>summerAdmissionsPolicy({frozenAcademic:{...frozenAcademic,candidates:[{...p,confirmed:true}]},authority:()=>null}),/already has/);
+ records[1].rows[1].subject='數學乙';
+ assert.throws(()=>apply(firstSaved,anchor,cmd(1),policy),/unregistered subject/);
+});
+
+test('22-D June subject decision requires student submission and dates; unknown is never converted to a registration',async()=>{
+ const {applyEntrance,GENERAL_ENTRANCE_POLICY}=await import('../src/academics/admissions.js');
+ const {emptyAcademics,createLearner,GENERAL_HIGH_SCHOOL_PATHS}=await import('../src/academics/learning.js');
+ const {createRandom}=await import('../src/numeric/random.js');
+ const {GSAT_JOURNAL_POLICY}=await import('../src/academics/gsat-journal.js');
+ const {projectSummerIntake}=await import('../src/runtime/summer-intake.js');
+ const s=emptyAcademics(2),people=['registered','declined','unknown'];s.paths=GENERAL_HIGH_SCHOOL_PATHS;
+ for(const [i,id] of people.entries())s.students[id]=createLearner(createRandom(154+i),2,s.paths);
+ applyEntrance(s,{node:'init',date:'2028-07-24',cohort:2026,policy:GENERAL_ENTRANCE_POLICY,
+  gsatPolicy:GSAT_JOURNAL_POLICY,people,continuousIds:people,seed:'summer-intake'});
+ for(const p of Object.values(s.entrance.students))Object.assign(p,{graduationFlow:'education',gsat:{registered:true,published:true,results:{英文:{grade15:10}}}});
+ const choice=(id,subjects,sourceOrder=10,date='2029-06-10')=>({node:'decision',personId:id,date,sourceOrder,basisFactId:'office-choice-'+sourceOrder,
+  windows:[{kind:'subject-register',window:['2029-06-05','2029-06-19']}],decision:{kind:'subject-choice',subjects}});
+ assert.throws(()=>applyEntrance(s,choice('registered',['英文'])),/within-window subject evidence/);
+ assert.throws(()=>applyEntrance(s,choice('registered',['歷史'],9,'2029-06-20')),/within-window subject evidence/);
+ applyEntrance(s,choice('registered',['歷史','地理']));
+ applyEntrance(s,choice('declined',[],11));
+ const june={node:'subject-register',nodeId:'subject-register',date:'2029-06-19',sourceOrder:12,people,continuousIds:people};
+ applyEntrance(s,june);
+ assert.throws(()=>applyEntrance(s,choice('registered',['數學甲'],13,'2029-06-19')),/within-window subject evidence/);
+ assert.deepEqual(s.entrance.students.registered.subject.registration.subjects,['歷史','地理']);
+ assert.equal(s.entrance.students.unknown.subject,undefined);
+ const completion={id:anchor.completionId,at:{date:anchor.at},data:{careerId:anchor.careerId,postCareerEligibility:people.map(personId=>(
+  {personId,educationEligibility:'high-school-diploma',admission:{routeEligibility:'no-confirmation'}}))}};
+ const result=projectSummerIntake({anchor,completion,academic:s,eligibilityReceiptId:'cohort'});
+ assert.deepEqual(result.candidates.map(p=>p.personId),['registered']);
+ assert.deepEqual(result.candidates[0].registration,{receiptId:'office-choice-10',date:'2029-06-10',subjects:['歷史','地理']});
+ assert.deepEqual(result.excluded,[{personId:'declined',reason:'explicit-non-registration',receiptId:'office-choice-11'}]);
+ assert.deepEqual(result.unresolved,[{personId:'unknown',reason:'june-subject-choice-unverified'}]);
+});

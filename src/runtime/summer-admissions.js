@@ -1,0 +1,183 @@
+/** 22-D replayable reducers for the approved game dates. The owner supplies
+ * verified institutional records. A caller-supplied submission or mark is not
+ * authority; the public game must not instantiate this with fabricated data. */
+import {POST_GRADUATION_CALENDAR,POST_GRADUATION_MILESTONES,AUGUST_RESULT_DAY,inAugustPreferenceWindow} from '../calendar/post-graduation.js';
+import {AST_SUBJECTS,scoreAstSitting} from '../academics/ast-score.js';
+import {DISTRIBUTION_PROGRAMMES} from '../academics/distribution-programmes.generated.js';
+import {selectAugustDistribution} from '../academics/distribution-allocation.js';
+import {createRandom} from '../numeric/random.js';
+import {canonicalData} from '../changes/settlement.js';
+const copy=structuredClone;
+const need=(ok,msg)=>{if(!ok)throw new RangeError('SUMMER_ADMISSIONS: '+msg);};
+const nonempty=v=>typeof v==='string'&&v.trim().length>0;
+const same=(a,b)=>canonicalData(a)===canonicalData(b);
+const validSeed=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
+const distributionIds=Object.keys(DISTRIBUTION_PROGRAMMES).filter(id=>DISTRIBUTION_PROGRAMMES[id].route==='general-distribution');
+const compare=(a,b)=>a<b?-1:a>b?1:0;
+const key=rows=>JSON.stringify(rows);
+function random(seed,...ids){
+ const value=key([seed,...ids]);
+ let h=2166136261;
+ for(let i=0;i<value.length;i++)h=Math.imul(h^value.charCodeAt(i),16777619)>>>0;
+ return createRandom(h);
+}
+function keyedRows(rows,k){
+ need(Array.isArray(rows),'an official roster is required');
+ const map=new Map();
+ for(const row of rows){
+  need(row&&nonempty(row[k])&&!map.has(row[k]),'invalid/duplicate roster row');
+  map.set(row[k],row);
+ }
+ return map;
+}
+function uniqueReceipt(receipts,id){
+ need(nonempty(id)&&!receipts.includes(id),'invalid/reused institutional evidence');
+ receipts.push(id);
+}
+/** Provider inputs have to come from verified school/test-centre/distribution
+ * records for this career. The provider is captured by code and not serialized.
+ * The admission receipt stores its references and the resulting marks/results. */
+export function summerAdmissionsPolicy({frozenAcademic,authority}){
+ const snapshot=copy(frozenAcademic);
+ need(nonempty(snapshot?.careerId)&&nonempty(snapshot.completionId)&&validSeed(snapshot.seed)&&typeof authority==='function','verified frozen academic inputs required');
+ const candidates=keyedRows(snapshot.candidates,'personId');
+ const used=new Set();
+ for(const p of candidates.values()){
+  const reg=p.registration;
+  need(p.graduationFlow==='education'&&p.confirmed===false&&p.gsat?.published===true&&
+    ['high-school-diploma','equivalent-full-study-transcript'].includes(p.credential)&&nonempty(p.credentialReceiptId),
+  'candidate lacks eligibility or already has an outcome');
+  need(nonempty(reg?.receiptId)&&!used.has(reg.receiptId)&&/^(2029-06-(0[5-9]|1[0-9]))$/.test(reg.date)&&
+    Array.isArray(reg.subjects)&&reg.subjects.length>0&&new Set(reg.subjects).size===reg.subjects.length&&
+    reg.subjects.every(s=>Object.hasOwn(AST_SUBJECTS,s)), 'verified June subject registration required');
+  used.add(reg.receiptId);
+ }
+ function currentEvidence(node,submittedId){
+  const proof=authority(node.id);
+  need(nonempty(submittedId)&&proof?.id===submittedId&&proof.nodeId===node.id&&proof.date===node.date&&
+   proof.careerId===snapshot.careerId&&proof.completionId===snapshot.completionId&&proof.final===true,
+   'missing or conflicting official evidence');
+  return copy(proof);
+ }
+ function doExam(state,node,proof){
+  const expected=new Map();
+  for(const p of candidates.values())for(const subject of p.registration.subjects)
+   if(node.subjects.includes(subject))expected.set(key([p.personId,subject]),p);
+  need(Array.isArray(proof.rows)&&proof.rows.length===expected.size,'incomplete official sitting roster');
+  const marks=[];
+  for(const row of [...proof.rows].sort((a,b)=>compare(key([a.personId,a.subject]),key([b.personId,b.subject])))){
+   const k=key([row.personId,row.subject]),p=expected.get(k);
+   need(p&&['present','absent'].includes(row.status)&&row.registrationReceiptId===p.registration.receiptId,'unregistered subject or conflicting sitting evidence');
+   uniqueReceipt(state.evidenceIds,row.id);
+   expected.delete(k);
+   const {subject,status}=row;
+   const result=scoreAstSitting(p.academic,p.preparation,{[subject]:status},random(snapshot.seed,'july-subject-v1',p.personId,subject))[subject];
+   marks.push({personId:p.personId,subject,evidenceId:row.id,result});
+  }
+  need(!expected.size,'missing scheduled sitting evidence');
+  state.sealed.push(...marks);
+  // Private receipt binds the exact marks and attendance for safe replay.
+  // Only publicSummerAdmissionView is intended to reach the player.
+  return {evidenceId:proof.id,subjects:[...node.subjects],recorded:marks.length,sealed:marks};
+ }
+ function publishExam(state,node,proof){
+  const expected=[...candidates.values()].reduce((n,p)=>n+p.registration.subjects.length,0);
+  need(state.sealed.length===expected,'cannot publish without both official exam days');
+  const published=Object.fromEntries([...candidates.keys()].sort(compare).map(personId=>[personId,{
+   date:node.date,receiptRef:proof.id,published:true,subjects:Object.fromEntries(state.sealed.filter(m=>m.personId===personId).map(m=>[m.subject,m.result])),
+  }]));
+  state.publication=published;state.sealed=[];
+  return {evidenceId:proof.id,published};
+ }
+ function closePreferences(state,node,proof){
+  need(state.publication,'formal AST marks must precede August choices');
+  const rows=keyedRows(proof.rows,'personId');
+  need(rows.size===candidates.size,'missing final disposition for a registered candidate');
+  const submissions=[],dispositions=[];
+  for(const [id,p] of candidates){
+   const row=rows.get(id);
+   need(row?.registrationReceiptId===p.registration.receiptId,'preference must match the student registration');
+   uniqueReceipt(state.evidenceIds,row.id);
+   dispositions.push({personId:id,evidenceId:row.id,reportedAt:row.date,status:row.status});
+   if(row.status==='not-submitted'){
+    need(row.date===node.date&&row.choices===null,'unsubmitted entry cannot contain a choice');
+    continue;
+   }
+   need(row.status==='submitted'&&row.submittedBy===id&&inAugustPreferenceWindow(row.date)&&Array.isArray(row.choices)&&
+    row.choices.length>0&&new Set(row.choices).size===row.choices.length&&row.choices.every(c=>Object.hasOwn(DISTRIBUTION_PROGRAMMES,c)&&
+     DISTRIBUTION_PROGRAMMES[c].route==='general-distribution'),'late, ineligible or fabricated preference');
+   submissions.push({personId:id,preferenceReceiptId:row.id,preferences:[...row.choices]});
+  }
+  state.preferences=submissions.sort((a,b)=>compare(a.personId,b.personId));
+  return {evidenceId:proof.id,submissions:state.preferences,dispositions:dispositions.sort((a,b)=>compare(a.personId,b.personId))};
+ }
+ function releaseResults(state,node,proof){
+  need(state.preferences&&state.publication,'verified preferences and published AST marks required');
+  const rows=state.preferences.map(row=>{
+   const p=candidates.get(row.personId);
+   return {...row,eligible:true,registered:true,confirmed:false,graduationFlow:p.graduationFlow,gsat:p.gsat,
+    ast:state.publication[row.personId],listening:p.listening};
+  });
+  need(proof.availableSeats&&Object.keys(proof.availableSeats).length===distributionIds.length&&distributionIds.every(id=>Object.hasOwn(proof.availableSeats,id)),'complete official seat inventory required');
+  const placement=selectAugustDistribution({seed:snapshot.seed,availableSeats:proof.availableSeats,submissions:rows});
+  const admitted=new Map(placement.map(x=>[x.personId,x]));
+  state.outcomes=[...candidates.keys()].sort(compare).map(personId=>{
+   const match=admitted.get(personId);
+   return match?{...match,status:'offered',publishedAt:node.date}:{personId,status:rows.some(r=>r.personId===personId)?'not-placed':'not-submitted',publishedAt:node.date};
+  });
+  state.allocationRef=proof.id;
+  return {evidenceId:proof.id,seats:proof.availableSeats,outcomes:state.outcomes};
+ }
+ function confirmResults(state,node,proof){
+  need(state.outcomes&&!state.confirmation,'published distribution offers are required');
+  const offered=state.outcomes.filter(o=>o.status==='offered');
+  const rows=keyedRows(proof.rows,'personId');
+  need(rows.size===offered.length,'every offer needs its own verified disposition');
+  const confirmed=[];
+  for(const p of offered){
+   const row=rows.get(p.personId);
+   need(row&&row.submittedBy===p.personId&&['confirmed','declined'].includes(row.status)&&
+    row.programmeId===p.programmeId&&row.preferenceReceiptId===p.preferenceReceiptId&&row.allocationReceiptId===state.allocationRef&&
+    validAugustConfirmation(row.date)&&row.date<=node.date,'confirmation must come from the student and match a published offer');
+   uniqueReceipt(state.evidenceIds,row.id);
+   confirmed.push({personId:p.personId,programmeId:p.programmeId,status:row.status,date:row.date,evidenceId:row.id});
+  }
+  state.confirmation=confirmed;
+  return {evidenceId:proof.id,confirmation:confirmed};
+ }
+ function validAugustConfirmation(date){return typeof date==='string'&&/^2029-08-(1[3-9]|2[0-9]|3[01])$/.test(date)&&date>=AUGUST_RESULT_DAY;}
+ function next(s){
+  const fixed=POST_GRADUATION_MILESTONES[s.index];
+  if(fixed)return fixed;
+  if(s.index!==POST_GRADUATION_MILESTONES.length)return undefined;
+  const row=authority('distribution-confirmation');
+  // No synthetic acceptance, date or transition. Advance only when the
+  // confirmed institutional record actually exists within this civil month.
+  if(row?.final===true&&validAugustConfirmation(row.date))
+   return {id:'distribution-confirmation',kind:'confirmation',date:row.date};
+ }
+ return {
+  id:POST_GRADUATION_CALENDAR,
+  initial(anchor){
+   need(anchor.careerId===snapshot.careerId&&anchor.completionId===snapshot.completionId,'frozen academic roster belongs to another career');
+   return {index:0,evidenceIds:[...used],sealed:[],publication:null,preferences:null,outcomes:null,allocationRef:null,confirmation:null};
+  },
+  next,
+  apply(state,node,data){
+   need(data&&Object.keys(data).length===1&&nonempty(data.evidenceId)&&same(node,next(state)),'only the next official evidence reference may be submitted');
+   const proof=currentEvidence(node,data.evidenceId);
+   uniqueReceipt(state.evidenceIds,proof.id);
+   const handlers={exam:doExam,publication:publishExam,preference:closePreferences,allocation:releaseResults,confirmation:confirmResults};
+   const result=handlers[node.kind](state,node,proof);state.index++;
+   return {state,result};
+  },
+  // This reducer does not decide legal alternate routes or the season-end
+  // readiness of other pupils, so it cannot authorize slot sealing.
+  canSeal:()=>false,
+ };
+}
+
+/** Only announced school records, never sealed marks or private inputs. */
+export const publicSummerAdmissionView=state=>copy({
+ publication:state.publication??null,outcomes:state.outcomes??null,confirmation:state.confirmation??null,
+});

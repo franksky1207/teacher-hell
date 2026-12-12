@@ -12,6 +12,7 @@ function paint(t){
   const {start:begin,end}=cutAt(t);
   const at=!reduced?t:!index?duration:begin+(end-begin)*.88;
   if(index===0) classroom(at);
+  else if(program[index].moment) momentScene(at);
   else if(program[index].art) encounter(at);
   else montage(at);
   range.value=t;
@@ -128,17 +129,12 @@ function switchMode(next){
   if(next===mode)return;
   resume=!!frame;mode=next;prepare();
 }
-const collections=['第一批・三年光景','第二批・校園片刻'].map(title=>{
-  const group=document.createElement('optgroup');
-  group.label=title;
-  menu.append(group);
-  return group;
-});
+// Keep published links stable while presenting one continuous menu.
+const counts={A:0,B:0,C:0};
 program.forEach((item,i)=>{
-  const batch=item.art?1:0;
-  const number=String(collections[batch].children.length+1).padStart(2,'0');
-  const key=(batch?'B':'A')+number;
-  collections[batch].append(new Option(key+'　'+item.title,key));
+  const series=item.moment?'C':item.art?'B':'A';
+  const key=series+String(++counts[series]).padStart(2,'0');
+  menu.append(new Option(String(i+1).padStart(2,'0')+'　'+item.title,key));
 });
 if([...menu.options].some(o=>o.value===location.hash.slice(1)))menu.value=location.hash.slice(1);
 menu.onchange=changeMenu;

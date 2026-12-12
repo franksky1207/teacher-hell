@@ -27,3 +27,8 @@ export const FINAL_SCORE_MILESTONES=freezeData([
  {id:'final-score-release',kind:'allocation',date:VACANCY_MILESTONES.at(-1).date},
  {id:'final-score-confirmation',kind:'confirmation',date:VACANCY_MILESTONES.at(-1).date},
 ]);
+
+export const FINAL_SCORE_ONE_SEAT_MILESTONES=freezeData([
+ {id:'final-score-one-seat-release',kind:'allocation',date:FINAL_SCORE_MILESTONES.at(-1).date},
+ {id:'final-score-one-seat-confirmation',kind:'confirmation',date:FINAL_SCORE_MILESTONES.at(-1).date},
+]);

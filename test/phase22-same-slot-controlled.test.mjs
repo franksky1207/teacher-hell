@@ -181,4 +181,47 @@ test('controlled single-slot lifecycle: restore certified results and seal exact
  assert.deepEqual(fifth.snapshot().payload.world,world);
  assert.deepEqual(fifth.snapshot().payload.postGraduation.anchor,anchor);
 
+ // Controlled five-student final round: all existing places are preserved;
+ // the single qualified shortage may use an independent, recorded extra seat.
+ candidates=Array.from({length:5},(_,i)=>({...candidate,personId:'ordinary-'+i,
+  registration:{...candidate.registration,receiptId:'ordinary-june-'+i},schoolCatalogue:fictionalProgrammeBindings('test')}));
+ const emptyInventory=Object.fromEntries(Object.keys(inventory).map(id=>[id,0]));
+ authority=office.officialSummerAuthority(anchor,candidates,emptyInventory);
+ policy=summerAdmissionsPolicy({frozenAcademic:{...anchor,seed,candidates},authority,vacancyRound:true,
+  finalRound:{unresolved:[],oneSeat:true},seasonComplete:s=>verifiedSummerSeasonComplete(s,candidates,[])});
+ slots.delete(1);slots.delete(2);
+ const capped=await createStoredSession(db,1);
+ await capped.import(encodeSave(frozen),{expectedToken:null});
+ while(capped.summerState().next?.id!=='final-score-one-seat-release'){
+  const next=capped.summerState().next;
+  assert.ok(next&&next.id!=='seal');
+  await command(capped,next.id);
+ }
+ const original=capped.summerState().finalScore.dispositions;
+ assert.equal(original.filter(r=>r.status==='confirmed').length,4);
+ const shortage=original.find(r=>r.reason==='no-seat');
+ assert.ok(shortage);
+ await assert.rejects(command(capped,'final-score-one-seat-confirmation'),/not available/);
+ await command(capped,'final-score-one-seat-release');
+ assert.equal(capped.summerState().oneSeat.personId,shortage.personId);
+ assert.equal(capped.summerState().oneSeat.programmeId,'group1-tier2');
+ const complement=await capped.export();
+ const alteredSeat=JSON.parse(complement);
+ alteredSeat.postGraduation.admissions.receipts.at(-1).result.seat.seats=2;
+ assert.throws(()=>restoreSave(alteredSeat),/differs from legal replay/);
+ const single=await createStoredSession(db,2);
+ await single.import(complement,{expectedToken:null});
+ assert.equal(await single.export(),complement);
+ const complementToken=single.snapshot().token,count=writes.get(2);
+ await command(single,'final-score-one-seat-confirmation',complementToken);
+ assert.equal((await command(single,'final-score-one-seat-confirmation',complementToken)).duplicate,true);
+ assert.equal(writes.get(2),count+1);
+ assert.deepEqual(single.summerState().finalScore.dispositions,original);
+ assert.equal(single.summerState().oneSeat.confirmation.status,'confirmed');
+ assert.equal(single.summerState().next.id,'seal');
+ await command(single,'seal');
+ assert.equal(restoreSave(await single.export()).postGraduation.stage,'sealed');
+ assert.deepEqual(single.snapshot().payload.postGraduation.anchor,anchor);
+ assert.deepEqual(single.snapshot().payload.world,world);
+
 });

@@ -146,3 +146,31 @@ test('runtime final-score receipts distinguish proven ineligibility from missing
  assert.match(renderSummerAdmissions({...view,stage:'admissions-pending',unresolved}),/符合資格，但本輪席次不足；不列為就業/);
  assert.deepEqual(replayPostGraduationSection(JSON.parse(JSON.stringify(current.section)),anchor,policy).state.finalScore,current.state.finalScore);
 });
+
+test('conditional complement only grants the unique legal shortfall at the same full ordinary low binding',async()=>{
+ const {finalScoreOneSeat,FINAL_SCORE_ONE_SEAT_POLICY}=await import('../src/runtime/final-score-round.js');
+ const candidate=source('short',50);
+ const enrolled=Array.from({length:3},(_,i)=>({personId:'accepted-'+i,status:'confirmed',programmeId:lower,programmeBinding:schoolCatalogue[lower]}));
+ const shortage={personId:candidate.personId,status:'requires-resolution',reason:'no-seat',evidenceId:'legal-shortage'};
+ const base={confirmation:[],vacancy:{confirmation:[]},publication:{short:candidate.ast},preferences:[{personId:'short',preferences:[middle,lower]}],
+  finalScore:{confirmationRef:'base-confirmation',inventory:{byModel:{[middle]:1,[lower]:3},capacityRef:'base-capacity'},dispositions:[...enrolled,shortage]}};
+ const applicant={...candidate,schoolCatalogue};
+ const decision=finalScoreOneSeat([applicant],base);
+ assert.equal(decision.programmeId,lower);
+ assert.equal(decision.seats,1);
+ assert.equal(decision.version,FINAL_SCORE_ONE_SEAT_POLICY);
+ assert.equal(decision.shortageRef,shortage.evidenceId);
+ assert.deepEqual(decision.programmeBinding,schoolCatalogue[lower]);
+ assert.equal(base.finalScore.inventory.byModel[lower],3);
+ function alteration(fn){const state=structuredClone(base);fn(state);return finalScoreOneSeat([applicant],state);}
+ assert.equal(alteration(s=>s.finalScore.dispositions.push({...shortage,personId:'other'})),null);
+ assert.equal(alteration(s=>s.finalScore.dispositions.push({...shortage,personId:'other',reason:'no-compatible-reserve-model'})),null);
+ assert.equal(alteration(s=>s.finalScore.dispositions.pop()),null);
+ assert.equal(alteration(s=>s.finalScore.dispositions.shift()),null);
+ assert.equal(alteration(s=>s.finalScore.dispositions[0].programmeBinding=schoolCatalogue[middle]),null);
+ assert.equal(alteration(s=>s.finalScore.inventory.byModel[lower]=4),null);
+ assert.equal(alteration(s=>s.confirmation.push({personId:candidate.personId,status:'confirmed'})),null);
+ assert.equal(finalScoreOneSeat([{...applicant,group:2}],base),null);
+ const protectedCatalogue={...schoolCatalogue,[lower]:schoolCatalogue['group1-tier0']};
+ assert.equal(finalScoreOneSeat([{...applicant,schoolCatalogue:protectedCatalogue}],base),null);
+});

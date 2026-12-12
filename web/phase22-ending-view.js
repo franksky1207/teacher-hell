@@ -57,7 +57,7 @@ export function storeEndingBookmark(storage,id,page){
  catch{/* Reading never requires access to local storage. */}
 }
 
-const routeLabels={stars:'繁星推薦',stars8:'繁星推薦第八學群',application:'一般申請',technical:'四技申請',special:'特殊選才',vacancy:'缺額補錄','final-score':'最後成績分發'};
+const routeLabels={stars:'繁星推薦',stars8:'繁星推薦第八學群',application:'一般申請',technical:'四技申請',special:'特殊選才',vacancy:'缺額補錄','final-score':'最後成績分發','final-score-one-seat':'最後分發單席補強'};
 /** This UI joins already-validated June and summer results; never allocates
  * or confirms a seat. A listed student may not be in the graduating class. */
 export function endingDestinationRows(sequence,completion,summer){

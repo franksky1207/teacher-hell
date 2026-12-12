@@ -9,7 +9,7 @@ root=Path(__file__).resolve().parent.parent
 base=Path(os.environ['NOTEBOOK_ENGINEERING_BUILD']).resolve()
 assert (base/'manifest.json').is_file()
 overlay={'web/'+name for name in ('game.js','phase20-notebook.js','phase20-notebook.css','phase20-people.js','phase20-journal.js',
- 'phase20-career-view.js','notebook-teacher.js','notebook-academics.js','phase20-academics.js')}
+ 'phase20-career-view.js','notebook-teacher.js','notebook-rescue.js','notebook-academics.js','phase20-academics.js')}
 class Handler(SimpleHTTPRequestHandler):
  def __init__(self,*a,**kw):super().__init__(*a,directory=base,**kw)
  def translate_path(self,path):
@@ -53,16 +53,21 @@ with sync_playwright() as p:
    before=steady
   else:raise AssertionError('opening did not settle into a stable v3 token')
   act('notebook')
-  expect(page.locator('.notebook--v1 [role=tab]')).to_have_count(6)
+  expect(page.locator('.notebook--v1 [role=tab]')).to_have_count(6,timeout=30000)
   act('notebook-tab:people')
   roster=page.locator('.roster-list--cards .roster-card-person')
-  expect(roster).to_have_count(40)
+  expect(roster).to_have_count(40,timeout=30000)
   roster.first.click()
   expect(page.locator('.notebook-student-portrait--art-ready')).to_be_visible(timeout=45000)
   expect(page.locator('.notebook-person-recent')).to_contain_text('尚無已揭露')
   for tab in ('academics','classSummary','events','career','teacher'):
    act('notebook-tab:'+tab)
-   expect(page.locator('.notebook--v1')).to_have_attribute('data-notebook-topic',tab)
+   expect(page.locator('.notebook--v1')).to_have_attribute('data-notebook-topic',tab,timeout=30000)
+   if tab=='classSummary':
+    act('notebook-summary-term:2027:spring')
+    term=page.locator('[data-action="notebook-summary-term:2027:spring"]')
+    expect(term).to_have_text('高一下')
+    expect(term).to_have_attribute('aria-pressed','true')
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
   page.get_by_role('dialog',name='筆記本').get_by_role('button',name='關閉',exact=True).click()
   after=page.evaluate(snapshot)

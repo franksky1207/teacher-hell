@@ -102,6 +102,15 @@ with sync_playwright() as pw:
   if evidence:=os.environ.get('PHASE21D_SCREENSHOTS'):
    os.makedirs(evidence,exist_ok=True)
    p.screenshot(path=os.path.join(evidence,f'21d-{width}x{height}.png'))
+  action('rescue-card-ack').click()
+  action('rescue-dismiss').click()
+  card.wait_for(state='detached')
+  action('notebook').click()
+  p.get_by_text('救命卡紀錄',exact=True).click()
+  p.get_by_text('持有 18 張・累計使用 2 張',exact=False).wait_for()
+  action('notebook-tab:events').click()
+  p.locator('.notebook--v1').get_by_text('使用救命卡',exact=False).first.wait_for()
+  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
   if mobile and width==393:
    p.set_viewport_size({'width':852,'height':393})
    p.get_by_role('heading',name='請轉回直式').wait_for()

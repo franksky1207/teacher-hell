@@ -81,3 +81,14 @@ test('missing phone variant stops catalog generation and names the required path
   return path;
  },{students:[],music:[],scenes:[{filename:'brand-new.webp'}]}),/mobile\/brand-new.webp/);
 });
+
+test('sharing metadata leaves the player dependency set unchanged',()=>{
+ const entry='preview/index.html';
+ const url='https://franksky1207.github.io/teacher-hell/preview/';
+ const html='<script type="module" src="./web/game.js"></script>';
+ const metadata=`<link rel="canonical" href="${url}"><meta property="og:image" content="${url}share.webp">`;
+ assert.deepEqual(playerAssets(entry,metadata+html),playerAssets(entry,html));
+ for(const rel of ['stylesheet','icon','canonical preload']){
+  assert.throws(()=>playerAssets(entry,`<link rel="${rel}" href="${url}">`),/unregistered/);
+ }
+});

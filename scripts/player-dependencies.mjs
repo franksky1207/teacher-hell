@@ -38,7 +38,9 @@ export function playerAssets(owner,source){
  if(owner.endsWith('.html')){
   const markup=source.replace(/<!--[\s\S]*?-->/g,'');
   if(/\b(?:srcset|style)\s*=|<style\b/i.test(markup)) fail('inline style or srcset');
-  const rest=markup.replace(/\s(?:src|href|poster)\s*=\s*(["'])(.*?)\1/gi,(_,quote,ref)=>{
+  // The canonical page identity is metadata. Keep all fetchable links subject to validation.
+  const resources=markup.replace(/<link\s+rel="canonical"\s+href="https:\/\/[^"\s]+"\s*\/?>/gi,'');
+  const rest=resources.replace(/\s(?:src|href|poster)\s*=\s*(["'])(.*?)\1/gi,(_,quote,ref)=>{
    if(/^\.\/[^?#]+\.(?:js|css)$/.test(ref))result.add('preview/'+ref.slice(2));
    else resolve(ref,dir);
    return '';

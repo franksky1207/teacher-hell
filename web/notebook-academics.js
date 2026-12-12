@@ -30,10 +30,12 @@ export function projectNotebookAcademics(world,studentId=null,termId=null,{playe
  const roster=notebookRoster(world),academic=academicState(world),completion=careerResult(world)?.data;
  const destinationFor=(state,id)=>readStudentCareerDestination(completion,state,id);
  const students=(roster?.students??[]).map(({id,name,seatNo})=>({id,name,seatNo:seatNo??null})).sort((a,b)=>(a.seatNo??Infinity)-(b.seatNo??Infinity));
+ const calendarVersion=world.extensions['teacher-hell/world'].plan.calendarVersion;
+ const released=t=>!t.closed||(t.assessmentPolicy?!!t.publishedAt:isSemesterResultPublished(t.termId,world.position.date,t.grade,calendarVersion));
  if(summary){
   const exams=projectClassSummary({world,academic,students,summer});
   const studentsWithHistory=[...new Map([...students,...exams.flatMap(exam=>exam.rows.map(({id,name,seatNo})=>({id,name,seatNo})))].map(s=>[s.id,s])).values()];
-  return {exams,students:studentsWithHistory,admissions:projectClassAdmissions({academic,students,now:world.position.date,summer,readSummerDestination:destinationFor})};
+  return {exams,students:studentsWithHistory,publicSummary:publicSummary(null),admissions:projectClassAdmissions({academic,students,now:world.position.date,summer,readSummerDestination:destinationFor})};
  }
  const registry=world.numeric.evolution.world.registry;
  if(studentId&&!students.some(s=>s.id===studentId)&&registry?.profiles?.[studentId]&&
@@ -50,14 +52,12 @@ export function projectNotebookAcademics(world,studentId=null,termId=null,{playe
  if(selected&&termId!==null&&!terms.some(t=>t.id===termId))throw new RangeError('Unknown student term');
  const term=terms.find(t=>t.id===chosen)??null;
  const transcript=selected&&term?readGrades(world,selected.id,term.id):null;
- const calendarVersion=world.extensions['teacher-hell/world'].plan.calendarVersion;
- const released=t=>!t.closed||(t.assessmentPolicy?!!t.publishedAt:isSemesterResultPublished(t.termId,world.position.date,t.grade,calendarVersion));
  const actual=term&&academic.terms[term.id],finalReleased=!actual||released(actual);
  const pendingAny=Object.values(academic.terms).some(t=>t.rows.some(r=>r.id===studentId)&&!released(t));
  const visibleRound=round=>round===0?finalReleased:isExamScorePublished(term.id,academic.terms[term.id].grade,round,world.position.date,calendarVersion);
  // The official graduation query is a projection, never a student status write.
  const qualification=selected?readAcademicQualification(world,selected.id,academic):null,reviewed=selected?Object.values(academic.terms).flatMap(t=>t.review?.outcomes??[]).find(o=>o.personId===selected.id):null;
- function publicSummary(){
+ function publicSummary(selected){
   const incoming=readAdmissions(world,null,academic),ids=new Set(students.map(x=>x.id));
   const mockMap=new Map();
   for(const person of Object.values(incoming?.students??{})){
@@ -75,13 +75,13 @@ export function projectNotebookAcademics(world,studentId=null,termId=null,{playe
    const names=new Map(students.map(x=>[x.id,x.name]));
    return {key,date,family,average:marks.reduce((sum,x)=>sum+x.score,0)/marks.length,
     marks:selected?marks.filter(m=>m.id===selected.id).map(m=>({...m,name:selected.name})):marks.map(m=>({...m,name:names.get(m.id)}))};
-  }),confirmed:incoming?Object.values(incoming.students).filter(p=>ids.has(p.personId)&&p.confirmed).length:null,
+  }),
   graduation:final?students.map(s=>({name:s.name,
    status:StudentStatuses.get(s.id)?.status??null,reasons:StudentStatuses.get(s.id)?.reasons??[]})):null};
  }
  const finalPath=selected?completion?.postCareerPlacements?.find(x=>x.personId===selected.id)??null:null;
  const summerDestination=selected?destinationFor(summer,selected.id):null;
- return {students,finalPath,ast:selected?readPublishedSubjectResult(summer,selected.id):null,...(summerDestination?{summerDestination}:{}),...(player?{published:projectPublishedAssessments(world,academic,students,studentId),publicSummary:publicSummary()}:{}),legacyEntrance:selected?(academic.admissions??[]).filter(a=>a.personId===selected.id&&a.date<=world.position.date).map(a=>({date:a.date,node:a.node,accepted:a.accepted})):[],entrance:selected?readAdmissions(world,selected.id,academic):null,selectedId:selected?.id??null,terms,selectedTerm:term?.id??null,
+ return {students,finalPath,ast:selected?readPublishedSubjectResult(summer,selected.id):null,...(summerDestination?{summerDestination}:{}),...(player?{published:projectPublishedAssessments(world,academic,students,studentId),publicSummary:publicSummary(selected)}:{}),legacyEntrance:selected?(academic.admissions??[]).filter(a=>a.personId===selected.id&&a.date<=world.position.date).map(a=>({date:a.date,node:a.node,accepted:a.accepted})):[],entrance:selected?readAdmissions(world,selected.id,academic):null,selectedId:selected?.id??null,terms,selectedTerm:term?.id??null,
   pendingPublication:!!term&&!!term.closed&&!finalReleased,
   transcript:transcript?{
    closed:!!term.closed&&finalReleased,

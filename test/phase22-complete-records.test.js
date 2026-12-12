@@ -73,6 +73,9 @@ test('formal opening enables the versioned policy, shows the class register and 
  assert.equal(academicState(world).terms['2026:autumn'].completeRecords,COMPLETE_RECORDS);
  const view=projectNotebookAcademics(world,null,null,{summary:true});
  assert.equal(view.students.length,40);
+ const publicView=renderClassSummary(view,{kind:'admissions'});
+ assert.match(publicView,/尚無已公布模考紀錄/);
+ assert.doesNotMatch(publicView,/正式畢業資格|符合畢業條件/);
  assert.ok(view.exams.length&&view.exams.every(row=>!row.published));
  assert.match(renderClassSummary(view),/尚未公布/);
  assert.deepEqual(academicState(restoreSave(encodeSave(createSave(world,opening))).world),academicState(world));

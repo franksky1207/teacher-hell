@@ -1064,8 +1064,9 @@ if(['notebook-career-mode','notebook-career-stage','notebook-album-person','note
  if(cmd==='notebook-relation-metric'&&Object.hasOwn(RELATION_LABELS,arg))relationMetric=arg;
  if(cmd==='notebook-relation-sort')relationSort=!relationSort;
  if(cmd==='notebook-academic-from-person'){
-  const academic=await notebookData('academics');
-  if(!academic.students.some(row=>row.id===arg))throw new RangeError('此學生沒有可由目前名冊查閱的成績。');
+  // Include former students only through the register’s published history.
+  const academic=await notebookData('classSummary');
+  if(!academic.students.some(row=>row.id===arg))throw new RangeError('這位學生尚無可查閱的班級成績。');
   notebookTab='academics';notebookAcademicStudent=arg;notebookAcademicTerm=null;
  }
  if(cmd==='notebook-events-from-person'){

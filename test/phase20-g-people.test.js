@@ -4,6 +4,10 @@ import {createIntegratedDirectOpening} from '../src/runtime/opening.js';
 import {createDirectAbilityDraft} from '../src/player/direct-ability-draft.js';
 import {formalNpcValue,TOWARD_TEACHER_CODES} from '../src/world/story-value-contract.js';
 import {projectPhase20People,renderPhase20People} from '../web/phase20-people.js';
+import {readFileSync} from 'node:fs';
+import {academicWorld,assessAcademicRound,academicPublication} from './support/academic-scenario.js';
+import {change,leave} from './support/school-scenario.js';
+import {projectNotebookAcademics} from '../web/notebook-academics.js';
 const seed=812,difficulty='normal';
 const opening=()=>createIntegratedDirectOpening({seed,difficulty,subject:'數學',careerKey:'phase20-g-roster',
   taipeiDate:'2026-12-09',abilityDraft:createDirectAbilityDraft(seed,difficulty),teacherName:{surname:'林',givenName:'明哲'}});
@@ -81,4 +85,26 @@ test('notebook V1 honors only the selected approved portrait and its existing le
  assert.match(unmatched,/data-story-wear="uniform-summer"/);
  const bad={...data,people:[{...student,art:'student-000'}]};
  assert.doesNotMatch(renderPhase20People(bad,{selectedId:'s'}),/data-story-portrait/);
+});
+
+test('former students use the class register link only for published homeroom records',()=>{
+ // A single assessment fixture before and after its release, without creating a career save.
+ const assessed=assessAcademicRound(academicWorld(),1);
+ const id=assessed.numeric.evolution.world.classroom.studentIds[0];
+ for(const released of [false,true]){
+  const w=change(released?academicPublication(assessed,1):assessed,'depart',[leave(id)]);
+  const before=JSON.stringify(w),people=projectPhase20People(w);
+  assert.equal(people.people.find(p=>p.id===id).status,'已轉出');
+  assert.ok(renderPhase20People(people,{selectedId:id}).includes('notebook-academic-from-person:'+id));
+  const summary=projectNotebookAcademics(w,null,null,{summary:true});
+  assert.equal(summary.students.some(p=>p.id===id),released);
+  assert.ok(!summary.admissions.some(p=>p.id===id));
+  const detail=()=>projectNotebookAcademics(w,id,null,{player:true});
+  if(released)assert.equal(detail().published.individual.length,1);
+  else assert.throws(detail,RangeError);
+  assert.equal(JSON.stringify(w),before);
+ }
+ const source=readFileSync(new URL('../web/game.js',import.meta.url),'utf8');
+ const route=source.split("if(cmd==='notebook-academic-from-person')")[1].split("if(cmd===")[0];
+ assert.ok(route.includes("notebookData('classSummary')"));
 });

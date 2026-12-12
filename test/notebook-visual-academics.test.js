@@ -24,6 +24,20 @@ test('GSAT and AST tables never reuse school-score mean or distribution',()=>{
   assert.doesNotMatch(html,/本次平均|class-summary-distribution|99\.00/);
  }
 });
+test('the class admissions register keeps disclosed mock marks and graduation review without re-counting offers',()=>{
+ const data={exams:[],students:pupils,admissions:[],publicSummary:{
+  mocks:[{date:'2028-09-06',family:'gsat',average:40,marks:[{name:'王同學',score:0},{name:'林同學',score:80}]}],
+  graduation:[{name:'王同學',status:'incomplete',reasons:['required-credits']},{name:'林同學',status:'graduation',reasons:[]}]
+ }};
+ const before=JSON.stringify(data),html=renderClassSummary(data,{kind:'admissions'});
+ assert.match(html,/班級平均學測模考趨勢/);assert.match(html,/班級平均 40\.0/);
+ assert.match(html,/王同學：0\.0/);assert.match(html,/林同學：80\.0/);
+ assert.match(html,/王同學：尚未符合畢業條件（必修學分不足）/);
+ assert.match(html,/林同學：符合畢業條件/);
+ assert.doesNotMatch(html,/確認錄取：/);
+ assert.doesNotMatch(renderClassSummary(data,{kind:'gsat'}),/模考|畢業條件/);
+ assert.equal(JSON.stringify(data),before);
+});
 test('personal academic charts precede details and preserve missing ranking states',()=>{
  const html=renderAcademicIndividual({published:{individual:[],exams:[]}});
  assert.match(html,/academic-visual-overview/);assert.match(html,/尚無已公布/);assert.doesNotMatch(html,/<svg/);

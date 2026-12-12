@@ -14,8 +14,8 @@ function renderPublicAcademicSummary(d,individual=false){
   '<ul>'+x.marks.map(r=>'<li>'+esc(r.name)+'：'+score(r.score)+'</li>').join('')+'</ul></details>').join('');
  const grad=d.graduation?'<h4>正式畢業資格</h4><ul>'+d.graduation.map(x=>'<li>'+esc(x.name)+'：'+esc(qualification[x.status]??'尚無正式紀錄')+
   (x.reasons.length?'（'+x.reasons.map(k=>esc(requirements[k]??'其他正式審查條件')).join('、')+'）':'')+'</li>').join('')+'</ul>':'';
- return '<section><h4>高三模考與升學</h4>'+chart+tables+(!individual?
-  '<p>確認錄取：'+esc(d.confirmed??'尚無已確認資料')+(d.confirmed===null?'':' 人')+'。未公布結果保留待定。</p>'+grad:'')+'</section>';
+ // Counts of confirmed offers belong to the same-slot admissions overview, including summer.
+ return '<section><h4>'+(individual?'高三模考與升學':'高三模考與畢業資格')+'</h4>'+chart+tables+(individual?'':grad)+'</section>';
 }
 export function renderAcademicIndividual(data){
  const samples=data.published?.individual??[];
@@ -78,6 +78,7 @@ export function renderClassSummary(data,{kind='exams',termId=null,examKey=null}=
     [[null,null,null,r.waiting,null,null]];
    return values.map((entry,i)=>'<tr>'+(i===0?identity(r,values.length):'')+entry.map(v=>'<td>'+esc(v??'—')+'</td>').join('')+'</tr>').join('');
   }),'class-summary-result');
+  body+=renderPublicAcademicSummary(data.publicSummary);
  }else{
   const semester=kind==='semester',school=semester||kind==='exams';
   // projectClassSummary returns publication dates in order. Spring precedes autumn in each civil year.

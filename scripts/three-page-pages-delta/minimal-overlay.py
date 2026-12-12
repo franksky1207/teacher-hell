@@ -50,10 +50,6 @@ for directory in ('preview/src','preview/web','stories'):
         if p.startswith(('preview/web/assets/','stories/data/','stories/p-data/')) or f.name in ('candidate-entry.js','health.js','health.css'):
             continue
         b = f.read_bytes()
-        if p in ('preview/web/game.js','preview/web/progress-worker.js'):
-            old = b'three-page-formal-candidate-v1'
-            assert b.count(old) == 1
-            b = b.replace(old, b'three-page-formal-integrated-v1')
         code[p] = b
 
 # Resolve static ESM exports/imports and explicit new URL('./*.js', import.meta.url)
@@ -73,7 +69,8 @@ for f, refs in raw_refs.items():
 for p,b in code.items():
     if p.endswith('.css'):
         assert not re.search(rb'@import\b', b), ('CSS @import needs version graph support',p)
-versioned = {p for p,b in code.items() if before.get(p,{}).get('sha') != blob(b)}
+save_modules = {'preview/web/game.js','preview/web/progress-worker.js'}
+versioned = {p for p,b in code.items() if before.get(p,{}).get('sha') != blob(b)} | save_modules
 while True:
     new = {p for p,rows in deps.items() if any(t in versioned for _,_,t in rows)} - versioned
     if not new:
@@ -94,6 +91,11 @@ for p in sorted(code):
         if not relative.startswith('.'):
             relative = './' + relative
         b = b[:start] + json.dumps(relative).encode() + b[end:]
+    # Apply namespace after the byte-range rewrites (it changes byte length).
+    if p in save_modules:
+        anchor = b'three-page-formal-candidate-v1'
+        assert b.count(anchor) == 1
+        b = b.replace(anchor,b'three-page-formal-integrated-v1')
     staged[release_path(p)] = b
 
 manifest_path = 'preview/manifest-'+rid[:16]+'.json'
@@ -179,6 +181,10 @@ for c in changes:
     f=out/c['path']
     f.parent.mkdir(parents=True,exist_ok=True)
     f.write_bytes(staged[c['path']])
+generated_js = [str(out/c['path']) for c in changes if c['path'].endswith('.js')]
+# Fail before emitting a verified overlay receipt if any rewrite produced invalid JS.
+subprocess.run(['node', str(Path(__file__).with_name('module-refs.mjs').resolve())],
+               input=json.dumps(generated_js).encode(),stdout=subprocess.DEVNULL,check=True)
 counts=Counter(c['path'].split('/')[0] for c in changes)
 receipt={'base':inv['sha'], 'sourceCommit':common['sourceCommit'], 'releaseId':rid,
     'beforeBytes':start,'afterBytes':end,'growthBytes':end-start,

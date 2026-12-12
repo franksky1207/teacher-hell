@@ -165,6 +165,26 @@ test('formal vacation driver pauses for P2 and then resumes stored date/directio
   w=prepareWorldOperation(w,resume.request).world;
   assert.equal(w.position.date,'2026-08-18');
   assert.equal(nextVacationOperation(w).status,'advance');
+  const {renderVacationSummary}=await import('../web/system-calendar-view.js');
+  const {pCareerStoryMetadata}=await import('../src/runtime/p-career-state.js');
+  const history=()=>w.extensions['teacher-hell/world'].history;
+  const html=()=>renderVacationSummary(history(),'formal-p2-vacation',pCareerStoryMetadata);
+  assert.equal(html(),'');
+  for(let remaining=6;remaining>0;remaining--){
+   const next=nextVacationOperation(w);
+   assert.equal(next.status,'advance');
+   w=prepareWorldOperation(w,next.request).world;
+  }
+  w=restoreWorldState(JSON.stringify(w));
+  assert.equal(w.position.date,'2026-08-24');
+  assert.equal(nextVacationOperation(w).status,'idle');
+  assert.equal(history().filter(h=>h.type==='vacation-summary').length,1);
+  const saved=JSON.stringify(w);
+  assert.match(html(),/2026-08-17 ～ 2026-08-23　休息/);
+  assert.equal(html().split(record.title).length,2);
+  for(const name of ['精神','熱忱','情緒','掌控'])assert.ok(html().includes(name+'　'));
+  assert.equal(renderVacationSummary(history(),'other-task',pCareerStoryMetadata),'');
+  assert.equal(JSON.stringify(w),saved);
 });
 
 

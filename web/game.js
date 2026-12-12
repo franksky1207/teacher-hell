@@ -47,7 +47,7 @@ import {createId} from '../src/contracts/foundation.js';
 import {PHASE20_TABS,renderPhase20Notebook,handleNotebookTabKey} from './phase20-notebook.js';
 import {focusDeskDialog} from './phase20-dialog.js';
 import {periodLabel} from './presentation.js';
-import {routineChoices,slotDisplayName,systemSceneContext,routineNotice,renderScheduledNotice,ceremonyNarrativePages,renderCeremonyNarrative,renderAftercareSummary,renderVacationPlanner} from './system-calendar-view.js';
+import {routineChoices,slotDisplayName,systemSceneContext,routineNotice,renderScheduledNotice,ceremonyNarrativePages,renderCeremonyNarrative,renderAftercareSummary,renderVacationPlanner,renderVacationSummary} from './system-calendar-view.js';
 import {renderStoryView} from './story-view.js';
 import {selectScene} from './scene-context.js';
 import {studentArtForActor} from './story-scene.js';
@@ -597,16 +597,34 @@ function vacationControls(w){
  return '';
 }
 async function followVacation(){
+ const taskId=gameData().extensions['teacher-hell/world'].plan.vacation?.id,owner=slot;
+ if(!taskId||pVacationRunning)return;
  pVacationRunning=true;
  try{
   // The existing vacation driver ends at its original date boundary, or stops
   // before a reserved event. It never advances in place of reading P2.
-  for(let step=0;step<9&&gameDevice.allowed()&&screen==='game'&&current&&!pendingPanelSettlement(gameData());step++){
-   const next=nextVacationOperation(gameData());
+  while(!resourceBlocked&&gameDevice.allowed()&&screen==='game'&&current&&owner===slot&&!app.querySelector('.overlay')){
+   const w=gameData(),state=w.extensions['teacher-hell/world'];
+   if(state.plan.vacation?.id!==taskId||pendingPanelSettlement(w)||pendingSemesterReview(w)||failureResult(w))break;
+   const next=nextVacationOperation(w);
    if(!['advance','p-draw-required'].includes(next.status))break;
    await executeProgress(next.request);
+   if(!current||gameData().extensions['teacher-hell/world'].revision===state.revision)break;
   }
- }finally{pVacationRunning=false;if(screen==='game'&&current)whilePlayable('vacation-ui',()=>{if(screen==='game'&&current)showGame();});}
+ }finally{
+  pVacationRunning=false;
+  if(screen==='game'&&current)whilePlayable('vacation-ui',()=>{
+   if(screen!=='game'||!current||slot!==owner||app.querySelector('.overlay'))return;
+   showGame();
+   const {plan,history}=gameData().extensions['teacher-hell/world'];
+   if(plan.vacation||app.querySelector('.overlay'))return;
+   const body=renderVacationSummary(history,taskId,pCareerStoryMetadata);
+   if(!body)return;
+   dialog('假期生活摘要',body);
+   app.querySelector('main').inert=true;
+   app.querySelector('.overlay [data-action="close"]')?.focus();
+  });
+ }
 }
 function progressionControls(w){
  const inv=rescueCardInventory(w);
@@ -878,10 +896,10 @@ async function actRescue(action){
   }
  }
 }
-function close(){if(app.querySelector('.rescue-layer')){if(app.querySelector('[data-rescue-kind="options"],[data-rescue-kind="reminder"]'))void deferRescue().catch(error=>alert(error.message));return;}clearRosterArt();if(app.querySelector('[data-panel-settlement]'))return;if(current&&!failureResult(gameData())&&!careerResult(gameData())&&pendingSemesterReview(gameData())&&document.querySelector('.overlay .notebook-reviews'))return;const layer=document.querySelector('.overlay'),wasCalendar=layer?.querySelector('.career-calendar');
+function close(){if(app.querySelector('.rescue-layer')){if(app.querySelector('[data-rescue-kind="options"],[data-rescue-kind="reminder"]'))void deferRescue().catch(error=>alert(error.message));return;}clearRosterArt();if(app.querySelector('[data-panel-settlement]'))return;if(current&&!failureResult(gameData())&&!careerResult(gameData())&&pendingSemesterReview(gameData())&&document.querySelector('.overlay .notebook-reviews'))return;const layer=document.querySelector('.overlay'),wasCalendar=layer?.querySelector('.career-calendar'),wasVacation=layer?.querySelector('[data-vacation-summary]');
  const topic=layer?.querySelector('.phase20-notebook');if(topic)notebookScroll.set(topic.dataset.notebookTopic,topic.querySelector('.phase20-notebook__content')?.scrollTop??0);
  layer?.remove();const recover=returnDeskFocus;returnDeskFocus=null;recover?.();
- if(screen==='game'&&current&&app.querySelector('[data-tg-career-loading]'))showGame();
+ if(screen==='game'&&current&&(wasVacation||app.querySelector('[data-tg-career-loading]')))showGame();
  if(wasCalendar)app.querySelector('[data-action=calendar]')?.focus();}
 async function submitSummerNode(nodeId){
  const target=slot,owner=gameData(),expectedToken=displayedToken,completionId=careerResult(owner)?.id;
@@ -1229,6 +1247,9 @@ app.addEventListener('click',async event=>{
     if(!view&&!record)throw Error('沒有可操作的正式劇情');
     const request=record?makePCareerStoryRequest(w,record,action):makeStoryRequest(w,view.eventId,action,optionId);
     await executeProgress(request);
+    if(record?.category==='P2'&&request.operations[0].type==='p-complete'&&screen==='game'&&current&&
+       !app.querySelector('.overlay')&&currentPCareerStory(gameData())?.completed)
+     await followVacation();
    }catch(error){console.error(error);alert('劇情操作未完成，請重新載入存檔後再試。');}
    finally{storyBusy=false;}
    return;

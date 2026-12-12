@@ -1,10 +1,10 @@
 import { assertRetiredSave,retiredSaveFixture } from './support/retired-saves.js';
 import {restoreWorldState,findFact} from '../src/runtime/model.js';
 import {createId} from '../src/contracts/foundation.js';
-import {isCampOpeningPosition,formalSlot} from '../src/runtime/schedule.js';
+import {isCampOpeningPosition,formalSlot,nextVacationOperation,planVacation} from '../src/runtime/schedule.js';
 import {eventWorld} from './support/event-fixtures.js';
 import {academicAt} from './support/senior-academic.js';
-import {THREE_YEAR,positionFor,CALENDAR_VERSION,calendarDay} from '../src/calendar/calendar.js';
+import {THREE_YEAR,positionFor,CALENDAR_VERSION,calendarDay,cursorFor} from '../src/calendar/calendar.js';
 import {scheduledPhase} from '../web/presentation.js';
 import {fiveTerms} from './support/senior-academic.js';
 import {projectNotebookAcademics} from '../web/notebook-academics.js';
@@ -102,4 +102,31 @@ test('clean career progression runs normally without registering old story catal
  assert.deepEqual(alreadyDrawn.request.operations,next.request.operations);
  const oldCatalogue=planProgression({...c,catalogueIds:['content:18b-t01-t02-t03-reviewed-v2']});
  assert.deepEqual(oldCatalogue.request.operations,next.request.operations);
+});
+
+test('vacation planner preserves the separate summer promotion at both P2 boundaries',()=>{
+ // Controller inputs only. No save or career is advanced to these dates.
+ const c=progressionContext(opening());
+ for(const [date,year] of [['2027-07-18',2027],['2028-07-23',2028]]){
+  const position=positionFor(date,'vacation-day',2026);
+  const plan={...c.plan,cursor:cursorFor(date,'vacation-day',2026)};
+  const request=(slotComplete,academicYear)=>{
+   const history=slotComplete?[{type:'slot-complete',cursor:plan.cursor}]:[];
+   const state={plan:{...plan},history,revision:1};
+   const projection={identity:c.identity,position,events:[],numeric:{evolution:{world:{registry:{academicYear}}}},
+    extensions:{'teacher-hell/world':state,'teacher-hell/annual-observations':{}}};
+   planVacation(projection,{type:'plan-vacation',id:'summer-tail',weeks:1,direction:'private-life'}, {});
+   const next=nextVacationOperation(projection);
+   assert.equal(next.endDate,date);
+   assert.equal(next.direction,'private-life');
+   const regular=planProgression({...c,position,plan,slotComplete,academicYear,annualSettled:true,schoolEnabled:true});
+   assert.equal(next.request.operations.at(-1).type,regular.request.operations.at(-1).type);
+   return next.request;
+  };
+  const steps=[request(false,year-1),request(true,year-1),request(true,year)];
+  assert.deepEqual(steps.map(r=>r.operations.map(op=>op.type)),[['finish-slot'],['transition-school-year'],['advance-time']]);
+  assert.equal(steps.at(-1).operations[0].steps,1);
+  assert.equal(new Set(steps.map(r=>r.id)).size,3);
+  assert.deepEqual(request(true,year-1),steps[1]);
+ }
 });

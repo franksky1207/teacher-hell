@@ -10,6 +10,11 @@ import { planMode,careerYears,THREE_YEAR,DIFFICULTY_TENURE,CALENDAR_VERSION,SENI
 import { requireCalendar as need } from '../calendar/civil.js';
 /** Frozen calendars may start camp with a mock's morning, rather than early study. */
 export function isCampOpeningPosition(plan,p){const y=yearData(Number(p.date.slice(0,4)));return [y.summerCamp,y.winterCamp].includes(p.date)&&p.slotId===calendarDay(p.date,gradeAt(p.date,plan.startYear),plan.calendarVersion).slots[0].id;}
+export function summerTransitionDue(plan,position,academicYear){
+ const next=nextPosition(position,plan.startYear,planMode(plan),plan.calendarVersion);
+ const year=Number(next.date.slice(0,4));
+ return next.date===yearData(year).summerCamp&&isCampOpeningPosition(plan,next)&&academicYear<year;
+}
 export const isFormal=plan=>plan.validation==='fixed-calendar-v2';
 export const calendarPlanId=plan=>`calendar:${plan.calendarVersion}:${plan.startYear}:three-year:${plan.career.difficulty}`+(plan.career.version===2?`:background-v1:${plan.career.backgroundSeed}`:'');
 /** The difficulty is the only persisted tenure authority; no cached year or fictitious experience. */
@@ -144,7 +149,18 @@ export function nextVacationOperation(world){
  const attention=world.events.map(e=>({event:e,state:story.findLast(h=>h.eventId===e.id)?.data.state})).find(x=>x.state&&x.state.mode!=='ended'&&(x.state.mode!=='waiting'||x.state.dueDate<=world.position.date&&permitsStoryFollowup(world,x.event)&&!formalSlot(world).slot.protected));
  if(legacy&&attention)return {status:attention.state.mode==='waiting'?'follow-up-required':'decision-required',eventId:attention.event.id,direction:task.direction,endDate:task.endDate};
  if(world.events.some(e=>e.choice&&e.choice.confirmedOptionId===null))return {status:'decision-required',direction:task.direction,endDate:task.endDate};
- const r=world.extensions['teacher-hell/world'];return {status:'advance',direction:task.direction,endDate:task.endDate,request:{id:createId('operation',[world.identity.attemptId,task.id,String(plan.cursor),'vacation-step']),attemptId:world.identity.attemptId,expectedRevision:r.revision,actorId:world.identity.playerId,preconditions:[],operations:[...(r.history.some(h=>h.type==='slot-complete'&&h.cursor===plan.cursor)?[]:[{type:'finish-slot',completedActivityIds:[]}]),{type:'advance-time',planId:plan.id,steps:1}],calendarContext:{kind:'routine'}}};
+ const complete=state.history.some(h=>h.type==='slot-complete'&&h.cursor===plan.cursor);
+ // The last vacation slot and the grade change must commit separately before
+ // the summer checkpoint. finish-slot already honors the saved direction.
+ const transition=world.extensions['teacher-hell/annual-observations']&&
+  summerTransitionDue(plan,world.position,world.numeric.evolution.world.registry.academicYear);
+ const finish={type:'finish-slot',completedActivityIds:[]},advance={type:'advance-time',planId:plan.id,steps:1};
+ const operations=transition?(complete?[{type:'transition-school-year'}]:[finish]):(complete?[advance]:[finish,advance]);
+ const step=transition?'vacation-'+operations[0].type:'vacation-step';
+ return {status:'advance',direction:task.direction,endDate:task.endDate,request:{
+  id:createId('operation',[world.identity.attemptId,task.id,String(plan.cursor),step]),
+  attemptId:world.identity.attemptId,expectedRevision:state.revision,actorId:world.identity.playerId,
+  preconditions:[],operations,calendarContext:{kind:'routine'}}};
 }
 
 /** Milestones are permissions for the later annual controller, never a pass/fail verdict. */

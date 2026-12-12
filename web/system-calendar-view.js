@@ -1,6 +1,8 @@
 /** Pure calendar presentation shared by routine game and studio. Neither a
  * selected studio date nor its background requests a progression operation. */
 import {slotActivityKinds} from './music-context.js';
+import {STATE_NAMES} from '../src/player/panel.js';
+import {playerValueComparison} from './phase20-panel-format.js';
 import {scheduledPhase} from './presentation.js';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -40,4 +42,23 @@ export function routineChoices(next,slotId,zeroLine){
   ['private','morning','afternoon','evening'].includes(slotId)?[['rest','休息'],['private-life','私人生活']]:[];
  const available=options.filter(([id])=>next.activities?.includes(id));
  return available.length>1?available:[];
+}
+
+// Only committed records between this task's plan and summary belong here.
+// A P2 already read before the task started is not part of this fast-forward.
+export function renderVacationSummary(history,taskId,metadata){
+ const end=history.findLastIndex(h=>h.type==='vacation-summary'&&h.data.id===taskId);
+ if(end<0)return '';
+ const start=history.findLastIndex(h=>h.type==='vacation-plan'&&h.data.id===taskId);
+ if(start<0||start>=end)return '';
+ const {startDate,endDate,direction,before,after}=history[end].data;
+ const events=history.slice(start+1,end).filter(h=>h.type==='p-career-complete'&&h.data.storyId?.startsWith('P2-'))
+  .map(h=>'<li>'+esc(h.at.date)+'　'+esc(metadata(h.data.storyId)?.title??h.data.storyId)+'</li>').join('');
+ const changes=STATE_NAMES.map(name=>{
+  const values=playerValueComparison(name,before[name],after[name]);
+  return '<li>'+name+'　'+values.start+' → '+values.end+'（'+values.delta+'）</li>';
+ }).join('');
+ return `<section data-vacation-summary><p>${esc(startDate)} ～ ${esc(endDate)}　${direction==='rest'?'休息':'私人生活'}</p>
+  ${events?'<h3>假期記事</h3><ul>'+events+'</ul>':''}
+  <h3>教師狀態變化</h3><ul>${changes}</ul>${button('繼續日程','close')}</section>`;
 }

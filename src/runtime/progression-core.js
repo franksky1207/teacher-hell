@@ -3,10 +3,10 @@ import {isIntegratedDirectCareer} from './phase20-rules.js';
 import {tgCareerProgress} from './tg-career-state.js';
 import {currentPCareerStory,pCareerAction,pCareerConsumesSlot,progressionJournal,progressionSlotSelections} from './p-career-state.js';
 import {rejectedIssueReservation} from './issue-candidates.js';
-import {isCampOpeningPosition} from './schedule.js';
+import {summerTransitionDue} from './schedule.js';
 /** One read-only controller over existing transactions; no clock, scores or results. */
 import { createId } from '../contracts/foundation.js';
-import { calendarDay,gradeAt,nextPosition,yearData,planMode } from '../calendar/calendar.js';
+import { calendarDay,gradeAt,planMode } from '../calendar/calendar.js';
 import { schoolActions,schoolEnabled } from './campus.js';
 import { pendingSemesterReview } from './reviews.js';
 import { annualResult } from './annual.js';
@@ -47,8 +47,7 @@ export function planProgression(c,{activity=null}={}){
   if(c.aftercare.status==='advance')return {status:'action',request:c.aftercare.request,label:c.aftercare.activeWeek?'繼續本週善後':'推進一週善後',weekly:true};
   return {status:'attention-required',label:'請先處理待辦事件'};
  }
- const next=nextPosition(c.position,c.plan.startYear,planMode(c.plan),c.plan.calendarVersion);
- if(next.date===yearData(Number(next.date.slice(0,4))).summerCamp&&isCampOpeningPosition(c.plan,next)&&c.academicYear<Number(next.date.slice(0,4))){
+ if(summerTransitionDue(c.plan,c.position,c.academicYear)){
   if(!c.slotComplete)return {...request([{type:'campus',activity:'rest'},{type:'finish-slot',completedActivityIds:[]}]),label:'完成今日活動'};
   return {...request([{type:'transition-school-year'}]),label:'接續下一學年'};
  }

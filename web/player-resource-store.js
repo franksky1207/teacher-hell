@@ -81,7 +81,7 @@ export function createResourceStore({root, cache, device, fetcher = fetch}) {
       return record;
     } catch { return null; }
   }
-  async function install(manifest, {signal, progress = () => {}, parallel = 5, retries = 2, deep = true} = {}) {
+  async function install(manifest, {signal, progress = () => {}, parallel = 5, retries = 2, deep = true, beforeActivate = async () => {}} = {}) {
     const state = await status(manifest, {deep, signal});
     const distinct = new Map();
     for (const row of state.pending) {
@@ -133,10 +133,16 @@ export function createResourceStore({root, cache, device, fetcher = fetch}) {
     if (done !== state.files.length) throw Error('資源尚未下載齊全');
     const paths = Object.fromEntries(state.files.map(row => [row.path, row.sha256]));
     const record = {manifest, paths};
-    // The sole mutable pointer is a single Cache put, after every file exists.
-    await cache.put(markerKey(root, 'release/' + manifest.releaseId), Response.json(record));
+    await beforeActivate();
     stopped(signal);
+    const previous = await active();
+    await cache.put(markerKey(root, 'release/' + manifest.releaseId), Response.json(record));
+    if(previous && previous.manifest.releaseId!==manifest.releaseId)
+      await cache.put(markerKey(root,'previous'),Response.json({releaseId:previous.manifest.releaseId}));
+    stopped(signal);
+    // The sole mutable active pointer is a single Cache put, after every file exists.
     await cache.put(activeKey, Response.json(record));
+    await cache.delete(markerKey(root,'pending'));
     return record;
   }
   return {status, install, active};
@@ -173,7 +179,7 @@ export async function clearPlayerResources({root, cache}) {
   await cache.delete(markerKey(root, 'active'));
   const paths = (await cache.keys()).map(key => key.url ?? key).filter(url => {
     const path = url.startsWith(prefix) ? url.slice(prefix.length) : '';
-    return /^(?:sha256|release|client|pending)\//.test(path) || path === 'pending';
+    return /^(?:sha256|release|client|pending)\//.test(path) || ['pending','previous'].includes(path);
   });
   for (let i = 0; i < paths.length; i += 32) {
     await Promise.all(paths.slice(i, i + 32).map(url => cache.delete(url)));
@@ -181,5 +187,12 @@ export async function clearPlayerResources({root, cache}) {
 }
 
 export function withResourceMutation(root, task, locks = globalThis.navigator?.locks) {
-  return locks ? locks.request(markerKey(root, 'mutation'), task) : task();
+  if (locks) return locks.request(markerKey(root, 'mutation'), task);
+  if (typeof document !== 'undefined') throw Error('此瀏覽器不支援跨分頁的安全資源更新');
+  return task();
+}
+
+export function sameResourceSelection(record, selection) {
+  return !!record?.paths && Object.keys(record.paths).length === selection.files.length &&
+    selection.files.every(row => Object.hasOwn(record.paths,row.path) && record.paths[row.path]===row.sha256);
 }

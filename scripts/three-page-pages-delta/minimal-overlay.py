@@ -171,6 +171,11 @@ for page in pages:
         launcher = './' + release_path('preview/web/player-download-ui.js').removeprefix('preview/')
         s = s.replace(anchor,
             f' await (await import({json.dumps(launcher)})).preparePlayerResources(r,meta);\n'+anchor)
+        failure_anchor = "target.textContent='發布版本驗證未通過，請重新整理：'+e.message;"
+        assert s.count(failure_anchor) == 1
+        s = s.replace(failure_anchor, failure_anchor +
+            ' const repair=document.createElement("a");repair.href="./?repair-player-assets=1";'
+            'repair.textContent="重新檢查及修復遊戲資源";target.append(document.createElement("br"),repair);')
     meta = json.loads((p/'release.json').read_bytes())
     assert meta['sourceCommit'] == common['sourceCommit'] and meta['releaseId'] == rid
     meta['commonSHA256'] = sha(commonbytes)

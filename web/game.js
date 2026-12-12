@@ -69,8 +69,25 @@ import {weekday} from '../src/calendar/civil.js';
 import {SCHOOL_SUBJECTS} from '../src/runtime/story-text.js';
 
 const app=document.querySelector('#app');
+let resourceBlocked=false;
+navigator.serviceWorker?.addEventListener('message',event=>{
+ if(event.source!==navigator.serviceWorker.controller||event.data?.type!=='player-resource-unavailable'||resourceBlocked)return;
+ resourceBlocked=true;
+ app.inert=true;
+ const repair=document.createElement('section');
+ repair.className='player-download';
+ repair.innerHTML='<h2>本機遊戲資源缺漏</h2><p role="alert">已暫停操作，已保存的進度不受影響。請連網檢查並修復。</p><button type="button">重新檢查資源</button>';
+ repair.querySelector('button').onclick=()=>{
+  const url=new URL('./',document.baseURI);
+  url.searchParams.set('repair-player-assets','1');
+  location.assign(url);
+ };
+ app.after(repair);
+ repair.querySelector('button').focus();
+});
 const directionDeferred=new Map();
 function whilePlayable(key,callback){
+ if(resourceBlocked)return;
  if(gameDevice.allowed()){directionDeferred.delete(key);callback();}
  else directionDeferred.set(key,callback);
 }
@@ -622,7 +639,7 @@ async function retryFailedYear(){
  }
 }
 async function executeProgress(request,{automaticP=false}={}){
- if(!gameDevice.allowed())return;
+ if(resourceBlocked||!gameDevice.allowed())return;
  const previous=gameData().extensions['teacher-hell/world'].history.findLast(h=>h.type==='annual-success'||h.type==='annual-failure')?.id??null;
  storyBusy=true;const unlock=lockControls(),note=document.createElement('p');note.setAttribute('role','status');note.textContent='正在處理並保存，請稍候…';note.className='operation-status';document.querySelector('.game')?.append(note);
  document.querySelectorAll('[data-action="progress"]').forEach(b=>b.disabled=true);
@@ -788,7 +805,7 @@ function close(){if(app.querySelector('.rescue-layer')){if(app.querySelector('[d
  layer?.remove();const recover=returnDeskFocus;returnDeskFocus=null;recover?.();
  if(screen==='game'&&current&&app.querySelector('[data-tg-career-loading]'))showGame();
  if(wasCalendar)app.querySelector('[data-action=calendar]')?.focus();}
-async function act(action,el){if(!gameDevice.allowed())return;if(action.startsWith('rescue-')){await actRescue(action);return;}if(action==='phase20-retry'){await retryFailedYear();return;}if(action==='panel-settlement-close'){await closePanelSettlement();return;}if(action==='outside'){if(el.classList.contains('overlay'))close();return;}if(action==='close'){close();return;}if(action==='home'){showHome();return;}if(action==='slots'){await showSlots();return;}if(action==='continue'){for(let i=1;i<=3;i++){const s=await workerRead({slot:i,summary:true});if(s.summary){await load(i);return;}}await showSlots();return;}if(action==='help'){
+async function act(action,el){if(resourceBlocked||!gameDevice.allowed())return;if(action.startsWith('rescue-')){await actRescue(action);return;}if(action==='phase20-retry'){await retryFailedYear();return;}if(action==='panel-settlement-close'){await closePanelSettlement();return;}if(action==='outside'){if(el.classList.contains('overlay'))close();return;}if(action==='close'){close();return;}if(action==='home'){showHome();return;}if(action==='slots'){await showSlots();return;}if(action==='continue'){for(let i=1;i<=3;i++){const s=await workerRead({slot:i,summary:true});if(s.summary){await load(i);return;}}await showSlots();return;}if(action==='help'){
  const returnTo=app.querySelector('.phase20-menu')?app.querySelector('[data-action="menu"]'):el;
  if(app.querySelector('.phase20-menu'))close();
  if(app.querySelector('.overlay'))return;
@@ -1045,7 +1062,7 @@ app.addEventListener('change',async event=>{
  }catch(error){alert('查詢失敗：'+error.message);}
 });
 app.addEventListener('click',async event=>{
- if(!gameDevice.allowed())return;
+ if(resourceBlocked||!gameDevice.allowed())return;
  const chartPoint=event.target.closest('[data-chart-point]');
  if(chartPoint){
   const value=chartPoint.closest('figure')?.querySelector('.phase20-chart__point');

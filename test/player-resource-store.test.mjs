@@ -112,3 +112,21 @@ test('download and clear share a root-specific mutation lock', async () => {
   await withResourceMutation(root,()=>calls.push('job'),locks);
   assert.deepEqual(calls,[markerKey(root,'mutation'),'job']);
 });
+test('before activation freshness failure keeps prior release and the verified staged file', async () => {
+  const {cache,available,make,calls} = harness();
+  const old=await row('a.js','old'), next=await row('a.js','new');
+  available.set('a.js','old');
+  await make().install(manifest('8',old),{retries:0});
+  await cache.put(markerKey(root,'pending'),Response.json({releaseId:'9'.repeat(64)}));
+  available.set('a.js','new');
+  await assert.rejects(make().install(manifest('9',next),{retries:0,beforeActivate:async()=>{throw Error('latest differs');}}),/latest differs/);
+  assert.equal((await make().active()).manifest.releaseId,'8'.repeat(64));
+  assert.ok(await cache.match(resourceKey(root,next.sha256)));
+  assert.ok(await cache.match(markerKey(root,'pending')));
+  calls.length=0;
+  await make().install(manifest('9',next),{retries:0});
+  assert.deepEqual(calls,[]);
+  assert.equal((await make().active()).manifest.releaseId,'9'.repeat(64));
+  assert.deepEqual(await (await cache.match(markerKey(root,'previous'))).json(),{releaseId:'8'.repeat(64)});
+  assert.equal(await cache.match(markerKey(root,'pending')),undefined);
+});

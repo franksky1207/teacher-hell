@@ -4,12 +4,32 @@ import os
 import time
 import tempfile
 import subprocess
+import socket
+from threading import Thread
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 
 from playwright.sync_api import sync_playwright, expect
 
-URL = os.environ['PLAYER_URL']
+wire={'online':True}
+if 'PLAYER_SITE_DIR' in os.environ:
+    class FixtureHTTP(SimpleHTTPRequestHandler):
+        def __init__(self,*args,**kwargs):
+            super().__init__(*args,directory=os.environ['PLAYER_SITE_DIR'],**kwargs)
+        def do_GET(self):
+            if not wire['online']:
+                self.close_connection=True
+                try: self.connection.shutdown(socket.SHUT_RDWR)
+                except OSError: pass
+                return
+            super().do_GET()
+        def log_message(self,*args): pass
+    server=ThreadingHTTPServer(('127.0.0.1',0),FixtureHTTP)
+    Thread(target=server.serve_forever,daemon=True).start()
+    URL=f'http://127.0.0.1:{server.server_port}/teacher-hell/preview/'
+else:
+    URL=os.environ['PLAYER_URL']
 assert urlsplit(URL).hostname in ('localhost', '127.0.0.1', '::1')
 evidence = {}
 with sync_playwright() as p, tempfile.TemporaryDirectory(prefix='player-profile-', dir=os.environ.get('PLAYER_PROFILE_ROOT')) as profile:
@@ -126,6 +146,73 @@ with sync_playwright() as p, tempfile.TemporaryDirectory(prefix='player-profile-
         assert page.evaluate(snap,None)==original
         evidence['resourceSettings']={'verified':True,'blockedWithSecondTab':True,
            'explicitRedownload':True,'threeV3Saves':True,'appearanceNamesAndPreferences':True}
+    if os.environ.get('PLAYER_TEST_OFFLINE') == '1':
+        assert 'PLAYER_SITE_DIR' in os.environ, 'Offline acceptance needs a hard-disabled local HTTP origin'
+        wire['online']=False
+        context.close()
+        context = p.chromium.launch_persistent_context(profile, executable_path=os.environ.get('CHROMIUM_BIN'),
+            viewport={'width':1366,'height':768},args=['--no-sandbox','--disable-dev-shm-usage'])
+        context.set_offline(True)
+        page=context.new_page()
+        page.on('pageerror',lambda err:errors.append(str(err)))
+        context.on('response',lambda r:network.append((r.status,unquote(urlsplit(r.url).path),r.from_service_worker)))
+        offline_start=len(network)
+        page.goto(URL,wait_until='domcontentloaded')
+        try:
+            expect(page.get_by_role('button',name='導師生涯指南',exact=True)).to_be_visible(timeout=20000)
+        except Exception:
+            print('COLD OFFLINE DIAGNOSTIC',page.locator('body').inner_text()[:700],network[offline_start:][-25:],errors,flush=True)
+            raise
+        assert page.locator('html').get_attribute('data-release-id')==info['releaseId']
+        page.get_by_role('button',name='導師生涯指南',exact=True).click()
+        expect(page.locator('#career-guide-heading')).to_have_text('生涯與難度')
+        reads=page.evaluate("""async()=>{
+          const root=new URL('../',document.baseURI);
+          const cache=await caches.open('teacher-hell-player-files-v1');
+          const {paths}=await (await cache.match(new URL('.player-cache/active',root))).json();
+          async function module(base){return import(new URL(Object.keys(paths).find(p=>p===base+'.js'||p.startsWith(base+'.r-')),root));}
+          const {tgCareerStory}=await module('preview/src/runtime/tg-career-catalog');
+          const {loadTGCareerAvg}=await module('preview/web/tg-career-view');
+          const {pCareerStoryMetadata}=await module('preview/src/runtime/p-career-state');
+          const {loadPCareerStory}=await module('preview/web/p-career-view');
+          const tg=[];
+          for(const id of ['T1-023','G0904']){
+            const m=tgCareerStory(id);
+            const result=await loadTGCareerAvg(document.baseURI,{storyId:id,sourceSha256:m.sha256,type:m.type});
+            tg.push([id,result.pages.length,result.resultPages.length]);
+          }
+          const p=await loadPCareerStory(document.baseURI,pCareerStoryMetadata('P1-001'));
+          return {tg,p:[p.id,p.pages.length]};
+        }""")
+        assert reads['tg'][0][2]==8 and reads['tg'][1][2]==4 and reads['p'][1]>0
+        if os.environ.get('PLAYER_TEST_SETTINGS') == '1':
+            assert page.evaluate(snap,None)==original
+        assert not errors,errors
+        assert all(sw for status,req,sw in network[offline_start:] if not req.endswith('/favicon.ico'))
+        evidence['offlineColdRestart']={'guide':True,'officialBoundSources':reads,'allResponsesFromWorker':True,
+          'sameV3Saves':os.environ.get('PLAYER_TEST_SETTINGS')=='1'}
+        # Asset loss inside a previously verified session must stop interaction.
+        page.evaluate("""async()=>{
+          const root=new URL('../',document.baseURI);
+          const cache=await caches.open('teacher-hell-player-files-v1');
+          const {paths}=await (await cache.match(new URL('.player-cache/active',root))).json();
+          const path=Object.keys(paths).find(p=>p.endsWith('/P1-001.json'));
+          await cache.delete(new URL('.player-cache/sha256/'+paths[path],root));
+          const unavailable=await fetch(new URL(path,root));
+          if(unavailable.status!==503)throw Error('Missing asset was not blocked');
+        }""")
+        expect(page.get_by_role('heading',name='本機遊戲資源缺漏')).to_be_visible()
+        page.close()
+        page=context.new_page()
+        page.goto(URL,wait_until='domcontentloaded')
+        expect(page.locator('#app')).to_contain_text('本機資源有缺漏',timeout=60000)
+        wire['online']=True
+        context.set_offline(False)
+        page.reload(wait_until='domcontentloaded')
+        expect(page.get_by_role('button',name='導師生涯指南',exact=True)).to_be_visible(timeout=60000)
+        if os.environ.get('PLAYER_TEST_SETTINGS') == '1':
+            assert page.evaluate(snap,None)==original
+        evidence['offlineMissingAsset']={'blocked':True,'recoveredOnline':True}
     context.close()
 Path(os.environ.get('PLAYER_EVIDENCE', '/tmp/player-download-evidence.json')).write_text(json.dumps(evidence, indent=2))
 print(json.dumps(evidence, indent=2))

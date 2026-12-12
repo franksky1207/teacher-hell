@@ -1,4 +1,4 @@
-import {CACHE, createResourceStore, verifiedCatalog, withResourceMutation} from './player-resource-store.js';
+import {CACHE, createResourceStore, verifiedCatalog, withResourceMutation, sameResourceSelection, markerKey} from './player-resource-store.js';
 
 const mib = bytes => new Intl.NumberFormat('zh-TW', {maximumFractionDigits: 1}).format(bytes / (1024 ** 2)) + ' MiB';
 function control() {
@@ -19,17 +19,17 @@ function control() {
     ready();
   });
 }
-async function pin(worker, releaseId) {
+async function workerRequest(worker, message) {
   const {port1, port2} = new MessageChannel();
   try {
-    await new Promise((resolve, reject) => {
+    return await new Promise((resolve, reject) => {
       const timeout = setTimeout(() => reject(Error('無法切換本機遊戲資源')), 10000);
       port1.onmessage = ({data}) => {
         clearTimeout(timeout);
-        if (data.ok) resolve();
-        else reject(Error(data.message));
+        if (data.ok === false) reject(Error(data.message));
+        else resolve(data);
       };
-      worker.postMessage({type: 'pin-player-release', releaseId}, [port2]);
+      worker.postMessage(message, [port2]);
     });
   } finally { port1.close(); }
 }
@@ -39,10 +39,36 @@ export async function preparePlayerResources(release, integrity, {mount = docume
     throw Error('此瀏覽器無法保存遊戲資源，請用支援安全連線的瀏覽器開啟');
   }
   const workerUrl = new URL('preview/player-resource-sw.js', root);
-  await navigator.serviceWorker.register(workerUrl, {scope: new URL('preview/', root).href});
-  const worker = await control();
   const cache = await caches.open(CACHE);
   const store = createResourceStore({root, cache, device: navigator});
+  const oldWorker = navigator.serviceWorker.controller;
+  const boot = oldWorker ? await workerRequest(oldWorker,{type:'describe-player-pin'}).catch(()=>null) : null;
+  if (boot?.offline === true) {
+    const active = await store.active();
+    if (active?.manifest.releaseId!==release.releaseId || boot.releaseId!==release.releaseId)
+      throw Error('無法確認離線版本一致，請連線修復');
+    const lookup = await store.status(active.manifest);
+    if (lookup.pending.length || !sameResourceSelection(active,lookup))
+      throw Error('本機資源有缺漏，請連線修復。存檔未變更');
+    return;
+  }
+  await navigator.serviceWorker.register(workerUrl, {scope: new URL('preview/', root).href});
+  const worker = await control();
+  const latest = async () => {
+    const response = await fetch(new URL('preview/release.json',root),{cache:'no-store',redirect:'error'});
+    if (!response.ok) throw Error('無法確認最新發布，請連線重試');
+    const meta = await response.json();
+    if (meta.releaseId !== release.releaseId || meta.sourceCommit !== release.sourceCommit || meta.commonSHA256 !== integrity.commonSHA256)
+      throw Error('更新期間已有新版，請重新開啟遊戲');
+  };
+  const initial = await store.active();
+  if(initial && initial.manifest.releaseId!==release.releaseId) await withResourceMutation(root,async()=>{
+    await latest();
+    const current = await store.active();
+    if(current?.manifest.releaseId!==release.releaseId){
+      await cache.put(markerKey(root,'pending'),Response.json({releaseId:release.releaseId}));
+    }
+  });
   const path = 'preview/player-resources-' + release.releaseId.slice(0, 16) + '.json';
   const catalog = await verifiedCatalog(root, path, {...release, ...integrity});
   const url = new URL(location.href);
@@ -53,8 +79,13 @@ export async function preparePlayerResources(release, integrity, {mount = docume
     history.replaceState(null, '', url);
   }
   const active = await store.active();
-  if (!lookup.pending.length && active?.manifest.releaseId === catalog.releaseId) {
-    await pin(worker, catalog.releaseId);
+  if (!lookup.pending.length && active?.manifest.releaseId === catalog.releaseId && sameResourceSelection(active,lookup)) {
+    if (await cache.match(markerKey(root,'pending'))) await withResourceMutation(root,async()=>{
+      await latest();
+      const current=await store.active();
+      if(current?.manifest.releaseId===release.releaseId)await cache.delete(markerKey(root,'pending'));
+    });
+    await workerRequest(worker, {type:'pin-player-release',releaseId:catalog.releaseId});
     return;
   }
 
@@ -89,15 +120,17 @@ export async function preparePlayerResources(release, integrity, {mount = docume
       pause.hidden = cancel.hidden = false;
       try {
         navigator.storage?.persist?.().catch(() => {});
-        await withResourceMutation(root, () => store.install(catalog, {signal: current.signal, progress: counts => {
+        await withResourceMutation(root, () => store.install(catalog, {signal: current.signal, beforeActivate:latest, progress: counts => {
           progress.hidden = false;
           progress.max = counts.totalBytes || 1;
           progress.value = counts.bytes;
           status.textContent = counts.done + '／' + counts.total + ' 個檔案，' + mib(counts.bytes) + '／' + mib(counts.totalBytes);
         }}));
-        await pin(worker, catalog.releaseId);
+        await workerRequest(worker,{type:'pin-player-release',releaseId:catalog.releaseId});
         screen.remove();
         resolve();
+        // Do not let maintenance failures delay entering the verified release.
+        void workerRequest(worker,{type:'reclaim-player-releases'}).catch(()=>{});
       } catch (error) {
         start.hidden = false;
         start.textContent = action === '暫停' ? '繼續下載' : '重新檢查並下載';

@@ -156,7 +156,9 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
 /** Dry-run gate for a measured Pages overlay (candidate is a complete tree).
  * Caller must provide the complete pinned Git inventories, not an inferred
  * file list. No deletion and no implicit overwrite are approved by this API. */
-export function inspectThreePageOverlay({pagesCommit,before,after,replace=[],releaseId,limit=1024**3}={}){
+export function inspectThreePageOverlay({pagesCommit,before,after,replace=[],releaseId,limit=999_999_999}={}){
+ no(Number.isSafeInteger(limit)&&limit>0,'invalid Pages capacity limit');
+ limit=Math.min(limit,999_999_999);
  no(checkHex(pagesCommit)&&checkHash(releaseId),'missing Pages or release identity');
  no(before?.truncated===false&&after?.truncated===false,'Pages inventory incomplete');
  const read=rows=>{
@@ -185,6 +187,6 @@ export function inspectThreePageOverlay({pagesCommit,before,after,replace=[],rel
   changed.push({path:p,status:'add',after:b.sha});
  }
  const bytes=[...next.values()].reduce((sum,v)=>sum+v.size,0);
- no(Number.isSafeInteger(limit)&&limit>0&&bytes<=limit,'Pages capacity exceeded: '+bytes+' > '+limit);
+ no(bytes<=limit,'Pages capacity exceeded: '+bytes+' > '+limit);
  return {pagesCommit,releaseId,bytes,limit,changed:changed.sort((a,b)=>sorted(a.path,b.path)),status:'overlay-audit-only'};
 }

@@ -48,6 +48,10 @@ test('rollout inventory rejects protected files, partial inventories, deletion a
  const x={pagesCommit:commit,releaseId,before:inv(fixture),after:inv(good),replace:['stories/index.html']};
  assert.equal(inspectThreePageOverlay(x).bytes,40);
  assert.throws(()=>inspectThreePageOverlay({...x,limit:39}),/capacity/);
+ const sized=size=>inv([...good.slice(0,3),{...good[3],size:size-30}]);
+ assert.equal(inspectThreePageOverlay({...x,after:sized(999_999_999)}).bytes,999_999_999);
+ assert.throws(()=>inspectThreePageOverlay({...x,after:sized(1_000_000_000)}),/capacity/);
+ assert.throws(()=>inspectThreePageOverlay({...x,after:sized(1_000_000_001),limit:1024**3}),/capacity/);
  assert.throws(()=>inspectThreePageOverlay({...x,after:inv(good.slice(1))}),/remove/);
  assert.throws(()=>inspectThreePageOverlay({...x,after:{...inv(good),truncated:true}}),/incomplete/);
  assert.throws(()=>inspectThreePageOverlay({...x,replace:[...x.replace,'preview-p/index.html'],after:inv([row('preview-p/index.html','c'.repeat(40)),...good.slice(1)])}),/protected/);

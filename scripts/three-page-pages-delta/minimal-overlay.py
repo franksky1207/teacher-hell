@@ -43,6 +43,10 @@ assert json.loads(read_index)['sourceCommit'] == common['sourceCommit']
 pages = ('preview','stories','studio')
 entry = {'preview':'preview/web/game.js', 'stories':'stories/reader.js', 'studio':'preview/web/studio.js'}
 code = {}
+# The isolated workshop's srcdoc loads classic scripts and CSS by relative name.
+# Keep this directory together instead of renaming individual files like ESM.
+gallery_source = 'preview/web/studio-animations/'
+gallery_files = {}
 for directory in ('preview/src','preview/web','stories'):
     for f in sorted((candidate/directory).rglob('*')):
         if not f.is_file() or f.suffix not in ('.js','.css'):
@@ -50,8 +54,10 @@ for directory in ('preview/src','preview/web','stories'):
         p = f.relative_to(candidate).as_posix()
         if p.startswith(('preview/web/assets/','stories/data/','stories/p-data/')) or f.name in ('candidate-entry.js','health.js','health.css'):
             continue
-        b = f.read_bytes()
-        code[p] = b
+        if p.startswith(gallery_source):
+            gallery_files[p.removeprefix(gallery_source)] = f.read_bytes()
+        else:
+            code[p] = f.read_bytes()
 
 # Resolve static ESM exports/imports and explicit new URL('./*.js', import.meta.url)
 # in the Worker, dynamic reader and story library. Parse actual JS, not comments.
@@ -140,6 +146,20 @@ def release_path(p):
 staged = {release_path(p): render_module(p,release_path) for p in sorted(code)}
 assert len(staged) == len(code)
 
+# Pin the live workshop directory to this inventory. No independent asset update.
+gallery_link = 'src="./web/studio-animations/gallery.js"'
+live_studio = pinned_blob('studio/index.html').decode() if 'studio/index.html' in before else ''
+gallery_roots = re.findall(r'src="\.\./(studio/animations-v[0-9]+/)gallery\.js"',live_studio)
+if gallery_files or gallery_roots:
+    if len(gallery_roots) != 1 or 'gallery.js' not in gallery_files:
+        raise ValueError('Missing or ambiguous studio animation gallery')
+    gallery_root = gallery_roots[0]
+    published = {p:before[p]['sha'] for p in before if p.startswith(gallery_root)}
+    gallery = {gallery_root+p:b for p,b in gallery_files.items()}
+    if {p:blob(b) for p,b in gallery.items()} != published:
+        raise ValueError('Studio gallery differs from published files; review separately')
+    staged.update(gallery)
+
 manifest_path = 'preview/manifest-'+rid[:16]+'.json'
 manifest = dump({p:sha(b) for p,b in sorted(staged.items())})
 common.update(schema='teacher-hell-three-page-release/1', status='verified-source-public-layout',
@@ -154,6 +174,10 @@ for page in pages:
     p = candidate/page
     gate = 'release-entry-'+rid[:16]+'.js'
     h = (p/'index.html').read_text().replace('candidate-entry.js',gate)
+    if page == 'studio' and (gallery_files or gallery_link in h):
+        if not gallery_files or h.count(gallery_link) != 1 or '<base href="../preview/">' not in h:
+            raise ValueError('Invalid studio animation gallery entry')
+        h = h.replace(gallery_link, f'src="../{gallery_root}gallery.js"')
     assert '</head>' in h
     h = h.replace('</head>',f'<meta name="preview-version" content="{rid[:12]}"></head>',1)
     def stylesheet(m):
@@ -250,7 +274,8 @@ for p,b in sorted(staged.items()):
     changes.append({'path':p,'sha':h,'bytes':len(b),'oldSha':prev['sha'] if prev else None,'oldBytes':prev['size'] if prev else 0})
 start = sum(x['size'] for x in before.values())
 end = sum(x['size'] for x in after.values())
-assert end <= 1_000_000_000, 'Pages operational budget exceeded'
+if end >= 1_000_000_000:
+    raise ValueError('Pages must stay below 1,000,000,000 bytes')
 assert all(x in after and after[x]['sha'] == before[x]['sha'] for x in before
            if x.startswith(('preview-p/','preview/web/assets/','studio/v-')))
 for c in changes:

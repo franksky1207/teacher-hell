@@ -43,7 +43,9 @@ const links=[...read(html).toString().matchAll(/(?:src|href)="\.\/([^"]+)"/g)].m
 assert(links.includes(entry));
 add(html,'entry',links);
 const game=paths['preview/web/game.js'];
-const gate=add(entry,'entry',[meta,game]).toString();
+const launcher=paths['preview/web/player-download-ui.js'];
+const gate=add(entry,'entry',[meta,game,launcher]).toString();
+assert(gate.includes(JSON.stringify('./'+launcher.slice(8))));
 assert(gate.includes(JSON.stringify('./'+game.slice(8))));
 for(const p of [seal,moduleManifest,old,tg,pi]) assert(gate.includes(p),p);
 
@@ -59,6 +61,7 @@ function visit(logical){
  refs.forEach(visit);
 }
 visit('preview/web/game.js');
+visit('preview/web/player-download-ui.js');
 for(const p of links.filter(p=>p!==entry)) visit(Object.keys(paths).find(k=>paths[k]===p));
 function register(owner,dependencies){
  const row=rows.get(paths['preview/'+owner]);

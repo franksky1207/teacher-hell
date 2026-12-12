@@ -1,0 +1,92 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createResourceStore, resourceKey, sha256, verifiedCatalog} from '../web/player-resource-store.js';
+
+const root = new URL('https://local.invalid/teacher-hell/');
+const enc = new TextEncoder();
+const row = async (path, value) => ({path, size: enc.encode(value).length, sha256: await sha256(enc.encode(value)),
+  category: 'module', background: 'all', required: true, dependencies: []});
+const manifest = (id, ...files) => ({schema: 'player-resources/1', releaseId: id.repeat(64), sourceCommit: '9'.repeat(40), files});
+function storage() {
+  const map = new Map();
+  return {match: async key => map.get(key)?.clone(), put: async (key, value) => {map.set(key, value.clone());}};
+}
+function harness(cache = storage()) {
+  const available = new Map(), calls = [];
+  const fetcher = async (url, options) => {
+    const path = url.pathname.slice(root.pathname.length);
+    calls.push(path);
+    if (!available.has(path)) throw Error('網路中斷');
+    options.signal?.throwIfAborted();
+    return new Response(available.get(path));
+  };
+  return {cache, available, calls, make: () => createResourceStore({root, cache, fetcher, device:{userAgent:'Desktop'}})};
+}
+test('partial download persists; closed tab or network loss resumes whole files without re-fetch', async () => {
+  const {available, make, calls} = harness();
+  const a = await row('a.js','good'), b = await row('b.js','data');
+  const m = manifest('1', a, b);
+  available.set('a.js','good');
+  await assert.rejects(make().install(m, {parallel:1,retries:0}), /網路中斷/);
+  assert.equal(await make().active(), null);
+  assert.equal((await make().status(m)).done, 1);
+  available.set('b.js','data');
+  assert.equal((await make().install(m,{parallel:1,retries:0})).manifest.releaseId,m.releaseId);
+  assert.deepEqual(calls,['a.js','b.js','b.js']);
+});
+test('pause and cancel do not discard validated files or publish incomplete pointers', async () => {
+  for (const reason of ['pause','cancel']) {
+    const {available, make, calls} = harness();
+    const a = await row('a.js','a'), b = await row('b.js','b');
+    const m = manifest('2', a, b);
+    const ctrl = new AbortController();
+    available.set('a.js','a'); available.set('b.js','b');
+    await assert.rejects(make().install(m,{parallel:1, signal:ctrl.signal, progress: state => {
+      if (state.done === 1) ctrl.abort(Error(reason));
+    }}), new RegExp(reason));
+    assert.deepEqual(calls,['a.js']);
+    await make().install(m,{parallel:1});
+    assert.deepEqual(calls,['a.js','b.js']);
+  }
+});
+test('changed and added files fetched; bad hash prevents activation; old release and removals stay available', async () => {
+  const {cache, available, make, calls} = harness();
+  const a = await row('a.js','old'), b = await row('b.js','remove'), c = await row('c.js','retain');
+  const v1 = manifest('3', a, b, c);
+  available.set('a.js','old'); available.set('b.js','remove'); available.set('c.js','retain');
+  await make().install(v1);
+  const next = manifest('4', await row('a.js','new'), c, await row('d.js','added'));
+  available.set('a.js','BAD'); available.set('d.js','added');
+  calls.length = 0;
+  await assert.rejects(make().install(next,{parallel:1,retries:0}), /檔案校驗失敗/);
+  assert.equal((await make().active()).manifest.releaseId,v1.releaseId);
+  available.set('a.js','new');
+  await make().install(next,{parallel:1});
+  assert.equal((await make().active()).manifest.releaseId,next.releaseId);
+  assert.deepEqual(calls,['a.js','a.js','d.js']);
+  assert.equal(await (await cache.match(resourceKey(root,b.sha256))).text(),'remove');
+});
+test('deep validation catches damage despite the expected local header and repairs only that file', async () => {
+  const {cache, available, make, calls} = harness();
+  const a = await row('a.js','good'), b = await row('b.js','fine');
+  const m = manifest('5', a, b);
+  available.set('a.js','good'); available.set('b.js','fine');
+  await make().install(m);
+  await cache.put(resourceKey(root,a.sha256),new Response('evil',{headers:{'x-player-bytes':'4'}}));
+  assert.deepEqual((await make().status(m,{deep:true})).diff.repair,['a.js']);
+  calls.length = 0;
+  await make().install(m);
+  assert.deepEqual(calls,['a.js']);
+});
+test('catalog hash and release index commitments must both match', async () => {
+  const m = manifest('6', ...await Promise.all(['three-page-release.json','preview/module.json','stories/data/index.json','stories/formal-data/index.json','stories/p-data/index.json'].map((path,i)=>row(path,''+i))));
+  const [common, modules, old, tg, p] = m.files;
+  const r = {...m, commonSHA256:common.sha256, moduleManifest:modules.path,moduleManifestSHA256:modules.sha256,
+    tgBaseIndexSHA256:old.sha256,tgIndexSHA256:tg.sha256,pIndexSHA256:p.sha256};
+  const content = JSON.stringify(m), good = await sha256(enc.encode(content));
+  const path = 'preview/player-resources-' + m.releaseId.slice(0,16) + '.json';
+  const fetcher = hash => async url => new Response(url.pathname.endsWith('.sha256') ? hash : content);
+  assert.deepEqual(await verifiedCatalog(root,path,r,{fetcher:fetcher(good)}),m);
+  await assert.rejects(verifiedCatalog(root,path,r,{fetcher:fetcher('0'.repeat(64))}),/校驗失敗/);
+  await assert.rejects(verifiedCatalog(root,path,{...r,tgIndexSHA256:p.sha256},{fetcher:fetcher(good)}),/索引與發布不符/);
+});

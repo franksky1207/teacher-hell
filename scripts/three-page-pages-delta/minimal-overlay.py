@@ -138,7 +138,7 @@ commonbytes = dump(common)
 staged[manifest_path] = manifest
 staged['three-page-release.json'] = commonbytes
 replaceable = {'three-page-release.json','preview/preview-release.json',
-               'stories/formal-data/index.json','stories/p-data/index.json'}
+               'stories/formal-data/index.json','stories/p-data/index.json','preview/player-resource-sw.js'}
 replaceable |= {f'{p}/{name}' for p in pages for name in ('index.html','release.json')}
 for page in pages:
     p = candidate/page
@@ -167,6 +167,10 @@ for page in pages:
     manifest_url = '../' + manifest_path
     s = s.replace(anchor,
        f' if(r.moduleManifest!=={json.dumps(manifest_path)}||await hex(await (await load({json.dumps(manifest_url)})).arrayBuffer())!==r.moduleManifestSHA256)throw Error("程式清冊與發布不符");\n'+anchor)
+    if page == 'preview':
+        launcher = './' + release_path('preview/web/player-download-ui.js').removeprefix('preview/')
+        s = s.replace(anchor,
+            f' await (await import({json.dumps(launcher)})).preparePlayerResources(r,meta);\n'+anchor)
     meta = json.loads((p/'release.json').read_bytes())
     assert meta['sourceCommit'] == common['sourceCommit'] and meta['releaseId'] == rid
     meta['commonSHA256'] = sha(commonbytes)
@@ -203,6 +207,11 @@ with tempfile.TemporaryDirectory(dir=candidate.parent) as directory:
     staged[player_path] = subprocess.check_output(
         ['node', str(Path(__file__).resolve().parents[1]/'build-player-resources.mjs'),
          directory, candidate, legacy], input=json.dumps(graph).encode())
+# Sidecar is outside the catalog because the catalog includes the entry and
+# page bytes. Both use the immutable release-derived name; the game separately
+# checks the seal and all shared index hashes before permitting installation.
+staged[player_path + '.sha256'] = (sha(staged[player_path]) + '\n').encode()
+staged['preview/player-resource-sw.js'] = code['preview/web/player-resource-sw.js']
 after = dict(before)
 changes = []
 reused = list(immutable_names)
@@ -213,7 +222,7 @@ for p,b in sorted(staged.items()):
         assert prev['size'] == len(b)
         reused.append(p)
         continue
-    is_versioned = p in {release_path(x) for x in versioned} or p in (manifest_path, player_path) or p in {f'{page}/release-entry-{rid[:16]}.js' for page in pages}
+    is_versioned = p in {release_path(x) for x in versioned} or p in (manifest_path, player_path, player_path + '.sha256') or p in {f'{page}/release-entry-{rid[:16]}.js' for page in pages}
     assert p in replaceable or (is_versioned and prev is None), ('unapproved path or immutable collision',p)
     assert prev is None or prev['mode'] == '100644'
     after[p] = {'path':p,'size':len(b),'sha':h,'mode':'100644','type':'blob'}

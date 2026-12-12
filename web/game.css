@@ -728,3 +728,17 @@ button:active:not(:disabled){transform:translateY(0)}
 /* Institutional AVG has two rows: an identity header and the shared AVG stage. */
 .game.game--story[data-phase20-avg]{grid-template-rows:auto minmax(0,1fr)}
 .game.game--story[data-phase20-avg] > .story-view{grid-row:2}
+
+/* The resource gate precedes the game and is never part of a save slot. */
+.player-download {
+  width: min(34rem, calc(100% - 2rem));
+  margin: clamp(1rem, 12vh, 8rem) auto;
+  padding: 1.15rem;
+  border: 1px solid #ac9468;
+  border-radius: .7rem;
+  background: #17233a;
+  color: #f8edd8;
+  overflow-wrap: anywhere;
+}
+.player-download progress { width: 100%; margin: .5rem 0; }
+.player-download button { margin: .25rem .35rem .25rem 0; }

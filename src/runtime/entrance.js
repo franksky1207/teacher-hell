@@ -1,3 +1,6 @@
+import {GSAT_JOURNAL_POLICY} from '../academics/gsat-journal.js';
+import {gsatExamDays} from '../calendar/gsat.js';
+import {isIntegratedDirectCareer} from './phase20-rules.js';
 import {GENERAL_ENTRANCE_POLICY} from '../academics/admissions.js';
 import {GENERAL_HIGH_SCHOOL_PATHS} from '../academics/learning.js';
 import {entranceRecordEligible} from './record-qualifications.js';
@@ -9,6 +12,26 @@ import { admissionCalendar,ADMISSIONS_POLICY } from '../calendar/admissions.js';
 import { calendarDay,semester,planMode,THREE_YEAR,SENIOR_CALENDAR_VERSION } from '../calendar/calendar.js';
 import { need } from '../academics/rules.js';
 import { assertShape } from '../player/panel.js';
+const finalSlot=(date,version)=>calendarDay(date,3,version).slots.at(-1).id;
+function gsatEvidence(world,state,node,people){
+ const r=runtime(world),version=r.plan.calendarVersion;
+ const days=gsatExamDays(node).map(({date,subjects})=>{
+  const end=r.history.findLast(h=>h.type==='slot-complete'&&h.at.date===date&&h.at.slotId===finalSlot(date,version));
+  need(end,'GSAT requires all three actual exam day receipts');
+  return {date,subjects,sourceOrder:end.order};
+ });
+ const registered=people.filter(id=>state.entrance.students[id]?.gsat?.registered);
+ const attendance=Object.fromEntries(registered.map(id=>[id,[]]));
+ for(const {date,subjects,sourceOrder} of days){
+  const prior={...world,extensions:{...world.extensions,'teacher-hell/world':{...r,history:r.history.slice(0,sourceOrder)}}};
+  const roster=new Set(seniorRosterAt(prior,date).people.filter(p=>p.cohort===state.entrance.cohort).map(p=>p.id));
+  // In the existing school simulation the registered, scheduled group attends
+  // the official external exam day. No daily-absence model or attendance RNG.
+  for(const id of registered)if(roster.has(id))
+   for(const subject of subjects)attendance[id].push({subject,date,sourceOrder,status:'present'});
+ }
+ return {days,attendance};
+}
 function mockEvidence(r,id,date){return ['morning','afternoon'].every(phase=>r.facts.some(f=>f.order<=r.history.length&&f.occurredAt.date===date&&f.data.mockSummary?.nodeId===id&&f.data.mockSummary.phase===phase)&&r.history.some(h=>h.type==='slot-complete'&&h.at.date===date&&h.at.slotId===phase));}
 const runtime=w=>w.extensions['teacher-hell/world'];
 /** Preserve the graduated cohort for already-scheduled aftercare admissions phases.
@@ -32,7 +55,7 @@ export function entranceInput(w,op,s){
  const people=[...new Set([...roster.people.map(p=>p.id).filter(id=>s.students[id]),...graduates])].sort();
  const continuousIds=people.filter(id=>{if(graduates.includes(id))return s.entrance.students[id]?.continuous===true;const entries=registry.enrollments.filter(e=>e.personId===id&&knownEnrollments.has(e.id)).sort((a,b)=>a.from.localeCompare(b.from));return entries[0]?.from<=semester(`${cohort}:autumn`).start&&entries.every(e=>registry.classes[e.classId].cohortStart===cohort)&&entries.every((e,n)=>!e.until||e.until>=date||e.status==='change-class'&&entries[n+1]?.from<=e.until);});
  if(op.node==='init'){
-  return {...input,cohort,people,continuousIds,seed:`${w.identity.careerId}:${cohort}:${ADMISSIONS_POLICY}`};
+  return {...input,cohort,people,continuousIds,...(policy===GENERAL_ENTRANCE_POLICY&&isIntegratedDirectCareer(w)?{gsatPolicy:GSAT_JOURNAL_POLICY}:{}),seed:`${w.identity.careerId}:${cohort}:${ADMISSIONS_POLICY}`};
  }
  need(s.entrance,'admissions not initialized');
  if(['guidance','withdraw','decision','eligibility'].includes(op.node)){
@@ -50,7 +73,8 @@ export function entranceInput(w,op,s){
  if(node.kind.startsWith('mock-'))need(mockEvidence(r,node.id,date),'both actual mock stages required');
  need(complete,'admissions phase requires actual completed day (mock morning and afternoon included)');
  const portfolio=node.kind==='application-review'?Object.fromEntries(Object.keys(s.entrance.students).map(id=>[id,{courseTermIds:Object.values(s.terms).filter(t=>t.closed&&t.rows.some(row=>row.id===id)).map(t=>t.termId),activityOrders:r.facts.filter(f=>f.order<=r.history.length&&f.occurredAt.date<=date&&f.subjectIds.includes(id)&&f.data.type==='campus-outcome'&&f.data.activityIds.length).map(f=>f.order),personalHistoryOrders:r.history.filter(h=>h.at.date<=date&&h.type==='event-exposure'&&h.data.participantIds?.includes(id)).map(h=>h.order)}])):null;
- return {...input,nodeId:node.id,sourceOrder:complete.order,...(node.dates?{examDates:[...node.dates]}:{}),...(portfolio?{portfolio}:{}),people,continuousIds};
+ const gsat=node.kind==='gsat-exam'&&s.entrance.gsatPolicy===GSAT_JOURNAL_POLICY?gsatEvidence(w,s,node,people):null;
+ return {...input,nodeId:node.id,sourceOrder:complete.order,...(gsat?{gsat}:{}),...(node.dates?{examDates:[...node.dates]}:{}),...(portfolio?{portfolio}:{}),people,continuousIds};
 }
 export function nextEntranceOperations(w,s){
  if(!entranceCompatible(w,s))return [];

@@ -92,3 +92,86 @@ test('first real calendar progression journals the new policy and deduplicates a
  assert.deepEqual(resent.receipt,receipt);
  assert.deepEqual(academicState(resent.world),academic);
 });
+
+test('22-B journal records six subjects for every eligible route, seals marks and publishes without another draw',async()=>{
+ const {applyEntrance,GENERAL_ENTRANCE_POLICY,publicEntrance}=await import('../src/academics/admissions.js');
+ const {emptyAcademics,GENERAL_HIGH_SCHOOL_PATHS}=await import('../src/academics/learning.js');
+ const {GSAT_JOURNAL_POLICY}=await import('../src/academics/gsat-journal.js');
+ const {gsatExamDays}=await import('../src/calendar/gsat.js');
+ const base=emptyAcademics(2),people=['university','technical','work','retake','missing','transferred'];
+ base.paths=GENERAL_HIGH_SCHOOL_PATHS;
+ for(const [i,p] of people.entries()){
+  base.students[p]=createLearner(createRandom(i+100),2,base.paths,INITIAL_ACADEMIC_LEVEL);
+  base.students[p].aspiration=['university','technical','work','retake','university','university'][i];
+ }
+ const s=base;
+ applyEntrance(s,{node:'init',date:'2028-07-24',cohort:2026,policy:GENERAL_ENTRANCE_POLICY,gsatPolicy:GSAT_JOURNAL_POLICY,people,continuousIds:people,seed:'six-registered-proof'});
+ const active=people.slice(0,-1);
+ applyEntrance(s,{node:'gsat-register',nodeId:'gsat-register',date:'2028-11-09',sourceOrder:12,people:active,continuousIds:active});
+ assert.equal(s.entrance.students.transferred.gsat,undefined);
+ for(const id of active)assert.deepEqual(s.entrance.students[id].gsat.registration,{date:'2028-11-09',sourceOrder:12,subjects:GSAT_SUBJECTS});
+ const dates=['2029-01-20','2029-01-21','2029-01-22'];
+ const days=gsatExamDays({kind:'gsat-exam',date:dates[2],dates}).map((d,j)=>({...d,sourceOrder:23+j*13}));
+ const attendance=Object.fromEntries(active.map(id=>[id,days.flatMap(({date,sourceOrder,subjects})=>subjects.map(subject=>({
+  subject,date,sourceOrder,status:id==='technical'&&subject==='英文'?'absent':'present',
+ })))]));
+ attendance.missing.pop();
+ const exam={node:'gsat-exam',nodeId:'gsat-exam',date:dates[2],sourceOrder:49,examDates:dates,gsat:{days,attendance},people:active,continuousIds:active};
+ const invalid=structuredClone(exam);invalid.gsat.days.shift();
+ assert.throws(()=>applyEntrance(structuredClone(s),invalid),/all three actual exam day/);
+ const tamper=structuredClone(exam);tamper.gsat.attendance.technical[0].sourceOrder+=1;
+ assert.throws(()=>applyEntrance(structuredClone(s),tamper),/attendance differs/);
+ const replay=structuredClone(s);applyEntrance(s,exam);applyEntrance(replay,structuredClone(exam));assert.deepEqual(replay,s);
+ const sealed=structuredClone(s.entrance.students.technical.gsat.sealedResults);
+ assert.deepEqual(sealed.英文,{status:'absent',raw:0,rawMax:100,grade15:0,grade60:0});
+ assert.equal(s.entrance.students.missing.gsat.examEvidenceIncomplete,true);
+ assert.equal(publicEntrance(s.entrance).students.technical.gsat.sealedResults,undefined);
+ assert.equal(publicEntrance(s.entrance).students.technical.gsat.results,undefined);
+ const rng=structuredClone(s.entrance.random);
+ const release={node:'gsat-release',nodeId:'gsat-release',date:'2029-02-26',sourceOrder:68,people:active,continuousIds:active};
+ applyEntrance(s,release);
+ assert.deepEqual(s.entrance.random,rng);
+ const observed=publicEntrance(s.entrance).students;
+ assert.deepEqual(observed.technical.gsat.results,sealed);
+ assert.equal(observed.technical.gsat.score,undefined);
+ assert.equal(observed.technical.gsat.publishedAt,release.date);
+ assert.equal(observed.missing.gsat.published,false);
+ assert.equal(observed.missing.gsat.results,undefined);
+ assert.throws(()=>applyEntrance(s,release),/duplicate/);
+});
+
+test('22-B formal entrance adapter requires all actual exam day sources, with no 0 imputed for lost roster evidence',async()=>{
+ const {entranceInput}=await import('../src/runtime/entrance.js');
+ const {GENERAL_ENTRANCE_POLICY}=await import('../src/academics/admissions.js');
+ const {GSAT_JOURNAL_POLICY}=await import('../src/academics/gsat-journal.js');
+ const {createIntegratedDirectOpening}=await import('../src/runtime/opening.js');
+ const seed=19,difficulty='normal';
+ const w=createIntegratedDirectOpening({seed,difficulty,subject:'數學',careerKey:'gsat-bridge',taipeiDate:'2026-12-12',abilityDraft:createDirectAbilityDraft(seed,difficulty)});
+ // Date-isolated institution-boundary test, not a full career or an imported save.
+ const registry=w.numeric.evolution.world.registry,dates=['2029-01-20','2029-01-21','2029-01-22'];
+ registry.academicYear=2028;w.position.date=dates[2];
+ const rt=runtimeOf(w),ids=registry.cohorts[0].initialStudentIds;
+ const s={version:2,admissions:[],entrance:{cohort:2026,policy:GENERAL_ENTRANCE_POLICY,gsatPolicy:GSAT_JOURNAL_POLICY,
+  students:Object.fromEntries(ids.map(id=>[id,{gsat:{registered:true}}]))},
+  students:Object.fromEntries(ids.map(id=>[id,true]))};
+ // One pupil was registered, but there is no record they were in this class on the first day.
+ const enrollment=registry.enrollments.find(e=>e.personId===ids[0]&&e.classId===registry.homeClassId);
+ enrollment.from=dates[1];
+ const op={type:'academic',action:'entrance',node:'gsat-exam',nodeId:'gsat-exam'};
+ rt.history.push(...dates.slice(1).map((date,i)=>({type:'slot-complete',at:{date,slotId:'private'},order:23+i})));
+ assert.throws(()=>entranceInput(w,op,s),/all three actual exam day/);
+ rt.history.splice(rt.history.length-2,0,{type:'slot-complete',at:{date:dates[0],slotId:'private'},order:22},
+  {type:'school',at:{date:dates[1],slotId:'morning'},data:{change:{type:'school-enroll',personId:ids[0],classId:enrollment.classId,source:enrollment.reason}}});
+ // Journal prefix length and order are synonymous in production. The earlier test
+ // rows above are isolated here; normalize their contiguous receipt order.
+ rt.history.forEach((h,i)=>h.order=i+1);
+ const input=entranceInput(w,op,s);
+ assert.equal(input.gsat.attendance[ids[0]].length,4);
+ assert.equal(input.gsat.attendance[ids[1]].length,6);
+ assert(input.gsat.attendance[ids[1]].every(a=>a.status==='present'));
+ assert.deepEqual(input.gsat.days.map(d=>d.date),dates);
+ assert.deepEqual(input.gsat.days.flatMap(d=>d.subjects),['數學A','自然','英文','國文','數學B','社會']);
+ const {GENERAL_HIGH_SCHOOL_PATHS}=await import('../src/academics/learning.js');
+ const fresh={...s,entrance:null,paths:GENERAL_HIGH_SCHOOL_PATHS};
+ assert.equal(entranceInput(w,{type:'academic',action:'entrance',node:'init'},fresh).gsatPolicy,GSAT_JOURNAL_POLICY);
+});

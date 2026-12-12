@@ -115,3 +115,38 @@ test('22-D uses the exact 19 available templates, their minima and authorised co
  assert.equal(distributionCandidateScore('group5-tier1',entry),null);
  assert.equal(distributionCandidateScore('technical-0',entry),null);
 });
+
+test('22-D distribution honors actual preferences, marks, remaining seats and cohort-scoped deterministic ties',async()=>{
+ const {selectAugustDistribution}=await import('../src/academics/distribution-allocation.js');
+ const {keyedRandom}=await import('../simulation/phase21e/admission-policy.mjs');
+ const programme='group1-tier0',backup='group1-tier1',blocked='group5-tier1';
+ const candidate=(personId,grade,raw=60,preferences=[blocked,programme,backup])=>{
+  const mark=(names,scale)=>Object.fromEntries(names.map(s=>[s,{status:'present',raw,...scale}]));
+  return {personId,preferenceReceiptId:'august:'+personId,eligible:true,registered:true,confirmed:false,graduationFlow:'education',preferences,
+   gsat:{published:true,subjects:mark(['英文','國文'],{grade15:13,grade60:grade,rawMax:100})},
+   ast:{published:true,subjects:mark(['歷史','地理','公民與社會'],{grade})}};
+ };
+ const seats={[programme]:1,[backup]:1},run=(submissions,seed=22)=>selectAugustDistribution({seed,availableSeats:seats,submissions});
+ const [weak,strong]=[candidate('a',50),candidate('z',52)];
+ const results=run([weak,strong,candidate('x',60,90,[])]);
+ assert.deepEqual(results.map(r=>[r.personId,r.programmeId,r.preferenceReceiptId]),[['a',backup,'august:a'],['z',programme,'august:z']]);
+ assert.ok(results.every(r=>!('confirmed' in r)));
+ assert.deepEqual(run([strong,weak]),results);
+ assert.equal(run([candidate('a',50,60),candidate('b',50,61)]).find(r=>r.programmeId===programme).personId,'b');
+ // Keep the same weighted total; the first configured subject (英文) breaks the tie.
+ const g1=candidate('a',50),g2=candidate('b',50);
+ g2.gsat.subjects.英文.grade60+=2;g2.ast.subjects.歷史.grade-=3;
+ const byGrade=run([g1,g2]);
+ assert.equal(byGrade.find(r=>r.programmeId===programme).personId,'b');
+ for(const seed of [0,1,22,0xffffffff]){
+  const expected=['a','b'].sort((a,b)=>keyedRandom(seed,'august-complete-tie',a,programme).nextUint32()-keyedRandom(seed,'august-complete-tie',b,programme).nextUint32())[0];
+  const pair=[candidate('a',50),candidate('b',50)];
+  assert.equal(run(pair,seed).find(r=>r.programmeId===programme).personId,expected);
+  assert.deepEqual(run(pair.reverse(),seed),run(pair,seed));
+ }
+ assert.throws(()=>run([weak,weak]),/duplicate/);
+ assert.throws(()=>run([{...weak,confirmed:true}]),/only lawful/);
+ assert.throws(()=>run([{...weak,graduationFlow:'employment'}]),/only lawful/);
+ assert.throws(()=>selectAugustDistribution({seed:22,availableSeats:{[programme]:2},submissions:[weak]}),/inventory/);
+ assert.deepEqual(selectAugustDistribution({seed:22,availableSeats:{[programme]:0},submissions:[weak]}),[]);
+});

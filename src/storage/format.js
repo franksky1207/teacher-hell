@@ -1,4 +1,6 @@
-import {DIRECT_RULES,LEGACY_RULES,isDirectCareer} from '../runtime/phase20-rules.js';
+import {careerResult} from '../runtime/career.js';
+import {frozenTeacherArchiveOfValidatedWorld,frozenTeacherSaveSection} from '../runtime/post-graduation.js';
+import {DIRECT_RULES,LEGACY_RULES,isDirectCareer,isIntegratedDirectCareer} from '../runtime/phase20-rules.js';
 import {PHASE20_RATING_KEY} from '../runtime/phase20-rating-data.js';
 import { semesterRetry,validateRetryPair } from '../runtime/retry-checkpoint.js';
 import { HOMEROOM_KEY } from '../runtime/homeroom.js';
@@ -9,10 +11,11 @@ import { canonicalData } from '../changes/settlement.js';
 import { ANNUAL_KEY } from '../runtime/annual.js';
 export const SAVE_VERSION=3;
 export const SAVE_KIND='teacher-hell-save';
-function checkedSave(input,detach) {
+function checkedSave(input,detach,fromLiveCommit=false) {
   const value=typeof input==='string'?JSON.parse(input):input;
   ensure(value&&value.kind===SAVE_KIND&&value.version===SAVE_VERSION,'VERSION','Unsupported save format/version');
-  ensure(Object.keys(value).sort().join(',')==='kind,opening,version,world','SCHEMA','Unexpected save fields');
+  const envelope=Object.keys(value).sort().join(',');
+  ensure(['kind,opening,version,world','kind,opening,postGraduation,version,world'].includes(envelope),'SCHEMA','Unexpected save fields');
   const world=value.world,opening=value.opening;
   validateWorldState(world);
   if(opening!==null)validateWorldState(opening);
@@ -41,7 +44,16 @@ function checkedSave(input,detach) {
     ensure(runtimeOf(opening).revision<=runtimeOf(world).revision,'SNAPSHOT','Opening is newer than world');
     for(const field of ['commits','history'])ensure(runtimeOf(opening)[field].every((entry,index)=>same(entry,runtimeOf(world)[field][index])),'SNAPSHOT','Opening history is not a prefix of this world');
   }
-  return {kind:SAVE_KIND,version:SAVE_VERSION,world:detach?structuredClone(world):world,opening:opening===null?null:detach?structuredClone(opening):opening};
+  const frozen=isIntegratedDirectCareer(world)&&Boolean(careerResult(world));
+  if(frozen)ensure(!careerResult(opening),'SNAPSHOT','June completion must preserve the earlier opening checkpoint');
+  const finalSection=frozen?frozenTeacherSaveSection(frozenTeacherArchiveOfValidatedWorld(world)):null;
+  // Only creation from a verified live transaction may add the June section.
+  // Imported payloads cannot omit it, invent receipts, or change the rating.
+  if(!fromLiveCommit||Object.hasOwn(value,'postGraduation'))
+    ensure(finalSection?same(value.postGraduation??null,finalSection):!Object.hasOwn(value,'postGraduation'),
+      'POST_GRADUATION','Save has no valid frozen June section or contains unsupported admission receipts');
+  return {kind:SAVE_KIND,version:SAVE_VERSION,world:detach?structuredClone(world):world,opening:opening===null?null:detach?structuredClone(opening):opening,
+    ...(finalSection?{postGraduation:finalSection}:{})};
 }
 // An input JSON string is parsed into a fresh, unaliased object. Re-cloning
 // two full careers after the same validation cannot add isolation.
@@ -50,7 +62,7 @@ export const restoreSave=input=>checkedSave(input,typeof input!=='string');
 export function savedRuleGeneration(payload){
  return isDirectCareer(checkedSave(payload,false).world)?'direct':'legacy';
 }
-export const createSave=(world,opening=null)=>restoreSave({kind:SAVE_KIND,version:SAVE_VERSION,world,opening});
+export const createSave=(world,opening=null)=>checkedSave({kind:SAVE_KIND,version:SAVE_VERSION,world,opening},true,true);
 export function saveToken(record) {
   if(record===undefined)return null;
   ensure(Number.isSafeInteger(record.generation)&&record.generation>0,'VERSION','Invalid storage generation');

@@ -79,8 +79,8 @@ self.onmessage=async({data})=>{
    self.postMessage({ok:true,projection:projections[data.view]()});
   }else if(data.summary){
    const plan=w?.extensions['teacher-hell/world'].plan;
-   self.postMessage({ok:true,token:snap.token,summary:w?{prepared:isDirectCareer(w)&&!isIntegratedDirectCareer(w),completed:!!careerResult(w),maxYears:careerYears(planMode(plan)),subject:plan.subject,date:w.position.date,slotId:w.position.slotId,statisticsPeriodId:w.position.statisticsPeriodId,grade:gradeAt(w.position.date,plan.startYear),serviceYear:w.position.serviceYear,tenure:teacherTenure(w),teacherName:teacherDisplayName(w)}:null});
-  }else self.postMessage({ok:true,record:{payload:w?{world:w}:null,token:snap.token,retryStreams:Object.keys(snap.payload?.opening?.random??{})},nameMemoryWarning});
+   self.postMessage({ok:true,token:snap.token,summary:w?{prepared:isDirectCareer(w)&&!isIntegratedDirectCareer(w),completed:!!careerResult(w),graduationStage:snap.payload.postGraduation?.stage??null,maxYears:careerYears(planMode(plan)),subject:plan.subject,date:w.position.date,slotId:w.position.slotId,statisticsPeriodId:w.position.statisticsPeriodId,grade:gradeAt(w.position.date,plan.startYear),serviceYear:w.position.serviceYear,tenure:teacherTenure(w),teacherName:teacherDisplayName(w)}:null});
+  }else self.postMessage({ok:true,record:{payload:w?{world:w,graduationStage:snap.payload.postGraduation?.stage??null}:null,token:snap.token,retryStreams:Object.keys(snap.payload?.opening?.random??{})},nameMemoryWarning});
  }catch(error){self.postMessage({ok:false,message:error.message,code:error.code});}
  finally{await storage?.close();}
 };

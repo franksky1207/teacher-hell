@@ -18,14 +18,26 @@ const admissionDay=d=>typeof d==='string'&&/^2029-(07|08)-(0[1-9]|[12][0-9]|3[01
 const kinds=new Set(['exam','publication','offer','preference','allocation','confirmation','backup','seal']);
 const copy=structuredClone;
 
-export function readFrozenTeacherArchive(world){
- validateWorldState(world);
+export function frozenTeacherArchiveOfValidatedWorld(world){
  const receipt=careerResult(world),result=readCareerCompletion(world);
  need(receipt?.at?.date===END&&world.position.date===END&&result?.years===3&&
   result.rating?.status==='rated'&&Number.isFinite(result.rating.score),
  'a legal rated June 29 career completion is required');
  return {careerId:world.identity.careerId,completionId:receipt.id,at:END,
   teacherStates:copy(result.states),teacherAbilities:copy(result.abilities),rating:copy(result.rating)};
+}
+
+/** External callers validate the world; the save validator already did so. */
+export function readFrozenTeacherArchive(world){
+ validateWorldState(world);
+ return frozenTeacherArchiveOfValidatedWorld(world);
+}
+
+/** The official June checkpoint of the v3 envelope. Future admissions receipts
+ * have no trusted runtime owner yet, so this stage only accepts an empty lane. */
+export function frozenTeacherSaveSection(anchor){
+ checkAnchor(anchor);
+ return {version:POST_GRADUATION_VERSION,stage:'teacher-frozen',anchor:copy(anchor),admissions:null};
 }
 
 function checkAnchor(anchor){

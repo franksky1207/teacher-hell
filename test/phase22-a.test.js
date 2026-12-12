@@ -150,3 +150,19 @@ test('22-D distribution honors actual preferences, marks, remaining seats and co
  assert.throws(()=>selectAugustDistribution({seed:22,availableSeats:{[programme]:2},submissions:[weak]}),/inventory/);
  assert.deepEqual(selectAugustDistribution({seed:22,availableSeats:{[programme]:0},submissions:[weak]}),[]);
 });
+
+test('actual v3 input refuses a forged June checkpoint or an invented admissions lane on an active career',async()=>{
+ const {frozenTeacherSaveSection}=await import('../src/runtime/post-graduation.js');
+ const {createSave,encodeSave,restoreSave}=await import('../src/storage/format.js');
+ const seed=16,difficulty='normal';
+ const world=createIntegratedDirectOpening({seed,difficulty,subject:'數學',careerKey:'22a-active-v3',taipeiDate:'2026-12-12',abilityDraft:createDirectAbilityDraft(seed,difficulty)});
+ const current=createSave(world,world);
+ assert.equal(Object.hasOwn(current,'postGraduation'),false);
+ assert.deepEqual(restoreSave(encodeSave(current)),current);
+ const frozen=frozenTeacherSaveSection(anchor);
+ frozen.anchor.teacherStates.精神=0;
+ assert.equal(anchor.teacherStates.精神,71);
+ for(const postGraduation of [null,frozen,{...frozen,stage:'sealed'}, {...frozen,admissions:{receipts:[{id:'forged'}]}}]){
+  assert.throws(()=>restoreSave({...current,postGraduation}),{code:'POST_GRADUATION'});
+ }
+});

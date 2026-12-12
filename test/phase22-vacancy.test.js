@@ -83,7 +83,7 @@ test('22-D uses a recorded released seat, original competition, fixed bindings a
  assert.equal(q.node,undefined);
  assert.equal(q.policy.canSeal(accepted.state),false);
  view=publicSummerAdmissionView(accepted.state);
- assert.match(renderSummerAdmissions({...view,stage:'admissions-pending'}),/尚未取得有效結果者仍待處理/);
+ assert.match(renderSummerAdmissions({...view,stage:'admissions-pending'}),/未取得合法錄取或確認者保持待處理/);
  const final=endingDestinationRows({students:[{id:offer.personId,name:'陳同學',seat:1}]},
   {postCareerEligibility:[{personId:offer.personId}]},view);
  assert.equal(final[0].status,'confirmed');

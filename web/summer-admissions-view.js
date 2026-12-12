@@ -12,11 +12,23 @@ const nextLabels={
  'vacancy-preferences-close':'查閱缺額補錄志願',
  'vacancy-result-release':'查看缺額補錄放榜',
  'vacancy-confirmation':'查看補錄確認結果',
+ 'final-score-release':'查看最後成績分發',
+ 'final-score-confirmation':'查看最後分發確認紀錄',
 };
 const statusLabels={offered:'已放榜，待確認',confirmed:'已確認錄取',declined:'已記錄放棄此席位，仍待其他合法管道',
  'not-placed':'未獲分發，仍待其他合法管道','not-submitted':'無有效志願收據',
  'no-eligible-vacancy':'沒有符合原資格及志願的缺額，去向仍待處理',
  'no-eligible-programme':'已檢核志願，暫無符合採計條件的校系'};
+const finalStatusLabels={
+ offered:'已分發，待確認',confirmed:'已確認錄取',
+ 'no-seat':'符合資格，但本輪席次不足；不列為就業',
+ 'no-compatible-reserve-model':'符合既有校系資格，但本輪未開相容名額；不列為就業',
+ 'credential-ineligible':'已核對學力資格，無法分發',
+ 'no-compatible-programme':'按正式採科及志願核對，無可分發校系',
+ 'missing-record':'缺正式紀錄，不能判定去向',
+ 'missing-direction':'缺正式學群或志願方向，不能判定去向',
+ 'missing-catalogue':'缺可核對的校系資料，不能判定去向',
+};
 const barriers={'no-entrance-profile':'缺升學紀錄','no-valid-registration':'沒有有效分科報名，仍待合法升學程序','credential-not-established':'學力資格尚未建立',
  'june-subject-choice-unverified':'缺分科報名收據','prior-confirmation-not-cleared':'先前確認尚未釐清',
  'no-eligible-programme':'暫無合格校系','no-eligible-subject-route':'已送件檢核，暫無合格考科管道','missing-official-gsat':'已檢核送件，但缺正式學測成績'};
@@ -50,17 +62,37 @@ export function renderSummerAdmissions(state,{studentName=()=>null,programmeName
  const vacancyDetails=vacancy?'<details open><summary>缺額補錄</summary><p>8/16～18 收件、8/20 放榜、8/22 確認。</p>'+
   (vacancyChoices||'<p>沒有符合條件的缺額志願。</p>')+vacancyOutcomes+
   (vacancy.closed?'<p>本輪已結束；尚未取得有效結果者仍待處理。</p>':'')+'</details>':'';
- const pending=state.unresolved?.length?'<details><summary>待補正式紀錄（'+state.unresolved.length+' 人）</summary><ul>'+
-  state.unresolved.map(row=>'<li>'+name(row.personId)+'：'+esc(barriers[row.reason]??'尚待合法升學程序')+'</li>').join('')+'</ul></details>':'';
+ const finalRound=state.finalScore;
+ const finalResults=finalRound?'<details open><summary>最後成績分發</summary>'+
+  (finalRound.outcomes.length?'<ul>'+finalRound.outcomes.map(row=>{
+   const disposition=finalRound.dispositions?.find(d=>d.personId===row.personId);
+   const label=finalStatusLabels[disposition?.status==='confirmed'?'confirmed':disposition?.reason??row.status];
+   return '<li>'+name(row.personId)+'：'+(row.programmeId?esc(fictionalProgrammeLabel(row.programmeBinding)??programmeName(row.programmeId))+'・':'')+
+    esc(label??'尚缺正式結果')+'</li>';
+  }).join('')+'</ul>':'<p>本輪無須分發學生。</p>')+
+  (finalRound.dispositions?.some(r=>r.status==='requires-resolution')?'<p>本輪已完成。名額不足或缺正式資料的去向尚未封存，不會自動轉成就業。</p>':'')+'</details>':'';
+ const stillUnresolved=state.unresolved?.filter(row=>!finalRound?.dispositions?.some(r=>r.personId===row.personId))??[];
+ const pending=stillUnresolved.length?'<details><summary>待補正式紀錄（'+stillUnresolved.length+' 人）</summary><ul>'+
+  stillUnresolved.map(row=>'<li>'+name(row.personId)+'：'+esc(barriers[row.reason]??'尚待合法升學程序')+'</li>').join('')+'</ul></details>':'';
  const next=state.stage==='sealed'?'<p>完整生涯已封存，這個存檔槽為唯讀。</p>':state.next?.id==='seal'?'<p>正式升學程序已完成。請接續閱讀結局，最後在三年總評封存生涯。</p>':state.next&&Object.hasOwn(nextLabels,state.next.id)?
   '<p><time datetime="'+esc(state.next.date)+'">'+esc(state.next.date)+'</time> '+
    '<button type="button" data-action="summer-advance:'+esc(state.next.id)+'">'+nextLabels[state.next.id]+'</button></p>':
    '<p>升學後續尚未封存。未取得合法錄取或確認者保持待處理。</p>';
- return section+scores+preferences+outcomes+vacancyDetails+pending+next+'</section>';
+ return section+scores+preferences+outcomes+vacancyDetails+finalResults+pending+next+'</section>';
 }
 
 /** Shared projection of the same verified v3 lane for all player surfaces. */
 export function readStudentSummerDestination(state,id){
+ const finalDisposition=state?.finalScore?.dispositions?.find(x=>x.personId===id);
+ if(finalDisposition?.status==='not-enrolled'&&finalDisposition.evidenceId)
+  return {status:'not-enrolled',reason:finalDisposition.reason};
+ if(finalDisposition?.status==='requires-resolution')return null;
+ const finalOffer=state?.finalScore?.outcomes?.find(x=>x.personId===id&&x.status==='offered');
+ if(finalOffer){
+  const choice={programmeId:finalOffer.programmeId,programmeBinding:finalOffer.programmeBinding,route:'final-score'};
+  if(finalDisposition?.status==='confirmed'&&finalDisposition.programmeId===finalOffer.programmeId&&finalDisposition.evidenceId)return {status:'confirmed',...choice};
+  if(!finalDisposition)return {status:'published',...choice};
+ }
  const backupOffer=state?.vacancy?.outcomes?.find(x=>x.personId===id&&x.status==='offered');
  const offered=backupOffer??state?.outcomes?.find(x=>x.personId===id&&x.status==='offered');
  const disposition=(backupOffer?state?.vacancy?.confirmation:state?.confirmation)?.find(x=>x.personId===id);

@@ -57,7 +57,7 @@ export function storeEndingBookmark(storage,id,page){
  catch{/* Reading never requires access to local storage. */}
 }
 
-const routeLabels={stars:'繁星推薦',stars8:'繁星推薦第八學群',application:'一般申請',technical:'四技申請',special:'特殊選才',vacancy:'缺額補錄'};
+const routeLabels={stars:'繁星推薦',stars8:'繁星推薦第八學群',application:'一般申請',technical:'四技申請',special:'特殊選才',vacancy:'缺額補錄','final-score':'最後成績分發'};
 /** This UI joins already-validated June and summer results; never allocates
  * or confirms a seat. A listed student may not be in the graduating class. */
 export function endingDestinationRows(sequence,completion,summer){
@@ -71,7 +71,7 @@ export function endingDestinationRows(sequence,completion,summer){
   if(prior?.flow==='education'&&prior.placement?.source==='confirmed-offer'&&prior.placement?.programmeId)
    return {...row,status:'confirmed',programmeId:prior.placement.programmeId,programmeBinding:prior.placement.programmeBinding,route:prior.placement.route};
   if(result?.status==='confirmed')return {...row,...result,route:result.route??'distribution'};
-  if(result?.status==='published')return {...row,...result};
+  if(result?.status==='published'||result?.status==='not-enrolled')return {...row,...result};
   return row;
  });
 }
@@ -80,12 +80,13 @@ export function renderEndingDestinations(rows,programmeName,{summary=false}={}){
   if(row.status==='confirmed')return (routeLabels[row.route]??(row.route==='distribution'?'分發入學':'正式升學管道'))+'・'+programmeName(row.programmeId,row.programmeBinding,row.route)+'（已確認）';
   if(row.status==='published')return programmeName(row.programmeId,row.programmeBinding,row.route)+'（已放榜，待確認）';
   if(row.status==='employment')return '直接就業';
+  if(row.status==='not-enrolled')return '就業流向（未取得合法升學結果，非自主就業）';
   if(row.status==='outside-class')return '未列於本班結屆紀錄';
   return '尚待正式升學結果';
  };
  const list='<ul>'+rows.map(row=>'<li>'+seatNameMarkup(row.seat,row.name)+'：'+esc(label(row))+'</li>').join('')+'</ul>';
  const count=status=>rows.filter(row=>row.status===status).length;
- return summary?'<section aria-label="學生最終去向"><p>本班結屆 '+(rows.length-count('outside-class'))+' 人；升學 '+count('confirmed')+' 人、就業 '+count('employment')+' 人'+
+ return summary?'<section aria-label="學生最終去向"><p>本班結屆 '+(rows.length-count('outside-class'))+' 人；升學 '+count('confirmed')+' 人、就業 '+(count('employment')+count('not-enrolled'))+' 人'+
   (count('pending')||count('published')?'、尚待正式結果 '+(count('pending')+count('published'))+' 人':'')+'。</p>'+list+'</section>':
   '<details data-ending-destinations open><summary>學生去向紀錄</summary>'+list+'</details>';
 }

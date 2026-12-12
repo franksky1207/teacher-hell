@@ -1,6 +1,5 @@
-/** Candidate selector for the separate final allocation round.
- * No production capacity or legal disposition is defined here. Only a future
- * institutional owner with an approved capacity receipt may use this output.
+/** The separate final allocation round, using verifiable institutional inputs.
+ * Selection is pure; this module never writes a placement or confirmation.
  */
 import {distributionCandidateScore} from './distribution-score.js';
 import {DISTRIBUTION_PROGRAMMES} from './distribution-programmes.generated.js';
@@ -18,6 +17,17 @@ const groupOf=id=>Number(/^group([1-8])-tier[0-2]$/.exec(id)?.[1]);
 const reserveModel=p=>/^group[1-7]-tier[12]$/.test(p);
 function sameBinding(a,b){
  return a?.universityId===b?.universityId&&a?.departmentId===b?.departmentId;
+}
+
+export const FINAL_SCORE_CAPACITY_POLICY='homeroom-final-score-capacity-1-3-v1';
+export function approvedFinalScoreInventory(schoolCatalogue,capacityRef){
+ need(proof(capacityRef),'capacity receipt identity required');
+ const byModel=Object.fromEntries(ids.filter(id=>{
+  const b=schoolCatalogue?.[id];
+  return reserveModel(id)&&DISTRIBUTION_PROGRAMMES[id].route==='general-distribution'&&b&&
+   ordinarySchools.has(schools.get(b.universityId)?.tier)&&fictionalProgrammeCompatible(id,b.universityId,b.departmentId);
+ }).map(id=>[id,id.endsWith('tier1')?1:3]));
+ return {version:FINAL_SCORE_CAPACITY_POLICY,capacityRef,total:17,byModel};
 }
 
 // Saved late-August lists are auto-expanded to all score-eligible programmes.

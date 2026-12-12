@@ -22,3 +22,8 @@ export const VACANCY_MILESTONES=freezeData([
  {id:'vacancy-confirmation',kind:'backup',date:'2029-08-22'},
 ]);
 export const inVacancyPreferenceWindow=date=>typeof date==='string'&&/^2029-08-1[6-8]$/.test(date);
+
+export const FINAL_SCORE_MILESTONES=freezeData([
+ {id:'final-score-release',kind:'allocation',date:VACANCY_MILESTONES.at(-1).date},
+ {id:'final-score-confirmation',kind:'confirmation',date:VACANCY_MILESTONES.at(-1).date},
+]);

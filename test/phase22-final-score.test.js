@@ -67,3 +67,82 @@ test('22-D rejects unspecified capacity, artificial seat multiplication, and pro
  assert.throws(()=>apply([source('same',40),source('same',44)]),/one validated record/);
  assert.deepEqual(apply([]).results,[]);
 });
+
+test('approved capacity is a separate capped 1/3 inventory; isolate a one-seat bottleneck without opening seats',async()=>{
+ const {approvedFinalScoreInventory}=await import('../src/academics/final-score-distribution.js');
+ const approved=approvedFinalScoreInventory(schoolCatalogue,'approved-receipt-fixture');
+ assert.equal(approved.total,17);
+ assert.equal(approved.byModel[middle],1);
+ assert.equal(approved.byModel[lower],3);
+ assert.ok(Object.entries(approved.byModel).every(([id,n])=>n===(id.endsWith('tier1')?1:3)));
+ assert.ok(Object.keys(approved.byModel).every(id=>!id.startsWith('group8-')&&!id.endsWith('tier0')));
+ const people=Array.from({length:5},(_,i)=>source('student-'+i,50-i));
+ const official=apply(people,{inventory:approved});
+ assert.equal(official.results.filter(r=>r.status==='suggested').length,4);
+ assert.equal(official.results.filter(r=>r.status==='no-seat').length,1);
+ // Research-only counterfactual. This capacity is never available to the runtime.
+ const expanded={...approved,version:'research-only',byModel:{...approved.byModel,[lower]:4}};
+ assert.equal(apply(people,{inventory:expanded}).results.filter(r=>r.status==='suggested').length,5);
+ assert.equal(approved.byModel[lower],3);
+});
+
+test('runtime final-score receipts distinguish proven ineligibility from missing data and a capacity shortfall',async()=>{
+ const {officialSummerAuthority}=await import('../src/runtime/official-summer.js');
+ const {summerAdmissionsPolicy,confirmedSummerStudents,publicSummerAdmissionView,verifiedSummerSeasonComplete}=await import('../src/runtime/summer-admissions.js');
+ const {createPostGraduationSection,applyPostGraduationSection,replayPostGraduationSection}=await import('../src/runtime/post-graduation.js');
+ const {DISTRIBUTION_PROGRAMMES}=await import('../src/academics/distribution-programmes.generated.js');
+ const {renderSummerAdmissions,readStudentSummerDestination}=await import('../web/summer-admissions-view.js');
+ const anchor={careerId:'controlled-final-office',completionId:'june',at:'2029-06-29',teacherStates:{},teacherAbilities:{},rating:{status:'rated',score:86.18}};
+ const family=Array.from({length:5},(_,i)=>{
+  const personId='test-'+i;
+  return {...source(personId,55-i),schoolCatalogue,registration:{receiptId:'registration:'+personId,date:'2029-06-19',subjects:['歷史','地理','公民與社會']},
+   academic:{subjects:Object.fromEntries(['歷史','地理','公民'].map(s=>[s,{mastery:97,state:100,participation:100,attendance:100}]))},preparation:100};
+ });
+ const unresolved=[{personId:'known-ineligible',reason:'credential-not-established'},
+  {personId:'proof-missing',reason:'missing-official-gsat'}];
+ const seats=Object.fromEntries(Object.keys(DISTRIBUTION_PROGRAMMES).filter(id=>DISTRIBUTION_PROGRAMMES[id].route==='general-distribution').map(id=>[id,0]));
+ const actual=officialSummerAuthority(anchor,family,seats,{unresolved});
+ let change=null;
+ const authority=(id,state)=>{
+  const p=actual(id,state);
+  if(change?.node===id)change.fn(p);
+  return p;
+ };
+ const policy=summerAdmissionsPolicy({frozenAcademic:{...anchor,seed:42,candidates:family},authority,vacancyRound:true,finalRound:{unresolved},
+  seasonComplete:s=>verifiedSummerSeasonComplete(s,family,unresolved)});
+ let current=replayPostGraduationSection(createPostGraduationSection(anchor,policy),anchor,policy);
+ function advance(){
+  const n=policy.next(current.state);
+  const req={id:n.id,nodeId:n.id,kind:n.kind,date:n.date,data:{evidenceId:authority(n.id,current.state).id}};
+  current=applyPostGraduationSection(current.section,anchor,req,policy);
+  assert.equal(applyPostGraduationSection(current.section,anchor,req,policy).duplicate,true);
+ }
+ while(policy.next(current.state).id!=='vacancy-confirmation')advance();
+ assert.throws(()=>applyPostGraduationSection(current.section,anchor,{id:'p',nodeId:'final-score-release',kind:'allocation',date:'2029-08-22',data:{evidenceId:'untrusted'}},policy),/out-of-order/);
+ advance();
+ assert.equal(policy.next(current.state).id,'final-score-release');
+ change={node:'final-score-release',fn:p=>p.inventory.byModel[lower]++};
+ assert.throws(advance,/capacity or outcome evidence/);
+ change=null;advance();
+ assert.equal(current.receipt.result.vacancyRef,current.state.vacancy.confirmationRef);
+ assert.equal(current.state.finalScore.outcomes.filter(r=>r.status==='offered').length,4);
+ assert.equal(current.state.finalScore.outcomes.filter(r=>r.status==='no-seat').length,1);
+ assert.equal(current.state.finalScore.outcomes.find(r=>r.status==='no-seat').sources.ast,current.state.publication['test-0'].receiptRef);
+ assert.equal(current.state.finalScore.outcomes.find(r=>r.personId==='proof-missing').status,'missing-record');
+ change={node:'final-score-confirmation',fn:p=>{p.rows.find(r=>r.reason==='no-seat').status='not-enrolled';}};
+ assert.throws(advance,/insufficient capacity cannot/);
+ change=null;advance();
+ assert.equal(current.receipt.result.allocationRef,current.state.finalScore.allocationRef);
+ assert.equal(confirmedSummerStudents(current.state).size,4);
+ assert.equal(policy.next(current.state),undefined);
+ assert.equal(policy.canSeal(current.state),false);
+ const dispositions=current.state.finalScore.dispositions;
+ assert.equal(dispositions.find(r=>r.reason==='no-seat').status,'requires-resolution');
+ assert.equal(dispositions.find(r=>r.personId==='proof-missing').status,'requires-resolution');
+ assert.equal(dispositions.find(r=>r.personId==='known-ineligible').status,'not-enrolled');
+ const view=publicSummerAdmissionView(current.state);
+ assert.equal(readStudentSummerDestination(view,'known-ineligible').status,'not-enrolled');
+ assert.ok(dispositions.filter(r=>r.status==='confirmed').every(r=>readStudentSummerDestination(view,r.personId)?.route==='final-score'));
+ assert.match(renderSummerAdmissions({...view,stage:'admissions-pending',unresolved}),/符合資格，但本輪席次不足；不列為就業/);
+ assert.deepEqual(replayPostGraduationSection(JSON.parse(JSON.stringify(current.section)),anchor,policy).state.finalScore,current.state.finalScore);
+});

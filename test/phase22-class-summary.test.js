@@ -33,11 +33,25 @@ test('class register has six notebook tabs, five tables and official two-level e
  for(const kind of ['gsat','ast','admissions'])assert.doesNotMatch(render(d,{kind}),/notebook-summary-term:/);
 });
 
+test('both school registers map each grade label to its chronological calendar term',()=>{
+ const d=data({terms:{}},'2026-07-20');
+ const expected=[
+  ['高一上','2026:autumn'],['高一下','2027:spring'],
+  ['高二上','2027:autumn'],['高二下','2028:spring'],
+  ['高三上','2028:autumn'],['高三下','2029:spring'],
+ ];
+ for(const kind of ['exams','semester']){
+  const html=render(d,{kind});
+  const terms=[...html.matchAll(/data-action="notebook-summary-term:([^"]+)"[^>]*>([^<]+)/g)];
+  assert.deepEqual(terms.map(([,id,label])=>[label,id]),expected,kind);
+ }
+});
+
 test('scores are fully concealed before release; table uses formal weighted ranking against the entire year',()=>{
  const termId='2026:autumn',grade=1;
  const publication=assessmentCalendar(termId,grade,SENIOR_CALENDAR_VERSION).examPublications[0].date;
  const marks=[
-  ...students.map(({id},i)=>({id,classId:'home',average:i,marks:{國文:i,英文:i}})),
+  ...students.map(({id},i)=>({id,classId:'home',average:i,marks:{國文:i,英文:i===0?59.9:i===1?0.1:i}})),
   {id:'private-other-homeroom',classId:'other',average:100,marks:{國文:100,英文:100}}
  ];
  const t={termId,grade,assessments:[{round:1,marks}],closed:false};
@@ -49,6 +63,7 @@ test('scores are fully concealed before release; table uses formal weighted rank
  assert.deepEqual([rows[0].marks.國文,rows[0].classRank,rows[0].gradeRank],[0,40,41]);
  assert.deepEqual([rows[39].average,rows[39].classRank,rows[39].gradeRank],[39,1,2]);
  const html=render(seen);
+ assert.ok(html.includes('<td>59.9</td>')&&html.includes('<td>0.1</td>'));
  assert.match(html,/國文/);assert.match(html,/英文/);assert.match(html,/加權平均/);
  assert.equal((html.match(/班級排名/g)||[]).length,1);
  assert.equal((html.match(/年級排名/g)||[]).length,1);

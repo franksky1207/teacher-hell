@@ -80,7 +80,8 @@ export function renderClassSummary(data,{kind='exams',termId=null,examKey=null}=
   }),'class-summary-result');
  }else{
   const semester=kind==='semester',school=semester||kind==='exams';
-  const termIds=[...new Set(exams.filter(x=>x.termId).map(x=>x.termId))].sort();
+  // projectClassSummary returns publication dates in order. Spring precedes autumn in each civil year.
+  const termIds=[...new Set(exams.filter(x=>x.termId).map(x=>x.termId))];
   const selectedTerm=termIds.includes(termId)?termId:termIds[0];
   const scheduled=school?exams.filter(e=>e.termId===selectedTerm&&(semester?e.round==='semester':Number.isInteger(e.round))).sort((a,b)=>a.round-b.round):[];
   const selected=school?(scheduled.find(e=>e.key===examKey)??scheduled[0]):exams.find(e=>e.key===kind);
@@ -95,7 +96,8 @@ export function renderClassSummary(data,{kind='exams',termId=null,examKey=null}=
     if(value?.status==='absent')return '舊制：缺考';
     if(kind==='gsat')return whole(Number.isFinite(value)?value:value?.grade15);
     if(kind==='ast')return Number.isFinite(value?.raw)?String(value.raw)+' 分／'+whole(value.grade)+' 級分':'—';
-    return whole(value);
+    // Keep the published subject mark, including fractional and zero scores.
+    return Number.isFinite(value)?String(value):'—';
    };
    const cols=selected.subjects.map(subject=>subject.replace(/^數學([AB])$/,'數學 $1'));
    const values=selected.rows.map(r=>'<tr>'+identity(r)+selected.subjects.map(subject=>'<td>'+esc(mark(r.marks[subject],Object.hasOwn(r.marks,subject)))+'</td>').join('')+

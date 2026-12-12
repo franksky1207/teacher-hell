@@ -103,3 +103,45 @@ test('22-E summer UI exposes only available institutional step, and confirmation
  assert.match(pending,/暫無符合採計條件/);
  assert.doesNotMatch(pending,/已確認錄取|summer-advance/);
 });
+
+test('22-E first ending bookmark resumes on this browser without changing a completed save',async()=>{
+ const {readEndingBookmark,storeEndingBookmark}=await import('../web/phase22-ending-view.js');
+ const data=new Map(),storage={getItem:key=>data.get(key),setItem:(key,value)=>data.set(key,value)};
+ assert.deepEqual(readEndingBookmark(storage,'career-a'),{read:false,page:0});
+ storeEndingBookmark(storage,'career-a',7);
+ assert.deepEqual(readEndingBookmark(storage,'career-a'),{read:false,page:7});
+ assert.deepEqual(readEndingBookmark(storage,'career-b'),{read:false,page:0});
+ storeEndingBookmark(storage,'career-a',null);
+ assert.deepEqual(readEndingBookmark(storage,'career-a'),{read:true,page:0});
+ const unavailable={getItem(){throw Error('disabled');},setItem(){throw Error('disabled');}};
+ assert.doesNotThrow(()=>storeEndingBookmark(unavailable,'career-a',1));
+ assert.deepEqual(readEndingBookmark(unavailable,'career-a'),{read:false,page:0});
+});
+
+test('22-E destination sheet separates legitimate results, unconfirmed offers, and students outside the graduating class',async()=>{
+ const {endingDestinationRows,renderEndingDestinations}=await import('../web/phase22-ending-view.js');
+ const ids=['june','august','offer','mismatch','employment','transfer','historical','pending'];
+ const sequence={students:ids.map(id=>({id,name:id==='june'?'<同學>':id}))};
+ const completion={postCareerEligibility:ids.filter(id=>id!=='transfer').map(personId=>({personId})),
+  postCareerPlacements:[
+   {personId:'june',flow:'education',placement:{source:'confirmed-offer',programmeId:'u1',route:'stars'}},
+   {personId:'historical',flow:'education',placement:{source:'guaranteed-continuation',programmeId:'historic-fallback'}}
+  ]};
+ const summer={
+  outcomes:['august','offer','mismatch','transfer'].map(personId=>({personId,programmeId:'u2',status:'offered'})),
+  confirmation:[
+   {personId:'august',programmeId:'u2',status:'confirmed',evidenceId:'confirmation-1'},
+   {personId:'mismatch',programmeId:'different',status:'confirmed',evidenceId:'confirmation-2'},
+  ],
+  excluded:[{personId:'employment',reason:'employment'}]
+ };
+ const before=JSON.stringify({sequence,completion,summer}),rows=endingDestinationRows(sequence,completion,summer);
+ assert.deepEqual(rows.map(r=>r.status),['confirmed','confirmed','published','pending','employment','outside-class','pending','pending']);
+ const html=renderEndingDestinations(rows,id=>'<'+id+'>');
+ assert.match(html,/&lt;同學&gt;：繁星推薦・&lt;u1&gt;（已確認）/);
+ assert.match(html,/august：分發入學・&lt;u2&gt;（已確認）/);
+ assert.match(html,/offer：&lt;u2&gt;（已放榜，待確認）/);
+ assert.match(html,/transfer：未列於本班結屆紀錄/);
+ assert.doesNotMatch(html,/historic-fallback|<button|<select/);
+ assert.equal(JSON.stringify({sequence,completion,summer}),before);
+});

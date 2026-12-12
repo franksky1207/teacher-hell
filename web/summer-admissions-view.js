@@ -13,7 +13,7 @@ const nextLabels={
 const statusLabels={offered:'已放榜，待確認',confirmed:'已確認錄取',declined:'已記錄放棄此席位，仍待其他合法管道',
  'not-placed':'未獲分發，仍待其他合法管道','not-submitted':'無有效志願收據',
  'no-eligible-programme':'已檢核志願，暫無符合採計條件的校系'};
-const barriers={'no-entrance-profile':'缺升學紀錄','credential-not-established':'學力資格尚未建立',
+const barriers={'no-entrance-profile':'缺升學紀錄','no-valid-registration':'沒有有效分科報名，仍待合法升學程序','credential-not-established':'學力資格尚未建立',
  'june-subject-choice-unverified':'缺分科報名收據','prior-confirmation-not-cleared':'先前確認尚未釐清',
  'no-eligible-programme':'暫無合格校系','no-eligible-subject-route':'已送件檢核，暫無合格考科管道','missing-official-gsat':'已檢核送件，但缺正式學測成績'};
 const finite=n=>Number.isFinite(n)?String(n):'—';

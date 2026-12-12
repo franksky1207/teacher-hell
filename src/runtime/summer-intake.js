@@ -27,7 +27,7 @@ export function projectSummerIntake({anchor,completion,academic,eligibilityRecei
   const r=p.subject?.registration;
   if(!r){unresolved.push({personId:id,reason:p.astSubmissionAttempt?.status??'june-subject-choice-unverified',
    ...(p.astSubmissionAttempt?{receiptId:p.astSubmissionAttempt.receiptId}:{})});continue;}
-  if(p.subject.registered===false&&r.subjects.length===0){excluded.push({personId:id,reason:'explicit-non-registration',receiptId:r.receiptId});continue;}
+  if(p.subject.registered===false&&r.subjects.length===0){unresolved.push({personId:id,reason:'no-valid-registration',receiptId:r.receiptId});continue;}
   need(p.graduationFlow==='education'&&p.subject.registered===true&&r.subjects.length&&p.gsat?.published&&p.gsat.results&&academic.students[id],
    'registered candidate lacks required academic records');
   if(p.confirmed){unresolved.push({personId:id,reason:'prior-confirmation-not-cleared'});continue;}

@@ -283,8 +283,9 @@ test('22-D June subject decision requires student submission and dates; unknown 
  const result=projectSummerIntake({anchor,completion,academic:s,eligibilityReceiptId:'cohort'});
  assert.deepEqual(result.candidates.map(p=>p.personId),['registered']);
  assert.deepEqual(result.candidates[0].registration,{receiptId:'office-choice-10',date:'2029-06-10',subjects:['歷史','地理']});
- assert.deepEqual(result.excluded,[{personId:'declined',reason:'explicit-non-registration',receiptId:'office-choice-11'}]);
- assert.deepEqual(result.unresolved,[{personId:'unknown',reason:'june-subject-choice-unverified'}]);
+ assert.deepEqual(result.excluded,[]);
+ assert.deepEqual(result.unresolved,[{personId:'declined',reason:'no-valid-registration',receiptId:'office-choice-11'},
+  {personId:'unknown',reason:'june-subject-choice-unverified'}]);
 });
 
 test('22-D formal NPC choices submit in-window, preserve direct employment, and never assign an unearned offer',async()=>{

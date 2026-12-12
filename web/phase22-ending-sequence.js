@@ -46,5 +46,5 @@ export function readFormalEndingSequence(world){
  if(archives.length!==1)fail('the career completion lacks its unique original cohort archive');
  const archive=archives[0];
  const students=endingStudents(world.numeric.evolution.world.registry,archive.data.classId,archive.at.date);
- return {completionId:completion.id,archiveId:archive.id,teacherEnd:END,pages:endingSequenceForStudents(students)};
+ return {completionId:completion.id,archiveId:archive.id,teacherEnd:END,students,pages:endingSequenceForStudents(students)};
 }

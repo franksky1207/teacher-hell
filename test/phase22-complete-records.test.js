@@ -61,9 +61,9 @@ test('four school assessments and semester: each of 40 students receives all sch
  }
  const mark=academic.terms[termId].assessments[0].marks[0].marks;
  mark[Object.keys(mark)[0]]=0;
- const html=renderClassSummary(projectClassSummary({world:world(date),academic,students}),{examKey:termId+':1',students});
+ const html=renderClassSummary({exams:projectClassSummary({world:world(date),academic,students}),students},{examKey:termId+':1',termId});
  assert.match(html,/<td>0<\/td>/);
- assert.equal((html.match(/<th scope="row">/g)??[]).length,40);
+ assert.equal((html.match(/<th scope="row"(?: rowspan="1")?>/g)??[]).length,40);
 });
 test('formal opening enables the versioned policy, shows the class register and round-trips a v3 opening',()=>{
  const difficulty='normal';
@@ -71,10 +71,10 @@ test('formal opening enables the versioned policy, shows the class register and 
  const {world}=prepareWorldOperation(opening,nextProgression(opening).request);
  assert.equal(world.extensions[COMPLETE_RECORDS_KEY],COMPLETE_RECORDS);
  assert.equal(academicState(world).terms['2026:autumn'].completeRecords,COMPLETE_RECORDS);
- const view=projectNotebookAcademics(world,null,null,{player:true});
+ const view=projectNotebookAcademics(world,null,null,{summary:true});
  assert.equal(view.students.length,40);
- assert.ok(view.classSummary.length&&view.classSummary.every(row=>!row.published));
- assert.match(renderClassSummary(view.classSummary),/尚未公布/);
+ assert.ok(view.exams.length&&view.exams.every(row=>!row.published));
+ assert.match(renderClassSummary(view),/尚未公布/);
  assert.deepEqual(academicState(restoreSave(encodeSave(createSave(world,opening))).world),academicState(world));
 });
 test('GSAT: 40 × six genuine marks, no absent or partial result, one calendar publication',()=>{
@@ -141,5 +141,5 @@ test('AST: publish actual selected subjects only, including a legitimate zero; r
  assert.deepEqual(summer.publication[candidates[0].personId].subjects.歷史,{raw:0,grade:0,status:'present'});
  const exams=projectClassSummary({world:world(anchor.at),academic,students,summer});
  assert.equal(exams.find(x=>x.key==='ast').rows.length,32);
- assert.match(renderClassSummary(exams,{examKey:'ast',students}),/0 分・0 級分/);
+ assert.match(renderClassSummary({exams,students},{kind:'ast'}),/0 分／0 級分/);
 });

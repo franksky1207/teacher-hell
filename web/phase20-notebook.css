@@ -14,7 +14,15 @@
 .phase20-notebook__page p { font-size:.84rem; }
 @media(max-width:760px) {
  .notebook.phase20-notebook { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); }
- .phase20-notebook__tabs { border-inline-end:0; border-bottom:1px solid var(--desk-edge); overflow:hidden; padding:.35rem var(--desk-gap); grid-template-columns:repeat(5,minmax(0,1fr)); gap:.16rem; }
+ .phase20-notebook__tabs { border-inline-end:0; border-bottom:1px solid var(--desk-edge); overflow:hidden; padding:.35rem var(--desk-gap); grid-template-columns:repeat(3,minmax(0,1fr)); gap:.16rem; }
  .phase20-notebook__tabs button { text-align:center; font-size:.79rem; padding:.2rem .08rem; white-space:nowrap; }
  .phase20-notebook__tabs small { display:none; }
+}
+
+.phase20-class-summary :is(td,th) { white-space:normal; }
+.phase20-class-summary th[scope=row] { min-width:6em; }
+.phase20-class-summary .class-summary-result td { min-width:5em; }
+.phase20-class-summary .class-summary-result :is(td:nth-last-child(6),td:nth-last-child(5)) { min-width:9em; overflow-wrap:anywhere; }
+@media (max-width: 720px) {
+ .phase20-class-summary .class-summary-semesters { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
 }

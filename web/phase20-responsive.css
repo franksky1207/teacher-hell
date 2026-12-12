@@ -1,26 +1,22 @@
 /* 20-G players share one DOM/AVG engine. This file is loaded after legacy layouts. */
 
-/* Orientation is not inferred from width. The root sets the phone marker from
-   handheld-phone capabilities; CSS only changes visibility, never game state.
-   Hidden controls are removed from sequential keyboard and pointer interaction. */
-.phase20-rotate-notice { display: none; }
-@media (orientation: landscape) {
-  html[data-phase20-phone="true"] :is(#app, .music-dock) { visibility: hidden; pointer-events: none; }
-  html[data-phase20-phone="true"] .phase20-rotate-notice {
-    display: grid;
-    position: fixed;
-    inset: 0;
-    z-index: 11000;
-    place-items: center;
-    padding: max(1rem, env(safe-area-inset-top, 0px)) max(1.5rem, env(safe-area-inset-right, 0px))
-      max(1rem, env(safe-area-inset-bottom, 0px)) max(1.5rem, env(safe-area-inset-left, 0px));
-    color: var(--desk-ink, #263431);
-    background: var(--desk-paper, #f6f0e4);
-    text-align: center;
-  }
-  .phase20-rotate-notice > div { width: min(36rem, 100%); }
-  .phase20-rotate-notice h2 { margin: 0; font-family: var(--desk-title, serif); }
+/* The shared device gate only hides the same game; it never remounts it. */
+.phase20-rotate-notice, .phase20-rotate-notice[hidden] { display: none; }
+html[data-game-direction-blocked="true"] :is(#app, .music-dock) { visibility: hidden; pointer-events: none; }
+html[data-game-direction-blocked="true"] .phase20-rotate-notice:not([hidden]) {
+  display: grid;
+  position: fixed;
+  inset: 0;
+  z-index: 11000;
+  place-items: center;
+  padding: max(1rem, env(safe-area-inset-top, 0px)) max(1.5rem, env(safe-area-inset-right, 0px))
+    max(1rem, env(safe-area-inset-bottom, 0px)) max(1.5rem, env(safe-area-inset-left, 0px));
+  color: var(--desk-ink, #263431);
+  background: var(--desk-paper, #f6f0e4);
+  text-align: center;
 }
+.phase20-rotate-notice > div { width: min(36rem, 100%); }
+.phase20-rotate-notice h2 { margin: 0; font-family: var(--desk-title, serif); }
 
 /* Daily view: the scene and existing operations remain intact. Only meter
    placement is changed. The action to open the teacher sheet is separate. */

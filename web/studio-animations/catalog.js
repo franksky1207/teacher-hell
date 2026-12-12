@@ -4,7 +4,7 @@
  const entries=Array.from(menu.options,(option,i)=>{
   const item=program[i];
   return {
-   code:option.value, batch:option.parentElement.label, title:item.title,
+   code:option.value, number:String(i+1).padStart(2,'0'), title:item.title,
    seconds:item.seconds, music:item.music,
    versions:item.versions.map(v=>({
     name:v.name,date:v.date,

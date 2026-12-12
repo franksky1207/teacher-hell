@@ -29,14 +29,14 @@ panel.innerHTML=`
  </div>
  <aside class="film-browser" aria-label="動畫目錄">
   <div class="film-tools">
-   <select aria-label="篩選批次"></select>
+
    <input type="search" placeholder="搜尋名稱、編號或版本" aria-label="搜尋動畫">
    <small></small>
   </div>
   <div class="film-list"></div>
  </aside>`;
 const $=s=>panel.querySelector(s);
-const batches=$('select'),query=$('input'),list=$('.film-list'),summary=$('p');
+const query=$('input'),list=$('.film-list'),summary=$('p');
 const source=new URL('../animation-preview/first-classroom/',document.baseURI);
 const style=document.createElement('link');
 style.rel='stylesheet';style.href=new URL('gallery.css',import.meta.url);
@@ -46,23 +46,18 @@ const codes=n=>String(n).padStart(3,'0');
 const clothes={'uniform-summer':'夏季制服','uniform-winter':'冬季制服','sports-summer':'夏季運動服','sports-winter':'冬季運動服',casual:'便服'};
 function matches(entry){
  const keyword=query.value.trim().toLowerCase();
- return (!batches.value||entry.batch===batches.value)&&
-  [entry.code,entry.title,...entry.versions.map(v=>v.name)].some(name=>name.toLowerCase().includes(keyword));
+ return [entry.number,entry.code,entry.title,...entry.versions.map(v=>v.name)].some(name=>name.toLowerCase().includes(keyword));
 }
 function renderList(){
  const rows=entries.filter(matches);
  $('small').textContent=rows.length+' 種動畫　／　'+rows.reduce((sum,e)=>sum+e.versions.length,0)+' 個版本';
  list.replaceChildren();
- let group;
+
  for(const entry of rows){
-  if(group!==entry.batch){
-   group=entry.batch;
-   const heading=document.createElement('h3');heading.textContent=group;list.append(heading);
-  }
   const button=document.createElement('button');
   button.type='button';button.dataset.code=entry.code;
   const code=document.createElement('span'),name=document.createElement('b'),length=document.createElement('small');
-  code.textContent=entry.code;name.textContent=entry.title;length.textContent=entry.seconds+' 秒';
+  code.textContent=entry.number;name.textContent=entry.title;length.textContent=entry.seconds+' 秒';
   button.append(code,name,length);
   button.setAttribute('aria-pressed',String(entry.code===selected));
   list.append(button);
@@ -75,14 +70,8 @@ function update({detail}){
  entries=detail.entries;
  const entry=entries[detail.scene],version=entry.versions[detail.version];
  selected=entry.code;
- if(first){
-  batches.replaceChildren(new Option('全部批次',''),...Array.from(new Set(entries.map(e=>e.batch)),b=>new Option(b,b)));
- }
- if(!matches(entry)){
-  if(batches.value!==entry.batch)batches.value='';
-  query.value='';
- }
- $('.film-caption strong').textContent=entry.code+'　'+entry.title+' · '+version.name;
+ if(!matches(entry))query.value='';
+ $('.film-caption strong').textContent=entry.number+'　'+entry.title+' · '+version.name;
  $('a').href=source.href+'#'+selected;
  const people=[...new Set(version.shots.flatMap(s=>s.students))].map(codes);
  const wear=[...new Set(version.shots.map(s=>clothes[s.wear]??s.wear))];
@@ -116,11 +105,6 @@ list.onclick=e=>{
   choose(row.dataset.code);
   if(matchMedia('(max-width:860px)').matches)window.scrollTo(0,0);
  }
-};
-batches.onchange=()=>{
- renderList();
- const first=entries.find(matches);
- if(first&&batches.value)choose(first.code);
 };
 query.oninput=renderList;
 function route(){

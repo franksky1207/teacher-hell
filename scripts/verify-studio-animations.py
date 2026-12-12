@@ -26,7 +26,7 @@ with sync_playwright() as pw:
         assert page.evaluate('document.body.scrollWidth <= innerWidth')
         assert page.is_hidden('.music-dock')
         print(width, page.inner_text('.film-tools small'), flush=True)
-        page.select_option('.film-tools select', index=2)
+        assert not page.locator('.film-tools select').count() and not player.locator('optgroup').count()
         page.fill('.film-tools input', 'B17')
         assert page.locator('.film-list button').count() == 1
         page.click('[data-code=B17]')

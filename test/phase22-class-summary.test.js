@@ -82,3 +82,28 @@ test('admissions keeps forty pupils and shows only published official offers and
  assert.match(html,/缺額補錄/);
  assert.doesNotMatch(html,/programmeA|authority/);
 });
+
+test('only the weighted average uses two decimal places in every semester and exam',()=>{
+ const d=data({terms:{}});
+ const schoolTables=d.exams.filter(e=>e.termId);
+ assert.equal(schoolTables.length,23); // 17 official exams and six semester results
+ for(const e of schoolTables){
+  e.published=true;e.subjects=['數學A'];
+  e.rows=[82,82.5,82.567,0,82.561].map((average,i)=>({
+   ...students[i],marks:{數學A:i===3?0:82},average,classRank:i+1,gradeRank:i+11
+  }));
+  const html=render(d,{kind:e.round==='semester'?'semester':'exams',termId:e.termId,examKey:e.key});
+  for(const [i,formatted] of ['82.00','82.50','82.57','0.00','82.56'].entries())
+   assert.ok(html.includes('<td>'+formatted+'</td><td>'+(i+1)+'</td><td>'+(i+11)+'</td>'),e.key+': '+formatted);
+  assert.match(html,/<td>0<\/td><td>0\.00<\/td>/);
+ }
+ for(const [kind,marks,expected] of [
+  ['gsat',{數學A:{grade15:0,status:'present'}},/<td>0<\/td>/],
+  ['ast',{數學甲:{raw:82,grade:45,status:'present'}},/82 分／45 級分/]
+ ]){
+  const e=d.exams.find(x=>x.key===kind);
+  Object.assign(e,{published:true,subjects:Object.keys(marks),rows:[{...students[0],marks,average:82.567}]});
+  const html=render(d,{kind});assert.match(html,expected);assert.doesNotMatch(html,/82\.57|加權平均/);
+ }
+ assert.doesNotMatch(render(d,{kind:'admissions'}),/加權平均/);
+});

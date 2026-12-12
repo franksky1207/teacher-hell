@@ -30,6 +30,7 @@ export function renderAcademicIndividual(data){
 }
 
 const whole=n=>Number.isFinite(n)?String(Math.round(n)):'—';
+const weightedAverage=n=>Number.isFinite(n)?n.toFixed(2):'—';
 const navigation=(values,active,action,label,style='')=>'<div role="group" aria-label="'+esc(label)+'" class="roster-controls '+style+'">'+
  values.map(([id,name])=>'<button type="button" data-action="notebook-summary-'+action+':'+esc(id)+'" aria-pressed="'+(id===active)+'">'+esc(name)+'</button>').join('')+'</div>';
 const kinds=[['exams','段考總表'],['semester','學期成績總表'],['gsat','學測總表'],['ast','分科總表'],['admissions','升學總表']];
@@ -72,7 +73,7 @@ export function renderClassSummary(data,{kind='exams',termId=null,examKey=null}=
    };
    const cols=selected.subjects.map(subject=>subject.replace(/^數學([AB])$/,'數學 $1'));
    const values=selected.rows.map(r=>'<tr>'+identity(r)+selected.subjects.map(subject=>'<td>'+esc(mark(r.marks[subject],Object.hasOwn(r.marks,subject)))+'</td>').join('')+
-    (school?'<td>'+whole(r.average)+'</td><td>'+whole(r.classRank)+'</td><td>'+whole(r.gradeRank)+'</td>':'')+'</tr>');
+    (school?'<td>'+weightedAverage(r.average)+'</td><td>'+whole(r.classRank)+'</td><td>'+whole(r.gradeRank)+'</td>':'')+'</tr>');
    body=values.length?(kind==='gsat'?'<p>六科 15 級分；原始分數請點姓名查看。</p>':kind==='ast'?'<p>只列實際選考者。各科顯示原始分數／60 級分。</p>':'')+
     table(school?[...cols,'加權平均','班級排名','年級排名']:cols,values):'<p>本次無可查閱的正式成績。</p>';
   }

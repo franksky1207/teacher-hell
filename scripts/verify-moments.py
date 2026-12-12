@@ -1,4 +1,4 @@
-"""Check C01–C20 at both sizes against a standalone gallery URL."""
+"""Check C01–C20 at both sizes against a studio URL."""
 import sys
 import shutil
 from playwright.sync_api import sync_playwright
@@ -10,7 +10,10 @@ with sync_playwright() as pw:
                                 is_mobile=width < height, has_touch=width < height)
         errors = []
         page.on('pageerror', lambda exc: errors.append(str(exc)))
-        page.goto(sys.argv[1]+'#C01')
+        host = page
+        host.goto(sys.argv[1]+'#animations/C01/1')
+        host.wait_for_selector('[data-code=C01]')
+        page = host.locator('.film-player iframe').element_handle().content_frame()
         page.wait_for_function('ready')
         assert page.input_value('#scene') == 'C01'
         assert not page.locator('optgroup').count()
@@ -43,5 +46,5 @@ with sync_playwright() as pw:
                 total += 1
         assert not errors, errors
         print(width, total, 'versions OK', flush=True)
-        page.close()
+        host.close()
     browser.close()

@@ -11,6 +11,9 @@ with sync_playwright() as pw:
         page = browser.new_page(viewport=dict(width=width, height=height),
                                 is_mobile=width < 500, has_touch=width < 500)
         page.on('pageerror', lambda exc: errors.append(str(exc)))
+        legacy = []
+        page.on('request', lambda r: legacy.append(r.url) if '/animation-preview/' in r.url else None)
+        page.route('**/animation-preview/**', lambda r: r.abort())
         page.goto(url + ('#animations/B17/2' if width < 500 else ''))
         tab = page.locator('#studio-tab-animations')
         tab.wait_for()
@@ -21,6 +24,9 @@ with sync_playwright() as pw:
         page.wait_for_selector('[data-code=B17]')
         player = page.locator('.film-player iframe').element_handle().content_frame()
         player.wait_for_function('ready')
+        assert player.url == 'about:srcdoc'
+        assert not page.get_by_text('獨立觀看', exact=False).count()
+        assert player.evaluate('program.length >= 46 && program.reduce((n,x)=>n+x.versions.length,0) >= 104')
         if width < 500:
             assert page.url.endswith('/B17/2'), page.url
         assert page.evaluate('document.body.scrollWidth <= innerWidth')
@@ -68,6 +74,7 @@ with sync_playwright() as pw:
         for name in ['avg', 'special', 'music', 'art']:
             page.click('#studio-tab-'+name)
             assert page.is_visible('#studio-panel') and not page.locator('.film-player iframe').count()
+        assert not legacy, legacy
         assert not errors, errors
         print(width, 'controls and tabs OK', flush=True)
         page.close()

@@ -3,7 +3,7 @@ const audio=new Audio();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const menu=$('#scene'), choices=$('#variant'), statusButton=$('#status');
 const range=$('input'), sound=$('#sound');
-const web=new URL(location.pathname.includes('/animation-preview/') ? '../../preview/web/' : '../../web/',location.href);
+const web=new URL('./web/',parent.document.baseURI);
 const calibration=fetch(new URL('portrait-calibration.json',web)).then(r=>r.json());
 let index=0,variant=0,versionData,shots=[],ticket=0,ready=false,muted=false;
 function paint(t){
@@ -136,7 +136,7 @@ program.forEach((item,i)=>{
   const key=series+String(++counts[series]).padStart(2,'0');
   menu.append(new Option(String(i+1).padStart(2,'0')+'　'+item.title,key));
 });
-if([...menu.options].some(o=>o.value===location.hash.slice(1)))menu.value=location.hash.slice(1);
+if([...menu.options].some(o=>o.value===frameElement.dataset.scene))menu.value=frameElement.dataset.scene;
 menu.onchange=changeMenu;
 choices.onchange=select;
 $('#wide').onclick=()=>switchMode('desktop');
@@ -151,6 +151,6 @@ sound.onclick=()=>{
   else if(ready&&!frame)play(time===duration?0:time);
   else sync();
 };
-statusButton.onclick=()=>location.reload();
+statusButton.onclick=()=>parent.location.reload();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 soundLabel();changeMenu();

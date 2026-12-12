@@ -21,7 +21,6 @@ panel.innerHTML=`
   <div class="film-info">
    <div class="film-caption">
     <strong>2D 動畫展示</strong>
-    <a target="_blank" rel="noopener">獨立觀看 ↗</a>
    </div>
    <p role="status">正在開啟播放器…</p>
    <details><summary>分鏡與素材</summary><ol></ol></details>
@@ -37,7 +36,39 @@ panel.innerHTML=`
  </aside>`;
 const $=s=>panel.querySelector(s);
 const query=$('input'),list=$('.film-list'),summary=$('p');
-const source=new URL('../animation-preview/first-classroom/',document.baseURI);
+// Keep the canvas styles and classic scripts isolated, without a second page URL.
+const playerDocument=`<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<base href="${new URL('./player/',import.meta.url).href}">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三年光景｜今天也要當導師</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<main>
+<header>
+<strong>今天也要當導師 <small>三年光景</small></strong>
+<select id="scene" aria-label="動畫類型"></select>
+<select id="variant" aria-label="場合或展示版本"></select>
+<button id="sound">開啟音樂</button>
+</header>
+<section><canvas aria-label="校園重要時刻動畫"></canvas>
+<button id="status" disabled>載入中…</button></section>
+<fieldset disabled>
+<button id="wide">橫式</button><button id="tall">直式</button>
+<input type="range" aria-label="播放位置（秒）" min="0" step=".01" value="0">
+<output></output>
+<button id="play">播放</button><button id="again">重播</button><button id="skip">略過</button>
+</fieldset>
+</main>
+<script src="program.js"></script>
+<script src="scene.js"></script>
+<script src="encounters.js"></script>
+<script src="cues.js"></script>
+<script src="moments.js"></script>
+<script src="player.js"></script>
+</html>
+`;
 const style=document.createElement('link');
 style.rel='stylesheet';style.href=new URL('gallery.css',import.meta.url);
 document.head.append(style);
@@ -72,7 +103,6 @@ function update({detail}){
  selected=entry.code;
  if(!matches(entry))query.value='';
  $('.film-caption strong').textContent=entry.number+'　'+entry.title+' · '+version.name;
- $('a').href=source.href+'#'+selected;
  const people=[...new Set(version.shots.flatMap(s=>s.students))].map(codes);
  const wear=[...new Set(version.shots.map(s=>clothes[s.wear]??s.wear))];
  summary.textContent=[version.date,entry.seconds+' 秒','♫ '+entry.music,wear.join('、'),'立繪 '+people.join('、')].join('　·　');
@@ -127,15 +157,15 @@ function openGallery(){
  original.hidden=true;panel.hidden=false;
  tab.scrollIntoView({block:'nearest',inline:'nearest'});
  summary.textContent='正在開啟播放器…';
- $('a').href=source.href;
  frame=document.createElement('iframe');
  frame.title='2D 動畫播放器';
  frame.allow='autoplay; fullscreen';
- frame.src=source.href+'#'+(code||selected||'');
+ frame.dataset.scene=code||selected||'';
+ frame.srcdoc=playerDocument;
  const current=frame;
  const fail=()=>{
   if(frame!==current)return;
-  summary.textContent='動畫目錄載入失敗。請重新整理，或選「獨立觀看」。';
+  summary.textContent='動畫目錄載入失敗。請重新整理工作坊。';
  };
  timeout=setTimeout(fail,20000);
  frame.onload=()=>{

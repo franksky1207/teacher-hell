@@ -1,12 +1,11 @@
-# 三年光景｜重要時刻的獨立展示
+# 三年光景｜工作坊內嵌播放器
 
-[開啟展示](https://franksky1207.github.io/teacher-hell/animation-preview/first-classroom/)。
-本機從儲存庫根目錄啟動 `python -m http.server 8000 --bind 127.0.0.1`，
-開啟 http://127.0.0.1:8000/prototypes/first-classroom-animation/ 。
+[開啟展示](https://franksky1207.github.io/teacher-hell/studio/#animations)。
+[本機驗收與發布方式](../../../docs/工作坊2D動畫展示.md)。
 人物校正資料需要 HTTP。瀏覽器若限制有聲播放，請點「開啟音樂」。需要 Ogg Vorbis 支援。
 
 共 46 類、104 版。原分享碼 A01～A09、B01～B17 仍可使用。新項目 27～46 對應 C01～C20。
-[早自習](https://franksky1207.github.io/teacher-hell/animation-preview/first-classroom/#C01) · [工作坊年表](https://franksky1207.github.io/teacher-hell/studio/#animations/C20/1)
+[早自習](https://franksky1207.github.io/teacher-hell/studio/#animations/C01/1) · [工作坊年表](https://franksky1207.github.io/teacher-hell/studio/#animations/C20/1)
 
 ## 日常、介面與回顧
 
@@ -14,7 +13,7 @@ moments.js 沿用校正、正式橫直背景及 school、serious、touching 三�
 
 筆記本的 notebook-career-mode:album 和 data.album 見 web/phase20-career-view.js。紀念冊採封存後六秒展示，僅展示年份與照片。封存及年表不以 6 月 29 日當作完成日。介面圖形僅為意象，未讀取成績、關係或玩家檔案。所有場景皆由選單手動播放，沒有加入遊戲入口、機率或冷卻。
 
-以 Python Playwright 和 Chromium 跑 `python scripts/verify-moments.py http://127.0.0.1:8000/prototypes/first-classroom-animation/` 檢查 30 版雙向播放及控制。
+以 Python Playwright 和 Chromium 跑 `python scripts/verify-moments.py http://127.0.0.1:8095/studio/` 檢查 30 版雙向播放及控制。
 
 **已知音畫同步限制（2026-12-12）：** 強化版在公開站 74 版橫直合計 148 組操作測試通過，音樂於片尾停止；但部分完整播放測試中，音訊進度落後動畫畫面，並行測試片尾差距約 0.11～1.82 秒，不能視為逐格同步已通過。播放器畫面與 `Audio` 使用不同時鐘，僅播放起點校時；智慧預載可以減少啟動延遲，**無法保證消除音畫時間差**。展示版暫接受並保留驗收限制；**正式遊戲接入前須修正與重新驗收**，詳細規格見 `docs/2D動畫遊戲內觸發與後續擴充備忘-20261212.md` 的「已知限制：音樂進度偶爾落後畫面」。
 
@@ -61,7 +60,7 @@ A04、A06、B01、B03、B07、B08、B10～13、B15、B16 沿用原時長與演�
 program.js 記錄分鏡、日期、服裝與配樂。便服格位從零起算，依序冬 A、冬 B、夏 A～D。
 scene.js 使用共用秒數、兩種構圖。player.js 按選項載入當前方向素材及 web/portrait-calibration.json。
 圖片及音樂取自 web/assets 的 backgrounds/{desktop,mobile}、characters/students 與 music。
-Pages 路徑在 preview/web 下。部署只替換 animation-preview/first-classroom 下的 HTML、CSS 和五個 JS。
+Pages 路徑在 preview/web 下。播放器隨工作坊模組發布。
 不匯入遊戲程式、不讀寫存檔。角色為美術編號，S～E 僅供選擇展示，沒有成績或升學結果。
 
 ## 第二批・校園片刻

@@ -1,0 +1,28 @@
+/* Shared full-screen access, one notebook DOM. */
+.overlay:has(.phase20-notebook-desk) { padding:0; align-items:stretch; justify-items:stretch; }
+.dialog.phase20-notebook-desk { width:100%; height:100vh; height:100dvh; max-height:none; border:0; border-radius:0; padding:var(--desk-safe-top) env(safe-area-inset-right,0px) var(--desk-safe-bottom) env(safe-area-inset-left,0px); overflow:hidden; display:grid; grid-template-rows:auto minmax(0,1fr); }
+.phase20-notebook-desk > header { justify-content:space-between; gap:var(--desk-gap); padding:.35rem var(--desk-gap); border-bottom:1px solid var(--desk-edge); }
+.phase20-notebook-desk > header h2 { margin:.15rem 0; }
+.notebook.phase20-notebook { grid-template-columns:minmax(12.5rem,14.5rem) minmax(0,1fr); grid-template-rows:minmax(0,1fr); min-height:0; width:min(100%,98rem); gap:0; margin-inline:auto; }
+.phase20-notebook__tabs,.phase20-notebook__content { min-width:0; min-height:0; overflow:auto; overscroll-behavior:contain; }
+.phase20-notebook__tabs { border-inline-end:1px solid var(--desk-edge); display:grid; align-content:start; padding:var(--desk-gap); gap:.4rem; }
+.phase20-notebook__tabs button { text-align:left; }
+.phase20-notebook__tabs small { display:block; }
+.phase20-notebook__tabs button[aria-selected=true] small { color:inherit; }
+.phase20-notebook__content { padding:var(--desk-gap); }
+.phase20-notebook__page { border-bottom:1px solid var(--desk-edge); margin-bottom:.7rem; }
+.phase20-notebook__page p { font-size:.84rem; }
+@media(max-width:760px) {
+ .notebook.phase20-notebook { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); }
+ .phase20-notebook__tabs { border-inline-end:0; border-bottom:1px solid var(--desk-edge); overflow:hidden; padding:.35rem var(--desk-gap); grid-template-columns:repeat(3,minmax(0,1fr)); gap:.16rem; }
+ .phase20-notebook__tabs button { text-align:center; font-size:.79rem; padding:.2rem .08rem; white-space:nowrap; }
+ .phase20-notebook__tabs small { display:none; }
+}
+
+.phase20-class-summary :is(td,th) { white-space:normal; }
+.phase20-class-summary th[scope=row] { min-width:6em; }
+.phase20-class-summary .class-summary-result td { min-width:5em; }
+.phase20-class-summary .class-summary-result :is(td:nth-last-child(6),td:nth-last-child(5)) { min-width:9em; overflow-wrap:anywhere; }
+@media (max-width: 720px) {
+ .phase20-class-summary .class-summary-semesters { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+}

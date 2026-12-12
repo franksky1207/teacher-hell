@@ -1,3 +1,4 @@
+import {pNarrationPaths} from './player-dependencies.mjs';
 /** Assemble only a localhost/isolated Pages candidate. Never writes Git or deploys. */
 import {createHash} from 'node:crypto';
 import {cp,link,lstat,mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
@@ -75,8 +76,8 @@ export async function assembleThreePageCandidate(dataDir,output){
   need(hash(await readFile(from))===r.sha256,'candidate content drift '+r.id);
   await mkdirFor(to);await link(from,to);
  }
- for(const k of ['P1','P4']){
-  const s='content/events-v1/P/'+k+'/零事件旁白.json',to=join(preview,s);
+ for(const s of pNarrationPaths){
+  const to=join(preview,s);
   await mkdirFor(to);await link(join(root,s),to);
  }
  // Candidate namespace is stable across tabs/workers and does not touch

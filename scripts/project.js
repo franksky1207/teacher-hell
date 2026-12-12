@@ -1,3 +1,4 @@
+import {pNarrationPaths} from './player-dependencies.mjs';
 import { readFile, readdir, mkdir, cp, rm, writeFile } from 'node:fs/promises';
 import { resolve, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -70,8 +71,7 @@ export async function buildProject() {
     await mkdir(resolve(target, '..'), {recursive:true});
     await writeFile(target, source);
   }
-  for (const category of ['P1', 'P4']) {
-    const pathname = `content/events-v1/P/${category}/零事件旁白.json`;
+  for (const pathname of pNarrationPaths) {
     await cp(resolve(root, pathname), resolve(destination, pathname));
   }
   // Pin approved T/G originals for the career adapter without publishing Evidence.

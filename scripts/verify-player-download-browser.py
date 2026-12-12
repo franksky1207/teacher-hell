@@ -72,10 +72,11 @@ with sync_playwright() as p, tempfile.TemporaryDirectory(prefix='player-profile-
        const byPath = new Map(active.manifest.files.map(f => [f.path, f]));
        return {releaseId: active.manifest.releaseId, count:paths.length,
                bytes:paths.reduce((sum,path) => sum+byPath.get(path).size, 0),
+               expected: active.manifest.files.filter(f=>f.background==='desktop').length,
                desktop: paths.filter(p=>p.includes('/backgrounds/desktop/')).length,
                mobile: paths.filter(p=>p.includes('/backgrounds/mobile/')).length};
     }""")
-    assert info['desktop'] == 108 and info['mobile'] == 0
+    assert info['desktop'] == info['expected'] > 0 and info['mobile'] == 0
     assert not errors, errors
     assert not [entry for entry in network if entry[0] >= 400 and not entry[1].endswith('/favicon.ico')], network[-25:]
     assert any(sw and '/preview/web/game.' in req for status,req,sw in network if status == 200)

@@ -2,7 +2,7 @@
 import {classifyGameDevice} from './device-profile.js';
 
 const hash = /^[a-f0-9]{64}$/;
-const categories = new Set(['entry','release','module','worker','style','guide','index','T','G','P','P-detail','narration','student','npc','calibration','background','music']);
+const categories = new Set(['entry','release','module','worker','style','guide','index','T','G','P','P-detail','narration','student','npc','calibration','background','music','asset']);
 function check(ok, message) {
  if (!ok) throw new Error('Invalid player manifest: '+message);
 }

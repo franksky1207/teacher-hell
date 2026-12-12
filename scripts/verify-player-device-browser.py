@@ -16,6 +16,9 @@ width,height,device={'computer':(1366,768,None),'phone':(390,844,'iPhone'),'tabl
 asset_type='mobile' if kind=='phone' else 'desktop'
 root=Path(os.environ['PLAYER_SITE_DIR'])
 release=json.loads((root/'teacher-hell/preview/release.json').read_text())['releaseId']
+catalog=json.loads((root/f'teacher-hell/preview/player-resources-{release[:16]}.json').read_text())
+expected={'/teacher-hell/'+f['path'] for f in catalog['files'] if f['background']==asset_type}
+assert expected and catalog['releaseId']==release
 online=True
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*args,**kw):super().__init__(*args,directory=root,**kw)
@@ -53,7 +56,7 @@ try:
         elapsed=round(time.monotonic()-start,2)
         assert page.locator('html').get_attribute('data-release-id')==release
         scene_responses={path for status,path,sw in routes if status<400 and '/assets/backgrounds/' in path}
-        assert len(scene_responses)==108, len(scene_responses)
+        assert scene_responses==expected, scene_responses ^ expected
         assert all(f'/backgrounds/{asset_type}/' in path for path in scene_responses)
         cdp=ctx.new_cdp_session(page)
         cdp.send('Performance.enable')

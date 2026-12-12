@@ -81,8 +81,18 @@ def pinned_blob(path):
 # An existing release may already use immutable siblings. Reuse their exact
 # bytes and URLs instead of cloning that whole graph under the next release id.
 prior_paths = {}
+previous = None
 if 'three-page-release.json' in before:
     old_seal = json.loads(pinned_blob('three-page-release.json'))
+    prior_player = 'preview/player-resources-' + old_seal['releaseId'][:16] + '.json'
+    if prior_player in before:
+        data = pinned_blob(prior_player)
+        assert sha(data) == pinned_blob(prior_player+'.sha256').decode().strip()
+        previous = json.loads(data)
+        for key in ('releaseId','sourceCommit'):
+            assert previous[key] == old_seal[key], ('previous player seal mismatch', key)
+    else:
+        assert not any(p.startswith('preview/player-resources-') for p in before), 'missing previous player catalog'
     if old_manifest_path := old_seal.get('moduleManifest'):
         assert re.fullmatch(r'preview/manifest-[a-f0-9]{16}\.json', old_manifest_path)
         old_manifest = pinned_blob(old_manifest_path)
@@ -191,13 +201,17 @@ staged['stories/p-data/index.json'] = p_index
 # This publication procedure preserves approved live raw content and assets.
 # Any mismatch must be reviewed as an independent content/assets release.
 immutable_names = []
+unauthorized = []
 for pattern in ('preview/web/assets/**/*','preview/content/events-v1/**/*','stories/p-data/story/*'):
     for f in (candidate).glob(pattern):
         if f.is_file():
             p = f.relative_to(candidate).as_posix()
             b = f.read_bytes()
-            assert before.get(p,{}).get('sha') == blob(b), ('unexpected asset or manuscript delta',p)
+            if before.get(p,{}).get('sha') != blob(b):
+                unauthorized.append(p)
             immutable_names.append(p)
+if unauthorized:
+    raise ValueError('Separate asset or manuscript release authorization required: ' + ', '.join(sorted(unauthorized)))
 # Resolve the player closure only after immutable module names are final.
 calibration = 'preview/web/portrait-calibration.json'
 assert before[calibration]['sha'] == blob((candidate/calibration).read_bytes())
@@ -207,11 +221,13 @@ with tempfile.TemporaryDirectory(dir=candidate.parent) as directory:
         target = Path(directory)/path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
-    graph = {'paths': {p:release_path(p) for p in code},
+    diff_path = Path(directory)/'player-diff.json'
+    graph = {'previous':previous,'paths': {p:release_path(p) for p in code},
              'edges': {p:[target for _,_,target in refs] for p,refs in deps.items()}}
     staged[player_path] = subprocess.check_output(
         ['node', str(Path(__file__).resolve().parents[1]/'build-player-resources.mjs'),
-         directory, candidate, legacy], input=json.dumps(graph).encode())
+         directory, candidate, legacy, diff_path], input=json.dumps(graph).encode())
+    player_diff = json.loads(diff_path.read_bytes())
 # Sidecar is outside the catalog because the catalog includes the entry and
 # page bytes. Both use the immutable release-derived name; the game separately
 # checks the seal and all shared index hashes before permitting installation.
@@ -247,10 +263,11 @@ subprocess.run(['node', str(Path(__file__).with_name('module-refs.mjs').resolve(
                input=json.dumps(generated_js).encode(),stdout=subprocess.DEVNULL,check=True)
 counts=Counter(c['path'].split('/')[0] for c in changes)
 receipt={'playerManifest':player_path, 'playerManifestSHA256':sha(staged[player_path]),
+    'playerBaseline':previous['releaseId'] if previous else None, 'playerDiff':player_diff,
     'base':inv['sha'], 'sourceCommit':common['sourceCommit'], 'releaseId':rid,
     'beforeBytes':start,'afterBytes':end,'growthBytes':end-start,
     'add':sum(x['oldSha'] is None for x in changes),'replace':sum(x['oldSha'] is not None for x in changes),'delete':0,
     'reuse':len(reused),'assetReuse':sum(p.startswith('preview/web/assets/') for p in reused),
     'changedByArea':dict(counts),'changes':changes,'reused':reused}
 (out.parent/(out.name+'-plan.json')).write_bytes(dump(receipt))
-print(dump({k:v for k,v in receipt.items() if k not in ('changes','reused')}).decode())
+print(dump({k:v for k,v in receipt.items() if k not in ('changes','reused','playerDiff')}).decode())

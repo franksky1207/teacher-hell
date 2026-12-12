@@ -1,0 +1,83 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {playerAssets,verifyClosure} from '../scripts/player-dependencies.mjs';
+import {registerMedia,registerStories} from '../scripts/player-catalogs.mjs';
+
+const owner='preview/web/new-scene.js';
+test('version graph rewrites lazy imports and module Workers with UTF-8 byte offsets',t=>{
+ const dir=mkdtempSync(join(tmpdir(),'player-'));
+ t.after(()=>rmSync(dir,{force:true,recursive:true}));
+ const file=join(dir,'fixture.js');
+ const js="// 測試 import('./draft.js')\nimport('./scene.js'); new Worker(new URL('./extra.js',import.meta.url));";
+ writeFileSync(file,js);
+ const result=JSON.parse(execFileSync(process.execPath,['scripts/three-page-pages-delta/module-refs.mjs'],{input:JSON.stringify([file])}));
+ assert.deepEqual(result[file].map(([start,end,ref])=>{
+  assert.equal(Buffer.from(js).subarray(start,end).toString(),"'"+ref+"'");
+  return ref;
+ }),['./scene.js','./extra.js']);
+ assert.deepEqual(playerAssets(owner,js),[]);
+});
+test('reachable CSS, audio, system narration and data paths use their runtime bases',()=>{
+ assert.deepEqual(playerAssets('preview/web/menu/view.css',`
+ /* url(../assets/draft.webp) */ .a{background:url("../assets/menu.png?v=2")}
+ .b{background:url(../assets/menu.png#x)}`),['preview/web/assets/menu.png']);
+ assert.deepEqual(playerAssets(owner,`
+ fetch(new URL('./assets/system/narration.json', import.meta.url));
+ new Audio('./web/assets/sfx/bell.wav');
+ fetch('web/assets/exam.json')`),['preview/web/assets/system/narration.json','preview/web/assets/sfx/bell.wav','preview/web/assets/exam.json']);
+});
+test('unsupported requests identify their owner and cannot silently escape the player tree',()=>{
+ for(const js of ["import(name)","new Worker(path)","fetch(name)","fetch('../studio/private.json')",
+  "fetch('./web/assets/test/mock.json')","new URL(dynamic,import.meta.url)","image.src=path",
+  "fetch('./web/assets/backgrounds/desktop/day.webp')"]){
+  assert.throws(()=>playerAssets(owner,js),/new-scene.js: unregistered/);
+ }
+ assert.throws(()=>playerAssets('preview/web/menu.css','a{background:url(var(--scene))}'),/menu.css/);
+});
+test('new character, music key and paired scenes follow the runtime catalogs',()=>{
+ const files=new Map(), owners=new Map();
+ registerMedia((name,paths)=>owners.set(name,paths),(path,category,_,variant)=>{
+  files.set(path,{category,variant});return path;
+ },{students:['student-099'],music:['fresh'],scenes:[{filename:'fresh.webp'}]});
+ assert.equal(owners.get('web/full-sheet-preview.js').filter(p=>p.includes('student-099/')).length,5);
+ assert.equal(files.get('preview/web/assets/music/fresh.ogg').category,'music');
+ for(const variant of ['mobile','desktop'])
+  assert.equal(files.get('preview/web/assets/backgrounds/'+variant+'/fresh.webp').variant,variant);
+});
+test('new indexed manuscripts and P detail use source pins, unmatched rows fail',()=>{
+ const digest=b=>createHash('sha256').update(b).digest('hex');
+ const sha256=digest('synthetic'),records=[{storyId:'T-new'}];
+ const rows=new Map(['tg','pi'].map(k=>[k,{dependencies:[]}]));
+ const contract={stories:['T-new','P-new'].map(id=>({id,kind:id[0],path:id+'.json',sha256}))};
+ const file='story/P-new.'+sha256+'.json';
+ const run=()=>registerStories({asset:p=>p,register:()=>{},rows,contract,records,digest,tg:'tg',pi:'pi',
+  delta:{overrides:{},catalogRecordsSHA256:digest(JSON.stringify(records))},
+  common:{tgCatalogPinsSHA256:digest(JSON.stringify([['T-new',sha256]]))},
+  pIndex:{stories:[{id:'P-new',file,sha256}]}});
+ run();
+ assert.deepEqual(rows.get('tg').dependencies,['preview/T-new.json']);
+ assert.deepEqual(rows.get('pi').dependencies,['preview/P-new.json','stories/p-data/'+file]);
+ contract.stories.push({id:'G-unindexed'});
+ assert.throws(run);
+});
+test('unreachable extras and missing references fail before the overlay receipt',()=>{
+ const entry={path:'preview/index.html',dependencies:[]};
+ assert.throws(()=>verifyClosure({files:[entry,{path:'studio/ui.js'}],missing:[]}),/Unreachable/);
+ assert.throws(()=>verifyClosure({files:[entry],missing:[{from:entry.path,path:'missing.js'}]}),/missing.js/);
+});
+test('HTML entry keeps local icons and styles, ignores commented examples',()=>{
+ assert.deepEqual(playerAssets('preview/index.html',`<!-- <img src="dev.png"> -->
+ <link rel="stylesheet" href="./web/game.css"><img src='./web/assets/icon.svg'>`),
+ ['preview/web/game.css','preview/web/assets/icon.svg']);
+});
+test('missing phone variant stops catalog generation and names the required path',()=>{
+ assert.throws(()=>registerMedia(()=>{},(path,category,_,variant)=>{
+  if(variant==='mobile')throw Error('missing '+path);
+  return path;
+ },{students:[],music:[],scenes:[{filename:'brand-new.webp'}]}),/mobile\/brand-new.webp/);
+});

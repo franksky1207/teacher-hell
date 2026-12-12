@@ -7,6 +7,7 @@ const output={};
 for(const file of files){
  const js=readFileSync(file,'utf8'), refs=new Map();
  const add=n=>{
+  if(n?.type==='TemplateLiteral'&&!n.expressions.length)n={...n,type:'Literal',value:n.quasis[0].value.cooked};
   if(n?.type==='Literal'&&typeof n.value==='string'&&/^\.\.?\//.test(n.value)&&n.value.endsWith('.js'))
    refs.set(n.start,[Buffer.byteLength(js.slice(0,n.start)),Buffer.byteLength(js.slice(0,n.end)),n.value]);
  };

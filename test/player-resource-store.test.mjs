@@ -146,3 +146,17 @@ test('quota failure preserves the previously active release and does not loop re
   assert.equal((await make().active()).manifest.releaseId,'a'.repeat(64));
   assert.ok(await cache.match(resourceKey(root,a.sha256)));
 });
+test('aliases, rename and changed dependencies reuse one verified blob across releases',async()=>{
+ const {available,make,calls}=harness();
+ const a=await row('before.js','same'), b=await row('alias.js','same'), c=await row('after.js','same');
+ available.set(a.path,'same');
+ await make().install(manifest('1',a,b));
+ const next=manifest('2',{...b,dependencies:[c.path]},c);
+ const {diff,pending}=await make().status(next,{deep:true});
+ assert.deepEqual(diff.removed,[a.path]);
+ assert.deepEqual(diff.added,[c.path]);
+ assert.deepEqual(diff.metadata,[b.path]);
+ assert.deepEqual(pending,[]);
+ await make().install(next);
+ assert.deepEqual(calls,[a.path]);
+});

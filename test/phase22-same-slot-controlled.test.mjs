@@ -11,6 +11,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as career from '../src/runtime/career.js';
 import * as terminal from '../src/runtime/post-graduation.js';
+import {CAMPUS_ADMISSION_POLICY,campusSeats,campusProgrammes} from '../src/academics/campus-admissions.js';
+import {secondStageSubjectMerit} from '../src/academics/subject-admission-rules.js';
 import * as office from '../src/runtime/official-summer.js';
 import {summerAdmissionsPolicy,verifiedSummerSeasonComplete} from '../src/runtime/summer-admissions.js';
 import {DISTRIBUTION_PROGRAMMES} from '../src/academics/distribution-programmes.generated.js';
@@ -223,5 +225,42 @@ test('controlled single-slot lifecycle: restore certified results and seal exact
  assert.equal(restoreSave(await single.export()).postGraduation.stage,'sealed');
  assert.deepEqual(single.snapshot().payload.postGraduation.anchor,anchor);
  assert.deepEqual(single.snapshot().payload.world,world);
+
+ // Named v3 is a distinct policy. A prior positive signed general application
+ // may be confirmed through the final pool even without a lawful AST match.
+ candidates=[];
+ const personId='named-campus-learner';
+ unresolved=[{personId,reason:'no-eligible-subject-route',receiptId:'closed-registration'}];
+ const programme=campusProgrammes().find(p=>p.group===2&&p.tier===0&&p.capacityByRoute.final>0);
+ const choice={programmeId:programme.id,review:73,interview:70};
+ const gsat={published:true,subjects:{英文:5,數學A:6,自然:5}};
+ const merit=secondStageSubjectMerit(programme,gsat,choice).merit;
+ const finalApplicants=[{personId,intent:'university',group:8,secondaryGroup:2,gsat,preferences:[programme.id],applications:[choice],
+  credential:'high-school-diploma',credentialReceiptId:'frozen-roster',
+  offers:[{id:'published-applied-option',programmeId:programme.id,status:'regular',route:'application',publishedAt:'2029-06-01',merit}]}];
+ const campusPolicy=CAMPUS_ADMISSION_POLICY;
+ authority=office.officialSummerAuthority(anchor,candidates,campusSeats('distribution'),{unresolved,campusPolicy,finalApplicants,seed});
+ policy=summerAdmissionsPolicy({frozenAcademic:{...anchor,seed,candidates},authority,vacancyRound:true,
+  finalRound:{unresolved,campusPolicy,applicants:finalApplicants},seasonComplete:s=>verifiedSummerSeasonComplete(s,candidates,unresolved)});
+ slots.delete(1);slots.delete(2);
+ const named=await createStoredSession(db,1);
+ await named.import(encodeSave(frozen),{expectedToken:null});
+ while(named.summerState().next?.id!=='final-score-confirmation'){
+  const n=named.summerState().next;assert.ok(n&&n.id!=='seal');await command(named,n.id);
+ }
+ const namedExport=await named.export();
+ const namedReload=await createStoredSession(db,2);
+ await namedReload.import(namedExport,{expectedToken:null});
+ assert.equal(await namedReload.export(),namedExport);
+ const lastToken=namedReload.snapshot().token;
+ await command(namedReload,'final-score-confirmation',lastToken);
+ assert.equal((await command(namedReload,'final-score-confirmation',lastToken)).duplicate,true);
+ assert.equal(namedReload.summerState().finalScore.dispositions[0].programmeId,programme.id);
+ await command(namedReload,'seal');
+ const enrolled=restoreSave(await namedReload.export());
+ assert.equal(enrolled.postGraduation.stage,'sealed');
+ assert.ok(enrolled.postGraduation.admissions.policy.endsWith(CAMPUS_ADMISSION_POLICY));
+ assert.deepEqual(enrolled.postGraduation.anchor,anchor);
+ assert.deepEqual(enrolled.world,world);
 
 });

@@ -1,3 +1,5 @@
+import {CAMPUS_ADMISSION_POLICY,campusSeats,distributionTemplateFor,namedCampusProgramme} from '../academics/campus-admissions.js';
+import {namedFinalProjection} from './campus-final-round.js';
 export {distributionCapacityAudit} from '../academics/distribution-diagnostics.js';
 import {fictionalProgrammeCompatible} from '../academics/fictional-programmes.js';
 /** 22-D replayable reducers for the approved game dates. The owner supplies
@@ -45,6 +47,13 @@ export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=
  const snapshot=copy(frozenAcademic);
  need(nonempty(snapshot?.careerId)&&nonempty(snapshot.completionId)&&validSeed(snapshot.seed)&&typeof authority==='function','verified frozen academic inputs required');
  const candidates=keyedRows(snapshot.candidates,'personId'),unresolved=copy(finalRound?.unresolved??[]);
+ const campus=finalRound?.campusPolicy===CAMPUS_ADMISSION_POLICY,namedApplicants=copy(finalRound?.applicants??[]);
+ const programmeIds=campus?Object.keys(campusSeats('distribution')):distributionIds;
+ const ids=new Set(programmeIds);
+ const isDistribution=id=>ids.has(id)&&distributionTemplateFor(id)?.route==='general-distribution';
+ const namedOrLegacyFinal=(state,ref)=>campus?
+  namedFinalProjection(snapshot.seed,[...candidates.values()],unresolved,namedApplicants,state,ref):
+  finalScoreProjection([...candidates.values()],unresolved,state,ref);
  const used=new Set();
  for(const p of candidates.values()){
   const reg=p.registration;
@@ -112,8 +121,7 @@ export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=
     continue;
    }
    need(row.status==='submitted'&&row.submittedBy===id&&inAugustPreferenceWindow(row.date)&&Array.isArray(row.choices)&&
-    row.choices.length>0&&new Set(row.choices).size===row.choices.length&&row.choices.every(c=>Object.hasOwn(DISTRIBUTION_PROGRAMMES,c)&&
-     DISTRIBUTION_PROGRAMMES[c].route==='general-distribution'),'late, ineligible or fabricated preference');
+    row.choices.length>0&&new Set(row.choices).size===row.choices.length&&row.choices.every(isDistribution),'late, ineligible or fabricated preference');
    submissions.push(submittedPreference(id,row));
   }
   state.dispositions=dispositions.sort((a,b)=>compare(a.personId,b.personId));
@@ -121,10 +129,10 @@ export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=
   return {evidenceId:proof.id,submissions:state.preferences,dispositions:state.dispositions};
  }
  function submittedPreference(id,row){
-  const catalogue=candidates.get(id).schoolCatalogue;
+  const catalogue=campus?Object.fromEntries(row.choices.map(cid=>[cid,namedCampusProgramme(cid)?.binding])):candidates.get(id).schoolCatalogue;
   const programmeBindings=catalogue?Object.fromEntries(row.choices.map(modelId=>{
    const binding=catalogue[modelId];
-   need(binding&&fictionalProgrammeCompatible(modelId,binding.universityId,binding.departmentId),'incompatible school in issued preference catalogue');
+   need(binding&&(campus?isDistribution(modelId):fictionalProgrammeCompatible(modelId,binding.universityId,binding.departmentId)),'incompatible school in issued preference catalogue');
    return [modelId,binding];
   })):null;
   return {personId:id,preferenceReceiptId:row.id,preferences:[...row.choices],...(programmeBindings?{programmeBindings}:{})};
@@ -137,7 +145,7 @@ export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=
  function releaseResults(state,node,proof){
   need(state.preferences&&state.publication,'verified preferences and published AST marks required');
   const rows=state.preferences.map(row=>scoredSubmission(state,row));
-  need(proof.availableSeats&&Object.keys(proof.availableSeats).length===distributionIds.length&&distributionIds.every(id=>Object.hasOwn(proof.availableSeats,id)),'complete official seat inventory required');
+  need(proof.availableSeats&&Object.keys(proof.availableSeats).length===programmeIds.length&&programmeIds.every(id=>Object.hasOwn(proof.availableSeats,id)),'complete official seat inventory required');
   const placement=selectAugustDistribution({seed:snapshot.seed,availableSeats:proof.availableSeats,submissions:rows});
   const admitted=new Map(placement.map(x=>[x.personId,x]));
   state.outcomes=[...candidates.keys()].sort(compare).map(personId=>{
@@ -228,7 +236,7 @@ export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=
  function releaseFinalScores(state,node,proof){
   need(finalRound&&state.vacancy?.confirmationRef&&proof.vacancyRef===state.vacancy.confirmationRef&&
    nonempty(proof.inventory?.capacityRef),'the closed vacancy round and independent capacity are required');
-  const verified=finalScoreProjection([...candidates.values()],unresolved,state,proof.inventory.capacityRef);
+  const verified=namedOrLegacyFinal(state,proof.inventory.capacityRef);
   need(same(verified.inventory,proof.inventory)&&same(verified.rows,proof.rows),'final score capacity or outcome evidence does not match approved rules');
   uniqueReceipt(state.evidenceIds,proof.inventory.capacityRef);
   const outcomes=proof.rows.map(row=>({...row,status:row.status==='suggested'?'offered':row.status,publishedAt:node.date}));
@@ -304,7 +312,7 @@ export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=
    return {id:'distribution-confirmation',kind:'confirmation',date:row.date};
  }
  return {
-  id:POST_GRADUATION_CALENDAR,
+  id:campus?POST_GRADUATION_CALENDAR+':'+CAMPUS_ADMISSION_POLICY:POST_GRADUATION_CALENDAR,
   initial(anchor){
    need(anchor.careerId===snapshot.careerId&&anchor.completionId===snapshot.completionId,'frozen academic roster belongs to another career');
    return {index:0,evidenceIds:[...used],sealed:[],publication:null,preferences:null,outcomes:null,allocationRef:null,confirmation:null};

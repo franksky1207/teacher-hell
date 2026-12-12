@@ -5,11 +5,12 @@ import {createRandom} from '../numeric/random.js';
 import {DISTRIBUTION_PROGRAMMES} from './distribution-programmes.generated.js';
 import {distributionCandidateScore} from './distribution-score.js';
 import {need} from './rules.js';
-import {PROGRAMMES} from './admissions.js';
+import {PROGRAMMES} from './programme-templates.js';
+import {namedCampusProgramme} from './campus-admissions.js';
 
 const compareId=(a,b)=>a<b?-1:a>b?1:0;
 const realProgramme=id=>Object.hasOwn(DISTRIBUTION_PROGRAMMES,id)&&DISTRIBUTION_PROGRAMMES[id].route==='general-distribution';
-const capacity=new Map(PROGRAMMES.map(p=>[p.id,p.capacity]));
+const oldCapacity=new Map(PROGRAMMES.map(p=>[p.id,p.capacity]));
 const nonempty=s=>typeof s==='string'&&s.trim().length>0;
 function tie(seed,personId,programmeId){
  const key=JSON.stringify([seed,'august-complete-tie',personId,programmeId]);
@@ -25,11 +26,12 @@ function place(a,b){
   a.tie-b.tie||compareId(a.personId,b.personId);
 }
 
-export function selectAugustDistribution({seed,availableSeats,submissions}){
+export function selectAugustDistribution({seed,availableSeats,submissions,channel='distribution'}){
+ need(['distribution','final'].includes(channel),'invalid distribution channel');
  need(Number.isInteger(seed)&&seed>=0&&seed<=0xffffffff,'fixed uint32 distribution seed required');
  need(availableSeats&&typeof availableSeats==='object'&&!Array.isArray(availableSeats),'verified remaining seats required');
  const seats=new Map(Object.entries(availableSeats));
- need([...seats].every(([id,n])=>realProgramme(id)&&Number.isSafeInteger(n)&&n>=0&&n<=capacity.get(id)),'invalid general distribution seat inventory');
+ need([...seats].every(([id,n])=>Number.isSafeInteger(n)&&n>=0&&n<=(namedCampusProgramme(id)?.capacityByRoute[channel]??(realProgramme(id)?oldCapacity.get(id):-1))),'invalid general distribution seat inventory');
  need(Array.isArray(submissions),'verified preference submissions required');
  const people=new Set(),proofs=new Set(),queue=[];
  for(const p of submissions){

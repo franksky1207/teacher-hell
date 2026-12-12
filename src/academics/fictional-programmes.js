@@ -95,7 +95,11 @@ export function fictionalChoiceBindings(entrance,modelIds){
  if(entrance?.fictionalProgrammePolicy!==FICTIONAL_PROGRAMME_POLICY)return {};
  const catalogue=fictionalProgrammeBindings(entrance.flowSeed);
  return {programmeBindings:Object.fromEntries(modelIds.map(id=>{
-  if(!Object.hasOwn(catalogue,id))throw new RangeError('unknown admission model: '+id);
-  return [id,catalogue[id]];
+  if(Object.hasOwn(catalogue,id))return [id,catalogue[id]];
+  // Named-campus choices have already passed the policy scorer. Parse only
+  // known stable pairs, without importing the policy into the name catalogue.
+  const [universityId,departmentId,...rest]=id.split('/');
+  if(!rest.length&&fictionalProgrammeLabel({universityId,departmentId}))return [id,{universityId,departmentId}];
+  throw new RangeError('unknown admission programme: '+id);
  }))};
 }

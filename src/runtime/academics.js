@@ -1,8 +1,9 @@
+import {programmeById} from '../academics/campus-admissions.js';
 export {fictionalProgrammeLabel} from '../academics/fictional-programmes.js';
 import {isIntegratedDirectCareer} from './phase20-rules.js';
 import {academicRecordEligible} from './record-qualifications.js';
 import { aftercareOwnsSlot } from './aftercare-calendar.js';
-import { applyEntrance,publicEntrance,PROGRAMMES } from '../academics/admissions.js';
+import { applyEntrance,publicEntrance } from '../academics/admissions.js';
 import { entranceInput } from './entrance.js';
 import { seniorRosterAt } from './academic-roster.js';
 import { SENIOR_ASSESSMENT_POLICY,isSeniorTerm,assessmentPolicy } from '../academics/policy.js';
@@ -16,7 +17,7 @@ import { assessmentCalendar,semester,teachingTerm,latestPreparedSemester,calenda
 import { need,score,rulesFor,standard,graduation,creditIdentity,curriculum } from '../academics/rules.js';
 import { INITIAL_ACADEMIC_KEY,INITIAL_ACADEMIC_LEVEL,MASTERY_PAPER,emptyAcademics,openTerm,assess,closeTerm,ranking,academicMark,createLearner,GENERAL_HIGH_SCHOOL_PATHS,FIXED_ANONYMOUS_TERM,STABLE_ANONYMOUS_COHORT } from '../academics/learning.js';
 
-export const admissionProgrammeLabel=id=>PROGRAMMES.find(row=>row.id===id)?.label??id;
+export const admissionProgrammeLabel=id=>programmeById(id)?.label??id;
 export const earlierAdmissionLabel=(programmeId,route)=>route==='special'&&/^group[4-8]-/.test(programmeId)?
  '校系資格待核對':admissionProgrammeLabel(programmeId);
 const runtime=w=>w.extensions['teacher-hell/world'];
@@ -229,7 +230,7 @@ export function validateAcademicHistory(w){
  for(const h of r.history.filter(h=>h.type==='retry'&&h.data.academicPolicy!==undefined)){const owner=r.commits.find(c=>c.id===h.operationId&&c.attemptId===h.attemptId);need([1,2].includes(h.data.academicPolicy)&&h.data.academicPolicy===academicVersion(w)&&JSON.parse(owner.request).academicPolicy===h.data.academicPolicy,'retry academic policy differs from its receipt');}
  for(const h of r.history)if(h.type==='academic'){
   const d=h.data;assertShape(d,['version','operation','input','result','randomBefore','randomAfter']);need(Object.entries(d.operation).filter(([k])=>k!=='type').every(([k,v])=>equal(d.input[k],v)),'academic operation/input differs');need([1,2].includes(d.version)&&d.version===academicVersion(w)&&d.input.action===d.operation.action&&d.input.date===h.at.date,'academic version/action/date');
-  if(d.input.action==='entrance'){const past={...w,position:{...w.position,...h.at},extensions:{...w.extensions,'teacher-hell/world':{...r,history:r.history.slice(0,h.order-1)}}};need(equal(entranceInput(past,d.operation,s,{historicalInit:d.input.node==='init'&&!Object.hasOwn(d.input,'studentFlowPolicy'),useFictionalCatalogue:Object.hasOwn(d.input,'fictionalProgrammePolicy')}),d.input),'entrance source/calendar changed');}
+  if(d.input.action==='entrance'){const past={...w,position:{...w.position,...h.at},extensions:{...w.extensions,'teacher-hell/world':{...r,history:r.history.slice(0,h.order-1)}}};need(equal(entranceInput(past,d.operation,s,{historicalInit:d.input.node==='init'&&!Object.hasOwn(d.input,'studentFlowPolicy'),useFictionalCatalogue:Object.hasOwn(d.input,'fictionalProgrammePolicy'),useNamedCampus:Object.hasOwn(d.input,'campusAdmissionPolicy')}),d.input),'entrance source/calendar changed');}
   need(d.input.initialLevel===(d.input.action==='open'?initialLevel:undefined),'academic initial level differs from career policy');
   if(Object.hasOwn(d.input,'paths'))need(d.input.action==='open'&&d.input.paths===GENERAL_HIGH_SCHOOL_PATHS&&d.version===2&&isIntegratedDirectCareer(w),'invalid formal upper-secondary paths marker');
   if(Object.hasOwn(d.input,'anonymousPolicy'))need(d.input.action==='open'&&[FIXED_ANONYMOUS_TERM,STABLE_ANONYMOUS_COHORT].includes(d.input.anonymousPolicy)&&d.version===2&&isIntegratedDirectCareer(w)&&

@@ -1,6 +1,6 @@
 /** Approved 21-E course weights and qualification thresholds. No offer or
  * preference is synthesized here; the admission adapter owns evidence and seats. */
-import {DISTRIBUTION_PROGRAMMES} from './distribution-programmes.generated.js';
+import {distributionTemplateFor,programmeById} from './campus-admissions.js';
 const integer=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
 const within=(n,max)=>Number.isFinite(n)&&n>=0&&n<=max;
 const passGrade=(results,subject,min)=>{
@@ -8,14 +8,14 @@ const passGrade=(results,subject,min)=>{
  return integer(value,15)&&value>=min;
 };
 export function distributionPrequalification(programmeId,{gsat,listening}={}){
- const p=Object.hasOwn(DISTRIBUTION_PROGRAMMES,programmeId)?DISTRIBUTION_PROGRAMMES[programmeId]:null;
+ const p=distributionTemplateFor(programmeId);
  if(!p||p.route!=='general-distribution'||p.requiresPractical!==false||!gsat?.published)return null;
  const r=p.requirements,parts=gsat.subjects;
  if(!parts)return null;
  if(!Object.entries(r.gsat15All??{}).every(([s,n])=>passGrade(parts,s,n))||
   r.gsat15Any&&!Object.entries(r.gsat15Any).some(([s,n])=>passGrade(parts,s,n)))return null;
  // Original medical English listening qualification remains in force.
- const listeningLevels=programmeId.startsWith('group8-')?['A','B']:r.listeningLevels;
+ const listeningLevels=programmeById(programmeId)?.group===8?['A','B']:r.listeningLevels;
  if(listeningLevels&&(!listening?.published||!listeningLevels.includes(listening.level)))return null;
  if(!p.subjects.filter(s=>s.exam==='gsat').every(({name})=>{
   const mark=parts[name];

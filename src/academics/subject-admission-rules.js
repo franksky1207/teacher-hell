@@ -10,7 +10,7 @@ const mark15=n=>Number.isInteger(n)&&n>=0&&n<=15;
 const mark100=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0&&n<=100;
 export function subjectAdmissionRules(programme){
  const tech=programme.kind==='technical',med=programme.group===8;
- const suffix=Number(programme.id.at(-1)),tier=tech?Math.floor(suffix/2):suffix;
+ const suffix=Number((programme.templateId??programme.id).at(-1)),tier=tech?Math.floor(suffix/2):suffix;
  const subjects=tech?suffix%2?['國文','英文','數學B']:['英文','數學A','自然']:sets[programme.group];
  need(subjects&&[0,1,2].includes(tier)&&Number.isInteger(programme.capacity)&&programme.capacity>0,'invalid subject-admission programme');
  return {tier,subjects:[...subjects],

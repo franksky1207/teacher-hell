@@ -27,12 +27,14 @@ const finalStatusLabels={
  'no-compatible-reserve-model':'符合既有校系資格，但本輪未開相容名額；不列為就業',
  'credential-ineligible':'已核對學力資格，無法分發',
  'no-compatible-programme':'按正式採科及志願核對，無可分發校系',
+ 'no-verified-compatible-route':'沒有可核對的相容校系及志願，不是席次用盡',
  'missing-record':'缺正式紀錄，不能判定去向',
  'missing-direction':'缺正式學群或志願方向，不能判定去向',
  'missing-catalogue':'缺可核對的校系資料，不能判定去向',
 };
 const barriers={'no-entrance-profile':'缺升學紀錄','no-valid-registration':'沒有有效分科報名，仍待合法升學程序','credential-not-established':'學力資格尚未建立',
  'june-subject-choice-unverified':'缺分科報名收據','prior-confirmation-not-cleared':'先前確認尚未釐清',
+ 'student-declined-subject-exam':'本人未選填分科，保留其他本人志願',
  'no-eligible-programme':'暫無合格校系','no-eligible-subject-route':'已送件檢核，暫無合格考科管道','missing-official-gsat':'已檢核送件，但缺正式學測成績'};
 const finite=n=>Number.isFinite(n)?String(n):'—';
 export function renderSummerAdmissions(state,{studentName=()=>null,programmeName=id=>id}={}){

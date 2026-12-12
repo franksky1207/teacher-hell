@@ -1,3 +1,4 @@
+import {readFormalEndingSequence} from './phase22-ending-sequence.js';
 import {projectPhase20People} from './phase20-people.js';
 import {projectNotebookTeacher} from './notebook-teacher.js';
 import {isDirectCareer,isIntegratedDirectCareer} from '../src/runtime/phase20-rules.js';
@@ -73,7 +74,7 @@ self.onmessage=async({data})=>{
   const snap=session.snapshot(),w=snap.payload?.world;
   if(data.view){
    if(!sameToken(data.token,snap.token))throw Object.assign(Error('存檔已在其他頁面更新，請重新讀取'),{code:'STALE'});
-   const projections={teacher:()=>projectNotebookTeacher(w),academics:()=>projectNotebookAcademics(w,data.studentId??null,data.termId??null,{player:true}),people:()=>projectPhase20People(w),events:()=>projectPhase20Journal(w),reviews:()=>projectNotebookReviews(w),career:()=>projectPhase20CareerView(w)};
+   const projections={teacher:()=>projectNotebookTeacher(w),academics:()=>projectNotebookAcademics(w,data.studentId??null,data.termId??null,{player:true}),people:()=>projectPhase20People(w),events:()=>projectPhase20Journal(w),reviews:()=>projectNotebookReviews(w),career:()=>projectPhase20CareerView(w),ending:()=>readFormalEndingSequence(w)};
    if(!Object.hasOwn(projections,data.view))throw Error('Unknown notebook projection');
    self.postMessage({ok:true,projection:projections[data.view]()});
   }else if(data.summary){

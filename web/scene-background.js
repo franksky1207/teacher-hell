@@ -54,7 +54,7 @@ function update(target,item){
  const assetUrl=new URL(urls[orientation]);
  if(proof)assetUrl.searchParams.set('sha256',proof);
  const url=assetUrl.href;
- imageFor(url,proof).then(img=>{
+ return imageFor(url,proof).then(img=>{
   if(item.revision!==token||!target.isConnected)return;
   const ratio=query.matches?9/16:16/9;
   if(!img.naturalWidth||!img.naturalHeight||Math.abs(img.naturalWidth/img.naturalHeight-ratio)>.015){fail();return;}
@@ -76,5 +76,5 @@ export function mountSceneBackground(target,entry,{preview=false,simulateMissing
  surfaces.set(target,item);
  // Preview nodes are replaced frequently; clean dead nodes now.
  for(const node of surfaces.keys())if(!node.isConnected)surfaces.delete(node);
- update(target,item);
+ return update(target,item);
 }

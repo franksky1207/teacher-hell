@@ -269,3 +269,29 @@
   .phase20-sheet :is(button, select) { min-width: 44px; min-height: 44px; }
   .phase20-sheet :is(input[type="search"], input[type="date"]) { max-width: 100%; }
 }
+
+/* Read-only 22-E archive: scrolling belongs to the narration, not the stage. */
+#app > main.phase22-ending {
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100dvh;
+  min-height: 0;
+  padding: max(.5rem, env(safe-area-inset-top)) max(.55rem, env(safe-area-inset-right))
+    max(.55rem, env(safe-area-inset-bottom)) max(.55rem, env(safe-area-inset-left));
+  overflow: hidden;
+}
+.phase22-ending > header {
+  display: flex;
+  gap: .5rem;
+  align-items: start;
+  justify-content: space-between;
+  padding-inline-end: 3.4rem;
+  overflow-wrap: anywhere;
+}
+.phase22-ending > header h2 { margin: 0; font-size: clamp(1rem, 3vw, 1.35rem); }
+.phase22-ending > header button { flex: none; }
+#app .phase22-ending .story-bottom-frame { max-height: 62%; }
+#app .phase22-ending .story-reader { flex: 0 1 auto; overflow: auto; overscroll-behavior: contain; }
+@media (max-width: 760px) {
+  .phase22-ending button { min-height: 44px; }
+  .phase22-ending > header { padding-inline-end: 2.8rem; flex-wrap: wrap; }
+}

@@ -53,3 +53,22 @@ test('40 to 44 farewell cast: transferred-out, re-entry, arrival order, exact te
  r.profiles.b.appearance.portraitIndex=r.profiles.c.appearance.portraitIndex;
  assert.throws(()=>endingStudents(r,home,until),/repeated durable/);
 });
+
+test('archive player can only turn pages with explicit controls and never skips to another act',async()=>{
+ const {savedEndingView,savedEndingPageIndex}=await import('../web/phase22-ending-view.js');
+ const world=start(),reg=world.numeric.evolution.world.registry;
+ const roster=endingStudents(reg,reg.homeClassId,until);roster[0].name='<同學>';
+ const seq={pages:endingSequenceForStudents(roster)};
+ assert.equal(savedEndingPageIndex(seq,0,'previous'),0);
+ assert.equal(savedEndingPageIndex(seq,0,'finish'),0);
+ const first=savedEndingView(seq,6);
+ assert.match(first.html,/aria-label="&lt;同學&gt;"/);
+ assert.match(first.html,/uniform-summer/);
+ assert.match(first.html,/data-expression="happy"/);
+ assert.doesNotMatch(first.html,/data-story-advance/);
+ assert.equal(savedEndingPageIndex(seq,6,'next'),7);
+ assert.equal(savedEndingPageIndex(seq,6,'previous'),5);
+ const last=seq.pages.length-1;
+ assert.equal(savedEndingPageIndex(seq,last,'next'),last);
+ assert.equal(savedEndingPageIndex(seq,last,'finish'),null);
+});

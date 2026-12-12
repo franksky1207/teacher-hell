@@ -163,3 +163,46 @@ test('more seats cannot turn a recorded failing exam into a qualified programme'
  assert.equal(result.inventory.total,1);
  assert.equal(result.rows.find(r=>r.personId==='weak').status,'no-verified-compatible-route');
 });
+
+test('same-grade homeroom uses individual choices without an anti-duplicate quota',async()=>{
+ const {CAMPUS_PREFERENCE_POLICY}=await import('../src/academics/campus-preferences.js');
+ const {chooseAugustPreferences,chooseJuneSubjects}=await import('../src/academics/summer-student-choice.js');
+ const flowSeed='same-grade-40-controlled';
+ const body=Array.from({length:40},(_,i)=>({personId:'student-'+String(i).padStart(2,'0'),group:1,secondaryGroup:1,
+  graduationFlow:'education',gsat:{...grade60(14),registered:true,results:publishedMarks(14)},listening:{published:true,level:'B'}}));
+ const ast={published:true,subjects:Object.fromEntries(['歷史','地理','公民與社會'].map(s=>[s,{raw:85,grade:56,status:'present'}]))};
+ const old=body.map(p=>chooseAugustPreferences(p,ast,true));
+ const seen=body.map(p=>chooseAugustPreferences(p,ast,true,flowSeed));
+ assert.equal(new Set(old.map(p=>p[0])).size,1);
+ assert.ok(new Set(seen.map(p=>p[0])).size>1);
+ for(const [i,p] of body.entries()){
+  assert.deepEqual([...seen[i]].sort(),[...old[i]].sort(),'qualification unchanged');
+  const june=chooseJuneSubjects(p,true,flowSeed);
+  assert.deepEqual([...june.subjects].sort(),[...chooseJuneSubjects(p,true).subjects].sort());
+  assert.ok(seen[i].every(id=>june.programmeIds.includes(id)));
+ }
+ assert.deepEqual(body.map(p=>chooseAugustPreferences(p,ast,true,flowSeed)),seen);
+ const slots=campusSeats('distribution');
+ const submit=(p,i,preferences)=>({...p,confirmed:false,eligible:true,registered:true,ast,preferenceReceiptId:'preference-'+i,preferences});
+ const assign=preferences=>selectAugustDistribution({seed,availableSeats:slots,submissions:body.map((p,i)=>submit(p,i,preferences[i]))});
+ const dispersed=assign(seen),oldAssignments=assign(old),spread=new Set(dispersed.map(x=>x.programmeId)).size;
+ assert.equal(dispersed.length,40);
+ assert.ok(spread>new Set(oldAssignments.map(x=>x.programmeId)).size);
+ const shared=selectAugustDistribution({seed,availableSeats:{[low.id]:18},submissions:body.slice(0,6).map((p,i)=>submit(p,i,[low.id]))});
+ assert.equal(shared.length,6,'shared first choice is still allowed');
+ assert.ok(shared.every(row=>row.programmeId===low.id));
+ console.log('controlled August distinct campus programmes:',new Set(oldAssignments.map(x=>x.programmeId)).size,'→',spread);
+
+ const people=body.map(p=>p.personId),school=emptyAcademics(2);school.paths=GENERAL_HIGH_SCHOOL_PATHS;
+ for(const [i,id] of people.entries())school.students[id]=createLearner(createRandom(i+11),2,school.paths);
+ applyEntrance(school,{node:'init',date:'2028-07-24',cohort:2026,policy:GENERAL_ENTRANCE_POLICY,gsatPolicy:GSAT_JOURNAL_POLICY,
+  fictionalProgrammePolicy:FICTIONAL_PROGRAMME_POLICY,studentFlowPolicy:STUDENT_FLOW_POLICY,campusAdmissionPolicy:CAMPUS_ADMISSION_POLICY,
+  campusPreferencePolicy:CAMPUS_PREFERENCE_POLICY,people,continuousIds:people,seed:flowSeed});
+ for(const p of Object.values(school.entrance.students))Object.assign(p,{intent:'university',group:1,secondaryGroup:1,schoolAverage:78,
+  gsat:{registered:true,published:true,results:publishedMarks(11)}});
+ applyEntrance(school,{node:'application-register',nodeId:'register',date:'2029-03-23',people,continuousIds:people,sourceOrder:5});
+ const submitted=Object.values(school.entrance.students).map(p=>p.applications);
+ assert.ok(submitted.every(a=>a.length===6&&a.every(x=>namedCampusProgramme(x.programmeId)?.group===1)));
+ assert.ok(new Set(submitted.map(a=>a[0].programmeId)).size>1);
+ assert.equal(school.entrance.campusPreferencePolicy,CAMPUS_PREFERENCE_POLICY);
+});

@@ -1,3 +1,5 @@
+import {ORDINARY_FINAL_POLICY} from '../academics/ordinary-campus-entry.js';
+import {CAMPUS_PREFERENCE_POLICY} from '../academics/campus-preferences.js';
 import {CAMPUS_ADMISSION_POLICY} from '../academics/campus-admissions.js';
 import {STUDENT_FLOW_POLICY} from '../academics/admissions.js';
 /** Read only the completed class's accepted institutional sources. Do not
@@ -40,7 +42,10 @@ export function projectSummerIntake({anchor,completion,academic,eligibilityRecei
    finalApplicants.push({personId:id,credential,credentialReceiptId:eligibilityReceiptId,intent:p.intent,
     technicalBackup:p.technicalBackup===true,group:p.group??null,secondaryGroup:p.secondaryGroup??null,
     gsat:{published:true,subjects:Object.fromEntries(Object.entries(p.gsat.results).map(([name,mark])=>[name,mark.grade15]))},
-    preferences,offers:p.offers.filter(o=>['application','technical'].includes(o.route)&&['regular','waitlist'].includes(o.status)&&o.publishedAt),
+    ...(e.ordinaryFinalPolicy===ORDINARY_FINAL_POLICY?{gsatEvidence:{
+     registrationOrder:p.gsat.registration?.sourceOrder??null,publicationOrder:p.gsat.publicationOrder??null,
+     registeredOn:p.gsat.registration?.date??null,examOn:p.gsat.examDate??null,publishedOn:p.gsat.publishedAt??null,
+    }}:{}),preferences,offers:p.offers.filter(o=>['application','technical'].includes(o.route)&&['regular','waitlist'].includes(o.status)&&o.publishedAt),
     applications:p.applications.filter(a=>preferences.includes(a.programmeId)&&a.review!==undefined),
     confirmed:false});
   }
@@ -56,7 +61,7 @@ export function projectSummerIntake({anchor,completion,academic,eligibilityRecei
    ...(Number.isInteger(p.group)?{group:p.group}:{}),...(Number.isInteger(p.secondaryGroup)?{secondaryGroup:p.secondaryGroup}:{}),
    ...(e.fictionalProgrammePolicy&&!campus?{schoolCatalogue:fictionalProgrammeBindings(e.flowSeed)}:{}),academic:academic.students[id],preparation:p.preparation});
  }
- return copy({candidates,unresolved,excluded,...(campus?{campusPolicy:CAMPUS_ADMISSION_POLICY,finalApplicants}:{})});
+ return copy({candidates,unresolved,excluded,...(campus?{campusPolicy:CAMPUS_ADMISSION_POLICY,finalApplicants,...(e.ordinaryFinalPolicy?{ordinaryFinalPolicy:e.ordinaryFinalPolicy}:{}),...(e.campusPreferencePolicy===CAMPUS_PREFERENCE_POLICY?{campusPreferenceSeed:e.flowSeed}:{} )}:{})});
 }
 export function readVerifiedSummerIntake(world){return summerIntakeOfValidatedWorld(world,readFrozenTeacherArchive(world));}
 export function summerIntakeOfValidatedWorld(world,anchor=frozenTeacherArchiveOfValidatedWorld(world)){

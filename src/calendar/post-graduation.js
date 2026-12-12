@@ -32,3 +32,9 @@ export const FINAL_SCORE_ONE_SEAT_MILESTONES=freezeData([
  {id:'final-score-one-seat-release',kind:'allocation',date:FINAL_SCORE_MILESTONES.at(-1).date},
  {id:'final-score-one-seat-confirmation',kind:'confirmation',date:FINAL_SCORE_MILESTONES.at(-1).date},
 ]);
+
+export const ORDINARY_FINAL_MILESTONES=freezeData([
+ {id:'ordinary-final-preferences',kind:'preference',date:FINAL_SCORE_MILESTONES.at(-1).date},
+ {id:'ordinary-final-release',kind:'allocation',date:FINAL_SCORE_MILESTONES.at(-1).date},
+ {id:'ordinary-final-confirmation',kind:'confirmation',date:FINAL_SCORE_MILESTONES.at(-1).date},
+]);

@@ -1,3 +1,5 @@
+import {ORDINARY_FINAL_POLICY} from './ordinary-campus-entry.js';
+import {CAMPUS_PREFERENCE_POLICY,campusPreferenceKey} from './campus-preferences.js';
 import {CAMPUS_ADMISSION_POLICY,campusProgrammes,campusNominationProgrammes,campusOffersForIntent,programmeById} from './campus-admissions.js';
 import {PROGRAMMES,universityProgrammes} from './programme-templates.js';
 export {PROGRAMMES} from './programme-templates.js';
@@ -51,10 +53,12 @@ const programmeOrder=(p,e)=>{
  if(e.campusAdmissionPolicy!==CAMPUS_ADMISSION_POLICY)return ordered(p);
  const source=campusOffersForIntent(p.intent,p.group,p.secondaryGroup);
  const n=p.gsat?.score??p.schoolAverage;
+ const individual=e.campusPreferencePolicy===CAMPUS_PREFERENCE_POLICY;
+ const key=new Map(individual?source.map(c=>[c.id,campusPreferenceKey(e.flowSeed,p.personId,c)]):[]);
  const order=(a,b)=>{
   const distance=x=>Math.abs(x.threshold-n)+.01*x.threshold;
   return distance(a)-distance(b)||Number(a.group!==p.group)-Number(b.group!==p.group)||
-   hash(e.flowSeed+':'+p.personId+':'+a.id)-hash(e.flowSeed+':'+p.personId+':'+b.id)||a.id.localeCompare(b.id);
+   (individual?key.get(a.id)-key.get(b.id):hash(e.flowSeed+':'+p.personId+':'+a.id)-hash(e.flowSeed+':'+p.personId+':'+b.id))||a.id.localeCompare(b.id);
  };
  return source.sort(order);
 };
@@ -115,10 +119,12 @@ export function applyEntrance(s,i){
   need(i.gsatPolicy===undefined||i.gsatPolicy===GSAT_JOURNAL_POLICY&&i.policy===GENERAL_ENTRANCE_POLICY,'incompatible GSAT journal policy');
   need(i.fictionalProgrammePolicy===undefined||i.fictionalProgrammePolicy===FICTIONAL_PROGRAMME_POLICY&&i.gsatPolicy===GSAT_JOURNAL_POLICY,'incompatible fictional programme policy');
   need(i.campusAdmissionPolicy===undefined||i.campusAdmissionPolicy===CAMPUS_ADMISSION_POLICY&&i.fictionalProgrammePolicy===FICTIONAL_PROGRAMME_POLICY,'incompatible named campus admission policy');
+  need(i.campusPreferencePolicy===undefined||i.campusPreferencePolicy===CAMPUS_PREFERENCE_POLICY&&i.campusAdmissionPolicy===CAMPUS_ADMISSION_POLICY,'incompatible individual campus preference policy');
+  need(i.ordinaryFinalPolicy===undefined||i.ordinaryFinalPolicy===ORDINARY_FINAL_POLICY&&i.campusPreferencePolicy===CAMPUS_PREFERENCE_POLICY,'incompatible ordinary final policy');
   need(i.studentFlowPolicy===undefined||i.studentFlowPolicy===STUDENT_FLOW_POLICY&&i.gsatPolicy===GSAT_JOURNAL_POLICY,'incompatible student flow policy');
   const ranking=schoolRanking(s,i.cohort),students={};
   for(const id of i.people){students[id]=profile(s,id,i.continuousIds.includes(id),date,i.policy,i.seed,i.studentFlowPolicy);const rank=ranking.find(r=>r.personId===id);if(rank)students[id].schoolAverage=rank.average;}
-  s.entrance={policy:i.policy,...(i.policy===GENERAL_ENTRANCE_POLICY?{flowSeed:i.seed}:{}),...(i.fictionalProgrammePolicy?{fictionalProgrammePolicy:i.fictionalProgrammePolicy}:{}),...(i.campusAdmissionPolicy?{campusAdmissionPolicy:i.campusAdmissionPolicy}:{}),cohort:i.cohort,adoptedAt:date,...(i.gsatPolicy?{gsatPolicy:i.gsatPolicy}:{}),...(i.studentFlowPolicy?{studentFlowPolicy:i.studentFlowPolicy}:{}),random:createRandom(hash(i.seed)).snapshot(),completed:[],students};return {policy:i.policy,people:i.people.length,...proof(s.entrance,i.people)};
+  s.entrance={policy:i.policy,...(i.policy===GENERAL_ENTRANCE_POLICY?{flowSeed:i.seed}:{}),...(i.fictionalProgrammePolicy?{fictionalProgrammePolicy:i.fictionalProgrammePolicy}:{}),...(i.campusAdmissionPolicy?{campusAdmissionPolicy:i.campusAdmissionPolicy}:{}),...(i.campusPreferencePolicy?{campusPreferencePolicy:i.campusPreferencePolicy}:{}),...(i.ordinaryFinalPolicy?{ordinaryFinalPolicy:i.ordinaryFinalPolicy}:{}),cohort:i.cohort,adoptedAt:date,...(i.gsatPolicy?{gsatPolicy:i.gsatPolicy}:{}),...(i.studentFlowPolicy?{studentFlowPolicy:i.studentFlowPolicy}:{}),random:createRandom(hash(i.seed)).snapshot(),completed:[],students};return {policy:i.policy,people:i.people.length,...proof(s.entrance,i.people)};
  }
  const e=s.entrance;need(e&&[ENTRANCE_POLICY,GENERAL_ENTRANCE_POLICY].includes(e.policy),'entrance policy required');const modern=e.policy===GENERAL_ENTRANCE_POLICY;
  if(node==='guidance'){
@@ -241,7 +247,7 @@ export function applyEntrance(s,i){
    const receiptId=JSON.stringify([i.nodeId,i.sourceOrder,p.personId,SUMMER_STUDENT_CHOICE]);
    const authoredNoSubjects=named&&p.astChoice&&p.astChoice.subjects.length===0;
    if(!p.astChoice?.subjects.length&&!authoredNoSubjects&&(!named||p.intent==='university')){
-    const chosen=chooseJuneSubjects(p,named);
+    const chosen=chooseJuneSubjects(p,named,e.campusPreferencePolicy===CAMPUS_PREFERENCE_POLICY?e.flowSeed:null);
     if(chosen?.subjects.length)p.astChoice={date,sourceOrder:i.sourceOrder,receiptId,
      subjects:chosen.subjects,programmeIds:chosen.programmeIds,...fictionalChoiceBindings(e,chosen.programmeIds),submittedBy:p.personId,basis:SUMMER_STUDENT_CHOICE};
    }

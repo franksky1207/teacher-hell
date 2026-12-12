@@ -1,0 +1,100 @@
+/** Last ordinary entrance route. It does not modify any older route's
+ * cutoff. Basic eligibility, the actual GSAT journal and a new student
+ * submission are required; original template subjects decide merit. */
+import {campusProgrammes,namedCampusProgramme} from './campus-admissions.js';
+import {campusPreferenceKey} from './campus-preferences.js';
+import {subjectAdmissionGrades,subjectAdmissionRules} from './subject-admission-rules.js';
+export const ORDINARY_FINAL_POLICY='named-campus-ordinary-stage-v1';
+const credentials=new Set(['high-school-diploma','equivalent-full-study-transcript']);
+const fields={
+ 4:{group:1,pattern:/社會|圖書資訊|教育|文學/},
+ 5:{group:1,pattern:/文學|教育|歷史/},
+ 6:{group:1,pattern:/文學|教育|語文/},
+ 7:{group:2,pattern:/生物|生命|食品|環境/},
+ 8:{group:2,pattern:/生物|生命|食品|化學|環境/},
+};
+const cmp=(a,b)=>a<b?-1:a>b?1:0;
+const receiptOrder=n=>Number.isSafeInteger(n)&&n>0;
+const catalogue=campusProgrammes().filter(p=>p.tier<2&&p.capacityByRoute.final>0);
+const profileEligible=p=>p&&['university','technical'].includes(p.intent)&&credentials.has(p.credential)&&
+ typeof p.credentialReceiptId==='string'&&p.credentialReceiptId&&
+ receiptOrder(p.gsatEvidence?.registrationOrder)&&receiptOrder(p.gsatEvidence?.publicationOrder)&&
+ p.gsatEvidence.registrationOrder<p.gsatEvidence.publicationOrder&&
+ p.gsatEvidence.registeredOn<p.gsatEvidence.examOn&&p.gsatEvidence.examOn<p.gsatEvidence.publishedOn&&
+ p.gsat?.published===true;
+
+function direction(p,c){
+ const existing=p.preferences.indexOf(c.id);
+ if(c.kind==='technical'){
+  if(p.intent!=='technical'&&!(p.technicalBackup===true&&existing>=0))return Infinity;
+  if(existing>=0)return 0;
+  // Reuse the existing two technical areas; specialised degrees are never
+  // selected as an ordinary fallback (catalogue scopes this above).
+  const science=Number(c.templateId.at(-1))%2===0;
+  return science===[2,7,8].includes(p.group)?3:Infinity;
+ }
+ if(p.intent!=='university')return Infinity;
+ const ranked=[p.group,p.secondaryGroup].flatMap((g,i)=>{
+  if(c.group===g&&[1,2,3].includes(g))return [i];
+  const related=fields[g];
+  return related&&c.group===related.group&&related.pattern.test(c.label.split('・')[1])?[i+2]:[];
+ });
+ return Math.min(Infinity,...ranked);
+}
+
+export function ordinaryChoiceRows(p,seed,blocked=new Set()){
+ if(!profileEligible(p))return [];
+ const options=[];
+ for(const c of catalogue){
+  if(blocked.has(c.id))continue;
+  const fit=direction(p,c);
+  if(!Number.isFinite(fit))continue;
+  const channel=c.kind==='technical'?'technical':'application';
+  const merit=subjectAdmissionGrades(c,p.gsat,channel);
+  // The old "passed" field is not the new route threshold. Missing results
+  // are not zeros; actual, published 0 is a score and is still sortable.
+  if(!merit)continue;
+  const subjects=subjectAdmissionRules(c).subjects;
+  const rank=Math.max(0,p.preferences.indexOf(c.id));
+  options.push({programmeId:c.id,programmeBinding:c.binding,subjects,score:merit.score100,primary:merit.primary,
+   fit,oldPreference:p.preferences.includes(c.id)?rank:Infinity,tier:c.tier,key:campusPreferenceKey(seed,p.personId,c)});
+ }
+ return options.sort((a,b)=>cmp(a.oldPreference,b.oldPreference)||a.fit-b.fit||
+  Math.abs(a.tier-Number(a.score>=45))-Math.abs(b.tier-Number(b.score>=45))||
+  b.score-a.score||a.key-b.key||cmp(a.programmeId,b.programmeId));
+}
+
+export function ordinaryBlockedChoices(state,personId){
+ return new Set([...(state.confirmation??[]),...(state.vacancy?.confirmation??[])]
+  .filter(r=>r.personId===personId&&r.status==='declined').map(r=>r.programmeId));
+}
+export function ordinaryFinalStudents(applicants,state){
+ const waiting=new Set((state.finalScore?.dispositions??[]).filter(r=>r.status==='requires-resolution').map(r=>r.personId));
+ return applicants.filter(p=>waiting.has(p.personId)&&profileEligible(p)).sort((a,b)=>cmp(a.personId,b.personId));
+}
+export function ordinaryFinalAllocation(submissions,applicants,state,preferenceSeed){
+ const people=ordinaryFinalStudents(applicants,state);
+ const queue=people.map(p=>{
+  const byId=new Map(ordinaryChoiceRows(p,preferenceSeed,ordinaryBlockedChoices(state,p.personId)).map(c=>[c.programmeId,c]));
+  const submitted=submissions.find(r=>r.personId===p.personId);
+  const choices=submitted.choices.map(id=>byId.get(id));
+  return {p,submitted,choices,next:0};
+ });
+ const seated=new Map();
+ for(let i=0;i<queue.length;i++){
+  const a=queue[i],choice=a.choices[a.next++];
+  if(!choice)continue;
+  const place=seated.get(choice.programmeId)??[];
+  place.push({a,choice});
+  place.sort((x,y)=>y.choice.score-x.choice.score||y.choice.primary-x.choice.primary||cmp(x.a.p.personId,y.a.p.personId));
+  if(place.length>namedCampusProgramme(choice.programmeId).capacityByRoute.final)queue.push(place.pop().a);
+  seated.set(choice.programmeId,place);
+ }
+ const rows=[...seated.values()].flat().map(({a,choice})=>{
+  const {programmeId,programmeBinding,subjects,score,primary}=choice;
+  return {personId:a.p.personId,programmeId,programmeBinding,subjects,score,primary,
+   preferenceRef:a.submitted.evidenceId,credentialRef:a.p.credentialReceiptId,examEvidence:a.p.gsatEvidence};
+ }).sort((a,b)=>cmp(a.personId,b.personId));
+ const capacities=Object.fromEntries([...seated].sort(([a],[b])=>cmp(a,b)).map(([id,held])=>[id,held.length]));
+ return {rows,capacities};
+}

@@ -1,3 +1,4 @@
+import {ORDINARY_FINAL_POLICY} from '../src/academics/ordinary-campus-entry.js';
 /**
  * Controlled storage-boundary test, never a formal career fixture/export.
  * Run alone: node --experimental-test-module-mocks --test test/phase22-same-slot-controlled.test.mjs
@@ -11,6 +12,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as career from '../src/runtime/career.js';
 import * as terminal from '../src/runtime/post-graduation.js';
+import {CAMPUS_PREFERENCE_POLICY} from '../src/academics/campus-preferences.js';
 import {CAMPUS_ADMISSION_POLICY,campusSeats,campusProgrammes} from '../src/academics/campus-admissions.js';
 import {secondStageSubjectMerit} from '../src/academics/subject-admission-rules.js';
 import * as office from '../src/runtime/official-summer.js';
@@ -230,18 +232,23 @@ test('controlled single-slot lifecycle: restore certified results and seal exact
  // may be confirmed through the final pool even without a lawful AST match.
  candidates=[];
  const personId='named-campus-learner';
- unresolved=[{personId,reason:'no-eligible-subject-route',receiptId:'closed-registration'}];
+ const weakId='weak-ordinary-learner';
+ unresolved=[{personId,reason:'no-eligible-subject-route',receiptId:'closed-registration'},
+  {personId:weakId,reason:'no-eligible-subject-route',receiptId:'weak-closed-registration'}];
  const programme=campusProgrammes().find(p=>p.group===2&&p.tier===0&&p.capacityByRoute.final>0);
  const choice={programmeId:programme.id,review:73,interview:70};
  const gsat={published:true,subjects:{英文:5,數學A:6,自然:5}};
  const merit=secondStageSubjectMerit(programme,gsat,choice).merit;
  const finalApplicants=[{personId,intent:'university',group:8,secondaryGroup:2,gsat,preferences:[programme.id],applications:[choice],
   credential:'high-school-diploma',credentialReceiptId:'frozen-roster',
-  offers:[{id:'published-applied-option',programmeId:programme.id,status:'regular',route:'application',publishedAt:'2029-06-01',merit}]}];
- const campusPolicy=CAMPUS_ADMISSION_POLICY;
- authority=office.officialSummerAuthority(anchor,candidates,campusSeats('distribution'),{unresolved,campusPolicy,finalApplicants,seed});
+  offers:[{id:'published-applied-option',programmeId:programme.id,status:'regular',route:'application',publishedAt:'2029-06-01',merit}]},
+  {personId:weakId,intent:'university',group:8,secondaryGroup:8,credential:'high-school-diploma',credentialReceiptId:'frozen-roster',
+   gsat:{published:true,subjects:{英文:0,數學A:0,自然:0}},preferences:[],applications:[],offers:[],
+   gsatEvidence:{registrationOrder:31,publicationOrder:92,registeredOn:'2028-11-01',examOn:'2029-01-22',publishedOn:'2029-02-26'}}];
+ const campusPolicy=CAMPUS_ADMISSION_POLICY,campusPreferenceSeed='controlled-individual-preferences',ordinaryFinalPolicy=ORDINARY_FINAL_POLICY;
+ authority=office.officialSummerAuthority(anchor,candidates,campusSeats('distribution'),{unresolved,campusPolicy,finalApplicants,seed,campusPreferenceSeed,ordinaryFinalPolicy});
  policy=summerAdmissionsPolicy({frozenAcademic:{...anchor,seed,candidates},authority,vacancyRound:true,
-  finalRound:{unresolved,campusPolicy,applicants:finalApplicants},seasonComplete:s=>verifiedSummerSeasonComplete(s,candidates,unresolved)});
+  finalRound:{unresolved,campusPolicy,applicants:finalApplicants,campusPreferenceSeed,ordinaryFinalPolicy},seasonComplete:s=>verifiedSummerSeasonComplete(s,candidates,unresolved)});
  slots.delete(1);slots.delete(2);
  const named=await createStoredSession(db,1);
  await named.import(encodeSave(frozen),{expectedToken:null});
@@ -256,10 +263,26 @@ test('controlled single-slot lifecycle: restore certified results and seal exact
  await command(namedReload,'final-score-confirmation',lastToken);
  assert.equal((await command(namedReload,'final-score-confirmation',lastToken)).duplicate,true);
  assert.equal(namedReload.summerState().finalScore.dispositions[0].programmeId,programme.id);
- await command(namedReload,'seal');
- const enrolled=restoreSave(await namedReload.export());
+ const oldDisposition=structuredClone(namedReload.summerState().finalScore.dispositions);
+ assert.equal(namedReload.summerState().next.id,'ordinary-final-preferences');
+ await assert.rejects(command(namedReload,'seal'),/not available/);
+ await command(namedReload,'ordinary-final-preferences');
+ await command(namedReload,'ordinary-final-release');
+ assert.deepEqual(namedReload.summerState().ordinary.offers.map(x=>x.personId),[weakId]);
+ const ordinaryExport=await namedReload.export();
+ slots.delete(1);
+ const ordinary=await createStoredSession(db,1);
+ await ordinary.import(ordinaryExport,{expectedToken:null});
+ assert.equal(await ordinary.export(),ordinaryExport);
+ const beforeOrdinary=ordinary.snapshot().token;
+ await command(ordinary,'ordinary-final-confirmation',beforeOrdinary);
+ assert.equal((await command(ordinary,'ordinary-final-confirmation',beforeOrdinary)).duplicate,true);
+ assert.deepEqual(ordinary.summerState().finalScore.dispositions,oldDisposition);
+ assert.equal(ordinary.summerState().ordinary.confirmation[0].status,'confirmed');
+ await command(ordinary,'seal');
+ const enrolled=restoreSave(await ordinary.export());
  assert.equal(enrolled.postGraduation.stage,'sealed');
- assert.ok(enrolled.postGraduation.admissions.policy.endsWith(CAMPUS_ADMISSION_POLICY));
+ assert.ok(enrolled.postGraduation.admissions.policy.endsWith(CAMPUS_ADMISSION_POLICY+':'+CAMPUS_PREFERENCE_POLICY+':'+ORDINARY_FINAL_POLICY));
  assert.deepEqual(enrolled.postGraduation.anchor,anchor);
  assert.deepEqual(enrolled.world,world);
 

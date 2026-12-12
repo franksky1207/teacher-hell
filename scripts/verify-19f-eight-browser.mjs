@@ -147,15 +147,17 @@ try{
   const silent=async()=>{assert.deepEqual(await js('window.qaWrites'),[]);assert.deepEqual(await js('window.qaAlerts'),[]);};
   const act=async s=>click('[data-action='+JSON.stringify(s)+']');
   const storyAct=async s=>click('[data-story-action='+JSON.stringify(s)+']');
-  const lastPage=async selector=>{
+  const lastPage=async (selector,onPage)=>{
    let turns=0;const next='[data-story-action="next"]';
    const stamp='(document.querySelector(".story-page-number")?.textContent??"")+"|"+(document.querySelector(".story-reader")?.innerText??"")';
+   await onPage?.();
    while(await js('!!'+query(next)+'&&!'+query(next)+'.disabled')){
     assert.ok(++turns<100,'AVG next loop '+selector);
     const before=await js(stamp);
     await until('!document.querySelector(".operation-status")');
     await js(query(next)+'.click()');
     await until('('+stamp+')!=='+JSON.stringify(before));
+    await onPage?.();
    }
    return turns+1;
   };
@@ -165,6 +167,8 @@ try{
   // The legacy ?dev=1 / dev-center game shortcut was retired. The formal
   // T/G/P AVG player now lives in the existing standalone studio.
   await t.navigate('/studio/');
+  // The tab buttons are static HTML; wait for the module to mount.
+  await t.until('!!document.querySelector(".studio-art .art-preview")');
   await t.click('[data-studio-tab="avg"]');
   await t.until('!!document.querySelector(".avg-settings-body")');
  }
@@ -182,41 +186,36 @@ try{
    await pick(avg,id);
    await avg.until('document.querySelector(".ui2-preview-caption")?.textContent.includes('+JSON.stringify(id)+')');
    await avg.layout('.story-reader');
-   const core=loaded.get(id),choices=await avg.lastPage('.avg-story-preview');
+   const core=loaded.get(id),rankExcerpts=[];
+   // Verify the displayed opening in its original pass; the studio drawer
+   // does not rebuild its controls as the performance changes branches.
+   const captureRank=id==='G0904'?async()=>rankExcerpts.push(await avg.js('document.querySelector(".story-reader").innerText')):undefined;
+   const openingPages=await avg.lastPage('.avg-story-preview',captureRank);
+   if(captureRank)rankExcerpts.push(await avg.js('document.querySelector(".story-choice-grid").innerText'));
    assert.deepEqual(await avg.js('[...document.querySelectorAll("[data-story-action=select]")].map(b=>b.dataset.optionId)'),['A','B','C','D']);
-   let rankExcerpts=[];
-   if(id==='G0904')rankExcerpts.push(await avg.js('document.querySelector(".avg-story-preview").innerText'));
-   await avg.click('[data-option-id="A"]');await avg.storyAct('confirm');await avg.until('!!document.querySelector("[data-avg-result]")');
+   for(const option of ['B','C','D','A']){
+    const selector='[data-option-id="'+option+'"]';
+    const text=await avg.js(avg.query(selector)+'.textContent');
+    await avg.click(selector);
+    assert.equal(await avg.js('document.querySelector(".story-inline-selected strong")?.textContent'),text);
+    if(option!=='A')await avg.storyAct('cancel');
+   }
+   await avg.storyAct('confirm');await avg.until('!!document.querySelector("[data-avg-result]")');
    assert.deepEqual(await avg.js('[...document.querySelector("[data-avg-result]").options].map(o=>o.value)'),core.results.map(r=>r.id));
    let outcomePages=0;
    for(const result of core.results){
+    await avg.js('window.qaPriorReader=document.querySelector(".story-reader")');
     await avg.field('[data-avg-result]',result.id,'change');
-    await avg.until('document.querySelector("[data-avg-result]")?.value==='+JSON.stringify(result.id));
-    if(id==='G0904')rankExcerpts.push(await avg.js('document.querySelector(".avg-story-preview").innerText'));
-    if(id==='G0904'){
-     const next='[data-story-action="next"]';let pages=1;
-     while(await avg.js('!!'+avg.query(next)+'&&!'+avg.query(next)+'.disabled')){
-      assert.ok(++pages<100);
-      await avg.storyAct('next');
-      rankExcerpts.push(await avg.js('document.querySelector(".story-reader").innerText'));
-     }
-     outcomePages+=pages;
-    }
+    await avg.until('document.querySelector("[data-avg-result]")?.value==='+JSON.stringify(result.id)+'&&!!document.querySelector(".story-reader")&&document.querySelector(".story-reader")!==window.qaPriorReader');
+    assert.ok(await avg.js('document.querySelector(".story-reader").innerText.trim().length>0'),id+' '+result.id+' rendered result');
+    if(captureRank)outcomePages+=await avg.lastPage('G0904 '+result.id,captureRank);
    }
-   if(id==='G0904'){
-    // The exact ranking line is in the opening; capture every opening page in a second presentation.
-    await avg.act('avg-settings');await avg.act('avg-back-opening');
-    const previous='[data-story-action="previous"]';let attempts=0;
-    rankExcerpts.push(await avg.js('document.querySelector(".story-reader").innerText'));
-    while(await avg.js('!!'+avg.query(previous)+'&&!'+avg.query(previous)+'.disabled')){
-     assert.ok(++attempts<100);await avg.storyAct('previous');
-     rankExcerpts.push(await avg.js('document.querySelector(".story-reader").innerText'));
-    }
+   if(captureRank){
     const text=rankExcerpts.join('\n');
     assert.doesNotMatch(text,rankOld);assert.match(text,rankNew);assert.match(text,/五圈/);
    }
    await avg.silent();
-   reports.push({id,entry:'/studio/',viewport:label,openingPages:choices,resultIds:core.results.map(r=>r.id),allResultPagesForG0904:id==='G0904'?outcomePages:undefined,readOnly:true,pass:true});
+   reports.push({id,entry:'/studio/',viewport:label,openingPages,resultIds:core.results.map(r=>r.id),allResultPagesForG0904:id==='G0904'?outcomePages:undefined,readOnly:true,pass:true});
    console.error('PASS '+id+' /studio/ '+label);
    await avg.close();
   }

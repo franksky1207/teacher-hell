@@ -57,7 +57,7 @@ export function storeEndingBookmark(storage,id,page){
  catch{/* Reading never requires access to local storage. */}
 }
 
-const routeLabels={stars:'繁星推薦',stars8:'繁星推薦第八學群',application:'一般申請',technical:'四技申請',special:'特殊選才'};
+const routeLabels={stars:'繁星推薦',stars8:'繁星推薦第八學群',application:'一般申請',technical:'四技申請',special:'特殊選才',vacancy:'缺額補錄'};
 /** This UI joins already-validated June and summer results; never allocates
  * or confirms a seat. A listed student may not be in the graduating class. */
 export function endingDestinationRows(sequence,completion,summer){
@@ -70,7 +70,7 @@ export function endingDestinationRows(sequence,completion,summer){
   if(prior?.flow==='employment'||result?.status==='employment')return {...row,status:'employment'};
   if(prior?.flow==='education'&&prior.placement?.source==='confirmed-offer'&&prior.placement?.programmeId)
    return {...row,status:'confirmed',programmeId:prior.placement.programmeId,programmeBinding:prior.placement.programmeBinding,route:prior.placement.route};
-  if(result?.status==='confirmed')return {...row,...result,route:'distribution'};
+  if(result?.status==='confirmed')return {...row,...result,route:result.route??'distribution'};
   if(result?.status==='published')return {...row,...result};
   return row;
  });

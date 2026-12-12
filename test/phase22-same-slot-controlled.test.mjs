@@ -2,7 +2,7 @@
  * Controlled storage-boundary test, never a formal career fixture/export.
  * Run alone: node --experimental-test-module-mocks --test test/phase22-same-slot-controlled.test.mjs
  *
- * Substitute ONLY the two institutional proof readers for a controlled June
+ * Substitute ONLY three institutional proof readers for a controlled June
  * anchor and summer applicant. The real game world is kept on day one, and
  * the real session, v3 save validator, summer reducer, authority, scoring,
  * allocation and operation IDs run below. All bytes stay in memory.
@@ -12,7 +12,7 @@ import assert from 'node:assert/strict';
 import * as career from '../src/runtime/career.js';
 import * as terminal from '../src/runtime/post-graduation.js';
 import * as office from '../src/runtime/official-summer.js';
-import {summerAdmissionsPolicy} from '../src/runtime/summer-admissions.js';
+import {summerAdmissionsPolicy,confirmedSummerStudents} from '../src/runtime/summer-admissions.js';
 import {DISTRIBUTION_PROGRAMMES} from '../src/academics/distribution-programmes.generated.js';
 import {fictionalProgrammeBindings} from '../src/academics/fictional-programmes.js';
 import {createIntegratedDirectOpening} from '../src/runtime/opening.js';
@@ -40,9 +40,9 @@ test('controlled single-slot lifecycle: restore certified results and seal exact
   academic:{subjects:Object.fromEntries(['歷史','地理','公民'].map(n=>[n,{mastery:100,state:100,participation:100,attendance:100}]))}};
  const inventory=Object.fromEntries(Object.keys(DISTRIBUTION_PROGRAMMES)
   .filter(id=>DISTRIBUTION_PROGRAMMES[id].route==='general-distribution').map(id=>[id,id==='group1-tier0'?1:0]));
- const candidates=[candidate],authority=office.officialSummerAuthority(anchor,candidates,inventory);
+ let candidates=[candidate],authority=office.officialSummerAuthority(anchor,candidates,inventory);
  let unresolved=[];
- const policy=summerAdmissionsPolicy({frozenAcademic:{...anchor,seed,candidates},authority,
+ let policy=summerAdmissionsPolicy({frozenAcademic:{...anchor,seed,candidates},authority,
   seasonComplete:s=>unresolved.length===0&&s.confirmation.length===1&&s.confirmation[0].status==='confirmed'});
  t.mock.module(new URL('../src/runtime/career.js',import.meta.url),{exports:{...career,
   careerResult:w=>marked(w)?{id:anchor.completionId}:career.careerResult(w)},cache:true});
@@ -124,4 +124,37 @@ test('controlled single-slot lifecycle: restore certified results and seal exact
  assert.deepEqual(third.snapshot().payload.postGraduation.anchor,anchor);
  assert.equal(third.snapshot().payload.postGraduation.admissions.receipts.filter(r=>r.request.kind==='seal').length,1);
  assert.equal(await session.export(),mid,'Restoring an exported backup does not alter original slot');
+ // The last controlled case changes only the June cohort proof and an
+ // existing offer's disposition, not the world or transaction code.
+ candidates=[candidate,{...candidate,personId:'controlled-student-two',registration:{...candidate.registration,receiptId:'controlled-June-two'}}];
+ const vacancyOffice=office.officialSummerAuthority(anchor,candidates,inventory);
+ authority=(id,s)=>{
+  const proof=vacancyOffice(id,s);
+  if(id==='distribution-confirmation')proof.rows[0].status='declined';
+  return proof;
+ };
+ policy=summerAdmissionsPolicy({frozenAcademic:{...anchor,seed,candidates},authority,vacancyRound:true,
+  seasonComplete:s=>confirmedSummerStudents(s).size===candidates.length});
+ slots.delete(1);slots.delete(2);
+ const fourth=await createStoredSession(db,1);
+ await fourth.import(encodeSave(frozen),{expectedToken:null});
+ for(const id of ['ast-sitting-1','ast-sitting-2','ast-score-release','distribution-preferences-close','distribution-result-release',
+  'distribution-confirmation','vacancy-preferences-close','vacancy-result-release'])await command(fourth,id);
+ assert.equal(fourth.summerState().vacancy.outcomes.filter(o=>o.status==='offered').length,1);
+ const vacancySave=await fourth.export();
+ const fifth=await createStoredSession(db,2);
+ await fifth.import(vacancySave,{expectedToken:null});
+ assert.equal(await fifth.export(),vacancySave);
+ assert.equal(fifth.summerState().next.id,'vacancy-confirmation');
+ const beforeConfirm=fifth.snapshot().token,writesBeforeConfirm=writes.get(2);
+ await command(fifth,'vacancy-confirmation',beforeConfirm);
+ assert.equal((await command(fifth,'vacancy-confirmation',beforeConfirm)).duplicate,true);
+ assert.equal(writes.get(2),writesBeforeConfirm+1);
+ assert.equal(fifth.summerState().vacancy.confirmation[0].status,'confirmed');
+ assert.equal(fifth.summerState().vacancy.closed,true);
+ assert.equal(fifth.summerState().next,null);
+ await assert.rejects(command(fifth,'seal'),/not available/);
+ assert.deepEqual(fifth.snapshot().payload.world,world);
+ assert.deepEqual(fifth.snapshot().payload.postGraduation.anchor,anchor);
+
 });

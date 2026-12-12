@@ -1,20 +1,20 @@
 /** Formal institutional owner for the isolated v3 summer lane. No marks,
  * preferences, seats, or dates are taken from the browser or the save lane. */
 import {createId} from '../contracts/foundation.js';
-import {POST_GRADUATION_MILESTONES,AUGUST_RESULT_DAY} from '../calendar/post-graduation.js';
+import {POST_GRADUATION_MILESTONES,AUGUST_RESULT_DAY,VACANCY_MILESTONES} from '../calendar/post-graduation.js';
 import {PROGRAMMES} from '../academics/admissions.js';
 import {DISTRIBUTION_PROGRAMMES} from '../academics/distribution-programmes.generated.js';
 import {chooseAugustPreferences} from '../academics/summer-student-choice.js';
 import {academicState} from './academics.js';
 import {summerIntakeOfValidatedWorld} from './summer-intake.js';
-import {summerAdmissionsPolicy} from './summer-admissions.js';
+import {summerAdmissionsPolicy,recordedVacancySeats,vacancyParticipants,confirmedSummerStudents} from './summer-admissions.js';
 const ids=Object.keys(DISTRIBUTION_PROGRAMMES).filter(id=>DISTRIBUTION_PROGRAMMES[id].route==='general-distribution');
 const hash=s=>[...s].reduce((n,c)=>Math.imul(n^c.charCodeAt(0),16777619)>>>0,2166136261);
 
 export function officialSummerAuthority(anchor,candidates,seats){
  const reference=(node,...parts)=>createId('history',[anchor.careerId,anchor.completionId,'summer-institution-v1',node,...parts]);
  return (nodeId,state)=>{
-  const node=POST_GRADUATION_MILESTONES.find(n=>n.id===nodeId);
+  const node=POST_GRADUATION_MILESTONES.find(n=>n.id===nodeId)??VACANCY_MILESTONES.find(n=>n.id===nodeId);
   if(!node&&nodeId!=='distribution-confirmation')return undefined;
   if(!node&&!state.outcomes)return undefined;
   const date=node?.date??AUGUST_RESULT_DAY;
@@ -31,6 +31,23 @@ export function officialSummerAuthority(anchor,candidates,seats){
     date,status:choices.length?'submitted':'no-eligible-programme',choices};
   })};
   if(node?.kind==='allocation')return {...common,availableSeats:seats};
+  if(nodeId==='vacancy-preferences-close'){
+   const availableSeats=recordedVacancySeats(state);
+   if(!availableSeats)return undefined;
+   const participants=new Set(vacancyParticipants(state));
+   return {...common,availableSeats,distributionRef:state.allocationRef,confirmationRef:state.confirmationRef,
+    rows:candidates.filter(p=>participants.has(p.personId)).map(p=>{
+     const previous=state.confirmation.find(row=>row.personId===p.personId&&row.status==='declined');
+     const choices=chooseAugustPreferences(p,state.publication[p.personId]).filter(id=>availableSeats[id]>0&&id!==previous?.programmeId);
+     return {id:reference(nodeId,p.personId),personId:p.personId,submittedBy:p.personId,registrationReceiptId:p.registration.receiptId,
+      date,status:choices.length?'submitted':'no-eligible-vacancy',choices};
+    })};
+  }
+  if(nodeId==='vacancy-result-release')return state.vacancy?{...common,availableSeats:state.vacancy.seats}:undefined;
+  if(nodeId==='vacancy-confirmation')return state.vacancy?.outcomes?{...common,rows:state.vacancy.outcomes.filter(o=>o.status==='offered').map(o=>({
+   id:reference(nodeId,o.personId),personId:o.personId,submittedBy:o.personId,date,status:'confirmed',programmeId:o.programmeId,
+   preferenceReceiptId:o.preferenceReceiptId,allocationReceiptId:state.vacancy.allocationRef,
+  }))}:undefined;
   if(!node)return {...common,rows:state.outcomes.filter(o=>o.status==='offered').map(o=>({
    id:reference(nodeId,o.personId),personId:o.personId,submittedBy:o.personId,date,status:'confirmed',programmeId:o.programmeId,
    preferenceReceiptId:o.preferenceReceiptId,allocationReceiptId:state.allocationRef,
@@ -44,7 +61,7 @@ export function officialSummerOfValidatedWorld(world,anchor){
  const seats=Object.fromEntries(ids.map(id=>[id,Math.max(0,PROGRAMMES.find(p=>p.id===id).capacity-
   profiles.filter(p=>p.confirmed?.programmeId===id).length)]));
  const authority=officialSummerAuthority(anchor,intake.candidates,seats);
- const policy=summerAdmissionsPolicy({frozenAcademic:{...anchor,seed:hash(JSON.stringify([anchor.careerId,anchor.completionId])),candidates:intake.candidates},authority,
-  seasonComplete:s=>intake.unresolved.length===0&&s.confirmation.length===intake.candidates.length&&s.confirmation.every(x=>x.status==='confirmed')});
+ const policy=summerAdmissionsPolicy({frozenAcademic:{...anchor,seed:hash(JSON.stringify([anchor.careerId,anchor.completionId])),candidates:intake.candidates},authority,vacancyRound:true,
+  seasonComplete:s=>intake.unresolved.length===0&&confirmedSummerStudents(s).size===intake.candidates.length});
  return {policy,authority,...intake};
 }

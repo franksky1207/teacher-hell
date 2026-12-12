@@ -14,3 +14,11 @@ export const POST_GRADUATION_MILESTONES=freezeData([
 export const AUGUST_RESULT_DAY=POST_GRADUATION_MILESTONES.at(-1).date;
 export const inAugustPreferenceWindow=date=>typeof date==='string'&&/^2029-08-0[1-5]$/.test(date)&&
  date>=AUGUST_PREFERENCE_WINDOW.start&&date<=AUGUST_PREFERENCE_WINDOW.end;
+
+export const VACANCY_PREFERENCE_WINDOW=freezeData({start:'2029-08-16',end:'2029-08-18'});
+export const VACANCY_MILESTONES=freezeData([
+ {id:'vacancy-preferences-close',kind:'backup',date:VACANCY_PREFERENCE_WINDOW.end,window:VACANCY_PREFERENCE_WINDOW},
+ {id:'vacancy-result-release',kind:'backup',date:'2029-08-20'},
+ {id:'vacancy-confirmation',kind:'backup',date:'2029-08-22'},
+]);
+export const inVacancyPreferenceWindow=date=>typeof date==='string'&&/^2029-08-1[6-8]$/.test(date);

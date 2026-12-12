@@ -3,9 +3,10 @@ import {fictionalProgrammeCompatible} from '../academics/fictional-programmes.js
 /** 22-D replayable reducers for the approved game dates. The owner supplies
  * verified institutional records. A caller-supplied submission or mark is not
  * authority; the public game must not instantiate this with fabricated data. */
-import {POST_GRADUATION_CALENDAR,POST_GRADUATION_MILESTONES,AUGUST_RESULT_DAY,inAugustPreferenceWindow} from '../calendar/post-graduation.js';
+import {POST_GRADUATION_CALENDAR,POST_GRADUATION_MILESTONES,AUGUST_RESULT_DAY,inAugustPreferenceWindow,VACANCY_MILESTONES,inVacancyPreferenceWindow} from '../calendar/post-graduation.js';
 import {AST_SUBJECTS,scoreAstSitting} from '../academics/ast-score.js';
 import {DISTRIBUTION_PROGRAMMES} from '../academics/distribution-programmes.generated.js';
+import {distributionCandidateScore} from '../academics/distribution-score.js';
 import {selectAugustDistribution} from '../academics/distribution-allocation.js';
 import {createRandom} from '../numeric/random.js';
 import {canonicalData} from '../changes/settlement.js';
@@ -39,7 +40,7 @@ function uniqueReceipt(receipts,id){
 /** Provider inputs have to come from verified school/test-centre/distribution
  * records for this career. The provider is captured by code and not serialized.
  * The admission receipt stores its references and the resulting marks/results. */
-export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=()=>false}){
+export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=()=>false,vacancyRound=false}){
  const snapshot=copy(frozenAcademic);
  need(nonempty(snapshot?.careerId)&&nonempty(snapshot.completionId)&&validSeed(snapshot.seed)&&typeof authority==='function','verified frozen academic inputs required');
  const candidates=keyedRows(snapshot.candidates,'personId');
@@ -112,25 +113,29 @@ export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=
    need(row.status==='submitted'&&row.submittedBy===id&&inAugustPreferenceWindow(row.date)&&Array.isArray(row.choices)&&
     row.choices.length>0&&new Set(row.choices).size===row.choices.length&&row.choices.every(c=>Object.hasOwn(DISTRIBUTION_PROGRAMMES,c)&&
      DISTRIBUTION_PROGRAMMES[c].route==='general-distribution'),'late, ineligible or fabricated preference');
-   const catalogue=candidates.get(id).schoolCatalogue;
-   const programmeBindings=catalogue?Object.fromEntries(row.choices.map(modelId=>{
-    const binding=catalogue[modelId];
-    need(binding&&fictionalProgrammeCompatible(modelId,binding.universityId,binding.departmentId),'incompatible school in issued preference catalogue');
-    return [modelId,binding];
-   })):null;
-   submissions.push({personId:id,preferenceReceiptId:row.id,preferences:[...row.choices],...(programmeBindings?{programmeBindings}:{})});
+   submissions.push(submittedPreference(id,row));
   }
   state.dispositions=dispositions.sort((a,b)=>compare(a.personId,b.personId));
   state.preferences=submissions.sort((a,b)=>compare(a.personId,b.personId));
   return {evidenceId:proof.id,submissions:state.preferences,dispositions:state.dispositions};
  }
+ function submittedPreference(id,row){
+  const catalogue=candidates.get(id).schoolCatalogue;
+  const programmeBindings=catalogue?Object.fromEntries(row.choices.map(modelId=>{
+   const binding=catalogue[modelId];
+   need(binding&&fictionalProgrammeCompatible(modelId,binding.universityId,binding.departmentId),'incompatible school in issued preference catalogue');
+   return [modelId,binding];
+  })):null;
+  return {personId:id,preferenceReceiptId:row.id,preferences:[...row.choices],...(programmeBindings?{programmeBindings}:{})};
+ }
+ function scoredSubmission(state,row){
+  const p=candidates.get(row.personId);
+  return {...row,eligible:true,registered:true,confirmed:false,graduationFlow:p.graduationFlow,gsat:p.gsat,
+   ast:state.publication[row.personId],listening:p.listening};
+ }
  function releaseResults(state,node,proof){
   need(state.preferences&&state.publication,'verified preferences and published AST marks required');
-  const rows=state.preferences.map(row=>{
-   const p=candidates.get(row.personId);
-   return {...row,eligible:true,registered:true,confirmed:false,graduationFlow:p.graduationFlow,gsat:p.gsat,
-    ast:state.publication[row.personId],listening:p.listening};
-  });
+  const rows=state.preferences.map(row=>scoredSubmission(state,row));
   need(proof.availableSeats&&Object.keys(proof.availableSeats).length===distributionIds.length&&distributionIds.every(id=>Object.hasOwn(proof.availableSeats,id)),'complete official seat inventory required');
   const placement=selectAugustDistribution({seed:snapshot.seed,availableSeats:proof.availableSeats,submissions:rows});
   const admitted=new Map(placement.map(x=>[x.personId,x]));
@@ -139,7 +144,7 @@ export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=
    const programmeBinding=match&&state.preferences.find(r=>r.personId===personId)?.programmeBindings?.[match.programmeId];
    return match?{...match,...(programmeBinding?{programmeBinding}:{}),status:'offered',publishedAt:node.date}:{personId,status:rows.some(r=>r.personId===personId)?'not-placed':state.dispositions.find(r=>r.personId===personId)?.status??'not-submitted',publishedAt:node.date};
   });
-  state.allocationRef=proof.id;
+  state.allocationRef=proof.id;state.distributionSeats=proof.availableSeats;
   return {evidenceId:proof.id,seats:proof.availableSeats,outcomes:state.outcomes};
  }
  function confirmResults(state,node,proof){
@@ -156,13 +161,79 @@ export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=
    uniqueReceipt(state.evidenceIds,row.id);
    confirmed.push({personId:p.personId,programmeId:p.programmeId,...(p.programmeBinding?{programmeBinding:p.programmeBinding}:{}),status:row.status,date:row.date,evidenceId:row.id});
   }
-  state.confirmation=confirmed;state.confirmationDate=node.date;
+  state.confirmation=confirmed;state.confirmationDate=node.date;state.confirmationRef=proof.id;
   return {evidenceId:proof.id,confirmation:confirmed};
+ }
+ function submitVacancies(state,node,proof){
+  const seats=recordedVacancySeats(state);
+  need(seats&&proof.distributionRef===state.allocationRef&&proof.confirmationRef===state.confirmationRef&&
+   same(proof.availableSeats,seats),'vacancies must reconcile to the published inventory and confirmation record');
+  const eligible=vacancyParticipants(state);
+  const rows=keyedRows(proof.rows,'personId');
+  need(rows.size===eligible.length,'missing student vacancy disposition');
+  const submissions=[],dispositions=[];
+  for(const id of eligible){
+   const row=rows.get(id),p=candidates.get(id);
+   need(row?.registrationReceiptId===p.registration.receiptId&&row.submittedBy===id&&
+    inVacancyPreferenceWindow(row.date)&&Array.isArray(row.choices)&&new Set(row.choices).size===row.choices.length,
+    'invalid student vacancy submission');
+   const exams=scoredSubmission(state,{personId:id});
+   need(row.choices.every(modelId=>Object.hasOwn(seats,modelId)&&seats[modelId]>0&&distributionCandidateScore(modelId,exams)),
+    'vacancy choice has no recorded seat or the original eligibility is not met');
+   need(row.status===(row.choices.length?'submitted':'no-eligible-vacancy'),'invalid student vacancy status');
+   uniqueReceipt(state.evidenceIds,row.id);
+   dispositions.push({personId:id,evidenceId:row.id,reportedAt:row.date,status:row.status});
+   if(row.choices.length)submissions.push(submittedPreference(id,row));
+  }
+  state.vacancy={seats,submissions,dispositions};
+  return {evidenceId:proof.id,distributionRef:proof.distributionRef,confirmationRef:proof.confirmationRef,seats,submissions,dispositions};
+ }
+ function releaseVacancies(state,node,proof){
+  const round=state.vacancy;
+  need(round&&!round.outcomes&&same(proof.availableSeats,round.seats),'vacancy inventory must match the recorded window');
+  const rows=round.submissions.map(row=>scoredSubmission(state,row));
+  const admitted=new Map(selectAugustDistribution({seed:snapshot.seed,availableSeats:round.seats,submissions:rows}).map(x=>[x.personId,x]));
+  round.outcomes=round.dispositions.map(row=>{
+   const match=admitted.get(row.personId),binding=match&&round.submissions.find(r=>r.personId===row.personId)?.programmeBindings?.[match.programmeId];
+   return match?{...match,...(binding?{programmeBinding:binding}:{}),status:'offered',publishedAt:node.date}:
+    {personId:row.personId,status:row.status==='submitted'?'not-placed':row.status,publishedAt:node.date};
+  });
+  round.allocationRef=proof.id;
+  return {evidenceId:proof.id,seats:round.seats,outcomes:round.outcomes};
+ }
+ function confirmVacancies(state,node,proof){
+  const round=state.vacancy;
+  need(round?.outcomes&&!round.confirmation,'published vacancy offers are required');
+  const offered=round.outcomes.filter(row=>row.status==='offered');
+  const byId=keyedRows(proof.rows,'personId');
+  need(byId.size===offered.length,'every vacancy offer needs its own disposition');
+  const alreadyConfirmed=new Set(state.confirmation.filter(row=>row.status==='confirmed').map(row=>row.personId));
+  round.confirmation=offered.map(p=>{
+   const row=byId.get(p.personId);
+   need(!alreadyConfirmed.has(p.personId)&&row?.submittedBy===p.personId&&['confirmed','declined'].includes(row.status)&&
+    row.programmeId===p.programmeId&&row.preferenceReceiptId===p.preferenceReceiptId&&row.allocationReceiptId===round.allocationRef&&
+    row.date===node.date,'vacancy confirmation must match the published offer and student');
+   uniqueReceipt(state.evidenceIds,row.id);
+   return {personId:p.personId,programmeId:p.programmeId,...(p.programmeBinding?{programmeBinding:p.programmeBinding}:{}),
+    status:row.status,date:row.date,evidenceId:row.id};
+  });
+  round.confirmationDate=node.date;
+  return {evidenceId:proof.id,confirmation:round.confirmation,closed:true};
+ }
+ function applyVacancy(state,node,proof){
+  const handlers=[submitVacancies,releaseVacancies,confirmVacancies];
+  return handlers[VACANCY_MILESTONES.findIndex(row=>row.id===node.id)](state,node,proof);
  }
  function validAugustConfirmation(date){return typeof date==='string'&&/^2029-08-(1[3-9]|2[0-9]|3[01])$/.test(date)&&date>=AUGUST_RESULT_DAY;}
  function sealReady(s){return !!s.confirmation&&seasonComplete(s)===true;}
  function next(s){
-  if(s.index===POST_GRADUATION_MILESTONES.length+1&&sealReady(s))return {id:'seal',kind:'seal',date:s.confirmationDate};
+  const regularEnd=POST_GRADUATION_MILESTONES.length+1;
+  if(s.index>=regularEnd){
+   if(sealReady(s))return {id:'seal',kind:'seal',date:s.vacancy?.confirmationDate??s.confirmationDate};
+   if(vacancyRound&&s.confirmationDate<VACANCY_MILESTONES[0].window.start&&vacancyParticipants(s).length)
+    return VACANCY_MILESTONES[s.index-regularEnd];
+   return undefined;
+  }
   const fixed=POST_GRADUATION_MILESTONES[s.index];
   if(fixed)return fixed;
   if(s.index!==POST_GRADUATION_MILESTONES.length)return undefined;
@@ -183,7 +254,7 @@ export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=
    need(data&&Object.keys(data).length===1&&nonempty(data.evidenceId)&&same(node,next(state)),'only the next official evidence reference may be submitted');
    const proof=currentEvidence(node,data.evidenceId,state);
    uniqueReceipt(state.evidenceIds,proof.id);
-   const handlers={exam:doExam,publication:publishExam,preference:closePreferences,allocation:releaseResults,confirmation:confirmResults};
+   const handlers={exam:doExam,publication:publishExam,preference:closePreferences,allocation:releaseResults,confirmation:confirmResults,backup:applyVacancy};
    const result=handlers[node.kind](state,node,proof);state.index++;
    return {state,result};
   },
@@ -193,8 +264,27 @@ export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=
  };
 }
 
+// Do not infer a released seat from a missing disposition. This projection
+// is available only after every original offer has a trusted confirmation.
+export function recordedVacancySeats(state){
+ if(!state.distributionSeats||!state.confirmation||!state.confirmationRef)return null;
+ const seats={...state.distributionSeats};
+ for(const row of state.confirmation)if(row.status==='confirmed')seats[row.programmeId]--;
+ return seats;
+}
+export function vacancyParticipants(state){
+ const confirmed=new Set(state.confirmation?.filter(row=>row.status==='confirmed').map(row=>row.personId));
+ return (state.outcomes??[]).map(row=>row.personId).filter(id=>!confirmed.has(id));
+}
+export function confirmedSummerStudents(state){
+ return new Set([...(state.confirmation??[]),...(state.vacancy?.confirmation??[])]
+  .filter(row=>row.status==='confirmed').map(row=>row.personId));
+}
+
 /** Only announced school records, never sealed marks or private inputs. */
 export const publicSummerAdmissionView=state=>copy({
  publication:state.publication??null,outcomes:state.outcomes??null,confirmation:state.confirmation??null,
+ ...(state.vacancy?{vacancy:{preferences:state.vacancy.submissions.map(row=>({personId:row.personId,preferences:row.preferences,programmeBindings:row.programmeBindings})),
+  outcomes:state.vacancy.outcomes??null,confirmation:state.vacancy.confirmation??null,closed:!!state.vacancy.confirmation}}:{}),
  ...(state.preferences?.some(row=>row.programmeBindings)?{preferences:state.preferences.map(row=>({personId:row.personId,preferences:row.preferences,programmeBindings:row.programmeBindings}))}:{}),
 });

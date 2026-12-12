@@ -32,7 +32,7 @@ with sync_playwright() as pw:
             return page.locator('.story-page-number').text_content()
         if phase in {'new','final'}:
             page.goto(base+'/studio/')
-            expect(page.get_by_role('tab')).to_have_count(4)
+            expect(page.locator(".studio-tabs [role=tab]")).to_have_count(5)
             expect(page.locator('[data-full-sheet-expression=calm]')).to_be_enabled()
             click('[data-full-sheet-expression=happy]')
             click('[data-full-sheet-next=outfit]')

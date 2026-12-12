@@ -12,3 +12,23 @@ input { flex:1; min-width:30px; accent-color:#efc886; cursor:pointer }
   button { padding:8px 5px }
   fieldset { gap:3px }
 }
+main { display:grid; height:100dvh; grid-template-rows:auto minmax(0,1fr) auto }
+section { height:auto; position:relative; grid-template:100%/100%; overflow:hidden }
+header { gap:8px; height:auto; padding:9px 0; flex-wrap:wrap }
+strong { margin-right:auto }
+small { color:#efc886; font-weight:400; margin-left:10px }
+select,#status { font:inherit; color:#fff7df; background:#193735; border:1px solid #648381; border-radius:6px; padding:8px; min-width:0 }
+#status { position:absolute; padding:12px 20px }
+#sound { color:#efc886; background:#193735 }
+#variant:disabled { opacity:1 }
+@media(max-width:850px) {
+ strong { display:none }
+ select { flex:1; padding:7px 1px }
+ #scene { flex:1.5 }
+ header, fieldset { font-size:13px; gap:4px }
+ output { font-size:11px }
+}
+@media(max-width:380px) {
+ output { display:none }
+ header, fieldset { font-size:12px }
+}

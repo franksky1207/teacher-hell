@@ -1,23 +1,28 @@
-# 第一次進教室｜獨立 2D 原型 01
+# 三年光景｜九種重要時刻的獨立展示
 
-下載 main 並解壓，保留目錄結構。在儲存庫根目錄執行
-`python -m http.server 8000 --bind 127.0.0.1`，開啟
-http://127.0.0.1:8000/prototypes/first-classroom-animation/ 。
-允許本機檔案的瀏覽器也可嘗試直接開啟 index.html。
+[開啟展示](https://franksky1207.github.io/teacher-hell/animation-preview/first-classroom/)。
+本機從儲存庫根目錄啟動 `python -m http.server 8000 --bind 127.0.0.1`，
+開啟 http://127.0.0.1:8000/prototypes/first-classroom-animation/ 。
+人物校正資料需要 HTTP。瀏覽器若限制有聲播放，請點「開啟音樂」。需要 Ogg Vorbis 支援。
 
-若要精簡下載，可在空目錄使用 Git（支援部分複製及 sparse-checkout）只取展示所需檔案。
+第一個選單選類型，第二個選年級、場合、學期或示範等第。橫直切換保留時間，
+拖曳暫停，略過停在結尾。系統減少動態時預設暫停，播放改為分鏡定格。
+第一支沿用 7.5 秒原型。原本的單支離線分支未變更。
 
-```sh
-git clone --depth 1 --branch main --filter=blob:none --no-checkout https://github.com/franksky1207/teacher-hell.git
-cd teacher-hell
-git sparse-checkout set --no-cone '/prototypes/first-classroom-animation/' '/web/assets/backgrounds/*/school-classroom-day.webp' '/web/assets/characters/students/student-001/*uniform-summer.png' '/web/assets/characters/students/student-015/*uniform-summer.png' '/web/assets/characters/students/student-021/*uniform-summer.png' '/web/assets/characters/students/student-030/*uniform-summer.png'
-git checkout main
-```
+| 類型 | 選項 | 秒 | 曲名 | 學生（男／女，省略前導零） |
+|---|---:|---:|---|---|
+| 第一次進教室 | 1 | 7.5 | school | 15、1／30、21 |
+| 運動會與校慶 | 3 | 7 | playful | 2–4／22–24 |
+| 班呼與校歌、英文歌曲 | 2 | 6 | conflict | 5–6／25–26 |
+| 校外教學 | 3 | 7 | absurd | 7–9／27–29 |
+| 高二畢業旅行 | 1 | 15 | playful | 10–12／31–33 |
+| 學期結束 | 6 | 5.5 | home | 13、14、16／34–36 |
+| 學測成績公布 | 1 | 6.5 | serious | 17／37 |
+| 畢業典禮 | 1 | 13 | touching | 18、19／38、39，回憶 15／30 |
+| 三年總評 | 6 | 7.5 | school | 20／40 |
 
-自動播放 7.5 秒，無聲。橫直切換保留秒數，拖曳可暫停逐段檢視或跳到結尾，重播從頭開始。
-2026 暑輔日間教室採 desktop、mobile 各自的 WebP。開場推向黑板，2.22 秒起依序出現
-015、001、030、021。前三位從平靜轉為開心，021 保持平靜。下方預留對話空間。
-
-身高與上排格位取自 web/student-portrait-layout.js 和 web/portrait-calibration.json。
-換圖時須同步校正。固定美術編號只供構圖測試，未讀取當局名冊或存檔。
-展示預載兩種背景方便比較，日後接入應依裝置選圖，另核對開場時機與當局服裝。
+program.js 記錄分鏡、日期、服裝與配樂。便服格位從零起算，依序冬 A、冬 B、夏 A～D。
+scene.js 使用共用秒數、兩種構圖。player.js 按選項載入當前方向素材及 web/portrait-calibration.json。
+圖片及音樂取自 web/assets 的 backgrounds/{desktop,mobile}、characters/students 與 music。
+Pages 路徑在 preview/web 下。部署只替換 animation-preview/first-classroom 下的 HTML、CSS 和三個 JS。
+不匯入遊戲程式、不讀寫存檔。角色為美術編號，S～E 僅供選擇展示，沒有成績或升學結果。

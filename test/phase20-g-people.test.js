@@ -24,7 +24,10 @@ test('20-G roster present, directional, exact initial scores and family links',(
  assert.equal(JSON.stringify(w),old);
  const html=renderPhase20People(p,{selectedId:student.id,mode:'cards',portrait:{artId:student.art}});
  assert.match(html,/班級關係熱力圖/);
- assert.match(html,/放大人物立繪/);
+ assert.match(html,/收起人物立繪/);
+ assert.match(html,/aria-expanded="true"/);
+ assert.doesNotMatch(html,/id="notebook-student-portrait"[^>]* hidden/);
+ assert.match(html,/詳細關係與歷程/);
  assert.match(html,new RegExp('class="roster-card-seat">9號</span><span class="roster-card-name">'+p.people.find(x=>x.seat===9).name+'</span>'));
  assert.doesNotMatch(html,/>0[1-9]號/);
  assert.match(html,/roster-heat__cell[^>]*><button[^>]+class="roster-card-person"/);
@@ -33,4 +36,49 @@ test('20-G roster present, directional, exact initial scores and family links',(
  for(const seat of [1,10])assert.match(list,new RegExp(
   '<span class="seat-number-inline">'+seat+'號</span> <span class="seat-name-inline">'));
  assert.doesNotMatch(html,/共同已知事件|已知人物關係圖/);
+});
+
+test('notebook V1 is portrait-first while exact relations, family, events and text roster stay available',()=>{
+ const p=projectPhase20People(opening()),student=p.people.find(x=>x.kind==='student');
+ const known={...student,recentKnown:[{id:'isolated-known',date:'2026-07-20',description:'<已揭露>活動紀錄'}]};
+ const data={...p,people:p.people.map(x=>x.id===student.id?known:x)};
+ const before=JSON.stringify(data);
+ const html=renderPhase20People(data,{selectedId:student.id});
+ assert.match(html,/roster-list--cards/);
+ assert.match(html,/notebook-person-hero/);
+ assert.match(html,/&lt;已揭露&gt;活動紀錄/);
+ assert.match(html,/詳細關係與歷程/);
+ assert.match(html,/家庭關係數值比較/);
+ assert.equal((html.match(/<dt>/g)??[]).length,18);
+ for(const code of TOWARD_TEACHER_CODES)assert.match(html,new RegExp('notebook-relation-metric:'+code));
+ assert.ok(html.includes('notebook-academic-from-person:'+student.id));
+ assert.ok(html.includes('notebook-events-from-person:'+student.id));
+ assert.ok(html.includes('notebook-person:'+student.family[0]));
+ assert.match(renderPhase20People(data,{mode:'list'}),/roster-list--list/);
+ assert.equal(JSON.stringify(data),before);
+});
+
+test('notebook V1 uses neutral identity without art and never infers unknown events or values as zero',()=>{
+ const person={id:'parent:known',name:'<照顧者>',kind:'caregiver',status:'照顧者',art:null,family:[],recentKnown:[]};
+ const data={className:'導師班',people:[person],vacancies:[],season:'summer'};
+ const html=renderPhase20People(data,{selectedId:person.id,category:'caregiver'});
+ assert.match(html,/notebook-person-placeholder/);
+ assert.match(html,/&lt;照顧者&gt;/);
+ assert.match(html,/尚無已揭露的個別事件紀錄/);
+ assert.doesNotMatch(html,/data-story-portrait|<progress|個人成績|<dd>0/);
+ assert.match(html,/notebook-events-from-person:parent:known/);
+});
+
+test('notebook V1 honors only the selected approved portrait and its existing legal costume context',()=>{
+ const student={id:'s',name:'正式學生',kind:'student',seat:1,status:'在籍',art:'student-001',family:[]};
+ const data={people:[student],className:'智班',vacancies:[],season:'summer'};
+ const html=renderPhase20People(data,{selectedId:'s',portrait:{artId:'student-001',wear:'casual',cell:'graduation-trip-2',expression:'happy'}});
+ assert.match(html,/data-story-wear="casual"/);
+ assert.match(html,/data-story-cell="graduation-trip-2"/);
+ assert.match(html,/data-expression="happy"/);
+ const unmatched=renderPhase20People(data,{selectedId:'s',portrait:{artId:'student-002',wear:'casual',cell:'graduation-trip-2',expression:'angry'}});
+ assert.doesNotMatch(unmatched,/data-story-wear="casual"|data-expression="angry"/);
+ assert.match(unmatched,/data-story-wear="uniform-summer"/);
+ const bad={...data,people:[{...student,art:'student-000'}]};
+ assert.doesNotMatch(renderPhase20People(bad,{selectedId:'s'}),/data-story-portrait/);
 });

@@ -92,9 +92,9 @@ export function renderNotebookTeacher(d,metric='教學能力',range='semester'){
  const controls=(items,key,value)=>items.map(([k,label])=>'<button type="button" data-action="teacher-'+key+':'+esc(k)+'" aria-pressed="'+(value===k)+'">'+esc(label)+'</button>').join('');
  const extreme=(value,n)=>value?displayPlayerValue(value.value,n)+'（'+esc(value.date)+'）':'—';
  return `<section class="teacher-record"><div class="teacher-record__intro"><p class="teacher-record__eyebrow">導師生涯・個人紀錄</p><h3>${esc(d.name)}</h3><p>${esc(d.date)}・第 ${esc(d.year)} 年／共三年・${esc(termLabel(d.semester))}</p></div>
- <div class="phase20-split"><div><dl class="teacher-record__identity"><dt>任教科目</dt><dd>${esc(d.subject)}</dd><dt>年資</dt><dd>${esc(d.tenure)} 年</dd><dt>難度</dt><dd>${esc(d.difficulty)}</dd><dt>導師班級</dt><dd>${esc(d.className)}</dd></dl>
- ${radarChart({title:'開局與目前六能力',axes:ABILITY_NAMES,series:[{label:'目前',values:ABILITY_NAMES.map(k=>d.current[k])},{label:'開局',values:ABILITY_NAMES.map(k=>d.opening[k])}],precision:2})}</div>
- <div><h4>長期能力</h4>${ABILITY_NAMES.map(meter).join('')}<h4>當前狀態</h4>${STATE_NAMES.map(meter).join('')}</div></div>
+ <div class="teacher-record__hero"><div class="teacher-record__radar">${radarChart({title:'開局與目前六能力',axes:ABILITY_NAMES,series:[{label:'目前',values:ABILITY_NAMES.map(k=>d.current[k])},{label:'開局',values:ABILITY_NAMES.map(k=>d.opening[k])}],precision:2})}</div><div class="teacher-record__states"><h4>當前四狀態</h4>${STATE_NAMES.map(meter).join('')}<p class="notebook-hint">狀態為目前已保存數值；不同於長期能力。</p></div></div>
+ <details class="teacher-record__exact"><summary>教師資料與六能力精確值</summary><dl class="teacher-record__identity"><dt>任教科目</dt><dd>${esc(d.subject)}</dd><dt>年資</dt><dd>${esc(d.tenure)} 年</dd><dt>難度</dt><dd>${esc(d.difficulty)}</dd><dt>導師班級</dt><dd>${esc(d.className)}</dd></dl>
+ <div class="teacher-record__ability-values"><h4>長期能力</h4>${ABILITY_NAMES.map(meter).join('')}</div></details>
  <section class="teacher-record__history"><h4>數值歷程</h4><p>僅列實際保存的結算日；尚未結算及快轉略過的日期不補值。</p>
  <div class="teacher-record__controls" aria-label="選擇數值">${controls(names.map(n=>[n,n]),'metric',metric)}</div>
  <div class="teacher-record__controls" aria-label="選擇範圍">${controls(Object.entries(TEACHER_RANGES),'range',range)}</div>

@@ -111,7 +111,9 @@ export function renderPhase20RatingCard(t){
 }
 export function renderPhase20Career(data,{stageIndex=null,mode='timeline',albumId=null}={}){
  if(!data)return '<p>正在查閱正式生涯歷程。</p>';
- const index=stageIndex??data.stages.findLastIndex(s=>s.status==='已完成');
+ const lastCompleted=data.stages.findLastIndex(s=>s.status==='已完成');
+ const current=data.stages.findIndex(s=>s.status==='進行中');
+ const index=stageIndex??(lastCompleted>=0?lastCompleted:current>=0?current:0);
  const stage=data.stages[index];
  const header='<h3>生涯回顧</h3>'+(data.stage?'<p>'+esc(data.stage.status)+'</p>':'')+'<div class="roster-controls">'+
   btn('六學期歷程','notebook-career-mode:timeline',mode==='timeline')+
@@ -122,20 +124,24 @@ export function renderPhase20Career(data,{stageIndex=null,mode='timeline',albumI
   const selected=data.album?.find(row=>row.id===albumId);
   const enlarged=selected?.art?'<figure class="notebook-student-portrait phase20-album-preview"><figcaption>'+esc(selected.name)+'</figcaption><canvas data-story-portrait="'+esc(selected.art)+'" data-expression="calm" data-story-wear="uniform-'+data.season+'" width="800" height="800" role="img" aria-label="'+esc(selected.name)+'的立繪"></canvas></figure>':'';
   body=!data.album?'<p>正式任期結束並封存班級後，才可打開畢業紀念冊。</p>':
-   '<h4>畢業紀念冊</h4>'+enlarged+'<ul class="roster-list roster-list--cards phase20-album">'+data.album.map(p=>'<li>'+
+   '<div class="notebook-album-spread"><header><p class="notebook-eyebrow">留在這一屆的名字</p><h4>畢業紀念冊</h4><p>'+data.album.length+' 位結屆學生的正式紀錄</p></header>'+enlarged+'<ul class="roster-list roster-list--cards phase20-album">'+data.album.map(p=>'<li>'+
     (p.art?'<canvas data-phase20-lazy-portrait data-story-portrait="'+esc(p.art)+'" data-story-wear="uniform-'+data.season+'" data-expression="calm" width="240" height="240" aria-hidden="true"></canvas>':'')+
-    '<button type="button" class="roster-card-person" data-action="notebook-album-person:'+esc(p.id)+'">'+seatNameMarkup(p.seat,p.name,{stacked:true})+'</button>'+'<span>'+esc(p.graduate)+'</span><small>'+esc(p.admissions??'未載有確認升學結果')+'</small></li>').join('')+'</ul>';
+    '<button type="button" class="roster-card-person" data-action="notebook-album-person:'+esc(p.id)+'">'+seatNameMarkup(p.seat,p.name,{stacked:true})+'</button>'+'<span>'+esc(p.graduate)+'</span><small>'+esc(p.admissions??'未載有確認升學結果')+'</small></li>').join('')+'</ul></div>';
  }else if(mode==='rating'){
   const t=data.terminal;
   body=renderPhase20RatingCard(t);
  }else{
-  body='<nav class="phase20-career__terms" aria-label="六學期時間軸">'+data.stages.map((s,i)=>'<button type="button" data-action="notebook-career-stage:'+i+'" aria-pressed="'+(index===i)+'">'+labelParts(s.title,s.status)+'</button>').join('')+'</nav>'+
-   (stage?.status==='已完成'?'<article><h4>'+esc(stage.title)+'</h4><p>'+esc(stage.date)+'・'+esc(stage.summary)+'</p>'+
-    '<div class="phase20-split"><div><h5>六能力</h5><ul>'+changeRows(stage.abilities)+'</ul></div><div><h5>四狀態</h5><ul>'+changeRows(stage.states)+'</ul></div></div>'+
-    '<h5>已知重要事件</h5><ul>'+stage.events.map(label=>'<li>'+esc(label)+'</li>').join('')+'</ul>'+
+  body='<nav class="phase20-career__terms notebook-journey" aria-label="六學期時間軸">'+data.stages.map((s,i)=>{
+   const state=s.status==='已完成'?'completed':s.status==='進行中'?'current':s.status==='未開始'?'pending':'unavailable';
+   return '<button type="button" class="notebook-journey__step" data-stage-state="'+state+'" data-action="notebook-career-stage:'+i+'" aria-pressed="'+(index===i)+'"><span class="notebook-journey__number" aria-hidden="true">'+(i+1)+'</span>'+labelParts(s.title,s.status)+'</button>';
+  }).join('')+'</nav>'+
+   (stage?.status==='已完成'?'<article class="notebook-term-hero"><p class="notebook-eyebrow">這一學期的足跡</p><h4>'+esc(stage.title)+'</h4><time datetime="'+esc(stage.date)+'">'+esc(stage.date)+'</time><p class="notebook-term-summary">'+esc(stage.summary)+'</p>'+
+    '<section class="notebook-term-events"><h5>已知重要事件</h5>'+(stage.events.length?'<ul>'+stage.events.map(label=>'<li>'+esc(label)+'</li>').join('')+'</ul>':'<p>本學期未保存代表事件。</p>')+'</section>'+
+    '<details class="notebook-original-detail"><summary>查看完整學期比較</summary><div class="phase20-split"><div><h5>六能力</h5><ul>'+changeRows(stage.abilities)+'</ul></div><div><h5>四狀態</h5><ul>'+changeRows(stage.states)+'</ul></div></div>'+
     '<p>正式學業紀錄：'+(stage.classGrades===null?'尚無已公布結果':stage.classGrades+' 位學生')+
-    '；轉入 '+stage.arrivals+' 人、轉出 '+stage.departures+' 人。</p></article>':'<p>本學期尚未完成，沒有已結算回顧可查閱。</p>')+
-   '<h4>重要里程碑</h4><ol>'+data.markers.map(x=>'<li>'+esc(x.date)+' '+esc(x.title)+'</li>').join('')+'</ol>';
+    '；轉入 '+stage.arrivals+' 人、轉出 '+stage.departures+' 人。</p></details></article>':
+    '<article class="notebook-term-hero notebook-empty-state"><h4>'+esc(stage?.title??'六學期歷程')+'</h4><p>'+esc(stage?.status==='進行中'?'這一學期正在進行，正式回顧尚未結算。':stage?.status==='無正式回顧'?'這一學期沒有已保存的正式回顧。':'本學期尚未完成，沒有已結算回顧可查閱。')+'</p></article>')+
+   '<section class="notebook-milestones"><h4>重要里程碑</h4>'+(data.markers.length?'<ol>'+data.markers.map(x=>'<li><time datetime="'+esc(x.date)+'">'+esc(x.date)+'</time><span>'+esc(x.title)+'</span></li>').join('')+'</ol>':'<p>尚無已保存的里程碑。</p>')+'</section>';
  }
  return '<section class="phase20-career">'+header+body+'</section>';
 }

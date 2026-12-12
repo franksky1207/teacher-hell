@@ -1,4 +1,4 @@
-import {seatLabel,seatNameMarkup} from './seat-label.js';
+import {seatNameMarkup} from './seat-label.js';
 import {NOTEBOOK_RELATION_CODES as TOWARD_TEACHER_CODES,projectDisclosedRelationships} from '../src/runtime/notebook-relationships.js';
 import {seasonForDate} from '../src/calendar/season.js';
 import {readPlayerView} from '../src/runtime/views.js';
@@ -7,12 +7,14 @@ import {seatNumbers} from '../src/runtime/seats.js';
 import {studentArtForActor} from './story-scene.js';
 import {notebookRoster} from './notebook-roster.js';
 import {lineChart} from './phase20-charts.js';
+import {renderStoryText,storySubject} from '../src/runtime/story-text.js';
 
 const esc=value=>String(value??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const terms=['信任','親近','尊重','不滿','專業肯定度','專業質疑度','規範接受度','安排配合度','決策支持度','進度督促度','協商彈性','協調合作度','人力投入度','資源提供度','程序變更要求度','導師關注度','決策介入度','問責要求度'];
 export const RELATION_LABELS=Object.freeze(Object.fromEntries(TOWARD_TEACHER_CODES.map((code,i)=>[code,terms[i]])));
 const role=id=>({father:'父親',mother:'母親',guardian:'照顧者'})[id]??'照顧者';
 const fmt=v=>Number.isFinite(v)?v.toFixed(1):'—';
+const approvedArt=id=>/^student-(?:00[1-9]|0[1-3][0-9]|04[0-4])$/.test(id??'');
 
 export function projectPhase20People(world){
  const roster=notebookRoster(world),n=world.numeric.evolution.world,r=n.registry;
@@ -42,11 +44,24 @@ export function projectPhase20People(world){
   if(student.joined&&(!caregiver.joined||student.joined<caregiver.joined))caregiver.joined=student.joined;
   student.family.push(caregiverId);caregiver.family.push(studentId);
  }
- const known=readPlayerView(world);
+ const known=readPlayerView(world),subject=storySubject(world);
+ // Only already disclosed facts feed the identity overview; raw history and
+ // private character state must not become a synthetic personality summary.
+ const recent=new Map();
+ for(const fact of known.facts){
+  const date=fact.learnedAt?.date??fact.occurredAt?.date;
+  if(!date||date>world.position.date)continue;
+  for(const id of new Set(fact.subjectIds??[])){
+   if(!people.has(id))continue;
+   const rows=recent.get(id)??[];
+   rows.push({id:fact.id,date,description:renderStoryText(fact.description,subject)});recent.set(id,rows);
+  }
+ }
  for(const {sourceId:id} of known.claims){
   if(id===world.identity.playerId||people.has(id)||!r.profiles[id]?.displayName)continue;
   people.set(id,{id,name:r.profiles[id].displayName,kind:'other',status:'已知相關人物',art:null,family:[]});
  }
+ for(const person of people.values())person.recentKnown=(recent.get(person.id)??[]).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3);
  for(const [id,row] of projectDisclosedRelationships(world,people))Object.assign(people.get(id),row);
  const present=[...students.values()].filter(p=>active.has(p.id));
  const occupied=new Set(present.map(p=>p.seat));
@@ -55,11 +70,11 @@ export function projectPhase20People(world){
  return {people:[...people.values()],vacancies,className:roster.className,season:seasonForDate(world.position.date)};
 }
 
-export function renderPhase20People(data,{selectedId=null,search='',category='student',mode='list',metric='5-1',portrait=null,sort=false}={}){
+export function renderPhase20People(data,{selectedId=null,search='',category='student',mode='cards',metric='5-1',portrait=null,sort=false}={}){
  if(!data)return '<p>正在讀取班級名冊。</p>';
  if(!Object.hasOwn(RELATION_LABELS,metric))metric='5-1';
  const button=(label,action,pressed)=>'<button type="button" data-action="'+esc(action)+'"'+(pressed===undefined?'':' aria-pressed="'+String(pressed)+'"')+'>'+esc(label)+'</button>';
- const link=(p,stacked=false)=>'<button type="button"'+(stacked?' class="roster-card-person"':'')+' data-action="notebook-person:'+esc(p.id)+'">'+seatNameMarkup(p.seat,p.name,{stacked})+'</button>';
+ const link=(p,stacked=false)=>'<button type="button"'+(stacked?' class="roster-card-person"':'')+' data-action="notebook-person:'+esc(p.id)+'" aria-pressed="'+String(p.id===selectedId)+'">'+seatNameMarkup(p.seat,p.name,{stacked})+'</button>';
  const selected=data.people.find(p=>p.id===selectedId);
  const filtered=data.people.filter(p=>p.kind===category&&(p.name.includes(search)||p.status.includes(search)||String(p.seat??'').includes(search)&&search)).sort((a,b)=>(a.seat??Infinity)-(b.seat??Infinity));
  const current=filtered.filter(p=>p.status==='已結屆'||!p.ended);
@@ -67,31 +82,40 @@ export function renderPhase20People(data,{selectedId=null,search='',category='st
  const selectedValue=p=>p.values?.[metric]?.current;
  const order=sort?[...current].sort((a,b)=>(selectedValue(b)??-1)-(selectedValue(a)??-1)):current;
  const rows=rows=>rows.map(p=>{
-  const portrait=mode==='cards'&&/^student-0(?:[0-3][0-9]|4[0-4])$/.test(p.art??'')?
+  const portrait=mode==='cards'&&approvedArt(p.art)?
    '<canvas data-phase20-lazy-portrait data-story-portrait="'+esc(p.art)+'" data-expression="calm" data-story-wear="'+(portraitWear(data.season))+'" width="240" height="240" aria-hidden="true"></canvas>':'';
   const label=link(p,mode==='cards');
-  return '<li>'+portrait+label+'<small>'+esc(p.status)+(p.primary?'・主要聯絡人':'')+'</small></li>';
+  return '<li class="roster-identity-card"'+(selected?.id===p.id?' data-selected="true"':'')+'>'+portrait+label+'<small>'+esc(p.status)+(p.primary?'・主要聯絡人':'')+'</small></li>';
  }).join('');
- let profile='<p>選擇一位學生或照顧者，查看合法紀錄。</p>';
+ let profile='<div class="notebook-person-empty"><h3>每一個名字，都是班上的一段故事。</h3><p>選擇一位學生或照顧者，查看正式人物與已揭露紀錄。</p></div>';
  if(selected){
   const f=selected.family.flatMap(id=>data.people.find(p=>p.id===id)??[]);
-  const art=selected.art&&portrait?.artId===selected.art?
-   '<button type="button" class="notebook-portrait-toggle" data-action="notebook-portrait-toggle" aria-expanded="false">放大人物立繪</button><figure id="notebook-student-portrait" class="notebook-student-portrait" hidden><canvas data-story-portrait="'+esc(selected.art)+'" data-expression="calm" data-story-wear="'+portraitWear(data.season)+'" width="800" height="800" role="img" aria-label="'+esc(selected.name)+'的立繪"></canvas></figure>':'';
+  const legalArt=selected.kind==='student'&&approvedArt(selected.art);
+  const costume=portrait?.artId===selected.art?portrait:null;
+  const cells=['grade1-autumn-trip','grade2-autumn-trip','grade1-spring-trip','graduation-trip-1','graduation-trip-2','graduation-trip-3'];
+  const cell=costume?.wear==='casual'&&cells.includes(costume.cell)?costume.cell:null;
+  const wear=['uniform-summer','uniform-winter','sports-summer','sports-winter'].includes(costume?.wear)?costume.wear:cell?'casual':portraitWear(data.season);
+  const expression=['calm','happy','angry','sad','surprised','embarrassed'].includes(costume?.expression)?costume.expression:'calm';
+  const art=legalArt?
+   '<div class="notebook-person-art"><button type="button" class="notebook-portrait-toggle" data-action="notebook-portrait-toggle" aria-expanded="true" aria-controls="notebook-student-portrait">收起人物立繪</button><figure id="notebook-student-portrait" class="notebook-student-portrait"><canvas data-story-portrait="'+esc(selected.art)+'" data-expression="'+expression+'" data-story-wear="'+wear+'"'+(cell?' data-story-cell="'+cell+'"':'')+' width="800" height="800" role="img" aria-label="'+esc(selected.name)+'的立繪"></canvas><figcaption>正式學生立繪</figcaption></figure></div>':
+   '<div class="notebook-person-placeholder" aria-label="人物身分卡"><span>'+esc(selected.kind==='caregiver'?'家長／照顧者':selected.kind==='student'?'學生':'相關人物')+'</span><strong>'+esc(selected.name)+'</strong><p>目前沒有可用的正式立繪，文字紀錄仍可查閱。</p></div>';
+  const known=selected.recentKnown??[];
+  const recent='<section class="notebook-person-recent" aria-label="最近已揭露事件"><h4>最近已揭露事件</h4>'+(known.length?'<ul>'+known.map(item=>'<li><time datetime="'+esc(item.date)+'">'+esc(item.date)+'</time><p>'+esc(item.description)+'</p></li>').join('')+'</ul>':'<p>尚無已揭露的個別事件紀錄。</p>')+'</section>';
+  const identity='<div class="notebook-person-identity"><p class="notebook-person-eyebrow">'+esc(selected.kind==='student'?'導師班學生':selected.kind==='caregiver'?'家庭聯繫':'已知人物')+'</p><h3>'+seatNameMarkup(selected.seat,selected.name)+'</h3><p>'+esc(selected.status)+(selected.ended?'・'+esc(selected.ended):'')+'</p>'+recent+'<div class="roster-family">'+(selected.kind==='student'?button('個人成績','notebook-academic-from-person:'+selected.id):'')+button('相關已知事件','notebook-events-from-person:'+selected.id)+'</div></div>';
   const compare=f.length?'<details><summary>家庭關係數值比較</summary>'+f.map(p=>{
    const a=selectedValue(selected),b=selectedValue(p);
    return '<p>'+esc(selected.name)+'：'+fmt(a)+'；'+esc(p.name)+'：'+fmt(b)+'</p>';
   }).join('')+'</details>':'';
   const plots=(selected.history?.[metric]??[]).map(x=>({label:x.date,value:x.value}));
   const groups=[TOWARD_TEACHER_CODES.slice(0,6),TOWARD_TEACHER_CODES.slice(6,12),TOWARD_TEACHER_CODES.slice(12)];
-  profile='<h3>'+esc(selected.name)+'</h3><p>'+esc(selected.status)+(seatLabel(selected.seat)?'・'+seatLabel(selected.seat):'')+(selected.ended?'・'+esc(selected.ended):'')+'</p>'+art+
+  profile='<div class="notebook-person-hero">'+art+identity+'</div><div class="notebook-person-data">'+
    '<h4>家庭與實際照顧者</h4><div class="roster-family">'+(f.length?f.map(p=>link(p)).join(''):'尚無可查閱的家庭資料。')+'</div>'+
-   '<p>以下為此人物對導師的公開關係值，不是個性或總好感度。</p>'+
+   '<details class="notebook-person-relations"><summary>詳細關係與歷程</summary><p>以下為此人物對導師的公開關係值，不是個性或總好感度。</p>'+
    (selected.values?groups:[]).map(keys=>'<dl class="roster-relations">'+keys.map(k=>{
     const {current,initial}=selected.values?.[k]??{};const diff=Number.isFinite(current)&&Number.isFinite(initial)?current-initial:null;
     return '<dt>'+esc(RELATION_LABELS[k])+'</dt><dd>'+fmt(current)+' <small>（'+(diff>0?'+':'')+fmt(diff)+'）</small>'+(Number.isFinite(current)?'<progress value="'+current+'" max="100" aria-label="'+esc(RELATION_LABELS[k])+'"></progress>':'')+'</dd>';
    }).join('')+'</dl>').join('')+
-   (selected.values?lineChart({title:RELATION_LABELS[metric]+'｜公開關係歷程',points:plots,precision:1}):'')+compare+
-   '<div class="roster-family">'+(selected.kind==='student'?button('個人成績','notebook-academic-from-person:'+selected.id):'')+button('相關已知事件','notebook-events-from-person:'+selected.id)+'</div>';
+   (selected.values?lineChart({title:RELATION_LABELS[metric]+'｜公開關係歷程',points:plots,precision:1}):'')+compare+'</details></div>';
  }
  const matrix=category!=='other'?'<details class="roster-heat"><summary>班級關係熱力圖與數值表</summary><p>選擇關係項目；數字與底色一起呈現。— 代表無資料。</p><div class="roster-controls">'+TOWARD_TEACHER_CODES.map(code=>button(RELATION_LABELS[code],'notebook-relation-metric:'+code,metric===code)).join('')+'</div><div class="roster-heat__cells">'+current.map(p=>{
   const v=selectedValue(p);
@@ -103,7 +127,7 @@ export function renderPhase20People(data,{selectedId=null,search='',category='st
   button('文字名冊','notebook-roster-mode:list',mode==='list')+button('立繪名冊','notebook-roster-mode:cards',mode==='cards')+
   '</div><label>搜尋人物 <input type="search" data-notebook-search="people" aria-label="搜尋人物姓名" value="'+esc(search)+'"></label>'+
   (category==='student'&&data.vacancies.length?'<p>保留空號：'+data.vacancies.join('、')+'</p>':'')+
-  '<div class="roster-layout"><div><ul class="roster-list roster-list--'+mode+'" aria-label="人物名單">'+(rows(current)||'<li>尚無可查閱人物。</li>')+'</ul>'+
+  '<div class="roster-layout"><div class="notebook-person-list"><ul class="roster-list roster-list--'+mode+'" aria-label="人物名單">'+(rows(current)||'<li>尚無可查閱人物。</li>')+'</ul>'+
   (former.length?'<h4>曾經的班級成員</h4><ul class="roster-list">'+rows(former)+'</ul>':'')+'</div><article class="notebook-person-details">'+profile+'</article></div>'+matrix+'</section>';
 }
 function portraitWear(season){return season==='winter'?'uniform-winter':'uniform-summer';}

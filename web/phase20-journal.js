@@ -86,12 +86,19 @@ export function renderPhase20Journal(data,{mode='time',date='',termFilter='',per
  const picked=all.filter(e=>(!date||e.date===date)&&(!termFilter||e.term===termFilter)&&
   (!person||e.people.some(p=>p.name===person))&&(!search||[e.title,e.choice,e.result,...e.people.map(p=>p.name)].some(x=>x?.includes(search))));
  const limit=12,pages=Math.max(1,Math.ceil(picked.length/limit)),index=Math.min(pages,Math.max(1,page));
- const cards=picked.slice((index-1)*limit,index*limit).map(e=>
-  '<article class="phase20-log__entry"><time datetime="'+esc(e.date)+'">'+esc(e.date)+'</time><h4>'+esc(e.title)+'</h4>'+
-  (e.people.length?'<p>'+e.people.map(p=>button(p.name,'notebook-known-person:'+p.id)).join(' ')+'</p>':'')+
-  (e.choice?'<p><strong>你的選擇：</strong>'+esc(e.choice)+'</p>':'')+
-  (e.result?'<p><strong>已揭露結果：</strong>'+esc(e.result)+'</p>':'')+
-  (e.changes.length?'<ul>'+e.changes.map(c=>'<li>'+esc(c.name)+' '+esc(c.delta)+'</li>').join('')+'</ul>':'')+'</article>');
+ const visible=picked.slice((index-1)*limit,index*limit);
+ const short=s=>s.length>120?s.slice(0,120)+'…':s;
+ const cards=visible.map((e,i)=>{
+  const detail=(e.choice?'<p><strong>你的選擇：</strong>'+esc(e.choice)+'</p>':'')+
+   (e.result?'<p><strong>已揭露結果：</strong>'+esc(e.result)+'</p>':'')+
+   (e.changes.length?'<ul>'+e.changes.map(c=>'<li>'+esc(c.name)+' '+esc(c.delta)+'</li>').join('')+'</ul>':'');
+  return '<article class="phase20-log__entry">'+
+   (i===0||visible[i-1].date!==e.date?'<div class="phase20-log__date-node"><time datetime="'+esc(e.date)+'">'+esc(e.date)+'</time></div>':'')+
+   '<div class="phase20-log__card"><p class="notebook-eyebrow">'+esc(e.term)+'</p><h4>'+esc(e.title)+'</h4>'+
+   (e.people.length?'<p class="phase20-log__people">'+e.people.map(p=>button(p.name,'notebook-known-person:'+p.id)).join(' ')+'</p>':'')+
+   (e.result?'<p class="phase20-log__summary">'+esc(short(e.result))+'</p>':'')+
+   (detail?'<details class="notebook-original-detail"><summary>查看完整紀錄</summary>'+detail+'</details>':'')+'</div></article>';
+ });
  const option=(label,values,chosen)=>'<option value="">'+esc(label)+'</option>'+values.map(v=>'<option value="'+esc(v)+'"'+(v===chosen?' selected':'')+'>'+esc(v)+'</option>').join('');
  const first=(month??date.slice(0,7)??'').slice(0,7)||data.today.slice(0,7);
  const start=first+'-01';
@@ -112,7 +119,7 @@ export function renderPhase20Journal(data,{mode='time',date='',termFilter='',per
   '<label>學期 <select data-journal-filter="term">'+option('所有學期',terms,termFilter)+'</select></label>'+
   '<label>人物 <select data-journal-filter="person">'+option('所有人物',people,person)+'</select></label>'+
   '<label>搜尋事件 <input type="search" data-journal-filter="search" value="'+esc(search)+'"></label></div>'+
-  calendar+'<section aria-label="已發生的事件">'+(cards.join('')||'<p>尚無符合條件的已知事件。</p>')+'</section>'+
+  '<p class="notebook-log-overview">符合篩選的已知事件 <strong>'+picked.length+'</strong> 件</p>'+calendar+'<section class="phase20-log__timeline" aria-label="已發生的事件">'+(cards.join('')||'<p>尚無符合條件的已知事件。</p>')+'</section>'+
   (pages>1?'<nav class="roster-controls" aria-label="事件頁碼">'+(index>1?button('上一頁','notebook-log-page:'+(index-1)):'')+
    '<span>'+index+'／'+pages+'</span>'+(index<pages?button('下一頁','notebook-log-page:'+(index+1)):'')+'</nav>':'')+'</section>';
 }

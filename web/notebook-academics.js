@@ -135,6 +135,6 @@ export function renderNotebookAcademics(data){
  }
  if(data.published)return '<section class="notebook-academics phase20-academic" aria-label="學業成績與學分">'+
    '<div class="notebook-academic-layout"><div class="notebook-academic-list" aria-label="導師班學生名單">'+roster+
-   '</div><div class="notebook-academic-details">'+content+(data.selectedId?renderAcademicIndividual(data):'')+'</div></div></section>';
+   '</div><div class="notebook-academic-details">'+(data.selectedId?renderAcademicIndividual(data):'')+'<div class="academic-exact-records">'+content+'</div></div></div></section>';
  return `<section class="notebook-academics" aria-label="學業成績與學分"><p class="notebook-hint">資料來源為學校正式學業紀錄；查閱不產生段考、學分或畢業結算。</p><div class="notebook-academic-layout"><div class="notebook-academic-list" aria-label="導師班學生名單">${roster||'<p>尚無可查閱學生。</p>'}</div><div class="notebook-academic-details">${content}</div></div></section>`;
 }

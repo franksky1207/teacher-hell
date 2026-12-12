@@ -1,4 +1,4 @@
-import {CACHE, createResourceStore, verifiedCatalog} from './player-resource-store.js';
+import {CACHE, createResourceStore, verifiedCatalog, withResourceMutation} from './player-resource-store.js';
 
 const mib = bytes => new Intl.NumberFormat('zh-TW', {maximumFractionDigits: 1}).format(bytes / (1024 ** 2)) + ' MiB';
 function control() {
@@ -45,7 +45,13 @@ export async function preparePlayerResources(release, integrity, {mount = docume
   const store = createResourceStore({root, cache, device: navigator});
   const path = 'preview/player-resources-' + release.releaseId.slice(0, 16) + '.json';
   const catalog = await verifiedCatalog(root, path, {...release, ...integrity});
-  const lookup = await store.status(catalog);
+  const url = new URL(location.href);
+  const repair = url.searchParams.get('repair-player-assets') === '1';
+  const lookup = await store.status(catalog, {deep:repair});
+  if (repair) {
+    url.searchParams.delete('repair-player-assets');
+    history.replaceState(null, '', url);
+  }
   const active = await store.active();
   if (!lookup.pending.length && active?.manifest.releaseId === catalog.releaseId) {
     await pin(worker, catalog.releaseId);
@@ -64,6 +70,11 @@ export async function preparePlayerResources(release, integrity, {mount = docume
   description.textContent = '完整資源 ' + mib(lookup.bytes) + '；本次需補 ' + mib(bytes) +
     '，建議另預留 ' + mib(headroom) + ' 可用空間。下載不會改動存檔。';
   mount.replaceChildren(screen);
+  void navigator.storage?.estimate?.().then(({quota,usage}) => {
+    if (Number.isFinite(quota) && Number.isFinite(usage)) {
+      description.textContent += ' 瀏覽器估計可用 ' + mib(Math.max(0, quota - usage)) + '；不保證可全部使用。';
+    }
+  }).catch(() => {});
   start.textContent = active ? '更新並進入遊戲' : lookup.done ? '繼續下載' : '確認下載';
   if (active) status.textContent = '新資源驗證完成後才能進入遊戲。';
 
@@ -78,12 +89,12 @@ export async function preparePlayerResources(release, integrity, {mount = docume
       pause.hidden = cancel.hidden = false;
       try {
         navigator.storage?.persist?.().catch(() => {});
-        await store.install(catalog, {signal: current.signal, progress: counts => {
+        await withResourceMutation(root, () => store.install(catalog, {signal: current.signal, progress: counts => {
           progress.hidden = false;
           progress.max = counts.totalBytes || 1;
           progress.value = counts.bytes;
           status.textContent = counts.done + '／' + counts.total + ' 個檔案，' + mib(counts.bytes) + '／' + mib(counts.totalBytes);
-        }});
+        }}));
         await pin(worker, catalog.releaseId);
         screen.remove();
         resolve();

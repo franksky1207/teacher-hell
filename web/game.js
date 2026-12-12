@@ -15,6 +15,7 @@ import {seatLabel} from './seat-label.js';
 import {mountCareerGuide} from './career-guide.js';
 import {renderPhase20Menu,careerSlotStage} from './phase20-menu.js';
 import {readAvgTextSize,setAvgTextSize,renderPlayerSettings} from './player-preferences.js';
+import {mountPlayerResourceSettings} from './player-resource-settings.js';
 import {sameToken} from '../src/storage/format.js';
 import {RELATION_LABELS} from './phase20-people.js';
 import {displayPlayerValue,playerPanelChanges} from './phase20-panel-format.js';
@@ -797,8 +798,9 @@ async function act(action,el){if(!gameDevice.allowed())return;if(action.startsWi
 }if(action==='settings'){
  const returnTo=screen==='game'&&app.querySelector('.phase20-menu')?app.querySelector('[data-action="menu"]'):el;
  if(app.querySelector('.phase20-menu'))close();
- deskDialog('遊戲設定',renderPlayerSettings(document.documentElement.dataset.avgTextSize),'phase20-settings-dialog',returnTo);
+ deskDialog('遊戲設定',renderPlayerSettings(document.documentElement.dataset.avgTextSize)+'<div data-resource-settings hidden></div>','phase20-settings-dialog',returnTo);
  mountStudioEntry(app.querySelector('.phase20-settings-dialog'));
+ void mountPlayerResourceSettings(app.querySelector('[data-resource-settings]')).catch(()=>{});
  music.sync();return;
 }
 if(action==='p-vacation-open'){

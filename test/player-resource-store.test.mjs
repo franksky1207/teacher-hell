@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createResourceStore, resourceKey, sha256, verifiedCatalog} from '../web/player-resource-store.js';
+import {createResourceStore, resourceKey, sha256, verifiedCatalog, resourceInventory, clearPlayerResources, markerKey, withResourceMutation} from '../web/player-resource-store.js';
 
 const root = new URL('https://local.invalid/teacher-hell/');
 const enc = new TextEncoder();
@@ -9,7 +9,8 @@ const row = async (path, value) => ({path, size: enc.encode(value).length, sha25
 const manifest = (id, ...files) => ({schema: 'player-resources/1', releaseId: id.repeat(64), sourceCommit: '9'.repeat(40), files});
 function storage() {
   const map = new Map();
-  return {match: async key => map.get(key)?.clone(), put: async (key, value) => {map.set(key, value.clone());}};
+  return {match: async key => map.get(key)?.clone(), put: async (key, value) => {map.set(key, value.clone());},
+    keys: async () => [...map.keys()], delete: async key => map.delete(key)};
 }
 function harness(cache = storage()) {
   const available = new Map(), calls = [];
@@ -89,4 +90,25 @@ test('catalog hash and release index commitments must both match', async () => {
   assert.deepEqual(await verifiedCatalog(root,path,r,{fetcher:fetcher(good)}),m);
   await assert.rejects(verifiedCatalog(root,path,r,{fetcher:fetcher('0'.repeat(64))}),/校驗失敗/);
   await assert.rejects(verifiedCatalog(root,path,{...r,tgIndexSHA256:p.sha256},{fetcher:fetcher(good)}),/索引與發布不符/);
+});
+
+test('resource management counts each stored byte once and removes only its own regenerable files', async () => {
+  const {cache,available,make}=harness();
+  const a=await row('a.js','same'), b=await row('b.js','same');
+  available.set('a.js','same');available.set('b.js','same');
+  const record=await make().install(manifest('7',a,b),{retries:0});
+  const alien=resourceKey(new URL('https://local.invalid/production/'),a.sha256);
+  const minimal=markerKey(root,'bootstrap/entry');
+  await cache.put(alien,new Response('other deployment'));
+  await cache.put(minimal,new Response('safe setup'));
+  assert.deepEqual(await resourceInventory({root,cache,record}),{bytes:4,categories:{module:4}});
+  await clearPlayerResources({root,cache});
+  assert.equal(await make().active(),null);
+  assert.deepEqual(await cache.keys(),[alien,minimal]);
+});
+test('download and clear share a root-specific mutation lock', async () => {
+  const calls=[];
+  const locks={request:async (id,run)=>{calls.push(id);return run();}};
+  await withResourceMutation(root,()=>calls.push('job'),locks);
+  assert.deepEqual(calls,[markerKey(root,'mutation'),'job']);
 });

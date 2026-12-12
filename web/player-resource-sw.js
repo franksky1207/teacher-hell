@@ -6,6 +6,14 @@ const pinCache = new Map();
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
 self.addEventListener('message', event => {
+  if (event.data?.type === 'other-player-tabs' && event.source?.id) {
+    event.waitUntil((async () => {
+      const windows = await self.clients.matchAll({type:'window',includeUncontrolled:true});
+      const other = windows.some(client => client.id !== event.source.id && client.url.startsWith(self.registration.scope));
+      event.ports[0]?.postMessage({other});
+    })());
+    return;
+  }
   if (event.data?.type !== 'pin-player-release' || !/^[a-f0-9]{64}$/.test(event.data.releaseId) || !event.source?.id) return;
   event.waitUntil((async () => {
     try {

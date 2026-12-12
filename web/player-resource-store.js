@@ -141,3 +141,45 @@ export function createResourceStore({root, cache, device, fetcher = fetch}) {
   }
   return {status, install, active};
 }
+
+// Resource maintenance is confined to this site-root and this cache. Neither
+// Local Storage nor IndexedDB is opened by any operation in this module.
+export async function resourceInventory({root, cache, record}) {
+  const prefix = markerKey(root, 'sha256/');
+  const keys = (await cache.keys()).map(key => key.url ?? key).filter(url => url.startsWith(prefix));
+  const active = new Map();
+  for (const row of record?.manifest.files ?? []) {
+    if (Object.hasOwn(record.paths, row.path) && !active.has(row.sha256)) active.set(row.sha256, row.category);
+  }
+  const categories = {};
+  let bytes = 0, cursor = 0;
+  await Promise.all(Array.from({length: 8}, async () => {
+    while (cursor < keys.length) {
+      const key = keys[cursor++];
+      const response = await cache.match(key);
+      const size = Number(response?.headers.get('x-player-bytes'));
+      if (!response || !Number.isSafeInteger(size) || size < 0) continue;
+      const category = active.get(key.slice(prefix.length)) ?? 'retained';
+      categories[category] = (categories[category] ?? 0) + size;
+      bytes += size;
+    }
+  }));
+  return {bytes, categories};
+}
+
+export async function clearPlayerResources({root, cache}) {
+  const prefix = markerKey(root, '');
+  // Invalidation comes first: even an interrupted removal cannot launch.
+  await cache.delete(markerKey(root, 'active'));
+  const paths = (await cache.keys()).map(key => key.url ?? key).filter(url => {
+    const path = url.startsWith(prefix) ? url.slice(prefix.length) : '';
+    return /^(?:sha256|release|client|pending)\//.test(path) || path === 'pending';
+  });
+  for (let i = 0; i < paths.length; i += 32) {
+    await Promise.all(paths.slice(i, i + 32).map(url => cache.delete(url)));
+  }
+}
+
+export function withResourceMutation(root, task, locks = globalThis.navigator?.locks) {
+  return locks ? locks.request(markerKey(root, 'mutation'), task) : task();
+}

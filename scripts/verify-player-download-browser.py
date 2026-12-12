@@ -3,6 +3,7 @@ import json
 import os
 import time
 import tempfile
+import subprocess
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 
@@ -69,6 +70,62 @@ with sync_playwright() as p, tempfile.TemporaryDirectory(prefix='player-profile-
     expect(page.locator('.ui4-slot-card--empty')).to_have_count(3, timeout=45000)
     assert not errors, errors
     evidence['workerReadThreeSlots'] = True
+    if os.environ.get('PLAYER_TEST_SETTINGS') == '1':
+        fixture = json.loads(subprocess.check_output(['node','--input-type=module','-e', '''
+          import {daily} from './test/support/rescue-cards.js';
+          import {createSave} from './src/storage/format.js';
+          const {opening}=daily(4,1,false);
+          console.log(JSON.stringify(createSave(opening,opening)));
+        '''], text=True))
+        snap = """async fixture=>{
+          const origin = new URL('../', document.baseURI);
+          const cache = await caches.open('teacher-hell-player-files-v1');
+          const current = await (await cache.match(new URL('.player-cache/active',origin))).json();
+          async function module(base){
+            const path = Object.keys(current.paths).find(p=>p===base+'.js'||p.startsWith(base+'.r-'));
+            return import(new URL(path,origin));
+          }
+          const {createIndexedDBStorage} = await module('preview/src/storage/indexeddb');
+          const {rememberNames,readNameMemory} = await module('preview/src/storage/name-memory');
+          const namespace = 'test:three-page-formal-integrated-v1';
+          const db = createIndexedDBStorage({factory:indexedDB, namespace:'test',testId:'three-page-formal-integrated-v1'});
+          if(fixture){
+            for(const i of [1,2,3]) await db.write(i,fixture,null);
+            await rememberNames({factory:indexedDB,namespace,names:['驗收姓名']});
+            localStorage.setItem('teacher-hell:avg-text:v1','large');
+          }
+          const summaries = [];
+          for(const i of [1,2,3]){
+            const {token,payload} = await db.read(i);
+            const appearance=payload.world.numeric.evolution.world.registry.profiles;
+            summaries.push({token,appearance:Object.values(appearance).map(p=>p.appearance??null)});
+          }
+          await db.close();
+          return {summaries,names:await readNameMemory({factory:indexedDB,namespace}),
+                  preference:localStorage.getItem('teacher-hell:avg-text:v1')};
+        }"""
+        original = page.evaluate(snap,fixture)
+        page.goto(URL,wait_until='domcontentloaded')
+        page.get_by_role('button',name='設定',exact=True).click()
+        expect(page.locator('[data-resource-status]')).to_contain_text('資源齊全',timeout=30000)
+        page.get_by_role('button',name='驗證及修復').click()
+        expect(page.locator('[data-resource-status]')).to_contain_text('通過校驗',timeout=90000)
+        other = context.new_page()
+        other.goto(URL,wait_until='domcontentloaded')
+        expect(other.get_by_role('button',name='導師生涯指南',exact=True)).to_be_visible(timeout=45000)
+        page.on('dialog',lambda d:d.accept())
+        page.get_by_role('button',name='清除本機遊戲資源').click()
+        expect(page.locator('[data-resource-status]')).to_contain_text('請先關閉其他遊戲分頁')
+        assert page.evaluate(snap,None)==original
+        other.close()
+        page.get_by_role('button',name='清除本機遊戲資源').click()
+        expect(page.get_by_role('button',name='確認下載')).to_be_visible(timeout=45000)
+        assert not page.locator('html').get_attribute('data-release-id')
+        page.get_by_role('button',name='確認下載').click()
+        expect(page.get_by_role('button',name='導師生涯指南',exact=True)).to_be_visible(timeout=160000)
+        assert page.evaluate(snap,None)==original
+        evidence['resourceSettings']={'verified':True,'blockedWithSecondTab':True,
+           'explicitRedownload':True,'threeV3Saves':True,'appearanceNamesAndPreferences':True}
     context.close()
 Path(os.environ.get('PLAYER_EVIDENCE', '/tmp/player-download-evidence.json')).write_text(json.dumps(evidence, indent=2))
 print(json.dumps(evidence, indent=2))

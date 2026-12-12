@@ -32,7 +32,7 @@ test('review compiler denies forged opening anchors, unsupported profiles and un
  const m=JSON.parse(await readFile(join(root,'docs/19-B-資格續工進度.json')));
  const [id,p]=Object.entries(m.reviewed).find(([id])=>id.startsWith('G'));
  const row=JSON.parse((await readFile(join(root,p.packet),'utf8')).split('\n')[p.line-1]),s=tgCareerStory(id);
- assert.equal((await compileReviewRecord(root,s,row)).rule.sha256,s.sha256);
+ assert.equal((await compileReviewRecord(root,s,row)).rule.sha256,row.sha256); // Reproduce the authentic historical packet, not current broad rules.
  await assert.rejects(compileReviewRecord(root,s,{...row,quotes:{...row.quotes,opening:'不在本篇正文的證據'}}),/approved opening/);
  await assert.rejects(compileReviewRecord(root,s,{...row,profile:'auto-tag-G11'}),/approved profile/);
  await assert.rejects(compileReviewRecord(root,s,{...row,evidencePath:'docs/t648-owner-acceptance-20261129.json'}),/out of scope/);
@@ -147,7 +147,7 @@ test('named school subjects cannot be invented or added to an unassigned cast sl
  const id='G1092',p=m.reviewed[id],story=tgCareerStory(id);
  const row=JSON.parse((await readFile(join(root,p.packet),'utf8')).split('\n')[p.line-1]);
  const cleanup=await numericSourcePins(root)(story);
- await assert.rejects(compileReviewRecord(root,story,row),/pinned source mismatch/);
+ await assert.rejects(compileReviewRecord(root,story,{...row,sha256:'0'.repeat(64)}),/authenticated migration chain/);
  assert.equal((await compileReviewRecord(root,story,row,cleanup)).rule.roles[0].teachingSubject,'國文');
  await assert.rejects(compileReviewRecord(root,story,{...row,cast:[{...row.cast[0],teachingSubject:'藝能'}]},cleanup),/specific subject/);
  await assert.rejects(compileReviewRecord(root,story,{...row,cast:[{...row.cast[0],teachesHome:false}]},cleanup),/specific subject/);

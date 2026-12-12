@@ -37,7 +37,6 @@
     "test:failure:browser": "npm run build && node scripts/storage-browser.js --failure-only",
     "test:academic": "node scripts/project.js test academic",
     "test:game:browser": "npm run build && node scripts/game-browser.js",
-    "deploy:preview": "bash scripts/deploy-preview.sh",
     "test:senior:continuous": "node --max-old-space-size=4096 --expose-gc scripts/senior-integration.js",
     "test:senior:save": "node --max-old-space-size=4096 --expose-gc scripts/senior-verify-save.js",
     "test:senior:browser": "npm run build && node scripts/senior-browser.js",
@@ -47,7 +46,8 @@
     "content:production": "node scripts/check-story-production.mjs",
     "test:story-draft": "node --test test/story-draft-validator.test.js test/story-settlement-roles.test.js",
     "content:state-matrix": "node scripts/story-state-matrix.mjs",
-    "test:p": "node --test --test-concurrency=1 test/p-*.test.js test/p2-*.test.js test/background-unified.test.js scripts/p-event-pilot/contract.test.mjs"
+    "test:p": "node --test --test-concurrency=1 test/p-*.test.js test/p2-*.test.js test/background-unified.test.js scripts/p-event-pilot/contract.test.mjs",
+    "content:verify-current": "node scripts/verify-current-story-content.mjs"
   },
   "devDependencies": {
     "acorn": "8.15.0"

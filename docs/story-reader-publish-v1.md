@@ -7,3 +7,11 @@
 3. 經核准才使用手動且符合當次路徑白名單的流程，核對 Pages HEAD 並普通快轉，不強制更新；競爭提交時重做差異計畫。公開後實際確認入口、完整索引、代表故事和資源能載入；保留回退點及兩邊 SHA。無法保證安全時不部署。
 
 第 19～22 批發布後，背景驗收由 `/studio/`「美術素材庫 → 背景圖」承接；`/preview-p/` 是已退役的歷史路徑，不得復建。三頁發布須保留正式原稿與共用素材，依[實際發布和退役紀錄](19-22-三頁增量部署與背景頁退役-20261212.md)及增量工具循序驗收。
+
+## 2026-12-12｜舊單頁 writer 退役
+
+`npm run deploy:preview`、`scripts/deploy-preview.sh`、`scripts/deploy-story-reader.sh` 與 `.github/workflows/phase13-preview-publish.yml` 已移除；它們先前已 fail closed，並非現行正式發布流程。歷史文件中的舊路徑只作溯源，不可恢復整頁覆寫發布。
+
+現行工具分工為 `scripts/three-page-release.mjs`（正式來源契約）、`scripts/assemble-three-page-candidate.mjs`（隔離候選）、`scripts/three-page-pages-delta/`（固定 Pages 基準、白名單及增量驗證），並依第 24 批玩家資源 manifest、seal 與既有正式發布收據核對。這些工具仍不代表自動取得部署授權。
+
+`p-preview-publish.yml`、`story-avg-preview-publish.yml`、`story-reader-publish.yml` 雖沿用歷史檔名，目前僅做唯讀候選驗證，沒有呼叫上述已退役 writer，保留其有用驗收能力。

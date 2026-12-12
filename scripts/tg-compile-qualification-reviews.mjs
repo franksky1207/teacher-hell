@@ -1,5 +1,6 @@
 /** Repeatable 19-B review packets: only explicit source-reviewed profiles become eligible. */
-import {readFile,readdir,writeFile} from 'node:fs/promises';
+import {readFile,readdir} from 'node:fs/promises';
+import {historicalGSource} from './tg-historical-source.mjs';
 import {createHash} from 'node:crypto';
 import {basename,dirname,join,resolve,relative} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
@@ -14,6 +15,7 @@ import {TG_BASE_QUALIFICATIONS} from '../src/runtime/tg-eligibility.js';
 import {TG_DAY_CONDITIONS,TG_SLOT_CONDITIONS,isTgPeerMinimum} from '../src/runtime/tg-qualification-context.js';
 import {ACADEMIC_RECORD_QUERIES,ENTRANCE_RECORD_QUERIES,ENTRANCE_PEER_QUERIES} from '../src/runtime/record-qualifications.js';
 
+import {tgCareerStory} from '../src/runtime/tg-career-catalog.js';
 import {SCHOOL_SUBJECTS} from '../src/world/school-subjects.js';
 
 const repo=fileURLToPath(new URL('../',import.meta.url));
@@ -124,8 +126,11 @@ async function evidenceFor(root,story,review,cleanup=null,ownerRevision=null){
  }
  const data=JSON.parse(raw);
  if(story.type==='G'){
-  need(file===expected&&data.storyId===story.id&&data.seedId===story.seedId&&data.status==='stage3-passed'&&
-   data.stages?.stage3?.sourceVersion===story.sha256&&data.stages.stage3.semanticApproved===true&&data.stages.stage3.avgValidated===true,story.id,'G evidence mismatch');
+  const current=tgCareerStory(story.id);
+  const snapshot=await historicalGSource(root,current,story.sha256);
+  need(snapshot.evidence.stages?.stage3?.sourceVersion===story.sha256&&snapshot.evidence.stages.stage3.semanticApproved===true&&snapshot.evidence.stages.stage3.avgValidated===true,story.id,'G historical evidence mismatch');
+  need(file===expected&&data.storyId===story.id&&data.seedId===story.seedId&&data.status==='stage3-passed',story.id,'G evidence mismatch');
+  return {path:file,sha256:snapshot.evidenceSHA256};
  }else{
   // This archived independent approval used an ID map at the topic root.
   // Its recorded Git blobs are historical; current bytes are pinned and
@@ -295,16 +300,17 @@ function reviewChecks(checks,cast,id){
 export async function compileReviewRecord(root,story,entry,cleanup=null,ownerRevision=null){
  const id=story?.id??entry?.id;
  keys(entry,['id','sha256','profile','slots','dayKinds','timeProfile','dayRequirements','slotRequirements','cast','checks','participantInformedByOpening','quotes','local','external','state','reason','evidencePath','conflict'],id);
- need(story&&entry.id===id&&(entry.sha256===story.sha256||
+ const historical=story?.type==='G'&&entry.sha256!==story.sha256?await historicalGSource(root,story,entry.sha256):null;
+ need(story&&entry.id===id&&(historical||entry.sha256===story.sha256||
   (cleanup??ownerRevision)?.beforeSHA256===entry.sha256&&(cleanup??ownerRevision)?.afterSHA256===story.sha256),id,'unrecognized ID or pinned source mismatch');
  const currentRaw=await readFile(join(root,story.sourcePath),'utf8');
- const raw=cleanup?restorePreCleanupSource(currentRaw,cleanup):ownerRevision?restoreOwnerQualificationSource(currentRaw,ownerRevision):currentRaw;
+ const raw=historical?.raw??(cleanup?restorePreCleanupSource(currentRaw,cleanup):ownerRevision?restoreOwnerQualificationSource(currentRaw,ownerRevision):currentRaw);
  need(hash(raw)===entry.sha256,id,'source bytes changed');
  const sections=reviewSections(raw);
  keys(entry.quotes,Object.keys(sections),id);
  for(const [k,s] of Object.entries(sections))need(str(entry.quotes[k])&&s.includes(entry.quotes[k]),id,`quote is not in the approved ${k} section`);
  need(str(entry.local,6)&&str(entry.external,6),id,'separate opening and external reasoning required');
- const evidence=await evidenceFor(root,cleanup||ownerRevision?{...story,sha256:entry.sha256}:story,entry,cleanup,ownerRevision);
+ const evidence=await evidenceFor(root,historical||cleanup||ownerRevision?{...story,sha256:entry.sha256}:story,entry,cleanup,ownerRevision);
  if(entry.state==='engineering'||entry.state==='conflict'){
   need(str(entry.reason,6)&&!['profile','slots','dayKinds','timeProfile','dayRequirements','slotRequirements','cast','checks','participantInformedByOpening'].some(k=>Object.hasOwn(entry,k)),id,'unresolved entry cannot emit a rule');
   if(entry.state==='conflict'){
@@ -381,17 +387,18 @@ export async function compileQualificationReviews(root=repo){
    need(!Object.hasOwn(TG_BASE_QUALIFICATIONS,row.id)&&!Object.hasOwn(checked,row.id),`${path}:${i+1}`,`duplicate or already accepted ID ${row.id}`);
    const id=row.id, story=byId.get(id), old=archive.rows[id];
    let result;
+   const replacement=old&&story?.type==='G'&&old.newSourceSha256!==story.sha256?await historicalGSource(root,story,old.newSourceSha256):null;
    if(old&&story?.sha256!==row.sha256){
     need(row.state==='engineering'&&old.packet===path&&old.line===i+1&&old.rowSha256===hash(line)&&
-     old.oldSourceSha256===row.sha256&&old.newSourceSha256===story?.sha256&&
+     old.oldSourceSha256===row.sha256&&(old.newSourceSha256===story?.sha256||replacement?.sha256===old.newSourceSha256)&&
      old.oldEvidence?.path===(row.evidencePath??join(dirname(story.sourcePath),'驗收紀錄','evidence',id+'.json'))&&/^[a-f0-9]{64}$/.test(old.oldEvidence?.sha256),
      id,'historical unresolved packet does not match the authorized replacement');
     // Do not apply the old conditions to a new manuscript or newly emit an
     // executable rule. The new manuscript is checked by the B8 compiler.
     result={evidence:old.oldEvidence,unresolved:'engineering',reason:row.reason};
    }else{
-    const ownerRevision=story?.sha256!==row.sha256?await ownerPin(story):null;
-    const cleanup=!ownerRevision&&story?.sha256!==row.sha256?await pin(story):null;
+    const ownerRevision=story?.type!=='G'&&story?.sha256!==row.sha256?await ownerPin(story):null;
+    const cleanup=story?.type!=='G'&&!ownerRevision&&story?.sha256!==row.sha256?await pin(story):null;
     result=await compileReviewRecord(root,story,row,cleanup,ownerRevision);
    }
    checked[row.id]={packet:path,line:i+1,evidence:result.evidence};
@@ -401,7 +408,12 @@ export async function compileQualificationReviews(root=repo){
  }
  // Old qualification packets remain read-only history. Their SHA remains
  // the source actually reviewed, while the B8 compiler emits the current SHA.
- inventoryRows(catalogue.map(s=>accepted[s.id]?{...s,sha256:accepted[s.id].sha256}:s),{...TG_BASE_QUALIFICATIONS,...accepted});
+ const historicalCatalogue=await Promise.all(catalogue.map(async s=>{
+  const rule=accepted[s.id]??TG_BASE_QUALIFICATIONS[s.id];
+  if(rule&&s.type==='G'&&rule.sha256!==s.sha256)await historicalGSource(root,s,rule.sha256);
+  return rule?{...s,sha256:rule.sha256}:s;
+ }));
+ inventoryRows(historicalCatalogue,{...TG_BASE_QUALIFICATIONS,...accepted});
  const sorted=o=>Object.fromEntries(Object.entries(o).sort(([a],[b])=>order(a,b)));
  const pending=catalogue.map(s=>s.id).filter(id=>!Object.hasOwn(checked,id)&&!Object.hasOwn(TG_BASE_QUALIFICATIONS,id));
  const summary={total:catalogue.length,baseline:Object.keys(TG_BASE_QUALIFICATIONS).length,added:Object.keys(accepted).length,
@@ -410,17 +422,18 @@ export async function compileQualificationReviews(root=repo){
   reviewed:sorted(Object.fromEntries(Object.keys(accepted).map(id=>[id,checked[id]]))),rules:sorted(accepted),byId};
 }
 export async function syncReviewPackets({root=repo,check=true}={}){
+ if(!check)throw Error('Historical narrow-qualification writes are retired; check archived evidence only.');
  const {rules,byId,...manifest}=await compileQualificationReviews(root);
  const module='/* Generated by scripts/tg-compile-qualification-reviews.mjs. */\nexport const TG_REVIEW_PACKETS={\n'+
   Object.entries(rules).map(([id,r])=>' '+JSON.stringify(id)+':'+JSON.stringify(r)).join(',\n')+'\n};\n';
  for(const [path,s] of [[generated,module],[progress,JSON.stringify(manifest,null,2)+'\n']]){
   const target=join(root,path);
-  if(check)need(await readFile(target,'utf8')===s,path,'stale generated data; use --write');
-  else await writeFile(target,s);
+  need(await readFile(target,'utf8')===s,path,'historical generated data drift; do not overwrite current policy; review the authenticated historical source chain');
  }
  return manifest;
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
+ if(process.argv.includes('--write'))throw Error('Historical narrow-qualification write is retired. Use node scripts/verify-current-story-content.mjs for current policy; --check only reproduces archived evidence.');
  const args=process.argv.slice(2),next=args.find(a=>a.startsWith('--next')||a.startsWith('--engineering')),inspect=args.find(a=>a.startsWith('--inspect='));
  if(next||inspect){
   const r=await compileQualificationReviews();
@@ -436,5 +449,5 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
    console.log(JSON.stringify({story:s,sections:reviewSections(await readFile(join(repo,s.sourcePath),'utf8')),
     adjacentEvidence:join(dirname(s.sourcePath),'驗收紀錄','evidence',s.id+'.json')},null,2));
   }
- }else console.log(JSON.stringify((await syncReviewPackets({check:!args.includes('--write')})).summary));
+ }else console.log(JSON.stringify({mode:'historical-narrow-qualification-check',replacement:'scripts/verify-current-story-content.mjs',...(await syncReviewPackets()).summary}));
 }

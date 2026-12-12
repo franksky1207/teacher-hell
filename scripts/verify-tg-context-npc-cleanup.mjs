@@ -1,4 +1,6 @@
 /** Read-only verification of the numeric-only migration and the active catalog. */
+import {readTOwnerQualificationSourceSync,restoreOwnerQualificationSource} from './tg-owner-qualification-source-sync.js';
+import {historicalGSource} from './tg-historical-source.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
@@ -23,6 +25,7 @@ assert.equal(files.length,2400);
 assert.equal(audit.size,2400);
 assert.equal(Object.keys(TG_ACTIVE_QUALIFICATIONS).length,2400);
 const pin=numericSourcePins(root);
+const ownerRevisions=await readTOwnerQualificationSourceSync(root);
 const seeds=seedCodesFromMarkdown(await read('docs/事件四數值三層平衡種子2400組.md'));
 const windows=readTopicWindows(await read('docs/T1-T6-特定故事20主題與觸發日期.md'));
 const topics=new Set(windows.topics.keys());
@@ -32,7 +35,12 @@ for(const story of files){
  const md=await read(story.sourcePath);
  const checks=audit.get(story.id);
  assert.equal(checks.path,story.sourcePath,story.id);
- assert.equal(checks.afterSHA256,story.sha256,story.id);
+ if(story.type==='G'&&checks.afterSHA256!==story.sha256){
+  assert.equal((await historicalGSource(root,story,checks.afterSHA256)).sha256,checks.afterSHA256,story.id);
+ }else if(checks.afterSHA256!==story.sha256&&ownerRevisions.has(story.sourcePath)){
+  const restored=restoreOwnerQualificationSource(md,ownerRevisions.get(story.sourcePath));
+  assert.equal(createHash('sha256').update(restored).digest('hex'),checks.afterSHA256,story.id);
+ }else assert.equal(checks.afterSHA256,story.sha256,story.id);
  assert.equal(createHash('sha256').update(md).digest('hex'),story.sha256,story.id);
  assert.equal(TG_ACTIVE_QUALIFICATIONS[story.id]?.sha256,story.sha256,story.id);
  if(checks.beforeSHA256!==checks.afterSHA256){

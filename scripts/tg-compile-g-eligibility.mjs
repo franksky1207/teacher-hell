@@ -1,5 +1,6 @@
 /** Reviewed G eligibility is separate from the inventory of unverified prose. */
-import {readFile, writeFile} from 'node:fs/promises';
+import {historicalGSource} from './tg-historical-source.mjs';
+import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {syncTGCareerCatalog} from './tg-career-catalog.mjs';
@@ -50,9 +51,10 @@ export async function compileGEligibility(){
   if(!review){inventory.push({...witness,status:'needs-individual-review'});continue;}
   const [sha256,slotIds,anchor,evidence,role={key:'student_a',kind:'student',mode:'onsite'}]=review;
   // A version mismatch is an explicit invalidation, never a re-approval.
-  const text=await readFile(resolve(root,row.sourcePath),'utf8');
+  const snapshot=await historicalGSource(root,row,sha256);
+  const text=snapshot.raw;
   const sourceOpening=text.split(/^### 開場[^\r\n]*$/m)[1]?.split(/^### 四個最終教師選項/m)[0]??'';
-  if(row.sha256!==sha256||!sourceOpening.includes(anchor)||row.roleSlots.length!==1||row.roleSlots[0].key!==role.key)
+  if(snapshot.sha256!==sha256||!sourceOpening.includes(anchor)||row.roleSlots.length!==1||row.roleSlots[0].key!==role.key)
    throw Error('Reviewed G story version, opening or cast changed: '+row.id);
   result[row.id]={sha256,dayKinds:['school'],slotIds,roles:[role],evidence};
   inventory.push({...witness,status:'reviewed-executable',evidence});
@@ -62,6 +64,7 @@ export async function compileGEligibility(){
 }
 
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
+ if(!process.argv.includes('--check')&&!process.argv.includes('--inventory'))throw Error('Historical narrow-G generator is read-only and retired for new policy. Use node scripts/verify-current-story-content.mjs; --check/--inventory only reproduce historical evidence.');
  const {result,inventory}=await compileGEligibility();
  const output='/** Generated from individually reviewed G originals; no category defaults. */\n'+
   "import {freezeData} from '../calendar/civil.js';\n"+
@@ -70,6 +73,6 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
  if(process.argv.includes('--inventory')) console.log(JSON.stringify(inventory));
  else if(process.argv.includes('--check')){
   if(await readFile(generated,'utf8')!==output)throw Error('Stale reviewed G eligibility projection.');
-  console.log(`Verified ${Object.keys(result).length} individually reviewed G rows of ${inventory.length}.`);
- }else await writeFile(generated,output);
+  console.log(`Historical narrow-G archive verified: ${Object.keys(result).length} individually reviewed rows of ${inventory.length}. Current policy: node scripts/verify-current-story-content.mjs.`);
+ }else throw Error('Historical G write disabled; use the current read-only content gate.');
 }

@@ -5,8 +5,9 @@ import {relative, resolve, sep} from 'node:path';
 import {readStoryCatalog} from './story-catalog.js';
 import {readTopicWindows, storyPlaybackWindow, queryTWindowEligibility} from './story-windows.js';
 import {validateStoryDraft, seedCodesFromMarkdown} from './story-draft-validator.js';
-import {reviewEvidence, validateCausalEvidence} from './story-review-evidence.js';
+import {validateCausalEvidence} from './story-review-evidence.js';
 
+import {validateG1752Stage3Story} from './g1752-stage3.js';
 import {validateCurrentTReview} from './t-review-technical-lineage.js';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -134,18 +135,25 @@ async function main(){
  }else{
   if(idOrFlag&&!story)throw Error('找不到故事：'+idOrFlag);
   const evidence=evidenceIndex>=0?JSON.parse(await readFile(resolve(args[2]),'utf8')):null;
-  const targets=story?.type==='G'?[story,...records.filter(row=>row.type==='T')]:story?[story]:records.filter(row=>row.type!=='P');
+  const targets=story?[story]:records.filter(row=>row.type!=='P');
+  const assignments=new Map(JSON.parse(await read('data/g1752-fixed-seed-assignments.json')).assignments.map(row=>[row.storyId,row]));
   if(story?.type==='P')throw Error('P 依獨立日型與 H4 規格驗收');
-  const reports=targets.map(row=>{
+  const reports=[];
+  for(const row of targets){
+   if(row.type==='G'){
+    const currentEvidence=evidence&&row===story?evidence:JSON.parse(await readFile(resolve(row.path,'../驗收紀錄/evidence/'+row.storyId+'.json'),'utf8'));
+    const g=validateG1752Stage3Story({mdText:row.markdown,evidence:currentEvidence,filePath:row.path,expectedAssignment:assignments.get(row.storyId)});
+    reports.push({storyId:row.storyId,...g,mechanicalPass:g.errors.length===0&&g.state==='stage3-passed'&&!g.staleApproval});
+    continue;
+   }
    const rules={seeds,topics:new Set(windows.topics.keys()),windows};
    const report=validateStoryDraft(row.markdown,rules);
    if(evidence&&row===story){
-    if(row.type==='T')validateCurrentTReview(row.storyId,row.markdown,evidence,report,rules);
-    else reviewEvidence(evidence,report.details.choiceFlags,report.details.npcAudit,3);
+    validateCurrentTReview(row.storyId,row.markdown,evidence,report,rules);
     validateCausalEvidence(evidence,report.details.matrix);
    }
-   return {storyId:row.storyId,...report};
-  });
+   reports.push({storyId:row.storyId,...report});
+  }
   response={issues,reports,reviewEvidenceChecked:Boolean(evidence),requiresSemanticReview:true};
   if(issues.length||reports.some(report=>!report.mechanicalPass))process.exitCode=1;
  }

@@ -1,3 +1,4 @@
+import {historicalGSource} from './tg-historical-source.mjs';
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {dirname,join} from 'node:path';
@@ -14,6 +15,10 @@ export function numericSourcePins(repo){
   else{
    const item=JSON.parse(await readFile(join(repo,numericEvidencePath(story)),'utf8'));
    proof=item.contextualNpcNumericMigration;
+   if(proof&&item.directStateBalanceMigration){
+    await historicalGSource(repo,story,proof.beforeSHA256);
+    return proof; // Original signed contextual proof remains unchanged; lineage verified above.
+   }
   }
   if(!proof)return null;
   if(proof.storyId!==story.id||proof.sourcePath!==story.sourcePath||proof.afterSHA256!==story.sha256)

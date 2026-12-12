@@ -1,3 +1,4 @@
+import {projectRescueHistory} from './notebook-rescue.js';
 import {ABILITY_NAMES,STATE_NAMES} from '../src/player/panel.js';
 import {deriveWorldPanel} from '../src/social/reputation.js';
 import {teacherDisplayName} from '../src/runtime/teacher-profile.js';
@@ -53,9 +54,9 @@ export function projectNotebookTeacher(world){
    }
    if(h.type==='tg-career-confirm'){
     head=pick(h.data.panelAfter);observed(day,head);
-   }else if(h.type==='teacher-state-policy'||h.type==='p-career-complete'){
+   }else if(h.type==='teacher-state-policy'||h.type==='p-career-complete'||h.type==='rescue-card-use'){
     const receipt=byId.get(rid(h.attemptId,h.data.receiptId));
-    const states=receipt?.teacherStatePolicy?.after??receipt?.pTeacherState?.after??null;
+    const states=receipt?.teacherStatePolicy?.after??receipt?.pTeacherState?.after??receipt?.rescueCardState?.after??null;
     if(states){head={...head,...Object.fromEntries(STATE_NAMES.map(k=>[k,states[k]]))};observed(day,head);}
    }
    if(h.type==='semester-review')semesterStates.set(h.id,Object.fromEntries(STATE_NAMES.map(k=>[k,head[k]])));
@@ -71,7 +72,7 @@ export function projectNotebookTeacher(world){
  return {date,subject:run.plan.subject??null,name:teacherDisplayName(world),tenure:teacherTenure(world),
   difficulty:difficulty[run.plan.career?.difficulty]??null,className:n.registry?.classes[n.registry.homeClassId]?.name??null,
   year:world.position.serviceYear,semester:world.position.statisticsPeriodId??null,current,opening,
-  openingDate:origin?.at.date??null,hasOpeningStates:!!openingStates,daily,extrema,reports};
+  openingDate:origin?.at.date??null,hasOpeningStates:!!openingStates,daily,extrema,reports,rescue:projectRescueHistory(world)};
 }
 const termLabel=id=>{
  const m=/^(\d{4}):(autumn|spring)$/.exec(id??'');
@@ -82,6 +83,13 @@ function historyChart(d,name,range){
   range==='semester'?(d.reports.at(-1)?.date??d.openingDate):null;
  const points=d.daily.filter(x=>!since||x.date>=since).map(x=>({label:x.date,value:x.values[name]}));
  return lineChart({title:name+'｜每日結算',points,precision:panelPrecision(name)});
+}
+function rescueHistory(cards){
+ if(!cards)return '';
+ const rows=cards.entries.map(e=>'<li><time>'+esc(e.date)+'</time>　'+esc(e.title)+'・'+esc(e.result)+'</li>');
+ return '<details class="teacher-record__exact"><summary>救命卡紀錄</summary><p>持有 '+esc(cards.count)+
+  ' 張・累計使用 '+esc(cards.used)+' 張・累計補給（含年度獎勵） '+esc(cards.received)+' 張</p>'+
+  (rows.length?'<ol>'+rows.join('')+'</ol>':'<p>尚無使用或補給紀錄。</p>')+'</details>';
 }
 export function renderNotebookTeacher(d,metric='教學能力',range='semester'){
  if(!d)return '<p>正在讀取正式教師紀錄。</p>';
@@ -95,6 +103,7 @@ export function renderNotebookTeacher(d,metric='教學能力',range='semester'){
  <div class="teacher-record__hero"><div class="teacher-record__radar">${radarChart({title:'開局與目前六能力',axes:ABILITY_NAMES,series:[{label:'目前',values:ABILITY_NAMES.map(k=>d.current[k])},{label:'開局',values:ABILITY_NAMES.map(k=>d.opening[k])}],precision:2})}</div><div class="teacher-record__states"><h4>當前四狀態</h4>${STATE_NAMES.map(meter).join('')}<p class="notebook-hint">狀態為目前已保存數值；不同於長期能力。</p></div></div>
  <details class="teacher-record__exact"><summary>教師資料與六能力精確值</summary><dl class="teacher-record__identity"><dt>任教科目</dt><dd>${esc(d.subject)}</dd><dt>年資</dt><dd>${esc(d.tenure)} 年</dd><dt>難度</dt><dd>${esc(d.difficulty)}</dd><dt>導師班級</dt><dd>${esc(d.className)}</dd></dl>
  <div class="teacher-record__ability-values"><h4>長期能力</h4>${ABILITY_NAMES.map(meter).join('')}</div></details>
+ ${rescueHistory(d.rescue)}
  <section class="teacher-record__history"><h4>數值歷程</h4><p>僅列實際保存的結算日；尚未結算及快轉略過的日期不補值。</p>
  <div class="teacher-record__controls" aria-label="選擇數值">${controls(names.map(n=>[n,n]),'metric',metric)}</div>
  <div class="teacher-record__controls" aria-label="選擇範圍">${controls(Object.entries(TEACHER_RANGES),'range',range)}</div>

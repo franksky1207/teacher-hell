@@ -1,3 +1,4 @@
+import {projectRescueHistory} from './notebook-rescue.js';
 import {labelParts} from './ui-label.js';
 import {yearData} from '../src/calendar/calendar.js';
 import {TG_INTERACTION_FACT} from '../src/runtime/student-exposure.js';
@@ -60,6 +61,7 @@ export function projectPhase20Journal(world){
    append(movement==='out'?'學生轉出':'學生轉入',h.at.date,{people:names(id?[id]:[])});
   }
  }
+ for(const entry of projectRescueHistory(world)?.entries??[])append(entry.title,entry.date,{result:entry.result});
  for(const event of pCareerHistory(world)){
   if(!event.completed)continue;
   const h=finishes.get(event.occurrenceKey), receipt=h&&receipts.get(h.data.receiptId)?.pTeacherState;

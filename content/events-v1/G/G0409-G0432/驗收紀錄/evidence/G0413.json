@@ -218,17 +218,9 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:3-1": "同事實際表達第二節不想沿用箭頭流程",
-        "R1:teacher_a:4-4": "同事不再以導師喜歡與否決定是否提出反對",
         "R1:teacher:3-1": "導師當面辨別點頭與明確同意並說清撤案",
-        "R2:teacher_a:3-1": "同事在全班說明調整順序而非繼續敷衍點頭",
-        "R2:teacher_a:5-4": "導師不再強加原流程，減少同事被代決定的不滿",
         "R2:teacher:3-1": "導師與同事共同向學生清楚交代已同意的調整",
-        "R3:teacher_a:3-1": "同事說明下一節不加新試法的具體界線",
-        "R3:teacher_a:4-4": "同事願要求下次別把點頭當同意而非只求導師認可",
         "R3:teacher:3-1": "導師實際說清不加新試驗並約可用工作時段",
-        "R4:teacher_a:5-4": "導師讓同事使用本來準備的課，減少被代決定反感",
-        "R4:teacher_a:3-1": "同事直接向學生說明自己的授課步驟",
         "R4:teacher:3-1": "導師明確撤回自己臨時提案並協助合法課程"
       },
       "semanticReviewed": true,
@@ -264,7 +256,114 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2a16755c82febef91cdbd5ca001c1017a391e3559970128bade0997863c7dfd7",
+    "draftSha256": "9ef315bd723a6d552116848c0b7e1928adb86f0904dbafab71fbeef89af325be",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0413",
+    "sourcePath": "content/events-v1/G/G0409-G0432/G0413.md",
+    "beforeSHA256": "2a16755c82febef91cdbd5ca001c1017a391e3559970128bade0997863c7dfd7",
+    "afterSHA256": "9ef315bd723a6d552116848c0b7e1928adb86f0904dbafab71fbeef89af325be",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 231,
+        "before": "teacher_a:3-1:+1;teacher_a:4-4:-1;teacher:3-1:+1",
+        "after": "teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "4-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 238,
+        "before": "teacher_a:3-1:+1;teacher_a:5-4:-1;teacher:3-1:+1",
+        "after": "teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 245,
+        "before": "teacher_a:3-1:+1;teacher_a:4-4:-1;teacher:3-1:+1",
+        "after": "teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "4-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 252,
+        "before": "teacher_a:5-4:-1;teacher_a:3-1:+1;teacher:3-1:+1",
+        "after": "teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "3ce3ccccc736c3152be3e41a5e78b6ad56aa22093df4745cd683eb1ccc80e80c",
+    "previousDraftSHA256": "2a16755c82febef91cdbd5ca001c1017a391e3559970128bade0997863c7dfd7",
+    "removedReasonKeys": [
+      "R1:teacher_a:3-1",
+      "R1:teacher_a:4-4",
+      "R2:teacher_a:3-1",
+      "R2:teacher_a:5-4",
+      "R3:teacher_a:3-1",
+      "R3:teacher_a:4-4",
+      "R4:teacher_a:5-4",
+      "R4:teacher_a:3-1"
+    ]
+  },
+  "directStateBalanceMigration": {
+    "version": 1,
+    "scope": "G1752-balanced-direct-states-only",
+    "storyId": "G0413",
+    "sourcePath": "content/events-v1/G/G0409-G0432/G0413.md",
+    "baselineCommit": "2a2b65775dbc4f9c54842ba25d71d970925610ca",
+    "studySHA256": "9ad7a1efe456f310de15d37ab1c5e8da190ee30870f3c0445074479f2b988760",
+    "originallyApprovedSHA256": "2a16755c82febef91cdbd5ca001c1017a391e3559970128bade0997863c7dfd7",
+    "beforeSHA256": "9ef315bd723a6d552116848c0b7e1928adb86f0904dbafab71fbeef89af325be",
+    "afterSHA256": "16016f4dcc2c52a77229f7603e3e96ee91a327c5a89a73d0a6db5075c59c473e",
+    "previousEvidenceSHA256": "0ffad12b09a42b1031b33ed5f40ba05eeebbd69caa6e0d16626320196f180eaf",
+    "previousEvidenceRecordSHA256": "ce3710d0922263af2df20ae79ea64a5764251beb526aa8157b3d20f6a34aeb0f",
+    "qualificationSourceSHA256": "2a16755c82febef91cdbd5ca001c1017a391e3559970128bade0997863c7dfd7",
+    "qualificationEvidenceSHA256": "3ce3ccccc736c3152be3e41a5e78b6ad56aa22093df4745cd683eb1ccc80e80c"
   }
 }

@@ -147,24 +147,12 @@
       "nonZeroDeltaReasons": {
         "R1:teacher:6-3": "導師當場與科任協作展示核對與勘誤，溝通主動性提升。",
         "R1:teacher:11-1": "導師為課堂核對增加講解與後續修正任務，工作負荷增加。",
-        "R1:subject_teacher:8-2": "科任在教師協作下實際完成正確勘誤，對導師核對教法的專業質疑下降。",
-        "R1:subject_teacher:1-2": "科任面對錯頁停止急於插話，轉為逐項核對，當次衝動性下降。",
-        "R1:subject_teacher:6-3": "科任當眾接續教師示範並與學生討論錯置頁，互動增加。",
         "R2:teacher:6-3": "導師主動私下協助科任宣布錯誤並完成教學轉場，交流增加。",
         "R2:teacher:11-1": "教師新增核對科任新版頁碼的課後工作，任務負荷增加。",
-        "R2:subject_teacher:1-2": "科任停下倉促當堂重印，先核實答案，衝動性下降。",
-        "R2:subject_teacher:8-2": "導師不藉機否定科任專業而協助保留進度，科任對其教學判斷的質疑降低。",
-        "R2:subject_teacher:6-3": "科任自己向班上承認錯誤並交接課後更正，互動主動性增加。",
         "R3:teacher:6-3": "教師主動以幽默介入兩師爭執並完成公開核對，互動增加。",
         "R3:teacher:11-1": "教師追加私下向科任釐清玩笑與核對頁碼的工作，負荷增加。",
-        "R3:subject_teacher:1-2": "科任停止急於替錯頁辯解而先承認貼誤，衝動處理下降。",
-        "R3:subject_teacher:8-2": "經共同核對且導師保留其更正權責，科任對導師原方法的質疑下降。",
-        "R3:subject_teacher:6-3": "科任自己當眾說明更正內容，參與交流增加。",
         "R4:teacher:6-3": "教師主動與科任共同主持勘誤及補充檢查方法，溝通增加。",
-        "R4:teacher:11-1": "教師配合延後原定題目並另需調整下堂進度，任務負荷增加。",
-        "R4:subject_teacher:1-2": "科任沒有再以趕工直接發答案，改逐步反推檢核，衝動性下降。",
-        "R4:subject_teacher:8-2": "科任親眼見導師原核對方法有實際效用，對其專業質疑減少。",
-        "R4:subject_teacher:6-3": "科任當場獨立承認、示範並回應學生疑問，互動增加。"
+        "R4:teacher:11-1": "教師配合延後原定題目並另需調整下堂進度，任務負荷增加。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex Independent Reviewer (B73)"
@@ -187,7 +175,138 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a84ba3c3e6364c9aa600388f6583a7ba06eab8d4386bfa6024073f1206b32524",
+    "draftSha256": "3fec048477f58eb8713837926b340ab7ca911eb9cbb7212dd979c9e23afa7c22",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1733",
+    "sourcePath": "content/events-v1/G/G1729-G1752/G1733.md",
+    "beforeSHA256": "a84ba3c3e6364c9aa600388f6583a7ba06eab8d4386bfa6024073f1206b32524",
+    "afterSHA256": "3fec048477f58eb8713837926b340ab7ca911eb9cbb7212dd979c9e23afa7c22",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 219,
+        "before": "teacher:6-3:+1；teacher:11-1:+1；subject_teacher:8-2:-1；subject_teacher:1-2:-1；subject_teacher:6-3:+1",
+        "after": "teacher:6-3:+1；teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "subject_teacher",
+            "code": "8-2",
+            "delta": -1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "1-2",
+            "delta": -1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "6-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 226,
+        "before": "teacher:6-3:+1；teacher:11-1:+1；subject_teacher:1-2:-1；subject_teacher:8-2:-1；subject_teacher:6-3:+1",
+        "after": "teacher:6-3:+1；teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "subject_teacher",
+            "code": "1-2",
+            "delta": -1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "8-2",
+            "delta": -1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "6-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 233,
+        "before": "teacher:6-3:+1；teacher:11-1:+1；subject_teacher:1-2:-1；subject_teacher:8-2:-1；subject_teacher:6-3:+1",
+        "after": "teacher:6-3:+1；teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "subject_teacher",
+            "code": "1-2",
+            "delta": -1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "8-2",
+            "delta": -1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "6-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 240,
+        "before": "teacher:6-3:+1；teacher:11-1:+1；subject_teacher:1-2:-1；subject_teacher:8-2:-1；subject_teacher:6-3:+1",
+        "after": "teacher:6-3:+1；teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "subject_teacher",
+            "code": "1-2",
+            "delta": -1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "8-2",
+            "delta": -1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "6-3",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "95a357f6d3dc8330880a43e09e57463baafe7c048145c3af6ddd3232be22737f",
+    "previousDraftSHA256": "a84ba3c3e6364c9aa600388f6583a7ba06eab8d4386bfa6024073f1206b32524",
+    "removedReasonKeys": [
+      "R1:subject_teacher:8-2",
+      "R1:subject_teacher:1-2",
+      "R1:subject_teacher:6-3",
+      "R2:subject_teacher:1-2",
+      "R2:subject_teacher:8-2",
+      "R2:subject_teacher:6-3",
+      "R3:subject_teacher:1-2",
+      "R3:subject_teacher:8-2",
+      "R3:subject_teacher:6-3",
+      "R4:subject_teacher:1-2",
+      "R4:subject_teacher:8-2",
+      "R4:subject_teacher:6-3"
+    ]
+  },
+  "directStateBalanceMigration": {
+    "version": 1,
+    "scope": "G1752-balanced-direct-states-only",
+    "storyId": "G1733",
+    "sourcePath": "content/events-v1/G/G1729-G1752/G1733.md",
+    "baselineCommit": "2a2b65775dbc4f9c54842ba25d71d970925610ca",
+    "studySHA256": "9ad7a1efe456f310de15d37ab1c5e8da190ee30870f3c0445074479f2b988760",
+    "originallyApprovedSHA256": "a84ba3c3e6364c9aa600388f6583a7ba06eab8d4386bfa6024073f1206b32524",
+    "beforeSHA256": "3fec048477f58eb8713837926b340ab7ca911eb9cbb7212dd979c9e23afa7c22",
+    "afterSHA256": "70cc951ad7d0daefb23006cbc19758d940a82a40d2a0ae7fe0ed3ca404699c90",
+    "previousEvidenceSHA256": "efbdd8535193d88649a90e5c814952905fc7f9fbe392f232b8744af77ae18c27",
+    "previousEvidenceRecordSHA256": "6c8f9b5924ee3d6a43ae2f5ef02999c3924534cf7b46dd078e05dbe701169e4d",
+    "qualificationSourceSHA256": "a84ba3c3e6364c9aa600388f6583a7ba06eab8d4386bfa6024073f1206b32524",
+    "qualificationEvidenceSHA256": "95a357f6d3dc8330880a43e09e57463baafe7c048145c3af6ddd3232be22737f"
   }
 }

@@ -63,7 +63,7 @@ test('world crisis resolves formal reputation, ignores tenure directly, and retu
   assert.throws(()=>crisisCandidateParameters(w,[{id:'bad',eligible:true,channels:['unknown']}]));
 });
 
-test('N4 evolution and N6 confirmed impacts/recovery rederive risk without mutating receipts',()=>{
+test('N4 evolution and N6 confirmed impacts rederive risk without mutating receipts',()=>{
   const w=make();let e=startEvolution(w,{seed:10,date:'2026-08-28',schoolYearId:'Y1',openingId:'O1'});
   const day=date=>({date,schoolYearId:'Y1',openingId:'O1',serviceYear:1});
   e=advanceDay(e,day('2026-08-28'));let s=startSettlement(e,{seed:20261101,attemptId:'attempt'});
@@ -71,7 +71,7 @@ test('N4 evolution and N6 confirmed impacts/recovery rederive risk without mutat
   const start=worldCrisis(s.evolution.world).score;
   s=settleResult(s,req('impact',{type:'direct',changes:['2-1','2-2','2-3'].map(code=>({target:{kind:'player-person',id:'teacher'},code,delta:100}))}));
   assert.ok(worldCrisis(s.evolution.world).score<start);
-  s=settleResult(s,req('rest',{type:'recovery',context:{kind:'weekend',periodId:'weekend',startHour:12,hours:4,availableHours:4,resources:1,permitted:true}}));
+  assert.throws(()=>settleResult(s,req('rest',{type:'recovery',context:{kind:'weekend',periodId:'weekend',startHour:12,hours:4,availableHours:4,resources:1,permitted:true}})),/retired/);
   s=advanceSettlementDay(s,day('2026-08-29'));
   const saved=JSON.stringify(s),risk=worldCrisis(s.evolution.world);
   for(let i=0;i<10;i++)assert.deepEqual(worldCrisis(s.evolution.world),risk);

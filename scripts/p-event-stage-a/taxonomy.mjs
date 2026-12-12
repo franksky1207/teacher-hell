@@ -1,9 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { calendarDay, gradeAt } from '../../src/calendar/calendar.js';
+import { datesBetween } from '../../src/calendar/civil.js';
 import { p4CalendarPool } from '../../src/runtime/p-career.js';
 
 const read = filename => readFileSync(new URL('../../docs/story-production-v1/' + filename, import.meta.url), 'utf8');
+// CAPS is the frozen P1–P5 career/publication scope; P6 is opt-in preview only.
 export const CAPS = Object.freeze({P1:243,P2:63,P3:87,P4:111,P5:102});
+export const PREVIEW_CAPS = Object.freeze({...CAPS,P6:12});
 const trim = s => s.trim();
 function group(id,label,topics,quota) { return {id,label,topics,...(quota===undefined?{}:{quota})}; }
 function topic(id,label,quota,extra={}) {return {id,label,...(quota===undefined?{}:{quota}),...extra};}
@@ -228,7 +231,31 @@ export function p4PoolForDate(taxonomy,date,grade) {
   const t=g?.topics.find(t=>t.dates.includes(date));
   return t?{groupId:g.id,topicId:t.id}:null;
 }
-export function planTaxonomy() {
+function p6Groups() {
+  const summary=readFileSync(new URL('../../content/events-v1/P/P6/故事主題與摘要規劃.md',import.meta.url),'utf8');
+  const rows=summary.split('## 二、四週主題與故事索引\n')[1]?.split('\n## ')[0].split('\n')??[];
+  const pools=[];
+  for(const row of rows) {
+    const cells=row.split('|').slice(1,-1).map(trim);
+    if(cells.length!==4||!/^P6-\d{3}$/.test(cells[2]))continue;
+    const [,start,end]=/(\d{2}\/\d{2})～(\d{2}\/\d{2})/.exec(cells[0])??[];
+    if(start&&end){
+      const dates=datesBetween('2029-'+start.replace('/','-'),'2029-'+end.replace('/','-'));
+      pools.push(topic('week-'+(pools.length+1),cells[0],3,{dates,storyIds:[],titles:{}}));
+    }
+    const pool=pools.at(-1);
+    if(!pool||!cells[3])throw new Error('P6 approved summary has a missing week or title: '+cells[2]);
+    pool.storyIds.push(cells[2]);
+    pool.titles[cells[2]]=cells[3];
+  }
+  const ids=pools.flatMap(pool=>pool.storyIds), dates=pools.flatMap(pool=>pool.dates);
+  if(pools.length!==4||pools.some(pool=>pool.storyIds.length!==3||pool.dates.length!==7)||
+    ids.length!==PREVIEW_CAPS.P6||ids.some((id,i)=>id!=='P6-'+String(i+1).padStart(3,'0'))||
+    JSON.stringify(dates)!==JSON.stringify(datesBetween('2029-06-02','2029-06-29')))
+    throw new Error('P6 approved summary must cover four exact H4 weeks, each with three fixed IDs');
+  return [group('after-graduation','畢業後生活事件',pools,PREVIEW_CAPS.P6)];
+}
+export function planTaxonomy({includeP6=false}={}) {
   // Read the four dedicated rules too. Refuse silent drift instead of minting substitute pools.
   for(const [c,n,anchors] of [
     ['P2',63,['寒假 30','暑假 33']], ['P3',87,['春節 54','其他節日 33']], ['P4',111,['17 個獨立抽選池','80 個適用日']], ['P5',102,['34 天','29 小類']]
@@ -244,7 +271,8 @@ export function planTaxonomy() {
       group('spring-festival','春節',[topic('spring-festival','除夕至初五',54)],54)
     ]},
     {category:'P4',label:'考試、家長日、週六自習等',groups:p4Groups()},
-    {category:'P5',label:'校園活動',groups:p5Groups()}
+    {category:'P5',label:'校園活動',groups:p5Groups()},
+    ...(includeP6?[{category:'P6',label:'畢業後生活事件',groups:p6Groups()}]:[])
   ];
 }
 export function classificationIn(taxonomy, category, {groupId, topicId}) {

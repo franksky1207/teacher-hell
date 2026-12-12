@@ -41,7 +41,7 @@ test('AVG story picker: search by ID or title without loading full story data',(
  assert.deepEqual(pickAvgStories(stories,{kind:'T',query:'007'}).map(s=>s.storyId),['T1-007']);
 });
 
-import {adjacentAvgResultId} from '../web/story-performance-preview.js';
+import {AVG_DEMO_ID,adjacentAvgResultId,loadStoryIndex} from '../web/story-performance-preview.js';
 test('AVG result previous/next cycles seamlessly through R1–R8',()=>{
  const preview={detail:{results:Array.from({length:8},(_,i)=>({id:'R'+(i+1)}))}};
  assert.equal(adjacentAvgResultId(preview,'R1',-1),'R8');
@@ -57,7 +57,7 @@ test('AVG result previous/next cycles seamlessly through R1–R8',()=>{
 // until the explicit confirmation action is clicked.
 test('AVG settings selector exposes explicit confirmation and does not autostart upon story choice',async()=>{
  const {readFile}=await import('node:fs/promises');
- const src=await readFile(new URL('../web/game.js',import.meta.url),'utf8');
+ const src=await readFile(new URL('../web/studio.js',import.meta.url),'utf8');
  assert.match(src,/async function chooseAvgDraftStory\(id\)/);
  assert.match(src,/if\(action\.startsWith\('avg-select-story:'\)\)\{await chooseAvgDraftStory/);
  assert.match(src,/if\(action==='avg-start'\)\{confirmAvgDraft\(\)/);
@@ -66,9 +66,21 @@ test('AVG settings selector exposes explicit confirmation and does not autostart
  assert.doesNotMatch(src,/async function startAvgPreview\(\)/);
 });
 
-test('AVG formal settings only lists actual published stories, not the legacy demo entry',async()=>{
+test('AVG formal settings only lists actual published stories; synthetic demo is a separate explicit action',async t=>{
  const {readFile}=await import('node:fs/promises');
- const src=await readFile(new URL('../web/game.js',import.meta.url),'utf8');
- assert.doesNotMatch(src,/完整演出示範|avg-picker-demo|AVG_DEMO_ID|loadAvgDemo/);
+ const src=await readFile(new URL('../web/studio.js',import.meta.url),'utf8');
  assert.match(src,/renderAvgStoryPicker\(avgPreview\.index,avgPicker/);
+ assert.match(src,/button\('完整演出示範（合成）','avg-demo'\)/);
+ assert.doesNotMatch(src,/avg-select-story:avg-demo|avg-picker-demo|avgPreview\.index\.(?:push|unshift)\([^;]*(?:AVG_DEMO_ID|loadAvgDemo)/);
+ const story={storyId:'T1-001',detail:'stories/T1-001.json',type:'T',topicId:'T1-1',title:'正式內容'};
+ let rows=[story];
+ t.mock.method(globalThis,'fetch',async()=>new Response(JSON.stringify({
+  schemaVersion:1,count:rows.length,sourceCommit:'fixture',sourceBranch:'fixture',stories:rows
+ })));
+ const catalog=await loadStoryIndex(new URL('https://example.invalid/'));
+ const html=renderAvgStoryPicker(catalog,{kind:'T',term:'T1'});
+ assert.match(html,/data-action="avg-select-story:T1-001"/);
+ assert.doesNotMatch(html,/完整演出示範|avg-demo/);
+ rows=[...rows,{storyId:AVG_DEMO_ID,detail:'stories/'+AVG_DEMO_ID+'.json'}];
+ await assert.rejects(loadStoryIndex(new URL('https://example.invalid/')),/故事索引格式不符/);
 });

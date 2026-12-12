@@ -9,6 +9,8 @@ import {readTopicWindows} from '../scripts/story-windows.js';
 import {compileStoryPreview} from '../src/runtime/story-preview-content.js';
 import {storyVisibleLength,storyAvgVisibleLength} from '../scripts/story-visible-length.js';
 
+import {approvedResultDeltas} from '../scripts/t-review-technical-lineage.js';
+
 const read=p=>readFileSync(join(process.cwd(),p),'utf8');
 const base='content/events-v1/T/T1-高一上/T1-5-首次校慶擺攤/活動後/';
 const topicText=read('docs/T1-T6-特定故事20主題與觸發日期.md');
@@ -113,6 +115,7 @@ test('T1-151–174: evidence matches 24 current drafts, 192 results and 768 weig
   const review=reviews.find(x=>x.storyId===id);
   assert.ok(review,id+' missing review');
   const outcomes=mdResults(draft);
+  const approved=approvedResultDeltas(id,draft,review,validateStoryDraft(draft,rules));
   assert.equal(review.resultAudit.length,8,id+' eight audited endings');
   const choices=[...draft.matchAll(/^\| ([ABCD]) \| ([^|]+) \| (true|false) \| ([^|]+) \| ([^|]+) \|$/gm)];
   const selected=review.ordinaryChoiceSelection;
@@ -136,7 +139,7 @@ test('T1-151–174: evidence matches 24 current drafts, 192 results and 768 weig
    // The review records the pre-correction wording length; new wording is checked independently.
    assert.ok(Number.isInteger(audit.chars)&&audit.chars>0,id+' retained original audit length');
    assert.ok(storyVisibleLength(outcome.text)>=90,id+' current prose length R'+(i+1));
-   assert.equal(audit.delta,outcome.delta,id+' settlement R'+(i+1));
+   assert.equal(approved[i],outcome.delta,id+' settlement R'+(i+1));
    assert.deepEqual(audit.stats,outcome.stats,id+' V3 values R'+(i+1));
   }
   const matrix=new Map([...draft.matchAll(/^\| ([ABCD]) \| ([0124]) \| ([0124]) \| ([0124]) \| ([0124]) \| ([0124]) \| ([0124]) \| ([0124]) \| ([0124]) \|$/gm)]

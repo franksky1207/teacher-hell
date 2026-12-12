@@ -7,7 +7,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { BACKGROUND_ENTRIES, BACKGROUND_GROUPS } from '../../web/background-scenes.js';
 import { projectPPage } from '../../web/p-story-avg.js';
-import { CAPS } from './taxonomy.mjs';
+import { CAPS, PREVIEW_CAPS, planTaxonomy } from './taxonomy.mjs';
 import { inputsFrom, preparePRelease } from './release.mjs';
 import { sha256 } from './contract.mjs';
 import { parseP2Itineraries, checkP2Itinerary } from './p2-itinerary.mjs';
@@ -45,11 +45,17 @@ async function assetInventory(){
  await visit('web/assets');
  return new Set(paths);
 }
-export async function prepareV1P({sourceCommit, mode='production', categories=Object.keys(CAPS), source}){
+export async function prepareV1P({sourceCommit, mode='production', categories=Object.keys(CAPS), source, previewP6Weeks=4}){
+ requireIt(Number.isInteger(previewP6Weeks)&&previewP6Weeks>=1&&previewP6Weeks<=4,'invalid P6 preview week count');
+ const includeP6=categories.includes('P6');
  requireIt(testHex(sourceCommit),'supply the main-source checkout commit');
  const info=await verifyV1Backgrounds();
  const inputPath=source??(mode==='synthetic-test'?resolve(root,'scripts/p-event-stage-a/fixtures.json'):resolve(root,'content/events-v1/P'));
- const inputs=await inputsFrom(inputPath,mode,categories);
+ // Incremental acceptance still verifies a complete authorized prefix, never an
+ // incomplete pool. The normal 606-story release/career route never opts in.
+ const p6Ids=Array.from({length:previewP6Weeks*3},(_,i)=>'P6-'+String(i+1).padStart(3,'0'));
+ const inputs=await inputsFrom(inputPath,mode,categories,
+  includeP6&&previewP6Weeks<4?{p6StoryIds:new Set(p6Ids)}:undefined);
  if(mode==='production'&&categories.includes('P2')){
   const itineraries=new Map(parseP2Itineraries().map(row=>[row.id,row]));
   for(const {bytes} of inputs){
@@ -58,10 +64,11 @@ export async function prepareV1P({sourceCommit, mode='production', categories=Ob
   }
  }
  const prepared=await preparePRelease(inputs,{mode,sourceCommit,backgroundCommit:info.main,
-  assetCommit:sourceCommit,backgroundGroups:BACKGROUND_GROUPS,assets:await assetInventory(),projectPage:projectPPage});
+  assetCommit:sourceCommit,backgroundGroups:BACKGROUND_GROUPS,assets:await assetInventory(),projectPage:projectPPage,
+  taxonomy:planTaxonomy({includeP6})});
  if(mode==='production')for(const category of categories){
   const ids=prepared.manifest.stories.filter(row=>row.category===category).map(row=>row.id);
-  const expected=Array.from({length:CAPS[category]},(_,i)=>category+'-'+String(i+1).padStart(3,'0'));
+  const expected=category==='P6'?p6Ids:Array.from({length:PREVIEW_CAPS[category]},(_,i)=>category+'-'+String(i+1).padStart(3,'0'));
   requireIt(ids.length===expected.length&&ids.every((id,i)=>id===expected[i]),'incomplete catalogue: '+category);
  }
  return {...prepared,info};

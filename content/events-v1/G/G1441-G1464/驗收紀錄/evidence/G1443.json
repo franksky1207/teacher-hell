@@ -147,23 +147,11 @@
       "nonZeroDeltaReasons": {
         "R1:teacher:2-1": "冷靜將舊排課不滿與成績交付拆開，降低當場怒氣。",
         "R1:teacher:6-2": "不隨辦公室新系統風向起舞，堅持自有核對節奏。",
-        "R1:teacher_a:2-1": "被直接點出舊怨後收住高聲指責，怒氣略降。",
-        "R1:teacher_a:5-4": "看見教師願另約處理排課舊怨，不滿略降。",
-        "R1:teacher_a:8-2": "臨走仍斜眼質疑紙本統計表，專業疑慮未消反略升。",
         "R2:teacher:2-1": "不忍在全辦公室被喊懶，直球邀談並壓住火氣直接面對。",
-        "R2:teacher_a:2-1": "在小會議室正面交鋒時臉色漲紅，怒氣略升。",
-        "R2:teacher_a:5-4": "認為教師小題大作，私人不滿略升。",
-        "R2:teacher_a:8-2": "嘴硬別班都能配合，對教師做法質疑仍升。",
         "R3:teacher:2-1": "壓住情緒冷靜拒絕非必要重工，憤怒感下降。",
         "R3:teacher:6-2": "明確拒絕跟風未核可新系統，獨立判斷提升。",
-        "R3:teacher_a:2-1": "遭拒後蓋上螢幕冷嘲熱諷，怒氣上升。",
-        "R3:teacher_a:5-4": "認定教師頑固不配合，私人不滿明顯升高。",
-        "R3:teacher_a:8-2": "更確信教師效率落後又推託，專業質疑明顯升高。",
         "R4:teacher:2-1": "忍著被當成落後者的不甘加班轉檔，內心悶氣略升。",
-        "R4:teacher:6-2": "為順應對方新系統格式而多做一次妥協。",
-        "R4:teacher_a:2-1": "拿到轉檔後如願以償，當場火氣明顯消退。",
-        "R4:teacher_a:6-2": "更深信辦公室流行的新工具確實比手工統計強。",
-        "R4:teacher_a:8-2": "將教師妥協轉檔視為原本流程落後的證明。"
+        "R4:teacher:6-2": "為順應對方新系統格式而多做一次妥協。"
       },
       "semanticReviewed": true,
       "reviewer": "Google Agent Independent Reviewer (B61)"
@@ -186,7 +174,138 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "286f824f99d7be14f3ba1fd0084b03704dfe035420dc164e7bf00dc45f4fd4d1",
+    "draftSha256": "eb5e2610c6d5340c2a12da3228ade76dfad89296fa95ff14f6b46b342b53534e",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1443",
+    "sourcePath": "content/events-v1/G/G1441-G1464/G1443.md",
+    "beforeSHA256": "286f824f99d7be14f3ba1fd0084b03704dfe035420dc164e7bf00dc45f4fd4d1",
+    "afterSHA256": "eb5e2610c6d5340c2a12da3228ade76dfad89296fa95ff14f6b46b342b53534e",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 221,
+        "before": "teacher:2-1:-1; teacher:6-2:-1; teacher_a:2-1:-1; teacher_a:5-4:-1; teacher_a:8-2:+1",
+        "after": "teacher:2-1:-1; teacher:6-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-1",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 228,
+        "before": "teacher:2-1:+2; teacher_a:2-1:+1; teacher_a:5-4:+1; teacher_a:8-2:+1",
+        "after": "teacher:2-1:+2",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 235,
+        "before": "teacher:2-1:-1; teacher:6-2:-1; teacher_a:2-1:+1; teacher_a:5-4:+2; teacher_a:8-2:+2",
+        "after": "teacher:2-1:-1; teacher:6-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-4",
+            "delta": 2
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 242,
+        "before": "teacher:2-1:+1; teacher:6-2:+1; teacher_a:2-1:-2; teacher_a:6-2:+1; teacher_a:8-2:+1",
+        "after": "teacher:2-1:+1; teacher:6-2:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-1",
+            "delta": -2
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "a3e9d73c927ffe146932a9af0bf06bd10b4663e77f1e691e33838b544e3373f7",
+    "previousDraftSHA256": "286f824f99d7be14f3ba1fd0084b03704dfe035420dc164e7bf00dc45f4fd4d1",
+    "removedReasonKeys": [
+      "R1:teacher_a:2-1",
+      "R1:teacher_a:5-4",
+      "R1:teacher_a:8-2",
+      "R2:teacher_a:2-1",
+      "R2:teacher_a:5-4",
+      "R2:teacher_a:8-2",
+      "R3:teacher_a:2-1",
+      "R3:teacher_a:5-4",
+      "R3:teacher_a:8-2",
+      "R4:teacher_a:2-1",
+      "R4:teacher_a:6-2",
+      "R4:teacher_a:8-2"
+    ]
+  },
+  "directStateBalanceMigration": {
+    "version": 1,
+    "scope": "G1752-balanced-direct-states-only",
+    "storyId": "G1443",
+    "sourcePath": "content/events-v1/G/G1441-G1464/G1443.md",
+    "baselineCommit": "2a2b65775dbc4f9c54842ba25d71d970925610ca",
+    "studySHA256": "9ad7a1efe456f310de15d37ab1c5e8da190ee30870f3c0445074479f2b988760",
+    "originallyApprovedSHA256": "286f824f99d7be14f3ba1fd0084b03704dfe035420dc164e7bf00dc45f4fd4d1",
+    "beforeSHA256": "eb5e2610c6d5340c2a12da3228ade76dfad89296fa95ff14f6b46b342b53534e",
+    "afterSHA256": "a0184fb9a31a5f2a4f77a2fb97d6268bdf308d53c78b5e432e2fa1dbd9ef3b90",
+    "previousEvidenceSHA256": "55f61e345d26753988b4d949c74a5916e1930ebfb6d0f14f035df1d476e18b69",
+    "previousEvidenceRecordSHA256": "e282ffb38dc2daeeaa51c72f12408105d521cf11b3feb06b6fcb823bdae16c74",
+    "qualificationSourceSHA256": "286f824f99d7be14f3ba1fd0084b03704dfe035420dc164e7bf00dc45f4fd4d1",
+    "qualificationEvidenceSHA256": "a3e9d73c927ffe146932a9af0bf06bd10b4663e77f1e691e33838b544e3373f7"
   }
 }

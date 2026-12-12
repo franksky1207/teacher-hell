@@ -129,18 +129,8 @@
         ]
       },
       "nonZeroDeltaReasons": {
-        "R1:staff_a:10-3": "原急於先填新表，仍接受在不改正式程序下短暫用餐、各自完成必要工作，當次願調整立即使用新表的要求。",
-        "R1:staff_a:7-2": "仍須趕回醫院接送長輩，實際休息時間進一步被壓縮。",
         "R1:teacher:7-2": "挪出原本可自己休息的時間陪同短暫用餐，工作時間更緊。",
-        "R2:staff_a:10-3": "雖失望仍答應循正式回執與主管釐清處理，不再堅持先填私人新表，調整自己的作法。",
-        "R2:staff_a:7-2": "後續仍得排出時間處理正式資料，個人時間更緊。",
         "R2:teacher:7-2": "實際向職員說明紀錄與資料界線、確認既有回執，當次可安排時間更緊；不將未維護新表當成省下既有工作。",
-        "R3:staff_a:10-3": "由要求先填私人簡表，改願提供一般欄位比較供主管盤點，調整自己期待的處理順序。",
-        "R3:staff_a:11-1": "在原有必要交接之外，職員另須協助盤點重複欄位，當前工作任務負荷實際增加。",
-        "R3:staff_a:7-2": "職員已開始提供一般欄位比較，仍須完成原有交接及長輩接送，額外工作使私人時間更緊。",
-        "R4:staff_a:3-4": "實際運用合法系統定位索引，改善資料查找方式。",
-        "R4:staff_a:10-3": "與導師協作確認可存取的欄位名稱，維持協調。",
-        "R4:staff_a:11-1": "查找步驟有所簡化，後續重複操作負荷略減。",
         "R4:teacher:3-4": "親自整理正式系統索引並核對合法權限，增加數位處理能力。",
         "R3:teacher:7-2": "另寫正式詢問並澄清必要交接與非急迫彙整的範圍，占去本人工作空檔，時間不足略增。"
       },
@@ -165,7 +155,126 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e2a5cc0f821ffe30ddd963a598036fed76e86583f5fa3f529a5aadb4d822ccb7",
+    "draftSha256": "f7a5ea257f15289c222b47de0ed5f95b788473a5ea9e463e62218ed7f6abd7c4",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1102",
+    "sourcePath": "content/events-v1/G/G1081-G1104/G1102.md",
+    "beforeSHA256": "e2a5cc0f821ffe30ddd963a598036fed76e86583f5fa3f529a5aadb4d822ccb7",
+    "afterSHA256": "f7a5ea257f15289c222b47de0ed5f95b788473a5ea9e463e62218ed7f6abd7c4",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 263,
+        "before": "staff_a:10-3:+1；staff_a:7-2:+1；teacher:7-2:+1",
+        "after": "teacher:7-2:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "10-3",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "7-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 270,
+        "before": "staff_a:10-3:+1；staff_a:7-2:+1；teacher:7-2:+1",
+        "after": "teacher:7-2:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "10-3",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "7-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 277,
+        "before": "staff_a:10-3:+1；staff_a:11-1:+1；staff_a:7-2:+1；teacher:7-2:+1",
+        "after": "teacher:7-2:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "10-3",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "7-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 284,
+        "before": "staff_a:3-4:+1；staff_a:10-3:+1；staff_a:11-1:-1；teacher:3-4:+1",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-3",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-1",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "dc938713ead003715783f6b5e4f2b378f118249160e272684a879104bcf61440",
+    "previousDraftSHA256": "e2a5cc0f821ffe30ddd963a598036fed76e86583f5fa3f529a5aadb4d822ccb7",
+    "removedReasonKeys": [
+      "R1:staff_a:10-3",
+      "R1:staff_a:7-2",
+      "R2:staff_a:10-3",
+      "R2:staff_a:7-2",
+      "R3:staff_a:10-3",
+      "R3:staff_a:11-1",
+      "R3:staff_a:7-2",
+      "R4:staff_a:3-4",
+      "R4:staff_a:10-3",
+      "R4:staff_a:11-1"
+    ]
+  },
+  "directStateBalanceMigration": {
+    "version": 1,
+    "scope": "G1752-balanced-direct-states-only",
+    "storyId": "G1102",
+    "sourcePath": "content/events-v1/G/G1081-G1104/G1102.md",
+    "baselineCommit": "2a2b65775dbc4f9c54842ba25d71d970925610ca",
+    "studySHA256": "9ad7a1efe456f310de15d37ab1c5e8da190ee30870f3c0445074479f2b988760",
+    "originallyApprovedSHA256": "e2a5cc0f821ffe30ddd963a598036fed76e86583f5fa3f529a5aadb4d822ccb7",
+    "beforeSHA256": "f7a5ea257f15289c222b47de0ed5f95b788473a5ea9e463e62218ed7f6abd7c4",
+    "afterSHA256": "a0e639df45fc181f65c77b938de11ad30a8ee5c6e1fc6518af066e36ab9bf33c",
+    "previousEvidenceSHA256": "a842f1f49dd3169d9f6e808a640c9848dd19b6740ae5ba35ee0f968fa229d2d6",
+    "previousEvidenceRecordSHA256": "a3bfbdf358a3a6bdc2f133f3f9b0c9f60dac15949c1015fdb86194146319406d",
+    "qualificationSourceSHA256": "e2a5cc0f821ffe30ddd963a598036fed76e86583f5fa3f529a5aadb4d822ccb7",
+    "qualificationEvidenceSHA256": "dc938713ead003715783f6b5e4f2b378f118249160e272684a879104bcf61440"
   }
 }

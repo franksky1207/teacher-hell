@@ -89,6 +89,7 @@ export function derivePanel(sources, options = {}) {
   const evaluations = resolved ?? sources.evaluations;
   const result = {};
   for (const [name, entries] of Object.entries(PANEL_SOURCES)) {
+    if(options.teacherStates&&STATE_NAMES.includes(name)){result[name]=numericValue(options.teacherStates[name]);continue;}
     if (name === '聲望') {
       result[name] = weightedMean(evaluations.map(source => project(entries, () => source.values)), evaluations.map(source => source.weight));
     } else {

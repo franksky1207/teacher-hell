@@ -223,27 +223,14 @@
         "R1:teacher:2-3": "立刻跑一趟教室撕封條與張貼復用說明，小幅增加疲勞。",
         "R1:teacher:6-4": "大方自嘲漏看確認單，不閃躲直接與職員面對面把事講開。",
         "R1:teacher:9-4": "即時移除誤導的舊封條並落實安全開窗提醒。",
-        "R1:staff_a:2-3": "連跑兩天追問的心理掛念卸下，稍微喘一口氣。",
-        "R1:staff_a:6-4": "被善意拆穿繞彎後發現直接講開也沒那麼可怕，迴避傾向略降。",
-        "R1:staff_a:9-4": "當面提醒靠窗學生使用長柄勾桿、勿踩椅子，落實安全叮嚀。",
-        "R1:staff_a:10-2": "確認告示已更新後，停止繼續來班上追問進度。",
         "R2:teacher:2-3": "對齊空檔並挪用下午課間進班說明，略增疲勞。",
         "R2:teacher:9-4": "安排職員進班講清已復用與禁止踩桌椅的安全原則。",
-        "R2:staff_a:6-4": "在導師陪同下進班向全班開口說明，克服怕當面講的退縮。",
-        "R2:staff_a:9-4": "親自向全班示範長柄勾桿安全開窗法，強化教室安全指導。",
-        "R2:staff_a:10-2": "完成正式交接說明後不再每日來門口追問。",
         "R3:teacher:2-3": "多跑一趟總務處申請蓋章貼紙把課間耗盡，疲勞明顯增加。",
         "R3:teacher:6-4": "選擇靠總務制式貼紙雙重確認，避免當面多談誰漏看單據。",
         "R3:teacher:9-4": "嚴守未貼妥制式標示前不讓學生拉動氣窗的安全原則。",
-        "R3:staff_a:2-3": "陪著多跑一趟總務處等蓋章，連日盤點疲勞再添一筆。",
-        "R3:staff_a:9-4": "認可雙重確認再復用的安全把關做法。",
-        "R3:staff_a:10-2": "下午貼紙貼上後停止繼續追問。",
         "R4:teacher:2-3": "自行撕封條、手寫告示並發信結案，小幅耗神。",
         "R4:teacher:6-4": "刻意不當面點破職員這兩天的繞彎提醒，迴避現場尷尬對話。",
-        "R4:teacher:9-4": "迅速清除失效封條並貼上勾桿使用安全告示。",
-        "R4:staff_a:6-4": "見導師公事公辦回報結案，繼續維持客套距離而不必面對衝突。",
-        "R4:staff_a:9-4": "確認班級已貼妥勾桿使用安全告示。",
-        "R4:staff_a:10-2": "收到總務處結案通知後停止追問。"
+        "R4:teacher:9-4": "迅速清除失效封條並貼上勾桿使用安全告示。"
       }
     },
     "stage3": {
@@ -264,7 +251,144 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "dcb3ac47debc5a1eba6cefeb097a36170fdc77580f53e2a3e6cf0df8669913d9",
+    "draftSha256": "89476107644f134e6ef4ab7afa912a74f1ee9e68178b82309ee55cf5fef5d8c9",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1596",
+    "sourcePath": "content/events-v1/G/G1585-G1608/G1596.md",
+    "beforeSHA256": "dcb3ac47debc5a1eba6cefeb097a36170fdc77580f53e2a3e6cf0df8669913d9",
+    "afterSHA256": "89476107644f134e6ef4ab7afa912a74f1ee9e68178b82309ee55cf5fef5d8c9",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 230,
+        "before": "teacher:2-3:+1; teacher:6-4:-1; teacher:9-4:+1; staff_a:2-3:-1; staff_a:6-4:-1; staff_a:9-4:+1; staff_a:10-2:-2",
+        "after": "teacher:2-3:+1; teacher:6-4:-1; teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-3",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "6-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-2",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 237,
+        "before": "teacher:2-3:+1; teacher:9-4:+1; staff_a:6-4:-1; staff_a:9-4:+2; staff_a:10-2:-2",
+        "after": "teacher:2-3:+1; teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "6-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 2
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-2",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 244,
+        "before": "teacher:2-3:+2; teacher:6-4:+1; teacher:9-4:+1; staff_a:2-3:+1; staff_a:9-4:+1; staff_a:10-2:-1",
+        "after": "teacher:2-3:+2; teacher:6-4:+1; teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-3",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 251,
+        "before": "teacher:2-3:+1; teacher:6-4:+1; teacher:9-4:+1; staff_a:6-4:+1; staff_a:9-4:+1; staff_a:10-2:-2",
+        "after": "teacher:2-3:+1; teacher:6-4:+1; teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "6-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-2",
+            "delta": -2
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "959b90bda431638b621f4282132e29e40f7fb14791659624d43322bcb4ec7d93",
+    "previousDraftSHA256": "dcb3ac47debc5a1eba6cefeb097a36170fdc77580f53e2a3e6cf0df8669913d9",
+    "removedReasonKeys": [
+      "R1:staff_a:2-3",
+      "R1:staff_a:6-4",
+      "R1:staff_a:9-4",
+      "R1:staff_a:10-2",
+      "R2:staff_a:6-4",
+      "R2:staff_a:9-4",
+      "R2:staff_a:10-2",
+      "R3:staff_a:2-3",
+      "R3:staff_a:9-4",
+      "R3:staff_a:10-2",
+      "R4:staff_a:6-4",
+      "R4:staff_a:9-4",
+      "R4:staff_a:10-2"
+    ]
+  },
+  "directStateBalanceMigration": {
+    "version": 1,
+    "scope": "G1752-balanced-direct-states-only",
+    "storyId": "G1596",
+    "sourcePath": "content/events-v1/G/G1585-G1608/G1596.md",
+    "baselineCommit": "2a2b65775dbc4f9c54842ba25d71d970925610ca",
+    "studySHA256": "9ad7a1efe456f310de15d37ab1c5e8da190ee30870f3c0445074479f2b988760",
+    "originallyApprovedSHA256": "dcb3ac47debc5a1eba6cefeb097a36170fdc77580f53e2a3e6cf0df8669913d9",
+    "beforeSHA256": "89476107644f134e6ef4ab7afa912a74f1ee9e68178b82309ee55cf5fef5d8c9",
+    "afterSHA256": "31d87ab81cb7e0a7dd44291631e31282fdf719c3195ee7aa9324402de7ea2267",
+    "previousEvidenceSHA256": "4d0c316ba6e3870f184006558bff2abe167ddb1bb6c0faf52181620925042e33",
+    "previousEvidenceRecordSHA256": "c5e3df05c4aa915d9d481651659c677994393c296d4f8d6ea0665b64eb4f6d31",
+    "qualificationSourceSHA256": "dcb3ac47debc5a1eba6cefeb097a36170fdc77580f53e2a3e6cf0df8669913d9",
+    "qualificationEvidenceSHA256": "959b90bda431638b621f4282132e29e40f7fb14791659624d43322bcb4ec7d93"
   }
 }

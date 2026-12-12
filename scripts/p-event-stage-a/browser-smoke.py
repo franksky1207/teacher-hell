@@ -79,7 +79,7 @@ with sync_playwright() as p:
         print(viewport,'official 8/25 taxonomy; P1 to P5, original T/G choices/results, pinned real background orientations and adult/student canvases passed',flush=True)
         page.close()
     page=browser.new_page()
-    page.goto(f'{url}/preview/')
+    page.goto(f'{url}/preview/?dev=1')
     for item in ['dev-center','avg-preview','avg-settings','avg-kind:P']: page.locator(f'[data-action="{item}"]').click()
     page.locator('[data-p-avg-picker] [role="alert"]').wait_for()
     assert page.locator('[data-action="avg-select-story:test:p1:single"]').count()==0
@@ -172,7 +172,7 @@ with sync_playwright() as p:
         page=context.new_page()
         errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
-        page.goto(url+'/preview/')
+        page.goto(url+'/preview/?dev=1')
         for name in ['dev-center','avg-preview','avg-settings','avg-kind:P']:
             page.locator(f'[data-action="{name}"]').click(timeout=16000)
         page.locator('[data-avg-filter=pClass]').select_option('P4')

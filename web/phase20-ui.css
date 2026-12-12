@@ -1,0 +1,195 @@
+/* 20-G: shared visual vocabulary. Scope layout to player surfaces; do not alter AVG staging. */
+:root {
+  --desk-font: system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --desk-title: "Songti TC", "Noto Serif TC", serif;
+  --desk-night: #17293a;
+  --desk-paper: #f6f0e4;
+  --desk-ink: #263431;
+  --desk-quite: #546561;
+  --desk-edge: #c5bba9;
+  --desk-accent: #2d685f;
+  --desk-focus: #e8b466;
+  --desk-ease: 150ms ease-out;
+  --desk-gap: clamp(.75rem, 2vw, 1.5rem);
+  --desk-safe-top: env(safe-area-inset-top, 0px);
+  --desk-safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+.phase20-sheet {
+  color: var(--desk-ink);
+  background: var(--desk-paper);
+  font: 1rem/1.55 var(--desk-font);
+  font-variant-numeric: tabular-nums;
+}
+.phase20-sheet :is(h1,h2,h3,p) { overflow-wrap: anywhere; }
+.phase20-sheet :is(h1,h2) { font-family: var(--desk-title); letter-spacing: .04em; }
+.phase20-sheet :is(button, select, input) {
+  min-width: 0; min-height: 38px; padding: .45rem .65rem;
+  border: 1px solid var(--desk-edge); border-radius: .35rem;
+  background: #fffaf0; color: var(--desk-ink);
+}
+.phase20-sheet button[aria-selected="true"],
+.phase20-sheet button[aria-pressed="true"] { color: white; background: var(--desk-accent); border-color: var(--desk-accent); }
+.phase20-sheet button:not(:disabled):hover { box-shadow: inset 0 0 0 1px currentColor; }
+.phase20-sheet :focus-visible { outline: 3px solid var(--desk-focus); outline-offset: 2px; }
+.phase20-sheet :is(.muted,small) { color: var(--desk-quite); }
+.phase20-desk {
+  min-width: 0; height: 100vh; height: 100dvh;
+  display: grid; grid-template-rows: auto minmax(0,1fr);
+  padding-block: var(--desk-safe-top) var(--desk-safe-bottom);
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+}
+.phase20-desk__head {
+  display: flex; gap: var(--desk-gap); align-items: center; justify-content: space-between;
+  padding: .6rem var(--desk-gap); border-bottom: 1px solid var(--desk-edge);
+}
+.phase20-desk__body {
+  width: min(100%, 98rem); min-width: 0; min-height: 0; margin-inline: auto;
+  padding: var(--desk-gap); overflow: auto; overscroll-behavior: contain;
+}
+.phase20-split { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--desk-gap); align-items: start; }
+.phase20-scroll-x { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+.phase20-chart { margin: 0; min-width: 0; }
+.phase20-chart figcaption { font-weight: 700; }
+.phase20-chart svg { width: 100%; max-height: 20rem; display: block; }
+.phase20-chart .chart-grid { color: var(--desk-quite); opacity: .36; }
+.phase20-chart .chart-series { color: var(--desk-accent); }
+.phase20-chart .chart-series--compare { color: #8a5129; }
+.phase20-chart .chart-guide { color: var(--desk-quite); font-size: 12px; }
+.phase20-chart details { max-height: 15rem; overflow-y: auto; }
+.phase20-chart summary { cursor: pointer; }
+.phase20-chart ul { margin: .5rem 0 0; padding-inline-start: 1.25rem; }
+@media (max-width: 760px) {
+  .phase20-split { grid-template-columns: minmax(0,1fr); }
+  .phase20-sheet :is(button, select, input, summary) { min-height: 44px; }
+  .phase20-desk__head { padding-block: .3rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .phase20-sheet { animation: phase20-appear var(--desk-ease) both; }
+  @keyframes phase20-appear { from { opacity: .75; } to { opacity: 1; } }
+}
+
+/* Teacher record: notebook paper and printed blue data lines. */
+.teacher-record { --desk-accent: #355f78; }
+.teacher-record-dialog { width: min(100%, 74rem); max-height: min(92dvh, 60rem); }
+.teacher-record__intro { border-left: 4px solid var(--desk-accent); padding-inline: 1rem; }
+.teacher-record__intro h3 { font: 2rem var(--desk-title); }
+.teacher-record__eyebrow { color: var(--desk-accent); font-size: .85rem; letter-spacing: .12em; }
+.teacher-record__identity { display: grid; grid-template-columns: max-content 1fr; gap: .25rem var(--desk-gap); }
+.teacher-record__identity dd { margin: 0; }
+.teacher-record__identity dt { color: var(--desk-quite); }
+.teacher-record__meter { display: grid; grid-template-columns: 1fr auto; gap: .1rem .4rem; margin-bottom: .36rem; }
+.teacher-record__meter progress { grid-column: 1 / -1; width: 100%; height: .48rem; accent-color: var(--desk-accent); }
+.teacher-record__history { margin-top: 1rem; border-top: 1px solid var(--desk-edge); }
+.teacher-record__controls { display: flex; gap: .35rem; flex-wrap: wrap; margin-bottom: .4rem; }
+
+/* A seat-led class register, not a network graph. */
+.phase20-roster-dialog { width: min(100%,94rem); }
+.phase20-roster-dialog .notebook-content { background: #fffaf1; border-color: var(--desk-edge); color: var(--desk-ink); }
+.phase20-roster-dialog :is(.notebook-hint,.notebook-people-summary) { color: var(--desk-quite); }
+.phase20-roster-dialog :is(.notebook-history-item,.notebook-review-details,.notebook-academic-credits) {
+  color: var(--desk-ink); background-color: #fffaf1; border-color: var(--desk-edge);
+}
+.roster-controls,.roster-family { display: flex; flex-wrap: wrap; gap: .35rem; margin-block: .4rem .7rem; }
+.roster-layout { display: grid; grid-template-columns: minmax(0,2fr) minmax(12rem,1fr); gap: var(--desk-gap); }
+.roster-list { list-style: none; display: grid; margin: .6rem 0; padding: 0; gap: .35rem; }
+.roster-list li { display: grid; min-width: 0; padding: .25rem; border-bottom: 1px solid var(--desk-edge); }
+.roster-list button,.roster-heat button,.roster-values button { overflow-wrap: anywhere; }
+.roster-list--cards { grid-template-columns: repeat(5,minmax(0,1fr)); }
+button.roster-card-person { display: grid; justify-items: center; gap: .15rem; padding-inline: .25rem; }
+.roster-card-seat { font-size: .85em; }
+.roster-card-name, .seat-name-inline, .seat-number-inline { white-space: nowrap; }
+.seat-person-inline { display: inline-grid; grid-template-columns: 3em max-content; column-gap: .35em; text-align: start; }
+.seat-number-inline { font-variant-numeric: tabular-nums; }
+.roster-list--list button { text-align: start; }
+.roster-list canvas { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: contain; }
+.roster-relations { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); align-items: start; gap: .45rem; margin-block: .8rem; }
+.roster-relations dd { margin: 0; }
+.roster-relations progress { display: block; accent-color: #7e6960; }
+.roster-heat { border-top: 1px solid var(--desk-edge); margin-top: 1rem; }
+.roster-heat__cells { display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: .35rem; }
+.roster-heat__cell { min-width: 0; background-color: color-mix(in srgb, #a0bdb2 var(--relation-intensity), #fffaf1); text-align: center; padding: .25rem; }
+.roster-heat__cell button { width: 100%; }
+.roster-values { border-collapse: collapse; width: 100%; }
+.roster-values :is(th,td) { border-bottom: 1px solid var(--desk-edge); text-align: left; }
+@media (min-width: 1400px) { .roster-list--cards { grid-template-columns: repeat(6,minmax(0,1fr)); } }
+@media (min-width: 2000px) { .roster-list--cards { grid-template-columns: repeat(8,minmax(0,1fr)); } }
+@media (max-width: 900px) {
+  .roster-layout { grid-template-columns: minmax(0,1fr); }
+  .roster-list--cards,.roster-heat__cells { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+
+.phase20-academic { --desk-accent: #486847; }
+.phase20-academic .notebook-academic-table button { text-align: left; }
+/* Keep the grade table's identity cells readable; only the table can scroll. */
+.phase20-grade-class .academic-score-seat,
+.phase20-grade-class .academic-score-name button { white-space: nowrap; }
+.phase20-academic .notebook-academic-list {
+  container: academic-roster / inline-size;
+  grid-template-columns: minmax(0, 1fr);
+  /* The scrollbox must not shrink a long roster’s two-line rows. */
+  grid-auto-rows: max-content;
+  padding: .35rem;
+}
+.phase20-academic .notebook-academic-student {
+  min-inline-size: 0;
+  padding-inline: .3rem;
+  line-height: 1.3;
+}
+.phase20-academic .notebook-academic-student .roster-card-seat {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.phase20-academic .notebook-academic-student .roster-card-name {
+  max-inline-size: 100%;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+@container academic-roster (min-width: 14rem) {
+  .phase20-academic .notebook-academic-student {
+    grid-template-columns: 3.25em minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    text-align: start;
+  }
+}
+@media (max-width: 650px) {
+  .phase20-academic .notebook-academic-list {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(6rem, (100% - .4rem) / 3)), 1fr));
+  }
+  .phase20-academic .notebook-academic-student {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+}
+.phase20-academic .notebook-academic-details { overflow: visible; max-height: none; }
+.academic-histogram { margin: .7rem 0; }
+.academic-histogram figcaption { font-weight: 700; }
+.academic-histogram ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: .18rem; }
+.academic-histogram li { display: grid; grid-template-rows: auto 5rem auto; text-align: center; align-items: end; min-width: 0; }
+.academic-histogram i { display: block; height: var(--bin-height); border-radius: .15rem .15rem 0 0; background: var(--desk-accent); }
+
+.phase20-log { --desk-accent:#82634c; }
+.phase20-log__filters { display:flex; flex-wrap:wrap; gap:.35rem var(--desk-gap); }
+.phase20-log__filters label { display:grid; gap:.18rem; min-width: 0; max-width: 100%; }
+.phase20-log__entry { border-left:2px solid var(--desk-edge); margin:.6rem 0; padding:.4rem .7rem; }
+.phase20-log__entry time { color:var(--desk-quite); }
+.phase20-log__entry h4 { margin:.2rem 0; }
+.phase20-log__days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); text-align:center; gap:.2rem; padding:.4rem 0; }
+.phase20-log__days > * { align-content:center; min-width:0; }
+.phase20-log__days button { padding:.25rem .1rem; }
+
+.phase20-career { --desk-accent:#76613b; }
+.phase20-career__terms { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:.35rem; }
+.phase20-rating { border:1px solid var(--desk-edge); border-top:4px solid var(--desk-accent); padding:var(--desk-gap); }
+.phase20-rating dl { display:grid; grid-template-columns:minmax(0,1fr) auto; max-width:22rem; gap:.4rem; }
+.phase20-ending { white-space:pre-wrap; font-family:var(--desk-title); line-height:1.75; }
+.phase20-album-preview canvas { max-width:min(18rem,100%); height:auto; }
+@media(max-width:1100px) { .phase20-career__terms { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:520px) { .phase20-career__terms { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+/* Keep keyboard focus visible without dark text on legacy dark button fill. */
+.phase20-sheet button:not([aria-selected="true"]):not([aria-pressed="true"]):focus-visible {
+  color: var(--desk-ink); background: #fff7e6;
+}

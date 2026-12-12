@@ -23,7 +23,7 @@ const evidenceAll = JSON.parse(fs.readFileSync(evidencePath, 'utf8'));
 const storyIds = Array.from({ length: 30 }, (_, i) => `T1-${String(85 + i).padStart(3, '0')}`);
 
 const forbiddenWorldRegex = /(出國|赴日|出發前|飛去|日本教室|沒有參訪資格|沒有資格|少數人接待|幾位外賓)/;
-const dualNpcIds = ['T1-087', 'T1-094', 'T1-099', 'T1-103', 'T1-104', 'T1-105', 'T1-106', 'T1-108'];
+const dualOngoingIds = ['T1-087', 'T1-094', 'T1-099', 'T1-103', 'T1-106', 'T1-108'];
 
 test('T1-085~114: all 30 stories pass draft validator, compileStoryPreview, AVG parity, and world-setting checks', () => {
   for (const id of storyIds) {
@@ -32,7 +32,6 @@ test('T1-085~114: all 30 stories pass draft validator, compileStoryPreview, AVG 
 
     const val = validateStoryDraft(md, { stateRulesVersion: 3, stage: 'full', seeds, topics, windows });
     assert.deepEqual(val.errors, [], `${id} validateStoryDraft errors: ${JSON.stringify(val.errors)}`);
-    assert.deepEqual(val.npcAudit?.warnings || [], [], `${id} npcAudit warnings: ${JSON.stringify(val.npcAudit?.warnings)}`);
 
     const music = md.match(/\| `music`｜事件配樂 \| (\S+) \|/)?.[1] || 'school';
     const openLines = [...md.matchAll(/^- \*\*(P\d+｜[^*]+\*\*：.+)$/gm)].map(m => `- **${m[1]}`).join('\n');
@@ -78,17 +77,24 @@ test('T1-085~114: all 30 stories pass draft validator, compileStoryPreview, AVG 
   }
 });
 
-test('T1-085~114: regression checks for T1-104/105 scenes, T1-085 AVG alignment, and dual-NPC delta coverage', () => {
+test('T1-085~114: contextual staff remain in AVG; only ongoing roles enter numeric audits', () => {
   for (const id of ['T1-104', 'T1-105']) {
     const md = fs.readFileSync(path.join(storyDir, `${id}.md`), 'utf8');
     const avgJson = JSON.parse(md.match(/```avg\n([\s\S]*?)\n```/)[1]);
     assert.equal(avgJson.opening.P01.scene, 'school:administration', `${id} must use school:administration`);
+    const cues = [...Object.values(avgJson.opening), ...Object.values(avgJson.results).flatMap(result => result.pages)];
+    assert.ok(cues.some(page => page.speaker === 'staff_a'), `${id} contextual speaker must remain in AVG`);
+    const val = validateStoryDraft(md, { stateRulesVersion: 3, stage: 'full', seeds, topics, windows });
+    assert.deepEqual(val.errors, []);
+    assert.deepEqual(Object.keys(val.details.npcAudit.byActor), ['student_a']);
   }
 
-  for (const id of dualNpcIds) {
+  for (const id of dualOngoingIds) {
     const md = fs.readFileSync(path.join(storyDir, `${id}.md`), 'utf8');
     const val = validateStoryDraft(md, { stateRulesVersion: 3, stage: 'full', seeds, topics, windows });
-    assert.deepEqual(val.npcAudit?.warnings || [], [], `${id} dual-NPC must have 0 warnings`);
+    assert.deepEqual(val.errors, []);
+    assert.equal(val.details.npcAudit.actorCount, 2, `${id} must retain both ongoing NPCs`);
+    assert.equal(val.details.npcAudit.activeActorCount, 2, `${id} must retain both ongoing NPC numeric patterns`);
   }
 });
 

@@ -204,18 +204,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:4-4": "教師察覺自己想把記錄寫得好聽以免被嫌無用，仍照實區分需求而不換取同事認可，認同依賴稍減。",
-        "R1:teacher_a:4-4": "同事從追求整份單被肯定轉向試改可觀察問題，認同依賴略降。",
-        "R1:teacher_a:8-1": "同事看見導師有效區分學習卡點，專業肯定增加。",
-        "R1:teacher_a:12-4": "同事停止追問導師為何未背書，問責要求降低。",
         "R2:teacher:4-4": "教師承受同事失望而不再以取得其認可追加加班，認同依賴略降。",
-        "R2:teacher_a:5-3": "同事覺得敬重的前輩不願相助，對為人敬重略降。",
         "R3:teacher:4-4": "教師承受被質問而不以同事認可交換班級動員，認同依賴降低。",
-        "R3:teacher_a:5-3": "同事看到導師承認原建議有限而不否認談過，對坦誠原則敬重略升。",
-        "R3:teacher_a:12-4": "同事明說仍要追問原建議的責任與範圍，問責要求增加。",
-        "R4:teacher:4-4": "教師察覺想答有用以消除同事失望眼神，核實後仍明說沒有保證，未再以獲得認可扭曲成果，認同依賴稍減。",
-        "R4:teacher_a:4-4": "同事轉向具體教材問題自行求助，對評鑑認可的依賴略有鬆動。",
-        "R2:teacher_a:4-4": "同事追問自己是否被嫌麻煩並因未獲相助而退縮，當次更依賴前輩接納；不把求肯定混成問責已做決策。",
-        "R4:teacher_a:12-4": "同事實際追問教師先前建議為何未包含這個入口，對已做建議追加解釋要求；查到入口不能直接推定同事專業肯定增加。"
+        "R4:teacher:4-4": "教師察覺想答有用以消除同事失望眼神，核實後仍明說沒有保證，未再以獲得認可扭曲成果，認同依賴稍減。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex independent Reviewer Agent /root/b49_independent_reviewer（B49，分離上下文與工作樹，未參與作者製作）",
@@ -244,7 +235,120 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a2547468f03f46673dae333e0ac46e70021469deffab3de061e5272aa23af073",
+    "draftSha256": "8398b20476f1c225efec46da462f2b6d72b468223b70658ee2a05612084ce3d7",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1175",
+    "sourcePath": "content/events-v1/G/G1153-G1176/G1175.md",
+    "beforeSHA256": "a2547468f03f46673dae333e0ac46e70021469deffab3de061e5272aa23af073",
+    "afterSHA256": "8398b20476f1c225efec46da462f2b6d72b468223b70658ee2a05612084ce3d7",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 265,
+        "before": "teacher:4-4:-1；teacher_a:4-4:-1；teacher_a:8-1:+1；teacher_a:12-4:-1",
+        "after": "teacher:4-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "4-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 272,
+        "before": "teacher:4-4:-1；teacher_a:5-3:-1；teacher_a:4-4:+1",
+        "after": "teacher:4-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-3",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "4-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 279,
+        "before": "teacher:4-4:-1；teacher_a:5-3:+1；teacher_a:12-4:+1",
+        "after": "teacher:4-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 286,
+        "before": "teacher:4-4:-1；teacher_a:4-4:-1；teacher_a:12-4:+1",
+        "after": "teacher:4-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "4-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-4",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "7ca57ec11cf45a060e025e59d68e22a7840e4ad8027833f2e9e9ad3dace5045c",
+    "previousDraftSHA256": "a2547468f03f46673dae333e0ac46e70021469deffab3de061e5272aa23af073",
+    "removedReasonKeys": [
+      "R1:teacher_a:4-4",
+      "R1:teacher_a:8-1",
+      "R1:teacher_a:12-4",
+      "R2:teacher_a:5-3",
+      "R3:teacher_a:5-3",
+      "R3:teacher_a:12-4",
+      "R4:teacher_a:4-4",
+      "R2:teacher_a:4-4",
+      "R4:teacher_a:12-4"
+    ]
+  },
+  "directStateBalanceMigration": {
+    "version": 1,
+    "scope": "G1752-balanced-direct-states-only",
+    "storyId": "G1175",
+    "sourcePath": "content/events-v1/G/G1153-G1176/G1175.md",
+    "baselineCommit": "2a2b65775dbc4f9c54842ba25d71d970925610ca",
+    "studySHA256": "9ad7a1efe456f310de15d37ab1c5e8da190ee30870f3c0445074479f2b988760",
+    "originallyApprovedSHA256": "a2547468f03f46673dae333e0ac46e70021469deffab3de061e5272aa23af073",
+    "beforeSHA256": "8398b20476f1c225efec46da462f2b6d72b468223b70658ee2a05612084ce3d7",
+    "afterSHA256": "649de2d9c37f4791f210a7c7f8f5bb53e307bc66ffde0598e7e8ba8599114486",
+    "previousEvidenceSHA256": "6e76eb83781c4930fdc8797e4675f2cda5c9b9f352bd93325aebd694ba606735",
+    "previousEvidenceRecordSHA256": "a9cc783efe4f390af7699351b7f3a208ce52a2395aa53f2d093dd526a4d4c54e",
+    "qualificationSourceSHA256": "a2547468f03f46673dae333e0ac46e70021469deffab3de061e5272aa23af073",
+    "qualificationEvidenceSHA256": "7ca57ec11cf45a060e025e59d68e22a7840e4ad8027833f2e9e9ad3dace5045c"
   }
 }

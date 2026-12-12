@@ -9,6 +9,7 @@ import { annualOpening } from './support/annual-scenario.js';
 import { prepareWorldOperation } from '../src/runtime/transactions.js';
 import { runtimeOf,restoreWorldState } from '../src/runtime/model.js';
 import { request } from './support/runtime.js';
+import { LEGACY_RULES } from '../src/runtime/phase20-rules.js';
 import { teacherTenure } from '../src/runtime/schedule.js';
 const score=f=>rateThreeYearCareer({yearRefs:f.yearRefs,cohortRefs:f.cohortRefs},f.source);
 
@@ -68,6 +69,7 @@ test('T4 B: genuine three-mode openings preserve tenure and reject early complet
  * fixture-produced annual success is ever used as continuous acceptance. */
 function threeYearContract(options={}){
  const w=completionContract({years:3,...options}),r=runtimeOf(w),n=w.numeric.evolution.world;
+ w.versions={rules:LEGACY_RULES}; // Explicit historical contract, still not a restorable world.
  r.plan={startYear:2026,validation:'fixed-calendar-v2',career:{version:2,mode:'three-year',difficulty:'hard',backgroundSeed:123}};
  w.position={date:'2029-06-29',slotId:'private',serviceYear:3};
  n.classroom={id:n.registry.cohorts[0].classId,studentIds:[]};n.registry.academicYear=2028;

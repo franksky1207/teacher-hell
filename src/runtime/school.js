@@ -1,8 +1,10 @@
+import {hasDirectTeacher} from "../player/direct-abilities.js";
+import {extendFormalStoryValues} from '../world/formal-story-values.js';
 import { readAcademicQualification } from './academics.js';
 /** School domain adapter for the existing atomic world transaction. */
 import { assertShape } from '../player/panel.js';
 import { applySchoolOperation, enrollmentEligibility, homeroomMovementBudget } from '../world/registry.js';
-import { ensureRelationships } from '../world/world.js';
+import { applyDirectTransferIn,ensureRelationships } from '../world/world.js';
 import { yearData } from '../calendar/calendar.js';
 import { ensure, runtimeOf, findFact } from './model.js';
 
@@ -42,14 +44,29 @@ export function executeSchool(world,op,numericSession){
   if(change.type==='school-leave'&&change.status==='incomplete'){const q=readAcademicQualification(world,change.personId);ensure(q.version===2&&!q.eligible&&!q.certificateEligible,'ACADEMIC_QUALIFICATION','Incomplete qualification differs');}
   if(change.type==='school-enroll'&&change.action==='repeat')ensure(readAcademicQualification(world,change.personId).repeatEligible,'ACADEMIC_QUALIFICATION','Repeat requires an actual academic qualification');
  }
+ if(hasDirectTeacher(numeric)&&change.type==='school-enroll'&&change.action==='transfer-in'&&change.personId===null){
+  const next=numericSession.snapshot();
+  next.evolution.world=applyDirectTransferIn(numeric,change,at,world.identity.careerId);
+  return {snapshot:next,data:{change:structuredClone(change),basisFactId:op.basisFactId}};
+ }
+ const priorFormal=numeric.formalStoryValues;
+ if(priorFormal&&!hasDirectTeacher(numeric))delete numeric.formalStoryValues;
  numeric=applySchoolOperation(numeric,change,at);
  // New families receive the existing N3 priors, never a second numeric formula.
- const pairs=[];
+ const pairs=[], activeStudents=new Set(numeric.classroom.studentIds);
+ const formalStoryEnabled=priorFormal||change.type==='school-initialize'&&plan.validation==='fixed-calendar-v2'&&Number.isFinite(numeric.player.initial?.person['9-4']);
  for(const link of numeric.careLinks){
   if(!originalPeople.has(link.studentId))pairs.push([link.studentId,link.caregiverId],[link.caregiverId,link.studentId]);
+  // The directed edge already has a lawful care-assignment basis. Formal
+  // T/G effects need a real 5-* holder before the first family story.
+  if(formalStoryEnabled&&activeStudents.has(link.studentId))pairs.push([link.caregiverId,world.identity.playerId]);
  }
  for(const id of numeric.classroom.studentIds)pairs.push([id,world.identity.playerId],[world.identity.playerId,id]);
  numeric=ensureRelationships(numeric,pairs);
+ if(formalStoryEnabled){
+  if(priorFormal)numeric.formalStoryValues=priorFormal;
+  numeric.formalStoryValues=extendFormalStoryValues(numeric,world.identity.careerId);
+ }
  const next=numericSession.snapshot();next.evolution.world=numeric;
  return {snapshot:next,data:{change:structuredClone(change),basisFactId:op.basisFactId}};
 }

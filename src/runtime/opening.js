@@ -1,3 +1,6 @@
+import {makeDirectTeacher} from '../player/direct-abilities.js';
+import {validateDirectAbilityDraft} from '../player/direct-ability-draft.js';
+import {DIRECT_RULES,LEGACY_RULES} from './phase20-rules.js';
 /** Build a detached, reproducible formal three-year opening. Persistence belongs to storage/session. */
 import {makeTeacherProfile,TEACHER_PROFILE_KEY} from './teacher-profile.js';
 import { confirmCandidate, restoreCreation } from '../player/creation.js';
@@ -9,21 +12,37 @@ import { createId, restoreFoundationEnvelope } from '../contracts/foundation.js'
 import { newThreeYearStart } from '../calendar/calendar.js';
 import { startThreeYearSchoolCareer } from '../runtime/transactions.js';
 
-export function createCareerOpening({candidate, seed, taipeiDate, difficulty, subject, careerKey, teacherName=null}) {
+export function createCareerOpening({candidate,...options}) {
   const draft=restoreCreation(candidate);
-  if(draft.phase!=='candidate') throw new RangeError('A candidate awaiting confirmation is required');
-  if(typeof careerKey!=='string'||!careerKey) throw new TypeError('A unique career key is required');
-  const player=confirmCandidate(draft), world=createWorld({seed,player});
-  const id=(kind,...parts)=>createId(kind,[careerKey,...parts]);
+  if(draft.phase!=='candidate')throw new RangeError('A candidate awaiting confirmation is required');
+  return assembleCareerOpening(confirmCandidate(draft),LEGACY_RULES,options);
+}
+
+export const createIntegratedDirectOpening=options=>createDirectCareerOpening({...options,integrated:true});
+
+export function createDirectCareerOpening({abilityDraft,playerId='teacher',schoolId='school',...options}){
+  const draft=validateDirectAbilityDraft(abilityDraft);
+  if(draft.difficulty!==options.difficulty)throw new RangeError('Ability draft belongs to a different difficulty');
+  const current={playerId,schoolId,outlook:{fromId:playerId,toId:schoolId,values:{'5-4':0}},
+   evaluations:[30,50].map((v,i)=>({sourceId:i?'bootstrap:professional-entry':'bootstrap:unfamiliarity',
+    kind:'bootstrap',targetId:playerId,scope:'provisional-unacquainted-prior; not observed NPC opinion or historical complaint',
+    weight:1,values:{'8-1':v,'8-2':100-v,'5-3':v,'5-1':v,'5-4':100-v}}))};
+  return assembleCareerOpening(makeDirectTeacher({current,abilities:draft.abilities,random:draft.random,
+   difficulty:draft.difficulty}),DIRECT_RULES,options);
+}
+function assembleCareerOpening(player,rules,{seed,taipeiDate,difficulty,subject,careerKey,teacherName=null,integrated=false,legacyBalance=false}){
+  if(typeof careerKey!=='string'||!careerKey)throw new TypeError('A unique career key is required');
+  const id=(kind,...parts)=>createId(kind,[careerKey,...parts]),careerId=id('career','1');
+  const world=createWorld({seed,player,directCareerId:rules===DIRECT_RULES?careerId:null});
   const attemptId=id('attempt','1'), date=newThreeYearStart(taipeiDate).start;
   const schoolYearId=id('cohort','opening'), openingId=id('history','opening');
   const numeric=startSettlement(startEvolution(world,{seed,date,schoolYearId,openingId}),{seed,attemptId});
   const foundation=restoreFoundationEnvelope({
     kind:'teacher-hell-foundation',schemaVersion:1,
-    versions:{world:1,save:1,rules:'n1-n8-v1',content:'opening-v1',assets:'none'},
-    identity:{careerId:id('career','1'),attemptId,playerId:player.current.playerId,schoolId:player.current.schoolId},
+    versions:{world:1,save:1,rules,content:'opening-v1',assets:'none'},
+    identity:{careerId,attemptId,playerId:player.current.playerId,schoolId:player.current.schoolId},
     position:{date,slotId:'early',schoolYearId,openingId,serviceYear:1,statisticsPeriodId:'opening:1'},
     numeric,random:{events:createRandom(seed).snapshot()},enrollments:[],events:[],extensions:teacherName?{[TEACHER_PROFILE_KEY]:makeTeacherProfile(teacherName.surname,teacherName.givenName)}:{},
   });
-  return startThreeYearSchoolCareer(foundation,{taipeiDate,difficulty,subject,seed});
+  return startThreeYearSchoolCareer(foundation,{taipeiDate,difficulty,subject,seed,integrated,legacyBalance});
 }

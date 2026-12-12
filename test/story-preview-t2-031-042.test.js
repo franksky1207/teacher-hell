@@ -5,9 +5,11 @@ import {join} from 'node:path';
 import {validateStoryDraft,seedCodesFromMarkdown,topicIdsFromMarkdown} from '../scripts/story-draft-validator.js';
 import {readTopicWindows} from '../scripts/story-windows.js';
 import {storyVisibleLength} from '../scripts/story-visible-length.js';
-import {reviewEvidence,validateCausalEvidence} from '../scripts/story-review-evidence.js';
+import {validateCausalEvidence} from '../scripts/story-review-evidence.js';
 
 const root='content/events-v1/T/T2-高一下/T2-1-班呼／校歌比賽前後/活動後/';
+import {validateCurrentTReview} from '../scripts/t-review-technical-lineage.js';
+
 const read=p=>readFileSync(join(process.cwd(),p),'utf8');
 const topics=read('docs/T1-T6-特定故事20主題與觸發日期.md');
 const rules={stateRulesVersion:3,stage:'full',
@@ -59,7 +61,7 @@ test('T2-031–042: formal evidence covers 384 causal cells and warnings',()=>{
  for(const id of ids){
   const md=read(root+id+'.md'),e=JSON.parse(read(root+'驗收紀錄/evidence/'+id+'.json'));
   const report=validateStoryDraft(md,rules);
-  reviewEvidence(e,report.details.choiceFlags,report.details.npcAudit,3);
+  validateCurrentTReview(id,md,e,report,rules);
   validateCausalEvidence(e,report.details.matrix);
   assert.deepEqual(e.sharedPoolDateReview?.map(x=>x.date)||e.sharedPoolDates?.map(x=>x.date)||e.dateReview?.map(x=>x.date),['2027-04-12','2027-04-13'],id+' dates');
   assert.equal(e.causal32Evidence.length,32,id+' cells');

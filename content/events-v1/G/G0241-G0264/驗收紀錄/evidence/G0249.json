@@ -144,18 +144,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:11-4": "同事本次實際提供一把合法可借用的備用傘",
-        "R1:teacher_a:10-3": "同事接受各自走而非強求同行",
-        "R2:teacher_a:10-3": "同事接受這次不借傘的決定",
-        "R3:teacher_a:10-3": "同事接受只同行一小段而非全程護送",
         "R4:teacher:1-2": "導師突然興起想畫雨而改去遮蔽處速寫，即時改變自己的私人活動，衝動小幅增加；安全限制仍維持，不把本碼當原則。",
-        "R4:teacher_a:10-3": "同事原要送傘，這次接受不借且導師自己作畫，沒有再硬塞，對不同相處安排的協商彈性略增；未宣稱同事答應延留或當場陪畫。",
         "R1:teacher:1-2": "導師沒有順著塞傘或顧面子的瞬間反應直接收下，而是先講明借還、天候或自願同行條件，衝動略減；自主決定不等於衝動增加。",
         "R2:teacher:1-2": "導師沒有順著塞傘或顧面子的瞬間反應直接收下，而是先講明借還、天候或自願同行條件，衝動略減；自主決定不等於衝動增加。",
-        "R3:teacher:1-2": "導師沒有順著塞傘或顧面子的瞬間反應直接收下，而是先講明借還、天候或自願同行條件，衝動略減；自主決定不等於衝動增加。",
-        "R2:teacher_a:11-4": "原已塞入導師手裡的備傘因導師明確不借而收回，本次可實際提供的傘資源撤回、提供度小幅減少；同事仍可關心行程，不假稱關注教師已減少，也不說傘從其財產消失。",
-        "R3:teacher_a:11-4": "原已塞入導師手裡的備傘因導師明確不借而收回，本次可實際提供的傘資源撤回、提供度小幅減少；同事仍可關心行程，不假稱關注教師已減少，也不說傘從其財產消失。",
-        "R4:teacher_a:11-4": "原已塞入導師手裡的備傘因導師明確不借而收回，本次可實際提供的傘資源撤回、提供度小幅減少；同事仍可關心行程，不假稱關注教師已減少，也不說傘從其財產消失。"
+        "R3:teacher:1-2": "導師沒有順著塞傘或顧面子的瞬間反應直接收下，而是先講明借還、天候或自願同行條件，衝動略減；自主決定不等於衝動增加。"
       },
       "semanticReviewed": true,
       "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
@@ -190,7 +182,114 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "701b8da144aeead32086cfeb2fa81fddec00051e5eac53969dbbd624e77d3322",
+    "draftSha256": "dec707a9fce7c7019999aae0a74e65b37c8188717b083f071de4bb6060ed469d",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0249",
+    "sourcePath": "content/events-v1/G/G0241-G0264/G0249.md",
+    "beforeSHA256": "701b8da144aeead32086cfeb2fa81fddec00051e5eac53969dbbd624e77d3322",
+    "afterSHA256": "dec707a9fce7c7019999aae0a74e65b37c8188717b083f071de4bb6060ed469d",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 242,
+        "before": "teacher:1-2:-1;teacher_a:11-4:+1;teacher_a:10-3:+1",
+        "after": "teacher:1-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "11-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 249,
+        "before": "teacher:1-2:-1;teacher_a:10-3:+1;teacher_a:11-4:-1",
+        "after": "teacher:1-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 256,
+        "before": "teacher:1-2:-1;teacher_a:10-3:+1;teacher_a:11-4:-1",
+        "after": "teacher:1-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 263,
+        "before": "teacher:1-2:+1;teacher_a:10-3:+1;teacher_a:11-4:-1",
+        "after": "teacher:1-2:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-4",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "a3fb4860b396506a0bb19e9eba093463794cb413aa96b9aa8cbd52d252505666",
+    "previousDraftSHA256": "701b8da144aeead32086cfeb2fa81fddec00051e5eac53969dbbd624e77d3322",
+    "removedReasonKeys": [
+      "R1:teacher_a:11-4",
+      "R1:teacher_a:10-3",
+      "R2:teacher_a:10-3",
+      "R3:teacher_a:10-3",
+      "R4:teacher_a:10-3",
+      "R2:teacher_a:11-4",
+      "R3:teacher_a:11-4",
+      "R4:teacher_a:11-4"
+    ]
+  },
+  "directStateBalanceMigration": {
+    "version": 1,
+    "scope": "G1752-balanced-direct-states-only",
+    "storyId": "G0249",
+    "sourcePath": "content/events-v1/G/G0241-G0264/G0249.md",
+    "baselineCommit": "2a2b65775dbc4f9c54842ba25d71d970925610ca",
+    "studySHA256": "9ad7a1efe456f310de15d37ab1c5e8da190ee30870f3c0445074479f2b988760",
+    "originallyApprovedSHA256": "701b8da144aeead32086cfeb2fa81fddec00051e5eac53969dbbd624e77d3322",
+    "beforeSHA256": "dec707a9fce7c7019999aae0a74e65b37c8188717b083f071de4bb6060ed469d",
+    "afterSHA256": "be11697206160b52d3531b135241b3e378f3888fe829cd5d73254b8b64531835",
+    "previousEvidenceSHA256": "49d5bf5d0ad2cb760cd47e684dec3cc633ae1bdb5a21ff09b5f114f998cdd30a",
+    "previousEvidenceRecordSHA256": "a13c24016d460f38ad753c4fb8a37a931ddf9240d03e2c1c7e12afc467807825",
+    "qualificationSourceSHA256": "701b8da144aeead32086cfeb2fa81fddec00051e5eac53969dbbd624e77d3322",
+    "qualificationEvidenceSHA256": "a3fb4860b396506a0bb19e9eba093463794cb413aa96b9aa8cbd52d252505666"
   }
 }

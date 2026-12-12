@@ -145,18 +145,9 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:4-4": "未獲導師教學肯定與支援，新進科任更渴望證明自己的互動法能被學生喜歡。",
-        "R1:teacher_a:6-2": "新進科任雖答應控制音量，仍不願向傳統安靜教法靠攏。",
-        "R1:teacher_a:8-2": "對導師僅劃紅線而不討論教學效果的作法，新進科任產生專業疑慮。",
         "R1:teacher:6-2": "導師未跟著資深習慣去指點同事教法，堅持尊重科任自主而不隨眾干涉。",
-        "R2:teacher_a:4-4": "看見學生回饋點出笑聲背後沒聽清講解，科任對單靠氣氛贏得認可的依賴稍微降溫。",
-        "R2:teacher_a:8-2": "科任仍對導師只收紙條就能評斷自己課堂成效的方式抱持質疑。",
         "R2:teacher:4-4": "導師以學習實證而非誰較受歡迎來回應同事，降低被學生人氣比較的牽動。",
-        "R3:teacher_a:1-2": "透過共備把即時搶答改為有節奏的無聲舉牌，科任收斂了臨場衝動加音效的做法。",
-        "R3:teacher_a:6-2": "科任願意折衷接受較符合樓層安靜規範的無聲互動形式，向班務常規靠攏一步。",
         "R3:teacher:1-2": "導師耐著性子與同事共備十分鐘、不急著強壓規範，處事較為沉穩克制。",
-        "R4:teacher_a:4-4": "導師坦白承認人氣誘惑並認真試答，讓科任不必靠最嗨人設來證明自己。",
-        "R4:teacher_a:8-2": "看見導師願意放下身段實際試題，科任對導師只會說教的專業質疑減輕。",
         "R4:teacher:4-4": "導師坦承自己也吃味學生捧場，正視自己同樣在意被學生肯定的心情。",
         "R4:teacher:6-2": "導師不按資深前輩居高臨下的慣例指正，改以平輩試答方式交流，不從眾。"
       },
@@ -181,7 +172,120 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "41c7784ef931864e10bb66fe055afc63f71c849e13b277c6ef08e9d60db08051",
+    "draftSha256": "1722018ea5024b801544b8df744e12d8c58a65de56f042ff083d9df38b7acc12",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1365",
+    "sourcePath": "content/events-v1/G/G1345-G1368/G1365.md",
+    "beforeSHA256": "41c7784ef931864e10bb66fe055afc63f71c849e13b277c6ef08e9d60db08051",
+    "afterSHA256": "1722018ea5024b801544b8df744e12d8c58a65de56f042ff083d9df38b7acc12",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 199,
+        "before": "teacher_a:4-4:+1；teacher_a:6-2:-1；teacher_a:8-2:+1；teacher:6-2:-1",
+        "after": "teacher:6-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "4-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 206,
+        "before": "teacher_a:4-4:-1；teacher_a:8-2:+1；teacher:4-4:-1",
+        "after": "teacher:4-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "4-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 213,
+        "before": "teacher_a:1-2:-1；teacher_a:6-2:+1；teacher:1-2:-1",
+        "after": "teacher:1-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 220,
+        "before": "teacher_a:4-4:-1；teacher_a:8-2:-1；teacher:4-4:+1；teacher:6-2:-1",
+        "after": "teacher:4-4:+1；teacher:6-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "4-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "943380caec18128bafb262faeb39fc99752c490907ddc03bf2cb69f2b13878e5",
+    "previousDraftSHA256": "41c7784ef931864e10bb66fe055afc63f71c849e13b277c6ef08e9d60db08051",
+    "removedReasonKeys": [
+      "R1:teacher_a:4-4",
+      "R1:teacher_a:6-2",
+      "R1:teacher_a:8-2",
+      "R2:teacher_a:4-4",
+      "R2:teacher_a:8-2",
+      "R3:teacher_a:1-2",
+      "R3:teacher_a:6-2",
+      "R4:teacher_a:4-4",
+      "R4:teacher_a:8-2"
+    ]
+  },
+  "directStateBalanceMigration": {
+    "version": 1,
+    "scope": "G1752-balanced-direct-states-only",
+    "storyId": "G1365",
+    "sourcePath": "content/events-v1/G/G1345-G1368/G1365.md",
+    "baselineCommit": "2a2b65775dbc4f9c54842ba25d71d970925610ca",
+    "studySHA256": "9ad7a1efe456f310de15d37ab1c5e8da190ee30870f3c0445074479f2b988760",
+    "originallyApprovedSHA256": "41c7784ef931864e10bb66fe055afc63f71c849e13b277c6ef08e9d60db08051",
+    "beforeSHA256": "1722018ea5024b801544b8df744e12d8c58a65de56f042ff083d9df38b7acc12",
+    "afterSHA256": "8c6e14f095f1548e09e0dbc77cebbbd8de0ec28d23cdaddf463f937a6ff0fcc7",
+    "previousEvidenceSHA256": "aa7fa03f43b555b899658d06406ee3b263da082cf615960f17a05903ea443e1c",
+    "previousEvidenceRecordSHA256": "43451b91fd6f85d06e15037472f1f670fa81d7737ab9e0c0aec0cabffe89a7de",
+    "qualificationSourceSHA256": "41c7784ef931864e10bb66fe055afc63f71c849e13b277c6ef08e9d60db08051",
+    "qualificationEvidenceSHA256": "943380caec18128bafb262faeb39fc99752c490907ddc03bf2cb69f2b13878e5"
   }
 }

@@ -219,17 +219,9 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:5-4": "原留校比較展示暫停，降低同事對不公評語的不滿",
-        "R1:teacher_a:8-2": "同事看到導師重新區分課內成果與協拍時間，專業疑慮稍降",
         "R1:teacher:4-1": "導師主動推動展示評量方向改為實際課內成果",
-        "R2:teacher_a:5-4": "同事對留校排名的不滿因展示改版下降",
-        "R2:teacher_a:8-2": "同事認可導師按學生實際課內成果呈現的專業取向",
         "R2:teacher:4-1": "導師親自完成可合法使用作品的展示方向調整",
-        "R3:teacher_a:5-4": "導師撤回額外協拍要求，同事對評價不公的不滿緩和",
-        "R3:teacher_a:8-2": "同事看到導師釐清真正的展示專業依據，疑慮減少",
         "R3:teacher:4-1": "導師主動承擔取消非必要要求並完成正式資料需求釐清",
-        "R4:teacher_a:5-4": "同事課內成果獲合法呈現，對原不公評價的不滿下降",
-        "R4:teacher_a:8-2": "同事對導師成果判斷標準的疑慮減輕",
         "R4:teacher:4-1": "導師依正式授權完成改用課內成果的展示調整"
       },
       "semanticReviewed": true,
@@ -269,7 +261,114 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3065dd72adbc302bbdbbff86c22022869ed97f455e28cd15b2c6764e92292e43",
+    "draftSha256": "01bf5a9f586f97b93c72d1571f923e16ee88a2d28492a6dc0a135542d923a904",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0474",
+    "sourcePath": "content/events-v1/G/G0457-G0480/G0474.md",
+    "beforeSHA256": "3065dd72adbc302bbdbbff86c22022869ed97f455e28cd15b2c6764e92292e43",
+    "afterSHA256": "01bf5a9f586f97b93c72d1571f923e16ee88a2d28492a6dc0a135542d923a904",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 227,
+        "before": "teacher_a:5-4:-1;teacher_a:8-2:-1;teacher:4-1:+1",
+        "after": "teacher:4-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 234,
+        "before": "teacher_a:5-4:-1;teacher_a:8-2:-1;teacher:4-1:+1",
+        "after": "teacher:4-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 241,
+        "before": "teacher_a:5-4:-1;teacher_a:8-2:-1;teacher:4-1:+1",
+        "after": "teacher:4-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 248,
+        "before": "teacher_a:5-4:-1;teacher_a:8-2:-1;teacher:4-1:+1",
+        "after": "teacher:4-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "3754201ccbb44cfb0f2b0a5fab44f386a0b9c2a6a647c150845abe043ea9f64d",
+    "previousDraftSHA256": "3065dd72adbc302bbdbbff86c22022869ed97f455e28cd15b2c6764e92292e43",
+    "removedReasonKeys": [
+      "R1:teacher_a:5-4",
+      "R1:teacher_a:8-2",
+      "R2:teacher_a:5-4",
+      "R2:teacher_a:8-2",
+      "R3:teacher_a:5-4",
+      "R3:teacher_a:8-2",
+      "R4:teacher_a:5-4",
+      "R4:teacher_a:8-2"
+    ]
+  },
+  "directStateBalanceMigration": {
+    "version": 1,
+    "scope": "G1752-balanced-direct-states-only",
+    "storyId": "G0474",
+    "sourcePath": "content/events-v1/G/G0457-G0480/G0474.md",
+    "baselineCommit": "2a2b65775dbc4f9c54842ba25d71d970925610ca",
+    "studySHA256": "9ad7a1efe456f310de15d37ab1c5e8da190ee30870f3c0445074479f2b988760",
+    "originallyApprovedSHA256": "3065dd72adbc302bbdbbff86c22022869ed97f455e28cd15b2c6764e92292e43",
+    "beforeSHA256": "01bf5a9f586f97b93c72d1571f923e16ee88a2d28492a6dc0a135542d923a904",
+    "afterSHA256": "c1023460c0d02ad4a6c2969341eaf02f0ef0ded3ccb3555f123f638331c3d834",
+    "previousEvidenceSHA256": "485900cda2eae59f57eb0d90d0d96153c87bb66eab071b6edaa3bf9801e3e7ce",
+    "previousEvidenceRecordSHA256": "29b153722cb1aed462b8a8fa8a47dc10d9b3468be23b94f3756ccfcc220b5bd2",
+    "qualificationSourceSHA256": "3065dd72adbc302bbdbbff86c22022869ed97f455e28cd15b2c6764e92292e43",
+    "qualificationEvidenceSHA256": "3754201ccbb44cfb0f2b0a5fab44f386a0b9c2a6a647c150845abe043ea9f64d"
   }
 }

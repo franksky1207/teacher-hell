@@ -2,8 +2,8 @@
 const hash=/^[a-f0-9]{64}$/;
 const commit=/^[a-f0-9]{40}$/;
 const key=/^[A-Za-z0-9][A-Za-z0-9:_-]*$/;
-const categories=['P1','P2','P3','P4','P5'];
-const cap=[243,63,87,111,102];
+const categories=['P1','P2','P3','P4','P5','P6'];
+const cap=[243,63,87,111,102,12];
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 export function allowSyntheticP(location=globalThis.location) {
   return !!location&&['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&
@@ -14,7 +14,7 @@ function pId(id,category,mode) {
   const i=categories.indexOf(category);
   if(i<0||typeof id!=='string')return false;
   if(mode==='synthetic-test')return new RegExp('^test:'+category.toLowerCase()+':[a-z0-9]+(?:-[a-z0-9]+)*$').test(id);
-  const m=/^(P[1-5])-(\d{3})$/.exec(id);
+  const m=/^(P[1-6])-(\d{3})$/.exec(id);
   return !!m&&m[1]===category&&Number(m[2])>=1&&Number(m[2])<=cap[i];
 }
 function requiredKey(s){ return typeof s==='string'&&key.test(s); }
@@ -28,7 +28,7 @@ export function validatePIndex(index,{allowSynthetic=false}={}) {
     (index.mode==='production'||index.mode==='synthetic-test'&&allowSynthetic)&&hash.test(index.releaseId)&&commit.test(index.sourceCommit)&&
       commit.test(index.backgroundCommit)&&commit.test(index.assetCommit),
   '索引格式或發行模式不支援');
-  need(Array.isArray(index.groups)&&index.groups.length===5&&Array.isArray(index.stories),'缺分類或故事清單');
+  need(Array.isArray(index.groups)&&[5,6].includes(index.groups.length)&&Array.isArray(index.stories),'缺分類或故事清單');
   const pools=new Set(), seen=new Set();
   const choice=(x)=>object(x)&&requiredKey(x.id)&&label(x.label);
   for(const [i,section] of index.groups.entries()){
@@ -48,6 +48,10 @@ export function validatePIndex(index,{allowSynthetic=false}={}) {
     need(object(row)&&pId(row.id,row.category,index.mode)&&!seen.has(row.id)&&label(row.title)&&
       pools.has(JSON.stringify([row.category,row.groupId,row.topicId]))&&typeof row.sha256==='string'&&hash.test(row.sha256)&&
       row.file===storyFile(row.id,row.sha256),'故事索引項目或路徑不合契約');
+    if(row.category==='P6'&&index.mode==='production'){
+      const week=Math.ceil(Number(row.id.slice(3))/3);
+      need(row.groupId==='after-graduation'&&row.topicId==='week-'+week,'P6 故事與週別不符');
+    }
     seen.add(row.id);
   }
   return index;

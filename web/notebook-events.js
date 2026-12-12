@@ -10,7 +10,7 @@ const termOf=date=>{if(!date)return 'unknown';const [y,m]=date.split('-').map(Nu
 const termLabel=id=>id==='unknown'?'日期未標示':id.replace(/^(\d{4}):(autumn|spring)$/,(_,year,season)=>year+'學年度'+(season==='autumn'?'上':'下')+'學期');
 const attitudes={believed:'紀錄中採信',uncertain:'尚待確認',rejected:'紀錄中未採信'};
 export const EVENT_PAGE_SIZE=12;
-export function projectNotebookEvents(world){
+export function projectNotebookEvents(world,{publicOnly=false}={}){
  const view=readPlayerView(world),roster=notebookRoster(world);
  const names=new Map();
  for(const student of roster?.students??[]){
@@ -40,7 +40,7 @@ export function projectNotebookEvents(world){
  // Explicit retrospective layer: only objective facts that already happened.
  // The teacher-known feed remains separate; never pass NPC raw values.
  const knownIds=new Set(view.facts.map(f=>f.id));
- for(const f of runtime.facts){
+ for(const f of publicOnly?[]:runtime.facts){
   if(knownIds.has(f.id)||!f.occurredAt?.date||f.occurredAt.date>world.position.date)continue;
   entries.push({kind:'objective',learnedDate:dateOf(f.occurredAt),occurredDate:dateOf(f.occurredAt),
    text:display(f.description),eventId:f.eventId,subjectNames:(f.subjectIds??[]).map(id=>names.get(id)).filter(Boolean),
@@ -57,12 +57,12 @@ export function projectNotebookEvents(world){
    entries.push({kind:'p-event',learnedDate:event.date,occurredDate:event.date,eventId:event.occurrenceKey,text:event.zeroLine,subjectNames:[]});
   }else if(event.completed){
    entries.push({kind:'p-event',learnedDate:event.completedAt??event.date,occurredDate:event.date,eventId:event.occurrenceKey,
-    text:`${event.storyId}｜${event.title}`,subjectNames:Object.values(event.bindings).map(id=>names.get(id)??world.numeric.evolution.world.registry.profiles[id]?.displayName).filter(Boolean)});
+    text:publicOnly?event.title:`${event.storyId}｜${event.title}`,subjectNames:Object.values(event.bindings).map(id=>names.get(id)??world.numeric.evolution.world.registry.profiles[id]?.displayName).filter(Boolean)});
   }
  }
  // Sort by the date the teacher could know about it, not the hidden event chronology.
  entries.sort((a,b)=>(b.learnedDate??'').localeCompare(a.learnedDate??'')||(a.kind===b.kind?0:a.kind==='fact'?-1:1));
- return {entries,currentTerm:termOf(world.position.date)};
+ return {entries,currentTerm:termOf(world.position.date),...(publicOnly?{publicOnly:true}:{})};
 }
 export function renderNotebookEvents(data,{year='all',kind='all',page=1,search='',mode='time',term=null}={}){
  if(!data||!Array.isArray(data.entries))throw new TypeError('Invalid event notebook projection');
@@ -86,7 +86,7 @@ export function renderNotebookEvents(data,{year='all',kind='all',page=1,search='
  const visible=filtered.slice((actualPage-1)*EVENT_PAGE_SIZE,actualPage*EVENT_PAGE_SIZE);
  const choose=(label,action,active)=>`<button type="button" data-action="${action}" class="${active?'notebook-history-active':''}" aria-pressed="${active}">${esc(label)}</button>`;
  const yearOptions=['all',...years].map(y=>choose(y==='all'?'全部年份':y==='unknown'?'日期未標示':y+' 年','notebook-event-year:'+y,year===y)).join('');
- const kinds=[['all','全部'],['fact','已知事實'],['claim','已知說法'],['objective','歷史客觀事實'],['choice','教師決策'],['p-event','私人事件']].map(([id,label])=>choose(label,'notebook-event-kind:'+id,kind===id)).join('');
+ const kinds=[['all','全部'],['fact','已知事實'],['claim','已知說法'],['objective','歷史客觀事實'],['choice','教師決策'],['p-event','私人事件']].filter(([id])=>id!=='objective'||!data.publicOnly).map(([id,label])=>choose(label,'notebook-event-kind:'+id,kind===id)).join('');
  const termOptions=['all',...terms].map(t=>choose(t==='all'?'全部學期':termLabel(t),'notebook-event-term:'+t,selectedTerm===t)).join('');
  const cards=visible.map(e=>{
   const date=e.learnedDate??'日期未標示';

@@ -41,7 +41,8 @@ export async function buildProject() {
   await rm(destination,{recursive:true,force:true}); await mkdir(destination);
   await cp(resolve(root,'src'),resolve(destination,'src'),{recursive:true});
   for (const file of await filesUnder(resolve(root,'web'))) {
-    const target = resolve(destination, file.endsWith(`${sep}index.html`) ? 'index.html' : relative(root,file));
+    const target = resolve(destination, file === resolve(root,'web/index.html') ? 'index.html' :
+      file === resolve(root,'web/studio.html') ? 'studio/index.html' : relative(root,file));
     await mkdir(resolve(target,'..'),{recursive:true});
     await cp(file,target);
   }
@@ -52,9 +53,14 @@ export async function buildProject() {
   if (await readFile(pCareerGeneratedPath, 'utf8') !== await renderPCareerCatalog()) {
     throw new Error('P career catalog is stale. Regenerate it from the formal stories and Evidence.');
   }
-  for (const row of P_CAREER_STORIES) {
+  const { P6_CAREER_STORIES } = await import('../src/runtime/p6-career-catalog.generated.js');
+  const { renderP6CareerCatalog, p6CareerGeneratedPath } = await import('./p-event-stage-a/p6-career-catalog.mjs');
+  if (await readFile(p6CareerGeneratedPath, 'utf8') !== await renderP6CareerCatalog()) {
+    throw new Error('P6 career catalog is stale. Regenerate it from the formal stories and Evidence.');
+  }
+  for (const row of [...P_CAREER_STORIES,...P6_CAREER_STORIES]) {
     const id = row.id;
-    if (!/^P[1-5]-[0-9]{3}$/.test(id)) throw new Error(`Invalid P career catalog ID: ${id}`);
+    if (!/^(?:P[1-5]-[0-9]{3}|P6-0(?:0[1-9]|1[0-2]))$/.test(id)) throw new Error(`Invalid P career catalog ID: ${id}`);
     const pathname = `content/events-v1/P/${id.slice(0, 2)}/${id}.json`;
     const source = await readFile(resolve(root, pathname));
     if (createHash('sha256').update(source).digest('hex') !== row.sha256) {
@@ -68,6 +74,9 @@ export async function buildProject() {
     const pathname = `content/events-v1/P/${category}/零事件旁白.json`;
     await cp(resolve(root, pathname), resolve(destination, pathname));
   }
+  // Pin approved T/G originals for the career adapter without publishing Evidence.
+  const { copyTGCareerOriginals } = await import('./tg-career-catalog.mjs');
+  await copyTGCareerOriginals(destination);
   // Engineering preview only. Synthetic test data never enters a player save store.
   const { foundationScenario } = await import('../test/support/scenarios.js');
   await writeFile(resolve(destination,'health-fixture.json'),JSON.stringify(foundationScenario(11))+'\n');

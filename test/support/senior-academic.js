@@ -15,20 +15,20 @@ export function academicAt(w,date,slot=null){
  Object.assign(w.numeric.evolution.clock,{date,lastNaturalDate:null,schoolYearId:w.position.schoolYearId,openingId:w.position.openingId});return restoreWorldState(w);
 }
 let cached;
-export function fiveTerms(){
- if(cached)return structuredClone(cached);
- let w=eventWorld(74,null,null,{version:1,mode:THREE_YEAR,difficulty:'hard'});
+export function fiveTerms({opening=null}={}){
+ if(!opening&&cached)return structuredClone(cached);
+ let w=opening??eventWorld(74,null,null,{version:1,mode:THREE_YEAR,difficulty:'hard'});
  for(const termId of ['2026:autumn','2027:spring','2027:autumn','2028:spring','2028:autumn']){
   const meta=semester(termId);w=academicAt(w,meta.start);w=academicApply(w,[{type:'academic',action:'open',termId}]);
   const currentExams=examSchedule(termId,gradeAt(meta.start,2026));
   for(const round of [1,2,3,0]){const assessment=currentExams.find(x=>x.round===(round===0?3:round));w=academicAt(w,assessment.dates.at(-1),'private');w=academicApply(w,[{type:'academic',action:'assess',termId,round}]);}
   w=academicApply(w,[{type:'academic',action:'close',termId}]);
  }
- cached=w;return structuredClone(w);
+ if(!opening)cached=w;return structuredClone(w);
 }
-export function seniorMarks(){
+export function seniorMarks({opening=null}={}){
  const termId='2029:spring',policy=assessmentCalendar(termId,3);
- let w=academicAt(fiveTerms(),semester(termId).start);
+ let w=academicAt(fiveTerms({opening}),semester(termId).start);
  w=academicApply(w,[{type:'academic',action:'open'}]);
  w=academicAt(w,policy.exams[0].dates.at(-1),'p8');
  w=academicApply(w,[{type:'academic',action:'assess',round:1}]);

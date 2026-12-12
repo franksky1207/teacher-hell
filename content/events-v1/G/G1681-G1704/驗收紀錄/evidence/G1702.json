@@ -289,19 +289,9 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:subject_teacher:2-3": "科任不必再往高處找常用箱，減少取放時加劇疲倦的負擔。",
-        "R1:subject_teacher:12-4": "教師直接依安全條件調整最常拿錯箱位，科任對原分類處置的問責要求減少。",
         "R1:teacher:2-3": "教師額外查重量、改箱位及驗證取用，當次疲勞增加。",
-        "R2:subject_teacher:2-3": "常用重箱經權責人員安全降放，疲倦科任後續取用負擔減輕。",
-        "R2:subject_teacher:6-1": "科任主動向共用同事說明需求並得到共識，群體影響力提高。",
-        "R2:subject_teacher:12-4": "教師已正面回應常用箱取用困難，科任問責要求減少。",
         "R2:teacher:2-3": "導師多跑共用教師與總務協調核可搬動，疲勞增加。",
-        "R3:subject_teacher:2-3": "科任試取高層箱仍感勞累，當次疲勞加重且尚未完成安全降放。",
-        "R3:subject_teacher:12-4": "科任仍追問為何不直接依常用度重排，對原決策的解釋要求提高。",
         "R3:teacher:2-3": "教師親製大字指引並另行提出安全搬動需求，當次疲勞增加。",
-        "R4:subject_teacher:2-3": "科任參與討論後取得常用箱安全降放試辦，後續取用疲勞稍減。",
-        "R4:subject_teacher:6-1": "科任親自連繫其他使用者並促成局部試行共識，群體影響增加。",
-        "R4:subject_teacher:12-4": "教師與共用者已回應分類困難並形成試辦，科任問責要求降低。",
         "R4:teacher:2-3": "教師額外召集十五分鐘協商並整理方案，疲勞增加。"
       },
       "semanticReviewed": true,
@@ -325,7 +315,126 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "7a80b22326b09c539ab2495b41fbbf7f7a2e9dab8576f624437e7c421353f19d",
+    "draftSha256": "a483f502e41cc415af642e32a1ea90306940181d1ec202559c7d6c1402e52564",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1702",
+    "sourcePath": "content/events-v1/G/G1681-G1704/G1702.md",
+    "beforeSHA256": "7a80b22326b09c539ab2495b41fbbf7f7a2e9dab8576f624437e7c421353f19d",
+    "afterSHA256": "a483f502e41cc415af642e32a1ea90306940181d1ec202559c7d6c1402e52564",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 236,
+        "before": "subject_teacher:2-3:-1; subject_teacher:12-4:-1; teacher:2-3:+1",
+        "after": "teacher:2-3:+1",
+        "removed": [
+          {
+            "slot": "subject_teacher",
+            "code": "2-3",
+            "delta": -1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "12-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 243,
+        "before": "subject_teacher:2-3:-1; subject_teacher:6-1:+1; subject_teacher:12-4:-1; teacher:2-3:+1",
+        "after": "teacher:2-3:+1",
+        "removed": [
+          {
+            "slot": "subject_teacher",
+            "code": "2-3",
+            "delta": -1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "6-1",
+            "delta": 1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "12-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 250,
+        "before": "subject_teacher:2-3:+1; subject_teacher:12-4:+1; teacher:2-3:+1",
+        "after": "teacher:2-3:+1",
+        "removed": [
+          {
+            "slot": "subject_teacher",
+            "code": "2-3",
+            "delta": 1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "12-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 257,
+        "before": "subject_teacher:2-3:-1; subject_teacher:6-1:+1; subject_teacher:12-4:-1; teacher:2-3:+1",
+        "after": "teacher:2-3:+1",
+        "removed": [
+          {
+            "slot": "subject_teacher",
+            "code": "2-3",
+            "delta": -1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "6-1",
+            "delta": 1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "12-4",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "1728a161664e2da96f95824c6bb39d92a94e96104857ef97ce07dd400be5256f",
+    "previousDraftSHA256": "7a80b22326b09c539ab2495b41fbbf7f7a2e9dab8576f624437e7c421353f19d",
+    "removedReasonKeys": [
+      "R1:subject_teacher:2-3",
+      "R1:subject_teacher:12-4",
+      "R2:subject_teacher:2-3",
+      "R2:subject_teacher:6-1",
+      "R2:subject_teacher:12-4",
+      "R3:subject_teacher:2-3",
+      "R3:subject_teacher:12-4",
+      "R4:subject_teacher:2-3",
+      "R4:subject_teacher:6-1",
+      "R4:subject_teacher:12-4"
+    ]
+  },
+  "directStateBalanceMigration": {
+    "version": 1,
+    "scope": "G1752-balanced-direct-states-only",
+    "storyId": "G1702",
+    "sourcePath": "content/events-v1/G/G1681-G1704/G1702.md",
+    "baselineCommit": "2a2b65775dbc4f9c54842ba25d71d970925610ca",
+    "studySHA256": "9ad7a1efe456f310de15d37ab1c5e8da190ee30870f3c0445074479f2b988760",
+    "originallyApprovedSHA256": "7a80b22326b09c539ab2495b41fbbf7f7a2e9dab8576f624437e7c421353f19d",
+    "beforeSHA256": "a483f502e41cc415af642e32a1ea90306940181d1ec202559c7d6c1402e52564",
+    "afterSHA256": "abbb9e91b7225f83f477c983c49c053b3f993d27843d825279222e6e3ded875c",
+    "previousEvidenceSHA256": "2be62165180773ce4e0e03aa89ef3bab251b7341f4b15df6a474e2f68274071b",
+    "previousEvidenceRecordSHA256": "fb940b35bcc1276b0644f8b7b19da49e05ab4f27ec50c16b525bddead940e5d0",
+    "qualificationSourceSHA256": "7a80b22326b09c539ab2495b41fbbf7f7a2e9dab8576f624437e7c421353f19d",
+    "qualificationEvidenceSHA256": "1728a161664e2da96f95824c6bb39d92a94e96104857ef97ce07dd400be5256f"
   }
 }

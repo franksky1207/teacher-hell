@@ -39,7 +39,7 @@
 .story-actor[data-expression="surprised"] .story-actor-face{width:15%;height:15%;left:43%;border-radius:50%}
 .story-actor[data-expression="embarrassed"] .story-actor-head{box-shadow:0 -8px 0 #283648,inset 10px -7px 0 #d67e8a55}
 .story-actor-body{position:absolute;bottom:0;width:100%;height:60%;border:3px solid #283648;border-radius:40% 40% 0 0;background:var(--coat)}
-.story-actor-name{position:absolute;bottom:.15rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#14243ce8;border-radius:.3rem;padding:.1rem .45rem;font-size:.75rem;z-index:2}
+.story-actor-name{position:absolute;bottom:.15rem;width:max-content;max-width:100%;white-space:normal;overflow-wrap:break-word;text-align:center;background:#14243ce8;border-radius:.3rem;padding:.1rem .45rem;font-size:.75rem;z-index:2}
 @keyframes story-cast-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:650px){.story-scene,.story-stage{min-height:clamp(5rem,20dvh,10rem)}.story-actor{height:clamp(5rem,19dvh,10rem);width:46%}.story-actor-head{width:51%;left:24.5%}.story-view{max-height:calc(100dvh - 4rem)}}
 @media(prefers-reduced-motion:reduce){.story-actor{animation:none}}

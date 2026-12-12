@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
+import { validPId } from './contract.mjs';
 
 export const P_EVIDENCE_KIND = 'teacher-hell-p-person-evidence';
 const MODES = new Set(['production', 'synthetic-test']);
@@ -111,7 +112,8 @@ export function validatePStoryEvidence(story, { storySha256, evidence, projectPa
   shape(evidence, 'artifact', top);
   requireThat(evidence.kind === P_EVIDENCE_KIND && evidence.version === 1 && evidence.mode === mode, 'artifact', 'wrong artifact kind, version or mode');
   requireThat(evidence.storyId === story.id && evidence.storySha256 === storySha256, 'artifact', 'wrong or stale story version');
-  requireThat(mode === 'synthetic-test' ? /^test:p[1-5]:/.test(story.id) : /^P[1-5]-[0-9]{3}$/.test(story.id),
+  requireThat(story.category === 'P6' ? validPId(story.id, 'P6', mode) :
+    (mode === 'synthetic-test' ? /^test:p[1-5]:/.test(story.id) : /^P[1-5]-[0-9]{3}$/.test(story.id)),
     'artifact.storyId', 'story ID namespace does not match evidence mode');
   requireThat(Array.isArray(evidence.reviews) && evidence.reviews.length === 2, 'reviews', 'exactly two independent readings required');
   evidence.reviews.forEach((review, index) => validateRead(review, index, story));

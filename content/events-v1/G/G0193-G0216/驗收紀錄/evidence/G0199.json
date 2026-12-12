@@ -220,20 +220,12 @@
       "nonZeroDeltaReasons": {
         "R1:teacher:3-2": "導師重新安排本節安全收尾的方式",
         "R1:teacher:9-4": "導師將受傷後安全條件納入決定",
-        "R1:staff_a:9-4": "職員繼續守住傷者不立即回場的界線",
         "R2:teacher:3-2": "導師依事件發展調整原定收尾",
         "R2:teacher:9-4": "導師明確維持受傷後停止對抗的安全界線",
-        "R2:staff_a:9-4": "職員確認傷者未被不當放回場上",
-        "R2:staff_a:12-4": "導師在開場交代當時判斷後，又向兩隊正式撤回三分鐘對抗承諾，原受質疑的決定得到公開更正，預期對這項既成安排再要求說明的程度稍緩；未推定職員原諒或醫療已判可返場。",
         "R3:teacher:3-2": "導師將剩餘時間轉成合法紙上教學活動",
         "R3:teacher:9-4": "導師確認自願參與及無接觸安全界線",
-        "R3:staff_a:9-4": "職員確認現場停止接觸活動",
         "R4:teacher:3-2": "導師調整並實行符合安全條件的課堂收尾",
-        "R4:teacher:9-4": "導師未讓傷者參與或重啟對抗",
-        "R4:staff_a:9-4": "職員確認安全交接與活動停止",
-        "R1:staff_a:12-4": "原碰撞前後看到什麼已於開場說明，但職員這次再追問下回是否仍只看比分，對既成判斷如何避免重演的交代要求增加；不是將開場同一答覆再計一次下降。",
-        "R3:staff_a:3-2": "職員實際回查現場是紙上設計而非重新對抗，將剩餘參與與傷者回場分開評估，判斷略增；看見對抗沒重開不直接等於原先繼續對抗決策的問責下降。",
-        "R4:staff_a:3-2": "職員完成安全紀錄交接並提醒口頭沒事不能取代評估，將課堂回顧與傷者是否能回場分開處理，當次安全交接判斷略增；不是沿用開場已獲說明又扣一次問責。"
+        "R4:teacher:9-4": "導師未讓傷者參與或重啟對抗"
       },
       "semanticReviewed": true,
       "reviewer": "Codex／第二輪＜140字結局定向補強：目標R修後行動、自主知情、後果、逐人合法因果與四狀態複核",
@@ -272,7 +264,114 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "50c1b60bc857e559d1c9177f99b54ee47a07e0b624fcb45f72c9f8024590a7c7",
+    "draftSha256": "99e0700997e526d720e27faf3469af6cc93ed9c0f2157c6093e2549552a27752",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0199",
+    "sourcePath": "content/events-v1/G/G0193-G0216/G0199.md",
+    "beforeSHA256": "50c1b60bc857e559d1c9177f99b54ee47a07e0b624fcb45f72c9f8024590a7c7",
+    "afterSHA256": "99e0700997e526d720e27faf3469af6cc93ed9c0f2157c6093e2549552a27752",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 233,
+        "before": "teacher:3-2:+1;teacher:9-4:+1;staff_a:9-4:+1;staff_a:12-4:+1",
+        "after": "teacher:3-2:+1;teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 240,
+        "before": "teacher:3-2:+1;teacher:9-4:+1;staff_a:9-4:+1;staff_a:12-4:-1",
+        "after": "teacher:3-2:+1;teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 247,
+        "before": "teacher:3-2:+1;teacher:9-4:+1;staff_a:9-4:+1;staff_a:3-2:+1",
+        "after": "teacher:3-2:+1;teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "3-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 254,
+        "before": "teacher:3-2:+1;teacher:9-4:+1;staff_a:9-4:+1;staff_a:3-2:+1",
+        "after": "teacher:3-2:+1;teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "3-2",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "ecc274ca47d059bf4b8d4519b0657fde5a1ba7cda1daff6b7f9e1ae5cf8ad5c1",
+    "previousDraftSHA256": "50c1b60bc857e559d1c9177f99b54ee47a07e0b624fcb45f72c9f8024590a7c7",
+    "removedReasonKeys": [
+      "R1:staff_a:9-4",
+      "R2:staff_a:9-4",
+      "R2:staff_a:12-4",
+      "R3:staff_a:9-4",
+      "R4:staff_a:9-4",
+      "R1:staff_a:12-4",
+      "R3:staff_a:3-2",
+      "R4:staff_a:3-2"
+    ]
+  },
+  "directStateBalanceMigration": {
+    "version": 1,
+    "scope": "G1752-balanced-direct-states-only",
+    "storyId": "G0199",
+    "sourcePath": "content/events-v1/G/G0193-G0216/G0199.md",
+    "baselineCommit": "2a2b65775dbc4f9c54842ba25d71d970925610ca",
+    "studySHA256": "9ad7a1efe456f310de15d37ab1c5e8da190ee30870f3c0445074479f2b988760",
+    "originallyApprovedSHA256": "50c1b60bc857e559d1c9177f99b54ee47a07e0b624fcb45f72c9f8024590a7c7",
+    "beforeSHA256": "99e0700997e526d720e27faf3469af6cc93ed9c0f2157c6093e2549552a27752",
+    "afterSHA256": "a30737f9e7325fc7c24e1e94bf53c4048e8bf9d14ff489a68db8f7bc225605eb",
+    "previousEvidenceSHA256": "d8c5a9e5170b57d42f8b30691f6baa9c229fb5c9f25e5491370b8cbc7f7bfcdc",
+    "previousEvidenceRecordSHA256": "ae6e7c530d2bac8249c9fd9ae046e58af44fdf5696226e417612ef18cb44ee67",
+    "qualificationSourceSHA256": "50c1b60bc857e559d1c9177f99b54ee47a07e0b624fcb45f72c9f8024590a7c7",
+    "qualificationEvidenceSHA256": "ecc274ca47d059bf4b8d4519b0657fde5a1ba7cda1daff6b7f9e1ae5cf8ad5c1"
   }
 }

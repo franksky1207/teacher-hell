@@ -1,6 +1,7 @@
+import {hasDirectTeacher} from '../player/direct-abilities.js';
 /** A bounded pre-play source, never an event ledger, N6 receipt or roster of old pupils. */
 import { createRandom } from '../numeric/random.js';
-import { createExperiencedPlayer,experiencedProfile,sameCreationData } from '../player/creation.js';
+import { createExperiencedPlayer,experiencedProfile,experiencedMetadata,sameCreationData } from '../player/creation.js';
 import { assertShape } from '../player/panel.js';
 import { SCHOOL_SUBJECTS } from './registry.js';
 import { directedKey,contactKey,relationshipBasis } from './relationships.js';
@@ -27,9 +28,13 @@ function metadata(w,profile,subject=w.background?.subject){
 }
 function evaluationRefs(profile,player){return profile.opinions.map(o=>({sourceId:o.id,kind:'person',targetId:player,scope:`pre-play opinion:${o.basisId}`,weight:1,reference:{type:'person-evaluation',key:directedKey(o.id,player)}}));}
 export function initializePrehistory(world,{seed,count,subject}){
- need(!world.background&&world.player.version===1,'Background can initialize only once');
- const staffIds=backgroundStaff(world,seed);world.player=structuredClone(createExperiencedPlayer(world.player,{seed,count,staffIds}));
- const profile=experiencedProfile(world.player.origin),player=world.player.current.playerId;
+ const direct=hasDirectTeacher(world);
+ need(!world.background&&(direct?!world.player.origin:world.player.version===1),'Background can initialize only once');
+ const staffIds=backgroundStaff(world,seed);
+ if(direct)world.player.origin={version:1,kind:'experienced',seed,count,staffIds};
+ else world.player=structuredClone(createExperiencedPlayer(world.player,{seed,count,staffIds}));
+ const profile=worldBackgroundProfile(world),player=world.player.current.playerId;
+ if(direct)world.player.current.outlook.values['5-4']=profile.outlook;
  need(SCHOOL_SUBJECTS.includes(subject),'Background teaching subject required');
  const {responsibility,...background}=metadata(world,profile,subject);world.background=background;world.registry.responsibilities=responsibility?[responsibility]:[];
  world.social??={version:1,groups:{},groupEvaluations:{},attestations:{}};
@@ -44,10 +49,12 @@ export function initializePrehistory(world,{seed,count,subject}){
  world.player.current.evaluations=evaluationRefs(profile,player);
  return world;
 }
+const worldBackgroundProfile=w=>hasDirectTeacher(w)?experiencedMetadata({...w.player.origin,
+ playerId:w.player.current.playerId,schoolId:w.player.current.schoolId}):experiencedProfile(w.player.origin);
 export function validatePrehistory(world){
- if(!Object.hasOwn(world,'background')){need(world.player.version!==2&&!world.registry?.responsibilities,'Veteran player is missing background provenance');return;}
- need(world.player.version===2&&world.school.mode==='private'&&SCHOOL_SUBJECTS.includes(world.background.subject),'Background belongs to an experienced private-school teacher');
- const origin=world.player.origin,profile=experiencedProfile(origin),expected=metadata(world,profile),player=world.player.current.playerId;
+ if(!Object.hasOwn(world,'background')){need(world.player.version!==2&&!world.player.origin&&!world.registry?.responsibilities,'Veteran player is missing background provenance');return;}
+ need((world.player.version===2||hasDirectTeacher(world)&&world.player.origin)&&world.school.mode==='private'&&SCHOOL_SUBJECTS.includes(world.background.subject),'Background belongs to an experienced private-school teacher');
+ const origin=world.player.origin,profile=worldBackgroundProfile(world),expected=metadata(world,profile),player=world.player.current.playerId;
  const {responsibility,...background}=expected;
  assertShape(world.background,['version','scope','subject','episodes']);
  need(sameCreationData(world.background,background)&&sameCreationData(world.registry.responsibilities,responsibility?[responsibility]:[]),'Background or responsibility differs from seeded provenance');
@@ -63,8 +70,10 @@ export function validatePrehistory(world){
 /** Runtime calls only while no natural update/effect has occurred; later values may evolve. */
 export function validatePrehistoryOpening(world){
  if(!world.background)return;
- const p=experiencedProfile(world.player.origin),player=world.player.current.playerId;
- const expected={...p.sources,evaluations:evaluationRefs(p,player)};
+ const p=worldBackgroundProfile(world),player=world.player.current.playerId;
+ const expected=hasDirectTeacher(world)?{playerId:player,schoolId:world.school.id,
+  outlook:{fromId:player,toId:world.school.id,values:{'5-4':p.outlook}},evaluations:evaluationRefs(p,player)}
+  :{...p.sources,evaluations:evaluationRefs(p,player)};
  need(sameCreationData(world.player.current,expected),'Untouched veteran sources changed');
  for(const o of p.opinions){const key=directedKey(o.id,player);need(sameCreationData(world.relationships[key].values,o.incoming)&&sameCreationData(world.relationships[directedKey(player,o.id)].values,o.outgoing)&&sameCreationData(world.reputations[key].values,o.reputation),'Untouched background opinions changed');}
 }

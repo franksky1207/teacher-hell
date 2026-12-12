@@ -148,18 +148,10 @@
       "nonZeroDeltaReasons": {
         "R1:teacher:3-2": "在惋惜之餘仍把課後安全照看與家長同意列為前提，維持務實判斷。",
         "R1:teacher:9-4": "確實遵守停用規範不硬進階梯教室，並將課後安全納入考量。",
-        "R1:staff_a:9-4": "再次強調課後借場亦須避開報修區與完成安全登記，堅守安全把關。",
-        "R1:staff_a:10-3": "雖不保證借到場地，仍願意配合協助查詢下週合法空檔。",
         "R2:teacher:9-4": "果斷放棄停用場地與投影，落實校園用電與場地安全規範。",
-        "R2:staff_a:8-2": "見導師不硬拗安全界線並配合返回原班，對導師的專業質疑降低。",
-        "R2:staff_a:10-3": "依約主動協助核對本班教室安排，展現良好協商彈性。",
         "R3:teacher:3-2": "精準取捨最需口頭說明的核心段落，提升場地受限下的教學應變判斷。",
         "R3:teacher:9-4": "確實停用故障場地並選用安全可控的本班重點演練。",
-        "R3:staff_a:3-2": "觀察到導師務實縮減流程並確保動線安全，風險控管判斷更受印證。",
-        "R3:staff_a:8-2": "看見導師並非硬要投影而是懂取捨，專業質疑明顯下降。",
-        "R4:teacher:3-2": "果斷延後非必要完整排練避免倉促失焦，保留後續改期彈性。",
-        "R4:staff_a:9-4": "見導師完全配合停用等待安全確認，安全規範落實度提高。",
-        "R4:staff_a:10-3": "主動提供其他可用教室時段清單協助後續改期協調。"
+        "R4:teacher:3-2": "果斷延後非必要完整排練避免倉促失焦，保留後續改期彈性。"
       },
       "semanticReviewed": true,
       "reviewer": "Google Agent Independent Reviewer (B64)"
@@ -182,7 +174,114 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "cb67fe412fdbb151c31e923b316ce627cde8316fe32a0262599bdd6b41581fd3",
+    "draftSha256": "ba66c2e2bbd93bed8f19757b837ae9d0836ce682bc5a7f83e06b0a3ea568355b",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1522",
+    "sourcePath": "content/events-v1/G/G1513-G1536/G1522.md",
+    "beforeSHA256": "cb67fe412fdbb151c31e923b316ce627cde8316fe32a0262599bdd6b41581fd3",
+    "afterSHA256": "ba66c2e2bbd93bed8f19757b837ae9d0836ce682bc5a7f83e06b0a3ea568355b",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 243,
+        "before": "teacher:3-2:+1; teacher:9-4:+1; staff_a:9-4:+1; staff_a:10-3:+1",
+        "after": "teacher:3-2:+1; teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 250,
+        "before": "teacher:9-4:+1; staff_a:8-2:-1; staff_a:10-3:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "8-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 257,
+        "before": "teacher:3-2:+1; teacher:9-4:+1; staff_a:3-2:+1; staff_a:8-2:-1",
+        "after": "teacher:3-2:+1; teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-2",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "8-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 264,
+        "before": "teacher:3-2:+1; staff_a:9-4:+1; staff_a:10-3:+1",
+        "after": "teacher:3-2:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-3",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "b2f74ba97edc24a019cdd51e7b1a60035b3e6dd94f926f97d94912796635fc5b",
+    "previousDraftSHA256": "cb67fe412fdbb151c31e923b316ce627cde8316fe32a0262599bdd6b41581fd3",
+    "removedReasonKeys": [
+      "R1:staff_a:9-4",
+      "R1:staff_a:10-3",
+      "R2:staff_a:8-2",
+      "R2:staff_a:10-3",
+      "R3:staff_a:3-2",
+      "R3:staff_a:8-2",
+      "R4:staff_a:9-4",
+      "R4:staff_a:10-3"
+    ]
+  },
+  "directStateBalanceMigration": {
+    "version": 1,
+    "scope": "G1752-balanced-direct-states-only",
+    "storyId": "G1522",
+    "sourcePath": "content/events-v1/G/G1513-G1536/G1522.md",
+    "baselineCommit": "2a2b65775dbc4f9c54842ba25d71d970925610ca",
+    "studySHA256": "9ad7a1efe456f310de15d37ab1c5e8da190ee30870f3c0445074479f2b988760",
+    "originallyApprovedSHA256": "cb67fe412fdbb151c31e923b316ce627cde8316fe32a0262599bdd6b41581fd3",
+    "beforeSHA256": "ba66c2e2bbd93bed8f19757b837ae9d0836ce682bc5a7f83e06b0a3ea568355b",
+    "afterSHA256": "fef91ade3a801913b8b9157a849902d3709947c08960df56b669c525d2eb2e18",
+    "previousEvidenceSHA256": "9921e26cdc8aeeab3f749f35988e45512dd289aa0faed1369de59a5935810d67",
+    "previousEvidenceRecordSHA256": "60274923bdd9f0705c21f32312e277f6cc2e222616b520724f4692b9baaec381",
+    "qualificationSourceSHA256": "cb67fe412fdbb151c31e923b316ce627cde8316fe32a0262599bdd6b41581fd3",
+    "qualificationEvidenceSHA256": "b2f74ba97edc24a019cdd51e7b1a60035b3e6dd94f926f97d94912796635fc5b"
   }
 }

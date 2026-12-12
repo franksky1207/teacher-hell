@@ -145,23 +145,11 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:9-4": "導師陪校安另覓寬闊處並守住前門逃生通道安全，安全判斷更穩固。",
-        "R1:staff_a:2-4": "staff_a 無法在前門當場試辦，剛修好水溝的亢奮愉悅感明顯降溫。",
-        "R1:staff_a:4-3": "staff_a 雖仍不捨原案，仍讓步放下前門單行線的自主堅持。",
-        "R1:staff_a:10-4": "staff_a 與導師一同實地勘查替代區，維持跨處室協作。",
         "R2:teacher:4-3": "導師主動收集並整理學生實際困難作為溝通依據，展現帶班自主判斷。",
         "R2:teacher:9-4": "導師藉由彙整門檻積水與人流瓶頸，強化班級門口防滑安全把關。",
-        "R2:staff_a:2-4": "staff_a 看見學生意見潑冷水，原本高漲的興致略為回落。",
-        "R2:staff_a:4-3": "staff_a 面對實際使用問題，不再堅持原前門單行道設計。",
-        "R2:staff_a:9-4": "staff_a 注意到先前漏算的門檻積水問題，防滑安全考量更周延。",
         "R3:teacher:2-4": "導師被校安的好心情感染，放學共同實排後氣氛輕鬆。",
         "R3:teacher:9-4": "導師透過實測步距確認前門過窄，避免讓學生承擔人流擠壓風險。",
-        "R3:staff_a:4-3": "staff_a 親手實量後認清前門寬度不足，放下原先的主見。",
-        "R3:staff_a:9-4": "staff_a 實測發現前門會堵住走道，強化走廊動線安全意識。",
-        "R3:staff_a:10-4": "與導師放學共同實排並互相體諒，顯著提升組織協作度。",
-        "R4:teacher:9-4": "導師主動察覺雨後濕墊可能成為新滑倒點，另找值日生留意清潔乾燥。",
-        "R4:staff_a:2-4": "staff_a 的三角錐單行道構想未獲採納，原本愉悅興致明顯低落。",
-        "R4:staff_a:4-3": "staff_a 接受僅鋪設擦鞋墊的限縮方案，放棄自創動線主張。",
-        "R4:staff_a:10-4": "staff_a 仍配合把防滑墊鋪平並提醒晾乾，維持基本協作。"
+        "R4:teacher:9-4": "導師主動察覺雨後濕墊可能成為新滑倒點，另找值日生留意清潔乾燥。"
       }
     },
     "stage3": {
@@ -182,7 +170,138 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "7fd36a746ce7e5848f017221c51b0378c55974b52eb100c85f3af8e81d53a60b",
+    "draftSha256": "4d352ea0e6199300630bd3cca1c93348de4c40dc1549e71d5a60fb9f0de7fd34",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1275",
+    "sourcePath": "content/events-v1/G/G1273-G1296/G1275.md",
+    "beforeSHA256": "7fd36a746ce7e5848f017221c51b0378c55974b52eb100c85f3af8e81d53a60b",
+    "afterSHA256": "4d352ea0e6199300630bd3cca1c93348de4c40dc1549e71d5a60fb9f0de7fd34",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 211,
+        "before": "teacher:9-4:+1; staff_a:2-4:-2; staff_a:4-3:-1; staff_a:10-4:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-4",
+            "delta": -2
+          },
+          {
+            "slot": "staff_a",
+            "code": "4-3",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 218,
+        "before": "teacher:4-3:+1; teacher:9-4:+1; staff_a:2-4:-1; staff_a:4-3:-2; staff_a:9-4:+1",
+        "after": "teacher:4-3:+1; teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "4-3",
+            "delta": -2
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 225,
+        "before": "teacher:2-4:+1; teacher:9-4:+1; staff_a:4-3:-1; staff_a:9-4:+1; staff_a:10-4:+2",
+        "after": "teacher:2-4:+1; teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "4-3",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-4",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 232,
+        "before": "teacher:9-4:+1; staff_a:2-4:-2; staff_a:4-3:-2; staff_a:10-4:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-4",
+            "delta": -2
+          },
+          {
+            "slot": "staff_a",
+            "code": "4-3",
+            "delta": -2
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "089a404439ad23561d433214a746b832e145260c64c88f4968b1848df00a7b33",
+    "previousDraftSHA256": "7fd36a746ce7e5848f017221c51b0378c55974b52eb100c85f3af8e81d53a60b",
+    "removedReasonKeys": [
+      "R1:staff_a:2-4",
+      "R1:staff_a:4-3",
+      "R1:staff_a:10-4",
+      "R2:staff_a:2-4",
+      "R2:staff_a:4-3",
+      "R2:staff_a:9-4",
+      "R3:staff_a:4-3",
+      "R3:staff_a:9-4",
+      "R3:staff_a:10-4",
+      "R4:staff_a:2-4",
+      "R4:staff_a:4-3",
+      "R4:staff_a:10-4"
+    ]
+  },
+  "directStateBalanceMigration": {
+    "version": 1,
+    "scope": "G1752-balanced-direct-states-only",
+    "storyId": "G1275",
+    "sourcePath": "content/events-v1/G/G1273-G1296/G1275.md",
+    "baselineCommit": "2a2b65775dbc4f9c54842ba25d71d970925610ca",
+    "studySHA256": "9ad7a1efe456f310de15d37ab1c5e8da190ee30870f3c0445074479f2b988760",
+    "originallyApprovedSHA256": "7fd36a746ce7e5848f017221c51b0378c55974b52eb100c85f3af8e81d53a60b",
+    "beforeSHA256": "4d352ea0e6199300630bd3cca1c93348de4c40dc1549e71d5a60fb9f0de7fd34",
+    "afterSHA256": "974dc2e8713f1d2ec9637de6ae4357c0e65a73140ea8ee9f003d21d903df8e5a",
+    "previousEvidenceSHA256": "d7f544a65aeca019484a33e8961c925b087bbe7082cb9ab274c01dd0a9d1d057",
+    "previousEvidenceRecordSHA256": "bd783acecf3d35211e6bce172b38a1785cce02d0296b2f42f0174f01346bebff",
+    "qualificationSourceSHA256": "7fd36a746ce7e5848f017221c51b0378c55974b52eb100c85f3af8e81d53a60b",
+    "qualificationEvidenceSHA256": "089a404439ad23561d433214a746b832e145260c64c88f4968b1848df00a7b33"
   }
 }

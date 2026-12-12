@@ -295,24 +295,11 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:8-3": "點出未經校方審核的免費AI網頁有個資外流與手寫辨識誤差風險，拒絕採信。",
-        "R1:teacher_a:8-3": "被導師點出個資與辨識風險後，對論壇省時神招的採信度下降。",
-        "R1:teacher_a:9-2": "破例請求被當場拒絕後，對導師帶班安排的配合意願降低。",
-        "R1:teacher_a:11-1": "未能省下批改時間且仍須自己找空堂改完紙本，工作負荷感升高。",
-        "R1:teacher_a:12-1": "打消要求修改早自習手機集中保管程序的念頭。",
         "R2:teacher:8-3": "明確辨識未審免費App風險並改循校內合規閱卷設備查詢。",
         "R2:teacher:11-1": "早自習前額外陪同事跑一趟教務處查詢設備排程，工作負荷增加。",
-        "R2:teacher_a:8-3": "聽進風險提醒後放棄來路不明的免費網頁。",
-        "R2:teacher_a:9-2": "見導師願意陪同協調教務處，維持原本對帶班規範的配合度。",
-        "R2:teacher_a:12-1": "停止要求修改早自習手機保管規定。",
         "R3:teacher:8-3": "堅決拒絕未經校方審核的AI網頁，不被省時宣傳說動。",
-        "R3:teacher_a:8-3": "接受導師把關，放棄使用未驗證的論壇神招。",
-        "R3:teacher_a:9-2": "感受到導師體諒而順從早自習手機保管規定。",
-        "R3:teacher_a:12-1": "打消要求改動早自習手機保管程序的念頭。",
         "R4:teacher:8-3": "排除未授權免費網頁，改用校內公務平板離線處理掃描。",
-        "R4:teacher:11-1": "早自習額外在講台掃描整疊考卷十餘分鐘，自身週記批改被迫延後，工作負荷明顯增加。",
-        "R4:teacher_a:9-2": "配合不動用學生私人手機的規範，接受公務平板掃卷協助。",
-        "R4:teacher_a:11-1": "先取得離線電子檔方便挑錯題講解，當下整理負擔略減。",
-        "R4:teacher_a:12-1": "未再要求修改早自習手機集中保管規定。"
+        "R4:teacher:11-1": "早自習額外在講台掃描整疊考卷十餘分鐘，自身週記批改被迫延後，工作負荷明顯增加。"
       }
     },
     "stage3": {
@@ -333,7 +320,144 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9a5c68e14d68e4d8d9a29a2847b179d9e127af57ff99bc30ad735e204f05eb5c",
+    "draftSha256": "b348394b63120cf6793b9cf809e4817f6bd0c16691e499518e5bd70f5ccf26a2",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1565",
+    "sourcePath": "content/events-v1/G/G1561-G1584/G1565.md",
+    "beforeSHA256": "9a5c68e14d68e4d8d9a29a2847b179d9e127af57ff99bc30ad735e204f05eb5c",
+    "afterSHA256": "b348394b63120cf6793b9cf809e4817f6bd0c16691e499518e5bd70f5ccf26a2",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 234,
+        "before": "teacher:8-3:-1; teacher_a:8-3:-1; teacher_a:9-2:-1; teacher_a:11-1:+1; teacher_a:12-1:-1",
+        "after": "teacher:8-3:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-3",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 241,
+        "before": "teacher:8-3:-1; teacher:11-1:+1; teacher_a:8-3:-1; teacher_a:9-2:+1; teacher_a:12-1:-1",
+        "after": "teacher:8-3:-1; teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-3",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 248,
+        "before": "teacher:8-3:-1; teacher_a:8-3:-1; teacher_a:9-2:+1; teacher_a:12-1:-1",
+        "after": "teacher:8-3:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-3",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 255,
+        "before": "teacher:8-3:-1; teacher:11-1:+2; teacher_a:9-2:+1; teacher_a:11-1:-1; teacher_a:12-1:-1",
+        "after": "teacher:8-3:-1; teacher:11-1:+2",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "9-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-1",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-1",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "8a6e8185bd954efe93358be2aca0a0416bbbe216ca0705c90497cc0d636a8813",
+    "previousDraftSHA256": "9a5c68e14d68e4d8d9a29a2847b179d9e127af57ff99bc30ad735e204f05eb5c",
+    "removedReasonKeys": [
+      "R1:teacher_a:8-3",
+      "R1:teacher_a:9-2",
+      "R1:teacher_a:11-1",
+      "R1:teacher_a:12-1",
+      "R2:teacher_a:8-3",
+      "R2:teacher_a:9-2",
+      "R2:teacher_a:12-1",
+      "R3:teacher_a:8-3",
+      "R3:teacher_a:9-2",
+      "R3:teacher_a:12-1",
+      "R4:teacher_a:9-2",
+      "R4:teacher_a:11-1",
+      "R4:teacher_a:12-1"
+    ]
+  },
+  "directStateBalanceMigration": {
+    "version": 1,
+    "scope": "G1752-balanced-direct-states-only",
+    "storyId": "G1565",
+    "sourcePath": "content/events-v1/G/G1561-G1584/G1565.md",
+    "baselineCommit": "2a2b65775dbc4f9c54842ba25d71d970925610ca",
+    "studySHA256": "9ad7a1efe456f310de15d37ab1c5e8da190ee30870f3c0445074479f2b988760",
+    "originallyApprovedSHA256": "9a5c68e14d68e4d8d9a29a2847b179d9e127af57ff99bc30ad735e204f05eb5c",
+    "beforeSHA256": "b348394b63120cf6793b9cf809e4817f6bd0c16691e499518e5bd70f5ccf26a2",
+    "afterSHA256": "45ea65e76edfb42390ec577fb7af80d968a6f3d3501b09142c9bf7c01275c340",
+    "previousEvidenceSHA256": "297cb10a54c462760ee7aed9b6cc803d1b5e0b00e0b9e4b70e30748dcdb0afc5",
+    "previousEvidenceRecordSHA256": "155962d35f3a92f329675e998474d16a1ce30731362b1674037d838c1a3feefb",
+    "qualificationSourceSHA256": "9a5c68e14d68e4d8d9a29a2847b179d9e127af57ff99bc30ad735e204f05eb5c",
+    "qualificationEvidenceSHA256": "8a6e8185bd954efe93358be2aca0a0416bbbe216ca0705c90497cc0d636a8813"
   }
 }

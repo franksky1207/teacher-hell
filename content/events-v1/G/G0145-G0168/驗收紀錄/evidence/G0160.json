@@ -145,17 +145,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:1-4": "導師清楚維持私人安排須取得本人同意的界線",
-        "R1:teacher_a:5-2": "固定相聚取消且未另約，當次互動出現疏離",
         "R2:teacher:6-3": "導師主動協商共食方式並實際維持私人互動",
-        "R2:teacher_a:5-2": "兩人共同嘗鮮及開玩笑，當次相處親近略增",
         "R3:teacher:1-4": "導師堅持自行選餐也承擔已點餐費的原則",
-        "R3:teacher_a:5-2": "同事接受對方口味並維持輕鬆交流",
-        "R3:teacher_a:6-3": "同事主動提出下一次聚餐邀約的可能",
-        "R4:teacher:1-4": "導師遵守已製作餐點應負責任的界線",
-        "R4:teacher_a:5-2": "同事尊重對方口味且主動維持良好交流",
-        "R4:teacher_a:6-3": "同事主動提出往後先詢問而非代點",
-        "R2:teacher_a:1-4": "同事堅持不把一次同意分食當成以後固定安排，保有先詢問的原則",
-        "R1:teacher_a:7-4": "每週三固定飯局實際取消且未另約，原有固定私人生活節奏打斷；僅接受有空再約並不表示社交主動性已增加。"
+        "R4:teacher:1-4": "導師遵守已製作餐點應負責任的界線"
       },
       "semanticReviewed": true,
       "reviewer": "Codex Agent，獨立於Chat製作端：已完整核讀B07 24篇96R、原第1～4區、各份stage1後果方向與stage2逐筆理由；完成修後定向複核、逐人逐R玩家／NPC固定碼義、合法持碼及非零硬門檻、合理後續影響與玩家58庫情節貼合審查。原CLI、相關回歸測試與npm check實際通過，未宣稱另有第三位審查者。"
@@ -178,7 +170,114 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5686d5c90de41407bb671ab569ec3b2b2e245b2067785a0762dfaa55d5bd7c3f",
+    "draftSha256": "1a0a643797ae949207a1f5a82d291af1516933fbd950af254210857f214bb2ce",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0160",
+    "sourcePath": "content/events-v1/G/G0145-G0168/G0160.md",
+    "beforeSHA256": "5686d5c90de41407bb671ab569ec3b2b2e245b2067785a0762dfaa55d5bd7c3f",
+    "afterSHA256": "1a0a643797ae949207a1f5a82d291af1516933fbd950af254210857f214bb2ce",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 231,
+        "before": "teacher:1-4:+1;teacher_a:5-2:-1;teacher_a:7-4:-1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "7-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 238,
+        "before": "teacher:6-3:+1;teacher_a:5-2:+1;teacher_a:1-4:+1",
+        "after": "teacher:6-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "1-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 245,
+        "before": "teacher:1-4:+1;teacher_a:5-2:+1;teacher_a:6-3:+1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 252,
+        "before": "teacher:1-4:+1;teacher_a:5-2:+1;teacher_a:6-3:+1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-3",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "24c61b1dc34caf91045279bf872e30fdfa0de0e3e4140d1a65819721309c2a09",
+    "previousDraftSHA256": "5686d5c90de41407bb671ab569ec3b2b2e245b2067785a0762dfaa55d5bd7c3f",
+    "removedReasonKeys": [
+      "R1:teacher_a:5-2",
+      "R2:teacher_a:5-2",
+      "R3:teacher_a:5-2",
+      "R3:teacher_a:6-3",
+      "R4:teacher_a:5-2",
+      "R4:teacher_a:6-3",
+      "R2:teacher_a:1-4",
+      "R1:teacher_a:7-4"
+    ]
+  },
+  "directStateBalanceMigration": {
+    "version": 1,
+    "scope": "G1752-balanced-direct-states-only",
+    "storyId": "G0160",
+    "sourcePath": "content/events-v1/G/G0145-G0168/G0160.md",
+    "baselineCommit": "2a2b65775dbc4f9c54842ba25d71d970925610ca",
+    "studySHA256": "9ad7a1efe456f310de15d37ab1c5e8da190ee30870f3c0445074479f2b988760",
+    "originallyApprovedSHA256": "5686d5c90de41407bb671ab569ec3b2b2e245b2067785a0762dfaa55d5bd7c3f",
+    "beforeSHA256": "1a0a643797ae949207a1f5a82d291af1516933fbd950af254210857f214bb2ce",
+    "afterSHA256": "c788703e2dac9649bd2ea0ec97020f5d5093b019585701a8beb5f7a58f001f76",
+    "previousEvidenceSHA256": "a59689621033833405d97a0bd8d5c0a709729008ce2b551d215c64d3fde7f11e",
+    "previousEvidenceRecordSHA256": "81bc1d6b5f3d8f844aab7bde5eaf905697a93f8b998b280a9245003afb623be6",
+    "qualificationSourceSHA256": "5686d5c90de41407bb671ab569ec3b2b2e245b2067785a0762dfaa55d5bd7c3f",
+    "qualificationEvidenceSHA256": "24c61b1dc34caf91045279bf872e30fdfa0de0e3e4140d1a65819721309c2a09"
   }
 }

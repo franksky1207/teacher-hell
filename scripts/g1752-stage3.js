@@ -4,9 +4,12 @@
  * (`compileStoryPreview`) without duplicating parsing or compilation logic.
  */
 import { basename } from 'node:path';
+import { verifyG1752BalanceMigration } from './g1752-balance-migration.js';
 import { sha256 } from './g1752-stage1.js';
 import { validateG1752Stage2Story } from './g1752-stage2.js';
 import { readStoryMetadata, officialGStoryIdPattern } from './story-catalog.js';
+import { hasContextualNumericOnlyGApproval } from './tg-contextual-numeric-migration.js';
+import { hasOwnerQualificationGApproval } from './tg-owner-qualification-source-sync.js';
 import { parseReaderStory } from './export-story-reader.mjs';
 import { compileStoryPreview, storyOpeningPages } from '../src/runtime/story-preview-content.js';
 
@@ -67,7 +70,7 @@ export function validateG1752Stage3Story({
         },
       }
     : evidence;
-  const stage2Res = validateG1752Stage2Story({ mdText, evidence: stage2Evidence, filePath, expectedAssignment });
+  const stage2Res = validateG1752Stage2Story({ mdText, evidence: stage2Evidence, filePath, expectedAssignment, stage3EvidenceView: true });
   for (const err of stage2Res.errors) {
     errors.push(err);
   }
@@ -167,10 +170,48 @@ export function validateG1752Stage3Story({
     });
   }
 
-  const staleApproval =
+  let balance = null;
+  try { balance = verifyG1752BalanceMigration(mdText,evidence,filePath); }
+  catch(error) { addErr('evidence.stage3.balance',error.message); }
+
+  const approvedOtherSource =
     stage3Ev.semanticApproved === true &&
-    typeof stage3Ev.sourceVersion === 'string' &&
     stage3Ev.sourceVersion !== currentSha;
+
+  // Use the same reversible, digest-pinned exception as the export catalogue.
+  // It retains the previous semantic review; this check does not authenticate
+  // or claim a fresh semantic approval for the new source.
+  let contextualNumericOnlyRevalidated = false;
+  if (approvedOtherSource && !balance && !evidence?.directStateBalanceMigration && evidence?.contextualNpcNumericMigration) {
+    try {
+      const entry = readStoryMetadata(mdText, storyId, filePath);
+      contextualNumericOnlyRevalidated =
+        evidence.storyId === storyId && evidence.status === 'stage3-passed' &&
+        evidence.seedId === entry.seedId && stage3Ev.status === 'passed' &&
+        stage3Ev.avgValidated === true && Boolean(stage3Ev.reviewer?.trim()) &&
+        Number.isFinite(Date.parse(stage3Ev.approvedAt)) &&
+        hasContextualNumericOnlyGApproval(entry, evidence, currentSha);
+      if (!contextualNumericOnlyRevalidated) {
+        addErr('evidence.stage3.contextualNpcNumericMigration', '情境NPC數值清理沒有可追溯的原始階段三核准及雜湊證明');
+      }
+    } catch (error) {
+      addErr('evidence.stage3.contextualNpcNumericMigration', error.message);
+    }
+  }
+  let ownerSourceRevalidated = false;
+  if (approvedOtherSource && !balance && !evidence?.directStateBalanceMigration && evidence?.owner19FQualificationSourceSync) {
+    try {
+      const entry = readStoryMetadata(mdText, storyId, filePath);
+      ownerSourceRevalidated = evidence.storyId === storyId && evidence.status === 'stage3-passed' &&
+        evidence.seedId === entry.seedId && stage3Ev.status === 'passed' && stage3Ev.avgValidated === true &&
+        Boolean(stage3Ev.reviewer?.trim()) && Number.isFinite(Date.parse(stage3Ev.approvedAt)) &&
+        hasOwnerQualificationGApproval(entry, evidence, currentSha);
+      if (!ownerSourceRevalidated) addErr('evidence.stage3.owner19FQualificationSourceSync', '缺少可逆的19-F核准修訂證明');
+    } catch (error) {
+      addErr('evidence.stage3.owner19FQualificationSourceSync', error.message);
+    }
+  }
+  const staleApproval = approvedOtherSource && !balance && !contextualNumericOnlyRevalidated && !ownerSourceRevalidated;
 
   let state = 'invalid';
   if (errors.length === 0) {
@@ -187,6 +228,9 @@ export function validateG1752Stage3Story({
     state,
     sourceSha256: currentSha,
     staleApproval,
+    contextualNumericOnlyRevalidated: state === 'stage3-passed' && contextualNumericOnlyRevalidated,
+    ownerSourceRevalidated: state === 'stage3-passed' && ownerSourceRevalidated,
+    originallyApprovedSourceSha256: stage3Ev.sourceVersion ?? null,
     errors,
     summary,
     performanceAudit: compiled ? auditStoryPerformance(detail, compiled) : null,

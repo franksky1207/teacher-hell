@@ -1,3 +1,8 @@
+import {postCareerContinuation,postCareerPlacements} from '../academics/admissions.js';
+import {STABLE_ANONYMOUS_COHORT} from '../academics/learning.js';
+import {isDirectCareer} from './phase20-rules.js';
+import {PHASE20_RATING_KEY,validatePhase20RatingData} from './phase20-rating-data.js';
+import {projectPhase20Rating} from './phase20-rating.js';
 import { acceptsMissingHandling } from './annual.js';
 import { institutionState } from './procedures.js';
 import { planMode,THREE_YEAR } from '../calendar/calendar.js';
@@ -130,7 +135,36 @@ export function composeCareerEnding({rating,start,end,events=[],opinions=[],rela
  return {version:1,fragments,text:fragments.map(f=>f.text).join('\n'),grade:rating.grade};
 }
 
-export const compileThreeYearCareerCompletion=w=>compileCompletion(w);
+export const compileThreeYearCareerCompletion=w=>isDirectCareer(w)?completeDirect(w):compileCompletion(w);
+const ARCHIVED_DIRECT_ENDING='已完成三年導師任期，六學期與結屆紀錄已封存；尚未計算三年總評。';
+const PROJECTED_DIRECT_ENDING='已完成三年導師任期，六學期與結屆紀錄已封存。';
+function completeDirect(w){
+ const h=runtime(w).history,registry=w.numeric.evolution.world.registry;
+ const reports=h.filter(x=>x.type==='annual-success'),reviews=h.filter(x=>x.type==='semester-review');
+ const archive=h.find(x=>x.type==='cohort-completion'),terminal=w.extensions[PHASE20_RATING_KEY]?.terminal;
+ need(!careerResult(w)&&w.position.date==='2029-06-29'&&reports.length===3&&
+   reports.every((row,i)=>row.data.year===i+1&&row.data.evidence===null)&&reviews.length===6&&
+   reviews.every(row=>h.some(read=>read.type==='semester-review-read'&&read.data.reviewId===row.id)),
+   'direct completion requires all six reviewed terms');
+ need(h.filter(x=>x.type==='aftercare-week-summary').length===4&&
+   h.filter(x=>x.type==='p-career-complete'&&x.data.storyId?.startsWith('P6-')).length===4,'direct completion requires four completed P6 weeks');
+ need(archive&&terminal?.classId===archive.data.classId&&registry.homeClassId===archive.data.classId&&
+   w.numeric.evolution.world.classroom.studentIds.length===0,'direct completion lacks the original class archive');
+ const academic=academicState(w),seniorSpring=academic.terms[`${academic.entrance?.cohort+3}:spring`];
+ // The enrolled academic contract is journaled at term opening. Preserve
+ // old terminal receipts on replay; new careers use the revised eligibility.
+ const continuation=seniorSpring?.anonymousPolicy===STABLE_ANONYMOUS_COHORT?
+  postCareerContinuation(academic,archive.data.outcomes):null;
+ const placement=continuation?.placements??postCareerPlacements(academic.entrance,archive.data.outcomes.filter(o=>o.qualification.eligible).map(o=>o.personId));
+ const summary=ARCHIVED_DIRECT_ENDING;
+ return {version:2,careerId:w.identity.careerId,years:3,mode:THREE_YEAR,at:structuredClone(w.position),
+   ...(placement?{postCareerPlacements:placement}:{}),...(continuation?{postCareerEligibility:continuation.eligibility}:{}),annualIds:reports.map(row=>row.id),rating:{status:'pending',grade:null,score:null},cohorts:[{classId:archive.data.classId,
+    qualificationRef:archive.id,qualification:cohortQualification(w,archive.data.outcomes.map(row=>row.personId),archive,null,reports.at(-1).id)}],
+   reviewIds:reviews.map(row=>row.id),states:structuredClone(terminal.states),abilities:Object.fromEntries(ABILITY_NAMES.map(k=>{
+    const start=w.extensions['teacher-hell/semester-reviews'].abilities[k],end=terminal.abilities[k];return [k,{start,end,delta:end-start}];
+   })),people:[],events:[],opinions:[],unresolved:[],ending:{version:1,fragments:[{layer:'objective',text:summary,refs:[archive.id]}],text:summary,grade:null}};
+}
+
 function compileCompletion(w){
  const span=3;
  const r=runtime(w);need(!careerResult(w),'already completed');
@@ -201,7 +235,22 @@ export function validateCareerCompletion(w){
  need(equal(compileThreeYearCareerCompletion(before),h.data),'saved N7 completion or ending changed');
  need(!r.history.some(e=>e.order>h.order),'completed career is frozen');
 }
-export function readCareerCompletion(w){const h=careerResult(w);if(!h)return null;const {details,...rating}=h.data.rating;return {id:h.id,...structuredClone({...h.data,rating})};}
+export function readCareerCompletion(w){
+ const h=careerResult(w);if(!h)return null;
+ const {details,...rating}=h.data.rating;
+ const result={id:h.id,...structuredClone({...h.data,rating})};
+ if(!isDirectCareer(w))return result;
+ // The 20-E receipt remains immutable (including pre-20-F v3 completions).
+ // The 20-F read model derives scores only from the original archive inputs.
+ const archive=h.data.cohorts[0];
+ const data=validatePhase20RatingData(w.extensions[PHASE20_RATING_KEY],w.identity.careerId,archive.classId,w);
+ const ratingBreakdown=projectPhase20Rating(data);
+ // Project the current ending copy without rewriting the historical receipt.
+ const fragments=result.ending.fragments.map(fragment=>fragment.text===ARCHIVED_DIRECT_ENDING
+  ?{...fragment,text:PROJECTED_DIRECT_ENDING}:fragment);
+ const ending={...result.ending,grade:ratingBreakdown.grade,fragments,text:fragments.map(f=>f.text).join('\n')};
+ return {...result,ending,rating:{status:ratingBreakdown.status,grade:ratingBreakdown.grade,score:ratingBreakdown.score},ratingBreakdown};
+}
 
 function cohortQualification(w,studentIds,archive,academic,lastAnnualId){
  if(archive)return {status:'archived',eligible:archive.data.outcomes.filter(o=>o.qualification.eligible).length,notYetEligible:archive.data.outcomes.filter(o=>!o.qualification.eligible).length,sourceRef:archive.id};

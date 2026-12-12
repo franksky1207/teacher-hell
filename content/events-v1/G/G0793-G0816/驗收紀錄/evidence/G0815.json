@@ -145,14 +145,6 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:staff_a:1-2": "生輔人員停止衝動當眾發難。",
-        "R1:staff_a:12-4": "生輔人員不再追加公開問責要求，原正式查核仍在。",
-        "R2:staff_a:1-2": "生輔人員停止當場衝動擴大問責。",
-        "R2:staff_a:12-4": "生輔人員接受必要個別處理資訊，不再要求全班檢討。",
-        "R3:staff_a:1-2": "生輔人員由衝動催告改為等待權責確認。",
-        "R3:staff_a:12-4": "生輔人員停止要求導師立即張貼未核實動線圖。",
-        "R4:staff_a:1-2": "生輔人員承認當時衝動問話不妥。",
-        "R4:staff_a:12-4": "生輔人員表示往後不再用當眾質問作為主要問責方式。",
         "R1:teacher:2-3": "教師停止額外口角，不再耗費力氣反覆辯解，當下疲勞減輕。",
         "R2:teacher:2-3": "教師在繁忙時段親自完成個別安全回饋及後續紀錄，疲勞增加。",
         "R3:teacher:2-3": "教師額外整理可公開交通資料與原安全提醒，疲勞增加。",
@@ -179,7 +171,114 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3266dadf3f08693eb78a0085cad3f94423d375206a56a9b861a27f8c25a2d96a",
+    "draftSha256": "5e46195c6350d64ec093f99221ba8e86840e4994a0abdcc6c55a694013514101",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0815",
+    "sourcePath": "content/events-v1/G/G0793-G0816/G0815.md",
+    "beforeSHA256": "3266dadf3f08693eb78a0085cad3f94423d375206a56a9b861a27f8c25a2d96a",
+    "afterSHA256": "5e46195c6350d64ec093f99221ba8e86840e4994a0abdcc6c55a694013514101",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 255,
+        "before": "teacher:2-3:-1;staff_a:1-2:-1;staff_a:12-4:-1",
+        "after": "teacher:2-3:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "1-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 262,
+        "before": "teacher:2-3:+1;staff_a:1-2:-1;staff_a:12-4:-1",
+        "after": "teacher:2-3:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "1-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 269,
+        "before": "teacher:2-3:+1;staff_a:1-2:-1;staff_a:12-4:-1",
+        "after": "teacher:2-3:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "1-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 276,
+        "before": "teacher:1-2:-1;staff_a:1-2:-1;staff_a:12-4:-1",
+        "after": "teacher:1-2:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "1-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-4",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "a33e2df3e27f369660d1ee6f51ead534dbe5d4cf464ea3bc096d1e65b95f85c4",
+    "previousDraftSHA256": "3266dadf3f08693eb78a0085cad3f94423d375206a56a9b861a27f8c25a2d96a",
+    "removedReasonKeys": [
+      "R1:staff_a:1-2",
+      "R1:staff_a:12-4",
+      "R2:staff_a:1-2",
+      "R2:staff_a:12-4",
+      "R3:staff_a:1-2",
+      "R3:staff_a:12-4",
+      "R4:staff_a:1-2",
+      "R4:staff_a:12-4"
+    ]
+  },
+  "directStateBalanceMigration": {
+    "version": 1,
+    "scope": "G1752-balanced-direct-states-only",
+    "storyId": "G0815",
+    "sourcePath": "content/events-v1/G/G0793-G0816/G0815.md",
+    "baselineCommit": "2a2b65775dbc4f9c54842ba25d71d970925610ca",
+    "studySHA256": "9ad7a1efe456f310de15d37ab1c5e8da190ee30870f3c0445074479f2b988760",
+    "originallyApprovedSHA256": "3266dadf3f08693eb78a0085cad3f94423d375206a56a9b861a27f8c25a2d96a",
+    "beforeSHA256": "5e46195c6350d64ec093f99221ba8e86840e4994a0abdcc6c55a694013514101",
+    "afterSHA256": "4545dd3da9208dc7ed3805af8d792a10a9dc0b869c2b92d2e8748511a636b671",
+    "previousEvidenceSHA256": "ba79d7baaa9d061fe7c2ba4aaf43cb6b2bc81a6a3b619dfb0234e081194935e6",
+    "previousEvidenceRecordSHA256": "f201b632bcdf6d873824da31c41c71d945a8cee805cb03b03c99d6c436092861",
+    "qualificationSourceSHA256": "3266dadf3f08693eb78a0085cad3f94423d375206a56a9b861a27f8c25a2d96a",
+    "qualificationEvidenceSHA256": "a33e2df3e27f369660d1ee6f51ead534dbe5d4cf464ea3bc096d1e65b95f85c4"
   }
 }

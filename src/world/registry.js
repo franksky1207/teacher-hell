@@ -1,3 +1,4 @@
+import {hasDirectTeacher} from '../player/direct-abilities.js';
 /** Durable natural identities and dated school affiliations. No clock, storage or event engine. */
 import { assertShape, identifier } from '../player/panel.js';
 import { restoreRandom } from '../numeric/random.js';
@@ -47,7 +48,8 @@ function profile(w,id,rng,initialGender=null){
   const maternal=familySeed%16===0;
   const position=links.indexOf(id);
   const soloRole=familySeed%20<15?'mother':familySeed%20<19?'father':'guardian';
-  const role=links.length===1?soloRole:position===0?'father':position===1?'mother':'guardian';
+  const declared=hasDirectTeacher(w)?id.split(':').at(-1):null;
+  const role=['father','mother','guardian'].includes(declared)?declared:links.length===1?soloRole:position===0?'father':position===1?'mother':'guardian';
   familyRole=role;
   const preference=Math.floor(familySeed/16)%100;
   const contactIndex=links.length===1?0:preference<80?1:preference<95?0:links.length>2?2:1;
@@ -79,6 +81,11 @@ export function initializeRegistry(w,{academicYear,date:at}){
  const rng=restoreRandom(w.random.structure);
  const openingGender=new Map(w.classroom.studentIds.map((id,index)=>[id,index<20?'male':'female']));
  for(const id of Object.keys(w.people))profile(w,id,rng,openingGender.get(id)??null);
+ if(hasDirectTeacher(w))for(const [sex,start] of [['male',1],['female',21]]){
+  const art=Array.from({length:20},(_,i)=>start+i);
+  for(let i=art.length-1;i>0;i--){const j=rng.integer(0,i);[art[i],art[j]]=[art[j],art[i]];}
+  w.classroom.studentIds.filter(id=>openingGender.get(id)===sex).forEach((id,i)=>{r.profiles[id].appearance.portraitIndex=art[i];});
+ }
  for(const id of w.classroom.studentIds)register(w,id,w.classroom.id,at,'initial');
  r.assignments.push({id:'school-assignment:initial',personId:w.player.current.playerId,roleId:9,classId:w.classroom.id,from:at,until:null});
  w.random.structure=rng.snapshot();
@@ -90,14 +97,21 @@ export function initializeRegistry(w,{academicYear,date:at}){
  for(const slot of slots){const id=`staff:${encodeURIComponent(w.school.id)}:${slot.key}`;need(!own(w.people,id),'Initial staff identity collision');w.people[id]=createPerson(id,'other',[slot.roleId],people);profile(w,id,structure);r.assignments.push({id:`appointment:${slot.key}`,personId:id,roleId:slot.roleId,classId:null,from:at,until:null});}
  w.random.people=people.snapshot();w.random.structure=structure.snapshot();return w;
 }
-function newStudent(w,classId,at,source){
+function newStudent(w,classId,at,source,transferGender=null){
  const r=w.registry,root=`person:${encodeURIComponent(w.school.id)}:${r.nextPerson++}`,people=restoreRandom(w.random.people),environment=restoreRandom(w.random.environment),structure=restoreRandom(w.random.structure);
- const family={id:`${root}:family`,values:sampleRecord(FAMILY_CODES,environment)};
- const student=withFamilyContext(createPerson(root,'student',source==='initial'?[11]:[11,17],people),family),care=withFamilyContext(createPerson(`${root}:guardian`,'caregiver',[19],people),family);
+ const direct=hasDirectTeacher(w);
+ const family={id:`${root}:family`,values:sampleRecord(FAMILY_CODES,environment,false,direct)};
+ const student=withFamilyContext(createPerson(root,'student',source==='initial'?[11]:[11,17],people,{centered:direct}),family),care=withFamilyContext(createPerson(`${root}:guardian`,'caregiver',[19],people,{centered:direct}),family);
  need(!own(w.people,root)&&!own(w.people,care.id)&&!own(w.families,family.id),'Natural person identity collision');
  w.families[family.id]=family;w.people[root]=student;w.people[care.id]=care;w.careLinks.push({studentId:root,caregiverId:care.id});
  const initialIndex=source==='initial'?r.enrollments.filter(e=>e.classId===classId&&e.reason==='initial').length:null;
- profile(w,root,structure,initialIndex===null?null:initialIndex<20?'male':'female');profile(w,care.id,structure);
+ profile(w,root,structure,transferGender??(initialIndex===null?null:initialIndex<20?'male':'female'));profile(w,care.id,structure);
+ if(transferGender){
+  const used=new Set(Object.values(r.profiles).map(p=>p.appearance.portraitIndex));
+  const index=(transferGender==='male'?[41,42]:[43,44]).find(id=>!used.has(id));
+  need(index,'No unused transfer portrait');
+  r.profiles[root].appearance.portraitIndex=index;
+ }
  w.random.people=people.snapshot();w.random.environment=environment.snapshot();w.random.structure=structure.snapshot();register(w,root,classId,at,source);return root;
 }
 /** Receipt-derived per-cohort distinct-student limits, with no extra counters. */
@@ -149,7 +163,9 @@ export function applySchoolOperation(w,op,at){
   need(r.enrollments.filter(e=>e.until===null).every(e=>op.academicYear-r.classes[e.classId].cohortStart<=2),'Resolve graduation, repeat or delayed enrollment before promotion beyond grade three');
   r.academicYear=op.academicYear;classesAt(w,r.academicYear);
  }else if(op.type==='school-enroll'){
-  assertShape(op,['type','personId','classId','action','source']);identifier(op.source);
+  const typedTransfer=own(op,'gender');
+  assertShape(op,['type','personId','classId','action','source',...(typedTransfer?['gender']:[])]);identifier(op.source);
+  if(typedTransfer)need(hasDirectTeacher(w)&&op.personId===null&&op.classId===r.homeClassId&&op.action==='transfer-in'&&['male','female'].includes(op.gender),'Invalid formal transfer identity');
    const prior=r.enrollments.find(e=>e.personId===op.personId&&e.until===null);
    if(prior&&prior.classId===r.homeClassId&&op.classId!==r.homeClassId){
     const b=homeroomMovementBudget(w);
@@ -157,7 +173,7 @@ export function applySchoolOperation(w,op,at){
    }
   need(['transfer-in','change-class','repeat','return'].includes(op.action),'Unknown enrollment action');
   need(enrollmentEligibility(w,op).eligible,'Ineligible enrollment');
-  if(op.personId===null){need(op.action==='transfer-in','Only a sourced transfer creates a new person');newStudent(w,op.classId,at,op.source);}
+  if(op.personId===null){need(op.action==='transfer-in','Only a sourced transfer creates a new person');newStudent(w,op.classId,at,op.source,op.gender??null);}
   else{
    const old=r.enrollments.find(e=>e.personId===op.personId&&e.until===null);
    if(old){old.until=at;old.status=op.action;}
@@ -222,15 +238,34 @@ export function readSchoolCandidates(w){
 }
 
 /** Strict validation of affiliation provenance; historical classes cannot authorize new contact. */
-export function historicalSchoolBasis(w,relation){
+export function historicalSchoolBasisIndex(w){
+ const grouped=items=>{
+  const classes=new Map();
+  for(const row of items){
+   let people=classes.get(row.classId);if(!people)classes.set(row.classId,people=new Map());
+   let records=people.get(row.personId);if(!records)people.set(row.personId,records=[]);
+   records.push(row);
+  }
+  return classes;
+ };
+ const byCaregiver=new Map();
+ for(const row of w.careLinks){
+  let links=byCaregiver.get(row.caregiverId);if(!links)byCaregiver.set(row.caregiverId,links=[]);
+  links.push(row.studentId);
+ }
+ return {enrollments:grouped(w.registry.enrollments),teachers:grouped(w.registry.assignments.filter(a=>[8,9].includes(a.roleId))),byCaregiver};
+}
+export function historicalSchoolBasis(w,relation,index=null){
  const r=w.registry,c=r?.classes[relation.basis.referenceId];if(!c)return false;
- const enrolled=id=>r.enrollments.filter(e=>e.personId===id&&e.classId===c.id);
- const teachers=id=>r.assignments.filter(a=>a.personId===id&&a.classId===c.id&&[8,9].includes(a.roleId));
+ const enrolled=id=>index?(index.enrollments.get(c.id)?.get(id)??[]):r.enrollments.filter(e=>e.personId===id&&e.classId===c.id);
+ const teachers=id=>index?(index.teachers.get(c.id)?.get(id)??[]):r.assignments.filter(a=>a.personId===id&&a.classId===c.id&&[8,9].includes(a.roleId));
  const overlap=(a,b)=>a.from<=(b.until??'9999-12-31')&&b.from<=(a.until??'9999-12-31');
  const pair=(a,b)=>a.some(x=>b.some(y=>overlap(x,y)));
  const {fromId:a,toId:b}=relation;
  if(relation.basis.kind==='same-class')return a!==b&&pair(enrolled(a),enrolled(b));
  if(relation.basis.kind==='teacher-assignment')return pair(teachers(a),enrolled(b))||pair(teachers(b),enrolled(a));
+ if(relation.basis.kind==='care-assignment'&&index)return (index.byCaregiver.get(a)??[]).some(id=>pair(teachers(b),enrolled(id)))||
+  (index.byCaregiver.get(b)??[]).some(id=>pair(teachers(a),enrolled(id)));
  if(relation.basis.kind==='care-assignment')return w.careLinks.some(l=>(l.caregiverId===a&&pair(teachers(b),enrolled(l.studentId)))||(l.caregiverId===b&&pair(teachers(a),enrolled(l.studentId))));
  return false;
 }
@@ -292,7 +327,10 @@ export function validateRegistry(w){
  unique(list(r.transfers).map(t=>t.id));for(const t of r.transfers){assertShape(t,['type','id','classId','personId','dueDate','source','status','createdAt','completedAt']);need(t.type==='school-transfer-plan'&&own(r.classes,t.classId),'Invalid transfer plan');identifier(t.id);identifier(t.source);date(t.createdAt);date(t.dueDate);need(t.dueDate>t.createdAt,'Transfer must be arranged in advance');need(['scheduled','completed'].includes(t.status),'Invalid transfer status');if(t.personId!==null)need(w.people[t.personId]?.kind==='student','Unknown transfer student');if(t.status==='completed'){date(t.completedAt);need(t.completedAt>=t.dueDate&&r.enrollments.some(e=>e.personId===t.personId&&e.classId===t.classId&&e.from===t.completedAt),'Transfer result missing');}else need(t.completedAt===null,'Pending transfer already completed');}
  for(const [id,p] of Object.entries(r.profiles)){ref(w,id);assertShape(p,['displayName','appearance',...(Object.hasOwn(p,'gender')?['gender']:[]),...(Object.hasOwn(p,'familyRole')?['familyRole','primaryContact']:[])]);identifier(p.displayName);
    if(Object.hasOwn(p,'gender'))need(w.people[id]?.kind==='student'&&['male','female'].includes(p.gender),'Invalid durable student gender');
-   if(Object.hasOwn(p,'familyRole'))need(w.people[id]?.kind==='caregiver'&&['father','mother','guardian'].includes(p.familyRole)&&typeof p.primaryContact==='boolean','Invalid caregiver role/contact');assertShape(p.appearance,['variant']);need(Number.isInteger(p.appearance.variant)&&p.appearance.variant>=0&&p.appearance.variant<=65535,'Invalid durable appearance');}
+   if(Object.hasOwn(p,'familyRole'))need(w.people[id]?.kind==='caregiver'&&['father','mother','guardian'].includes(p.familyRole)&&typeof p.primaryContact==='boolean','Invalid caregiver role/contact');assertShape(p.appearance,['variant',...(Object.hasOwn(p.appearance,'portraitIndex')?['portraitIndex']:[])]);
+   if(Object.hasOwn(p.appearance,'portraitIndex'))need(hasDirectTeacher(w)&&w.people[id]?.kind==='student'&&Number.isInteger(p.appearance.portraitIndex)&&((p.gender==='male'?p.appearance.portraitIndex>=1&&p.appearance.portraitIndex<=20:p.appearance.portraitIndex>=21&&p.appearance.portraitIndex<=40)||
+      (p.gender==='male'?[41,42]:[43,44]).includes(p.appearance.portraitIndex)&&r.enrollments.some(e=>e.personId===id&&e.reason!=='initial')),'Invalid durable student portrait');need(Number.isInteger(p.appearance.variant)&&p.appearance.variant>=0&&p.appearance.variant<=65535,'Invalid durable appearance');}
+ unique(Object.values(r.profiles).map(p=>p.appearance.portraitIndex).filter(i=>i!==undefined));
  need(r.classes[r.homeClassId].index===r.homeIndex,'Random homeroom selection mismatch');
  need(Object.keys(r.profiles).length===Object.keys(w.people).length,'Missing persistent profile');
  return r;

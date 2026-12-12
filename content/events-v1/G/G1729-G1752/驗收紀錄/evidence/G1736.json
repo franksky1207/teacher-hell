@@ -290,21 +290,10 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:11-2": "導師花自主空檔進班收件並回辦公室核對，時間餘裕下降。",
-        "R1:subject_teacher:10-4": "科任接受導師承接本班收件並交代既有材料位置，實際分工合作改善。",
-        "R1:subject_teacher:12-2": "學生不再持續聚集科任桌前，科任無須反覆注意導師是否從隔板現身。",
-        "R1:subject_teacher:2-1": "導師接下學生問題後，科任因被迫當服務台的惱怒稍減。",
         "R2:teacher:11-2": "教師放棄隔板後私人空檔，親自應答與收件，時間餘裕減少。",
         "R2:teacher:2-1": "導師面對科任質疑時沒有回嗆而主動致歉、改正，當次怒氣下降。",
-        "R2:subject_teacher:10-4": "科任接受導師搬回收件夾，雙方重新按原分工合作。",
-        "R2:subject_teacher:12-2": "科任不必再留意導師躲在何處或是否接件，關注程度下降。",
         "R3:teacher:11-2": "教師花自主休息時間調整動線並坐回外側承接詢問，時間餘裕減少。",
-        "R3:subject_teacher:10-4": "科任參與檢視位置並與導師達成現場分工，協調合作提升。",
-        "R3:subject_teacher:12-2": "學生可見導師後，科任不必反覆盯導師是否出面接件。",
-        "R3:subject_teacher:2-1": "導師坦承自己想安靜且願承擔，減少科任原本的不快。",
-        "R4:teacher:11-2": "教師親自設籃、分類和核對，原休息空檔被占用。",
-        "R4:subject_teacher:10-4": "科任接受暫存籃交接機制並提醒核對責任，合作增加。",
-        "R4:subject_teacher:12-2": "學生不再把每個問題都丟給科任，降低他對導師是否接手的關注。",
-        "R4:subject_teacher:2-1": "教師正式道歉並接回責任，使科任被當服務台的不滿有所緩和。"
+        "R4:teacher:11-2": "教師親自設籃、分類和核對，原休息空檔被占用。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex Independent Reviewer (B73)"
@@ -327,7 +316,132 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "09a763df2fe5fb77707b82d7280097a7136aac237ac4247befb519392713c0fa",
+    "draftSha256": "aad5aff885eb48cded2671f13b910b8eb1f25edc8e7ff5ab418687944ad49969",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1736",
+    "sourcePath": "content/events-v1/G/G1729-G1752/G1736.md",
+    "beforeSHA256": "09a763df2fe5fb77707b82d7280097a7136aac237ac4247befb519392713c0fa",
+    "afterSHA256": "aad5aff885eb48cded2671f13b910b8eb1f25edc8e7ff5ab418687944ad49969",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 282,
+        "before": "teacher:11-2:-1；subject_teacher:10-4:+1；subject_teacher:12-2:-1；subject_teacher:2-1:-1",
+        "after": "teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "subject_teacher",
+            "code": "10-4",
+            "delta": 1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "12-2",
+            "delta": -1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "2-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 289,
+        "before": "teacher:11-2:-1；teacher:2-1:-1；subject_teacher:10-4:+1；subject_teacher:12-2:-1",
+        "after": "teacher:11-2:-1；teacher:2-1:-1",
+        "removed": [
+          {
+            "slot": "subject_teacher",
+            "code": "10-4",
+            "delta": 1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "12-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 296,
+        "before": "teacher:11-2:-1；subject_teacher:10-4:+1；subject_teacher:12-2:-1；subject_teacher:2-1:-1",
+        "after": "teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "subject_teacher",
+            "code": "10-4",
+            "delta": 1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "12-2",
+            "delta": -1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "2-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 303,
+        "before": "teacher:11-2:-1；subject_teacher:10-4:+1；subject_teacher:12-2:-1；subject_teacher:2-1:-1",
+        "after": "teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "subject_teacher",
+            "code": "10-4",
+            "delta": 1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "12-2",
+            "delta": -1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "2-1",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "33b4d19b21e313f9e143eb694cbae88cbe2391809b56a6cda9fbafbb4196fd34",
+    "previousDraftSHA256": "09a763df2fe5fb77707b82d7280097a7136aac237ac4247befb519392713c0fa",
+    "removedReasonKeys": [
+      "R1:subject_teacher:10-4",
+      "R1:subject_teacher:12-2",
+      "R1:subject_teacher:2-1",
+      "R2:subject_teacher:10-4",
+      "R2:subject_teacher:12-2",
+      "R3:subject_teacher:10-4",
+      "R3:subject_teacher:12-2",
+      "R3:subject_teacher:2-1",
+      "R4:subject_teacher:10-4",
+      "R4:subject_teacher:12-2",
+      "R4:subject_teacher:2-1"
+    ]
+  },
+  "directStateBalanceMigration": {
+    "version": 1,
+    "scope": "G1752-balanced-direct-states-only",
+    "storyId": "G1736",
+    "sourcePath": "content/events-v1/G/G1729-G1752/G1736.md",
+    "baselineCommit": "2a2b65775dbc4f9c54842ba25d71d970925610ca",
+    "studySHA256": "9ad7a1efe456f310de15d37ab1c5e8da190ee30870f3c0445074479f2b988760",
+    "originallyApprovedSHA256": "09a763df2fe5fb77707b82d7280097a7136aac237ac4247befb519392713c0fa",
+    "beforeSHA256": "aad5aff885eb48cded2671f13b910b8eb1f25edc8e7ff5ab418687944ad49969",
+    "afterSHA256": "48a20b0a8be53d37844aa3adbe4e52cfe1472188a38857364416b6dc33baf3bf",
+    "previousEvidenceSHA256": "f5e6158f592ef87358cec8214417a036153e1e5dace63fdf21b0d27c254b2d62",
+    "previousEvidenceRecordSHA256": "dad732dc7014a51dc3ff7c4dfa40927f3fb579f34e204109bcf7e4cf29f3f07d",
+    "qualificationSourceSHA256": "09a763df2fe5fb77707b82d7280097a7136aac237ac4247befb519392713c0fa",
+    "qualificationEvidenceSHA256": "33b4d19b21e313f9e143eb694cbae88cbe2391809b56a6cda9fbafbb4196fd34"
   }
 }

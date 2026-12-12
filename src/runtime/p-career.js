@@ -12,6 +12,11 @@ const HOLIDAYS = new Map([['中秋節','mid-autumn'],['教師節／孔子誕辰'
 const ZERO_P4 = Object.freeze({ parents:'parent-day','grade3-saturday':'saturday-study','mock-gsat':'gsat-mock','mock-subject':'subject-mock',
   'formal-gsat-day1':'gsat-day1','formal-gsat-day2':'gsat-day2','formal-gsat-day3':'gsat-day3' });
 const DAYTIME = new Set(['morning','afternoon','early','p1','p2','p3','p4','lunch','noon','p5','p6','p7','p8']);
+// Narrative insertion only: this is deliberately absent from the civil calendar's
+// slotIds and cursor. The existing afternoon cursor is the entrance barrier.
+export const P4_SATURDAY_LUNCH = Object.freeze({
+  slotId:'lunch', afterSlot:'morning', beforeSlot:'afternoon'
+});
 const PROBABILITY = Object.freeze({ P1:0.30, P2:1, P3:1, P4:0.40, P5:1 });
 const officialDay = (date) => calendarDay(date,gradeAt(date,START_YEAR),SENIOR_CALENDAR_VERSION);
 
@@ -79,7 +84,8 @@ function resolveDay(date) {
     const activitySlots=slotIds.filter(s=>DAYTIME.has(s)&&(p4==='parents'?s==='morning':
       !calendarActivity||calendarActivity.slots.includes('all')||calendarActivity.slots.includes(s)));
     if (!activitySlots.length) throw new RangeError('No eligible daytime slots for P4: '+date);
-    return {...base,category:'P4',poolRef:p4,activitySlots,zeroPool:p4==='final-exam'?(grade===3?'final-exam-senior':'final-exam-junior'):(ZERO_P4[p4]??p4)};
+    return {...base,category:'P4',poolRef:p4,activitySlots,
+      ...(p4==='grade3-saturday'?{interlude:P4_SATURDAY_LUNCH}:{}),zeroPool:p4==='final-exam'?(grade===3?'final-exam-senior':'final-exam-junior'):(ZERO_P4[p4]??p4)};
   }
   if (spring) return {...base,category:'P3',poolRef:'spring-festival',...springDay(date)};
   if (special) return {...base,category:'P3',poolRef:HOLIDAYS.get(special.name)};
@@ -120,6 +126,9 @@ function coveredSlots(day,story) {
     if (t.slots && !t.slots.every(slot=>day.activitySlots.includes(slot))) return [];
     covered=t.slots??day.activitySlots;
   } else if (day.category==='P4') {
+    if(day.interlude && story.window===day.interlude.slotId &&
+      (!t.slots || t.slots.length===1&&t.slots[0]===day.interlude.slotId))
+      return [day.interlude.slotId];
     const available=day.activitySlots;
     if (t.slots) covered=t.slots;
     else {
@@ -157,8 +166,11 @@ export function pCandidates(day, storyRows, usedStoryIds=[], rosterIds=[]) {
 
 /** Pure planner: caller persists the exact selected data before presentation.
  * No T/G seed/eligibility heuristics, no fake role IDs, and no implicit date advance. */
-export function planPDraw({date,storyRows,usedStoryIds=[],rosterIds=[],random}) {
-  const day=pDay(date), {category,occurrenceKey}=day;
+export function planPDraw({date,storyRows,usedStoryIds=[],rosterIds=[],random,legacySaturday=false}) {
+  const current=pDay(date);
+  // Saved draws from before the interlude must replay against their old pool.
+  const day=legacySaturday&&current.interlude?{...current,interlude:undefined}:current;
+  const {category,occurrenceKey}=day;
   const base={date,category,occurrenceKey};
   if (!(category in PROBABILITY)||category==='P2'&&date!==day.window.first) return {...base,status:'not-opening',random};
   const rng=restoreRandom(random);
@@ -175,7 +187,8 @@ export function planPDraw({date,storyRows,usedStoryIds=[],rosterIds=[],random}) 
   const {story,slots,roles}=pool[rng.integer(0,pool.length-1)];
   const roleBindings=Object.fromEntries(roles.map(role=>[role,roster.splice(rng.integer(0,roster.length-1),1)[0]]));
   return {...base,status:'selected',storyId:story.id,storySha256:story.sha256,pageCount:story.pageCount,
-    roleBindings,teacherDelta:story.teacherDelta??null,startSlot:slots[0],coveredSlots:slots,random:rng.snapshot()};
+    roleBindings,teacherDelta:story.teacherDelta??null,startSlot:slots[0],coveredSlots:slots,
+    ...(slots[0]===day.interlude?.slotId?{interlude:day.interlude}:{}),random:rng.snapshot()};
 }
 
 export function selectPZeroLine({day,resources,state={nextIndexByPool:{},lastShown:null}}) {

@@ -38,7 +38,7 @@
 }
 @media(orientation:landscape) and (max-width:900px){
  .game--story{overflow:hidden}
- .game--story .story-scene{display:none}
+ html:not([data-game-device]) .game--story .story-scene{display:none}
  .game--story .story-choice-panel{max-height:27dvh}
 }
 
@@ -172,7 +172,7 @@ button:active:not(:disabled){transform:translateY(0)}
 .panel{border-color:var(--avg-line);border-radius:var(--avg-radius);box-shadow:var(--avg-shadow)}
 /* The confirmed home art is the actual existing background, not a second copy. */
 .home--avg{position:relative;isolation:isolate;min-height:100dvh;gap:0;
- background-image:var(--home-desktop-art);
+ background-image:var(--game-gate-art,var(--home-desktop-art));
  background-position:center;background-repeat:no-repeat;background-size:cover;
  padding:clamp(1.2rem,3vw,3rem);overflow:hidden}
 .home--avg .home__shade{position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -193,13 +193,9 @@ button:active:not(:disabled){transform:translateY(0)}
  border-radius:11px}
 .home--avg .home__menu button:hover,.home--avg .home__menu button:focus-visible{
  background:rgba(77,92,116,.84);border-color:#f0d397}
-.home__dev-tools{position:absolute;right:max(1rem,env(safe-area-inset-right));bottom:max(.8rem,env(safe-area-inset-bottom));
- display:flex;align-items:center;gap:.6rem;font-size:.75rem;color:#f5e9d2;
- background:rgba(8,24,44,.64);padding:.35rem .5rem;border-radius:10px}
-.home__dev-tools button{font-size:.75rem;padding:.32rem .55rem}
 @media(max-width:650px){
  .home--avg{justify-content:normal;min-height:100dvh;padding:0 1rem;
- background-image:var(--home-mobile-art);background-position:center}
+ background-image:var(--game-gate-art,var(--home-mobile-art));background-position:center}
  .home--avg .home__shade{background:linear-gradient(180deg,rgba(6,16,33,.57) 0%,rgba(6,16,33,.12) 43%,rgba(6,16,33,.61) 100%)}
  .home__layout{height:100dvh;min-height:0;justify-content:space-between;gap:1rem;
  padding:clamp(3.1rem,11dvh,6.2rem) 0 clamp(5.5rem,14dvh,8rem)}
@@ -208,7 +204,6 @@ button:active:not(:disabled){transform:translateY(0)}
  .home__subtitle{font-size:.77rem;letter-spacing:.055em}
  .home--avg .home__menu{width:min(22rem,90vw);padding:.85rem;gap:.55rem}
  .home--avg .home__menu button{min-height:2.8rem;font-size:1rem}
- .home__dev-tools{right:.6rem;bottom:max(.45rem,env(safe-area-inset-bottom));font-size:.68rem}
 }
 @media(max-height:560px) and (orientation:landscape){
  .home__layout{gap:.6rem}.home__title h1{font-size:clamp(1.9rem,6vh,2.8rem);margin:.1rem}
@@ -306,7 +301,7 @@ button:active:not(:disabled){transform:translateY(0)}
    URLs come from document.baseURI, not the versioned CSS module location. */
 #app:has(> .screen),#app:has(> .game--story:not(.ui2-preview)){
  min-height:100dvh;
- background-image:linear-gradient(180deg,rgba(10,23,43,.42),rgba(10,23,43,.54)),var(--fallback-gate-desktop);
+ background-image:linear-gradient(180deg,rgba(10,23,43,.42),rgba(10,23,43,.54)),var(--game-gate-art,var(--fallback-gate-desktop));
  background-position:center;
  background-size:cover;
  background-repeat:no-repeat;
@@ -316,7 +311,7 @@ button:active:not(:disabled){transform:translateY(0)}
 #app:has(> .screen) .panel{background:rgba(19,33,55,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 @media(max-width:650px),(orientation:portrait){
  #app:has(> .screen),#app:has(> .game--story:not(.ui2-preview)){
-  background-image:linear-gradient(180deg,rgba(10,23,43,.4),rgba(10,23,43,.54)),var(--fallback-gate-mobile);
+  background-image:linear-gradient(180deg,rgba(10,23,43,.4),rgba(10,23,43,.54)),var(--game-gate-art,var(--fallback-gate-mobile));
   background-attachment:scroll;
  }
 }
@@ -324,10 +319,17 @@ button:active:not(:disabled){transform:translateY(0)}
 .help-guide h3{color:#f3d8a5;margin-top:1rem}
 .help-guide p{margin:.35rem 0 .8rem}
 
+/* Compact controls wrap between complete labels, not inside them. */
+.ui-label-parts{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.15em .35em;text-align:center;line-height:1.25}
+.ui-label-parts>span{white-space:nowrap}
+.ui-label-parts>span+span{font-size:.85em}
+.game .top .ui-label-parts{justify-content:flex-start;column-gap:.65em;text-align:start;line-height:inherit}
+.game .top .ui-label-parts>span{font-size:inherit}
+
 /* Compact teacher-status meters: values come from the original panel. */
 .game--story .state-meter{display:grid;gap:.2rem;min-height:0;padding:.4rem .55rem;border-radius:.6rem;text-align:left;background:rgba(17,31,53,.8);border:1px solid rgba(220,192,141,.65)}
-.game--story .state-meter__head{display:flex;justify-content:space-between;align-items:baseline;gap:.25rem;line-height:1.2;min-width:0}
-.game--story .state-meter__name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.game--story .state-meter__head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.25rem;line-height:1.2;min-width:0}
+.game--story .state-meter__name{white-space:nowrap}
 .game--story .state-meter__value{font-variant-numeric:tabular-nums;flex:none;font-weight:700;color:#f2d49e}
 .game--story .state-meter progress{display:block;width:100%;height:.36rem;border:0;appearance:none;-webkit-appearance:none;border-radius:1rem;overflow:hidden;background:rgba(240,234,216,.25);accent-color:#d5aa70}
 .game--story .state-meter progress::-webkit-progress-bar{background:rgba(240,234,216,.25)}
@@ -384,29 +386,6 @@ button:active:not(:disabled){transform:translateY(0)}
   min-height:0;height:100%;padding:1px .4rem;
   border-radius:.48rem;font-size:.77rem;line-height:1.1;
  }
-}
-
-/* One developer entry on the home page; existing production preview elements
-   are reused rather than duplicated or reimplemented. */
-.dev-center{width:100%;max-width:960px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(1rem,3dvh,1.7rem);text-align:center}
-.dev-center__header{width:min(100%,43rem);padding:1.1rem 1rem;border:1px solid rgba(224,191,138,.5);border-radius:16px;background:rgba(11,27,49,.79);backdrop-filter:blur(9px)}
-.dev-center__header h1{font-size:clamp(1.65rem,4.8vw,2.7rem);letter-spacing:.08em}
-.dev-center__header p{line-height:1.55}
-.dev-center__eyebrow{font-size:.73rem;letter-spacing:.17em;color:#ebc994}
-.dev-center__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;width:min(100%,44rem)}
-.dev-center__card{display:flex;flex-direction:column;align-items:center;gap:.6rem;padding:1.15rem 1rem 1.3rem;border-radius:15px;border:1px solid rgba(218,187,133,.72);background:rgba(16,35,60,.9);box-shadow:0 9px 23px rgba(4,12,28,.23)}
-.dev-center__card h2{font-size:1.23rem;letter-spacing:.04em;margin:0}
-.dev-center__card p{font-size:.9rem;line-height:1.5;margin:0;flex:1;color:#e3dbd0}
-.dev-center__symbol{font-size:1.5rem;line-height:1;color:#e9c58b}
-.dev-center__card button{width:100%;max-width:16rem;background:rgba(40,61,88,.9);border-color:rgba(233,197,139,.8)}
-.dev-center__footer{display:flex;flex-direction:column;align-items:center;gap:.55rem}
-.dev-center__footer p{font-size:.78rem;line-height:1.5;color:#ded6c5}
-@media(max-width:650px){.dev-center{min-height:100dvh;justify-content:center;padding:1.3rem .8rem 1rem;gap:.75rem}
- .dev-center__header{padding:.75rem .65rem}.dev-center__header h1{font-size:1.75rem}
- .dev-center__grid{grid-template-columns:1fr;gap:.65rem}
- .dev-center__card{gap:.4rem;padding:.75rem .9rem}
- .dev-center__card h2{font-size:1.1rem}.dev-center__card p{font-size:.83rem}
- .dev-center__footer p{font-size:.73rem;margin:0}
 }
 
 /* UI-4: official save/setup UI and read-only presentation preview. */
@@ -468,15 +447,15 @@ button:active:not(:disabled){transform:translateY(0)}
 .ui4-slot-card{display:flex;flex-direction:column;gap:.85rem;padding:clamp(.8rem,1.6vw,1.2rem);min-height:22rem;background:rgba(16,32,55,.91);border-color:rgba(222,186,123,.72);border-radius:16px}
 .ui4-slot-card__top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;padding-bottom:.55rem;border-bottom:1px solid rgba(220,195,156,.28)}
 .ui4-slot-card__number{font-size:.78rem;letter-spacing:.13em;font-weight:750;color:#f1cf91}
-.ui4-slot-card__status{font-size:.72rem;padding:.25rem .55rem;border:1px solid #91a8bc;background:rgba(53,85,106,.42);border-radius:999px;color:#e9eef0}
+.ui4-slot-card__status{white-space:nowrap;font-size:.72rem;padding:.25rem .55rem;border:1px solid #91a8bc;background:rgba(53,85,106,.42);border-radius:999px;color:#e9eef0}
 .ui4-slot-card__status--done{border-color:#d2bb8a;color:#f1dfbe;background:rgba(124,93,54,.35)}
 .ui4-slot-card__identity{min-height:5rem}
 .ui4-slot-card__identity h2{color:#fff1d2;font-size:clamp(1.25rem,1.8vw,1.6rem);letter-spacing:.04em;margin:0 0 .35rem}
 .ui4-slot-card__identity p{color:#d4dfeb;font-size:.9rem;margin:0;line-height:1.5}
 .ui4-slot-card__meta{display:grid;grid-template-columns:1fr;gap:0}
-.ui4-slot-card__meta>div{display:flex;justify-content:space-between;align-items:baseline;gap:.65rem;border-top:1px solid rgba(235,215,175,.14);padding:.48rem 0;min-width:0}
+.ui4-slot-card__meta>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.65rem;border-top:1px solid rgba(235,215,175,.14);padding:.48rem 0;min-width:0}
 .ui4-slot-card__meta span{font-size:.79rem;white-space:nowrap;color:#bbc9d9}
-.ui4-slot-card__meta strong{font-size:.91rem;text-align:right;font-weight:650;color:#f8f3e8;overflow-wrap:anywhere}
+.ui4-slot-card__meta strong{font-size:.91rem;text-align:right;font-weight:650;color:#f8f3e8;white-space:nowrap}
 .ui4-slot-card__actions{display:grid;gap:.65rem;margin-top:auto}
 .ui4-slot-card .ui4-slot-card__primary{width:100%;padding:.75rem .6rem;font-size:1.01rem;font-weight:750;border-radius:10px;background:#b18a50;color:#101f32;border:1px solid #f1d49d}
 .ui4-slot-card .ui4-slot-card__primary:hover,.ui4-slot-card .ui4-slot-card__primary:focus-visible{background:#f3d9a7;color:#101f32}
@@ -652,13 +631,13 @@ button:active:not(:disabled){transform:translateY(0)}
 /* 15-D: use the currently justified background, not a permanent school gate.
    An unknown scene is a neutral gradient, never a misleading stock location. */
 #app:has(> .game--story:not(.ui2-preview):not(.scene-preview)){
- background-image:linear-gradient(180deg,rgba(8,20,37,.35),rgba(8,20,37,.48)),var(--current-scene-desktop);
+ background-image:linear-gradient(180deg,rgba(8,20,37,.35),rgba(8,20,37,.48)),var(--game-scene-art,var(--current-scene-desktop));
  background-position:center;background-size:cover;background-repeat:no-repeat;
  background-attachment:fixed;
 }
 @media(max-width:650px),(orientation:portrait){
  #app:has(> .game--story:not(.ui2-preview):not(.scene-preview)){
-  background-image:linear-gradient(180deg,rgba(8,20,37,.35),rgba(8,20,37,.48)),var(--current-scene-mobile);
+  background-image:linear-gradient(180deg,rgba(8,20,37,.35),rgba(8,20,37,.48)),var(--game-scene-art,var(--current-scene-mobile));
   background-attachment:scroll;
  }
 }
@@ -745,3 +724,7 @@ button:active:not(:disabled){transform:translateY(0)}
 .game--story .p-career-view{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:.2rem}
 .p-career-view__status{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem;padding:.15rem .4rem;color:#fff1d8;font-size:.75rem;background:rgba(17,31,53,.78);border-radius:.45rem}
 .p-career-view__status button{margin-inline-start:auto;padding:.15rem .4rem;font-size:inherit}
+
+/* Institutional AVG has two rows: an identity header and the shared AVG stage. */
+.game.game--story[data-phase20-avg]{grid-template-rows:auto minmax(0,1fr)}
+.game.game--story[data-phase20-avg] > .story-view{grid-row:2}

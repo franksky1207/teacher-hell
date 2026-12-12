@@ -46,7 +46,8 @@ try {
  const {targetId}=await call('Target.createTarget',{url:'about:blank'});
  const {sessionId}=await call('Target.attachToTarget',{targetId,flatten:true});
  for(const method of ['Page.enable','Runtime.enable','Log.enable','Network.enable'])await call(method,{},sessionId);
- await call('Page.navigate',{url:base},sessionId);
+ const target=new URL(base);target.searchParams.set('dev','1');
+ await call('Page.navigate',{url:target.href},sessionId);
  const evaluate=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true},sessionId);if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;};
  const wait=async selector=>{for(let n=0;n<150;n++){if(await evaluate(`!!document.querySelector(${JSON.stringify(selector)})`))return;await sleep(100);}throw Error('Missing '+selector+' '+await evaluate('document.body.innerText'));};
  const click=async selector=>{await wait(selector);await evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);};

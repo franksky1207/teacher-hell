@@ -67,5 +67,7 @@ test('formal game screen forwards contextual track to MusicPlayer via set',async
  const game=source.split('function showGame(){')[1]?.split('function h4Controls(')[0];
  assert.ok(game,'showGame body is present');
  assert.match(game,/const visibleStory\s*=/);
- assert.match(game,/set\(`<main[\s\S]*?<\/main>`,gameMusic\(w,visibleStory,sceneContext\)\);mountSceneBackground/);
+ // The formal T/G adapter may supply authored music; only when absent does the
+ // career fall back to the contextual track. Test the actual precedence.
+ assert.match(game,/set\(`<main[\s\S]*?<\/main>`,tgView\?\.music\?\?gameMusic\(w,visibleStory,sceneContext\)\);mountSceneBackground/);
 });

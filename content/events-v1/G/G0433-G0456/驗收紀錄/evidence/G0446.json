@@ -144,18 +144,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:8-1": "同事肯定導師以清楚節拍標記協助理解音樂概念的教學表現",
-        "R1:teacher_a:10-4": "同事實際與導師確認記號並共同完成器材歸位",
         "R1:teacher:11-2": "導師用原短暫自由時段完成節拍標註與收拾，剩餘可練習時間減少",
-        "R2:teacher_a:10-4": "同事離開前主動提供放慢末拍的指引，完成一次有限合作",
         "R2:teacher:11-2": "導師把原可休息的私人時段拿來獨自練習，時間餘裕減少",
-        "R3:teacher_a:10-4": "同事配合停練、收譜並表達願在合理時段再談的合作意願",
         "R3:teacher:11-2": "同事先依接送離開後，導師實際用自己的剩餘私人空檔收整器材及確認場地，可用時間減少；不把未追加練琴當新增時間",
-        "R4:teacher_a:10-4": "同事實際與導師核對並確認下一次合法練習時段",
-        "R4:teacher:11-2": "導師另花一段可用時間協調雙方課表與場地，當下時間餘裕減少",
-        "R2:teacher_a:7-1": "同事依已到場家人的接送離開，本次返程得到原先約定的家庭實際協助，家庭支持微增；不是把私人友善或音樂興趣當專業肯定",
-        "R3:teacher_a:7-1": "同事依已到場家人的接送離開，本次返程得到原先約定的家庭實際協助，家庭支持微增；不是把私人友善或音樂興趣當專業肯定",
-        "R4:teacher_a:7-1": "同事依已到場家人的接送離開，本次返程得到原先約定的家庭實際協助，家庭支持微增；不是把私人友善或音樂興趣當專業肯定"
+        "R4:teacher:11-2": "導師另花一段可用時間協調雙方課表與場地，當下時間餘裕減少"
       },
       "semanticReviewed": true,
       "reviewer": "Codex Agent／B19 24篇96R獨立語意核讀及29R定向複核（2026-11-30）"
@@ -178,7 +170,114 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "0483d78044612ef0975401cf9d9a49cc1071d8b7a23419b82b90c13f52118121",
+    "draftSha256": "ccf79d687396908b028b770f182fc91fb1987244d8495a8bc710aeaa772bdc4f",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0446",
+    "sourcePath": "content/events-v1/G/G0433-G0456/G0446.md",
+    "beforeSHA256": "0483d78044612ef0975401cf9d9a49cc1071d8b7a23419b82b90c13f52118121",
+    "afterSHA256": "ccf79d687396908b028b770f182fc91fb1987244d8495a8bc710aeaa772bdc4f",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 214,
+        "before": "teacher_a:8-1:+1;teacher_a:10-4:+1;teacher:11-2:-1",
+        "after": "teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 221,
+        "before": "teacher_a:7-1:+1;teacher_a:10-4:+1;teacher:11-2:-1",
+        "after": "teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "7-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 228,
+        "before": "teacher_a:7-1:+1;teacher_a:10-4:+1;teacher:11-2:-1",
+        "after": "teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "7-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 235,
+        "before": "teacher_a:7-1:+1;teacher_a:10-4:+1;teacher:11-2:-1",
+        "after": "teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "7-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "a71be01cd0b89d40e186906f75be1f564ed7dfd93f0cb35eb6ff968ed8991559",
+    "previousDraftSHA256": "0483d78044612ef0975401cf9d9a49cc1071d8b7a23419b82b90c13f52118121",
+    "removedReasonKeys": [
+      "R1:teacher_a:8-1",
+      "R1:teacher_a:10-4",
+      "R2:teacher_a:10-4",
+      "R3:teacher_a:10-4",
+      "R4:teacher_a:10-4",
+      "R2:teacher_a:7-1",
+      "R3:teacher_a:7-1",
+      "R4:teacher_a:7-1"
+    ]
+  },
+  "directStateBalanceMigration": {
+    "version": 1,
+    "scope": "G1752-balanced-direct-states-only",
+    "storyId": "G0446",
+    "sourcePath": "content/events-v1/G/G0433-G0456/G0446.md",
+    "baselineCommit": "2a2b65775dbc4f9c54842ba25d71d970925610ca",
+    "studySHA256": "9ad7a1efe456f310de15d37ab1c5e8da190ee30870f3c0445074479f2b988760",
+    "originallyApprovedSHA256": "0483d78044612ef0975401cf9d9a49cc1071d8b7a23419b82b90c13f52118121",
+    "beforeSHA256": "ccf79d687396908b028b770f182fc91fb1987244d8495a8bc710aeaa772bdc4f",
+    "afterSHA256": "e9e3271a7e0e1595c525c09f20e866f36c58e29a54a61f5a0f4a033b42607051",
+    "previousEvidenceSHA256": "54b398c224609a4ecc9bf17c9087ad3e208c5c56df747b2291699e646e390b7e",
+    "previousEvidenceRecordSHA256": "744c0e40bde83ef35064e1eb115a39b3a35396ffc3397246d31e19a040bd91fe",
+    "qualificationSourceSHA256": "0483d78044612ef0975401cf9d9a49cc1071d8b7a23419b82b90c13f52118121",
+    "qualificationEvidenceSHA256": "a71be01cd0b89d40e186906f75be1f564ed7dfd93f0cb35eb6ff968ed8991559"
   }
 }

@@ -1,3 +1,4 @@
+import {hasDirectTeacher} from '../player/direct-abilities.js';
 import { dailySchoolPeople } from '../world/registry.js';
 import { validateRecord, requireValue } from '../numeric/record.js';
 import { reflectDelta } from '../numeric/math.js';
@@ -12,7 +13,7 @@ export function evolutionHolders(world,{teacherTenure=world.player.year}={}) {
   const activeStudents=new Set(world.classroom.studentIds),daily=dailySchoolPeople(world);
   const activeFamilies=daily?new Set(Object.values(world.people).filter(p=>daily.has(p.id)).map(p=>p.familyId)):null;
   return [
-    ...['person','life','work'].map(name=>({id:key(`player-${name}`,player),record:current[name],isPlayer:true,year:teacherTenure,kind:`player-${name}`})),
+    ...(hasDirectTeacher(world)?[]:['person','life','work']).map(name=>({id:key(`player-${name}`,player),record:current[name],isPlayer:true,year:teacherTenure,kind:`player-${name}`})),
     ...Object.values(world.people).filter(p=>!daily||daily.has(p.id)).map(p=>({id:key('person',p.id),record:p.values,isPlayer:false,year:1,kind:'person',familyId:p.familyId,schoolExposure:p.kind==='student'&&activeStudents.has(p.id) ? .25 : 0})),
     ...Object.values(world.families).filter(f=>!activeFamilies||activeFamilies.has(f.id)).map(f=>({id:key('family',f.id),record:f.values,isPlayer:false,year:1,kind:'family'})),
     ...Object.values(world.social?.groups ?? {}).filter(g=>g.kind==='local').map(g=>({id:key('group',g.id),record:g.values,isPlayer:false,year:1,kind:'group'})),

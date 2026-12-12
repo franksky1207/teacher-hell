@@ -34,9 +34,10 @@ export function clearSceneImageCache(){decoded.clear();}
 function update(target,item){
  if(!target.isConnected)return;
  const token=++item.revision;
+ const game=!!item.device,profile=item.device;
  const prefix=item.preview?'--scene-preview-':'--current-scene-';
- target.style.setProperty(prefix+'desktop',neutralDesktop);
- target.style.setProperty(prefix+'mobile',neutralMobile);
+ if(game)target.style.setProperty('--game-scene-art',profile.background==='mobile'?neutralMobile:neutralDesktop);
+ else{target.style.setProperty(prefix+'desktop',neutralDesktop);target.style.setProperty(prefix+'mobile',neutralMobile);}
  const fail=()=>{
   if(item.revision!==token||!target.isConnected)return;
   target.dataset.sceneAsset='neutral';
@@ -45,7 +46,7 @@ function update(target,item){
  if(!item.entry){fail();return;}
  target.dataset.sceneAsset='loading';
  if(item.simulateMissing){fail();return;}
- const orientation=query.matches?'mobile':'desktop';
+ const orientation=game?profile.background:query.matches?'mobile':'desktop';
  const proof=item.entry.p2Proof?.[orientation] ?? item.entry.p3Proof?.[orientation] ?? item.entry.p4Proof?.[orientation];
  // Archived previews have their own explicitly pinned overlay; V1 always loads its local assets.
  const base=document.baseURI;
@@ -54,27 +55,28 @@ function update(target,item){
  const assetUrl=new URL(urls[orientation]);
  if(proof)assetUrl.searchParams.set('sha256',proof);
  const url=assetUrl.href;
- imageFor(url,proof).then(img=>{
+ return imageFor(url,proof).then(img=>{
   if(item.revision!==token||!target.isConnected)return;
-  const ratio=query.matches?9/16:16/9;
+  const ratio=orientation==='mobile'?9/16:16/9;
   if(!img.naturalWidth||!img.naturalHeight||Math.abs(img.naturalWidth/img.naturalHeight-ratio)>.015){fail();return;}
-  target.style.setProperty(prefix+orientation,'url("'+url+'")');
+  target.style.setProperty(game?'--game-scene-art':prefix+orientation,'url("'+url+'")');
   target.dataset.sceneAsset='ready';
   if(item.caption)item.caption.textContent='背景已成功載入（'+(orientation==='mobile'?'直式':'橫式')+'）。';
  }).catch(fail);
 }
-query.addEventListener('change',()=>{
+function refreshPreviews(){
  for(const [target,item] of surfaces){
   if(!target.isConnected){surfaces.delete(target);continue;}
-  update(target,item);
+  if(!item.device)update(target,item);
  }
-});
-export function mountSceneBackground(target,entry,{preview=false,simulateMissing=false,caption=null}={}){
+}
+if(query.addEventListener)query.addEventListener('change',refreshPreviews);else query.addListener?.(refreshPreviews);
+export function mountSceneBackground(target,entry,{preview=false,simulateMissing=false,caption=null,device=null}={}){
  if(!target)throw new TypeError('Missing scene background target');
  const previous=surfaces.get(target);
- const item={entry,preview,simulateMissing,caption,revision:previous?.revision??0};
+ const item={entry,preview,simulateMissing,caption,device,revision:previous?.revision??0};
  surfaces.set(target,item);
  // Preview nodes are replaced frequently; clean dead nodes now.
  for(const node of surfaces.keys())if(!node.isConnected)surfaces.delete(node);
- update(target,item);
+ return update(target,item);
 }

@@ -8,6 +8,8 @@ import {compileStoryPreview} from '../src/runtime/story-preview-content.js';
 import {storyVisibleLength,storyAvgVisibleLength} from '../scripts/story-visible-length.js';
 import {normalizeT1AvgParity} from './support/t1-avg-parity.js';
 
+import {approvedResultDeltas} from '../scripts/t-review-technical-lineage.js';
+
 const read=p=>readFileSync(join(process.cwd(),p),'utf8');
 const base='content/events-v1/T/T1-高一上/T1-5-首次校慶擺攤/活動前/';
 const topicText=read('docs/T1-T6-特定故事20主題與觸發日期.md');
@@ -80,11 +82,12 @@ test('T1-127~150: 24 reviews cover 192 results and 768 causal cells',()=>{
    if(selected==='emotional')assert.equal(x[3],'true',id+' emotion mapping');
   }
   const results=resultsFor(md);
+  const approved=approvedResultDeltas(id,md,ev,validateStoryDraft(md,rules));
   assert.equal(ev.resultAudit.length,8,id+' eight result audits');
   for(let i=0;i<8;i++){
    const section=md.match(new RegExp('### R'+(i+1)+'｜[\\s\\S]*?- \\*\\*合法底層增減\\*\\*：([^\\n]+)'));
    assert.ok(section,id+' settlement missing');
-   assert.equal(ev.resultAudit[i].delta,section[1],id+' stale result audit R'+(i+1));
+   assert.equal(approved[i],section[1],id+' stale result audit R'+(i+1));
    assert.ok(storyVisibleLength(results[i].text)>=90,id+' brief result R'+(i+1));
   }
   const matrix=new Map([...md.matchAll(/^\| ([ABCD]) \| ([0124]) \| ([0124]) \| ([0124]) \| ([0124]) \| ([0124]) \| ([0124]) \| ([0124]) \| ([0124]) \|$/gm)]

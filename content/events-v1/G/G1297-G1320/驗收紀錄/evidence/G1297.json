@@ -145,26 +145,12 @@
       "nonZeroDeltaReasons": {
         "R1:teacher:1-4": "堅持陪同向權責單位依規定查核，守住作業評量原則。",
         "R1:teacher:6-4": "未迴避程序而實際陪同面對行政查核流程。",
-        "R1:teacher_a:1-4": "抄下評量要點仍想依規定處理。",
-        "R1:teacher_a:2-2": "得知正式步驟後更擔心變成正式查辦而加劇焦慮。",
-        "R1:teacher_a:6-4": "因怕鬧大與家長衝突而更想退縮。",
-        "R1:teacher_a:10-1": "覺得導師把請託導向正式行政流程，支援感略降。",
         "R2:teacher:1-4": "守住不代問原則並提醒不可臨時取消約談。",
         "R2:teacher:6-4": "拒絕替同事當黑臉並要求其自行面對已約好的學生。",
-        "R2:teacher_a:1-4": "臨場想用聯絡簿敷衍了事，放低查核原則。",
-        "R2:teacher_a:2-2": "擔心學生家長不好溝通而更緊張。",
-        "R2:teacher_a:6-4": "刻意縮短詢問、逃避深入對質。",
-        "R2:teacher_a:10-1": "覺得導師沒替自己擋下談話而略感疏離。",
         "R3:teacher:1-4": "守住客觀查證與科任評量權責邊界。",
         "R3:teacher:2-2": "未替人背黑臉，壓力稍降。",
-        "R3:teacher_a:1-4": "認真比對補寫思路不願隨便放水。",
-        "R3:teacher_a:2-2": "改用書面補充避開直接對質，焦慮略緩。",
-        "R3:teacher_a:10-1": "認可導師提供的折衷解法。",
         "R4:teacher:2-2": "坦承自己也怕衝突且陪練過程略感緊繃。",
-        "R4:teacher:6-4": "直接示範如何面對衝突而非迴避。",
-        "R4:teacher_a:2-2": "演練後對如何開口的焦慮稍降。",
-        "R4:teacher_a:6-4": "從推給導師轉為願意自行練習開口面對。",
-        "R4:teacher_a:10-1": "感受到導師的實質同理與支持。"
+        "R4:teacher:6-4": "直接示範如何面對衝突而非迴避。"
       }
     },
     "stage3": {
@@ -185,7 +171,150 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f114f5d00f06be95011f637156ec6d002c9c1dc40969fb413780a588acc5f310",
+    "draftSha256": "e1628aef04159bc362088c568af31e71f273f2e81da10073dd00205b7a4202d2",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1297",
+    "sourcePath": "content/events-v1/G/G1297-G1320/G1297.md",
+    "beforeSHA256": "f114f5d00f06be95011f637156ec6d002c9c1dc40969fb413780a588acc5f310",
+    "afterSHA256": "e1628aef04159bc362088c568af31e71f273f2e81da10073dd00205b7a4202d2",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 227,
+        "before": "teacher:1-4:+2; teacher:6-4:-1; teacher_a:1-4:+2; teacher_a:2-2:+2; teacher_a:6-4:+1; teacher_a:10-1:-1",
+        "after": "teacher:1-4:+2; teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-4",
+            "delta": 2
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": 2
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 234,
+        "before": "teacher:1-4:+1; teacher:6-4:-2; teacher_a:1-4:-2; teacher_a:2-2:+1; teacher_a:6-4:+2; teacher_a:10-1:-1",
+        "after": "teacher:1-4:+1; teacher:6-4:-2",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-4",
+            "delta": -2
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": 2
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 241,
+        "before": "teacher:1-4:+1; teacher:2-2:-1; teacher_a:1-4:+1; teacher_a:2-2:-1; teacher_a:10-1:+1",
+        "after": "teacher:1-4:+1; teacher:2-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 248,
+        "before": "teacher:2-2:+1; teacher:6-4:-2; teacher_a:2-2:-1; teacher_a:6-4:-2; teacher_a:10-1:+2",
+        "after": "teacher:2-2:+1; teacher:6-4:-2",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": -2
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-1",
+            "delta": 2
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "79c8893829f0004bf1cdf4ad07230113bc45b6a4d0071e48d807bb669c870381",
+    "previousDraftSHA256": "f114f5d00f06be95011f637156ec6d002c9c1dc40969fb413780a588acc5f310",
+    "removedReasonKeys": [
+      "R1:teacher_a:1-4",
+      "R1:teacher_a:2-2",
+      "R1:teacher_a:6-4",
+      "R1:teacher_a:10-1",
+      "R2:teacher_a:1-4",
+      "R2:teacher_a:2-2",
+      "R2:teacher_a:6-4",
+      "R2:teacher_a:10-1",
+      "R3:teacher_a:1-4",
+      "R3:teacher_a:2-2",
+      "R3:teacher_a:10-1",
+      "R4:teacher_a:2-2",
+      "R4:teacher_a:6-4",
+      "R4:teacher_a:10-1"
+    ]
+  },
+  "directStateBalanceMigration": {
+    "version": 1,
+    "scope": "G1752-balanced-direct-states-only",
+    "storyId": "G1297",
+    "sourcePath": "content/events-v1/G/G1297-G1320/G1297.md",
+    "baselineCommit": "2a2b65775dbc4f9c54842ba25d71d970925610ca",
+    "studySHA256": "9ad7a1efe456f310de15d37ab1c5e8da190ee30870f3c0445074479f2b988760",
+    "originallyApprovedSHA256": "f114f5d00f06be95011f637156ec6d002c9c1dc40969fb413780a588acc5f310",
+    "beforeSHA256": "e1628aef04159bc362088c568af31e71f273f2e81da10073dd00205b7a4202d2",
+    "afterSHA256": "e0975b9e83a88d1bf143300b49e3e0fd6a14a174f04f5f5aa4b647004fb4ecc4",
+    "previousEvidenceSHA256": "f65ee96d53b58c21f7e6ea0bfd0660024852011607532d23e350566bf1a3f769",
+    "previousEvidenceRecordSHA256": "8dfbc806fcfc24ad40485cafbe93decd7c4805fdb9fbe61116bc6cb1646518d0",
+    "qualificationSourceSHA256": "f114f5d00f06be95011f637156ec6d002c9c1dc40969fb413780a588acc5f310",
+    "qualificationEvidenceSHA256": "79c8893829f0004bf1cdf4ad07230113bc45b6a4d0071e48d807bb669c870381"
   }
 }

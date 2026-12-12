@@ -1,25 +1,15 @@
-import {compileStoryPreview,storyMusicFromMarkdown,storySlotIdentity,storySlotKind} from '../src/runtime/story-preview-content.js';
+import {compileStoryPreview,storyMusicFromMarkdown} from '../src/runtime/story-preview-content.js';
 import {storyPlaceholderIssues} from '../src/runtime/story-text.js';
 import {storyVisibleLength,storyLengthBand} from './story-visible-length.js';
 import {storyMetadataHeading, storyMetadataKeys, seedIdPattern} from './story-catalog.js';
 export const STATE_GROUPS=Object.freeze(Object.fromEntries(Object.entries({A:[1,1,0,0,-1,-1,-2,-2],B:[2,0,-1,-1,-1,-1,-1,-1],C:[1,1,0,-1,-1,-1,-1,-2],D:[2,1,0,-1,-1,-1,-2,-2],E:[1,1,1,0,-1,-2,-2,-2]}).map(([k,v])=>[k,Object.freeze(v)])));
 import {resolveTopicPool} from './story-windows.js';
 /** 17D Markdown V1 draft checker. Read-only: not a game engine or approval. */
-const personal=new Set('1-1 1-2 1-3 1-4 2-1 2-2 2-3 2-4 3-1 3-2 3-3 3-4 4-1 4-2 4-3 4-4 6-1 6-2 6-3 6-4 7-1 7-2 7-3 7-4 8-3 8-4 11-1 11-2'.split(' '));
-const relationship=new Set('5-1 5-2 5-3 5-4 8-1 8-2 9-1 9-2 10-1 10-2 10-3 10-4 11-3 11-4 12-1 12-2 12-3 12-4'.split(' '));
+import {storyRoleCanUseCode as eligible, storySettlementRole, isContextualStoryRole, storyRoleMayWriteDelta} from './story-settlement-roles.js';
 const clean=x=>String(x??'').trim().replaceAll(String.fromCharCode(96),'');
 const unfilled=x=>!clean(x)||/【|】|待填/.test(clean(x));
 const rows=s=>s.split(/\r?\n/).filter(x=>/^\s*\|.*\|\s*$/.test(x)).map(x=>x.trim().slice(1,-1).split('|').map(clean));
 const named=(s,k)=>{const v=s.split(/\r?\n/).find(x=>x.includes('**'+k+'**'));return v?clean(v.slice(v.indexOf('：')+1)):''};
-function holderType(description){
- if(/其他班|其他年級|校外|無數值|臨時|私人/.test(description))return null;
- const identity=storySlotIdentity(description),kind=storySlotKind(identity);
- if(/本班規範任課|實際參與導師班規範/.test(identity))return 'class_staff';
- if(kind==='guardian')return 'guardian';
- if(kind==='student')return /本班學生|導師班學生/.test(identity)?kind:null;
- return kind;
-}
-const eligible=(role,c)=>role==='student'?personal.has(c)||relationship.has(c)||['9-3','9-4'].includes(c):role==='teacher'?personal.has(c)||['9-3','9-4'].includes(c):role==='guardian'?personal.has(c)||relationship.has(c):role==='class_staff'?personal.has(c)||relationship.has(c)||c==='9-4':role==='staff'?personal.has(c)||(relationship.has(c)&&c!=='9-1')||c==='9-4':false;
 export function seedCodesFromMarkdown(s){const result=new Map();for(const l of s.split(/\r?\n/)){const m=l.match(/^\|\s*(S\d{4})\s*\|\s*(\d{1,2}-[1-4])\s*\|\s*(\d{1,2}-[1-4])\s*\|\s*(\d{1,2}-[1-4])\s*\|\s*(\d{1,2}-[1-4])\s*\|/);if(m)result.set(m[1],m.slice(2,6))}return result}
 export function topicIdsFromMarkdown(s){return new Set([...s.matchAll(/^\|\s*\*\*(T[1-6]-\d+)\*\*\s*\|/gm)].map(m=>m[1]))}
 export function validateStoryDraft(md,{stage='full',stateRulesVersion=3,seeds=new Map(),topics=new Set(),windows}={}){
@@ -77,7 +67,7 @@ export function validateStoryDraft(md,{stage='full',stateRulesVersion=3,seeds=ne
    if(r[0]==='槽位鍵'||r.every(c=>/^:?-+:?$/.test(c)))continue;
    if(r.length!==4||!/^[a-z][a-z0-9_]*$/.test(r[0])||r[0]==='teacher'){fail('slot_format',r[0]+' 槽位格式錯誤');continue;}
    if(slots.has(r[0]))fail('slot_duplicate',r[0]+' 重複');
-   const role=holderType(r[1]);if(!role)fail('slot_type',r[0]+' 資格類別不明');
+   const role=storySettlementRole(r[1],r[2]);if(!role)fail('slot_type',r[0]+' 資格類別不明');
    if(r.slice(1).some(unfilled))fail('slot_incomplete',r[0]+' 資格資訊不足');
    for(const c of fourCodes)if(!eligible(role,c))fail('slot_eligibility',r[0]+' 未完整持有四碼：'+c);
    slots.set(r[0],role);
@@ -123,7 +113,7 @@ export function validateStoryDraft(md,{stage='full',stateRulesVersion=3,seeds=ne
  if(stage==='full'){
   const stateNames=stateRulesVersion===3?['精神','熱忱','情緒','掌控']:['體力','精神','熱忱','情緒'],stateRows=new Map();
   const npcChanges=new Map();
-  for(const slot of slots.keys())npcChanges.set(slot,new Map(fourCodes.map(code=>[code,Array(8).fill(0)])));
+  for(const [slot,role] of slots)if(role!=='teacher'&&storyRoleMayWriteDelta(role))npcChanges.set(slot,new Map(fourCodes.map(code=>[code,Array(8).fill(0)])));
   const markers=[...five.matchAll(/^### R(\d+)｜([^\n]*)/gm)],results=new Map(),total=new Map(),states=[0,0,0,0],texts=[];
   if(markers.length!==8)fail('result_count','必須恰好八個結果');
   const matrixPos=five.indexOf('### 四選項對八共用結果的權重');
@@ -155,6 +145,10 @@ export function validateStoryDraft(md,{stage='full',stateRulesVersion=3,seeds=ne
      if(used.has(key))fail('delta_duplicate','R'+n+' '+key+' 重複');used.add(key);
      if(!fourCodes.includes(code))fail('delta_code','R'+n+' '+code+' 非種子碼');
      if(who!=='teacher'&&!slots.has(who))fail('delta_holder','R'+n+' '+who+' 未建立');
+     if(isContextualStoryRole(slots.get(who))){
+      fail('delta_contextual','R'+n+' '+who+' 為情境NPC，不得寫入底層數值（含0）');
+      continue;
+     }
      if(!eligible(who==='teacher'?'teacher':slots.get(who),code))fail('delta_eligibility','R'+n+' '+who+' 無資格 '+code);
      if(d<-8||d>8)fail('delta_range','R'+n+' '+key+' 超出−8～+8');
      rDeltaMap.set(key,d);
@@ -170,7 +164,7 @@ export function validateStoryDraft(md,{stage='full',stateRulesVersion=3,seeds=ne
      if(playerNonzero===0)fail('delta_player_all_zero','R'+n+' 玩家合法個人碼（'+playerCodes.join('／')+'）不得全無／全零');
      else if(playerZeros>2)fail('delta_player_too_many_zeros','R'+n+' 玩家合法個人碼最多兩個0（持'+playerCodes.length+'碼至少須'+(playerCodes.length===4?2:1)+'碼非零，目前僅'+playerNonzero+'碼非零）');
     }
-    for(const slot of slots.keys()){
+    for(const slot of npcChanges.keys()){
      const npcNonzero=fourCodes.filter(c=>(rDeltaMap.get(slot+':'+c)??0)!==0).length;
      const npcZeros=fourCodes.length-npcNonzero;
      if(npcNonzero===0)fail('delta_npc_all_zero','R'+n+' '+slot+' 四碼不得全無／全零');
@@ -191,7 +185,7 @@ export function validateStoryDraft(md,{stage='full',stateRulesVersion=3,seeds=ne
   if(resultCount===8&&new Set(texts).size!==8)fail('result_same','八結果有完全相同文字');
   // NPC V3 mean cap retired; historical V1/V2 checks remain reproducible.
   for(const [key,sum] of total)if(stateRulesVersion<3&&Math.abs(sum)>24)fail('delta_mean',key+' 八R等權平均超出−3～+3');
-  npcAudit={actorCount:slots.size,activeActorCount:0,byActor:{},warningIds:[]};
+  npcAudit={actorCount:npcChanges.size,activeActorCount:0,byActor:{},warningIds:[]};
   for(const [slot,codes] of npcChanges){
    const byCode={},signature=[];
    let nonzero=0;
@@ -205,7 +199,10 @@ export function validateStoryDraft(md,{stage='full',stateRulesVersion=3,seeds=ne
    else npcAudit.activeActorCount++;
    npcAudit.byActor[slot]={nonzero,byCode,signature};
   }
-  if(slots.size===1)npcAudit.warningIds.push('npc_single_actor');
+  // This historical warning concerns the only declared actor. A contextual
+  // cast member still participates in the story and avoids that warning, but
+  // never contributes numeric statistics or a nonzero obligation.
+  if(npcChanges.size===1&&slots.size===1)npcAudit.warningIds.push('npc_single_actor');
   const names=[...npcChanges.keys()];
   for(let i=0;i<names.length;i++)for(let j=i+1;j<names.length;j++){
    const a=npcAudit.byActor[names[i]],b=npcAudit.byActor[names[j]];

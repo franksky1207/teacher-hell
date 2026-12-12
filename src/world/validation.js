@@ -1,11 +1,14 @@
-import {validatePTeacherState} from '../player/p-state.js';
+import {hasDirectTeacher,validateDirectTeacher} from '../player/direct-abilities.js';
+import {validateFormalStoryValues} from './formal-story-values.js';
+import {validateFormalNpcScoreRoster} from './story-value-contract.js';
+import {validatePTeacherState,validateTeacherStates} from '../player/p-state.js';
 import { validatePrehistory } from './prehistory.js';
-import { validateRegistry, historicalSchoolBasis } from './registry.js';
+import { validateRegistry, historicalSchoolBasis, historicalSchoolBasisIndex } from './registry.js';
 import { resolveWorldEvaluations, validateSocial } from './evaluations.js';
 import { assertShape, identifier } from '../player/panel.js';
 import { restoreCreation } from '../player/creation.js';
 import { restoreRandom } from '../numeric/random.js';
-import { validateRecord, requireValue } from '../numeric/record.js';
+import { validateRecord } from '../numeric/record.js';
 import { validateRoles } from './roles.js';
 import { STUDENT_CODES, CAREGIVER_CODES, FAMILY_CODES, GROUP_CODES, SCHOOL_CODES } from './people.js';
 import { RELATION_CODES, REPUTATION_CODES, directedKey, contactKey, personValues, relationshipBasis } from './relationships.js';
@@ -13,7 +16,9 @@ import { RELATION_CODES, REPUTATION_CODES, directedKey, contactKey, personValues
 function table(value) { assertShape(value,Object.keys(value ?? {})); return Object.entries(value); }
 export function exactRecord(value,codes) {
   validateRecord(value); assertShape(value,codes);
-  codes.forEach(code=>requireValue(value,code));
+  // Both checks above already proved each own field is an enumerable data
+  // property and every present value is legal. Only reject unset values here.
+  for(const code of codes)if(value[code]===null)throw new RangeError(`Required ${code}: unset`);
 }
 function uniqueList(ids) {
   if (!Array.isArray(ids) || new Set(ids).size!==ids.length) throw new RangeError('Expected unique IDs');
@@ -23,10 +28,13 @@ function uniqueList(ids) {
 /** O(people + care links + stored relationships); no all-pairs traversal. */
 export function validateWorld(world, { stage = 'initial' } = {}) {
   if (!['initial','runtime'].includes(stage)) throw new RangeError('Unknown validation stage');
-  assertShape(world,['version','player','school','classroom','people','families','careLinks','contacts','relationships','reputations','random',...(Object.hasOwn(world,'social')?['social']:[]),...(Object.hasOwn(world,'registry')?['registry']:[]),...(Object.hasOwn(world,'background')?['background']:[]),...(Object.hasOwn(world,'pTeacherState')?['pTeacherState']:[])]);
+  assertShape(world,['version','player','school','classroom','people','families','careLinks','contacts','relationships','reputations','random',...(Object.hasOwn(world,'social')?['social']:[]),...(Object.hasOwn(world,'registry')?['registry']:[]),...(Object.hasOwn(world,'background')?['background']:[]),...(Object.hasOwn(world,'pTeacherState')?['pTeacherState']:[]),...(Object.hasOwn(world,'teacherStates')?['teacherStates']:[]),...(Object.hasOwn(world,'formalStoryValues')?['formalStoryValues']:[])]);
+  if(Object.hasOwn(world,'teacherStates')){validateTeacherStates(world.teacherStates);if(Object.hasOwn(world,'pTeacherState'))throw new RangeError('Conflicting teacher state sources');}
   if(Object.hasOwn(world,'pTeacherState'))validatePTeacherState(world.pTeacherState);
+  if(Object.hasOwn(world,'formalStoryValues'))validateFormalStoryValues(world,world.formalStoryValues);
   if (world.version!==1) throw new RangeError('Unsupported world version');
-  const player=restoreCreation(world.player,{resolveEvaluations: entries => resolveWorldEvaluations(world,entries)});
+  if(hasDirectTeacher(world)&&(!world.teacherStates||!world.formalStoryValues))throw new RangeError('Direct teacher requires independent states and formal NPC values');
+  const player=hasDirectTeacher(world)?validateDirectTeacher(world.player):restoreCreation(world.player,{resolveEvaluations: entries => resolveWorldEvaluations(world,entries),teacherStates:world.teacherStates});
   if (player.phase!=='confirmed') throw new RangeError('Confirm player before world initialization');
   const playerId=player.current.playerId;
   assertShape(world.school,['id','mode','values']);
@@ -88,6 +96,7 @@ export function validateWorld(world, { stage = 'initial' } = {}) {
     personValues(world,contact.a); personValues(world,contact.b);
     if (contact.a===contact.b || key!==contactKey(contact.a,contact.b)) throw new RangeError('Invalid contact');
   }
+  const provenance=stage==='runtime'&&world.registry?historicalSchoolBasisIndex(world):null;
   for (const [key,relation] of table(world.relationships)) {
     assertShape(relation,['fromId','toId','basis','values']);
     identifier(relation.fromId); identifier(relation.toId);
@@ -97,7 +106,7 @@ export function validateWorld(world, { stage = 'initial' } = {}) {
     const fromStudent=Object.hasOwn(world.people,relation.fromId)&&world.people[relation.fromId].kind==='student';
     const toStudent=Object.hasOwn(world.people,relation.toId)&&world.people[relation.toId].kind==='student';
     const caregiverId=relation.fromId===playerId?relation.toId:relation.toId===playerId?relation.fromId:null;
-    const historicalClass=stage==='runtime'&&(world.registry?historicalSchoolBasis(world,relation):relation.basis.referenceId===classroom.id&&(
+    const historicalClass=stage==='runtime'&&(world.registry?historicalSchoolBasis(world,relation,provenance):relation.basis.referenceId===classroom.id&&(
       (relation.basis.kind==='teacher-assignment'&&((relation.fromId===playerId&&toStudent)||(relation.toId===playerId&&fromStudent)))||
       (relation.basis.kind==='same-class'&&fromStudent&&toStudent&&relation.fromId!==relation.toId)||
       (relation.basis.kind==='care-assignment'&&caregiverId!==null&&Object.hasOwn(world.people,caregiverId)&&world.people[caregiverId].kind==='caregiver')
@@ -121,6 +130,7 @@ export function validateWorld(world, { stage = 'initial' } = {}) {
   }
   if (Object.hasOwn(world,'registry')) validateRegistry(world);
   if (Object.hasOwn(world,'social')) validateSocial(world);
+  if(hasDirectTeacher(world))validateFormalNpcScoreRoster(world);
   validatePrehistory(world);
   assertShape(world.random,['structure','people','relationships','environment']);
   Object.values(world.random).forEach(restoreRandom);

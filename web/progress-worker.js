@@ -1,3 +1,9 @@
+import {readFormalEndingSequence} from './phase22-ending-sequence.js';
+import {projectPhase20People} from './phase20-people.js';
+import {projectNotebookTeacher} from './notebook-teacher.js';
+import {isDirectCareer,isIntegratedDirectCareer} from '../src/runtime/phase20-rules.js';
+import {tgCurrentCareerReservation} from '../src/runtime/tg-career-state.js';
+import {loadTgCareerResultSource} from '../src/runtime/tg-career-result.js';
 /** Existing saved-session operations and read projections off the rendering thread. */
 import {teacherDisplayName} from '../src/runtime/teacher-profile.js';
 import {createIndexedDBStorage} from '../src/storage/indexeddb.js';
@@ -9,17 +15,26 @@ import {teacherTenure} from '../src/runtime/schedule.js';
 import {careerResult} from '../src/runtime/career.js';
 import {gradeAt,careerYears,planMode} from '../src/calendar/calendar.js';
 import {projectNotebookAcademics} from './notebook-academics.js';
-import {projectNotebookPeople} from './notebook-people.js';
-import {projectNotebookTasks} from './notebook-tasks.js';
-import {projectNotebookEvents} from './notebook-events.js';
-import {projectNotebookReviews,projectNotebookCareer} from './notebook-reviews.js';
+import {projectPhase20Journal} from './phase20-journal.js';
+import {projectNotebookReviews} from './notebook-reviews.js';
+import {projectPhase20CareerView} from './phase20-career-view.js';
 async function inputText(input){if(typeof input==='string')return input;if(input instanceof Blob)return input.text();throw new TypeError('Expected a JSON string or immutable file');}
 self.onmessage=async({data})=>{
  let storage;
  try{
   // Separate clean preview saves do not overwrite older development careers.
   storage=createIndexedDBStorage({factory:indexedDB,namespace:'test',testId:'preview-no-events'});
-  const session=await createStoredSession(storage,data.slot);
+  const session=await createStoredSession(storage,data.slot,{async loadTgSource(world){
+   const base=new URL(data.storySourceBase??'../',self.location.href);
+   if(base.origin!==self.location.origin)throw Error('正式故事來源必須同源');
+   const reservation=tgCurrentCareerReservation(world);
+   return loadTgCareerResultSource(reservation,async path=>{
+    const url=new URL(path,base);url.searchParams.set('sha256',reservation.sourceSha256);
+    const response=await fetch(url,{mode:'same-origin',redirect:'error'});
+    if(!response.ok)throw Error('無法驗證正式結果來源（'+response.status+'）');
+    return new Uint8Array(await response.arrayBuffer());
+   });
+  }});
   const before=data.request?new Set(session.savedGivenNames()):null;
   let nameMemoryWarning=false;
   async function rememberCommitted(names){try{await rememberNames({factory:indexedDB,namespace:'development',names});}catch(error){nameMemoryWarning=true;console.warn('Name history could not be updated',error);}}
@@ -36,7 +51,7 @@ self.onmessage=async({data})=>{
    };
    return self.navigator?.locks?.request?self.navigator.locks.request('teacher-hell:development:career-names',work):work();
   }
-  if(['request','initialize','restart','replaceOpening','import','delete','retry'].filter(k=>Object.hasOwn(data,k)).length>1)throw Error('One stored operation per worker request');
+  if(['request','initialize','restart','replaceOpening','import','delete','retry','summerAdvance'].filter(k=>Object.hasOwn(data,k)).length>1)throw Error('One stored operation per worker request');
   if(data.request){await session.execute(data.request,{expectedToken:data.expectedToken});
    const after=session.savedGivenNames();const fresh=after.filter(name=>!before.has(name));
    if(fresh.length)await rememberCommitted(fresh);
@@ -48,6 +63,7 @@ self.onmessage=async({data})=>{
    await session.retry(data.retry);
    // Retry restores saved people; no new names enter the cross-slot ledger.
   }
+  if(data.summerAdvance)await session.advanceSummer({nodeId:data.summerAdvance,expectedToken:data.expectedToken});
   if(data.initialize)await saveNewCareer(data.initialize,()=>session.initialize(data.initialize));
   if(data.restart)await saveNewCareer(data.restart,()=>session.restart(data.restart,{expectedToken:data.expectedToken,confirmed:data.confirmed}));
   if(data.replaceOpening)await saveNewCareer(data.replaceOpening,()=>session.import(encodeSave(createSave(data.replaceOpening,data.replaceOpening)),{expectedToken:data.expectedToken,confirmed:data.confirmed}));
@@ -59,13 +75,14 @@ self.onmessage=async({data})=>{
   const snap=session.snapshot(),w=snap.payload?.world;
   if(data.view){
    if(!sameToken(data.token,snap.token))throw Object.assign(Error('存檔已在其他頁面更新，請重新讀取'),{code:'STALE'});
-   const projections={academics:()=>projectNotebookAcademics(w,data.studentId??null,data.termId??null),people:()=>projectNotebookPeople(w),events:()=>projectNotebookEvents(w),tasks:()=>projectNotebookTasks(w),reviews:()=>projectNotebookReviews(w),career:()=>projectNotebookCareer(w)};
+   const summer=()=>snap.payload.postGraduation?session.summerState():null;
+   const projections={teacher:()=>projectNotebookTeacher(w),academics:()=>projectNotebookAcademics(w,data.studentId??null,data.termId??null,{player:true,summer:summer()}),classSummary:()=>projectNotebookAcademics(w,null,null,{summary:true,summer:summer()}),people:()=>projectPhase20People(w),events:()=>projectPhase20Journal(w),reviews:()=>projectNotebookReviews(w),career:()=>projectPhase20CareerView(w,{summer:summer()}),ending:()=>readFormalEndingSequence(w)};
    if(!Object.hasOwn(projections,data.view))throw Error('Unknown notebook projection');
    self.postMessage({ok:true,projection:projections[data.view]()});
   }else if(data.summary){
    const plan=w?.extensions['teacher-hell/world'].plan;
-   self.postMessage({ok:true,token:snap.token,summary:w?{completed:!!careerResult(w),maxYears:careerYears(planMode(plan)),subject:plan.subject,date:w.position.date,grade:gradeAt(w.position.date,plan.startYear),serviceYear:w.position.serviceYear,tenure:teacherTenure(w),teacherName:teacherDisplayName(w)}:null});
-  }else self.postMessage({ok:true,record:{payload:w?{world:w}:null,token:snap.token,retryStreams:Object.keys(snap.payload?.opening?.random??{})},nameMemoryWarning});
+   self.postMessage({ok:true,token:snap.token,summary:w?{prepared:isDirectCareer(w)&&!isIntegratedDirectCareer(w),completed:!!careerResult(w),graduationStage:snap.payload.postGraduation?.stage??null,maxYears:careerYears(planMode(plan)),subject:plan.subject,date:w.position.date,slotId:w.position.slotId,statisticsPeriodId:w.position.statisticsPeriodId,grade:gradeAt(w.position.date,plan.startYear),serviceYear:w.position.serviceYear,tenure:teacherTenure(w),teacherName:teacherDisplayName(w)}:null});
+  }else self.postMessage({ok:true,record:{payload:w?{world:w,graduationStage:snap.payload.postGraduation?.stage??null,summer:snap.payload.postGraduation?session.summerState():null}:null,token:snap.token,retryStreams:Object.keys(snap.payload?.opening?.random??{})},nameMemoryWarning});
  }catch(error){self.postMessage({ok:false,message:error.message,code:error.code});}
  finally{await storage?.close();}
 };

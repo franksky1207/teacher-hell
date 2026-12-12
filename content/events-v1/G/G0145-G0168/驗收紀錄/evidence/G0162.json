@@ -220,17 +220,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:4-3": "導師主動尋求自己可掌控的設備操作能力",
-        "R1:teacher_a:5-4": "導師停止預設私人設備可借，同事不滿稍緩",
         "R2:teacher:4-3": "導師由未徵同意的私人借用慣例轉為親自對外澄清並承擔自己的備援規畫，往後由自己安排合法教學資源的需求更明確；不是借用同事的自主性。",
-        "R2:teacher_a:5-4": "同事不再需要逐一對外說明拒借，對導師不滿稍減",
         "R3:teacher:4-3": "導師改採可自行合法申請的校內設備管道",
-        "R3:teacher_a:5-4": "導師正式排除預設借用，同事不滿稍緩",
-        "R4:teacher:4-3": "導師自行建立不依賴私人設備的教學方式",
-        "R4:teacher_a:5-4": "導師撤除借用預設後同事的不滿稍減",
-        "R1:teacher_a:4-3": "同事明說等搬家告一段落後，再由自己決定是否分享設備經驗，主張私人支援的時機由本人選擇，自主需求更明確。",
-        "R2:teacher_a:4-3": "同事在澄清後仍明說私人投影機不能列進正式備品，不讓導師或旁人代作長期安排，自主需求表達更明確。",
-        "R3:teacher_a:4-3": "同事親自說不是完全不願借，而是每次須先詢問，當次沒有被導師的申請安排換成借出同意，更明確主張自行決定用途。",
-        "R4:teacher_a:4-3": "同事給過看圖短評後仍明說今天先完成自己的搬家，將是否再幫忙的時間留給本人決定，自主需求更明確；提供口頭短評不當作交付本人圖示資源。"
+        "R4:teacher:4-3": "導師自行建立不依賴私人設備的教學方式"
       },
       "semanticReviewed": true,
       "reviewer": "Codex Agent，獨立於Chat製作端：已完整核讀B07 24篇96R、原第1～4區、各份stage1後果方向與stage2逐筆理由；完成修後定向複核、逐人逐R玩家／NPC固定碼義、合法持碼及非零硬門檻、合理後續影響與玩家58庫情節貼合審查。原CLI、相關回歸測試與npm check實際通過，未宣稱另有第三位審查者。"
@@ -253,7 +245,114 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e132372b7456132b1b5ad6d11fce0053e16145ce8044ace041ab602953522921",
+    "draftSha256": "cbad28efcab6219574c45eaa6ba05fd12fcf9c2295b3e8f8d795141865b44657",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0162",
+    "sourcePath": "content/events-v1/G/G0145-G0168/G0162.md",
+    "beforeSHA256": "e132372b7456132b1b5ad6d11fce0053e16145ce8044ace041ab602953522921",
+    "afterSHA256": "cbad28efcab6219574c45eaa6ba05fd12fcf9c2295b3e8f8d795141865b44657",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 269,
+        "before": "teacher:4-3:+1;teacher_a:5-4:-1;teacher_a:4-3:+1",
+        "after": "teacher:4-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "4-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 276,
+        "before": "teacher:4-3:+1;teacher_a:5-4:-1;teacher_a:4-3:+1",
+        "after": "teacher:4-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "4-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 283,
+        "before": "teacher:4-3:+1;teacher_a:5-4:-1;teacher_a:4-3:+1",
+        "after": "teacher:4-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "4-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 290,
+        "before": "teacher:4-3:+1;teacher_a:5-4:-1;teacher_a:4-3:+1",
+        "after": "teacher:4-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "4-3",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "16fd3807dc2662116ec1637f3c628796cfc094352c75f7d9816fc078aec081f3",
+    "previousDraftSHA256": "e132372b7456132b1b5ad6d11fce0053e16145ce8044ace041ab602953522921",
+    "removedReasonKeys": [
+      "R1:teacher_a:5-4",
+      "R2:teacher_a:5-4",
+      "R3:teacher_a:5-4",
+      "R4:teacher_a:5-4",
+      "R1:teacher_a:4-3",
+      "R2:teacher_a:4-3",
+      "R3:teacher_a:4-3",
+      "R4:teacher_a:4-3"
+    ]
+  },
+  "directStateBalanceMigration": {
+    "version": 1,
+    "scope": "G1752-balanced-direct-states-only",
+    "storyId": "G0162",
+    "sourcePath": "content/events-v1/G/G0145-G0168/G0162.md",
+    "baselineCommit": "2a2b65775dbc4f9c54842ba25d71d970925610ca",
+    "studySHA256": "9ad7a1efe456f310de15d37ab1c5e8da190ee30870f3c0445074479f2b988760",
+    "originallyApprovedSHA256": "e132372b7456132b1b5ad6d11fce0053e16145ce8044ace041ab602953522921",
+    "beforeSHA256": "cbad28efcab6219574c45eaa6ba05fd12fcf9c2295b3e8f8d795141865b44657",
+    "afterSHA256": "ae4e05ce35358746b90d0a6cda2aa9040b5abcf7097f0113c0d680e32b1c200e",
+    "previousEvidenceSHA256": "a25e1f2010875bb44fe5075cf2908b29920e00b028420c64d9ae63fd74c0b5ce",
+    "previousEvidenceRecordSHA256": "28f3fe374503c74c575eb02cd7837d942615e9ed0fd9d7f255b42d6dca2aadce",
+    "qualificationSourceSHA256": "e132372b7456132b1b5ad6d11fce0053e16145ce8044ace041ab602953522921",
+    "qualificationEvidenceSHA256": "16fd3807dc2662116ec1637f3c628796cfc094352c75f7d9816fc078aec081f3"
   }
 }

@@ -30,12 +30,17 @@ with sync_playwright() as p:
         page.on("pageerror", lambda err: errors.append(str(err)))
         page.on("dialog", lambda dialog: (errors.append(dialog.message), dialog.dismiss()) if dialog.type == "alert" else dialog.accept())
         def act(action):
-            page.locator(f'[data-action="{action}"]').click()
+            page.locator(f'[data-action="{action}"]:visible').click()
         def nav(action):
             page.locator(f'[data-story-action="{action}"]').click()
-        page.goto(preview)
-        for action in ["dev-center", "avg-preview", "avg-settings", "avg-kind:P"]:
-            act(action)
+        response = page.goto(base + "/studio/")
+        if response.ok and page.locator('[data-studio-tab="avg"]').count():
+            page.locator('[data-studio-tab="avg"]').click()
+        else:
+            page.goto(preview + ("&" if "?" in preview else "?") + "dev=1")
+            for action in ["dev-center", "avg-preview", "avg-settings"]:
+                act(action)
+        act("avg-kind:P")
         page.locator('[data-avg-filter="pClass"]').select_option("P5")
         page.locator("[data-avg-search]").fill("P5-001")
         act("avg-select-story:P5-001")
@@ -82,7 +87,7 @@ with sync_playwright() as p:
         expect(page.locator("#options-content .option-block")).to_have_count(4)
         print(f"{width}×{height}: 606 P candidates, 2400 T/G index; real AVG P5 art ({orientation}), page/replay, T/G choice/result, reader P5 upper ID and T/G", flush=True)
         for slot, path in enumerate(fixtures, 1):
-            page.goto(preview)
+            page.goto(preview + ("&" if "?" in preview else "?") + "dev=1")
             act("slots")
             with page.expect_file_chooser() as chooser:
                 act(f"import:{slot}")

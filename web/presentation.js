@@ -1,7 +1,7 @@
 /** Display-only projections; never alter or round persisted world values. */
 import {yearData} from '../src/calendar/calendar.js';
 import {dayNumber} from '../src/calendar/civil.js';
-export const displayPanelValue=value=>String(Math.round(value));
+export {comparePanelValues,displayPanelValue,visiblePanelChanges} from '../src/player/panel-display.js';
 export function periodLabel(date,day){
  if(day.term?.camp==='summer')return `暑輔第 ${Math.floor((dayNumber(date)-dayNumber(yearData(Number(date.slice(0,4))).summerCamp))/7)+1} 週`;
  if(day.term?.camp==='winter')return '寒輔第 1 週';

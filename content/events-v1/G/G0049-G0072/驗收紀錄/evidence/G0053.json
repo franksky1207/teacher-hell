@@ -151,19 +151,11 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:1-3": "任課教師實際觀察到保護學生展示界線可降低害怕被笑的壓力。",
-        "R2:teacher_a:8-1": "任課教師看到導師能在激起參與後適時收束，形成具體專業肯定。",
-        "R3:teacher_a:8-1": "任課教師親見學生沿用修改步驟完成自我修正，對示範教法產生專業肯定。",
-        "R4:teacher_a:8-1": "認可附帶停損線與接話分工的短示範設計，將便條收進教案並表示下次想試用。",
         "R1:teacher:1-3": "導師體諒平常容易放棄的學生怕被全班嘲笑，改採私下繳交半成品管道。",
         "R1:teacher:2-3": "導師利用下課先批改兩份並標明其餘回覆時間，增加個別回饋工作與疲勞。",
-        "R1:teacher_a:2-3": "任課老師看見桌上堆起的紙，提醒教師雙方要真的有空回覆才行，面對新增回饋負擔。",
         "R2:teacher:1-3": "導師停止第二次刻意出錯，避免學生繼續成為教室笑聲的靶子。",
-        "R2:teacher_a:1-3": "任課老師在教案旁記下「讓笑聲停在示範，不落到學生身上」，展現對學生處境的同理。",
         "R3:teacher:1-3": "導師不將指出漏改的學生捧成抓包英雄，並以逐步示範陪伴學生安心修正。",
-        "R3:teacher_a:1-3": "任課老師看著學生照步驟自行重寫並轉頭核對，理解並接納為學生放慢進度的做法。",
-        "R4:teacher:1-3": "導師體諒任課老師今天已經很累，不要求硬撐並事前講明接話分工。",
-        "R4:teacher_a:4-2": "雙方事先訂好停損線與接話分工，讓疲憊的任課老師不必擔心現場失控，安全感提升。"
+        "R4:teacher:1-3": "導師體諒任課老師今天已經很累，不要求硬撐並事前講明接話分工。"
       },
       "semanticReviewed": true,
       "reviewer": "Antigravity Agent｜B01～B04 NPC底層數值與故事因果專項整修（2026-11-29）"
@@ -186,7 +178,114 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2e1bca1a52bae7c24e869d19eccda62d681e8997e9176e0205146ee16ee8cadf",
+    "draftSha256": "9b66378d8874f39837509c48781c1d9d323cb9995cec477adb29bb3f58d20727",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0053",
+    "sourcePath": "content/events-v1/G/G0049-G0072/G0053.md",
+    "beforeSHA256": "2e1bca1a52bae7c24e869d19eccda62d681e8997e9176e0205146ee16ee8cadf",
+    "afterSHA256": "9b66378d8874f39837509c48781c1d9d323cb9995cec477adb29bb3f58d20727",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 243,
+        "before": "teacher:1-3:+1; teacher:2-3:+1; teacher_a:1-3:+1; teacher_a:2-3:+1",
+        "after": "teacher:1-3:+1; teacher:2-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 250,
+        "before": "teacher:1-3:+1; teacher_a:8-1:+1; teacher_a:1-3:+1",
+        "after": "teacher:1-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "1-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 257,
+        "before": "teacher:1-3:+1; teacher_a:8-1:+1; teacher_a:1-3:+1",
+        "after": "teacher:1-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "1-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 264,
+        "before": "teacher:1-3:+1; teacher_a:8-1:+1; teacher_a:4-2:+1",
+        "after": "teacher:1-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "4-2",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "a6a55bd69bc3e913403ef6dd8dc4be8a24fd7ca8fc94238fb415990827c221d5",
+    "previousDraftSHA256": "2e1bca1a52bae7c24e869d19eccda62d681e8997e9176e0205146ee16ee8cadf",
+    "removedReasonKeys": [
+      "R1:teacher_a:1-3",
+      "R2:teacher_a:8-1",
+      "R3:teacher_a:8-1",
+      "R4:teacher_a:8-1",
+      "R1:teacher_a:2-3",
+      "R2:teacher_a:1-3",
+      "R3:teacher_a:1-3",
+      "R4:teacher_a:4-2"
+    ]
+  },
+  "directStateBalanceMigration": {
+    "version": 1,
+    "scope": "G1752-balanced-direct-states-only",
+    "storyId": "G0053",
+    "sourcePath": "content/events-v1/G/G0049-G0072/G0053.md",
+    "baselineCommit": "2a2b65775dbc4f9c54842ba25d71d970925610ca",
+    "studySHA256": "9ad7a1efe456f310de15d37ab1c5e8da190ee30870f3c0445074479f2b988760",
+    "originallyApprovedSHA256": "2e1bca1a52bae7c24e869d19eccda62d681e8997e9176e0205146ee16ee8cadf",
+    "beforeSHA256": "9b66378d8874f39837509c48781c1d9d323cb9995cec477adb29bb3f58d20727",
+    "afterSHA256": "b849186141560bdb495148c39742eda120f081d7e00d26ae1c52afeafe2bbe55",
+    "previousEvidenceSHA256": "ef755c5d9c99dbaff57fb05a839dbf3d56a47b4e9d8f78f6d02a44be61ef5f05",
+    "previousEvidenceRecordSHA256": "a5cf7d5240453bc71cfa50d47dbd1086e3ec70657289fcbe7572ced8464f57ad",
+    "qualificationSourceSHA256": "2e1bca1a52bae7c24e869d19eccda62d681e8997e9176e0205146ee16ee8cadf",
+    "qualificationEvidenceSHA256": "a6a55bd69bc3e913403ef6dd8dc4be8a24fd7ca8fc94238fb415990827c221d5"
   }
 }

@@ -1,3 +1,4 @@
+import {hasDirectTeacher} from '../player/direct-abilities.js';
 import { weightedMean } from '../numeric/math.js';
 import { requireValue } from '../numeric/record.js';
 
@@ -31,6 +32,10 @@ export function relationshipBasis(world,a,b) {
 export function createRelationship(world,fromId,toId,rng) {
   const basis=relationshipBasis(world,fromId,toId), from=personValues(world,fromId), to=personValues(world,toId);
   const draw=()=>100*rng.next();
+  if(hasDirectTeacher(world)&&(fromId===world.player.current.playerId||toId===world.player.current.playerId)){
+    const incoming=toId===world.player.current.playerId&&['student','caregiver'].includes(world.people[fromId]?.kind);
+    return {fromId,toId,basis,values:Object.fromEntries(RELATION_CODES.map(k=>[k,incoming?50:draw()]))};
+  }
   const support=basis.kind==='household'?requireValue(world.families[basis.referenceId].values,'7-1'):draw();
   return {fromId,toId,basis,values:{
     '5-1':weightedMean([draw(),requireValue(from,'1-3'),requireValue(to,'3-1'),100-requireValue(from,'2-2'),support],[8,2,2,2,2]),

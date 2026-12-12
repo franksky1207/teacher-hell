@@ -8,9 +8,11 @@ import {join} from 'node:path';
 import {validateStoryDraft,seedCodesFromMarkdown,topicIdsFromMarkdown} from '../scripts/story-draft-validator.js';
 import {readTopicWindows} from '../scripts/story-windows.js';
 import {storyVisibleLength} from '../scripts/story-visible-length.js';
-import {reviewEvidence,validateCausalEvidence} from '../scripts/story-review-evidence.js';
+import {validateCausalEvidence} from '../scripts/story-review-evidence.js';
 
 const root='content/events-v1/T/T3-高二上/T3-1-英文歌曲比賽前後/活動前/';
+import {validateCurrentTReview} from '../scripts/t-review-technical-lineage.js';
+
 const read=p=>readFileSync(join(process.cwd(),p),'utf8');
 const topics=read('docs/T1-T6-特定故事20主題與觸發日期.md');
 const rules={stateRulesVersion:3,stage:'full',
@@ -93,7 +95,7 @@ test('T3-001–030: formal review evidence is complete for 960 causal cells and 
   assert.equal(evidence.causal32Evidence?.length,32,id+' missing cells');
   assert.deepEqual(evidence.sharedPoolDateReview?.map(x=>x.date),dates,id+' incomplete pool dates');
   assert.ok(evidence.sharedPoolDateReview.every(x=>x.eligible===true),id+' must be eligible each date');
-  reviewEvidence(evidence,report.details.choiceFlags,report.details.npcAudit,3);
+  validateCurrentTReview(id,md,evidence,report,rules);
   validateCausalEvidence(evidence,report.details.matrix);
   const seen=new Set();
   for(const cell of evidence.causal32Evidence){

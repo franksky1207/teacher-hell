@@ -24,11 +24,17 @@ function chooseWear(item,requested){
  if(STUDENT_ART_OUTFITS.some(([key])=>key===requested&&key!=='casual'))return {wear:requested,cell:null};
  return {wear:'uniform-summer',cell:null};
 }
-export function renderScenePreview(id='opening',castMode='two',wearMode='auto',modeControl=null){
+export function scenePreviewControls(id,chosen,wearMode){
+ return `<label>場景 <select data-scene-case>${SCENE_CASES.map(c=>`<option value="${esc(c.id)}" ${id===c.id?'selected':''}>${esc(c.label)}</option>`).join('')}</select></label>
+   <label>人物 <select data-scene-cast>${[['one','單人'],['two','雙人'],['adult','成人剪影'],['transfer','轉入生'],['unknown','無公開外貌'],['phone','電話（不顯示對方）']].map(([key,label])=>`<option value="${key}" ${chosen===key?'selected':''}>${label}</option>`).join('')}</select></label>
+   <label>服裝 <select data-scene-wear>${outfitChoices.map(([key,label])=>`<option value="${key}" ${wearMode===key?'selected':''}>${esc(label)}</option>`).join('')}</select></label>`;
+}
+export function renderScenePreview(id='opening',castMode='two',wearMode='auto',modeControl=null,studio=null){
  const item=SCENE_CASES.find(x=>x.id===id)??SCENE_CASES[0];
- const entry=selectScene(item.context),simulateMissing=item.context.simulateMissing===true;
+ const entry=studio?.entry??selectScene(item.context),simulateMissing=!studio?.entry&&item.context.simulateMissing===true;
  const chosen=['one','two','phone','adult','transfer','unknown'].includes(castMode)?castMode:'two';
  const state=makeUi2PreviewState();state.caseId=chosen==='one'?'single':'dual-left';
+ if(studio?.settings){state.leftExpression=studio.settings.leftExpression;state.rightExpression=studio.settings.rightExpression;}
  const view=ui2PreviewProjection(state),costume=chooseWear(item,wearMode);
  if(chosen==='phone'||item.context.presentation==='phone'){
   view.page={...view.page,presentation:'phone',text:'您好，我是導師，目前正在確認班級相關事項。'};
@@ -55,15 +61,18 @@ export function renderScenePreview(id='opening',castMode='two',wearMode='auto',m
    view.sceneView.cast=view.sceneView.cast.map(person=>({...person,wear:costume.wear,cell:costume.cell}));
   }
  }
+ if(studio?.narration&&view.page.presentation!=='phone'){
+  const narration=ui2PreviewProjection({...studio.settings,caseId:studio.narration});
+  Object.assign(view,{page:{...narration.page,presentation:'narration',speaker:null},pageIndex:narration.pageIndex,pageCount:narration.pageCount,
+   canNext:narration.canNext,canPrevious:narration.canPrevious,canFinish:narration.canFinish});
+  view.sceneView.speaker='旁白';view.sceneView.cast.forEach(p=>{p.speaking=false;});
+ }
  const note=costume.wear==='casual'?'便服格位：'+costume.cell:costume.wear;
  return {entry,context:item.context,simulateMissing,html:`<main class="game game--story scene-preview" data-has-scene="${!!entry}">
-  <div class="top">${modeControl??'15-D｜場景與人物演出驗收・示範資料，不寫入存檔'}</div>
-  <div class="scene-preview__tools">
-   <label>場景 <select data-scene-case>${SCENE_CASES.map(c=>`<option value="${esc(c.id)}" ${item.id===c.id?'selected':''}>${esc(c.label)}</option>`).join('')}</select></label>
-   <label>人物 <select data-scene-cast>${[['one','單人'],['two','雙人'],['adult','成人剪影'],['transfer','轉入生'],['unknown','無公開外貌'],['phone','電話（不顯示對方）']].map(([key,label])=>`<option value="${key}" ${chosen===key?'selected':''}>${label}</option>`).join('')}</select></label>
-   <label>服裝 <select data-scene-wear>${outfitChoices.map(([key,label])=>`<option value="${key}" ${wearMode===key?'selected':''}>${esc(label)}</option>`).join('')}</select></label>
-   <button type="button" data-action="dev-center">返回測試中心</button>
-  </div>
+  ${studio?'':`<div class="top">${modeControl??'場景與人物預覽・示範資料，不寫入存檔'}</div>`}
+  ${studio?'':`<div class="scene-preview__tools">
+   ${scenePreviewControls(item.id,chosen,wearMode)}
+  </div>`}
   ${renderStoryView(view)}
   <p class="scene-preview__caption" role="status">${entry?'背景：'+esc(entry.sceneLabel)+'／'+esc(entry.variant):'未指定背景'}｜服裝：${esc(note)}。電話不顯示遠端人物。<span class="scene-preview__load" aria-live="polite"></span></p>
  </main>`};

@@ -290,18 +290,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:3-4": "同事重新安排自己實際試過的片段，學習方法適應提高。",
         "R1:teacher:3-4": "導師按同事實際試用修訂教學拆解方法，自己的教學適應增加。",
-        "R2:teacher_a:3-4": "同事依保留核心的新短段嘗試不同講法，教學適應增加。",
         "R2:teacher:3-4": "導師在刪減中依同事指正重新辨明核心條件，調整自己原設計的能力增加。",
-        "R3:teacher_a:2-3": "同事收起新稿後真正靠椅閉眼休息片刻，當下疲勞才有小幅緩和；並非不用再備新稿便自動減疲勞。",
-        "R3:teacher_a:8-3": "同事一度猜測教師是生氣才不讓試新段，聽本人說明只是本次回原方法後不再按猜測催定案，當次對未核實動機說法的採信減少；不重算開場整套必做傳聞。",
         "R3:teacher:3-4": "導師按實際負荷切換回可行舊法並保留比較可能，教學適應提高。",
-        "R4:teacher_a:8-3": "同事本次解說以實際試帶的先後差別作證，不再用整套權威說法作推論依據，未查證採信進一步減少；不是另做一次首試。",
-        "R4:teacher:3-4": "導師聽到同事具體說明第二、三步的理解差別，更新本人對步驟呈現的理解並記下比較點，形成方法適應的小幅影響；正式修改說明仍待辦，不冒稱已授課驗證。",
-        "R1:teacher_a:8-3": "同事本R對照新指出的誤導字樣與修訂版本，以核實文字決定用法而非沿用他人轉述，未查證採信下降；少備一段不是當下疲勞已恢復。",
-        "R2:teacher_a:2-3": "同事雖只試講短段，仍實際用嗓至乾而停下喝水，新增當次疲勞微增；短於原方案不等於原有疲勞下降。",
-        "R4:teacher_a:10-3": "同事對這次新成人交流邀請未答應另約整場，但接受現場先提供一個調整點，對交流範圍作出有限妥協；不將先前首試的能力變化再次結算。"
+        "R4:teacher:3-4": "導師聽到同事具體說明第二、三步的理解差別，更新本人對步驟呈現的理解並記下比較點，形成方法適應的小幅影響；正式修改說明仍待辦，不冒稱已授課驗證。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
@@ -324,7 +316,114 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b611b48b49dba05cd4389414d668cb1999f4bf8397efb657dfddc8445bbc4a6b",
+    "draftSha256": "263e2f1787d825be4aa937735557c3834f7910c3907968ba6bf2978d0275e2c6",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0666",
+    "sourcePath": "content/events-v1/G/G0649-G0672/G0666.md",
+    "beforeSHA256": "b611b48b49dba05cd4389414d668cb1999f4bf8397efb657dfddc8445bbc4a6b",
+    "afterSHA256": "263e2f1787d825be4aa937735557c3834f7910c3907968ba6bf2978d0275e2c6",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 202,
+        "before": "teacher_a:3-4:+1;teacher_a:8-3:-1;teacher:3-4:+1",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 209,
+        "before": "teacher_a:3-4:+1;teacher_a:2-3:+1;teacher:3-4:+1",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 216,
+        "before": "teacher_a:2-3:-1;teacher_a:8-3:-1;teacher:3-4:+1",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-3",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 223,
+        "before": "teacher_a:10-3:+1;teacher_a:8-3:-1;teacher:3-4:+1",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-3",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "ebaa98ba83e7f6d1cee867d772a7b34155865239a7d8efd9d9bff1dd222afb1d",
+    "previousDraftSHA256": "b611b48b49dba05cd4389414d668cb1999f4bf8397efb657dfddc8445bbc4a6b",
+    "removedReasonKeys": [
+      "R1:teacher_a:3-4",
+      "R2:teacher_a:3-4",
+      "R3:teacher_a:2-3",
+      "R3:teacher_a:8-3",
+      "R4:teacher_a:8-3",
+      "R1:teacher_a:8-3",
+      "R2:teacher_a:2-3",
+      "R4:teacher_a:10-3"
+    ]
+  },
+  "directStateBalanceMigration": {
+    "version": 1,
+    "scope": "G1752-balanced-direct-states-only",
+    "storyId": "G0666",
+    "sourcePath": "content/events-v1/G/G0649-G0672/G0666.md",
+    "baselineCommit": "2a2b65775dbc4f9c54842ba25d71d970925610ca",
+    "studySHA256": "9ad7a1efe456f310de15d37ab1c5e8da190ee30870f3c0445074479f2b988760",
+    "originallyApprovedSHA256": "b611b48b49dba05cd4389414d668cb1999f4bf8397efb657dfddc8445bbc4a6b",
+    "beforeSHA256": "263e2f1787d825be4aa937735557c3834f7910c3907968ba6bf2978d0275e2c6",
+    "afterSHA256": "e7b93efc314ef2f9f64c4cc5e280888078c212294ec4479e2283e050cec6136b",
+    "previousEvidenceSHA256": "e04eefddcc8d530d8fa9f329d61d2d657c7b576e2eeda50aaba209257dbf31a9",
+    "previousEvidenceRecordSHA256": "3d8e8df7d1613767bb62b7698420174ec94639218c42f35d089bfa8ed30ce164",
+    "qualificationSourceSHA256": "b611b48b49dba05cd4389414d668cb1999f4bf8397efb657dfddc8445bbc4a6b",
+    "qualificationEvidenceSHA256": "ebaa98ba83e7f6d1cee867d772a7b34155865239a7d8efd9d9bff1dd222afb1d"
   }
 }

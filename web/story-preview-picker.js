@@ -1,6 +1,8 @@
 // Story catalog stays a lightweight index. Full Markdown/AVG is fetched only for a selected story.
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const AVG_PICKER_LIMIT=50;
+const types=[['T','T 特定'],['G','G 通用'],['P','P 被動'],['system','系統演出']];
+const renderTypes=(kind,system)=>'<div class="avg-picker__tabs" role="group" aria-label="故事類型">'+types.filter(([key])=>system||key!=='system').map(([key,label])=>'<button type="button" data-action="avg-kind:'+key+'" aria-pressed="'+(kind===key)+'"'+(kind===key?' class="selected"':'')+'>'+label+'</button>').join('')+'</div>';
 export const AVG_TOPIC_NAMES={
  "T1-1": "首次進班與建班",
  "T1-2": "高中新生適應",
@@ -96,7 +98,7 @@ export function pickPAvgStories(release,filter={}){
   (!q||row.id.toLocaleLowerCase().includes(q)||row.title.toLocaleLowerCase().includes(q))
  ).sort((a,b)=>a.id.localeCompare(b.id,'en',{numeric:true}));
 }
-function renderCurrentPAvgPicker(state,selectedId,pCatalog){
+function renderCurrentPAvgPicker(state,selectedId,pCatalog,system){
  const {release,loading,error}=pCatalog;
  const categories=release?.groups??[];
  const category=categories.find(item=>item.category===state.pClass);
@@ -106,9 +108,7 @@ function renderCurrentPAvgPicker(state,selectedId,pCatalog){
  const results=pickPAvgStories(release,state);
  const page=Math.max(0,Math.min(Math.max(0,Math.ceil(results.length/AVG_PICKER_LIMIT)-1),Number(state.page)||0));
  const offset=page*AVG_PICKER_LIMIT,visible=results.slice(offset,offset+AVG_PICKER_LIMIT);
- const tabs=[['T','T 特定'],['G','G 通用'],['P','P 被動']];
- return '<section class="avg-picker" data-p-avg-picker aria-label="選擇 P 試演故事"><div class="avg-picker__tabs" role="group" aria-label="故事類型">'+tabs.map(([type,label])=>
-  '<button type="button" data-action="avg-kind:'+type+'" aria-pressed="'+(type==='P')+'"'+(type==='P'?' class="selected"':'')+'>'+label+'</button>').join('')+'</div>'+
+ return '<section class="avg-picker" data-p-avg-picker aria-label="選擇 P 試演故事">'+renderTypes('P',system)+
   '<label class="avg-picker__search">搜尋編號或名稱<input type="search" data-avg-search value="'+esc(state.query)+'" placeholder="例如：P1-001、居家"></label>'+
   '<div class="avg-picker__filters">'+
   field('pClass','被動事件類別',categories.map(c=>[c.category,c.category+'｜'+c.label]),state.pClass)+
@@ -123,9 +123,27 @@ function renderCurrentPAvgPicker(state,selectedId,pCatalog){
   (results.length?page+1:0)+'／'+Math.ceil(results.length/AVG_PICKER_LIMIT)+'</span><button type="button" data-action="avg-page:next"'+(offset+AVG_PICKER_LIMIT>=results.length?' disabled':'')+
   '>下一頁</button></div></section>';
 }
-export function renderAvgStoryPicker(index,filter={},selectedId='',pCatalog=null){
+export function pickSystemPreviews(rows,{systemGroup='all',query=''}={}){
+ const q=query.trim().toLocaleLowerCase();
+ return rows.filter(row=>(systemGroup==='all'||systemGroup===row.group)&&[row.id,row.title].some(v=>v.toLocaleLowerCase().includes(q)));
+}
+
+function renderSystemPicker(state,selectedId,system){
+ const matches=pickSystemPreviews(system.rows,state),length=Math.ceil(matches.length/AVG_PICKER_LIMIT),page=Math.max(0,Math.min(length-1,Number(state.page)||0));
+ return '<section class="avg-picker" aria-label="選擇系統演出">'+renderTypes('system',true)+
+ '<label class="avg-picker__search">搜尋系統演出<input type="search" data-avg-search value="'+esc(state.query)+'" placeholder="例如：開場、救命卡、謝幕"></label>'+
+ field('systemGroup','系統分類',[['all','全部分類'],...system.groups],state.systemGroup)+
+ '<p role="status">符合 '+matches.length+' 項；不寫入遊戲。</p>'+
+ (system.loading?'<p role="status">正在讀取正式零事件旁白…</p>':'')+
+ (system.error?'<p role="alert">'+esc(system.error)+'</p><button type="button" data-action="system-reload">重新讀取零事件旁白</button>':'')+
+ '<div class="avg-picker__results" role="list" aria-label="系統演出結果">'+matches.slice(page*AVG_PICKER_LIMIT,(page+1)*AVG_PICKER_LIMIT).map(row=>'<button role="listitem" type="button" data-action="avg-select-story:'+esc(row.id)+'"'+(selectedId===row.id?' class="selected"':'')+'><strong>'+esc(row.title)+'</strong><span>'+esc(row.status)+'</span></button>').join('')+'</div>'+
+ '<div class="avg-picker__paging"><button type="button" data-action="avg-page:previous"'+(!page?' disabled':'')+'>上一頁</button><span>'+(length?page+1:0)+'／'+length+'</span><button type="button" data-action="avg-page:next"'+(page+1>=length?' disabled':'')+'>下一頁</button></div></section>';
+}
+
+export function renderAvgStoryPicker(index,filter={},selectedId='',pCatalog=null,system=null){
  const state={kind:'T',term:'all',topic:'all',group:'all',majorBatch:'all',batch:'all',pClass:'all',event:'all',pGroup:'all',pTopic:'all',query:'',...filter};
- if(state.kind==='P'&&pCatalog)return renderCurrentPAvgPicker(state,selectedId,pCatalog);
+ if(state.kind==='system'&&system)return renderSystemPicker(state,selectedId,system);
+ if(state.kind==='P'&&pCatalog)return renderCurrentPAvgPicker(state,selectedId,pCatalog,system);
  const base=index.filter(s=>storyKind(s)===state.kind).sort(sortIds);
  const terms=unique(base.map(s=>s.topicId?.match(/^T[1-6]/)?.[0]).filter(Boolean)).sort();
  const matchingTerm=state.term==='all'?base:base.filter(s=>s.topicId?.startsWith(state.term+'-'));
@@ -156,8 +174,7 @@ export function renderAvgStoryPicker(index,filter={},selectedId='',pCatalog=null
  const matches=pickAvgStories(index,state);
  const page=Math.max(0,Number(state.page)||0),offset=page*AVG_PICKER_LIMIT;
  const visible=matches.slice(offset,offset+AVG_PICKER_LIMIT);
- const types=[['T','T 特定'],['G','G 通用'],['P','P 被動']];
- return '<section class="avg-picker" aria-label="選擇試演故事"><div class="avg-picker__tabs" role="group" aria-label="故事類型">'+types.map(([type,label])=>'<button type="button" data-action="avg-kind:'+type+'"'+(state.kind===type?' aria-pressed="true" class="selected"':' aria-pressed="false"')+'>'+label+'</button>').join('')+'</div>'+
+ return '<section class="avg-picker" aria-label="選擇試演故事">'+renderTypes(state.kind,system)+
  '<label class="avg-picker__search">搜尋編號或名稱<input type="search" data-avg-search value="'+esc(state.query)+'" placeholder="例如：T1-008、冷氣、匿名"></label>'+fields+
  '<p class="avg-picker__count">符合 '+matches.length+' 篇；每頁最多 '+AVG_PICKER_LIMIT+' 篇</p>'+
  '<div class="avg-picker__results" role="list" aria-label="故事搜尋結果">'+(visible.length?visible.map(s=>'<button type="button" role="listitem" data-action="avg-select-story:'+esc(s.storyId)+'"'+(s.storyId===selectedId?' class="selected"':'')+'><strong>'+esc(s.storyId)+'</strong><span>'+esc(s.title)+'</span></button>').join(''):'<p>沒有符合條件的已發布故事。</p>')+'</div>'+

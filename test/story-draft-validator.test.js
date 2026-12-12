@@ -173,9 +173,9 @@ test('batch09 seed, whole-NPC eligibility, causes and illegal settlements',async
   ['missing cause',s=>s.replace(/^\| 1-1 \| student_a.*\n/m,''),'cause_missing'],
   ['blank cause',s=>s.replace('反映責任感','【待填】'),'cause_missing'],
   ['duplicate cause',s=>s.replace('- **四碼的必要因果用途**：','- **四碼的必要因果用途**：\n| 1-1 | student_a | 重複 |'),'cause_duplicate'],
-  ['partial staff holder',s=>s.replace('本班學生 | 在籍','一般校內教職員 | 在籍'),'slot_eligibility'],
-  ['context holder',s=>s.replace('本班學生 | 在籍','其他班學生 | 在籍'),'slot_type'],
-  ['external teacher',s=>s.replace('本班學生 | 在籍','校外教師 | 在籍'),'slot_type'],
+  ['contextual school staff cannot settle',s=>s.replace('本班學生 | 在籍','一般校內教職員 | 在籍'),'delta_contextual'],
+  ['contextual other class student cannot settle',s=>s.replace('本班學生 | 在籍','其他班學生 | 在籍'),'delta_contextual'],
+  ['contextual external teacher cannot settle',s=>s.replace('本班學生 | 在籍','校外教師 | 在籍'),'delta_contextual'],
   ['reserved teacher slot',s=>s.replace('| `student_a` |','| `teacher` |'),'slot_format'],
   ['duplicate slot',s=>s.replace('- **無數值情境角色**：','| student_a | 本班學生 | 在籍 | 是 |\n- **無數值情境角色**：'),'slot_duplicate'],
   ['teacher relationship cause',s=>s.replace('| 9-1 | student_a |','| 9-1 | teacher |'),'cause_eligibility'],
@@ -187,7 +187,12 @@ test('batch09 seed, whole-NPC eligibility, causes and illegal settlements',async
   ['decimal delta',s=>s.replace('student_a:1-1:+2','student_a:1-1:+0.5'),'delta_format']
  ];
  for(const [name,mutate,code] of cases)await t.test(name,()=>rejected(mutate(draft()),code));
- assert.equal(audit(draft().replace('本班學生 | 在籍','實際參與導師班規範的任課教師 | 在籍')).mechanicalPass,true);
+ const contextual=draft().replace('本班學生 | 在籍','實際參與導師班規範的任課教師 | 在籍');
+ rejected(contextual,'delta_contextual');
+ rejected(contextual.replaceAll('student_a:1-1:+2','student_a:1-1:0'),'delta_contextual');
+ const withoutContextWrites=audit(contextual.replaceAll('student_a:1-1:+2','無'));
+ assert.equal(withoutContextWrites.mechanicalPass,true,JSON.stringify(withoutContextWrites.errors));
+ assert.deepEqual(withoutContextWrites.details.npcAudit.byActor,{});
  assert.equal(audit(draft().replace('student_a:1-1:+2','teacher:1-1:+2')).mechanicalPass,true);
 });
 test('batch09 R IDs, result text, numeric limits and equal means',async t=>{

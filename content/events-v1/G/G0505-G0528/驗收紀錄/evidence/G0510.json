@@ -146,20 +146,12 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:8-3": "同事親見換數字後口訣失效，不再採信其可套全部題目的通則",
-        "R1:teacher_a:6-4": "同事當面承認原示範只看了成功例子，減少迴避正視錯誤",
         "R1:teacher:8-3": "導師讓學生逐步檢驗口訣適用性，而非沿用網路說法",
         "R1:teacher:11-1": "導師新增逐個聽取解法及後續安排更正的實際工作",
-        "R2:teacher_a:6-4": "同事主動向主管指出自己處理不了的重複工作，不再只私下抱怨",
-        "R2:teacher_a:11-1": "同事必須整理兩份重複紀錄作後續正式盤點，新增當次待辦",
         "R2:teacher:6-4": "導師主動向主管表明非必要重複工作的困境，而非避談",
         "R2:teacher:11-1": "主管要求導師補交具體工作重疊說明，增加後續任務",
-        "R3:teacher_a:8-3": "同事不再把原網路口訣當普遍通則，親手補上限定條件",
-        "R3:teacher_a:6-4": "同事同意與導師面對適用範圍問題，不再迴避改寫筆記",
         "R3:teacher:8-3": "導師拿原反例重新核對並限制可採信的解題通則",
         "R3:teacher:6-4": "導師主動提出共同處理錯誤並在談話中明確指出不能照搬口訣",
-        "R4:teacher_a:8-3": "同事實際重算反例後放棄直接信任網路口訣的普遍性",
-        "R4:teacher_a:6-4": "同事說願意向學生說明原示例的錯誤，不再避談",
         "R4:teacher:8-3": "導師自己算出反例，糾正對網路口訣適用性原本差點採信的判斷",
         "R4:teacher:11-1": "導師為私人反例核查及準備後續必要更正增加實際備課工作"
       },
@@ -184,7 +176,114 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "82f93e09edc000b8133aa9c5c39d738f35acc9a3e33b62ea1743f8d720dfd659",
+    "draftSha256": "0ce44c950116452812e5f53f4f6d782ede180e65c4b73619a5094a0a720e68cf",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0510",
+    "sourcePath": "content/events-v1/G/G0505-G0528/G0510.md",
+    "beforeSHA256": "82f93e09edc000b8133aa9c5c39d738f35acc9a3e33b62ea1743f8d720dfd659",
+    "afterSHA256": "0ce44c950116452812e5f53f4f6d782ede180e65c4b73619a5094a0a720e68cf",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 207,
+        "before": "teacher_a:8-3:-1;teacher_a:6-4:-1;teacher:8-3:-1;teacher:11-1:+1",
+        "after": "teacher:8-3:-1;teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-3",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 214,
+        "before": "teacher_a:6-4:-1;teacher_a:11-1:+1;teacher:6-4:-1;teacher:11-1:+1",
+        "after": "teacher:6-4:-1;teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 221,
+        "before": "teacher_a:8-3:-1;teacher_a:6-4:-1;teacher:8-3:-1;teacher:6-4:-1",
+        "after": "teacher:8-3:-1;teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-3",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 228,
+        "before": "teacher_a:8-3:-1;teacher_a:6-4:-1;teacher:8-3:-1;teacher:11-1:+1",
+        "after": "teacher:8-3:-1;teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-3",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "b087b17993728aa948d2b13ca3fc5896879afeaa08ee7a4a26bc131ef21affd5",
+    "previousDraftSHA256": "82f93e09edc000b8133aa9c5c39d738f35acc9a3e33b62ea1743f8d720dfd659",
+    "removedReasonKeys": [
+      "R1:teacher_a:8-3",
+      "R1:teacher_a:6-4",
+      "R2:teacher_a:6-4",
+      "R2:teacher_a:11-1",
+      "R3:teacher_a:8-3",
+      "R3:teacher_a:6-4",
+      "R4:teacher_a:8-3",
+      "R4:teacher_a:6-4"
+    ]
+  },
+  "directStateBalanceMigration": {
+    "version": 1,
+    "scope": "G1752-balanced-direct-states-only",
+    "storyId": "G0510",
+    "sourcePath": "content/events-v1/G/G0505-G0528/G0510.md",
+    "baselineCommit": "2a2b65775dbc4f9c54842ba25d71d970925610ca",
+    "studySHA256": "9ad7a1efe456f310de15d37ab1c5e8da190ee30870f3c0445074479f2b988760",
+    "originallyApprovedSHA256": "82f93e09edc000b8133aa9c5c39d738f35acc9a3e33b62ea1743f8d720dfd659",
+    "beforeSHA256": "0ce44c950116452812e5f53f4f6d782ede180e65c4b73619a5094a0a720e68cf",
+    "afterSHA256": "6d11270edcaced41ba733c3b4fe6b4c03f75cf82b5abd993303d2786aa3f0a3a",
+    "previousEvidenceSHA256": "a441bf490626c1a922805839adfa622e7598d6354042a394c04276130b99ca6e",
+    "previousEvidenceRecordSHA256": "e8397c5d21edadafb3852b555726fab3812fab7c86814c42151517ebf122f2dc",
+    "qualificationSourceSHA256": "82f93e09edc000b8133aa9c5c39d738f35acc9a3e33b62ea1743f8d720dfd659",
+    "qualificationEvidenceSHA256": "b087b17993728aa948d2b13ca3fc5896879afeaa08ee7a4a26bc131ef21affd5"
   }
 }

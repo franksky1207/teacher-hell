@@ -68,3 +68,18 @@ test('formal next/previous/finish produce checked operations; repeat/replay neve
  assert.throws(()=>makePCareerStoryRequest(world,{...last,completed:true},'finish'),/可操作/);
  assert.deepEqual(pAvgAction({page:last.page,ended:false},'finish',last.pageCount),{page:last.page,ended:true});
 });
+
+
+test('formal Saturday lunch uses its authored lunch scene and a lunch label, not an afternoon cue',()=>{
+ for(const id of ['P4-071','P4-090']){
+  const {story}=get(id);
+  const record={occurrenceKey:'p-day:2028-07-29',storyId:id,startSlot:'lunch',interlude:{slotId:'lunch',afterSlot:'morning',beforeSlot:'afternoon'},
+   bindings:id==='P4-071'?{warm:pupils[0],rice:pupils[1]}:{},page:0,pageCount:story.pages.length};
+  for(let page=0;page<record.pageCount;page++){
+   const result=projectPCareerStory(world,story,{...record,page});
+   assert.match(result.metadata,/data-p-interlude="lunch".*午餐/);
+   assert.equal(result.scene.entry?.filename,projectPPage(story,page,{slotId:'lunch'}).scene.entry?.filename);
+   assert.equal(result.view.page.text,story.pages[page].text);
+  }
+ }
+});

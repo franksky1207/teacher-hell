@@ -152,19 +152,11 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:staff_a:9-4": "同事親自依安全權責執行縮短路線且阻止訪客自行上樓，對安全程序的實際遵循加強。",
-        "R2:staff_a:1-1": "同事承擔獲授權導覽且完成現場接待與安全引導，實際履行原有工作責任。",
-        "R3:staff_a:8-2": "同事看到導師承認錯誤並落實修正動線，對此次安排能力的疑慮稍降。",
-        "R4:staff_a:9-4": "同事拒絕因行程壓力重啟不安全指路，遵循安全通行判斷。",
-        "R1:staff_a:8-2": "同事看見導師主動向權責窗口取消非必要繞行、不再讓他替不當安排收拾人潮，對導師專業安排的質疑降低。",
         "R1:teacher:1-1": "導師放下少一站沒面子的顧慮，主動承擔調整路線的責任。",
         "R1:teacher:9-4": "導師向權責窗口要求刪除非必要繞行並讓學生回到教室，落實安全動線。",
-        "R2:staff_a:9-4": "同事向來賓明確說明通道不能當定點導覽區，且不再需要邊帶隊邊擔心階梯被堵住，校園安全意識提升。",
         "R2:teacher:9-4": "導師改由成人在合法停留點說明並讓學生退回班級，維護通道安全。",
-        "R3:staff_a:1-1": "同事不推託也不替失誤掩飾，立即以新路線圖確認帶隊分工並維持參觀進行，展現職務責任感。",
         "R3:teacher:1-1": "導師當眾向來賓坦承安排失當並親自面對質疑，不讓學生或同事代為扛責。",
         "R3:teacher:9-4": "導師撤回學生站樓梯的危險安排，確保學生不再承擔安全風險。",
-        "R4:staff_a:1-1": "同事不虛報等候時間、將指路工作重新分配給成人並喊出清楚移動順序，盡責執行調度。",
         "R4:teacher:1-1": "導師為臨時調度留下延誤紀錄，承擔後續改善與說明責任。",
         "R4:teacher:9-4": "導師堅持等樓梯恢復正常通行才移動，不為趕時間把學生再放回樓梯。"
       },
@@ -189,7 +181,114 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d8d665e59d210dfb3f04af295d5079613488f9b70cddb5621a9d536f0ffa3854",
+    "draftSha256": "c61bbde9d04494603fd0a38223d1bc3055b04168df9c193da6878bd29b1f105c",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0098",
+    "sourcePath": "content/events-v1/G/G0097-G0120/G0098.md",
+    "beforeSHA256": "d8d665e59d210dfb3f04af295d5079613488f9b70cddb5621a9d536f0ffa3854",
+    "afterSHA256": "c61bbde9d04494603fd0a38223d1bc3055b04168df9c193da6878bd29b1f105c",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 209,
+        "before": "staff_a:9-4:+1; staff_a:8-2:-1; teacher:1-1:+1; teacher:9-4:+1",
+        "after": "teacher:1-1:+1; teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "8-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 216,
+        "before": "staff_a:1-1:+1; staff_a:9-4:+1; teacher:9-4:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "1-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 223,
+        "before": "staff_a:8-2:-1; staff_a:1-1:+1; teacher:1-1:+1; teacher:9-4:+1",
+        "after": "teacher:1-1:+1; teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "8-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "1-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 230,
+        "before": "staff_a:9-4:+1; staff_a:1-1:+1; teacher:1-1:+1; teacher:9-4:+1",
+        "after": "teacher:1-1:+1; teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "1-1",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "24bcc6eeac9bd6c78e720994c47e7607e37e8b8adf4cb47d7f06aa88e1a54433",
+    "previousDraftSHA256": "d8d665e59d210dfb3f04af295d5079613488f9b70cddb5621a9d536f0ffa3854",
+    "removedReasonKeys": [
+      "R1:staff_a:9-4",
+      "R2:staff_a:1-1",
+      "R3:staff_a:8-2",
+      "R4:staff_a:9-4",
+      "R1:staff_a:8-2",
+      "R2:staff_a:9-4",
+      "R3:staff_a:1-1",
+      "R4:staff_a:1-1"
+    ]
+  },
+  "directStateBalanceMigration": {
+    "version": 1,
+    "scope": "G1752-balanced-direct-states-only",
+    "storyId": "G0098",
+    "sourcePath": "content/events-v1/G/G0097-G0120/G0098.md",
+    "baselineCommit": "2a2b65775dbc4f9c54842ba25d71d970925610ca",
+    "studySHA256": "9ad7a1efe456f310de15d37ab1c5e8da190ee30870f3c0445074479f2b988760",
+    "originallyApprovedSHA256": "d8d665e59d210dfb3f04af295d5079613488f9b70cddb5621a9d536f0ffa3854",
+    "beforeSHA256": "c61bbde9d04494603fd0a38223d1bc3055b04168df9c193da6878bd29b1f105c",
+    "afterSHA256": "86bb635cb77f9f20fc77802b93cae1a81c37cc86f46fc9156e89ba9b42599b77",
+    "previousEvidenceSHA256": "95ffbc6710befb74cc4366af807dcad9ba81f815cfb86ff86fd169ac04118f06",
+    "previousEvidenceRecordSHA256": "851c5d6e8b2b9bb4171539fc1836f7644277c511fddbe61434d42f00e40c16b5",
+    "qualificationSourceSHA256": "d8d665e59d210dfb3f04af295d5079613488f9b70cddb5621a9d536f0ffa3854",
+    "qualificationEvidenceSHA256": "24bcc6eeac9bd6c78e720994c47e7607e37e8b8adf4cb47d7f06aa88e1a54433"
   }
 }

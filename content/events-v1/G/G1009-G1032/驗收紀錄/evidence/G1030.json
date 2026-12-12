@@ -128,19 +128,9 @@
         ]
       },
       "nonZeroDeltaReasons": {
-        "R1:staff_a:6-4": "因未被追究便利貼而稍微放下對前輩的戒心，說出怕被當作無用的焦慮。",
-        "R1:staff_a:11-3": "理解不必靠搶著整理他人桌面來證明有用，減少盲目投入。",
-        "R1:staff_a:12-2": "不再緊盯導師忙碌動向找空檔出手，轉而專注自身適應。",
         "R1:teacher:6-4": "主動邀新人茶水間對話，不因怕尷尬而只冷處理桌面問題。",
-        "R2:staff_a:2-4": "被請去喝水時一度緊張以為要被念，原本亢奮開朗的幹勁收斂下來。",
-        "R2:staff_a:11-3": "喝水緩和後主動承諾以後送公文不再碰導師桌上的夾頁。",
         "R2:teacher:2-4": "暫停說教與對方喝口水喘氣，成功壓下火氣並維持平緩心境。",
-        "R3:staff_a:2-4": "收到新人支援聯絡表單後露出客套笑容，原本熱絡開朗的互動降溫。",
-        "R3:staff_a:6-4": "感到被畫出距離後更加小心翼翼，僅放公文就安靜離開以免出錯。",
-        "R3:staff_a:12-2": "經過導師座位時不再主動觀察與搭話，停止盯梢式幫忙。",
         "R3:teacher:2-4": "拉開距離雖保住桌面，但自己帶新人的輕鬆感與愉悅也跟著減少。",
-        "R4:staff_a:11-3": "提議幫忙打表格被婉拒後退回走道，未再動手協助。",
-        "R4:staff_a:12-2": "確認桌面資料有權限限制後，不再盯著導師進度找機會插手。",
         "R4:teacher:6-4": "當面婉拒其協助打表並重申桌面權限，不為人情而模糊工作界線。"
       },
       "semanticReviewed": true,
@@ -164,7 +154,126 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "4605cd1486ac1e6aefbe89311246f65ed94855e2bc86220f2b953923a0dab751",
+    "draftSha256": "3be8610292afdac491f007966df7cc662e1ecac7bbb19ac9ca591c98d98cd4e0",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1030",
+    "sourcePath": "content/events-v1/G/G1009-G1032/G1030.md",
+    "beforeSHA256": "4605cd1486ac1e6aefbe89311246f65ed94855e2bc86220f2b953923a0dab751",
+    "afterSHA256": "3be8610292afdac491f007966df7cc662e1ecac7bbb19ac9ca591c98d98cd4e0",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 217,
+        "before": "staff_a:6-4:-1；staff_a:11-3:-1；staff_a:12-2:-1；teacher:6-4:-1",
+        "after": "teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "6-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-3",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 224,
+        "before": "staff_a:2-4:-1；staff_a:11-3:-1；teacher:2-4:+1",
+        "after": "teacher:2-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 231,
+        "before": "staff_a:2-4:-1；staff_a:6-4:+1；staff_a:12-2:-1；teacher:2-4:-1",
+        "after": "teacher:2-4:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "6-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 238,
+        "before": "staff_a:11-3:-1；staff_a:12-2:-1；teacher:6-4:-1",
+        "after": "teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "11-3",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-2",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "42c4ed8770114c4fc567322c26b41df52b025dbc8f6d3310780f12c7b94514c3",
+    "previousDraftSHA256": "4605cd1486ac1e6aefbe89311246f65ed94855e2bc86220f2b953923a0dab751",
+    "removedReasonKeys": [
+      "R1:staff_a:6-4",
+      "R1:staff_a:11-3",
+      "R1:staff_a:12-2",
+      "R2:staff_a:2-4",
+      "R2:staff_a:11-3",
+      "R3:staff_a:2-4",
+      "R3:staff_a:6-4",
+      "R3:staff_a:12-2",
+      "R4:staff_a:11-3",
+      "R4:staff_a:12-2"
+    ]
+  },
+  "directStateBalanceMigration": {
+    "version": 1,
+    "scope": "G1752-balanced-direct-states-only",
+    "storyId": "G1030",
+    "sourcePath": "content/events-v1/G/G1009-G1032/G1030.md",
+    "baselineCommit": "2a2b65775dbc4f9c54842ba25d71d970925610ca",
+    "studySHA256": "9ad7a1efe456f310de15d37ab1c5e8da190ee30870f3c0445074479f2b988760",
+    "originallyApprovedSHA256": "4605cd1486ac1e6aefbe89311246f65ed94855e2bc86220f2b953923a0dab751",
+    "beforeSHA256": "3be8610292afdac491f007966df7cc662e1ecac7bbb19ac9ca591c98d98cd4e0",
+    "afterSHA256": "e6dd809e65e6e528f404aad5787be247bf9c5da17baae7ac39a54678f7632686",
+    "previousEvidenceSHA256": "5108220b93ff9033751c29e5fe76a626751087f9f4252ad98a09aa24c3c0eabe",
+    "previousEvidenceRecordSHA256": "2cd840d0c81676d0b07fbce20097ac9e993db12e5417790ec86f51307c22c31f",
+    "qualificationSourceSHA256": "4605cd1486ac1e6aefbe89311246f65ed94855e2bc86220f2b953923a0dab751",
+    "qualificationEvidenceSHA256": "42c4ed8770114c4fc567322c26b41df52b025dbc8f6d3310780f12c7b94514c3"
   }
 }

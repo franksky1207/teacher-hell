@@ -90,7 +90,13 @@ test('calendar-integration T2: real seeded openings preserve novice contracts, s
   assert.deepEqual(n.registry.assignments,ordinary.registry.assignments);validateWorld(n,{stage:'runtime'});
   if(difficulty==='hard'){assert.equal(n.player.version,1);assert.equal(n.background,undefined);assert.deepEqual(STATE_NAMES.map(k=>p[k]),[100,100,100,100]);assert.equal(ABILITY_NAMES.reduce((s,k)=>s+p[k],0),240);}
   else{
-   assert.equal(n.player.version,2);assert.equal(n.background.episodes.length,difficulty==='normal'?4:6);assert.deepEqual(p,derivePanel(n.player.initial));assert.notDeepEqual(p,deriveWorldPanel(ordinary));
+   assert.equal(n.player.version,2);assert.equal(n.background.episodes.length,difficulty==='normal'?4:6);
+   // Formal openings persist the four current states separately. Veteran
+   // sources still determine the original ability and reputation projections.
+   const initialStates=Object.fromEntries(STATE_NAMES.map(name=>[name,100]));
+   assert.deepEqual(n.teacherStates,initialStates);
+   assert.deepEqual(p,{...derivePanel(n.player.initial),...initialStates});
+   assert.notDeepEqual(p,deriveWorldPanel(ordinary));
    assert.equal(n.player.current.evaluations.length,3);assert.equal(Object.keys(n.contacts).length,Object.keys(ordinary.contacts).length+3);
    for(const [key,edge] of Object.entries(ordinary.relationships))assert.deepEqual(n.relationships[key],edge);
    for(const id of n.player.origin.staffIds){assert.equal(n.people[id].kind,'other');const incoming=n.relationships[directedKey(id,w.identity.playerId)],outgoing=n.relationships[directedKey(w.identity.playerId,id)],source=n.social.attestations[directedKey(id,w.identity.playerId)];assert.notDeepEqual(incoming.values,outgoing.values);assert.ok(n.background.episodes.some(e=>e.id===source.basisId&&e.participantIds.includes(id)&&e.playerKnown));assert.equal(n.contacts[contactKey(id,w.identity.playerId)].reference,source.basisId);}

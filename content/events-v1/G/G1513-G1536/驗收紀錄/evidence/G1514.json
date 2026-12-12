@@ -148,22 +148,11 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:6-3": "在辦公室直接要求同事自行更正錯誤，主動社交的親和姿態收斂。",
-        "R1:staff_a:3-4": "透過親自致電收尾代答失誤，學到跨處室不能替本人承諾的職場紅線。",
-        "R1:staff_a:6-3": "當場受挫難堪後收起原本自來熟的主動搭話。",
-        "R1:staff_a:8-4": "改用安靜放便條代替跑來口頭報信，資訊傳達主動性降低。",
-        "R1:staff_a:11-3": "不再輕易主動替導師或跨處室搶著出面分擔。",
         "R2:teacher:3-4": "熟練運用正式主管與排程清單處理跨處室灰色地帶。",
-        "R2:staff_a:3-4": "經主管當面重申核可程序後，更清楚校內正式派工規矩。",
-        "R2:staff_a:6-3": "被主管問責後在跨處室場合變得拘謹，不敢隨意開口接話。",
-        "R2:staff_a:11-3": "對跨處室主動幫人攬活的意願轉趨保守。",
         "R3:teacher:6-3": "選擇直接當面拒絕跨處室請求，不惜承擔社交冷場。",
         "R3:teacher:8-4": "直接且坦白地向承辦傳達真實工作安排與界線。",
-        "R3:staff_a:3-4": "見識到導師如何親自承擔拒絕後果，明白不可再隨口代答。",
-        "R3:staff_a:11-3": "因過意不去而更想在其他合法小事上主動出力彌補。",
         "R4:teacher:3-4": "在既成尷尬下靈活找出有限折衷的支援時段。",
-        "R4:teacher:6-3": "兼顧職場情面與有限協助，維持與新同事的良性互動。",
-        "R4:staff_a:3-4": "學到轉達工作時必須精確核對起訖時段與範圍。",
-        "R4:staff_a:8-4": "拿到明確條件後主動且仔細地向教務處與導師雙向回報確認。"
+        "R4:teacher:6-3": "兼顧職場情面與有限協助，維持與新同事的良性互動。"
       }
     },
     "stage3": {
@@ -184,7 +173,132 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6943a552a820701c2a5faae7bb1b4ec51ec01589878306b22ad4d7c115debb20",
+    "draftSha256": "33beb83b0c5e5e34513accf460b5d50ca1d37a0b1960f4d0ab5fca5f07aa37ff",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1514",
+    "sourcePath": "content/events-v1/G/G1513-G1536/G1514.md",
+    "beforeSHA256": "6943a552a820701c2a5faae7bb1b4ec51ec01589878306b22ad4d7c115debb20",
+    "afterSHA256": "33beb83b0c5e5e34513accf460b5d50ca1d37a0b1960f4d0ab5fca5f07aa37ff",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 265,
+        "before": "teacher:6-3:-1; staff_a:3-4:+1; staff_a:6-3:-2; staff_a:8-4:-1; staff_a:11-3:-1",
+        "after": "teacher:6-3:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "6-3",
+            "delta": -2
+          },
+          {
+            "slot": "staff_a",
+            "code": "8-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 272,
+        "before": "teacher:3-4:+1; staff_a:3-4:+1; staff_a:6-3:-1; staff_a:11-3:-1",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "6-3",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 279,
+        "before": "teacher:6-3:-1; teacher:8-4:+1; staff_a:3-4:+1; staff_a:11-3:+1",
+        "after": "teacher:6-3:-1; teacher:8-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 286,
+        "before": "teacher:3-4:+1; teacher:6-3:+1; staff_a:3-4:+1; staff_a:8-4:+1",
+        "after": "teacher:3-4:+1; teacher:6-3:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "8-4",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "c9b3f3dfab413467abef65590de162a108f47ce83baf9301176299c0b662727d",
+    "previousDraftSHA256": "6943a552a820701c2a5faae7bb1b4ec51ec01589878306b22ad4d7c115debb20",
+    "removedReasonKeys": [
+      "R1:staff_a:3-4",
+      "R1:staff_a:6-3",
+      "R1:staff_a:8-4",
+      "R1:staff_a:11-3",
+      "R2:staff_a:3-4",
+      "R2:staff_a:6-3",
+      "R2:staff_a:11-3",
+      "R3:staff_a:3-4",
+      "R3:staff_a:11-3",
+      "R4:staff_a:3-4",
+      "R4:staff_a:8-4"
+    ]
+  },
+  "directStateBalanceMigration": {
+    "version": 1,
+    "scope": "G1752-balanced-direct-states-only",
+    "storyId": "G1514",
+    "sourcePath": "content/events-v1/G/G1513-G1536/G1514.md",
+    "baselineCommit": "2a2b65775dbc4f9c54842ba25d71d970925610ca",
+    "studySHA256": "9ad7a1efe456f310de15d37ab1c5e8da190ee30870f3c0445074479f2b988760",
+    "originallyApprovedSHA256": "6943a552a820701c2a5faae7bb1b4ec51ec01589878306b22ad4d7c115debb20",
+    "beforeSHA256": "33beb83b0c5e5e34513accf460b5d50ca1d37a0b1960f4d0ab5fca5f07aa37ff",
+    "afterSHA256": "02c3ef0827012803584099addf7372dd7934781d09ca7caddb48d708b259f12c",
+    "previousEvidenceSHA256": "e3689cc2e275b51d0b0690d0b1ef6254ffa86f1de7f6033db295a89b6805df7b",
+    "previousEvidenceRecordSHA256": "0c62274ea5583c897cc5a92fbc48c62d0cfa2fbe9006f1b5778dedb21067bc68",
+    "qualificationSourceSHA256": "6943a552a820701c2a5faae7bb1b4ec51ec01589878306b22ad4d7c115debb20",
+    "qualificationEvidenceSHA256": "c9b3f3dfab413467abef65590de162a108f47ce83baf9301176299c0b662727d"
   }
 }

@@ -150,23 +150,12 @@
       "nonZeroDeltaReasons": {
         "R1:teacher:8-4": "主動透過行政窗口核實並向同事傳達正確校產維護規範。",
         "R1:teacher:9-4": "兼顧走廊濕滑安全與磨石子地磚校產維護邊界。",
-        "R1:teacher_a:8-4": "得知禁貼規範後主動在教師群組補發更正訊息以免他班誤買。",
-        "R1:teacher_a:9-4": "修正對工業強膠會毀損校產地磚的安全與維護認知。",
-        "R1:teacher_a:10-3": "雖感失落仍順應總務與導師意見收起材料不強貼。",
         "R2:teacher:8-4": "明確向同事說明強膠除膠風險並提出合規替代資訊。",
         "R2:teacher:9-4": "同時守住校產安全與先借舊地墊處理濕滑防跌。",
-        "R2:teacher_a:9-4": "理解除膠風險後調整校園防滑做法，配合申請公發止滑墊。",
-        "R2:teacher_a:10-3": "願意放下自費材料，配合導師一起填寫公發止滑墊申請單。",
         "R3:teacher:8-4": "以醒目的立式警示牌向師生傳達轉角濕滑警訊。",
         "R3:teacher:9-4": "拒絕毀損地磚並立即以合法移動警示牌防範滑倒。",
-        "R3:teacher_a:8-4": "材料未被採用且遭冷處理後，停止在群組繼續推銷。",
-        "R3:teacher_a:9-4": "雖落寞仍認同立式警示牌的安全警示功能。",
-        "R3:teacher_a:10-3": "尊重導師決定，沒有堅持要貼而將捲筒拿回辦公室。",
         "R4:teacher:8-4": "用幽默話語即時點出毀損地磚的嚴重後果。",
-        "R4:teacher:9-4": "及時按住手攔下撕膠動作，保住走廊磨石子地磚。",
-        "R4:teacher_a:8-4": "在辦公室被起鬨後感到不好意思，收斂群組推銷衝動。",
-        "R4:teacher_a:9-4": "轉而主動借吸水拖把擦乾轉角積水，以合規方式顧及安全。",
-        "R4:teacher_a:10-3": "爽快接受幽默提醒並主動補位擦乾走廊。"
+        "R4:teacher:9-4": "及時按住手攔下撕膠動作，保住走廊磨石子地磚。"
       }
     },
     "stage3": {
@@ -187,7 +176,132 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9003f982d7887beac289d3717b22b7d941f1ec685c63a893b62c79246d6d62f0",
+    "draftSha256": "dff6159349e9c40b9c2e974dc8faa06e021f6141cd0f72d0bfc47c8e62f26f13",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1593",
+    "sourcePath": "content/events-v1/G/G1585-G1608/G1593.md",
+    "beforeSHA256": "9003f982d7887beac289d3717b22b7d941f1ec685c63a893b62c79246d6d62f0",
+    "afterSHA256": "dff6159349e9c40b9c2e974dc8faa06e021f6141cd0f72d0bfc47c8e62f26f13",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 287,
+        "before": "teacher:8-4:+1; teacher:9-4:+1; teacher_a:8-4:+1; teacher_a:9-4:+1; teacher_a:10-3:+1",
+        "after": "teacher:8-4:+1; teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 294,
+        "before": "teacher:8-4:+1; teacher:9-4:+1; teacher_a:9-4:+1; teacher_a:10-3:+2",
+        "after": "teacher:8-4:+1; teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 301,
+        "before": "teacher:8-4:+1; teacher:9-4:+1; teacher_a:8-4:-1; teacher_a:9-4:+1; teacher_a:10-3:+1",
+        "after": "teacher:8-4:+1; teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 308,
+        "before": "teacher:8-4:+1; teacher:9-4:+1; teacher_a:8-4:-1; teacher_a:9-4:+1; teacher_a:10-3:+2",
+        "after": "teacher:8-4:+1; teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 2
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "f3276b72c0afd66bd6638fa5397aedfcf91ca484942d7442974c232856e1b793",
+    "previousDraftSHA256": "9003f982d7887beac289d3717b22b7d941f1ec685c63a893b62c79246d6d62f0",
+    "removedReasonKeys": [
+      "R1:teacher_a:8-4",
+      "R1:teacher_a:9-4",
+      "R1:teacher_a:10-3",
+      "R2:teacher_a:9-4",
+      "R2:teacher_a:10-3",
+      "R3:teacher_a:8-4",
+      "R3:teacher_a:9-4",
+      "R3:teacher_a:10-3",
+      "R4:teacher_a:8-4",
+      "R4:teacher_a:9-4",
+      "R4:teacher_a:10-3"
+    ]
+  },
+  "directStateBalanceMigration": {
+    "version": 1,
+    "scope": "G1752-balanced-direct-states-only",
+    "storyId": "G1593",
+    "sourcePath": "content/events-v1/G/G1585-G1608/G1593.md",
+    "baselineCommit": "2a2b65775dbc4f9c54842ba25d71d970925610ca",
+    "studySHA256": "9ad7a1efe456f310de15d37ab1c5e8da190ee30870f3c0445074479f2b988760",
+    "originallyApprovedSHA256": "9003f982d7887beac289d3717b22b7d941f1ec685c63a893b62c79246d6d62f0",
+    "beforeSHA256": "dff6159349e9c40b9c2e974dc8faa06e021f6141cd0f72d0bfc47c8e62f26f13",
+    "afterSHA256": "e0e56f95ba7e2e63c04a530aaf1bfda261194d7ddc66ae46b966ee64ff99378b",
+    "previousEvidenceSHA256": "5547aa38326c0aecf901a66bbf34a10d4de4fd3a7284b1c34d09e2536b27c3cd",
+    "previousEvidenceRecordSHA256": "81bd0efc3a3671892e8432eef971b400f202a37dcdf08b92bf1198c149806845",
+    "qualificationSourceSHA256": "9003f982d7887beac289d3717b22b7d941f1ec685c63a893b62c79246d6d62f0",
+    "qualificationEvidenceSHA256": "f3276b72c0afd66bd6638fa5397aedfcf91ca484942d7442974c232856e1b793"
   }
 }

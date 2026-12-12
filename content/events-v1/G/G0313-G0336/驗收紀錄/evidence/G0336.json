@@ -220,17 +220,9 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:8-1": "同事原過度推崇教法能通用，本R聽見跨科尚未驗過後降低對通用性的肯定，微減1；不是教師拒絕幫忙就否定全部專業。",
-        "R1:teacher_a:12-3": "同事原要導師替他選跨科試用人選，本R收回要求導師指定或背書的企圖，改留科內核對/本人自願交流，對導師本次決策的介入微減；不是記他科教師的決策或已核准全校安排。",
         "R1:teacher:3-4": "導師從這次同事把一例視為通用方法的誤讀，調整自己的示範，補記原科目與未試範圍，學會在分享時先交代限制，對新合作情境的適應微增；未宣稱已作跨科試驗。",
-        "R2:teacher_a:8-1": "同事看見導師以具體試題核實方法而非空泛背書，專業肯定提升",
-        "R2:teacher_a:12-3": "同事原要導師替他選跨科試用人選，本R收回要求導師指定或背書的企圖，改留科內核對/本人自願交流，對導師本次決策的介入微減；不是記他科教師的決策或已核准全校安排。",
         "R2:teacher:3-4": "導師從不同題型的差異調整教法適用判斷，學習適應能力微增",
-        "R3:teacher_a:8-1": "同事看到導師允許自主帶題並協助判別適用條件，專業肯定增加",
-        "R3:teacher_a:12-3": "同事原要導師替他選跨科試用人選，本R收回要求導師指定或背書的企圖，改留科內核對/本人自願交流，對導師本次決策的介入微減；不是記他科教師的決策或已核准全校安排。",
         "R3:teacher:3-4": "導師由實際異科題目修正方法適用的認知，學習適應能力提高",
-        "R4:teacher_a:12-3": "同事原要導師替他選跨科試用人選，本R收回要求導師指定或背書的企圖，改留科內核對/本人自願交流，對導師本次決策的介入微減；不是記他科教師的決策或已核准全校安排。",
-        "R4:teacher_a:8-1": "同事理解導師守住學科界線仍提供合法分享條件，對其專業判斷肯定提高",
         "R4:teacher:3-4": "導師將本次邀請經驗轉成下次先核授權及目標的處理習慣，學習適應提高"
       },
       "semanticReviewed": true,
@@ -266,7 +258,114 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d33051cae7bcd798c2058be3ab9ecf466c495accaf2791d1a198dc946f60c06f",
+    "draftSha256": "1b41596d8da4eaad7c1e85f5bdf53aa1850a73553e00e525944c9d582f36753c",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0336",
+    "sourcePath": "content/events-v1/G/G0313-G0336/G0336.md",
+    "beforeSHA256": "d33051cae7bcd798c2058be3ab9ecf466c495accaf2791d1a198dc946f60c06f",
+    "afterSHA256": "1b41596d8da4eaad7c1e85f5bdf53aa1850a73553e00e525944c9d582f36753c",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 262,
+        "before": "teacher_a:8-1:-1;teacher_a:12-3:-1;teacher:3-4:+1",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-1",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 269,
+        "before": "teacher_a:8-1:+1;teacher_a:12-3:-1;teacher:3-4:+1",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 276,
+        "before": "teacher_a:8-1:+1;teacher_a:12-3:-1;teacher:3-4:+1",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 283,
+        "before": "teacher_a:12-3:-1;teacher_a:8-1:+1;teacher:3-4:+1",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "12-3",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-1",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "806f071efe329c3676e74225fdbeb6da1bd7732899dfb0d9f950fb869b536786",
+    "previousDraftSHA256": "d33051cae7bcd798c2058be3ab9ecf466c495accaf2791d1a198dc946f60c06f",
+    "removedReasonKeys": [
+      "R1:teacher_a:8-1",
+      "R1:teacher_a:12-3",
+      "R2:teacher_a:8-1",
+      "R2:teacher_a:12-3",
+      "R3:teacher_a:8-1",
+      "R3:teacher_a:12-3",
+      "R4:teacher_a:12-3",
+      "R4:teacher_a:8-1"
+    ]
+  },
+  "directStateBalanceMigration": {
+    "version": 1,
+    "scope": "G1752-balanced-direct-states-only",
+    "storyId": "G0336",
+    "sourcePath": "content/events-v1/G/G0313-G0336/G0336.md",
+    "baselineCommit": "2a2b65775dbc4f9c54842ba25d71d970925610ca",
+    "studySHA256": "9ad7a1efe456f310de15d37ab1c5e8da190ee30870f3c0445074479f2b988760",
+    "originallyApprovedSHA256": "d33051cae7bcd798c2058be3ab9ecf466c495accaf2791d1a198dc946f60c06f",
+    "beforeSHA256": "1b41596d8da4eaad7c1e85f5bdf53aa1850a73553e00e525944c9d582f36753c",
+    "afterSHA256": "95813e2dd8af73b76c99ff042d8b2553d55ba8c7e4d12b71662c849090f6b144",
+    "previousEvidenceSHA256": "017ebd0132c0501b9349bd0e5923a9393f29414207a553660a1d7173a2da67e4",
+    "previousEvidenceRecordSHA256": "4cf00f65d1027062d0a768cdd9e37bf558afa495f4258d3fd10c32c713e6557a",
+    "qualificationSourceSHA256": "d33051cae7bcd798c2058be3ab9ecf466c495accaf2791d1a198dc946f60c06f",
+    "qualificationEvidenceSHA256": "806f071efe329c3676e74225fdbeb6da1bd7732899dfb0d9f950fb869b536786"
   }
 }

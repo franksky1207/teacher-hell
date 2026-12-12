@@ -1,3 +1,4 @@
+import {EIGHT_CAMPUS_POLICY} from '../academics/campus-competition.js';
 import {ORDINARY_FINAL_POLICY,ordinaryFinalStudents,ordinaryChoiceRows,ordinaryBlockedChoices,ordinaryFinalAllocation} from '../academics/ordinary-campus-entry.js';
 import {CAMPUS_PREFERENCE_POLICY,CAMPUS_TIER_FIT_POLICY} from '../academics/campus-preferences.js';
 import {CAMPUS_ADMISSION_POLICY,campusSeats,distributionTemplateFor,namedCampusProgramme} from '../academics/campus-admissions.js';
@@ -50,12 +51,13 @@ export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=
  need(nonempty(snapshot?.careerId)&&nonempty(snapshot.completionId)&&validSeed(snapshot.seed)&&typeof authority==='function','verified frozen academic inputs required');
  const candidates=keyedRows(snapshot.candidates,'personId'),unresolved=copy(finalRound?.unresolved??[]);
  const campus=finalRound?.campusPolicy===CAMPUS_ADMISSION_POLICY,namedApplicants=copy(finalRound?.applicants??[]);
+ const campusCompetitionPolicy=campus&&finalRound.campusCompetitionPolicy===EIGHT_CAMPUS_POLICY?EIGHT_CAMPUS_POLICY:null;
  const ordinary=campus&&finalRound.ordinaryFinalPolicy===ORDINARY_FINAL_POLICY;
  const programmeIds=campus?Object.keys(campusSeats('distribution')):distributionIds;
  const ids=new Set(programmeIds);
  const isDistribution=id=>ids.has(id)&&distributionTemplateFor(id)?.route==='general-distribution';
  const namedOrLegacyFinal=(state,ref)=>campus?
-  namedFinalProjection(snapshot.seed,[...candidates.values()],unresolved,namedApplicants,state,ref):
+  namedFinalProjection(snapshot.seed,[...candidates.values()],unresolved,namedApplicants,state,ref,campusCompetitionPolicy):
   finalScoreProjection([...candidates.values()],unresolved,state,ref);
  const used=new Set();
  for(const p of candidates.values()){
@@ -143,7 +145,7 @@ export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=
  function scoredSubmission(state,row){
   const p=candidates.get(row.personId);
   return {...row,eligible:true,registered:true,confirmed:false,graduationFlow:p.graduationFlow,gsat:p.gsat,
-   ast:state.publication[row.personId],listening:p.listening};
+   ast:state.publication[row.personId],listening:p.listening,...(campusCompetitionPolicy?{campusCompetitionPolicy}:{})};
  }
  function releaseResults(state,node,proof){
   need(state.preferences&&state.publication,'verified preferences and published AST marks required');
@@ -296,7 +298,7 @@ export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=
   const submissions=participants.map(p=>{
    const row=rows.get(p.personId);
    need(row?.submittedBy===p.personId&&row.date===node.date,'ordinary application must come from the student on the recorded date');
-   const eligible=ordinaryChoiceRows(p,finalRound.campusPreferenceSeed,ordinaryBlockedChoices(state,p.personId),finalRound.campusTierFitPolicy).slice(0,12).map(c=>c.programmeId);
+   const eligible=ordinaryChoiceRows(p,finalRound.campusPreferenceSeed,ordinaryBlockedChoices(state,p.personId),finalRound.campusTierFitPolicy,campusCompetitionPolicy).slice(0,12).map(c=>c.programmeId);
    need(same(row.choices,eligible),'ordinary choices must use held courses and verified scores without protected programmes');
    uniqueReceipt(state.evidenceIds,row.id);
    return {personId:p.personId,evidenceId:row.id,choices:row.choices};
@@ -307,7 +309,7 @@ export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=
  function releaseOrdinaryOffers(state,node,proof){
   const round=state.ordinary;
   need(round?.submissions&&proof.preferenceRef===round.preferenceRef,'ordinary offers must bind to the submitted preferences');
-  const plan=ordinaryFinalAllocation(round.submissions,namedApplicants,state,finalRound.campusPreferenceSeed,finalRound.campusTierFitPolicy);
+  const plan=ordinaryFinalAllocation(round.submissions,namedApplicants,state,finalRound.campusPreferenceSeed,finalRound.campusTierFitPolicy,campusCompetitionPolicy);
   need(same(proof.rows,plan.rows)&&same(proof.capacities,plan.capacities),'ordinary allocation must replay the named programme capacity and merit');
   uniqueReceipt(state.evidenceIds,proof.capacityRef);
   round.offers=plan.rows;round.offerRef=proof.id;round.capacityRef=proof.capacityRef;
@@ -361,7 +363,7 @@ export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=
    return {id:'distribution-confirmation',kind:'confirmation',date:row.date};
  }
  return {
-  id:campus?POST_GRADUATION_CALENDAR+':'+CAMPUS_ADMISSION_POLICY+(finalRound.campusPreferenceSeed?':'+CAMPUS_PREFERENCE_POLICY:'')+(ordinary?':'+ORDINARY_FINAL_POLICY:'')+(finalRound.campusTierFitPolicy===CAMPUS_TIER_FIT_POLICY?':'+CAMPUS_TIER_FIT_POLICY:''):POST_GRADUATION_CALENDAR,
+  id:campus?POST_GRADUATION_CALENDAR+':'+CAMPUS_ADMISSION_POLICY+(finalRound.campusPreferenceSeed?':'+CAMPUS_PREFERENCE_POLICY:'')+(ordinary?':'+ORDINARY_FINAL_POLICY:'')+(campusCompetitionPolicy?':'+EIGHT_CAMPUS_POLICY:(finalRound.campusTierFitPolicy===CAMPUS_TIER_FIT_POLICY?':'+CAMPUS_TIER_FIT_POLICY:'')):POST_GRADUATION_CALENDAR,
   initial(anchor){
    need(anchor.careerId===snapshot.careerId&&anchor.completionId===snapshot.completionId,'frozen academic roster belongs to another career');
    return {index:0,evidenceIds:[...used],sealed:[],publication:null,preferences:null,outcomes:null,allocationRef:null,confirmation:null};
@@ -371,6 +373,7 @@ export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=
    need(data&&Object.keys(data).length===1&&nonempty(data.evidenceId)&&same(node,next(state)),'only the next official evidence reference may be submitted');
    const proof=currentEvidence(node,data.evidenceId,state);
    uniqueReceipt(state.evidenceIds,proof.id);
+   if(campusCompetitionPolicy)state.campusCompetitionPolicy=campusCompetitionPolicy;
    const handlers={exam:doExam,publication:publishExam,preference:closePreferences,allocation:releaseResults,confirmation:confirmResults,backup:applyVacancy};
    const specific={
     'ordinary-final-preferences':submitOrdinaryPreferences,'ordinary-final-release':releaseOrdinaryOffers,'ordinary-final-confirmation':confirmOrdinaryOffers,
@@ -413,6 +416,7 @@ export function verifiedSummerSeasonComplete(state,candidates,unresolved){
 /** Only announced school records, never sealed marks or private inputs. */
 export const publicSummerAdmissionView=state=>copy({
  publication:state.publication??null,outcomes:state.outcomes??null,confirmation:state.confirmation??null,
+ ...(state.campusCompetitionPolicy?{campusCompetitionPolicy:state.campusCompetitionPolicy}:{}),
  ...(state.oneSeat?{oneSeat:{personId:state.oneSeat.seat.personId,programmeId:state.oneSeat.seat.programmeId,
   programmeBinding:state.oneSeat.seat.programmeBinding,publishedAt:state.oneSeat.publishedAt,confirmation:state.oneSeat.confirmation??null}}:{}),
  ...(state.ordinary?{ordinary:{submissions:state.ordinary.submissions,offers:state.ordinary.offers??null,confirmation:state.ordinary.confirmation??null}}:{}),

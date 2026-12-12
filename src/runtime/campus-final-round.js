@@ -1,16 +1,18 @@
+import {EIGHT_CAMPUS_POLICY,campusCompetition} from '../academics/campus-competition.js';
 /** Individual results remain anchored to declared intent and real evidence.
  * A final reserve is an independent, finite programme ledger, never a
  * reassignment of a previously confirmed enrolment. */
-import {campusSeats,namedCampusProgramme,CAMPUS_ADMISSION_POLICY} from '../academics/campus-admissions.js';
+import {campusSeats,namedCampusProgramme,CAMPUS_ADMISSION_POLICY,competitionProgramme} from '../academics/campus-admissions.js';
 import {distributionCandidateScore} from '../academics/distribution-score.js';
 import {selectAugustDistribution} from '../academics/distribution-allocation.js';
 import {selectSubjectApplicationAllocations,subjectAdmissionGrades,subjectAdmissionRules,secondStageSubjectMerit} from '../academics/subject-admission-rules.js';
 
-export function namedFinalProjection(seed,candidates,unresolved,applicants,state,inventoryRef){
+export function namedFinalProjection(seed,candidates,unresolved,applicants,state,inventoryRef,campusCompetitionPolicy){
  const earlier=[...state.confirmation,...state.vacancy.confirmation];
  const closed=new Set(earlier.filter(r=>r.status==='confirmed').map(r=>r.personId));
  const declined=id=>new Set(earlier.filter(r=>r.personId===id&&r.status==='declined').map(r=>r.programmeId));
  const table=campusSeats('final');
+ if(campusCompetitionPolicy===EIGHT_CAMPUS_POLICY)for(const id of Object.keys(table))if(campusCompetition(id).index>4)delete table[id];
  if(new Set([...candidates,...unresolved].map(p=>p.personId)).size!==candidates.length+unresolved.length||candidates.length+unresolved.length>44)
   throw new RangeError('named final allocation must use one bounded homeroom roster');
  // Reserve is bounded by the cohort, not the number of catalogue entries:
@@ -22,11 +24,11 @@ export function namedFinalProjection(seed,candidates,unresolved,applicants,state
   const preferences=(submitted?.preferences??[]).filter(id=>{
    const c=namedCampusProgramme(id);
    return table[id]>0&&c.kind==='university'&&[p.group,p.secondaryGroup].includes(c.group)&&!refused.has(id)&&
-    distributionCandidateScore(id,{gsat,ast,listening:p.listening});
+    distributionCandidateScore(id,{gsat,ast,listening:p.listening,campusCompetitionPolicy});
   });
   for(const id of preferences)byModel[id]=table[id];
   return {personId:p.personId,registered:true,eligible:true,confirmed:false,graduationFlow:'education',
-   preferenceReceiptId:submitted?.preferenceReceiptId??p.registration.receiptId,preferences,gsat,ast,listening:p.listening};
+   preferenceReceiptId:submitted?.preferenceReceiptId??p.registration.receiptId,preferences,gsat,ast,listening:p.listening,...(campusCompetitionPolicy?{campusCompetitionPolicy}:{})};
  });
  const ast=selectAugustDistribution({seed,availableSeats:byModel,submissions:inputs,channel:'final'});
  for(const a of ast){
@@ -37,7 +39,7 @@ export function namedFinalProjection(seed,candidates,unresolved,applicants,state
  const programmeIds=new Set();
  const applicationInputs=applicants.filter(p=>!closed.has(p.personId)&&!matched.has(p.personId)).map(p=>{
   const refused=declined(p.personId),offers=p.offers.filter(o=>{
-   const c=namedCampusProgramme(o.programmeId);
+   const c=competitionProgramme(namedCampusProgramme(o.programmeId),campusCompetitionPolicy);
    const a=p.applications.find(x=>x.programmeId===o.programmeId);
    if(!c||!a||!table[c.id]||refused.has(c.id)||!p.preferences.includes(c.id)||
     c.kind==='technical'&&!(p.intent==='technical'||p.technicalBackup)||
@@ -51,7 +53,7 @@ export function namedFinalProjection(seed,candidates,unresolved,applicants,state
  });
  const hold=new Map();
  for(const row of ast)hold.set(row.programmeId,(hold.get(row.programmeId)??0)+1);
- const programmes=[...programmeIds].sort().map(id=>({...namedCampusProgramme(id),capacity:table[id]}));
+ const programmes=[...programmeIds].sort().map(id=>({...competitionProgramme(namedCampusProgramme(id),campusCompetitionPolicy),capacity:table[id]}));
  for(const a of selectSubjectApplicationAllocations(programmes,applicationInputs,Object.fromEntries(hold))){
   const p=applicationInputs.find(x=>x.personId===a.personId),o=p.offers.find(x=>x.id===a.offerId),c=namedCampusProgramme(a.programmeId);
   matched.set(a.personId,{personId:a.personId,status:'suggested',programmeId:c.id,programmeBinding:c.binding,

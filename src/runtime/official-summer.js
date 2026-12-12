@@ -15,7 +15,7 @@ import {summerAdmissionsPolicy,recordedVacancySeats,vacancyParticipants,verified
 const ids=Object.keys(DISTRIBUTION_PROGRAMMES).filter(id=>DISTRIBUTION_PROGRAMMES[id].route==='general-distribution');
 const hash=s=>[...s].reduce((n,c)=>Math.imul(n^c.charCodeAt(0),16777619)>>>0,2166136261);
 
-export function officialSummerAuthority(anchor,candidates,seats,{unresolved=[],campusPolicy,finalApplicants=[],seed=0,campusPreferenceSeed=null,ordinaryFinalPolicy,campusTierFitPolicy}={}){
+export function officialSummerAuthority(anchor,candidates,seats,{unresolved=[],campusPolicy,finalApplicants=[],seed=0,campusPreferenceSeed=null,ordinaryFinalPolicy,campusTierFitPolicy,campusCompetitionPolicy}={}){
  const named=campusPolicy===CAMPUS_ADMISSION_POLICY;
  const reference=(node,...parts)=>createId('history',[anchor.careerId,anchor.completionId,'summer-institution-v1',node,...parts]);
  return (nodeId,state)=>{
@@ -31,7 +31,7 @@ export function officialSummerAuthority(anchor,candidates,seats,{unresolved=[],c
     .map(subject=>({id:reference(nodeId,p.personId,subject),personId:p.personId,subject,registrationReceiptId:p.registration.receiptId,status:'present'})))};
   }
   if(nodeId==='distribution-preferences-close')return {...common,rows:candidates.map(p=>{
-   const choices=chooseAugustPreferences(p,state.publication[p.personId],named,campusPreferenceSeed,campusTierFitPolicy);
+   const choices=chooseAugustPreferences(p,state.publication[p.personId],named,campusPreferenceSeed,campusTierFitPolicy,campusCompetitionPolicy);
    return {id:reference(nodeId,p.personId),personId:p.personId,submittedBy:p.personId,registrationReceiptId:p.registration.receiptId,
     date,status:choices.length?'submitted':'no-eligible-programme',choices};
   })};
@@ -43,7 +43,7 @@ export function officialSummerAuthority(anchor,candidates,seats,{unresolved=[],c
    return {...common,availableSeats,distributionRef:state.allocationRef,confirmationRef:state.confirmationRef,
     rows:candidates.filter(p=>participants.has(p.personId)).map(p=>{
      const previous=state.confirmation.find(row=>row.personId===p.personId&&row.status==='declined');
-     const choices=chooseAugustPreferences(p,state.publication[p.personId],named,campusPreferenceSeed,campusTierFitPolicy).filter(id=>availableSeats[id]>0&&id!==previous?.programmeId);
+     const choices=chooseAugustPreferences(p,state.publication[p.personId],named,campusPreferenceSeed,campusTierFitPolicy,campusCompetitionPolicy).filter(id=>availableSeats[id]>0&&id!==previous?.programmeId);
      return {id:reference(nodeId,p.personId),personId:p.personId,submittedBy:p.personId,registrationReceiptId:p.registration.receiptId,
       date,status:choices.length?'submitted':'no-eligible-vacancy',choices};
     })};
@@ -57,7 +57,7 @@ export function officialSummerAuthority(anchor,candidates,seats,{unresolved=[],c
    if(!state.vacancy?.confirmationRef)return undefined;
    const vacancyRef=state.vacancy.confirmationRef;
    const inventoryRef=reference(nodeId,named?CAMPUS_ADMISSION_POLICY:'independent-inventory-1-3',vacancyRef);
-   return {...common,vacancyRef,...(named?namedFinalProjection(seed,candidates,unresolved,finalApplicants,state,inventoryRef):finalScoreProjection(candidates,unresolved,state,inventoryRef))};
+   return {...common,vacancyRef,...(named?namedFinalProjection(seed,candidates,unresolved,finalApplicants,state,inventoryRef,campusCompetitionPolicy):finalScoreProjection(candidates,unresolved,state,inventoryRef))};
   }
   if(nodeId==='final-score-confirmation'){
    if(!state.finalScore?.outcomes)return undefined;
@@ -83,12 +83,12 @@ export function officialSummerAuthority(anchor,candidates,seats,{unresolved=[],c
   if(nodeId==='ordinary-final-preferences'&&ordinaryFinalPolicy===ORDINARY_FINAL_POLICY&&state.finalScore?.confirmationRef){
    const rows=ordinaryFinalStudents(finalApplicants,state).map(p=>({
     personId:p.personId,id:reference(nodeId,p.personId),submittedBy:p.personId,date,
-    choices:ordinaryChoiceRows(p,campusPreferenceSeed,ordinaryBlockedChoices(state,p.personId),campusTierFitPolicy).slice(0,12).map(c=>c.programmeId)
+    choices:ordinaryChoiceRows(p,campusPreferenceSeed,ordinaryBlockedChoices(state,p.personId),campusTierFitPolicy,campusCompetitionPolicy).slice(0,12).map(c=>c.programmeId)
    }));
    return {...common,priorRef:state.finalScore.confirmationRef,rows};
   }
   if(nodeId==='ordinary-final-release'&&ordinaryFinalPolicy===ORDINARY_FINAL_POLICY&&state.ordinary?.submissions){
-   const plan=ordinaryFinalAllocation(state.ordinary.submissions,finalApplicants,state,campusPreferenceSeed,campusTierFitPolicy);
+   const plan=ordinaryFinalAllocation(state.ordinary.submissions,finalApplicants,state,campusPreferenceSeed,campusTierFitPolicy,campusCompetitionPolicy);
    return {...common,preferenceRef:state.ordinary.preferenceRef,capacityRef:reference(nodeId,'ordinary-independent-roster-capacity'),...plan};
   }
   if(nodeId==='ordinary-final-confirmation'&&ordinaryFinalPolicy===ORDINARY_FINAL_POLICY&&state.ordinary?.offers){
@@ -110,8 +110,8 @@ export function officialSummerOfValidatedWorld(world,anchor){
   profiles.filter(p=>p.confirmed?.programmeId===id).length)]));
  const seed=hash(JSON.stringify([anchor.careerId,anchor.completionId]));
  const authority=officialSummerAuthority(anchor,intake.candidates,seats,{unresolved:intake.unresolved,campusPolicy:intake.campusPolicy,
-  finalApplicants:intake.finalApplicants,seed,campusPreferenceSeed:intake.campusPreferenceSeed,ordinaryFinalPolicy:intake.ordinaryFinalPolicy,campusTierFitPolicy:intake.campusTierFitPolicy});
- const policy=summerAdmissionsPolicy({frozenAcademic:{...anchor,seed,candidates:intake.candidates},authority,vacancyRound:true,finalRound:{unresolved:intake.unresolved,oneSeat:!intake.campusPolicy,campusPolicy:intake.campusPolicy,applicants:intake.finalApplicants,campusPreferenceSeed:intake.campusPreferenceSeed,ordinaryFinalPolicy:intake.ordinaryFinalPolicy,campusTierFitPolicy:intake.campusTierFitPolicy},
+  finalApplicants:intake.finalApplicants,seed,campusPreferenceSeed:intake.campusPreferenceSeed,ordinaryFinalPolicy:intake.ordinaryFinalPolicy,campusTierFitPolicy:intake.campusTierFitPolicy,campusCompetitionPolicy:intake.campusCompetitionPolicy});
+ const policy=summerAdmissionsPolicy({frozenAcademic:{...anchor,seed,candidates:intake.candidates},authority,vacancyRound:true,finalRound:{unresolved:intake.unresolved,oneSeat:!intake.campusPolicy,campusPolicy:intake.campusPolicy,applicants:intake.finalApplicants,campusPreferenceSeed:intake.campusPreferenceSeed,ordinaryFinalPolicy:intake.ordinaryFinalPolicy,campusTierFitPolicy:intake.campusTierFitPolicy,campusCompetitionPolicy:intake.campusCompetitionPolicy},
   seasonComplete:s=>verifiedSummerSeasonComplete(s,intake.candidates,intake.unresolved)});
  return {policy,authority,...intake};
 }

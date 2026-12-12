@@ -1,3 +1,4 @@
+import {EIGHT_CAMPUS_POLICY,campusCompetition,eightCompetitionRules} from './campus-competition.js';
 /** Approved 21-E course weights and qualification thresholds. No offer or
  * preference is synthesized here; the admission adapter owns evidence and seats. */
 import {distributionTemplateFor,programmeById} from './campus-admissions.js';
@@ -24,7 +25,7 @@ export function distributionPrequalification(programmeId,{gsat,listening}={}){
  }))return null;
  return p;
 }
-export function distributionCandidateScore(programmeId,{gsat,ast,listening}={}){
+export function distributionCandidateScore(programmeId,{gsat,ast,listening,campusCompetitionPolicy}={}){
  const p=distributionPrequalification(programmeId,{gsat,listening});
  if(!p||!ast?.published||!ast.subjects)return null;
  const parts=gsat.subjects,vector=[];
@@ -36,5 +37,8 @@ export function distributionCandidateScore(programmeId,{gsat,ast,listening}={}){
  }
  const unweighted=vector.reduce((n,x)=>n+x.grade,0);
  if(unweighted<=p.minimumRegistration.minimum)return null;
- return {programmeId,unweighted,score:vector.reduce((n,x)=>n+x.weight*x.grade,0),vector};
+ const score=vector.reduce((n,x)=>n+x.weight*x.grade,0);
+ const campus=campusCompetitionPolicy===EIGHT_CAMPUS_POLICY?campusCompetition(programmeId):null;
+ if(campus&&score*100<vector.reduce((n,x)=>n+x.weight*60,0)*eightCompetitionRules(campus.level).distributionFloor)return null;
+ return {programmeId,unweighted,score,vector};
 }

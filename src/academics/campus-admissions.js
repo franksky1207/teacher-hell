@@ -1,3 +1,4 @@
+import {EIGHT_CAMPUS_POLICY,campusCompetition} from './campus-competition.js';
 /** A school and department identify an actual offering. These are game pools,
  * not an estimate or impersonation of Taiwan's national admissions market. */
 import {PROGRAMMES} from './programme-templates.js';
@@ -37,3 +38,12 @@ export function campusNominationProgrammes(){return campus.filter(p=>p.capacityB
 export function campusOffersForIntent(intent,primary,secondary){
  return campus.filter(p=>intent==='technical'?p.kind==='technical':p.kind==='university'&&[primary,secondary].includes(p.group));
 }
+
+// Only the new entrance marker opts into the eight-level overlay. Immutable
+// template/seat metadata above remains the historical replay contract.
+export function competitionProgramme(programme,policy){
+ if(!programme?.binding||policy!==EIGHT_CAMPUS_POLICY)return programme;
+ const c=campusCompetition(programme.id);
+ return {...programme,competitionLevel:c.level,competitionIndex:c.index,schoolCompetitionLevel:c.school.level};
+}
+export function programmeInCompetition(id,policy){return competitionProgramme(programmeById(id),policy);}

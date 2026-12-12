@@ -1,3 +1,4 @@
+import {EIGHT_CAMPUS_POLICY,competitionLabel} from '../src/runtime/academics.js';
 /** Playback presents an already validated archive; navigation is UI state only. */
 import {BACKGROUND_ENTRIES} from './background-scenes.js';
 import {renderPhase20RatingCard} from './phase20-career-view.js';
@@ -69,7 +70,7 @@ export function endingDestinationRows(sequence,completion,summer){
   if(!qualified.has(id))return {...row,status:'outside-class'};
   if(prior?.flow==='employment'||result?.status==='employment')return {...row,status:'employment'};
   if(prior?.flow==='education'&&prior.placement?.source==='confirmed-offer'&&prior.placement?.programmeId)
-   return {...row,status:'confirmed',programmeId:prior.placement.programmeId,programmeBinding:prior.placement.programmeBinding,route:prior.placement.route};
+   return {...row,status:'confirmed',programmeId:prior.placement.programmeId,programmeBinding:prior.placement.programmeBinding,...(summer?.campusCompetitionPolicy===EIGHT_CAMPUS_POLICY?{programmeDisplayLabel:competitionLabel(prior.placement.programmeBinding)}:{}),route:prior.placement.route};
   if(result?.status==='confirmed')return {...row,...result,route:result.route??'distribution'};
   if(result?.status==='published'||result?.status==='not-enrolled')return {...row,...result};
   return row;
@@ -77,8 +78,8 @@ export function endingDestinationRows(sequence,completion,summer){
 }
 export function renderEndingDestinations(rows,programmeName,{summary=false}={}){
  const label=row=>{
-  if(row.status==='confirmed')return (routeLabels[row.route]??(row.route==='distribution'?'分發入學':'正式升學管道'))+'・'+programmeName(row.programmeId,row.programmeBinding,row.route)+'（已確認）';
-  if(row.status==='published')return programmeName(row.programmeId,row.programmeBinding,row.route)+'（已放榜，待確認）';
+  if(row.status==='confirmed')return (routeLabels[row.route]??(row.route==='distribution'?'分發入學':'正式升學管道'))+'・'+(row.programmeDisplayLabel??programmeName(row.programmeId,row.programmeBinding,row.route))+'（已確認）';
+  if(row.status==='published')return (row.programmeDisplayLabel??programmeName(row.programmeId,row.programmeBinding,row.route))+'（已放榜，待確認）';
   if(row.status==='employment')return '直接就業';
   if(row.status==='not-enrolled')return '就業流向（未取得合法升學結果，非自主就業）';
   if(row.status==='outside-class')return '未列於本班結屆紀錄';

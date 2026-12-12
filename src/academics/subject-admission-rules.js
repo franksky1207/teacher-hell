@@ -1,3 +1,4 @@
+import {eightCompetitionRules} from './campus-competition.js';
 /** 21-E FINAL-APPROVED-SPEC §3. Numeric rules only. The journal must separately
  * prove eligibility, examination publication, applications, consent and seats. */
 import {need} from './rules.js';
@@ -13,12 +14,21 @@ export function subjectAdmissionRules(programme){
  const suffix=Number((programme.templateId??programme.id).at(-1)),tier=tech?Math.floor(suffix/2):suffix;
  const subjects=tech?suffix%2?['國文','英文','數學B']:['英文','數學A','自然']:sets[programme.group];
  need(subjects&&[0,1,2].includes(tier)&&Number.isInteger(programme.capacity)&&programme.capacity>0,'invalid subject-admission programme');
- return {tier,subjects:[...subjects],
+ const original={tier,subjects:[...subjects],
   weights:tech?[.7,.3,0]:med?[.5,.2,.3]:programme.group>=4?[.3,.35,.35]:tier===2?[.5,.3,.2]:[.4,.3,.3],
   screenFloor:(tech?[2,4,6]:med?[8,10,11]:[3,5,8])[tier],
   meritFloor:(tech?[46,54,63]:med?[67,75,82]:[51,60,70])[tier],
   starsSecondFloor:(med?[9,11,12]:[3,4,7])[tier],
   capacity:programme.capacity,screenFactor:(med?[3,3,2]:[4,4,3])[tier],
+ };
+ if(!programme.competitionLevel)return original;
+ const r=eightCompetitionRules(programme.competitionLevel),protectedField=med||programme.group>=4;
+ return {...original,...r,
+  screenFloor:protectedField?Math.max(original.screenFloor,r.screenFloor):r.screenFloor,
+  starsSecondFloor:protectedField?Math.max(original.starsSecondFloor,r.starsSecondFloor):r.starsSecondFloor,
+  meritFloor:protectedField?Math.max(original.meritFloor,r.meritFloor):r.meritFloor,
+  screenFactor:med?Math.min(original.screenFactor,r.screenFactor):r.screenFactor,
+  primaryMeanBonus:protectedField?Math.max(tier===2?1:0,Number(programme.competitionIndex>=5)):Number(programme.competitionIndex>=5),
  };
 }
 export function subjectAdmissionGrades(programme,gsat,channel='application'){
@@ -28,7 +38,7 @@ export function subjectAdmissionGrades(programme,gsat,channel='application'){
  if(!grades.every(mark15))return null;
  const [primary,second]=grades,mean=average(grades);
  return {primary,mean,score100:mean*100/15,passed:primary>=rules.screenFloor&&
- (channel==='stars'?programme.kind!=='technical'&&second>=rules.starsSecondFloor:mean>=rules.screenFloor+(rules.tier===2?1:0))};
+ (channel==='stars'?programme.kind!=='technical'&&second>=rules.starsSecondFloor:mean>=rules.screenFloor+(rules.primaryMeanBonus??(rules.tier===2?1:0)))};
 }
 export function secondStageSubjectMerit(programme,gsat,{review,interview}){
  const rules=subjectAdmissionRules(programme),scores=subjectAdmissionGrades(programme,gsat,programme.kind==='technical'?'technical':'application');

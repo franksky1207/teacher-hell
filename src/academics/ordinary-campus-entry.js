@@ -1,3 +1,4 @@
+import {EIGHT_CAMPUS_POLICY,campusCompetition,eightTarget,eightFitDistance} from './campus-competition.js';
 /** Last ordinary entrance route. It does not modify any older route's
  * cutoff. Basic eligibility, the actual GSAT journal and a new student
  * submission are required; original template subjects decide merit. */
@@ -15,7 +16,7 @@ const fields={
 };
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
 const receiptOrder=n=>Number.isSafeInteger(n)&&n>0;
-const catalogue=campusProgrammes().filter(p=>p.tier<2&&p.capacityByRoute.final>0);
+const catalogue=campusProgrammes().filter(p=>p.capacityByRoute.final>0);
 const profileEligible=p=>p&&['university','technical'].includes(p.intent)&&credentials.has(p.credential)&&
  typeof p.credentialReceiptId==='string'&&p.credentialReceiptId&&
  receiptOrder(p.gsatEvidence?.registrationOrder)&&receiptOrder(p.gsatEvidence?.publicationOrder)&&
@@ -42,11 +43,13 @@ function direction(p,c){
  return Math.min(Infinity,...ranked);
 }
 
-export function ordinaryChoiceRows(p,seed,blocked=new Set(),tierFitPolicy=null){
+export function ordinaryChoiceRows(p,seed,blocked=new Set(),tierFitPolicy=null,campusCompetitionPolicy=null){
  if(!profileEligible(p))return [];
+ const eight=campusCompetitionPolicy===EIGHT_CAMPUS_POLICY;
  const options=[],target=x=>tierFitPolicy===CAMPUS_TIER_FIT_POLICY?Math.min(1,academicTargetTier(x.score)):Number(x.score>=45);
  for(const c of catalogue){
-  if(blocked.has(c.id))continue;
+  const competition=eight?campusCompetition(c.id):null;
+  if(blocked.has(c.id)||(eight?competition.index>3:c.tier>=2))continue;
   const fit=direction(p,c);
   if(!Number.isFinite(fit))continue;
   const channel=c.kind==='technical'?'technical':'application';
@@ -57,10 +60,10 @@ export function ordinaryChoiceRows(p,seed,blocked=new Set(),tierFitPolicy=null){
   const subjects=subjectAdmissionRules(c).subjects;
   const rank=Math.max(0,p.preferences.indexOf(c.id));
   options.push({programmeId:c.id,programmeBinding:c.binding,subjects,score:merit.score100,primary:merit.primary,
-   fit,oldPreference:p.preferences.includes(c.id)?rank:Infinity,tier:c.tier,key:campusPreferenceKey(seed,p.personId,c)});
+   fit,oldPreference:p.preferences.includes(c.id)?rank:Infinity,tier:c.tier,competitionIndex:competition?.index??null,key:campusPreferenceKey(seed,p.personId,c)});
  }
  return options.sort((a,b)=>cmp(a.oldPreference,b.oldPreference)||a.fit-b.fit||
-  Math.abs(a.tier-target(a))-Math.abs(b.tier-target(b))||
+  (eight?eightFitDistance(a.competitionIndex,Math.min(3,eightTarget(a.score)))-eightFitDistance(b.competitionIndex,Math.min(3,eightTarget(b.score))):Math.abs(a.tier-target(a))-Math.abs(b.tier-target(b)))||
   b.score-a.score||a.key-b.key||cmp(a.programmeId,b.programmeId));
 }
 
@@ -72,10 +75,10 @@ export function ordinaryFinalStudents(applicants,state){
  const waiting=new Set((state.finalScore?.dispositions??[]).filter(r=>r.status==='requires-resolution').map(r=>r.personId));
  return applicants.filter(p=>waiting.has(p.personId)&&profileEligible(p)).sort((a,b)=>cmp(a.personId,b.personId));
 }
-export function ordinaryFinalAllocation(submissions,applicants,state,preferenceSeed,tierFitPolicy=null){
+export function ordinaryFinalAllocation(submissions,applicants,state,preferenceSeed,tierFitPolicy=null,campusCompetitionPolicy=null){
  const people=ordinaryFinalStudents(applicants,state);
  const queue=people.map(p=>{
-  const byId=new Map(ordinaryChoiceRows(p,preferenceSeed,ordinaryBlockedChoices(state,p.personId),tierFitPolicy).map(c=>[c.programmeId,c]));
+  const byId=new Map(ordinaryChoiceRows(p,preferenceSeed,ordinaryBlockedChoices(state,p.personId),tierFitPolicy,campusCompetitionPolicy).map(c=>[c.programmeId,c]));
   const submitted=submissions.find(r=>r.personId===p.personId);
   const choices=submitted.choices.map(id=>byId.get(id));
   return {p,submitted,choices,next:0};

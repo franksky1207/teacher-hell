@@ -65,7 +65,7 @@ export function projectPhase20CareerView(world,{summer=null}={}){
   const accepted=student?.confirmed&&validOffers.find(x=>x.id===student.confirmed.offerId);
   const later=readStudentSummerDestination(summer,id);
   const destination=later?.status==='employment'?'畢業後直接就業':later?.status==='not-enrolled'?'就業流向（未取得合法升學結果）':later?
-   (fictionalProgrammeLabel(later.programmeBinding)??admissionProgrammeLabel(later.programmeId))+
+   (later.programmeDisplayLabel??fictionalProgrammeLabel(later.programmeBinding)??admissionProgrammeLabel(later.programmeId))+
    (later.status==='confirmed'?'（已確認）':'（已放榜，待確認）'):null;
   return {id,name:r.profiles[id]?.displayName??'班級成員',seat:seats.get(id)??null,art:studentArtForActor(r,id),
    graduate:o.qualification.eligible?'符合畢業資格':o.qualification.certificateEligible?'符合修業證明條件':'尚未符合畢業資格',

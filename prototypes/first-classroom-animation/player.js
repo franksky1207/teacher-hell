@@ -12,6 +12,7 @@ function paint(t){
   const length=duration/(index?shots.length:1);
   const at=!reduced?t:!index?duration:(Math.min(shots.length-1,Math.floor(t/length))+.8)*length;
   if(index===0) classroom(at);
+  else if(program[index].art) encounter(at);
   else montage(at);
   range.value=t;
   $('output').value=t.toFixed(1)+' / '+duration+' s';
@@ -68,7 +69,7 @@ async function prepare(){
     const {sheets}=await calibration;
     if(id!==ticket)return;
     const result=await Promise.all(versionData.shots.map(async shot=>{
-      const people=await Promise.all(pairs[shot.group].map(async num=>{
+      const people=await Promise.all((shot.students??pairs[shot.group]).map(async num=>{
         const key='student-'+String(num).padStart(3,'0');
         const meta=sheets[key+'/'+shot.wear];
         const image=await get('characters/students/'+key+'/'+key+'-full-sheet-'+shot.wear+'.png');
@@ -112,7 +113,19 @@ function switchMode(next){
   if(next===mode)return;
   resume=!!frame;mode=next;prepare();
 }
-menu.replaceChildren(...program.map((s,i)=>new Option('0'+(i+1)+'　'+s.title)));
+const collections=['第一批・三年光景','第二批・校園片刻'].map(title=>{
+  const group=document.createElement('optgroup');
+  group.label=title;
+  menu.append(group);
+  return group;
+});
+program.forEach((item,i)=>{
+  const batch=item.art?1:0;
+  const number=String(collections[batch].children.length+1).padStart(2,'0');
+  const key=(batch?'B':'A')+number;
+  collections[batch].append(new Option(key+'　'+item.title,key));
+});
+if([...menu.options].some(o=>o.value===location.hash.slice(1)))menu.value=location.hash.slice(1);
 menu.onchange=changeMenu;
 choices.onchange=select;
 $('#wide').onclick=()=>switchMode('desktop');

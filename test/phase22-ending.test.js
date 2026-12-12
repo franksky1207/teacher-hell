@@ -145,3 +145,42 @@ test('22-E destination sheet separates legitimate results, unconfirmed offers, a
  assert.doesNotMatch(html,/historic-fallback|<button|<select/);
  assert.equal(JSON.stringify({sequence,completion,summer}),before);
 });
+
+test('22-E approved three-page afterword gates August until authoritative end, then shows results and rating in order',async()=>{
+ const {withEndingAfterword}=await import('../web/phase22-ending-pages.js');
+ const {savedEndingView,savedEndingPageIndex}=await import('../web/phase22-ending-view.js');
+ const registry=start().numeric.evolution.world.registry,roster=endingStudents(registry,registry.homeClassId,until);
+ const sequence={students:roster.map((s,i)=>({...s,seat:i+1})),pages:endingSequenceForStudents(roster)};
+ const base=structuredClone(sequence.pages);
+ const cut=withEndingAfterword(sequence,{stage:'admissions-pending',next:{id:'distribution-confirmation'}});
+ assert.deepEqual(cut.pages.slice(0,-1),base);
+ assert.equal(cut.pages.at(-1).act,'july');
+ assert.deepEqual(cut.pages.at(-1).paragraphs,[
+  '三年的導師生涯已經結束。','但對於那些剛剛離開教室的學生而言，還有一些事情，尚未畫下句點。',
+  '有些人已經確定了自己的下一站，有些人則仍在為接下來的考試做準備。','日子，就這樣繼續往前走。']);
+ assert.match(savedEndingView(cut,base.length).html,/查看暑期升學紀錄/);
+ assert.equal(savedEndingPageIndex(cut,base.length,'finish'),null);
+ const summer={stage:'admissions-pending',next:{id:'seal'}};
+ const ready=withEndingAfterword(sequence,summer);
+ assert.deepEqual(ready.pages.slice(base.length).map(x=>x.act),['july','august','destinations','last-narration','rating']);
+ assert.deepEqual(ready.pages[base.length+1].paragraphs,[
+  '隨著最後一場升學考試與分發告一段落，學生們的去向也陸續確定了。','有人即將走進另一所學校，有人準備踏入職場。',
+  '從今以後，他們不再是你名冊上的學生，而是各自走向不同人生的大人。','你打開了這個班級最後一份學生去向紀錄。']);
+ assert.deepEqual(ready.pages[base.length+3].paragraphs,[
+  '三年裡，你做過許多決定。','有些事情處理得很好，有些事情或許還能做得更好。',
+  '但無論如何，這段屬於你與這個班級的故事，已經走到了最後。','那麼，這三年的你，究竟是一位怎樣的導師呢？']);
+ assert.deepEqual(sequence.pages,base);
+ const completion={at:{date:until},rating:{grade:'S',score:87.95,status:'rated'},
+  ratingBreakdown:{components:{s1:100,s2:100,s3:60,s4:60}},
+  postCareerEligibility:roster.map(s=>({personId:s.id})),
+  postCareerPlacements:roster.map(s=>({personId:s.id,flow:'education',placement:{source:'confirmed-offer',programmeId:'candidate',route:'application'}}))};
+ assert.throws(()=>savedEndingView(ready,base.length+2,{summer:{stage:'admissions-pending'},completion}),/not yet available/);
+ const ctx={summer,completion,programmeName:()=>'某大學・某系'};
+ assert.match(savedEndingView(ready,base.length+2,ctx).html,/本班結屆 40 人；升學 40 人、就業 0 人/);
+ assert.match(savedEndingView(ready,base.length+2,ctx).html,/1號/);
+ const rating=savedEndingView(ready,ready.pages.length-1,ctx).html;
+ assert.match(rating,/87.95/);assert.match(rating,/data-action="ending-seal">完成生涯/);
+ assert.doesNotMatch(savedEndingView(ready,ready.pages.length-1,{...ctx,summer:{stage:'sealed'}}).html,/ending-seal/);
+ const {renderSummerAdmissions}=await import('../web/summer-admissions-view.js');
+ assert.doesNotMatch(renderSummerAdmissions(summer),/summer-advance:seal/);
+});

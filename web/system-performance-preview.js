@@ -10,7 +10,7 @@ import {renderPanelSettlement} from './panel-settlement-view.js';
 import {renderCareerGuide} from './career-guide.js';
 import {renderPhase20RatingCard} from './phase20-career-view.js';
 import {ENDING_RATING_PREVIEWS,ENDING_PREVIEW_COPY as ending} from './ending-preview-copy.js';
-import {endingSequenceForStudents} from './phase22-ending-pages.js';
+import {endingSequenceForStudents,endingAfterwordNarration} from './phase22-ending-pages.js';
 
 export const SYSTEM_GROUPS=[['opening','開場與學期'],['rescue','年度與救命卡'],['enrollment','學籍變動'],['review','學期結算與失敗'],['ending','畢業與結局']];
 const narrationSource='src/runtime/phase21d-narration-copy.js';
@@ -52,7 +52,7 @@ export const FIXED_SYSTEM_ROWS=[
  design('ending-students','全班謝幕、畢業典禮與空教室'),
  design('ending-ceremony','畢業典禮回憶（單段試演）'),
  design('ending-classroom','最後的空教室（單段試演）'),
- pending('ending-afterword','七、八月升學後日談','ending',endingSource),
+ row('ending-afterword','七、八月升學後日談','ending','ending',endingSource,{status:'正式定稿旁白・不展示虛構升學結果'}),
 ];
 export const ZERO_ASSETS=[
  '../content/events-v1/P/P1/零事件旁白.json',
@@ -77,6 +77,7 @@ const chunks=(item,n)=>Array.from({length:Math.ceil(item.paragraphs.length/n)},(
 export function endingPreviewPages(id,count=40){
  if(!Number.isInteger(count)||count<40||count>44)throw Error('謝幕試演需選擇 40～44 人');
  const ceremony=chunks(ending.ceremony,4),classroom=chunks(ending.classroom,4);
+ if(id==='system/ending-afterword')return endingAfterwordNarration();
  if(id==='system/ending-semesters')return ending.semesters;
  if(id==='system/ending-ceremony')return ceremony;
  if(id==='system/ending-classroom')return classroom;

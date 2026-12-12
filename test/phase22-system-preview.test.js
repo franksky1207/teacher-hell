@@ -58,7 +58,12 @@ test('rescue UI reproduces each use line and all ten full pre-reveal/success/fai
  const card=get('rescue-reminder'),s=systemPreviewState(card.id);
  assert.equal(updateSystemPreview(card,s,'rescue-select').optionMode,'choice');
  assert.equal(s.used,null);
- assert.match(renderSystemPreview(get('ending-afterword'),s).html,/尚無可用的合法展示資料/);
+ const epilogue=get('ending-afterword');
+ const july=systemPreviewState(epilogue.id),august=updateSystemPreview(epilogue,july,'next'),last=updateSystemPreview(epilogue,august,'next');
+ assert.match(renderSystemPreview(epilogue,july).html,/三年的導師生涯已經結束/);
+ assert.match(renderSystemPreview(epilogue,august).html,/最後一份學生去向紀錄/);
+ assert.match(renderSystemPreview(epilogue,last).html,/究竟是一位怎樣的導師/);
+ assert.doesNotMatch(renderSystemPreview(epilogue,last).html,/ending-seal|summer-advance/);
 });
 
 test('approved ending preview is pinned to the document, covers all 40–44 names once, then ceremony and classroom',()=>{

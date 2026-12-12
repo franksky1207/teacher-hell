@@ -3,6 +3,7 @@
 import {runtimeOf,validateWorldState} from '../src/runtime/model.js';
 import {careerResult} from '../src/runtime/career.js';
 import {isIntegratedDirectCareer} from '../src/runtime/phase20-rules.js';
+import {seatNumbers} from '../src/runtime/seats.js';
 import {studentArtForActor} from './story-scene.js';
 import {endingSequenceForStudents} from './phase22-ending-pages.js';
 
@@ -45,6 +46,7 @@ export function readFormalEndingSequence(world){
  const archives=runtimeOf(world).history.filter(h=>h.type==='cohort-completion'&&h.operationId===completion.operationId&&h.attemptId===completion.attemptId&&h.order<completion.order);
  if(archives.length!==1)fail('the career completion lacks its unique original cohort archive');
  const archive=archives[0];
- const students=endingStudents(world.numeric.evolution.world.registry,archive.data.classId,archive.at.date);
+ const registry=world.numeric.evolution.world.registry,seats=seatNumbers(registry,archive.data.classId);
+ const students=endingStudents(registry,archive.data.classId,archive.at.date).map(row=>({...row,seat:seats.get(row.id)??null}));
  return {completionId:completion.id,archiveId:archive.id,teacherEnd:END,students,pages:endingSequenceForStudents(students)};
 }

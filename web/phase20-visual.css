@@ -281,3 +281,21 @@
     transform: none;
   }
 }
+
+/* Formal ending's two paper pages reuse the completion palette without
+   displacing the AVG dialogue surface or creating a third device layout. */
+.phase22-ending > .phase22-ending-sheet {
+  position: relative;
+  inset: auto;
+  width: min(100%, 52rem);
+  max-height: min(74dvh, 44rem);
+  margin: auto;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.phase22-ending-sheet nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  padding-block-start: .75rem;
+}

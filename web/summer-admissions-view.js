@@ -1,3 +1,4 @@
+import {fictionalProgrammeLabel} from '../src/runtime/academics.js';
 /** Only published institutional information. No student decisions are
  * rendered as player choices and no outcome is inferred from the calendar. */
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -8,7 +9,6 @@ const nextLabels={
  'distribution-preferences-close':'查閱志願登記結果',
  'distribution-result-release':'查看分發放榜',
  'distribution-confirmation':'查看確認錄取紀錄',
- seal:'封存完整生涯',
 };
 const statusLabels={offered:'已放榜，待確認',confirmed:'已確認錄取',declined:'已記錄放棄此席位，仍待其他合法管道',
  'not-placed':'未獲分發，仍待其他合法管道','not-submitted':'無有效志願收據',
@@ -27,16 +27,33 @@ export function renderSummerAdmissions(state,{studentName=()=>null,programmeName
    '<li>'+esc(subject)+'：'+finite(mark.raw)+' 分／'+finite(mark.grade)+' 級分'+(mark.status==='absent'?'（缺考）':'')+'</li>').join('')+'</ul></li>']:[]):[];
  const scores=published.length?'<details><summary>已公布分科成績</summary><ul>'+published.join('')+'</ul></details>':'';
  const confirmations=new Map((state.confirmation??[]).map(row=>[row.personId,row]));
+ const preferences=state.preferences?.length?'<details><summary>已登記的學生志願</summary><ul>'+state.preferences.map(row=>
+  '<li>'+name(row.personId)+'：'+row.preferences.map(id=>esc(fictionalProgrammeLabel(row.programmeBindings?.[id])??programmeName(id))).join('、')+'</li>'
+ ).join('')+'</ul></details>':'';
  const outcomes=state.outcomes?.length?'<details open><summary>分發與確認結果</summary><ul>'+state.outcomes.map(row=>{
   const confirm=confirmations.get(row.personId);
-  return '<li>'+name(row.personId)+'：'+(row.programmeId?esc(programmeName(row.programmeId))+'・':'')+
+  return '<li>'+name(row.personId)+'：'+(row.programmeId?esc(fictionalProgrammeLabel(row.programmeBinding)??programmeName(row.programmeId))+'・':'')+
    esc(statusLabels[confirm?.status??row.status]??'尚待正式紀錄')+'</li>';
  }).join('')+'</ul></details>':'';
  const pending=state.unresolved?.length?'<details><summary>待補正式紀錄（'+state.unresolved.length+' 人）</summary><ul>'+
   state.unresolved.map(row=>'<li>'+name(row.personId)+'：'+esc(barriers[row.reason]??'尚待合法升學程序')+'</li>').join('')+'</ul></details>':'';
- const next=state.stage==='sealed'?'<p>完整生涯已封存，這個存檔槽為唯讀。</p>':state.next&&Object.hasOwn(nextLabels,state.next.id)?
+ const next=state.stage==='sealed'?'<p>完整生涯已封存，這個存檔槽為唯讀。</p>':state.next?.id==='seal'?'<p>正式升學程序已完成。請接續閱讀結局，最後在三年總評封存生涯。</p>':state.next&&Object.hasOwn(nextLabels,state.next.id)?
   '<p><time datetime="'+esc(state.next.date)+'">'+esc(state.next.date)+'</time> '+
    '<button type="button" data-action="summer-advance:'+esc(state.next.id)+'">'+nextLabels[state.next.id]+'</button></p>':
    '<p>升學後續尚未封存。未取得合法錄取或確認者保持待處理。</p>';
- return section+scores+outcomes+pending+next+'</section>';
+ return section+scores+preferences+outcomes+pending+next+'</section>';
+}
+
+/** Shared projection of the same verified v3 lane for all player surfaces. */
+export function readStudentSummerDestination(state,id){
+ const offered=state?.outcomes?.find(x=>x.personId===id&&x.status==='offered');
+ const disposition=state?.confirmation?.find(x=>x.personId===id);
+ if(offered?.programmeId){
+  const choice={programmeId:offered.programmeId,programmeBinding:offered.programmeBinding};
+  if(disposition?.status==='confirmed'&&disposition.programmeId===offered.programmeId&&disposition.evidenceId)
+   return {status:'confirmed',...choice};
+  if(!disposition)return {status:'published',...choice};
+ }
+ if(state?.excluded?.some(x=>x.personId===id&&x.reason==='employment'))return {status:'employment'};
+ return null;
 }

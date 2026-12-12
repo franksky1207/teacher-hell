@@ -1,3 +1,5 @@
+export {distributionCapacityAudit} from '../academics/distribution-diagnostics.js';
+import {fictionalProgrammeCompatible} from '../academics/fictional-programmes.js';
 /** 22-D replayable reducers for the approved game dates. The owner supplies
  * verified institutional records. A caller-supplied submission or mark is not
  * authority; the public game must not instantiate this with fabricated data. */
@@ -110,7 +112,13 @@ export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=
    need(row.status==='submitted'&&row.submittedBy===id&&inAugustPreferenceWindow(row.date)&&Array.isArray(row.choices)&&
     row.choices.length>0&&new Set(row.choices).size===row.choices.length&&row.choices.every(c=>Object.hasOwn(DISTRIBUTION_PROGRAMMES,c)&&
      DISTRIBUTION_PROGRAMMES[c].route==='general-distribution'),'late, ineligible or fabricated preference');
-   submissions.push({personId:id,preferenceReceiptId:row.id,preferences:[...row.choices]});
+   const catalogue=candidates.get(id).schoolCatalogue;
+   const programmeBindings=catalogue?Object.fromEntries(row.choices.map(modelId=>{
+    const binding=catalogue[modelId];
+    need(binding&&fictionalProgrammeCompatible(modelId,binding.universityId,binding.departmentId),'incompatible school in issued preference catalogue');
+    return [modelId,binding];
+   })):null;
+   submissions.push({personId:id,preferenceReceiptId:row.id,preferences:[...row.choices],...(programmeBindings?{programmeBindings}:{})});
   }
   state.dispositions=dispositions.sort((a,b)=>compare(a.personId,b.personId));
   state.preferences=submissions.sort((a,b)=>compare(a.personId,b.personId));
@@ -128,7 +136,8 @@ export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=
   const admitted=new Map(placement.map(x=>[x.personId,x]));
   state.outcomes=[...candidates.keys()].sort(compare).map(personId=>{
    const match=admitted.get(personId);
-   return match?{...match,status:'offered',publishedAt:node.date}:{personId,status:rows.some(r=>r.personId===personId)?'not-placed':state.dispositions.find(r=>r.personId===personId)?.status??'not-submitted',publishedAt:node.date};
+   const programmeBinding=match&&state.preferences.find(r=>r.personId===personId)?.programmeBindings?.[match.programmeId];
+   return match?{...match,...(programmeBinding?{programmeBinding}:{}),status:'offered',publishedAt:node.date}:{personId,status:rows.some(r=>r.personId===personId)?'not-placed':state.dispositions.find(r=>r.personId===personId)?.status??'not-submitted',publishedAt:node.date};
   });
   state.allocationRef=proof.id;
   return {evidenceId:proof.id,seats:proof.availableSeats,outcomes:state.outcomes};
@@ -145,7 +154,7 @@ export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=
     row.programmeId===p.programmeId&&row.preferenceReceiptId===p.preferenceReceiptId&&row.allocationReceiptId===state.allocationRef&&
     validAugustConfirmation(row.date)&&row.date<=node.date,'confirmation must come from the student and match a published offer');
    uniqueReceipt(state.evidenceIds,row.id);
-   confirmed.push({personId:p.personId,programmeId:p.programmeId,status:row.status,date:row.date,evidenceId:row.id});
+   confirmed.push({personId:p.personId,programmeId:p.programmeId,...(p.programmeBinding?{programmeBinding:p.programmeBinding}:{}),status:row.status,date:row.date,evidenceId:row.id});
   }
   state.confirmation=confirmed;state.confirmationDate=node.date;
   return {evidenceId:proof.id,confirmation:confirmed};
@@ -187,4 +196,5 @@ export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=
 /** Only announced school records, never sealed marks or private inputs. */
 export const publicSummerAdmissionView=state=>copy({
  publication:state.publication??null,outcomes:state.outcomes??null,confirmation:state.confirmation??null,
+ ...(state.preferences?.some(row=>row.programmeBindings)?{preferences:state.preferences.map(row=>({personId:row.personId,preferences:row.preferences,programmeBindings:row.programmeBindings}))}:{}),
 });

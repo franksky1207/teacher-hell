@@ -2,7 +2,7 @@ import {createId} from '../contracts/foundation.js';
 import {canonicalData} from '../changes/settlement.js';
 import {applyPostGraduationSection,createPostGraduationSection,replayPostGraduationSection} from '../runtime/post-graduation.js';
 import {officialSummerOfValidatedWorld} from '../runtime/official-summer.js';
-import {publicSummerAdmissionView} from '../runtime/summer-admissions.js';
+import {publicSummerAdmissionView,distributionCapacityAudit} from '../runtime/summer-admissions.js';
 
 function project(payload,anchor=payload.postGraduation.anchor){
  const context=officialSummerOfValidatedWorld(payload.world,anchor);
@@ -21,6 +21,8 @@ export function summerState(payload){
  if(!payload?.postGraduation)return null;
  const p=project(payload),next=p.status==='sealed'?null:p.policy.next(p.state)??null;
  return {stage:p.status,date:p.date,next,...publicSummerAdmissionView(p.state),
+  capacityAudit:distributionCapacityAudit({candidates:p.candidates,...p.state,
+   seats:p.section.receipts.find(r=>r.request.nodeId==='distribution-result-release')?.result.seats}),
   unresolved:structuredClone(p.unresolved),excluded:structuredClone(p.excluded)};
 }
 export function advanceSummer(payload,nodeId){

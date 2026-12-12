@@ -1,9 +1,11 @@
+import {STUDENT_FLOW_POLICY} from '../academics/admissions.js';
 /** Read only the completed class's accepted institutional sources. Do not
  * generate any registration here; the formal June journal owns that step. */
 import {readFrozenTeacherArchive,frozenTeacherArchiveOfValidatedWorld} from './post-graduation.js';
 import {careerResult} from './career.js';
 import {academicState} from './academics.js';
 import {runtimeOf} from './model.js';
+import {fictionalProgrammeBindings} from '../academics/fictional-programmes.js';
 import {GSAT_JOURNAL_POLICY} from '../academics/gsat-journal.js';
 
 const need=(ok,msg)=>{if(!ok)throw new RangeError('SUMMER_INTAKE: '+msg);};
@@ -19,8 +21,16 @@ export function projectSummerIntake({anchor,completion,academic,eligibilityRecei
   need(typeof id==='string'&&id&&!used.has(id),'duplicate or missing student in qualification archive');used.add(id);
   const p=e.students[id];
   if(!p){unresolved.push({personId:id,reason:'no-entrance-profile'});continue;}
-  if(p.graduationFlow==='employment'){excluded.push({personId:id,reason:'employment'});continue;}
-  if(admission.routeEligibility==='confirmed'){excluded.push({personId:id,reason:'earlier-confirmation'});continue;}
+  if(e.studentFlowPolicy===STUDENT_FLOW_POLICY){
+   if(admission.routeEligibility==='confirmed'){excluded.push({personId:id,reason:'earlier-confirmation'});continue;}
+   if(p.employmentChoice&&!p.confirmed){
+    need(p.employmentChoice.submittedBy===id&&typeof p.employmentChoice.receiptId==='string'&&p.employmentChoice.receiptId,'verified student employment choice required');
+    excluded.push({personId:id,reason:'employment',basis:'voluntary',receiptId:p.employmentChoice.receiptId});continue;
+   }
+  }else{
+   if(p.graduationFlow==='employment'){excluded.push({personId:id,reason:'employment'});continue;}
+   if(admission.routeEligibility==='confirmed'){excluded.push({personId:id,reason:'earlier-confirmation'});continue;}
+  }
   if(!['high-school-diploma','equivalent-full-study-transcript'].includes(credential)){
    unresolved.push({personId:id,reason:'credential-not-established'});continue;
   }
@@ -32,9 +42,9 @@ export function projectSummerIntake({anchor,completion,academic,eligibilityRecei
    'registered candidate lacks required academic records');
   if(p.confirmed){unresolved.push({personId:id,reason:'prior-confirmation-not-cleared'});continue;}
   candidates.push({personId:id,credential,credentialReceiptId:eligibilityReceiptId,graduationFlow:'education',confirmed:false,
-   registration:{receiptId:r.receiptId,date:r.date,subjects:r.subjects},gsat:{published:true,subjects:p.gsat.results},listening:p.listening,
+   registration:{receiptId:r.receiptId,date:r.date,subjects:r.subjects,...(e.fictionalProgrammePolicy?{programmeBindings:r.programmeBindings??{}}:{})},gsat:{published:true,subjects:p.gsat.results},listening:p.listening,
    ...(Number.isInteger(p.group)?{group:p.group}:{}),...(Number.isInteger(p.secondaryGroup)?{secondaryGroup:p.secondaryGroup}:{}),
-   academic:academic.students[id],preparation:p.preparation});
+   ...(e.fictionalProgrammePolicy?{schoolCatalogue:fictionalProgrammeBindings(e.flowSeed)}:{}),academic:academic.students[id],preparation:p.preparation});
  }
  return copy({candidates,unresolved,excluded});
 }

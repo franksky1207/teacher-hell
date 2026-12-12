@@ -289,6 +289,7 @@ test('22-D June subject decision requires student submission and dates; unknown 
 });
 
 test('22-D formal NPC choices submit in-window, preserve direct employment, and never assign an unearned offer',async()=>{
+ const {FICTIONAL_PROGRAMME_POLICY,fictionalProgrammeLabel}=await import('../src/academics/fictional-programmes.js');
  const {applyEntrance,GENERAL_ENTRANCE_POLICY}=await import('../src/academics/admissions.js');
  const {emptyAcademics,createLearner,GENERAL_HIGH_SCHOOL_PATHS}=await import('../src/academics/learning.js');
  const {createRandom}=await import('../src/numeric/random.js');
@@ -306,7 +307,7 @@ test('22-D formal NPC choices submit in-window, preserve direct employment, and 
   s.students[id]=createLearner(createRandom(754+i),2,s.paths);
   for(const x of Object.values(s.students[id].subjects))Object.assign(x,{mastery:100,state:100,participation:100,attendance:100});
  }
- applyEntrance(s,{node:'init',date:'2028-07-24',cohort:2026,policy:GENERAL_ENTRANCE_POLICY,gsatPolicy:GSAT_JOURNAL_POLICY,people,continuousIds:people,seed:'npc-registered'});
+ applyEntrance(s,{node:'init',date:'2028-07-24',cohort:2026,policy:GENERAL_ENTRANCE_POLICY,gsatPolicy:GSAT_JOURNAL_POLICY,fictionalProgrammePolicy:FICTIONAL_PROGRAMME_POLICY,people,continuousIds:people,seed:'npc-registered'});
  for(const p of Object.values(s.entrance.students))Object.assign(p,{group:1,secondaryGroup:1,preparation:100,
   graduationFlow:p.personId==='worker'?'employment':'education',gsat:{registered:true,published:true,results:{英文:full,國文:full}}});
  Object.assign(s.entrance.students.blocked.gsat,{results:{}});
@@ -344,6 +345,11 @@ test('22-D formal NPC choices submit in-window, preserve direct employment, and 
  };
  const valid=run(intake.candidates,inventory);
  assert.equal(valid.state.outcomes[0].programmeId,'group1-tier0');
+ const pair=intake.candidates[0].registration.programmeBindings['group1-tier0'];
+ assert.ok(fictionalProgrammeLabel(pair));
+ assert.deepEqual(valid.state.preferences[0].programmeBindings['group1-tier0'],pair);
+ assert.deepEqual(valid.state.outcomes[0].programmeBinding,pair);
+ assert.deepEqual(valid.state.confirmation[0].programmeBinding,pair);
  assert.equal(valid.state.confirmation[0].status,'confirmed');assert.equal(valid.status,'sealed');
  assert.deepEqual(valid.section.anchor,anchor);
  assert.equal(run(intake.candidates,Object.fromEntries(Object.keys(inventory).map(id=>[id,0]))).state.outcomes[0].status,'not-placed');

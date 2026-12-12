@@ -1,8 +1,9 @@
+import {FICTIONAL_PROGRAMME_POLICY} from '../academics/fictional-programmes.js';
 import {SUMMER_STUDENT_CHOICE} from '../academics/summer-student-choice.js';
 import {GSAT_JOURNAL_POLICY} from '../academics/gsat-journal.js';
 import {gsatExamDays} from '../calendar/gsat.js';
 import {isIntegratedDirectCareer} from './phase20-rules.js';
-import {GENERAL_ENTRANCE_POLICY} from '../academics/admissions.js';
+import {GENERAL_ENTRANCE_POLICY,STUDENT_FLOW_POLICY} from '../academics/admissions.js';
 import {GENERAL_HIGH_SCHOOL_PATHS} from '../academics/learning.js';
 import {entranceRecordEligible} from './record-qualifications.js';
 import { canonicalData } from '../changes/settlement.js';
@@ -45,18 +46,19 @@ export function graduatedEntrantsForAftercarePhase(registry,entrance,node,isAfte
 
 export function entranceCalendarEnabled(w){const p=runtime(w).plan,registry=w.numeric.evolution.world.registry;return p.calendarVersion===SENIOR_CALENDAR_VERSION&&planMode(p)===THREE_YEAR&&registry.academicYear-registry.cohortStart===2;}
 export function entranceCompatible(w,s){const registry=w.numeric.evolution.world.registry;return entranceCalendarEnabled(w)&&s.version===2&&!s.admissions.some(a=>a.year===registry.cohortStart+2);}
-export function entranceInput(w,op,s){
+export function entranceInput(w,op,s,{historicalInit=false,useFictionalCatalogue=true}={}){
  assertShape(op,['type','action','node',...['nodeId','personId','delta','decision','groups','basisFactId'].filter(k=>Object.hasOwn(op,k))]);
  need(op.action==='entrance'&&entranceCompatible(w,s),'incompatible admissions/calendar/academic policy');
  const r=runtime(w),registry=w.numeric.evolution.world.registry,date=w.position.date,cohort=registry.cohortStart;
  const policy=s.entrance?.policy??(s.paths===GENERAL_HIGH_SCHOOL_PATHS?GENERAL_ENTRANCE_POLICY:ADMISSIONS_POLICY);
  const input={action:'entrance',node:op.node,date,policy};
  const roster=seniorRosterAt(w,date),knownEnrollments=new Set(roster.knownEnrollmentIds);
- const graduates=graduatedEntrantsForAftercarePhase(registry,s.entrance,op.node,aftercareActive(w));
+ const graduates=graduatedEntrantsForAftercarePhase(registry,s.entrance,
+  op.node==='decision'&&op.decision?.kind==='employment-choice'?'employment-record':op.node,aftercareActive(w));
  const people=[...new Set([...roster.people.map(p=>p.id).filter(id=>s.students[id]),...graduates])].sort();
  const continuousIds=people.filter(id=>{if(graduates.includes(id))return s.entrance.students[id]?.continuous===true;const entries=registry.enrollments.filter(e=>e.personId===id&&knownEnrollments.has(e.id)).sort((a,b)=>a.from.localeCompare(b.from));return entries[0]?.from<=semester(`${cohort}:autumn`).start&&entries.every(e=>registry.classes[e.classId].cohortStart===cohort)&&entries.every((e,n)=>!e.until||e.until>=date||e.status==='change-class'&&entries[n+1]?.from<=e.until);});
  if(op.node==='init'){
-  return {...input,cohort,people,continuousIds,...(policy===GENERAL_ENTRANCE_POLICY&&isIntegratedDirectCareer(w)?{gsatPolicy:GSAT_JOURNAL_POLICY}:{}),seed:`${w.identity.careerId}:${cohort}:${ADMISSIONS_POLICY}`};
+  return {...input,cohort,people,continuousIds,...(policy===GENERAL_ENTRANCE_POLICY&&isIntegratedDirectCareer(w)?{gsatPolicy:GSAT_JOURNAL_POLICY,...(historicalInit?{}:{studentFlowPolicy:STUDENT_FLOW_POLICY}),...(useFictionalCatalogue?{fictionalProgrammePolicy:FICTIONAL_PROGRAMME_POLICY}:{})}:{}),seed:`${w.identity.careerId}:${cohort}:${ADMISSIONS_POLICY}`};
  }
  need(s.entrance,'admissions not initialized');
  if(['guidance','withdraw','decision','eligibility'].includes(op.node)){
@@ -66,6 +68,10 @@ export function entranceInput(w,op,s){
   if(op.node==='decision'&&op.decision?.kind==='subject-choice')
    need(f.data.reviewed===true&&f.data.scope==='admissions-office'&&f.data.submittedBy===op.personId&&f.occurredAt.date===date,
     'subject choices require the student and same-day admissions office evidence');
+  if(op.node==='decision'&&op.decision?.kind==='employment-choice')
+   need(s.entrance.studentFlowPolicy===STUDENT_FLOW_POLICY&&f.data.reviewed===true&&f.data.scope==='admissions-office'&&
+    f.data.submittedBy===op.personId&&f.occurredAt.date===date,
+   'employment choice requires the student and same-day admissions office evidence');
   if(op.node==='eligibility')need(f.data.reviewed===true&&f.data.scope==='school','school eligibility review required');
   if(op.node==='withdraw')need(s.entrance.students[op.personId]?.confirmed&&f.occurredAt.date>=s.entrance.students[op.personId].confirmed.date,'withdrawal fact must concern an existing confirmation');
   const route=s.entrance.students[op.personId]?.confirmed?.route;const deadlines={special:`${cohort+3}-03-03`,stars:`${cohort+3}-03-22`,stars8:`${cohort+3}-06-14`,application:`${cohort+3}-06-18`,technical:`${cohort+3}-06-18`};const deadline=deadlines[route]??date;

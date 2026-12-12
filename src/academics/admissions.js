@@ -1,3 +1,4 @@
+import {FICTIONAL_PROGRAMME_POLICY,fictionalProgrammeBindings,fictionalProgrammeLabel,fictionalChoiceBindings} from './fictional-programmes.js';
 import {chooseJuneSubjects,SUMMER_STUDENT_CHOICE} from './summer-student-choice.js';
 import {AST_SUBJECTS} from './ast-score.js';
 import {subjectAdmissionGrades,firstStageSubjectOrder,secondStageSubjectMerit,subjectAdmissionRules,selectSubjectApplicationAllocations} from './subject-admission-rules.js';
@@ -9,6 +10,8 @@ import { assertShape } from '../player/panel.js';
 import {GENERAL_HIGH_SCHOOL_PATHS} from './learning.js';
 import { need } from './rules.js';
 export const GENERAL_ENTRANCE_POLICY='tw-senior-admissions-general-high-school-v2';
+export const STUDENT_FLOW_POLICY='student-choice-no-employment-quota-v2';
+// Retained only for replay of previously stored entrance init inputs and old research.
 export const graduationFlow=(seed,id)=>createRandom(hash(JSON.stringify([GENERAL_ENTRANCE_POLICY,'graduate-flow',seed,id]))).chance(.01)?'employment':'education';
 export const ENTRANCE_POLICY='tw-senior-admissions-h3-v1';
 const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
@@ -32,11 +35,19 @@ const subjectEligible=p=>active(p)&&p.graduationFlow!=='employment'&&p.intent!==
 const prerequisites=(p,c)=>p.gsat?.published&&(c.group!==8||p.listening?.published&&['A','B'].includes(p.listening.level))&&(!(c.group>=4&&c.group<=7)||p.skills?.published&&p.skills.scores[c.group]>=c.skillThreshold);
 const available=p=>active(p)&&p.graduationFlow!=='employment'&&!p.restrictions.application;
 function scoreFor(p,learner,rng,exam=false){return clamp(ability(learner)*0.6+readiness(learner)*0.15+p.preparation*0.15+p.schoolAverage*0.1+rng.uniform(exam?-5:-3,exam?5:3));}
-function offer(p,route,programme,merit,status,date){return {id:`${route}:${programme.id}`,route,programmeId:programme.id,programmeLabel:programme.label,university:programme.university,group:programme.group,field:programme.field,merit,publishedStatus:status,publishedAt:date,status,date};}
+function programmeBindingFields(e,programme){
+ if(e.fictionalProgrammePolicy!==FICTIONAL_PROGRAMME_POLICY)return {};
+ const programmeBinding=fictionalProgrammeBindings(e.flowSeed)[programme.id];
+ return {programmeBinding,programmeLabel:fictionalProgrammeLabel(programmeBinding)};
+}
+function existingBinding(record){return record?.programmeBinding?{programmeBinding:record.programmeBinding}:{};}
+function offer(p,route,programme,merit,status,date){
+ const chosen=route==='special'?p.special:route==='stars'||route==='stars8'?p.stars:p.applications.find(a=>a.programmeId===programme.id);
+ return {id:`${route}:${programme.id}`,route,programmeId:programme.id,programmeLabel:chosen?.programmeLabel??programme.label,...existingBinding(chosen),university:programme.university,group:programme.group,field:programme.field,merit,publishedStatus:status,publishedAt:date,status,date};}
 const ordered=p=>PROGRAMMES.filter(c=>p.intent==='technical'?c.kind==='technical':c.group===p.group||c.group===p.secondaryGroup).sort((a,b)=>Math.abs(a.threshold-(p.gsat?.score??p.schoolAverage))+0.01*a.threshold-(Math.abs(b.threshold-(p.gsat?.score??p.schoolAverage))+0.01*b.threshold));
 const participationFor=e=>({skills:Object.values(e.students).filter(p=>p.skills).map(p=>p.personId),gsat:Object.values(e.students).filter(p=>p.gsat?.registered).map(p=>p.personId),listening:Object.values(e.students).filter(p=>p.intent!=='work'&&active(p)).map(p=>p.personId),application:Object.values(e.students).filter(p=>p.applications.some(a=>a.status==='screened')).map(p=>p.personId),stars8:Object.values(e.students).filter(p=>p.stars?.status==='interview-eligible').map(p=>p.personId)});
-function confirm(p,o,date){need(!p.confirmed,'conflicting confirmed offers');o.status='confirmed';o.confirmedAt=date;p.decisions.push({date,sourceOrder:null,decision:{kind:'confirm',offerId:o.id,basis:'simulated-student-preference',intent:p.intent}});p.confirmed={offerId:o.id,route:o.route,programmeId:o.programmeId,date};p.route=o.route;for(const other of p.offers)if(other!==o&&['regular','waitlist','allocated'].includes(other.status))other.status='declined';p.pending=[];}
-function profile(s,id,continuous,date,policy,seed){const l=s.students[id];need(l,'existing learner required');const modern=policy===GENERAL_ENTRANCE_POLICY;const group=l.track==='science'?(hash(id)%4===0?8:2):l.track==='humanities'?1:1+hash(id)%8;return {personId:id,joinedAt:date,...(modern?{graduationFlow:graduationFlow(seed,id)}:{}),intent:l.aspiration==='retake'?'retake':!modern&&l.aspiration==='work'?'work':l.aspiration==='technical'||l.track==='vocational'?'technical':'university',group,secondaryGroup:1+hash(id+'interest')%8,preparation:clamp(readiness(l)),schoolAverage:ability(l),continuous,starsGroups:[1,2,3,8],specialInterest:hash(id+'special')%3===0,route:'exploring',mocks:[],offers:[],applications:[],decisions:[],restrictions:{},pending:[],guidance:[]};}
+function confirm(p,o,date){need(!p.confirmed,'conflicting confirmed offers');o.status='confirmed';o.confirmedAt=date;p.decisions.push({date,sourceOrder:null,decision:{kind:'confirm',offerId:o.id,basis:'simulated-student-preference',intent:p.intent}});p.confirmed={offerId:o.id,route:o.route,programmeId:o.programmeId,...existingBinding(o),date};p.route=o.route;for(const other of p.offers)if(other!==o&&['regular','waitlist','allocated'].includes(other.status))other.status='declined';p.pending=[];}
+function profile(s,id,continuous,date,policy,seed,flowPolicy){const l=s.students[id];need(l,'existing learner required');const modern=policy===GENERAL_ENTRANCE_POLICY;const group=l.track==='science'?(hash(id)%4===0?8:2):l.track==='humanities'?1:1+hash(id)%8;return {personId:id,joinedAt:date,...(modern?{graduationFlow:flowPolicy===STUDENT_FLOW_POLICY?'education':graduationFlow(seed,id)}:{}),intent:l.aspiration==='retake'?'retake':!modern&&l.aspiration==='work'?'work':l.aspiration==='technical'||l.track==='vocational'?'technical':'university',group,secondaryGroup:1+hash(id+'interest')%8,preparation:clamp(readiness(l)),schoolAverage:ability(l),continuous,starsGroups:[1,2,3,8],specialInterest:hash(id+'special')%3===0,route:'exploring',mocks:[],offers:[],applications:[],decisions:[],restrictions:{},pending:[],guidance:[]};}
 const recordedGrades=p=>p.gsat?.published&&p.gsat.results?{published:true,subjects:Object.fromEntries(
  Object.entries(p.gsat.results).map(([subject,mark])=>[subject,mark.grade15]))}:null;
 const starsGrade=(p,c)=>subjectAdmissionGrades(c,recordedGrades(p),'stars');
@@ -71,9 +82,11 @@ export function applyEntrance(s,i){
  if(node==='init'){
   need(!s.entrance&&s.version===2&&i.policy===(s.paths===GENERAL_HIGH_SCHOOL_PATHS?GENERAL_ENTRANCE_POLICY:ENTRANCE_POLICY)&&!s.admissions.some(a=>a.year===i.cohort+2),'incompatible or already initialized entrance policy');
   need(i.gsatPolicy===undefined||i.gsatPolicy===GSAT_JOURNAL_POLICY&&i.policy===GENERAL_ENTRANCE_POLICY,'incompatible GSAT journal policy');
+  need(i.fictionalProgrammePolicy===undefined||i.fictionalProgrammePolicy===FICTIONAL_PROGRAMME_POLICY&&i.gsatPolicy===GSAT_JOURNAL_POLICY,'incompatible fictional programme policy');
+  need(i.studentFlowPolicy===undefined||i.studentFlowPolicy===STUDENT_FLOW_POLICY&&i.gsatPolicy===GSAT_JOURNAL_POLICY,'incompatible student flow policy');
   const ranking=schoolRanking(s,i.cohort),students={};
-  for(const id of i.people){students[id]=profile(s,id,i.continuousIds.includes(id),date,i.policy,i.seed);const rank=ranking.find(r=>r.personId===id);if(rank)students[id].schoolAverage=rank.average;}
-  s.entrance={policy:i.policy,...(i.policy===GENERAL_ENTRANCE_POLICY?{flowSeed:i.seed}:{}),cohort:i.cohort,adoptedAt:date,...(i.gsatPolicy?{gsatPolicy:i.gsatPolicy}:{}),random:createRandom(hash(i.seed)).snapshot(),completed:[],students};return {policy:i.policy,people:i.people.length,...proof(s.entrance,i.people)};
+  for(const id of i.people){students[id]=profile(s,id,i.continuousIds.includes(id),date,i.policy,i.seed,i.studentFlowPolicy);const rank=ranking.find(r=>r.personId===id);if(rank)students[id].schoolAverage=rank.average;}
+  s.entrance={policy:i.policy,...(i.policy===GENERAL_ENTRANCE_POLICY?{flowSeed:i.seed}:{}),...(i.fictionalProgrammePolicy?{fictionalProgrammePolicy:i.fictionalProgrammePolicy}:{}),cohort:i.cohort,adoptedAt:date,...(i.gsatPolicy?{gsatPolicy:i.gsatPolicy}:{}),...(i.studentFlowPolicy?{studentFlowPolicy:i.studentFlowPolicy}:{}),random:createRandom(hash(i.seed)).snapshot(),completed:[],students};return {policy:i.policy,people:i.people.length,...proof(s.entrance,i.people)};
  }
  const e=s.entrance;need(e&&[ENTRANCE_POLICY,GENERAL_ENTRANCE_POLICY].includes(e.policy),'entrance policy required');const modern=e.policy===GENERAL_ENTRANCE_POLICY;
  if(node==='guidance'){
@@ -95,6 +108,14 @@ export function applyEntrance(s,i){
     'AST choices need an eligible student and reviewed within-window subject evidence');
    p.astChoice={date,sourceOrder:i.sourceOrder,receiptId:i.basisFactId,subjects:[...d.subjects]};
   }
+  else if(d.kind==='employment-choice'){
+   assertShape(d,['kind']);
+   need(e.studentFlowPolicy===STUDENT_FLOW_POLICY&&active(p)&&p.graduationFlow==='education'&&!p.employmentChoice&&
+    p.gsat?.registered&&p.gsat.published&&e.completed.some(n=>n.kind==='subject-register'&&n.date<=date)&&
+    Number.isSafeInteger(i.sourceOrder)&&i.sourceOrder>0&&typeof i.basisFactId==='string'&&i.basisFactId,
+   'voluntary employment requires the student and verified record after June registration; a confirmed offer cannot be displaced');
+   p.employmentChoice={date,receiptId:i.basisFactId,sourceOrder:i.sourceOrder,submittedBy:p.personId};
+  }
   else if(d.kind==='decline'){assertShape(d,['kind','offerId']);const o=p.offers.find(o=>o.id===d.offerId);need(o&&['regular','waitlist','allocated'].includes(o.status),'declinable published offer required');o.status='declined';o.declinedAt=date;}
   else need(false,'unknown student decision');
   p.decisions.push({date,sourceOrder:i.sourceOrder,decision:structuredClone(d)});return {personId:p.personId,decision:structuredClone(d),participation:participationFor(e),...proof(e,[p.personId])};
@@ -104,7 +125,7 @@ export function applyEntrance(s,i){
  }
  need(!e.completed.some(n=>n.id===i.nodeId)&&date>=e.adoptedAt,'duplicate/predating entrance node');
  need(['mock-gsat','mock-subject','special-register','special-result','special-confirm','gsat-register','listening-exam','listening-exam-second','listening-release','skills-exam','gsat-exam','gsat-release','stars-nominate','stars-screen','stars-second-round','application-register','application-screen','application-review','application-result','stars8-interview','stars8-result','application-allocation','application-confirm','subject-register'].includes(node),'unknown or future admissions phase');
- for(const id of i.people??[]){e.students[id]??=profile(s,id,i.continuousIds.includes(id),date,e.policy,e.flowSeed);e.students[id].continuous=i.continuousIds.includes(id);}
+ for(const id of i.people??[]){e.students[id]??=profile(s,id,i.continuousIds.includes(id),date,e.policy,e.flowSeed,e.studentFlowPolicy);e.students[id].continuous=i.continuousIds.includes(id);}
  const rng=restoreRandom(e.random),students=Object.values(e.students).filter(p=>!i.people||i.people.includes(p.personId)),changes=[];
  if(node==='stars-nominate'){
   const ranks=schoolRanking(s,e.cohort);e.ranking=structuredClone(ranks);const quotas={};
@@ -114,7 +135,7 @@ export function applyEntrance(s,i){
     ordered(p).find(c=>p.starsGroups.includes(c.group)&&prerequisites(p,c)&&p.gsat.score>=c.threshold);if(!c)continue;
    const key=`${c.university}:${c.group}`,priorityKey=`${c.university}:${c.group<=3?'1-3':c.group}`;
    if((quotas[key]??0)>=2)continue;quotas[key]=(quotas[key]??0)+1;quotas[priorityKey+'priority']=(quotas[priorityKey+'priority']??0)+1;
-   p.stars={programmeId:c.id,university:c.university,group:c.group,rank:rank.rank,percentile:rank.percentile,termIds:rank.termIds,nomination:quotas[key],priority:quotas[priorityKey+'priority'],status:'nominated'};changes.push(p.personId);
+   p.stars={programmeId:c.id,...programmeBindingFields(e,c),university:c.university,group:c.group,rank:rank.rank,percentile:rank.percentile,termIds:rank.termIds,nomination:quotas[key],priority:quotas[priorityKey+'priority'],status:'nominated'};changes.push(p.personId);
   }
  }
  const starsPlaced=new Set();
@@ -122,7 +143,7 @@ export function applyEntrance(s,i){
  if(e.gsatPolicy&&node==='application-screen')scoredScreen(students);
  for(const p of students.sort((a,b)=>(a.stars?.priority??999)-(b.stars?.priority??999)||a.personId.localeCompare(b.personId))){const l=s.students[p.personId];if(!l)continue;const before=initialApplications?.get(p.personId)??JSON.stringify(p);const past=Object.values(s.terms).filter(t=>t.closed&&t.year>=e.cohort&&t.year<=e.cohort+2).flatMap(t=>t.results.filter(r=>r.id===p.personId).map(r=>r.average));if(past.length)p.schoolAverage=mean(past);
   if(node.startsWith('mock-')&&(node==='mock-gsat'||subjectEligible(p))){const mark=scoreFor(p,l,rng);p.mocks.push({nodeId:i.nodeId,family:node==='mock-gsat'?'gsat':'subject',score:mark,date,countsTowardSemester:false});p.preparation=clamp(p.preparation+(mark<60?2:1));}
-  if(node==='special-register'&&p.specialInterest&&p.intent==='university'&&p.graduationFlow!=='employment'&&p.preparation>=70){p.special={programmeId:ordered(p)[0].id,status:'registered'};}
+  if(node==='special-register'&&p.specialInterest&&p.intent==='university'&&p.graduationFlow!=='employment'&&p.preparation>=70){const c=ordered(p)[0];p.special={programmeId:c.id,...(c.group<=3?programmeBindingFields(e,c):e.fictionalProgrammePolicy?{programmeLabel:'特殊選才（校系資格待核對）'}:{}),status:'registered'};}
   if(node==='special-result'&&p.special){const c=PROGRAMMES.find(c=>c.id===p.special.programmeId),merit=clamp(ability(l)*0.3+p.schoolAverage*0.25+p.preparation*0.3+readiness(l)*0.15+rng.uniform(-3,3));const o=offer(p,'special',c,merit,merit>=c.interviewThreshold+8?'regular':'rejected',date);p.offers.push(o);p.special.status=o.status;}
   if(node==='special-confirm'){const o=p.offers.find(o=>o.route==='special'&&o.status==='regular');if(o)confirm(p,o,date);}
   if(node==='listening-exam'&&p.intent!=='work'&&active(p)){const english=l.subjects['英文'];p.listening={examDate:date,published:false,sealedScore:clamp(english.mastery*0.7+p.preparation*0.3+rng.uniform(-5,5))};}
@@ -163,7 +184,7 @@ export function applyEntrance(s,i){
   }
   if(node==='stars-second-round'&&p.stars?.status==='second-round-pending'){const c=PROGRAMMES.find(c=>c.id===p.stars.programmeId),placed=students.filter(other=>other.confirmed?.programmeId===c.id).length+(e.recommendationReservations??[]).filter(r=>r.programmeId===c.id).length;p.stars.round=2;p.stars.status=placed<c.capacity?'admitted':'rejected';if(p.stars.status==='admitted'){const o=offer(p,'stars',c,e.gsatPolicy?starsGrade(p,c).score100:p.gsat.score,'regular',date);p.offers.push(o);confirm(p,o,date);p.restrictions.application=true;}}
   if(node==='application-register'&&available(p)&&p.gsat?.published&&['university','technical'].includes(p.intent)){
-   const choices=[...ordered(p),...(p.intent==='university'&&p.technicalBackup?ordered({...p,intent:'technical'}):[])];p.applications=choices.filter(c=>prerequisites(p,c)).filter(c=>!(c.group===8&&c.university===p.restrictions.sameMedicalUniversity)).map((c,preference)=>({programmeId:c.id,programmeLabel:c.label,preference:preference+1,route:c.kind==='technical'?'technical':'application',status:'registered'}));for(const route of ['application','technical'])need(p.applications.filter(a=>a.route===route).length<=6,'six choices per admissions channel');for(const c of PROGRAMMES.filter(c=>c.kind==='technical'))need(p.applications.filter(a=>PROGRAMMES.find(x=>x.id===a.programmeId).university===c.university).length<=c.perSchoolLimit,'technical school choice cap');
+   const choices=[...ordered(p),...(p.intent==='university'&&p.technicalBackup?ordered({...p,intent:'technical'}):[])];p.applications=choices.filter(c=>prerequisites(p,c)).filter(c=>!(c.group===8&&c.university===p.restrictions.sameMedicalUniversity)).map((c,preference)=>({programmeId:c.id,programmeLabel:c.label,...programmeBindingFields(e,c),preference:preference+1,route:c.kind==='technical'?'technical':'application',status:'registered'}));for(const route of ['application','technical'])need(p.applications.filter(a=>a.route===route).length<=6,'six choices per admissions channel');for(const c of PROGRAMMES.filter(c=>c.kind==='technical'))need(p.applications.filter(a=>PROGRAMMES.find(x=>x.id===a.programmeId).university===c.university).length<=c.perSchoolLimit,'technical school choice cap');
   }
   if(node==='application-screen')for(const a of p.applications){const c=PROGRAMMES.find(c=>c.id===a.programmeId);if(!e.gsatPolicy){need(a.status==='registered','application stage order');a.status=prerequisites(p,c)&&p.gsat.score>=c.threshold?'screened':'rejected';}else need(['screened','rejected'].includes(a.status),'application stage order');a.screenedAt=date;}
   if(node==='application-review')for(const a of p.applications.filter(a=>a.status==='screened')){a.portfolio=structuredClone(i.portfolio?.[p.personId]??{courseTermIds:[],activityOrders:[],personalHistoryOrders:[]});a.review=clamp(p.schoolAverage*0.35+p.preparation*0.4+readiness(l)*0.25+Math.min(3,(a.portfolio.activityOrders.length+a.portfolio.personalHistoryOrders.length)*.1)+rng.uniform(-4,4));if(e.gsatPolicy&&a.route==='technical')rng.next();else a.interview=scoreFor(p,l,rng);a.status='reviewed';a.reviewedAt=date;}
@@ -188,7 +209,7 @@ export function applyEntrance(s,i){
    if(!p.astChoice?.subjects.length){
     const chosen=chooseJuneSubjects(p);
     if(chosen?.subjects.length)p.astChoice={date,sourceOrder:i.sourceOrder,receiptId,
-     subjects:chosen.subjects,programmeIds:chosen.programmeIds,submittedBy:p.personId,basis:SUMMER_STUDENT_CHOICE};
+     subjects:chosen.subjects,programmeIds:chosen.programmeIds,...fictionalChoiceBindings(e,chosen.programmeIds),submittedBy:p.personId,basis:SUMMER_STUDENT_CHOICE};
    }
    // Mandatory means a sourced attempt even if legitimate criteria exclude every
    // option. Never convert an invalid school/subject into an eligible submission.
@@ -213,11 +234,10 @@ export function applyEntrance(s,i){
  const participation={skills:students.filter(p=>p.skills).map(p=>p.personId),gsat:students.filter(p=>p.gsat?.registered).map(p=>p.personId),listening:students.filter(p=>p.intent!=='work'&&active(p)).map(p=>p.personId),application:students.filter(p=>p.applications.some(a=>a.status==='screened')).map(p=>p.personId),stars8:students.filter(p=>p.stars?.status==='interview-eligible').map(p=>p.personId)};
  e.random=rng.snapshot();e.completed.push({id:i.nodeId,kind:node,date,sourceOrder:i.sourceOrder});return {nodeId:i.nodeId,node,date,changed:[...new Set(changes)],participation,...proof(e,[...new Set(changes)]),...(node==='stars-nominate'?{schoolCompetition:{ranking:structuredClone(e.ranking),reservations:structuredClone(e.recommendationReservations)}}:{})};
 }
-export function publicEntrance(e){if(!e)return null;const copy=structuredClone(e);delete copy.random;delete copy.flowSeed;for(const p of Object.values(copy.students)){delete p.graduationFlow;if(p.gsat&&!p.gsat.published){delete p.gsat.sealedScore;delete p.gsat.sealedSubjects;delete p.gsat.sealedResults;}if(p.gsat&&e.gsatPolicy)delete p.gsat.score;if(p.listening&&!p.listening.published)delete p.listening.sealedScore;if(p.skills&&!p.skills.published)delete p.skills.sealedScores;for(const a of p.applications)if(!a.publishedAt){delete a.review;delete a.interview;}if(p.stars?.status==='interviewed')delete p.stars.interview;}return copy;}
+export function publicEntrance(e){if(!e)return null;const copy=structuredClone(e);delete copy.random;delete copy.flowSeed;for(const p of Object.values(copy.students)){if(e.fictionalProgrammePolicy&&p.route==='exploring')p.planningProgrammes=ordered(p).flatMap(c=>{const fields=programmeBindingFields(e,c);return fields.programmeBinding?[{programmeId:c.id,...fields}]:[];});delete p.graduationFlow;if(p.gsat&&!p.gsat.published){delete p.gsat.sealedScore;delete p.gsat.sealedSubjects;delete p.gsat.sealedResults;}if(p.gsat&&e.gsatPolicy)delete p.gsat.score;if(p.listening&&!p.listening.published)delete p.listening.sealedScore;if(p.skills&&!p.skills.published)delete p.skills.sealedScores;for(const a of p.applications)if(!a.publishedAt){delete a.review;delete a.interview;}if(p.stars?.status==='interviewed')delete p.stars.interview;}return copy;}
 
-/** The scripted post-career outcome, not a June announcement or a July score.
- * Preserve every normal offer/threshold. Only the separate, guaranteed
- * epilogue allocation may select an open pathway when no regular offer exists. */
+/** Read confirmed placements. The historical epilogue continuation below is
+ * restricted to pre-journal historical policy; formal new careers never use it. */
 export function postCareerPlacements(e,graduateIds){
  if(e?.policy!==GENERAL_ENTRANCE_POLICY)return null;
  need(e.completed.some(n=>n.kind==='gsat-release')&&e.completed.some(n=>n.kind==='subject-register'),'complete the scheduled admissions calendar before recording post-career placements');
@@ -225,13 +245,13 @@ export function postCareerPlacements(e,graduateIds){
  // Previously saved policy and research snapshots keep their historical code.
  if(e.gsatPolicy)return [...new Set(graduateIds)].sort().flatMap(personId=>{
   const p=e.students[personId];need(p,'post-career graduate lacks an entrance profile');
-  if(p.graduationFlow==='employment'){
+  if(e.studentFlowPolicy!==STUDENT_FLOW_POLICY&&p.graduationFlow==='employment'){
    need(!p.confirmed,'employment and continued study cannot both be confirmed');
    return [{personId,flow:'employment',placement:null}];
   }
   const result=p.confirmed,offer=result&&p.offers.find(o=>o.id===result.offerId&&o.route===result.route&&
    o.programmeId===result.programmeId&&o.status==='confirmed'&&o.confirmedAt===result.date);
-  return offer?[{personId,flow:'education',placement:{route:result.route,programmeId:result.programmeId,source:'confirmed-offer'}}]:[];
+  return offer?[{personId,flow:'education',placement:{route:result.route,programmeId:result.programmeId,...existingBinding(result),source:'confirmed-offer'}}]:[];
  });
  return [...new Set(graduateIds)].sort().map(personId=>{
   const p=e.students[personId];need(p,'post-career graduate lacks an entrance profile');
@@ -281,7 +301,7 @@ export function postCareerContinuation(academic,outcomes){
    else if(equivalent&&p.gsat?.registered&&p.gsat.published&&
      (confirmed.route==='application'&&programme.kind==='university'||confirmed.route==='technical'&&programme.kind==='technical')){
     routeEligibility='confirmed';
-    placements.set(personId,{personId,flow:'education',placement:{route:confirmed.route,programmeId:confirmed.programmeId,source:'confirmed-offer'}});
+    placements.set(personId,{personId,flow:'education',placement:{route:confirmed.route,programmeId:confirmed.programmeId,...existingBinding(confirmed),source:'confirmed-offer'}});
    }
   }
   return {personId,secondarySchool:{graduated:diploma,credential,transcriptTermIds},educationEligibility,

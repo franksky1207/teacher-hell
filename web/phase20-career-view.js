@@ -1,10 +1,12 @@
+import {fictionalProgrammeLabel} from '../src/runtime/academics.js';
+import {readStudentSummerDestination} from './summer-admissions-view.js';
 import {labelParts} from './ui-label.js';
 import {seatNameMarkup} from './seat-label.js';
 import {retrySemester} from '../src/runtime/retry-checkpoint.js';
 import {PHASE20_RATING_WEIGHTS} from '../src/runtime/phase20-rating.js';
 import {readCareerCompletion} from '../src/runtime/career.js';
 import {readSemesterReviews,REVIEW_KEY} from '../src/runtime/reviews.js';
-import {readAdmissions,academicState} from '../src/runtime/academics.js';
+import {readAdmissions,academicState,admissionProgrammeLabel} from '../src/runtime/academics.js';
 import {yearData} from '../src/calendar/calendar.js';
 import {seasonForDate} from '../src/calendar/season.js';
 import {seatNumbers} from '../src/runtime/seats.js';
@@ -17,7 +19,7 @@ const score=n=>Number.isFinite(n)?n.toLocaleString('zh-TW',{maximumFractionDigit
 const k='teacher-hell/world';
 const grades=['高一','高二','高三'];
 const label=(i)=>grades[Math.floor(i/2)]+(i%2?'下':'上')+'學期';
-export function projectPhase20CareerView(world){
+export function projectPhase20CareerView(world,{summer=null}={}){
  const rt=world.extensions[k],now=world.position.date,r=world.numeric.evolution.world.registry;
  const reviews=readSemesterReviews(world),career=readCareerCompletion(world),teacher=projectNotebookTeacher(world);
  const academic=academicState(world),release=academic.entrance?readAdmissions(world,null,academic):null;
@@ -61,9 +63,13 @@ export function projectPhase20CareerView(world){
  const album=archive?.data.outcomes.map(o=>{
   const id=o.personId,student=release?.students[id],validOffers=student?.offers.filter(x=>x.publishedAt&&x.publishedAt<=now)??[];
   const accepted=student?.confirmed&&validOffers.find(x=>x.id===student.confirmed.offerId);
+  const later=readStudentSummerDestination(summer,id);
+  const destination=later?.status==='employment'?'畢業後直接就業':later?
+   (fictionalProgrammeLabel(later.programmeBinding)??admissionProgrammeLabel(later.programmeId))+
+   (later.status==='confirmed'?'（已確認）':'（已放榜，待確認）'):null;
   return {id,name:r.profiles[id]?.displayName??'班級成員',seat:seats.get(id)??null,art:studentArtForActor(r,id),
    graduate:o.qualification.eligible?'符合畢業資格':o.qualification.certificateEligible?'符合修業證明條件':'尚未符合畢業資格',
-   admissions:accepted?.programmeLabel??(validOffers.length?'已有公開結果，未顯示為確認錄取':null)};
+   admissions:destination??accepted?.programmeLabel??(validOffers.length?'已有公開結果，未顯示為確認錄取':null)};
  }).sort((a,b)=>(a.seat??Infinity)-(b.seat??Infinity))??null;
  return {stages,markers:markers.sort((a,b)=>a.date.localeCompare(b.date)),date:now,season:seasonForDate(now),album,
   terminal:career?{date:career.at?.date??now,status:career.rating.status,score:career.rating.score,grade:career.rating.grade,

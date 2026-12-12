@@ -1,8 +1,9 @@
 import {renderSummerAdmissions} from './summer-admissions-view.js';
-import {admissionProgrammeLabel} from '../src/runtime/academics.js';
+import {admissionProgrammeLabel,fictionalProgrammeLabel,earlierAdmissionLabel} from '../src/runtime/academics.js';
 import {installGameDevice} from './game-device.js';
 import {renderPlannedSummerCalendar} from './summer-admissions-calendar-view.js';
-import {savedEndingView,savedEndingPageIndex,readEndingBookmark,storeEndingBookmark,endingDestinationRows,renderEndingDestinations} from './phase22-ending-view.js';
+import {savedEndingView,savedEndingPageIndex,readEndingBookmark,storeEndingBookmark} from './phase22-ending-view.js';
+import {withEndingAfterword} from './phase22-ending-pages.js';
 import {pendingPhase21dNarration} from '../src/runtime/phase21d-narration.js';
 import {rescueCardInventory,rescueCardEligibleStates} from '../src/runtime/rescue-card-state.js';
 import {hasBalance21D} from '../src/player/phase21d-balance.js';
@@ -89,7 +90,7 @@ const mountGameScene=(entry)=>mountSceneBackground(app,entry,{device:gameDevice.
 const progressionOptions={enablePCareer:true,enableTGCareer:true,enableP6:true};
 const storage=createIndexedDBStorage({factory:indexedDB,namespace:'test',testId:'preview-no-events'});
 let current=null,slot=0,draft=null,proposal=null,screen='home',openingPage=0,storyBusy=false;
-let endingPlayback=null,endingDestinations=null;
+let endingPlayback=null;
 let ceremonyPage=0,pCareerReplay=null,pAutoFailure=null,pVacationRunning=false;
 function schedulePCareerAction(world,next){
  const {request}=next;
@@ -328,7 +329,8 @@ function currentSemesterStart(w,phase){
  const dates=yearData(y,w.extensions['teacher-hell/world'].plan.calendarVersion);return phase.endsWith(':autumn')?dates.summerCamp:dates.winterFinal;
 }
 async function paintEndingPlayback(){
- const owner=endingPlayback,{sequence,page}=owner,{html,entry}=savedEndingView(sequence,page);
+ const owner=endingPlayback,{sequence,page,context}=owner;
+ const {html,entry}=savedEndingView(sequence,page,context);
  set(html);app.dataset.sceneName=entry.filename??'neutral';
  const canAnimate=!matchMedia('(prefers-reduced-motion: reduce)').matches;
  const actors=[...app.querySelectorAll('.phase22-ending .story-actor')];
@@ -345,9 +347,11 @@ async function paintEndingPlayback(){
   await Promise.all(entering);
  }finally{unlock();}
  if(endingPlayback===owner&&owner.page===page)
-  app.querySelector('[data-story-action="next"],[data-story-action="finish"]')?.focus({preventScroll:true});
+  app.querySelector('[data-story-action="next"],[data-story-action="finish"],[data-action="ending-seal"]')?.focus({preventScroll:true});
 }
 async function turnEndingPage(action){
+ if(action==='finish'&&endingPlayback.sequence.pages[endingPlayback.page].act==='rating'&&
+  current.snapshot().payload.summer?.stage!=='sealed')return;
  const next=savedEndingPageIndex(endingPlayback.sequence,endingPlayback.page,action);
  if(next===endingPlayback.page)return;
  const unlock=lockControls();
@@ -356,10 +360,12 @@ async function turnEndingPage(action){
    await Promise.all([...app.querySelectorAll('.phase22-ending .story-actor')].map(a=>
     a.animate?.([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(8px)'}],
      {duration:180,easing:'ease-in',fill:'forwards'})?.finished.catch(()=>{})));
-  if(!endingPlayback.replay)storeEndingBookmark(preferenceStorage(),endingPlayback.sequence.completionId,next);
+  const {page,sequence,replay}=endingPlayback;
+  const paused=next===null&&sequence.pages[page].act==='july';
+  if(!replay)storeEndingBookmark(preferenceStorage(),sequence.completionId,paused?page:next);
   if(next===null){
-   endingDestinations=endingPlayback.sequence;
-   endingPlayback=null;showGame();app.querySelector('[data-ending-destinations] summary')?.focus();
+   endingPlayback=null;showGame();
+   app.querySelector(paused?'[data-action^="summer-advance:"]':'[data-action="ending-open"]')?.focus();
   }else{endingPlayback.page=next;await paintEndingPlayback();}
  }finally{unlock();}
 }
@@ -452,9 +458,8 @@ function completionCard(w){
  const frozen=['teacher-frozen','admissions-pending'].includes(stage);
  const school=w.numeric.evolution.world.registry;
  const endingButton=readEndingBookmark(preferenceStorage(),d.id);
- const destinations=endingDestinations?.completionId===d.id&&summer?renderEndingDestinations(
-  endingDestinationRows(endingDestinations,d,summer),admissionProgrammeLabel):'';
- return `<h3>${years}任期完成</h3><p>${esc(d.rating.status==='pending'?'三年總評尚未開放':d.rating.grade??'證據不足，未評等')}${d.rating.score===null?'':'・'+value(d.rating.score)}</p><p>完成於 ${esc(w.position.date)}。${frozen?'教師成果已凍結；升學後續尚未封存。':'此槽為唯讀。'}</p><p>${button('結局與任期成果','completion-details')}${isIntegratedDirectCareer(w)&&d.years===3&&w.position.date==='2029-06-29'?button(endingButton.read?'重看回憶與謝幕':endingButton.page?'繼續回憶與謝幕':'閱讀回憶與謝幕','ending-open'):''}</p>${destinations}${renderPlannedSummerCalendar(stage)}${renderSummerAdmissions(summer,{studentName:id=>school.profiles[id]?.displayName,programmeName:admissionProgrammeLabel})}`;
+ const summary=!frozen?`<p>${esc(d.rating.status==='pending'?'三年總評尚未開放':d.rating.grade??'證據不足，未評等')}${d.rating.score===null?'':'・'+value(d.rating.score)}</p>`:'';
+ return `<h3>${years}任期完成</h3>${summary}<p>完成於 ${esc(w.position.date)}。${frozen?'教師成果已凍結；升學後續尚未封存。':'此槽為唯讀。'}</p><p>${!frozen?button('結局與任期成果','completion-details'):''}${isIntegratedDirectCareer(w)&&d.years===3&&w.position.date==='2029-06-29'?button(endingButton.read?'重看回憶與謝幕':endingButton.page?'繼續回憶與謝幕':'閱讀回憶與謝幕','ending-open'):''}</p>${renderPlannedSummerCalendar(stage)}${renderSummerAdmissions(summer,{studentName:id=>school.profiles[id]?.displayName,programmeName:admissionProgrammeLabel})}`;
 }
 function vacationControls(w){
  if(pVacationRunning)return '<p data-p-career-vacation role="status">正在依校曆推進假期…</p>';
@@ -481,7 +486,7 @@ function progressionControls(w){
  if(inv?.pendingUse||inv?.supply.pending)return '<p role="status">請先完成已保存的救命卡提示。</p>';
  if(rescueCardSupplyOpportunity(w))return '<p>'+button('處理今日的小確幸','rescue-supply-draw')+'</p>';
  const next=nextProgression(w,progressionOptions);if(next.automaticP||next.automaticTG)return schedulePCareerAction(w,next);if(w.extensions['teacher-hell/world'].plan.vacation&&next.status==='action'){const controls=vacationControls(w);if(controls)return controls;}if(next.status==='review-required')return `<p>${button('閱讀學期報告','review-open')}</p>`;return next.status==='action'?`<p>${button(next.label,'progress')}</p>`+vacationControls(w):`<p role="status">${esc(next.label??({ 'review-required':'請先閱讀學期報告','attention-required':'請先處理事件','failed':'本次任期已結束',boundary:'已到結算邊界' }[next.status]??''))}</p>`;}
-function forgetCurrentView(){directionDeferred.clear();endingPlayback=null;endingDestinations=null;resetNotebook();current=null;displayedSession=null;displayedWorld=null;displayedToken=null;notebookCache.clear();notebookOwner=null;}
+function forgetCurrentView(){directionDeferred.clear();endingPlayback=null;resetNotebook();current=null;displayedSession=null;displayedWorld=null;displayedToken=null;notebookCache.clear();notebookOwner=null;}
 const writesSave=data=>['request','initialize','restart','replaceOpening','import','delete','retry','summerAdvance'].some(k=>Object.hasOwn(data,k));
 function workerRead(data){
  if(writesSave(data)&&!gameDevice.allowed())return Promise.reject(Object.assign(Error('請先轉回可遊玩的方向。'),{code:'DIRECTION'}));
@@ -787,20 +792,33 @@ if(cmd==='career-guide-chapter'){
  if(!current||!careerResult(gameData())||app.querySelector('.overlay'))return;
  notebookTab='career';careerOptions={...careerOptions,mode:'rating'};await paintNotebook({initial:true,trigger:el});return;
 }if(cmd==='summer-advance'){
- if(!current||!careerResult(gameData())||current.snapshot().payload.summer?.next?.id!==arg)return;
+ if(arg==='seal'||!current||!careerResult(gameData())||current.snapshot().payload.summer?.next?.id!==arg)return;
  await storageAction('正在確認並保存正式升學紀錄…',async()=>{
   const {record}=await workerRead({slot,summerAdvance:arg,expectedToken:displayedToken});
   current={snapshot:()=>record};showGame();
+ });
+ return;
+}if(cmd==='ending-seal'){
+ if(!current||endingPlayback?.sequence.pages[endingPlayback.page]?.act!=='rating'||
+  current.snapshot().payload.summer?.next?.id!=='seal')return;
+ const id=endingPlayback.sequence.completionId;
+ await storageAction('正在封存完整生涯…',async()=>{
+  const {record}=await workerRead({slot,summerAdvance:'seal',expectedToken:displayedToken});
+  if(record.payload.graduationStage!=='sealed')throw Error('完整生涯尚未封存');
+  storeEndingBookmark(preferenceStorage(),id,null);
+  current={snapshot:()=>record};endingPlayback=null;showGame();
  });
  return;
 }if(cmd==='ending-open'){
  if(!current||app.querySelector('.overlay'))return;
  const owner=current,unlock=lockControls();
  try{
-  const sequence=await notebookData('ending');
-  if(!sequence||owner!==current||endingPlayback)return;
+  const raw=await notebookData('ending');
+  if(!raw||owner!==current||endingPlayback)return;
+  const {summer}=current.snapshot().payload,sequence=withEndingAfterword(raw,summer);
   const bookmark=readEndingBookmark(preferenceStorage(),sequence.completionId);
-  endingPlayback={sequence,page:bookmark.page<sequence.pages.length?bookmark.page:0,replay:bookmark.read};
+  endingPlayback={sequence,page:bookmark.page<sequence.pages.length?bookmark.page:0,replay:bookmark.read,
+   context:{summer,completion:readCareerCompletion(gameData()),programmeName:(id,binding,route)=>fictionalProgrammeLabel(binding)??earlierAdmissionLabel(id,route)}};
   showGame();
  }finally{unlock();}
  return;

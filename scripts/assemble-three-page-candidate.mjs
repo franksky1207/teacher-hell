@@ -58,7 +58,7 @@ try{
 // Engineering smoke fixtures and asset documentation stay in the local build only.
 const localOnly=new Set(['health.html','health.css','health.js','assets/README.md']);
 export function skipWebCopy(path){
- return localOnly.has(path)||['index.html','studio.html','game.js','studio.js','progress-worker.js'].includes(path);
+ return basename(path)==='.gitkeep'||localOnly.has(path)||['index.html','studio.html','game.js','studio.js','progress-worker.js'].includes(path);
 }
 
 export async function assembleThreePageCandidate(dataDir,output){

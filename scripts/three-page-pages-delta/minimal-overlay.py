@@ -261,8 +261,14 @@ generated_js = [str(out/c['path']) for c in changes if c['path'].endswith('.js')
 # Fail before emitting a verified overlay receipt if any rewrite produced invalid JS.
 subprocess.run(['node', str(Path(__file__).with_name('module-refs.mjs').resolve())],
                input=json.dumps(generated_js).encode(),stdout=subprocess.DEVNULL,check=True)
+# Inventory only. Never convert the complement into automatic deletions.
+# staged includes the three entry gates, the module graph and the worker.
+current = set(staged) | {row['path'] for row in json.loads(staged[player_path])['files']} | {'.nojekyll'}
+assert current <= after.keys(), sorted(current - after.keys())
+assert set(immutable_names) <= current, sorted(set(immutable_names) - current)
 counts=Counter(c['path'].split('/')[0] for c in changes)
-receipt={'playerManifest':player_path, 'playerManifestSHA256':sha(staged[player_path]),
+receipt={'currentPaths':sorted(current), 'reviewOnlyOutsideRelease':sorted(after.keys()-current),
+    'playerManifest':player_path, 'playerManifestSHA256':sha(staged[player_path]),
     'playerBaseline':previous['releaseId'] if previous else None, 'playerDiff':player_diff,
     'base':inv['sha'], 'sourceCommit':common['sourceCommit'], 'releaseId':rid,
     'beforeBytes':start,'afterBytes':end,'growthBytes':end-start,

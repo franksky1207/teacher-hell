@@ -55,6 +55,6 @@ test('rollout inventory rejects protected files, partial inventories, deletion a
 });
 
 test('Pages skips engineering pages and asset notes without excluding school artwork',()=>{
- for(const path of ['health.html','health.js','health.css','assets/README.md'])assert.equal(skipWebCopy(path),true,path);
+ for(const path of ['assets/characters/students/student-001/.gitkeep','health.html','health.js','health.css','assets/README.md'])assert.equal(skipWebCopy(path),true,path);
  for(const path of ['assets/backgrounds/desktop/school-health-room-shared.webp','player-resource-sw.js','story-performance-demo.js'])assert.equal(skipWebCopy(path),false,path);
 });

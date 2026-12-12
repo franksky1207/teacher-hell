@@ -1,6 +1,16 @@
-// The worker's scope is preview/ only; it never claims readers or the studio.
+// The project worker must have Pages-root scope to reload the root offline.
+// Only the two explicit player entries may navigate from or pin this cache.
 const CACHE = 'teacher-hell-player-files-v1';
-const root = new URL('../', self.registration.scope);
+const entryMode = 'preview';
+const root = new URL(entryMode === 'root' ? './' : '../', self.registration.scope);
+function entryPath(value) {
+  if (!value) return null;
+  const {origin, pathname} = new URL(value);
+  if (origin !== root.origin) return null;
+  if (pathname === root.pathname || pathname === root.pathname + 'index.html') return 'index.html';
+  if (pathname === root.pathname + 'preview/' || pathname === root.pathname + 'preview/index.html') return 'preview/index.html';
+  return null;
+}
 const marker = path => new URL('.player-cache/' + path, root).href;
 const pinCache = new Map();
 function remember(id, pin) {
@@ -37,12 +47,35 @@ async function navigate(event) {
         return offlineNotice('已有待完成的資源更新，請連線繼續。存檔未變更。');
       }
       const record=await loadRecord(cache,manifest.releaseId);
-      const response=record && await cache.match(marker('sha256/'+record.paths['preview/index.html']));
+      const response=record && await cache.match(marker('sha256/'+record.paths[entryPath(event.request.url)]));
       if(!response || !event.resultingClientId) return offlineNotice('本機啟動資源有缺漏，請連線修復。存檔未變更。');
       await putPin(cache,event.resultingClientId,record,{owner:event.resultingClientId,offline:true});
       return response;
     } catch { return offlineNotice('無法讀取本機資源，請連線修復。存檔未變更。'); }
   }
+}
+const frameTokenPattern = /^[a-f0-9-]{36}$/;
+const framePackage = /^preview\/releases\/([a-f0-9]{64})\/animation-player\/(?:program\.js|scene\.js|encounters\.js|cues\.js|moments\.js|player\.js|style\.css)$/;
+let lastGrantSweep = 0;
+const nestedAnimationClient = client => client?.url === 'about:srcdoc' && client.frameType === 'nested';
+async function bindAnimationFrame(cache, event, client, url) {
+  if (!nestedAnimationClient(client) || !entryPath(event.request.referrer)) return null;
+  const [,releaseId] = framePackage.exec(url.pathname.slice(root.pathname.length)) ?? [];
+  const token = url.searchParams.get('career-frame');
+  if (!releaseId || !frameTokenPattern.test(token ?? '')) return null;
+  const permitResponse = await cache.match(marker('frame/' + token));
+  if (!permitResponse) return null;
+  const permit = await permitResponse.json();
+  if (Date.now() >= permit.expires || permit.releaseId !== releaseId) return null;
+  const parent = await self.clients.get(permit.owner);
+  if (!entryPath(parent?.url)) return null;
+  const parentURL = new URL(parent.url);
+  parentURL.hash = '';
+  if (parentURL.href !== event.request.referrer) return null;
+  const record = await findPin(cache,permit.owner);
+  if (record?.manifest.releaseId !== releaseId) return null;
+  await putPin(cache,event.clientId,record,{owner:permit.owner,offline:record.offline});
+  return record;
 }
 async function reclaimRetired(cache) {
   if (await cache.match(marker('pending'))) return;
@@ -52,7 +85,7 @@ async function reclaimRetired(cache) {
   const previous = await cache.match(marker('previous'));
   if (previous) keep.add((await previous.json()).releaseId);
   const clients = await self.clients.matchAll({type:'all',includeUncontrolled:true});
-  const scoped = clients.filter(client => client.url.startsWith(self.registration.scope));
+  const scoped = clients.filter(client => client.type === 'window' && entryPath(client.url));
   for (const client of scoped) {
     const pin = await findPin(cache,client.id);
     // Another tab is still deciding which release to launch. Don't prune yet.
@@ -65,7 +98,7 @@ async function reclaimRetired(cache) {
     if (!record) return;
     for (const digest of Object.values(record.paths)) digests.add(digest);
   }
-  const live = new Set(scoped.map(client=>client.id));
+  const live = new Set(clients.filter(client=>entryPath(client.url)||nestedAnimationClient(client)).map(client=>client.id));
   const files = await cache.keys();
   const drop = files.filter(({url})=>{
     if (url.startsWith(marker('sha256/'))) return !digests.has(url.slice(marker('sha256/').length));
@@ -73,11 +106,38 @@ async function reclaimRetired(cache) {
     if (url.startsWith(marker('client/'))) return !live.has(url.slice(marker('client/').length));
     return false;
   });
+  for(const file of files.filter(f=>f.url.startsWith(marker('frame/')))){
+    const grant=await cache.match(file);
+    if(grant && Date.now() >= (await grant.json()).expires) drop.push(file);
+  }
   for(let i=0;i<drop.length;i+=32) await Promise.all(drop.slice(i,i+32).map(file=>cache.delete(file)));
 }
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
 self.addEventListener('message', event => {
+  if (!event.source?.id || !entryPath(event.source.url)) return;
+  if (event.data?.type === 'grant-career-animation-frame') {
+    event.waitUntil((async()=>{
+      try{
+        const cache = await caches.open(CACHE);
+        const pin = await findPin(cache,event.source.id);
+        if (!pin) throw Error('沒有已確認的動畫資源版本');
+        const token = crypto.randomUUID();
+        const now = Date.now();
+        if (now-lastGrantSweep >= 600_000) {
+          lastGrantSweep=now;
+          const tickets=(await cache.keys()).filter(f=>f.url.startsWith(marker('frame/')));
+          for(const file of tickets){
+            const old=await cache.match(file);
+            if(old && now >= (await old.json()).expires) await cache.delete(file);
+          }
+        }
+        await cache.put(marker('frame/'+token),Response.json({owner:event.source.id,releaseId:pin.manifest.releaseId,expires:now+60_000}));
+        event.ports[0]?.postMessage({token});
+      }catch(error){event.ports[0]?.postMessage({ok:false,message:error.message});}
+    })());
+    return;
+  }
   if (event.data?.type === 'reclaim-player-releases' && event.source?.id) {
     event.waitUntil((async()=>{
       try{await self.navigator.locks?.request(marker('mutation'),async()=>reclaimRetired(await caches.open(CACHE)));}
@@ -97,7 +157,7 @@ self.addEventListener('message', event => {
   if (event.data?.type === 'other-player-tabs' && event.source?.id) {
     event.waitUntil((async () => {
       const windows = await self.clients.matchAll({type:'window',includeUncontrolled:true});
-      const other = windows.some(client => client.id !== event.source.id && client.url.startsWith(self.registration.scope));
+      const other = windows.some(client => client.id !== event.source.id && entryPath(client.url));
       event.ports[0]?.postMessage({other});
     })());
     return;
@@ -145,15 +205,22 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET' || url.origin !== root.origin || !url.pathname.startsWith(root.pathname) ||
       url.pathname.startsWith(root.pathname+'.player-cache/')) return;
   if(request.mode === 'navigate'){
-    if(url.pathname===new URL(self.registration.scope).pathname || url.pathname===new URL('preview/index.html',root).pathname)
+    if(entryPath(url.href))
       event.respondWith(navigate(event));
     return;
   }
   if(!event.clientId)return;
   event.respondWith((async () => {
+    // Bookkeeping/immutable response rewriting is for player clients and their
+    // workers only. A project-scope controller must pass tool requests to HTTP.
+    const client = await self.clients.get(event.clientId);
+    if (client?.type === 'window' && !entryPath(client.url) && !nestedAnimationClient(client)) return fetch(request);
     const cache = await caches.open(CACHE);
-    const pin = await findPin(cache, event.clientId);
-    if (!pin) return fetch(request);
+    const pin = await findPin(cache, event.clientId) ?? await bindAnimationFrame(cache,event,client,url);
+    if (!pin) {
+      if (url.searchParams.has('career-frame') && framePackage.test(url.pathname.slice(root.pathname.length))) return unavailable();
+      return fetch(request);
+    }
     const path = url.pathname.slice(root.pathname.length)
       .split('/').map(part => decodeURIComponent(part)).join('/');
     const digest = Object.hasOwn(pin.paths, path) ? pin.paths[path] : null;

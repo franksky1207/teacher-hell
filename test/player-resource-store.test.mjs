@@ -101,6 +101,7 @@ test('resource management counts each stored byte once and removes only its own 
   const minimal=markerKey(root,'bootstrap/entry');
   await cache.put(alien,new Response('other deployment'));
   await cache.put(minimal,new Response('safe setup'));
+  await cache.put(markerKey(root,'frame/renderer-token'),Response.json({expires:123}));
   assert.deepEqual(await resourceInventory({root,cache,record}),{bytes:4,categories:{module:4}});
   await clearPlayerResources({root,cache});
   assert.equal(await make().active(),null);

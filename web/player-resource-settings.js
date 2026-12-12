@@ -31,7 +31,11 @@ export async function mountPlayerResourceSettings(target,{root=new URL('../../',
   const clear=target.querySelector('[data-resource-clear]');
   let busy=false,currentSize=0;
   const setBusy=flag=>{busy=flag;for(const button of [check,repair,clear])button.disabled=flag;};
-  const scope=()=>new URL('preview/',root);
+  const scope=()=>{
+    const url=new URL(location.href);
+    url.search='';url.hash='';
+    return url; // Stay on the player's root (or retained preview) entry.
+  };
   const cache=await caches.open(CACHE);
   const store=createResourceStore({root,cache,device:navigator});
   async function refresh(){

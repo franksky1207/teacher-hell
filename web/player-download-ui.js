@@ -34,11 +34,24 @@ async function workerRequest(worker, message) {
   } finally { port1.close(); }
 }
 
+// The same-origin srcdoc renderer has its own browser client ID. Authorize
+// its bootstrap against this tab's verified selection, not the active release.
+export async function grantCareerAnimationFrame() {
+  const worker = navigator.serviceWorker?.controller;
+  if (!worker) return null; // engineering preview, no player cache
+  const {token} = await workerRequest(worker,{type:'grant-career-animation-frame'});
+  if (!/^[a-f0-9-]{36}$/.test(token ?? '')) throw Error('無法確認動畫資源版本');
+  return token;
+}
+
 export async function preparePlayerResources(release, integrity, {mount = document.querySelector('#app'), root = new URL('../../', import.meta.url)} = {}) {
   if (!navigator.serviceWorker || !globalThis.caches || !crypto.subtle) {
     throw Error('此瀏覽器無法保存遊戲資源，請用支援安全連線的瀏覽器開啟');
   }
-  const workerUrl = new URL('preview/player-resource-sw.js', root);
+  const page = new URL(location.href);
+  const isRootPage = page.origin === root.origin &&
+    (page.pathname === root.pathname || page.pathname === root.pathname + 'index.html');
+  const workerUrl = isRootPage ? new URL('player-resource-sw.js', root) : new URL('preview/player-resource-sw.js', root);
   const cache = await caches.open(CACHE);
   const store = createResourceStore({root, cache, device: navigator});
   const oldWorker = navigator.serviceWorker.controller;
@@ -52,7 +65,16 @@ export async function preparePlayerResources(release, integrity, {mount = docume
       throw Error('本機資源有缺漏，請連線修復。存檔未變更');
     return;
   }
-  await navigator.serviceWorker.register(workerUrl, {scope: new URL('preview/', root).href});
+  if (release.playerNavigationWorkers) {
+    const path = workerUrl.pathname.slice(root.pathname.length);
+    const expected = release.playerNavigationWorkers[path];
+    const reply = await fetch(workerUrl,{cache:'no-store',redirect:'error'});
+    const bytes = reply.ok && await reply.arrayBuffer();
+    const digest = bytes && [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))]
+      .map(n=>n.toString(16).padStart(2,'0')).join('');
+    if (!digest || digest!==expected) throw Error('離線入口與發布版本不符，請重新整理');
+  }
+  await navigator.serviceWorker.register(workerUrl, {scope: (isRootPage ? root : new URL('preview/', root)).href});
   const worker = await control();
   const latest = async () => {
     const response = await fetch(new URL('preview/release.json',root),{cache:'no-store',redirect:'error'});
@@ -71,7 +93,7 @@ export async function preparePlayerResources(release, integrity, {mount = docume
   });
   const path = 'preview/player-resources-' + release.releaseId.slice(0, 16) + '.json';
   const catalog = await verifiedCatalog(root, path, {...release, ...integrity});
-  const url = new URL(location.href);
+  const url = page;
   const repair = url.searchParams.get('repair-player-assets') === '1';
   const lookup = await store.status(catalog, {deep:repair});
   if (repair) {

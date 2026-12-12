@@ -92,3 +92,17 @@ test('sharing metadata leaves the player dependency set unchanged',()=>{
   assert.throws(()=>playerAssets(entry,`<link rel="${rel}" href="${url}">`),/unregistered/);
  }
 });
+
+test('formal root uses exactly the same preview resource graph without moving shared files',()=>{
+ const markup='<script type="module" src="./release-entry-a.js"></script><link rel="stylesheet" href="./web/game.css">';
+ const root=playerAssets('index.html','<head><base href="./preview/">'+markup+'</head>');
+ assert.deepEqual(root,playerAssets('preview/index.html',markup));
+ for(const base of ['', '<base href="https://other.invalid/">','<base href="./preview/"><base href="./preview/">'])
+  assert.throws(()=>playerAssets('index.html',base+markup),/unexpected HTML base/);
+
+ verifyClosure({missing:[],files:[
+  {path:'index.html',dependencies:['preview/release-entry-a.js']},
+  {path:'preview/index.html',dependencies:['preview/release-entry-a.js']},
+  {path:'preview/release-entry-a.js',dependencies:[]},
+ ]});
+});

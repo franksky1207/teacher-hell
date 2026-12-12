@@ -8,7 +8,7 @@ import {posix} from 'node:path';
 const dynamic = new Map(Object.entries({
  'background-scenes.js': ["'./web/assets/backgrounds/'+(orientation==='mobile'?'mobile':'desktop')+'/'+entry.filename"],
  'career-guide.js': ["'./web/assets/backgrounds/'+variant+'/school-gate-day.webp'"],
- 'game.js': ["'./web/assets/backgrounds/'+gameDevice.profile.background+'/school-gate-day.webp'"],
+ 'game.js': ['location.href', "'./web/assets/backgrounds/'+gameDevice.profile.background+'/school-gate-day.webp'"],
  'full-sheet-preview.js': ['fullSheetAssetUrl(id,wear,document.baseURI,`${Date.now()}-${token}`)', '`./web/assets/characters/students/${id}/${id}-full-sheet-${wear}.png`'],
  'npc-silhouette-preview.js': ["npcSilhouetteAssetUrl(entry.id,document.baseURI,Date.now()+'-'+token)","'./web/assets/characters/adults/'+id+'.png'"],
  'p-career-view.js': ['`content/events-v1/P/${id.slice(0,2)}/${id}.json`','url'],
@@ -18,7 +18,8 @@ const dynamic = new Map(Object.entries({
  'story-portraits.js': ['url'],
  'student-portrait-calibration.js': ['portraitCalibrationUrl(base)',"'./web/portrait-calibration.json'"],
  'studio-entry.js': ['path'],
- 'player-download-ui.js': ['location.href',"'preview/player-resource-sw.js'","'preview/release.json'"],
+ 'player-download-ui.js': ['location.href',"'preview/player-resource-sw.js'","'player-resource-sw.js'","'preview/release.json'",'workerUrl'],
+ 'player-resource-settings.js': ['location.href'],
  'player-resource-store.js': ["'.player-cache/sha256/' + digest","'.player-cache/' + key","manifestPath + '.sha256'",'manifestPath','row.path']
 }).map(([file,args])=>['preview/web/'+file,args]));
 
@@ -39,7 +40,10 @@ export function playerAssets(owner,source){
   const markup=source.replace(/<!--[\s\S]*?-->/g,'');
   if(/\b(?:srcset|style)\s*=|<style\b/i.test(markup)) fail('inline style or srcset');
   // The canonical page identity is metadata. Keep all fetchable links subject to validation.
-  const resources=markup.replace(/<link\s+rel="canonical"\s+href="https:\/\/[^"\s]+"\s*\/?>/gi,'');
+  const baseTag='<base href="./preview/">';
+  if((owner==='index.html')!==markup.includes(baseTag) ||
+     (markup.match(/<base\b/gi)??[]).length!==(owner==='index.html'?1:0)) fail('unexpected HTML base');
+  const resources=markup.replace(baseTag,'').replace(/<link\s+rel="canonical"\s+href="https:\/\/[^"\s]+"\s*\/?>/gi,'');
   const rest=resources.replace(/\s(?:src|href|poster)\s*=\s*(["'])(.*?)\1/gi,(_,quote,ref)=>{
    if(/^\.\/[^?#]+\.(?:js|css)$/.test(ref))result.add('preview/'+ref.slice(2));
    else resolve(ref,dir);
@@ -98,7 +102,7 @@ export const pNarrationPaths=['P1','P4'].map(k=>'content/events-v1/P/'+k+'/é›¶äº
 export function verifyClosure({files,missing}){
  assert.deepEqual(missing,[]);
  const byPath=new Map(files.map(f=>[f.path,f]));
- const reachable=new Set(['preview/index.html']);
+ const reachable=new Set(['preview/index.html',...byPath.has('index.html')?['index.html']:[]]);
  for(const path of reachable){
   assert(byPath.has(path),'Missing player root '+path);
   for(const p of byPath.get(path).dependencies) reachable.add(p);

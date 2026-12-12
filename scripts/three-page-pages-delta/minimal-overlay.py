@@ -10,6 +10,8 @@ from collections import Counter
 from pathlib import Path
 
 base, candidate, out, legacy = [Path(p) for p in sys.argv[1:5]]
+assert sys.argv[5:] in ([], ['--root-player']), 'unknown overlay option'
+root_player = bool(sys.argv[5:])
 def sha(b):
     return hashlib.sha256(b).hexdigest()
 def blob(b):
@@ -52,7 +54,7 @@ for directory in ('preview/src','preview/web','stories'):
         if not f.is_file() or f.suffix not in ('.js','.css'):
             continue
         p = f.relative_to(candidate).as_posix()
-        if p.startswith(('preview/web/assets/','stories/data/','stories/p-data/')) or f.name in ('candidate-entry.js','health.js','health.css'):
+        if p.startswith(('preview/web/assets/','stories/data/','stories/p-data/')) or f.name in ('candidate-entry.js','health.js','health.css','player-resource-sw.js'):
             continue
         if p.startswith(gallery_source):
             gallery_files[p.removeprefix(gallery_source)] = f.read_bytes()
@@ -77,6 +79,16 @@ for p,b in code.items():
     if p.endswith('.css'):
         assert not re.search(rb'@import\b', b), ('CSS @import needs version graph support',p)
 save_modules = {'preview/web/game.js','preview/web/progress-worker.js'}
+player_animation_owner = 'preview/web/career-animation-player.js'
+player_animation_source = 'player/'
+player_animation_files = {'program.js','scene.js','encounters.js','cues.js','moments.js','player.js','style.css'}
+player_animation_root = f'preview/releases/{rid}/animation-player/'
+player_animation_pack = {}
+if player_animation_owner in code:
+    if not root_player:
+        raise ValueError('A release with career animation must pin the complete root-player animation package')
+    player_animation_pack = {player_animation_root+name:gallery_files[player_animation_source+name]
+                             for name in sorted(player_animation_files)}
 
 def pinned_blob(path):
     stored = before[path]['sha']
@@ -123,6 +135,11 @@ def render_module(p, path_for):
         if not relative.startswith('.'):
             relative = './' + relative
         b = b[:start] + json.dumps(relative).encode() + b[end:]
+    if p == player_animation_owner:
+        anchor = b"new URL('./studio-animations/player/',import.meta.url)"
+        assert b.count(anchor) == 1, ('invalid player animation package anchor',p)
+        relative = posixpath.relpath(player_animation_root.rstrip('/'),posixpath.dirname(p))+'/'
+        b = b.replace(anchor, f"new URL('{relative}',import.meta.url)".encode())
     # Apply namespace after the byte-range rewrites (it changes byte length).
     if p in save_modules:
         anchor = b'three-page-formal-candidate-v1'
@@ -149,7 +166,7 @@ assert len(staged) == len(code)
 # Pin the live workshop directory to this inventory. No independent asset update.
 gallery_link = 'src="./web/studio-animations/gallery.js"'
 live_studio = pinned_blob('studio/index.html').decode() if 'studio/index.html' in before else ''
-gallery_roots = re.findall(r'src="\.\./(studio/animations-v[0-9]+/)gallery\.js"',live_studio)
+gallery_roots = re.findall(r'src="\.\./(studio/animations-(?:v[0-9]+|r-[a-f0-9]{16})/)gallery\.js"',live_studio)
 if gallery_files or gallery_roots:
     if len(gallery_roots) != 1 or 'gallery.js' not in gallery_files:
         raise ValueError('Missing or ambiguous studio animation gallery')
@@ -157,13 +174,26 @@ if gallery_files or gallery_roots:
     published = {p:before[p]['sha'] for p in before if p.startswith(gallery_root)}
     gallery = {gallery_root+p:b for p,b in gallery_files.items()}
     if {p:blob(b) for p,b in gallery.items()} != published:
-        raise ValueError('Studio gallery differs from published files; review separately')
+        if not root_player or set(gallery) != set(published):
+            raise ValueError('Studio gallery differs from published files; review separately')
+        # The 25-B player shares the animation engine with the workshop. Keep the
+        # old workshop package intact; stage a new content-pinned sibling only.
+        gallery_root = f'studio/animations-r-{rid[:16]}/'
+        gallery = {gallery_root+p:b for p,b in gallery_files.items()}
     staged.update(gallery)
 
+staged.update(player_animation_pack)
 manifest_path = 'preview/manifest-'+rid[:16]+'.json'
 manifest = dump({p:sha(b) for p,b in sorted(staged.items())})
 common.update(schema='teacher-hell-three-page-release/1', status='verified-source-public-layout',
               moduleManifest=manifest_path, moduleManifestSHA256=sha(manifest))
+navigation_worker = (candidate/'preview/web/player-resource-sw.js').read_bytes()
+worker_scripts = {'preview/player-resource-sw.js':navigation_worker}
+if root_player:
+    anchor = b"const entryMode = 'preview';"
+    assert navigation_worker.count(anchor) == 1
+    worker_scripts['player-resource-sw.js'] = navigation_worker.replace(anchor, b"const entryMode = 'root';")
+    common['playerNavigationWorkers'] = {path:sha(data) for path,data in worker_scripts.items()}
 commonbytes = dump(common)
 staged[manifest_path] = manifest
 staged['three-page-release.json'] = commonbytes
@@ -208,7 +238,7 @@ for page in pages:
         failure_anchor = "target.textContent='發布版本驗證未通過，請重新整理：'+e.message;"
         assert s.count(failure_anchor) == 1
         s = s.replace(failure_anchor, failure_anchor +
-            ' const repair=document.createElement("a");repair.href="./?repair-player-assets=1";'
+            ' const repair=document.createElement("a");const current=new URL(location.href);current.hash="";current.searchParams.set("repair-player-assets","1");repair.href=current.href;'
             'repair.textContent="重新檢查及修復遊戲資源";target.append(document.createElement("br"),repair);')
     meta = json.loads((p/'release.json').read_bytes())
     assert meta['sourceCommit'] == common['sourceCommit'] and meta['releaseId'] == rid
@@ -216,6 +246,12 @@ for page in pages:
     staged[f'{page}/{gate}'] = s.encode()
     staged[f'{page}/index.html'] = h.encode()
     staged[f'{page}/release.json'] = dump(meta)
+    if page == 'preview' and root_player:
+        # Keep canonical/OG identity correct without moving shared asset URLs.
+        public = 'https://franksky1207.github.io/teacher-hell/'
+        assert h.count('<head>') == 1 and h.count(public + 'preview/"') == 2
+        root_html = h.replace(public + 'preview/"', public + '"').replace('<head>', '<head><base href="./preview/">', 1)
+        staged['index.html'] = root_html.encode()
 
 meta = json.loads((candidate/'preview/preview-release.json').read_bytes())
 meta['sourceBranch'] = 'main'
@@ -247,16 +283,19 @@ with tempfile.TemporaryDirectory(dir=candidate.parent) as directory:
         target.write_bytes(data)
     diff_path = Path(directory)/'player-diff.json'
     graph = {'previous':previous,'paths': {p:release_path(p) for p in code},
-             'edges': {p:[target for _,_,target in refs] for p,refs in deps.items()}}
+             'edges': {p:[target for _,_,target in refs] for p,refs in deps.items()},
+             'animation':{'owner':player_animation_owner,'files':sorted(player_animation_pack)} if player_animation_pack else None}
     staged[player_path] = subprocess.check_output(
         ['node', str(Path(__file__).resolve().parents[1]/'build-player-resources.mjs'),
          directory, candidate, legacy, diff_path], input=json.dumps(graph).encode())
     player_diff = json.loads(diff_path.read_bytes())
+staged.update(worker_scripts)
+if root_player:
+    replaceable |= {'index.html', 'player-resource-sw.js'}
 # Sidecar is outside the catalog because the catalog includes the entry and
 # page bytes. Both use the immutable release-derived name; the game separately
 # checks the seal and all shared index hashes before permitting installation.
 staged[player_path + '.sha256'] = (sha(staged[player_path]) + '\n').encode()
-staged['preview/player-resource-sw.js'] = code['preview/web/player-resource-sw.js']
 after = dict(before)
 changes = []
 reused = list(immutable_names)
@@ -268,6 +307,7 @@ for p,b in sorted(staged.items()):
         reused.append(p)
         continue
     is_versioned = p in {release_path(x) for x in versioned} or p in (manifest_path, player_path, player_path + '.sha256') or p in {f'{page}/release-entry-{rid[:16]}.js' for page in pages}
+    is_versioned |= p in player_animation_pack or bool(root_player and p.startswith(f'studio/animations-r-{rid[:16]}/'))
     assert p in replaceable or (is_versioned and prev is None), ('unapproved path or immutable collision',p)
     assert prev is None or prev['mode'] == '100644'
     after[p] = {'path':p,'size':len(b),'sha':h,'mode':'100644','type':'blob'}
@@ -296,9 +336,9 @@ receipt={'currentPaths':sorted(current), 'reviewOnlyOutsideRelease':sorted(after
     'playerManifest':player_path, 'playerManifestSHA256':sha(staged[player_path]),
     'playerBaseline':previous['releaseId'] if previous else None, 'playerDiff':player_diff,
     'base':inv['sha'], 'sourceCommit':common['sourceCommit'], 'releaseId':rid,
-    'beforeBytes':start,'afterBytes':end,'growthBytes':end-start,
+    'beforeBytes':start,'afterBytes':end,'growthBytes':end-start, 'playerEntries':['/','/preview/'] if root_player else ['/preview/'],
     'add':sum(x['oldSha'] is None for x in changes),'replace':sum(x['oldSha'] is not None for x in changes),'delete':0,
     'reuse':len(reused),'assetReuse':sum(p.startswith('preview/web/assets/') for p in reused),
     'changedByArea':dict(counts),'changes':changes,'reused':reused}
 (out.parent/(out.name+'-plan.json')).write_bytes(dump(receipt))
-print(dump({k:v for k,v in receipt.items() if k not in ('changes','reused','playerDiff')}).decode())
+print(dump({k:v for k,v in receipt.items() if k not in ('changes','reused','playerDiff','currentPaths','reviewOnlyOutsideRelease')}).decode())

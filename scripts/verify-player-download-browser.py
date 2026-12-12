@@ -13,6 +13,9 @@ from urllib.parse import urlsplit, unquote
 from playwright.sync_api import sync_playwright, expect
 
 wire={'online':True}
+entry=os.environ.get('PLAYER_ENTRY','preview')
+assert entry in ('root','preview')
+
 if 'PLAYER_SITE_DIR' in os.environ:
     class FixtureHTTP(SimpleHTTPRequestHandler):
         def __init__(self,*args,**kwargs):
@@ -27,11 +30,13 @@ if 'PLAYER_SITE_DIR' in os.environ:
         def log_message(self,*args): pass
     server=ThreadingHTTPServer(('127.0.0.1',0),FixtureHTTP)
     Thread(target=server.serve_forever,daemon=True).start()
-    URL=f'http://127.0.0.1:{server.server_port}/teacher-hell/preview/'
+    URL=f'http://127.0.0.1:{server.server_port}/teacher-hell/'+('' if entry=='root' else 'preview/')
 else:
     URL=os.environ['PLAYER_URL']
 assert urlsplit(URL).hostname in ('localhost', '127.0.0.1', '::1')
-evidence = {}
+evidence = {'entry':entry}
+if entry=='root': assert urlsplit(URL).path.endswith('/teacher-hell/')
+
 with sync_playwright() as p, tempfile.TemporaryDirectory(prefix='player-profile-', dir=os.environ.get('PLAYER_PROFILE_ROOT')) as profile:
     context = p.chromium.launch_persistent_context(profile, executable_path=os.environ.get('CHROMIUM_BIN'),
         viewport={'width': 1366, 'height': 768}, args=['--no-sandbox', '--disable-dev-shm-usage'])
@@ -76,6 +81,39 @@ with sync_playwright() as p, tempfile.TemporaryDirectory(prefix='player-profile-
                desktop: paths.filter(p=>p.includes('/backgrounds/desktop/')).length,
                mobile: paths.filter(p=>p.includes('/backgrounds/mobile/')).length};
     }""")
+    if entry=='root':
+        assert info['releaseId']==page.locator('html').get_attribute('data-release-id')
+        assert page.evaluate("navigator.serviceWorker.controller?.scriptURL") == URL+'player-resource-sw.js'
+        assert page.evaluate("document.baseURI") == URL+'preview/'
+        assert page.url == URL and page.locator('link[rel=canonical]').get_attribute('href').endswith('/teacher-hell/')
+        for area in ('stories','studio'):
+            tool=context.new_page()
+            tool.on('pageerror',lambda err: errors.append(str(err)))
+            response=tool.goto(URL+area+'/',wait_until='domcontentloaded')
+            assert response and response.ok and not response.from_service_worker,area
+            tool.wait_for_function("document.documentElement.dataset.releaseId",timeout=45000)
+            assert tool.locator('html').get_attribute('data-release-id')==info['releaseId']
+            assert not tool.locator('html').get_attribute('data-release-error'),area
+            # Tools still load shared files via HTTP and cannot request a
+            # player's verified renderer pin from the root-scope worker.
+            assert tool.evaluate("async(url)=>(await fetch(url,{cache:'no-store'})).ok",URL+'preview/release.json')
+            assert tool.evaluate("""async()=>{const sw=navigator.serviceWorker.controller;
+              if(!sw)return true;
+              return new Promise(resolve=>{const {port1,port2}=new MessageChannel();
+               setTimeout(()=>{port1.close();resolve(true)},300);
+               port1.onmessage=()=>{port1.close();resolve(false)};
+               sw.postMessage({type:'grant-career-animation-frame'},[port2]);});
+            }"""),area
+            tool.close()
+        alternate=context.new_page()
+        alternate.goto(URL+'preview/',wait_until='domcontentloaded')
+        expect(alternate.get_by_role('button',name='導師生涯指南',exact=True)).to_be_visible(timeout=45000)
+        assert alternate.locator('html').get_attribute('data-release-id')==info['releaseId']
+        alternate.get_by_role('button',name='選擇存檔',exact=True).click()
+        expect(alternate.locator('.ui4-slot-card--empty')).to_have_count(3)
+        evidence['rootCoexistence']={'rootURL':page.url,'runtimeBase':page.evaluate("document.baseURI"),
+          'previewSameRelease':True,'toolsNetworkNavigationsAndNoPlayerPin':True}
+        alternate.close()
     assert info['desktop'] == info['expected'] > 0 and info['mobile'] == 0
     assert not errors, errors
     assert not [entry for entry in network if entry[0] >= 400 and not entry[1].endswith('/favicon.ico')], network[-25:]
@@ -192,6 +230,20 @@ with sync_playwright() as p, tempfile.TemporaryDirectory(prefix='player-profile-
         assert all(sw for status,req,sw in network[offline_start:] if not req.endswith('/favicon.ico'))
         evidence['offlineColdRestart']={'guide':True,'officialBoundSources':reads,'allResponsesFromWorker':True,
           'sameV3Saves':os.environ.get('PLAYER_TEST_SETTINGS')=='1'}
+        if entry=='root':
+            from playwright.sync_api import Error as BrowserError
+            for area in ('stories','studio'):
+                offline_tool=context.new_page()
+                try:
+                    response=offline_tool.goto(URL+area+'/',wait_until='domcontentloaded',timeout=8000)
+                except BrowserError:
+                    pass # No worker-owned fallback for an offline tool.
+                else:
+                    assert response is None or not response.from_service_worker,area
+                    assert offline_tool.url.endswith('/'+area+'/')
+                offline_tool.close()
+            assert page.url==URL and page.evaluate("document.baseURI")==URL+'preview/'
+            evidence['offlineRootToolsNotSubstituted']=True
         # Asset loss inside a previously verified session must stop interaction.
         page.evaluate("""async()=>{
           const root=new URL('../',document.baseURI);
@@ -209,7 +261,11 @@ with sync_playwright() as p, tempfile.TemporaryDirectory(prefix='player-profile-
         expect(page.locator('#app')).to_contain_text('本機資源有缺漏',timeout=60000)
         wire['online']=True
         context.set_offline(False)
-        page.reload(wait_until='domcontentloaded')
+        if entry=='root':
+            page.locator('#app a').click()
+            assert urlsplit(page.url).path==urlsplit(URL).path
+        else:
+            page.reload(wait_until='domcontentloaded')
         expect(page.get_by_role('button',name='導師生涯指南',exact=True)).to_be_visible(timeout=60000)
         if os.environ.get('PLAYER_TEST_SETTINGS') == '1':
             assert page.evaluate(snap,None)==original

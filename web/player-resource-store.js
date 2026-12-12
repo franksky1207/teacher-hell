@@ -179,7 +179,7 @@ export async function clearPlayerResources({root, cache}) {
   await cache.delete(markerKey(root, 'active'));
   const paths = (await cache.keys()).map(key => key.url ?? key).filter(url => {
     const path = url.startsWith(prefix) ? url.slice(prefix.length) : '';
-    return /^(?:sha256|release|client|pending)\//.test(path) || ['pending','previous'].includes(path);
+    return /^(?:sha256|release|client|frame|pending)\//.test(path) || ['pending','previous'].includes(path);
   });
   for (let i = 0; i < paths.length; i += 32) {
     await Promise.all(paths.slice(i, i + 32).map(url => cache.delete(url)));

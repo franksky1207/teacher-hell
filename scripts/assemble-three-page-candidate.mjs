@@ -1,6 +1,7 @@
 import {pNarrationPaths} from './player-dependencies.mjs';
 /** Assemble only a localhost/isolated Pages candidate. Never writes Git or deploys. */
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 import {cp,link,lstat,mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
 import {basename,dirname,join,resolve,relative,sep} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
@@ -61,12 +62,36 @@ export function skipWebCopy(path){
  return basename(path)==='.gitkeep'||localOnly.has(path)||['index.html','studio.html','game.js','studio.js','progress-worker.js'].includes(path);
 }
 
-export async function assembleThreePageCandidate(dataDir,output){
+async function verifyPinnedRuntime(sourceCommit) {
+ const directories=['src','web','story-reader'];
+ const pins=execFileSync('git',['-C',root,'ls-tree','-r','-z',sourceCommit,'--',...directories],{maxBuffer:16*1024*1024});
+ const expected=new Map();
+ for(const line of pins.toString('utf8').split('\0').filter(Boolean)){
+  const parsed=/^100(?:644|755) blob ([a-f0-9]{40})\t(.+)$/.exec(line);
+  need(parsed,'non-file in pinned runtime: '+line);
+  expected.set(parsed[2],parsed[1]);
+ }
+ async function verify(dir){
+  for(const e of await readdir(join(root,dir),{withFileTypes:true})){
+   const p=dir+'/'+e.name;
+   if(e.isDirectory()){await verify(p);continue;}
+   need(e.isFile()&&expected.has(p),'unexpected file outside pinned runtime: '+p);
+   const bytes=await readFile(join(root,p));
+   const blobHash=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+   need(expected.get(p)===blobHash,'runtime bytes differ from pinned commit: '+p);
+   expected.delete(p);
+  }
+ }
+ for(const dir of directories)await verify(dir);
+ need(!expected.size,'checked out runtime incomplete: '+[...expected.keys()].slice(0,8).join(', '));
+}
+export async function assembleThreePageCandidate(dataDir,output,{requirePinnedRuntime=false}={}){
  const a=workPath(dataDir), b=workPath(output);
  need(!(await lstat(b).then(()=>true,e=>{if(e.code==='ENOENT')return false;throw e;})),'destination already exists');
  const contract=await readJSON(join(a,'source-contract.json'));
  const receipt=await readJSON(join(a,'candidate-receipt.json'));
  need(contract.schema==='teacher-hell-three-page-source/1'&&receipt.status==='candidate-data-only'&&receipt.releaseId===contract.releaseId,'source receipt mismatch');
+ if(requirePinnedRuntime)await verifyPinnedRuntime(contract.sourceCommit);
  const expected=new Map(contract.stories.map(r=>[r.id,r]));
  need(expected.size===3018,'canonical sources missing');
  const p=await prepareV1P({sourceCommit:contract.sourceCommit,categories:['P1','P2','P3','P4','P5','P6']});
@@ -104,7 +129,7 @@ export async function assembleThreePageCandidate(dataDir,output){
  await writeFile(join(stories,'p-story-library.js'),"export * from '../preview/web/p-story-library.js';\n",{flag:'wx'});
  const common={schema:'teacher-hell-three-page-isolated/1',status:'isolated-candidate-do-not-publish',releaseId:contract.releaseId,sourceCommit:contract.sourceCommit,
   fingerprints:contract.fingerprints,tgIndexSHA256:hash(await readFile(join(stories,'data/index.json'))),
-  pIndexSHA256:hash(await readFile(join(stories,'p-data/index.json'))),pReleaseId:p.manifest.releaseId,
+  pIndexSHA256:hash(await readFile(join(stories,'p-data/index.json'))),pReleaseId:p.manifest.releaseId, runtimePinned:requirePinnedRuntime,
   backgrounds:p.info,sourceContractSHA256:hash(await readFile(join(a,'source-contract.json')))};
  const commonText=JSON.stringify(common,null,2)+'\n',commonSHA256=hash(commonText);
  await writeFile(join(b,'three-page-release.json'),commonText,{flag:'wx'});
@@ -132,6 +157,6 @@ export async function assembleThreePageCandidate(dataDir,output){
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
  const [data,output,...rest]=process.argv.slice(2);
- need(data&&output&&!rest.length,'usage: node scripts/assemble-three-page-candidate.mjs work/INPUTS work/NEW_CANDIDATE');
- console.log(JSON.stringify(await assembleThreePageCandidate(data,output),null,2));
+ need(data&&output&&(!rest.length||rest.join(' ')==='--require-source-pin'),'usage: node scripts/assemble-three-page-candidate.mjs work/INPUTS work/NEW_CANDIDATE [--require-source-pin]');
+ console.log(JSON.stringify(await assembleThreePageCandidate(data,output,{requirePinnedRuntime:rest.length===1}),null,2));
 }

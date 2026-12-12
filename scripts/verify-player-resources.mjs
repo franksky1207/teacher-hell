@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {resourcesFor,validateManifest} from './player-resources.mjs';
+import {verifyClosure} from './player-dependencies.mjs';
 const root=process.argv[2];
 const read=p=>readFileSync(join(root,p));
 const digest=b=>createHash('sha256').update(b).digest('hex');
@@ -16,6 +17,11 @@ assert.equal(digest(read('three-page-release.json')),JSON.parse(read('preview/re
 const m=validateManifest(JSON.parse(data));
 assert.equal(m.releaseId,seal.releaseId);
 assert.equal(m.sourceCommit,seal.sourceCommit);
+if(seal.playerNavigationWorkers){
+ assert.deepEqual(Object.keys(seal.playerNavigationWorkers).sort(),['player-resource-sw.js','preview/player-resource-sw.js']);
+ for(const [path,expected] of Object.entries(seal.playerNavigationWorkers))assert.equal(digest(read(path)),expected,path);
+ assert(m.files.some(f=>f.path==='index.html'),'Missing sealed root HTML');
+}
 const counts={};
 for(const f of m.files){
  assert(!/(^|\/)(?:preview-p|evidence|scripts|simulation|docs|test|research|studio|health[^/]*)\//i.test(f.path),f.path);
@@ -27,12 +33,10 @@ for(const f of m.files){
 const shared=m.files.filter(f=>f.background==='all');
 console.log(digest(data),m.files.length,counts,'shared',shared.length,shared.reduce((s,f)=>s+f.size,0));
 for(const userAgent of ['iPhone','iPad','Desktop']){
- const {files,missing,bytes}=resourcesFor(m,{userAgent});
- assert.deepEqual(missing,[]);
+ const selection=resourcesFor(m,{userAgent});
+ const {files,bytes}=selection;
+ verifyClosure(selection);
  const byPath=new Map(files.map(f=>[f.path,f]));
- const reachable=new Set(['preview/index.html']);
- for(const p of reachable) for(const dep of byPath.get(p).dependencies) reachable.add(dep);
- assert.equal(reachable.size,files.length);
  for(const row of shared) assert(byPath.has(row.path));
  const backgrounds=files.filter(f=>f.category==='background');
  assert(backgrounds.length && backgrounds.every(f=>f.background===(userAgent==='iPhone'?'mobile':'desktop')));

@@ -1,6 +1,6 @@
 // Read final versioned bytes from staging, immutable data from the verified candidate.
 import assert from 'node:assert/strict';
-import {readFileSync,readdirSync,writeFileSync} from 'node:fs';
+import {existsSync,readFileSync,readdirSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {join,relative,sep} from 'node:path';
 import {registerMedia,registerStories} from './player-catalogs.mjs';
@@ -8,7 +8,7 @@ import {playerAssets,verifyClosure} from './player-dependencies.mjs';
 import {resourcesFor,compareResources} from './player-resources.mjs';
 
 const [stage,candidate,legacy]=process.argv.slice(2);
-const {paths,edges,previous}=JSON.parse(readFileSync(0));
+const {paths,edges,previous,animation}=JSON.parse(readFileSync(0));
 const read=p=>readFileSync(join(stage,p));
 const digest=b=>createHash('sha256').update(b).digest('hex');
 const seal='three-page-release.json', meta='preview/release.json', html='preview/index.html';
@@ -41,6 +41,11 @@ const entry='preview/release-entry-'+releaseId.slice(0,16)+'.js';
 const links=playerAssets(html,read(html).toString());
 assert(links.includes(entry));
 add(html,'entry',links);
+if(existsSync(join(stage,'index.html'))){
+ const rootLinks=playerAssets('index.html',read('index.html').toString());
+ assert.deepEqual(rootLinks,links,'Root and preview must use the same sealed bootstrap/assets');
+ add('index.html','entry',rootLinks);
+}
 const game=paths['preview/web/game.js'];
 const launcher=paths['preview/web/player-download-ui.js'];
 const gate=add(entry,'entry',[meta,game,launcher]).toString();
@@ -76,6 +81,22 @@ function register(owner,dependencies){
  row.dependencies.push(...dependencies);
 }
 
+if(animation){
+ const {owner,files}=animation;
+ const pack='preview/releases/'+releaseId+'/animation-player/';
+ assert.equal(owner,'preview/web/career-animation-player.js');
+ const {careerAnimationRendererFiles} = await import('../web/career-animation-player.js');
+ assert.deepEqual(files,[...careerAnimationRendererFiles].sort().map(f=>pack+f),'Renderer dynamically requested package differs from the offline seal');
+ assert.deepEqual(files,['cues.js','encounters.js','moments.js','player.js','program.js','scene.js','style.css'].map(f=>pack+f));
+ assert(read(paths[owner]).toString().includes('../releases/'+releaseId+'/animation-player/'));
+ register(owner.slice('preview/'.length),files);
+ for(const p of files){
+  assert(modules[p],p);
+  add(p,p.endsWith('.css')?'style':'module',[],modules[p]);
+ }
+ // Backgrounds, student sheets, and music are already selected from the
+ // official device-aware catalogs. No demo records or gallery control are copied.
+}
 registerMedia(register,asset);
 const records=JSON.parse(add(old,'index',[],common.tgBaseIndexSHA256,readFileSync(legacy))).stories;
 const delta=JSON.parse(add(tg,'index',[old],common.tgIndexSHA256));

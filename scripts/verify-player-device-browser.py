@@ -33,7 +33,10 @@ class Handler(SimpleHTTPRequestHandler):
 server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
 Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}/teacher-hell/'
-evidence={}
+entry=os.environ.get('PLAYER_ENTRY','preview')
+assert entry in ('root','preview')
+player=base+('' if entry=='root' else 'preview/')
+evidence={'entry':entry}
 try:
     with sync_playwright() as p,tempfile.TemporaryDirectory(prefix='p24-device-',dir=os.environ.get('PLAYER_PROFILE_ROOT')) as profile:
         options={'viewport':{'width':width,'height':height},'executable_path':os.environ['CHROMIUM_BIN'],
@@ -46,7 +49,7 @@ try:
         routes, errors=[],[]
         page.on('response',lambda r:routes.append((r.status,urlsplit(r.url).path,r.from_service_worker)))
         page.on('pageerror',lambda e:errors.append(str(e)))
-        page.goto(base+'preview/',wait_until='domcontentloaded')
+        page.goto(player,wait_until='domcontentloaded')
         btn=page.get_by_role('button',name='確認下載',exact=True)
         expect(btn).to_be_visible(timeout=60000)
         start=time.monotonic()
@@ -82,13 +85,15 @@ try:
                         downloadSeconds=elapsed,mainJSHeapAtHome=round(metrics['JSHeapUsedSize']))
         if kind=='computer':
             reader=ctx.new_page()
-            reader.goto(base+'stories/#G0904',wait_until='domcontentloaded')
+            reader_response=reader.goto(base+'stories/#G0904',wait_until='domcontentloaded')
+            assert reader_response.ok and not reader_response.from_service_worker
             expect(reader.locator('#story-content')).to_contain_text('進步五名',timeout=45000)
             assert reader.locator('html').get_attribute('data-release-id')==release
-            assert not reader.evaluate('!!navigator.serviceWorker.controller')
+            if entry=='preview':assert not reader.evaluate('!!navigator.serviceWorker.controller')
             reader.close()
             studio=ctx.new_page()
-            studio.goto(base+'studio/',wait_until='domcontentloaded')
+            studio_response=studio.goto(base+'studio/',wait_until='domcontentloaded')
+            assert studio_response.ok and not studio_response.from_service_worker
             expect(studio.locator('.studio-art .art-preview')).to_be_visible(timeout=45000)
             studio.locator('[data-studio-tab=avg]').click()
             studio.locator('[data-action="avg-kind:system"]').click()
@@ -97,7 +102,7 @@ try:
             studio.locator('[data-action="avg-start"]').click()
             expect(studio.locator('[data-system-preview="system/opening"]')).to_be_visible()
             assert studio.locator('html').get_attribute('data-release-id')==release
-            assert not studio.evaluate('!!navigator.serviceWorker.controller')
+            if entry=='preview':assert not studio.evaluate('!!navigator.serviceWorker.controller')
             studio.close()
             evidence['sameVersionReaderStudio']=True
             online=False
@@ -109,6 +114,13 @@ try:
             page.locator('input[name=teacher-given-name]').fill('之恆')
             for a in ('teacher','subjects','subject:數學','review','create'):act(a)
             intro=page.locator('[data-phase21d-narration]')
+            skip=page.get_by_role('button',name='略過動畫',exact=True)
+            try:
+                expect(intro.or_(skip)).to_be_visible(timeout=45000)
+            except AssertionError:
+                if not intro.is_visible() and not skip.is_visible():raise
+            if skip.is_visible():skip.click()
+
             expect(intro).to_be_visible(timeout=45000)
             for _ in range(6):
                 if not intro.count():break
@@ -122,7 +134,7 @@ try:
             expect(page.locator('#career-guide-heading')).to_have_text('生涯與難度')
             page.locator('.phase20-guide-dialog [data-action=close]').click()
             # Cold navigation reopens the exact local snapshot and saved first day.
-            page.goto(base+'preview/',wait_until='domcontentloaded')
+            page.goto(player,wait_until='domcontentloaded')
             act('slots')
             card=page.locator('.ui4-slot-card').first
             expect(card).to_contain_text('林之恆',timeout=45000)

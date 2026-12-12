@@ -1,0 +1,127 @@
+/**
+ * Controlled storage-boundary test, never a formal career fixture/export.
+ * Run alone: node --experimental-test-module-mocks --test test/phase22-same-slot-controlled.test.mjs
+ *
+ * Substitute ONLY the two institutional proof readers for a controlled June
+ * anchor and summer applicant. The real game world is kept on day one, and
+ * the real session, v3 save validator, summer reducer, authority, scoring,
+ * allocation and operation IDs run below. All bytes stay in memory.
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as career from '../src/runtime/career.js';
+import * as terminal from '../src/runtime/post-graduation.js';
+import * as office from '../src/runtime/official-summer.js';
+import {summerAdmissionsPolicy} from '../src/runtime/summer-admissions.js';
+import {DISTRIBUTION_PROGRAMMES} from '../src/academics/distribution-programmes.generated.js';
+import {fictionalProgrammeBindings} from '../src/academics/fictional-programmes.js';
+import {createIntegratedDirectOpening} from '../src/runtime/opening.js';
+import {createDirectAbilityDraft} from '../src/player/direct-ability-draft.js';
+import {prepareWorldOperation} from '../src/runtime/transactions.js';
+import {runtimeOf,WorldError} from '../src/runtime/model.js';
+import {nextProgression} from '../src/runtime/progression.js';
+
+test('controlled single-slot lifecycle: restore certified results and seal exactly once, without a three-year run',async t=>{
+ const seed=224,difficulty='normal';
+ const opening=createIntegratedDirectOpening({seed,difficulty,subject:'數學',careerKey:'controlled-v3-boundary-only',
+  taipeiDate:'2026-12-12',abilityDraft:createDirectAbilityDraft(seed,difficulty)});
+ const {world}=prepareWorldOperation(opening,nextProgression(opening).request);
+ assert.equal(world.position.date,'2026-07-20');
+ assert.equal(opening.position.date,'2026-07-20');
+ assert.equal(career.careerResult(world),null,'No real teacher completion is ever generated');
+ const revision=runtimeOf(world).revision,anchor={careerId:world.identity.careerId,completionId:'controlled-receipt',
+  at:'2029-06-29',teacherStates:{精神:71},teacherAbilities:{說明:68},rating:{status:'rated',grade:'S',score:86.18084915268318}};
+ const marked=w=>w?.identity?.careerId===anchor.careerId&&runtimeOf(w).revision===revision;
+ const candidate={personId:'controlled-student',credential:'high-school-diploma',credentialReceiptId:'controlled-cohort',
+  graduationFlow:'education',confirmed:false,group:1,preparation:100,registration:{receiptId:'controlled-June',
+   date:'2029-06-19',subjects:['歷史','地理','公民與社會']},
+  gsat:{published:true,subjects:Object.fromEntries(['國文','英文'].map(n=>[n,{status:'present',grade15:15,grade60:60,raw:100,rawMax:100}]))},
+  listening:{published:true,level:'A'},schoolCatalogue:fictionalProgrammeBindings('controlled-v3-catalogue'),
+  academic:{subjects:Object.fromEntries(['歷史','地理','公民'].map(n=>[n,{mastery:100,state:100,participation:100,attendance:100}]))}};
+ const inventory=Object.fromEntries(Object.keys(DISTRIBUTION_PROGRAMMES)
+  .filter(id=>DISTRIBUTION_PROGRAMMES[id].route==='general-distribution').map(id=>[id,id==='group1-tier0'?1:0]));
+ const candidates=[candidate],authority=office.officialSummerAuthority(anchor,candidates,inventory);
+ let unresolved=[];
+ const policy=summerAdmissionsPolicy({frozenAcademic:{...anchor,seed,candidates},authority,
+  seasonComplete:s=>unresolved.length===0&&s.confirmation.length===1&&s.confirmation[0].status==='confirmed'});
+ t.mock.module(new URL('../src/runtime/career.js',import.meta.url),{exports:{...career,
+  careerResult:w=>marked(w)?{id:anchor.completionId}:career.careerResult(w)},cache:true});
+ t.mock.module(new URL('../src/runtime/post-graduation.js',import.meta.url),{exports:{...terminal,
+  frozenTeacherArchiveOfValidatedWorld:w=>marked(w)?structuredClone(anchor):terminal.frozenTeacherArchiveOfValidatedWorld(w)},cache:true});
+ t.mock.module(new URL('../src/runtime/official-summer.js',import.meta.url),{exports:{...office,
+  officialSummerOfValidatedWorld:(w,a)=>{
+   assert.ok(marked(w));assert.deepEqual(a,anchor);
+   return {policy,authority,candidates,unresolved,excluded:[]};
+  }},cache:true});
+ const {createStoredSession}=await import('../src/storage/session.js');
+ const {createSave,restoreSave,encodeSave,saveToken,sameToken}=await import('../src/storage/format.js');
+ const {packStoredText,unpackStoredText}=await import('../src/storage/indexeddb.js');
+ // Same fencing contract as the slot adapter; genuine v3 JSON is parsed
+ // under the controlled proof readers before every storage write and read.
+ const slots=new Map(),writes=new Map();
+ const db={
+  async read(slot){const row=slots.get(slot);return row?{token:structuredClone(row.token),payload:restoreSave(row.text)}:{token:null,payload:null};},
+  async write(slot,payload,expected){
+   if(!sameToken(slots.get(slot)?.token??null,expected))throw new WorldError('STALE','slot changed');
+   const text=encodeSave(payload),generation=(writes.get(slot)??0)+1,token=saveToken({payload,generation});
+   slots.set(slot,{text,token});writes.set(slot,generation);return db.read(slot);
+  }
+ };
+ const session=await createStoredSession(db,1),frozen=createSave(world,opening);
+ assert.equal(frozen.postGraduation.stage,'teacher-frozen');
+ await session.import(encodeSave(frozen),{expectedToken:null});
+ const command=(s,id,token=s.snapshot().token)=>s.advanceSummer({nodeId:id,expectedToken:token});
+ await assert.rejects(command(session,'seal'),/not available/);
+ const beforeJuly=session.snapshot().token;
+ await command(session,'ast-sitting-1',beforeJuly);
+ assert.equal(session.summerState().publication,null);
+ const peer=await createStoredSession(db,1),beforeSecond=peer.snapshot().token;
+ assert.equal((await command(peer,'ast-sitting-1',beforeJuly)).duplicate,true);
+ await command(peer,'ast-sitting-2',beforeSecond);
+ await assert.rejects(command(session,'ast-score-release',beforeSecond),{code:'STALE'});
+ await session.recover();
+ await command(session,'ast-score-release');
+ const mid=await session.export(),packed=await packStoredText(mid);
+ assert.equal(await unpackStoredText(packed.metadata,packed.pages),mid);
+ const tampered=JSON.parse(mid),receipt=tampered.postGraduation.admissions.receipts[0];
+ receipt.request.id='alternate-operation';
+ const alternate=terminal.applyPostGraduationSection(terminal.createPostGraduationSection(anchor,policy),anchor,receipt.request,policy);
+ tampered.postGraduation.admissions=alternate.section;
+ assert.throws(()=>restoreSave(tampered),/invalid summer operation identity/);
+ const anchorEdit=JSON.parse(mid);anchorEdit.postGraduation.anchor.rating.score=99;
+ assert.throws(()=>restoreSave(anchorEdit),/invalid summer save envelope/);
+ const backup=await createStoredSession(db,2);
+ await backup.import(mid,{expectedToken:null});
+ assert.equal(await backup.export(),mid);
+ await command(backup,'distribution-preferences-close');
+ await command(backup,'distribution-result-release');
+ assert.equal(backup.summerState().confirmation,null);
+ await assert.rejects(command(backup,'seal'),/not available/);
+ await command(backup,'distribution-confirmation');
+ assert.equal(backup.summerState().confirmation[0].status,'confirmed');
+ assert.deepEqual(backup.summerState().confirmation[0].programmeBinding,candidate.schoolCatalogue['group1-tier0']);
+ assert.deepEqual(backup.snapshot().payload.world,world);
+ assert.deepEqual(backup.snapshot().payload.opening,opening);
+ unresolved=[{personId:'not-yet-processed',reason:'fixture-pending'}];
+ assert.equal(backup.summerState().next,null);
+ await assert.rejects(command(backup,'seal'),/not available/);
+ unresolved=[];
+ assert.equal(backup.summerState().next.id,'seal');
+ const beforeSeal=backup.snapshot().token,writesBefore=writes.get(2);
+ await command(backup,'seal',beforeSeal);
+ const reloaded=await createStoredSession(db,2);
+ const duplicate=await command(reloaded,'seal',beforeSeal);
+ assert.equal(duplicate.duplicate,true);
+ assert.equal(writes.get(2),writesBefore+1);
+ assert.equal(reloaded.summerState().stage,'sealed');
+ await assert.rejects(command(reloaded,'new-summer-event'),/not available/);
+ await assert.rejects(reloaded.captureOpening(),{code:'CAREER_COMPLETE'});
+ await assert.rejects(reloaded.retry({}),{code:'CAREER_COMPLETE'});
+ const final=await reloaded.export(),third=await createStoredSession(db,3);
+ await third.import(final,{expectedToken:null});
+ assert.equal(await third.export(),final);
+ assert.deepEqual(third.snapshot().payload.world,world);
+ assert.deepEqual(third.snapshot().payload.postGraduation.anchor,anchor);
+ assert.equal(third.snapshot().payload.postGraduation.admissions.receipts.filter(r=>r.request.kind==='seal').length,1);
+ assert.equal(await session.export(),mid,'Restoring an exported backup does not alter original slot');
+});

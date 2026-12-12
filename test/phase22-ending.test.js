@@ -184,3 +184,16 @@ test('22-E approved three-page afterword gates August until authoritative end, t
  const {renderSummerAdmissions}=await import('../web/summer-admissions-view.js');
  assert.doesNotMatch(renderSummerAdmissions(summer),/summer-advance:seal/);
 });
+
+test('22-E storage list and pause menu distinguish teacher freeze from final read-only state',async()=>{
+ const {careerSlotStage,renderPhase20Menu}=await import('../web/phase20-menu.js');
+ const token={},opts={slot:1,position:{date:'2029-06-29'},savedToken:token,currentToken:token,sameToken:(a,b)=>a===b};
+ const summary={completed:true,date:'2029-06-29'};
+ for(const graduationStage of ['teacher-frozen','admissions-pending']){
+  assert.deepEqual(careerSlotStage({...summary,graduationStage}),{readOnly:false,action:'繼續升學與結局',status:'教師任期完成・升學未封存'});
+  const html=renderPhase20Menu({...opts,summary:{...summary,graduationStage}});
+  assert.match(html,/升學未封存/);assert.doesNotMatch(html,/唯讀|最近成功保存/);
+ }
+ assert.equal(careerSlotStage({...summary,graduationStage:'sealed'}).action,'唯讀查閱');
+ assert.match(renderPhase20Menu({...opts,summary:{...summary,graduationStage:'sealed'}}),/完成槽・唯讀/);
+});

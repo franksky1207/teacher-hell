@@ -4,9 +4,16 @@ import {applyPostGraduationSection,createPostGraduationSection,replayPostGraduat
 import {officialSummerOfValidatedWorld} from '../runtime/official-summer.js';
 import {publicSummerAdmissionView,distributionCapacityAudit} from '../runtime/summer-admissions.js';
 
+const summerOperationId=(anchor,nodeId)=>createId('operation',[anchor.careerId,anchor.completionId,'summer',nodeId]);
+
 function project(payload,anchor=payload.postGraduation.anchor){
  const context=officialSummerOfValidatedWorld(payload.world,anchor);
  const lane=payload.postGraduation.admissions??createPostGraduationSection(anchor,context.policy);
+ // The generic reducer accepts caller-owned operation IDs. A formal v3
+ // envelope has exactly the deterministic same-slot IDs issued below.
+ if(!Array.isArray(lane?.receipts)||lane.receipts.some(r=>typeof r?.request?.nodeId!=='string'||
+    r.request.id!==summerOperationId(anchor,r.request.nodeId)))
+  throw new RangeError('POST_GRADUATION: invalid summer operation identity');
  return {...context,...replayPostGraduationSection(lane,anchor,context.policy)};
 }
 export function validateSummerSection(payload,anchor){
@@ -31,7 +38,7 @@ export function advanceSummer(payload,nodeId){
  if(prior)return {duplicate:true,settled:{nodeId,date:prior.request.date}};
  const node=p.status==='sealed'?null:p.policy.next(p.state);
  if(!node||node.id!==nodeId)throw new RangeError('POST_GRADUATION: the displayed summer milestone is not available');
- const request={id:createId('operation',[anchor.careerId,anchor.completionId,'summer',nodeId]),
+ const request={id:summerOperationId(anchor,nodeId),
   nodeId,kind:node.kind,date:node.date,data:node.kind==='seal'?null:{evidenceId:p.authority(nodeId,p.state)?.id}};
  const next=applyPostGraduationSection(p.section,anchor,request,p.policy);
  return {duplicate:false,settled:{nodeId,date:node.date},

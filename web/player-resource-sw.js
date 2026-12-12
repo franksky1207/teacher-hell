@@ -116,6 +116,10 @@ self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
 self.addEventListener('message', event => {
   if (!event.source?.id || !entryPath(event.source.url)) return;
+  if (event.data?.type === 'describe-player-navigation') {
+    event.ports[0]?.postMessage({mode:entryMode});
+    return;
+  }
   if (event.data?.type === 'grant-career-animation-frame') {
     event.waitUntil((async()=>{
       try{

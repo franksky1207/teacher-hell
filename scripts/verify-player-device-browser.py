@@ -1,4 +1,5 @@
 """Actual Pages-layout, local cross-device and short offline player checks."""
+import hashlib
 import json
 import os
 import socket
@@ -119,7 +120,21 @@ try:
                 expect(intro.or_(skip)).to_be_visible(timeout=45000)
             except AssertionError:
                 if not intro.is_visible() and not skip.is_visible():raise
-            if skip.is_visible():skip.click()
+            animation_scenes=[]
+            def finish_animation():
+                if not skip.is_visible():return
+                frame=page.locator('.career-animation-layer iframe')
+                code=frame.get_attribute('data-scene')
+                stage=page.frame_locator('.career-animation-layer iframe')
+                try:
+                    expect(stage.locator('fieldset:not([disabled])')).to_be_visible(timeout=22000)
+                except AssertionError:
+                    print('ANIMATION FAILURE',code,stage.locator('body').inner_text()[:600],routes[-25:],flush=True)
+                    raise
+                animation_scenes.append(code)
+                skip.click()
+                expect(frame).to_have_count(0)
+            finish_animation()
 
             expect(intro).to_be_visible(timeout=45000)
             for _ in range(6):
@@ -129,7 +144,13 @@ try:
                 control.click()
                 page.wait_for_function('p=>!document.querySelector("[data-phase21d-narration]")||document.querySelector(".story-page-number")?.textContent!==p',arg=before)
             expect(page.locator('[data-action=menu]')).to_be_visible(timeout=45000)
-            page.wait_for_function('!document.querySelector("[data-p-career-auto],.operation-status")',timeout=45000)
+            try:
+                page.wait_for_function('document.querySelector(".career-animation-layer") || !document.querySelector("[data-p-career-auto],.operation-status")',timeout=45000)
+                finish_animation()
+                page.wait_for_function('!document.querySelector("[data-p-career-auto],.operation-status,.career-animation-layer")',timeout=45000)
+            except Exception:
+                print('DAY-ONE STATE',page.locator('body').inner_text()[:1500],routes[-40:],errors,flush=True)
+                raise
             act('menu');act('help')
             expect(page.locator('#career-guide-heading')).to_have_text('生涯與難度')
             page.locator('.phase20-guide-dialog [data-action=close]').click()
@@ -143,13 +164,29 @@ try:
             save=Path(profile)/'short-v3-backup.json'
             out.value.save_as(save)
             assert save.stat().st_size>0
+            first=json.loads(save.read_bytes())
+            assert first['version']==3 and first['world']['position']['date']=='2026-07-20'
             page.on('dialog',lambda d:d.accept())
             page.locator('.ui4-slot-card').nth(1).locator('summary').click()
             with page.expect_file_chooser() as picker:act('import:2')
             picker.value.set_files(save)
             expect(page.locator('.ui4-slot-card').nth(1)).to_contain_text('林之恆',timeout=45000)
+            if entry=='root':
+                page.goto(base+'preview/',wait_until='domcontentloaded')
+                act('slots')
+                for index in range(2):
+                    expect(page.locator('.ui4-slot-card').nth(index)).to_contain_text('林之恆',timeout=45000)
+                page.locator('.ui4-slot-card').nth(1).locator('summary').click()
+                with page.expect_download(timeout=45000) as again:act('export:2')
+                backup=Path(profile)/'short-v3-preview-copy.json'
+                again.value.save_as(backup)
+                assert json.loads(backup.read_bytes())==first
+                evidence['previewRootSharedSlot']={'sameVersion':first['version'],'sameWorldAndOpening':True,
+                    'rootSha256':hashlib.sha256(save.read_bytes()).hexdigest(),
+                    'previewSha256':hashlib.sha256(backup.read_bytes()).hexdigest()}
             assert all(sw for status,path,sw in routes[offline_start:] if status<400 and not path.endswith('/favicon.ico'))
             evidence['shortOfflineCareer']={'newDaySaved':True,'pauseMenuGuide':True,'exportImport':True,
+                'offlineAnimations':animation_scenes,
                 'networkResponses':sum(not sw for status,path,sw in routes[offline_start:] if status<400)}
         assert not errors,errors
         ctx.close()

@@ -18,7 +18,7 @@ const dynamic = new Map(Object.entries({
  'story-portraits.js': ['url'],
  'student-portrait-calibration.js': ['portraitCalibrationUrl(base)',"'./web/portrait-calibration.json'"],
  'studio-entry.js': ['path'],
- 'player-download-ui.js': ['location.href',"'preview/player-resource-sw.js'","'player-resource-sw.js'","'preview/release.json'",'workerUrl'],
+ 'player-download-ui.js': ['location.href',"'preview/player-resource-sw.js'","'player-resource-sw.js'","'preview/release.json'",'url'],
  'player-resource-settings.js': ['location.href'],
  'player-resource-store.js': ["'.player-cache/sha256/' + digest","'.player-cache/' + key","manifestPath + '.sha256'",'manifestPath','row.path']
 }).map(([file,args])=>['preview/web/'+file,args]));

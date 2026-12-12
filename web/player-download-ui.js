@@ -44,6 +44,55 @@ export async function grantCareerAnimationFrame() {
   return token;
 }
 
+function waitForActivation(registration) {
+  const worker=registration.installing??registration.waiting??registration.active;
+  if(!worker) return Promise.reject(Error('無法啟動離線入口'));
+  if(worker.state==='activated') return Promise.resolve(worker);
+  return new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>finish(Error('離線入口更新逾時，請重新整理')),15000);
+    function finish(error) {
+      clearTimeout(timer);
+      worker.removeEventListener('statechange',changed);
+      error?reject(error):resolve(worker);
+    }
+    function changed(){
+      if(worker.state==='activated') finish();
+      if(worker.state==='redundant') finish(Error('離線入口更新失敗，請重新整理'));
+    }
+    worker.addEventListener('statechange',changed);
+    changed();
+  });
+}
+
+export async function installPlayerNavigationWorker(release,root,isRootPage) {
+  const previewScope = new URL('preview/',root);
+  const previewWorkerUrl = new URL('preview/player-resource-sw.js',root);
+  const workerUrl = isRootPage ? new URL('player-resource-sw.js',root) : previewWorkerUrl;
+  const sw = navigator.serviceWorker;
+  async function verifyNavigationWorker(url) {
+    const expected = release.playerNavigationWorkers[url.pathname.slice(root.pathname.length)];
+    const reply = await fetch(url,{cache:'no-store',redirect:'error'});
+    const bytes = reply.ok && await reply.arrayBuffer();
+    const digest = bytes && [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))]
+      .map(n=>n.toString(16).padStart(2,'0')).join('');
+    if (!digest || digest!==expected) throw Error('離線入口與發布版本不符，請重新整理');
+  }
+  if (release.playerNavigationWorkers) {
+    await verifyNavigationWorker(workerUrl);
+    if(isRootPage) {
+      // The narrower preview registration wins over root for existing preview
+      // tabs. Replace its legacy clear guard before sharing the active cache.
+      await verifyNavigationWorker(previewWorkerUrl);
+      const registration = await sw.register(previewWorkerUrl,{scope:previewScope.href,updateViaCache:'none'});
+      await registration.update();
+      const preview = await waitForActivation(registration);
+      const {mode} = await workerRequest(preview,{type:'describe-player-navigation'});
+      if(mode!=='preview') throw Error('未能確認舊預覽分頁已安全更新，請重新整理');
+    }
+  }
+  await sw.register(workerUrl,{scope:(isRootPage?root:previewScope).href,updateViaCache:'none'});
+}
+
 export async function preparePlayerResources(release, integrity, {mount = document.querySelector('#app'), root = new URL('../../', import.meta.url)} = {}) {
   if (!navigator.serviceWorker || !globalThis.caches || !crypto.subtle) {
     throw Error('此瀏覽器無法保存遊戲資源，請用支援安全連線的瀏覽器開啟');
@@ -51,7 +100,6 @@ export async function preparePlayerResources(release, integrity, {mount = docume
   const page = new URL(location.href);
   const isRootPage = page.origin === root.origin &&
     (page.pathname === root.pathname || page.pathname === root.pathname + 'index.html');
-  const workerUrl = isRootPage ? new URL('player-resource-sw.js', root) : new URL('preview/player-resource-sw.js', root);
   const cache = await caches.open(CACHE);
   const store = createResourceStore({root, cache, device: navigator});
   const oldWorker = navigator.serviceWorker.controller;
@@ -65,16 +113,7 @@ export async function preparePlayerResources(release, integrity, {mount = docume
       throw Error('本機資源有缺漏，請連線修復。存檔未變更');
     return;
   }
-  if (release.playerNavigationWorkers) {
-    const path = workerUrl.pathname.slice(root.pathname.length);
-    const expected = release.playerNavigationWorkers[path];
-    const reply = await fetch(workerUrl,{cache:'no-store',redirect:'error'});
-    const bytes = reply.ok && await reply.arrayBuffer();
-    const digest = bytes && [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))]
-      .map(n=>n.toString(16).padStart(2,'0')).join('');
-    if (!digest || digest!==expected) throw Error('離線入口與發布版本不符，請重新整理');
-  }
-  await navigator.serviceWorker.register(workerUrl, {scope: (isRootPage ? root : new URL('preview/', root)).href});
+  await installPlayerNavigationWorker(release,root,isRootPage);
   const worker = await control();
   const latest = async () => {
     const response = await fetch(new URL('preview/release.json',root),{cache:'no-store',redirect:'error'});

@@ -3,6 +3,7 @@
 Only tiny test resources are put into an isolated CacheStorage. Does not use or
 write a world/save. Full candidate and formal source verification are separate.
 """
+import hashlib
 import json
 import os
 from functools import partial
@@ -13,7 +14,8 @@ from threading import Thread
 
 from playwright.sync_api import Error, sync_playwright
 
-source = Path(__file__).resolve().parent.parent / 'web/player-resource-sw.js'
+repo = Path(__file__).resolve().parent.parent
+source = repo / 'web/player-resource-sw.js'
 with TemporaryDirectory(prefix='p25-root-scope-') as tmp:
     site = Path(tmp) / 'teacher-hell'
     sample = '<!doctype html><html lang="zh-Hant"><body>sample</body></html>'
@@ -23,7 +25,20 @@ with TemporaryDirectory(prefix='p25-root-scope-') as tmp:
         (d / 'index.html').write_text(sample)
     (site/'player-resource-sw.js').write_text(source.read_text().replace(
         "const entryMode = 'preview';", "const entryMode = 'root';"))
-    (site/'preview/player-resource-sw.js').write_bytes(source.read_bytes())
+    preview_current=source.read_bytes()
+    preview_legacy=Path(os.environ['PLAYER_LEGACY_WORKER']).read_bytes() if 'PLAYER_LEGACY_WORKER' in os.environ else None
+    if preview_legacy:
+        assert preview_legacy!=preview_current
+    (site/'preview/player-resource-sw.js').write_bytes(preview_legacy or preview_current)
+    # Use the actual launcher function and its static module dependencies.
+    launcher=site/'preview/web'
+    launcher.mkdir()
+    for name in ('player-download-ui.js','player-resource-store.js','player-resource-contract.js','device-profile.js'):
+        (launcher/name).write_bytes((repo/'web'/name).read_bytes())
+    sealed={
+      'player-resource-sw.js':hashlib.sha256((site/'player-resource-sw.js').read_bytes()).hexdigest(),
+      'preview/player-resource-sw.js':hashlib.sha256(preview_current).hexdigest(),
+    }
 
     class Handler(SimpleHTTPRequestHandler):
         online = True
@@ -45,10 +60,41 @@ with TemporaryDirectory(prefix='p25-root-scope-') as tmp:
         context = browser.new_context()
         page = context.new_page()
         page.goto(root)
-        page.evaluate("""async()=>{const sw=navigator.serviceWorker;
-            await sw.register('player-resource-sw.js');
-            if(!sw.controller) await new Promise(r=>sw.addEventListener('controllerchange',r,{once:true}));
-        }""")
+        ask = """async m=>await new Promise(resolve=>{
+          const {port1,port2}=new MessageChannel();
+          port1.onmessage=e=>{port1.close();resolve(e.data)};
+          navigator.serviceWorker.controller.postMessage(m,[port2]);
+        })"""
+        legacy_guard = None
+        if preview_legacy:
+            preview=context.new_page()
+            preview.goto(root+'preview/')
+            preview.evaluate("""async()=>{const sw=navigator.serviceWorker;
+              await sw.register('player-resource-sw.js');
+              if(!sw.controller) await new Promise(r=>sw.addEventListener('controllerchange',r,{once:true}));
+              const cache=await caches.open('teacher-hell-player-files-v1');
+              await cache.put('../.player-cache/bootstrap/legacy-proof',new Response('retained bytes'));
+            }""")
+            # Prove the previous worker ignored the root window when deciding
+            # whether the existing preview could clear the shared files.
+            assert preview.evaluate(ask,{'type':'other-player-tabs'})['other'] is False
+            (site/'preview/player-resource-sw.js').write_bytes(preview_current)
+
+        page.evaluate("""async seal=>{
+          const {installPlayerNavigationWorker} = await import('./preview/web/player-download-ui.js');
+          const sw=navigator.serviceWorker;
+          await installPlayerNavigationWorker({playerNavigationWorkers:seal},new URL('./',location.href),true);
+          if(!sw.controller) await new Promise(r=>sw.addEventListener('controllerchange',r,{once:true}));
+        }""",sealed)
+        if preview_legacy:
+            assert preview.evaluate(ask,{'type':'other-player-tabs'})['other'] is True
+            assert preview.evaluate("""async()=>{
+              const cache=await caches.open('teacher-hell-player-files-v1');
+              return (await cache.match('../.player-cache/bootstrap/legacy-proof')).text();
+            }""")=='retained bytes'
+            legacy_guard=True
+            preview.close()
+
         install = """async(id)=>{
             const cache=await caches.open('teacher-hell-player-files-v1');
             const marker=p=>new URL('.player-cache/'+p,location.href);
@@ -69,11 +115,6 @@ with TemporaryDirectory(prefix='p25-root-scope-') as tmp:
             await cache.put(marker('release/'+id),Response.json(record));
             await cache.put(marker('active'),Response.json(record));
         }"""
-        ask = """async m=>await new Promise(resolve=>{
-          const {port1,port2}=new MessageChannel();
-          port1.onmessage=e=>{port1.close();resolve(e.data)};
-          navigator.serviceWorker.controller.postMessage(m,[port2]);
-        })"""
         old,latest = 'a'*64,'b'*64
         page.evaluate(install,old)
         assert page.evaluate(ask,{'type':'pin-player-release','releaseId':old})['ok']
@@ -124,7 +165,7 @@ with TemporaryDirectory(prefix='p25-root-scope-') as tmp:
             assert response.ok and not response.from_service_worker
             assert probe.locator('body').inner_text()=='sample'
             probe.close()
-        print(json.dumps({'scope':root,'browser':browser.version,'rootOffline':True,
+        print(json.dumps({'scope':root,'browser':browser.version,'rootOffline':True,'legacyGuardRetainedCache':legacy_guard,
           'previewOffline':True,'toolRoutesPassedThrough':True,
           'olderAnimationSubclientKeptItsPin':True,'wrongReleaseGrantRejected':True,'activeReleaseUnchanged':True}))
         browser.close()

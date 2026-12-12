@@ -135,7 +135,23 @@ function innerEndingView(pages,index,count){
  return {entry:formal.entry,body};
 }
 
-export function renderSystemPreview(item,s,fixture=()=>'' ){
+// Keep the technical provenance on the catalog row, separate from its visible credit.
+function sourceLabel(item){
+ if(item.kind==='zero')return {TG:'一般上課日旁白',P1:'一般假日旁白',P4:'考試與活動日旁白'}[item.category];
+ if(item.kind==='calendar')return {
+  'daily-context':'校曆與每日行程','vacation-progress':'假期行程','student-procedures':'學生輔導與跟進',
+  'festival-recap':'春節六日回顧','graduation-live':'校曆畢業典禮','aftercare':'六月善後紀錄',
+  'senior-results':'修業與升學紀錄',completion:'完成生涯回顧'
+ }[item.panel];
+ if(item.scenario)return '學籍異動與學期失敗演出';
+ return {
+  avg:'開場、學期與年度旁白',ending:'三年終局回憶與學生謝幕',rating:'三年總評驗證樣本',
+  reminder:'救命卡提醒',choice:'救命卡選擇畫面',use:'救命卡使用旁白',supply:'今日的小確幸旁白',
+  fixture:'學期回顧與學年結算',panel:'教師數值結算',guide:'導師生涯指南'
+ }[item.kind];
+}
+
+export function renderSystemPreview(item,s,fixture=()=>'',version=null){
  let entry=null,body='',track='school',controls='';
  if(s.ended)body='<p>演出結束。這次試演未寫入遊戲。</p>'+btn('重新試演','system-reset');
  else if(item.kind==='ending'){
@@ -180,7 +196,7 @@ export function renderSystemPreview(item,s,fixture=()=>'' ){
  else if(item.kind==='guide')body=renderCareerGuide(s.chapter);
  else body='<p>尚無可展示的正式資料；不產生結果、成績或收據。</p>';
  const countControl=['system/ending-students','system/ending-full'].includes(item.id)?'<label>謝幕人數 <select data-system-field="count">'+[40,41,42,43,44].map(n=>'<option'+(n===s.count?' selected':'')+'>'+n+'</option>').join('')+'</select></label>':'';
- return {entry,track,html:'<main class="screen avg-story-preview system-preview'+(item.kind==='ending'?' system-preview--ending':'')+'" data-system-preview="'+esc(item.id)+'"><header class="system-preview__header"><h1>'+esc(item.title)+'</h1><p>'+esc(item.status)+'｜僅試演，不寫入遊戲。</p><small>來源：'+esc(item.source)+'</small>'+countControl+controls+'</header><section class="system-preview__body">'+body+'</section></main>'};
+ return {entry,track,html:'<main class="screen avg-story-preview system-preview'+(item.kind==='ending'?' system-preview--ending':'')+'" data-system-preview="'+esc(item.id)+'"><header class="system-preview__header"><h1>'+esc(item.title)+'</h1><p>'+esc(item.status)+'｜僅試演，不寫入遊戲。</p><small>來源：'+esc(sourceLabel(item)??item.title)+'・'+(version?'版本 '+esc(version):'版本未標示')+'</small>'+countControl+controls+'</header><section class="system-preview__body">'+body+'</section></main>'};
 }
 
 export function updateSystemPreview(item,s,action){

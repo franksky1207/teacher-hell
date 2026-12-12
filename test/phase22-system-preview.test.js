@@ -26,6 +26,21 @@ test('system catalog uses exactly the 504 original lines from 14 distinct pools 
  assert.throws(()=>zeroSystemRows(zeros.slice(1)),/來源/);
 });
 
+test('system rehearsal credits name the source and version without exposing development labels',()=>{
+ for(const row of rows){
+  const state=systemPreviewState(row.id),source=row.source;
+  const {html}=renderSystemPreview(row,state,undefined,'6808d906964b');
+  const credit=html.match(/<small>來源：([^<]+)<\/small>/)?.[1];
+  assert.ok(credit,row.id);
+  assert.doesNotMatch(credit,/\d{2}-[A-Z]|\.js|src\/|web\/|content\//,row.id);
+  assert.match(credit,/^[^・]+・版本 6808d906964b$/,row.id);
+  assert.ok(html.includes(row.status+'｜僅試演，不寫入遊戲。'),row.id);
+  assert.ok(source&&row.source===source);
+ }
+ const ending=get('ending-full');
+ assert.match(renderSystemPreview(ending,systemPreviewState(ending.id)).html,/來源：三年終局回憶與學生謝幕・版本未標示/);
+});
+
 test('studio fourth tab remains separate from T/G/P and is searchable, filterable and pageable',()=>{
  const sy={rows,groups:SYSTEM_GROUPS};
  for(const kind of ['T','G','P','system'])assert.match(renderAvgStoryPicker([],{kind},'',null,sy),/avg-kind:system/);

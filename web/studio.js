@@ -80,7 +80,7 @@ async function openSystemCatalog(){
  finally{systemCatalog.loading=false;refreshAvgSettings();}
 }
 function systemRender({enter=false}={}){
- const preview=renderSystemPreview(systemActive,systemState,ui4FixtureBody);
+ const preview=renderSystemPreview(systemActive,systemState,ui4FixtureBody,currentPreviewAppVersion(import.meta.url,document));
  set(preview.html,preview.track);
  const surface=stage.querySelector('[data-system-preview]');
  if(enter)surface.classList.add('system-preview--arriving');

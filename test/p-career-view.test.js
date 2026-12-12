@@ -5,6 +5,8 @@ import {readFileSync} from 'node:fs';
 import {loadPCareerStory,projectPCareerStory,makePCareerStoryRequest} from '../web/p-career-view.js';
 import {projectPPage,pAvgAction} from '../web/p-story-avg.js';
 import {renderStoryView} from '../web/story-view.js';
+import {SENIOR_CALENDAR_VERSION} from '../src/calendar/calendar.js';
+import {pCandidates,pDay} from '../src/runtime/p-career.js';
 import {P_CAREER_STORIES} from '../src/runtime/p-career-catalog.generated.js';
 
 const get=id=>{
@@ -53,6 +55,40 @@ test('shared replay shows persisted student identity, not authored test artwork;
  assert.doesNotMatch(renderStoryView(two),/data-story-action="(?:select|confirm)"/);
  assert.throws(()=>projectPCareerStory(world,story,{...record,bindings:{a:pupils[4],b:pupils[4]}}),/綁定/);
  assert.throws(()=>projectPCareerStory(world,story,{...record,bindings:{a:pupils[4]}}),/缺少/);
+});
+
+test('P4/P5 career portraits follow the actual school day and trip cell without touching the preview',()=>{
+ for(const [id,date,wear,cell=null] of [
+  ['P4-001','2026-12-02','uniform-winter'],
+  ['P4-001','2026-12-03','sports-winter'],
+  ['P5-007','2026-11-11','uniform-summer'],
+  ['P5-016','2026-12-12','sports-winter'],
+  ['P5-034','2027-05-14','sports-summer'],
+  ['P5-010','2026-12-04','casual','grade1-autumn-trip'],
+  ['P5-031','2027-05-07','casual','grade1-spring-trip'],
+  ['P5-049','2027-12-03','casual','grade2-autumn-trip'],
+  ['P5-067','2028-05-10','casual','graduation-trip-1'],
+  ['P5-070','2028-05-11','casual','graduation-trip-2'],
+  ['P5-073','2028-05-12','casual','graduation-trip-3']
+ ]){
+  const {story}=get(id);
+  const {roles,slots}=pCandidates(pDay(date),P_CAREER_STORIES,[],pupils).find(c=>c.story.id===id);
+  const bindings=Object.fromEntries(roles.map((role,i)=>[role,pupils[i]]));
+  const plan={startYear:2026,calendarVersion:SENIOR_CALENDAR_VERSION};
+  const live={...world,position:{date,slotId:slots[0]},extensions:{'teacher-hell/world':{plan}}};
+  const record={storyId:id,date,startSlot:slots[0],bindings,page:0,pageCount:story.pages.length};
+  const preview=projectPPage(story,0);
+  const before=JSON.stringify([live,story,record]);
+  const view=projectPCareerStory(live,story,record).view;
+  const student=view.sceneView.cast.find(a=>a.kind==='student');
+  assert.deepEqual([student.wear,student.cell],[wear,cell],id+' '+date);
+  assert.equal(student.id,bindings[student.role]);
+  assert.equal(student.expression,preview.sceneView.cast.find(a=>a.role===student.role).expression);
+  if(cell)assert.equal(student.expression,'happy');
+  assert.match(renderStoryView(view),new RegExp('data-story-wear="'+wear+'" data-story-cell="'+(cell??'')+'"'));
+  assert.equal(JSON.stringify([live,story,record]),before);
+  assert.deepEqual(projectPPage(story,0),preview);
+ }
 });
 
 test('formal next/previous/finish produce checked operations; repeat/replay never issues an extra settlement',()=>{

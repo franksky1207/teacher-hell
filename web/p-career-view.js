@@ -53,9 +53,13 @@ export function projectPCareerStory(world,story,record){
     if(!artId||!p6CasualCells.has(cell))throw new RangeError('P6 畢業生缺少正式立繪或已存便服：'+role);
     return {id,name:profile.displayName,artId,wear:'casual',cell};
    }
-   const {wear,cell}=storyCostume(world);
-   return {id,name:profile.displayName,artId:studentArtForActor(registry,id)??stableAdultArt(id,profile,'young'),
-    wear:authored.art.wear??wear,cell:authored.art.wear?authored.art.cell??null:cell};
+   // P4/P5 participants carry preview outfits. In a career the calendar
+   // determines the school outfit or one of the six activity-specific cells.
+   const costume=storyCostume(world);
+   const schoolEvent=story.category==='P4'||story.category==='P5';
+   const useCalendar=schoolEvent&&costume.reason!=='legacy';
+   const {wear,cell=null}=useCalendar||!authored.art.wear?costume:authored.art;
+   return {id,name:profile.displayName,artId:studentArtForActor(registry,id)??stableAdultArt(id,profile,'young'),wear,cell};
   }
  };
  const projected=projectPStoryView(story,{page,ended:record.completed===true},options);

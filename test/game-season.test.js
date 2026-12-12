@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {SENIOR_CALENDAR_VERSION} from '../src/calendar/calendar.js';
+import {calendarDay,gradeAt,SENIOR_CALENDAR_VERSION} from '../src/calendar/calendar.js';
 import {datesBetween} from '../src/calendar/civil.js';
 import {seasonForDate} from '../src/calendar/season.js';
 import {pCandidates,pCareerWindows,pDay} from '../src/runtime/p-career.js';
@@ -23,6 +23,25 @@ test('wardrobe and event scheduling share the Dec–Mar game season at all bound
   assert.equal(seasonForDate(date),season,date);
   assert.ok(storyCostume(world(date)).wear.endsWith('-'+season),date);
  }
+});
+
+test('special school outfits take precedence all day, including Thursdays and anniversary Saturdays',()=>{
+ for(const [date,expected] of [
+  ['2026-10-01','uniform-summer'], // Teachers’ Day
+  ['2026-10-27','uniform-summer'], // Halloween
+  ['2026-12-24','uniform-winter'], // Christmas performance
+  ['2026-12-11','sports-winter'],
+  ['2026-12-12','sports-winter'],
+  ['2027-05-14','sports-summer'],
+  ['2028-12-09','sports-winter'], // overrides grade 3 Saturday
+  ['2029-03-03','uniform-winter'],
+  ['2029-06-01','uniform-summer']
+ ]){
+  for(const {id} of calendarDay(date,gradeAt(date,2026)).slots){
+   assert.equal(storyCostume(world(date,id)).wear,expected,date+' '+id);
+  }
+ }
+ assert.equal(storyCostume(world('2026-12-17','p2')).wear,'sports-winter');
 });
 
 test('manual G wardrobe presets and two fixed December field trip cells keep their intended outfits',()=>{

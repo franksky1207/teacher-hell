@@ -6,6 +6,8 @@ import {STORY_ADULT_POSES} from '../src/runtime/story-performance.js';
 import {NPC_SILHOUETTE_IDS} from './npc-silhouette-preview.js';
 const casual=new Set(FULL_SHEET_CASUAL_SCENES.map(([id])=>id));
 const sportswearDays=new Set([2,4]);
+const sportsActivities=new Set(['sports','anniversary','fair']);
+const uniformActivities=new Set(['teachers-day','halloween','christmas','graduation','parents']);
 const schoolCostumeDays=new Set(['school','summer-camp','winter-camp']);
 export {seasonForDate as storySeasonForDate};
 const activeActivities=(day,slotId)=>{
@@ -32,7 +34,10 @@ export function storyCostume(world){
  // Casual sheet cells are six APPROVED ACTIVITY OUTFITS, not expressions.
  if(trip)return {wear:'casual',cell:trip,reason:'calendar-activity'};
  const season=seasonForDate(position.date);
- if(kind.some(k=>['sports','fair'].includes(k)))return {wear:'sports-'+season,cell:null,reason:'school-activity'};
+ // A specified school outfit applies all day, even before a short activity.
+ // This changes clothing only; the caller still decides who may appear.
+ if(day.activities.some(a=>sportsActivities.has(a.kind)))return {wear:'sports-'+season,cell:null,reason:'school-activity'};
+ if(day.activities.some(a=>uniformActivities.has(a.kind)))return {wear:'uniform-'+season,cell:null,reason:'school-activity'};
  if(schoolCostumeDays.has(day.kind)&&sportswearDays.has(day.weekday))return {wear:'sports-'+season,cell:null,reason:'school-calendar'};
  return {wear:'uniform-'+season,cell:null,reason:'school-calendar'};
 }

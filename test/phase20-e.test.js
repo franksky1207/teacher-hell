@@ -7,6 +7,7 @@ import {planProgression,nextProgression} from '../src/runtime/progression.js';
 import {createSave,encodeSave,restoreSave,saveToken,sameToken} from '../src/storage/format.js';
 import {movementAt,pendingMovementGenders,planAcademicMovement} from '../src/runtime/academic-movement.js';
 import {applySchoolOperation,SCHOOL_SUBJECTS} from '../src/world/registry.js';
+import {routineChoices} from '../web/system-calendar-view.js';
 import {seatNumbers} from '../src/runtime/seats.js';
 import {createStoredSession} from '../src/storage/session.js';
 import {studentArtForActor} from '../web/story-scene.js';
@@ -91,4 +92,36 @@ test('Actual player progress can enter stored direct play; prepared and engineer
  const prepared=createDirectCareerOpening(args()),old=await createStoredSession(storage,2);
  await old.initialize(prepared);
  await assert.rejects(old.execute(nextProgression(prepared).request),{code:'PHASE20_NOT_ACTIVE'});
+});
+
+test('free activities use the legal school-action request and survive v3 restore without duplicating the slot',()=>{
+ const options={enablePCareer:true,enableTGCareer:true,enableP6:true};
+ const o=createIntegratedDirectOpening({...args(4),careerKey:'phase25-a-4'});
+ let w=o;
+ for(const type of ['p-adopt','academic','tg-career-draw']){
+  const next=nextProgression(w,options);
+  assert.equal(next.request.operations[0].type,type);
+  assert.deepEqual(routineChoices(next,w.position.slotId,null),[]);
+  w=prepareWorldOperation(w,next.request).world;
+ }
+ const early=nextProgression(w,options);
+ assert.deepEqual(routineChoices(early,'early',null).map(([id])=>id),['routine','classwork','class-talk']);
+ assert.throws(()=>nextProgression(w,{...options,activity:'private-life'}),/Unavailable/);
+ for(const activity of ['classwork','class-talk']){
+  const request=nextProgression(w,{...options,activity}).request;
+  const after=prepareWorldOperation(w,request).world;
+  const restored=restoreSave(encodeSave(createSave(after,o))).world;
+  assert.equal(restored.position.slotId,'p1');
+  const rows=restored.extensions['teacher-hell/world'].history.filter(h=>h.type==='campus');
+  assert.deepEqual(rows.map(h=>h.data.activity),[activity]);
+  assert.equal(rows[0].data.operations[1].subjectIds.length,activity==='class-talk'?2:1);
+  assert.equal(prepareWorldOperation(restored,request).duplicate,true);
+  assert.deepEqual(routineChoices(nextProgression(restored,options),'p1',null),[]);
+ }
+ const free={activities:['rest','private-life','todo'],request:{operations:[{type:'school-action',activity:'rest'}]}};
+ for(const slot of ['private','morning','afternoon','evening'])
+  assert.deepEqual(routineChoices(free,slot,null).map(([id])=>id),['rest','private-life']);
+ assert.deepEqual(routineChoices(free,'private','今日旁白'),[]);
+ for(const slot of ['vacation-day','festival-day','study1','lunch','p8'])assert.deepEqual(routineChoices(free,slot,null),[]);
+ assert.deepEqual(routineChoices({status:'tg-presentation-pending'},'early',null),[]);
 });

@@ -31,3 +31,13 @@ export function renderVacationPlanner({readOnly=false}={}){
  <label>週數 <input type="number" data-vacation-weeks min="1" max="52" step="1" value="1" required${readOnly?' disabled':''}></label>
  <p>${action('休息','p-vacation-start:rest')} ${action('私人生活','p-vacation-start:private-life')}</p>`;
 }
+
+// A routine menu is meaningful only where the controller actually offered a
+// choice. A reserved story, fixed lesson or zero-day closing line owns its turn.
+export function routineChoices(next,slotId,zeroLine){
+ if(next.request?.operations[0]?.type!=='school-action'||zeroLine)return [];
+ const options=slotId==='early'?[['routine','維持日常'],['classwork','處理班務'],['class-talk','與全班交流']]:
+  ['private','morning','afternoon','evening'].includes(slotId)?[['rest','休息'],['private-life','私人生活']]:[];
+ const available=options.filter(([id])=>next.activities?.includes(id));
+ return available.length>1?available:[];
+}

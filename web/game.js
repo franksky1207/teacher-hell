@@ -47,7 +47,7 @@ import {createId} from '../src/contracts/foundation.js';
 import {PHASE20_TABS,renderPhase20Notebook,handleNotebookTabKey} from './phase20-notebook.js';
 import {focusDeskDialog} from './phase20-dialog.js';
 import {periodLabel} from './presentation.js';
-import {slotDisplayName,systemSceneContext,routineNotice,renderScheduledNotice,ceremonyNarrativePages,renderCeremonyNarrative,renderAftercareSummary,renderVacationPlanner} from './system-calendar-view.js';
+import {routineChoices,slotDisplayName,systemSceneContext,routineNotice,renderScheduledNotice,ceremonyNarrativePages,renderCeremonyNarrative,renderAftercareSummary,renderVacationPlanner} from './system-calendar-view.js';
 import {renderStoryView} from './story-view.js';
 import {selectScene} from './scene-context.js';
 import {studentArtForActor} from './story-scene.js';
@@ -357,7 +357,7 @@ function draftStart(i){slot=i;draft={difficulty:'normal',subject:'國文',abilit
 function showDifficulty(){
  screen='difficulty';
  const descriptions={easy:['資深導師','從任教第 20 年起步，帶著長期教學經驗面對新的一屆。'],normal:['中堅導師','從任教第 10 年起步，既有經歷與新的難題並存。'],hard:['新進導師','從任教第 1 年起步，以新手身分迎接校園日常。']};
- set(`<main class="screen ui4-setup ui4-setup--difficulty"><section class="panel stack"><header class="ui4-setup__header"><p class="ui4-setup__eyebrow">STEP 1 / 4 ・ 存檔 ${slot}</p><h2>選擇導師起點</h2><p>三種難度都遊玩三年，差別在教師起始年資。</p></header><div class="choices ui4-difficulty-cards">${Object.keys(labels).map(k=>button(`<span class="ui4-difficulty-card__level">${labels[k]}</span><strong>${descriptions[k][0]}</strong><span class="ui4-difficulty-card__tenure">任教第 ${tenures[k]} 年</span><small>${descriptions[k][1]}</small><span class="ui4-card__selection">${draft.difficulty===k?'✓ 已選擇':'點選以選擇'}</span>`,`difficulty:${k}`,`class="ui4-difficulty-card ${draft.difficulty===k?'selected':''}" aria-pressed="${draft.difficulty===k}"`)).join('')}</div><fieldset class="teacher-name-fields ui4-teacher-name"><legend>教師姓名（2～4 個中文字）</legend><label>姓氏 <input name="teacher-surname" aria-label="教師姓氏" maxlength="2" value="${esc(draft.surname)}" placeholder="姓氏"></label><label>名字 <input name="teacher-given-name" aria-label="教師名字" maxlength="3" value="${esc(draft.givenName)}" placeholder="名字"></label><p class="muted">支援複姓；正式建檔後姓名會隨存檔保存。</p></fieldset><div class="row ui4-setup__actions">${button('返回存檔','slots')}${button('下一步：教師前史與能力','teacher','class="ui4-setup__next"')}</div></section></main>`);
+ set(`<main class="screen ui4-setup ui4-setup--difficulty"><section class="panel stack"><header class="ui4-setup__header"><p class="ui4-setup__eyebrow">STEP 1 / 4 ・ 存檔 ${slot}</p><h2>選擇導師起點</h2><p>三種難度都遊玩三年，起始年資、能力和身心狀態各有不同。</p></header><div class="choices ui4-difficulty-cards">${Object.keys(labels).map(k=>button(`<span class="ui4-difficulty-card__level">${labels[k]}</span><strong>${descriptions[k][0]}</strong><span class="ui4-difficulty-card__tenure">任教第 ${tenures[k]} 年</span><small>${descriptions[k][1]}</small><span class="ui4-card__selection">${draft.difficulty===k?'✓ 已選擇':'點選以選擇'}</span>`,`difficulty:${k}`,`class="ui4-difficulty-card ${draft.difficulty===k?'selected':''}" aria-pressed="${draft.difficulty===k}"`)).join('')}</div><fieldset class="teacher-name-fields ui4-teacher-name"><legend>教師姓名（2～4 個中文字）</legend><label>姓氏 <input name="teacher-surname" aria-label="教師姓氏" maxlength="2" value="${esc(draft.surname)}" placeholder="姓氏"></label><label>名字 <input name="teacher-given-name" aria-label="教師名字" maxlength="3" value="${esc(draft.givenName)}" placeholder="名字"></label><p class="muted">支援複姓；正式建檔後姓名會隨存檔保存。</p></fieldset><div class="row ui4-setup__actions">${button('返回存檔','slots')}${button('下一步：教師前史與能力','teacher','class="ui4-setup__next"')}</div></section></main>`);
 }
 async function makeProposal(){
  await new Promise(r=>setTimeout(r,20));
@@ -612,7 +612,11 @@ function progressionControls(w){
  const inv=rescueCardInventory(w);
  if(inv?.pendingUse||inv?.supply.pending)return '<p role="status">請先完成已保存的救命卡提示。</p>';
  if(rescueCardSupplyOpportunity(w))return '<p>'+button('處理今日的小確幸','rescue-supply-draw')+'</p>';
- const next=nextProgression(w,progressionOptions);if(next.automaticP||next.automaticTG)return schedulePCareerAction(w,next);if(w.extensions['teacher-hell/world'].plan.vacation&&next.status==='action'){const controls=vacationControls(w);if(controls)return controls;}if(next.status==='review-required')return `<p>${button('閱讀學期報告','review-open')}</p>`;return next.status==='action'?`<p>${button(next.label,'progress')}</p>`+vacationControls(w):`<p role="status">${esc(next.label??({ 'review-required':'請先閱讀學期報告','attention-required':'請先處理事件','failed':'本次任期已結束',boundary:'已到結算邊界' }[next.status]??''))}</p>`;}
+ const next=nextProgression(w,progressionOptions);if(next.automaticP||next.automaticTG)return schedulePCareerAction(w,next);if(w.extensions['teacher-hell/world'].plan.vacation&&next.status==='action'){const controls=vacationControls(w);if(controls)return controls;}if(next.status==='review-required')return `<p>${button('閱讀學期報告','review-open')}</p>`;
+ const choices=routineChoices(next,w.position.slotId,tgCareerProgress(w,true).zeroLine);
+ if(choices.length)return '<div class="row">'+choices.map(([id,label])=>
+  button(label,id===next.request.operations[0].activity?'progress':'routine:'+id)).join('')+'</div>';
+ return next.status==='action'?`<p>${button(next.label,'progress')}</p>`+vacationControls(w):`<p role="status">${esc(next.label??({ 'review-required':'請先閱讀學期報告','attention-required':'請先處理事件','failed':'本次任期已結束',boundary:'已到結算邊界' }[next.status]??''))}</p>`;}
 function forgetCurrentView(){clearPresentationBuffers();directionDeferred.clear();endingPlayback=null;resetNotebook();current=null;displayedSession=null;displayedWorld=null;displayedToken=null;notebookCache.clear();notebookOwner=null;}
 const writesSave=data=>['request','initialize','restart','replaceOpening','import','delete','retry','summerAdvance','recoveryImport'].some(k=>Object.hasOwn(data,k));
 async function workerRead(data){
@@ -914,6 +918,13 @@ async function act(action,el){if(resourceBlocked||!gameDevice.allowed())return;i
  mountStudioEntry(app.querySelector('.phase20-settings-dialog'));
  void mountPlayerResourceSettings(app.querySelector('[data-resource-settings]')).catch(()=>{});
  music.sync();return;
+}
+if(action.startsWith('routine:')){
+ const w=gameData(),activity=action.slice('routine:'.length);
+ // Re-check the displayed choice against the same live progression controller.
+ const next=nextProgression(w,progressionOptions);
+ if(!routineChoices(next,w.position.slotId,tgCareerProgress(w,true).zeroLine).some(([id])=>id===activity))return;
+ await executeProgress(nextProgression(w,{...progressionOptions,activity}).request);return;
 }
 if(action==='p-vacation-open'){
  dialog('假期週快轉',renderVacationPlanner());return;

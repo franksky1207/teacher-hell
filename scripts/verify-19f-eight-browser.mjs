@@ -17,7 +17,7 @@ const ids=['T6-013','T6-015','T6-035','T6-039','T6-101','T6-105','T6-144','G0904
 const subset=process.env.EIGHT_IDS?process.env.EIGHT_IDS.split(','):ids;
 assert.ok(subset.length&&subset.every(id=>ids.includes(id)));
 const screens=new Set((process.env.EIGHT_ENTRIES??'preview,stories').split(','));
-const branch='work/phase19-22-integration';
+const branch='main';
 const build=resolve('dist'),reader=resolve('story-reader');
 const manifest=await readFile(join(build,'manifest.json'));
 const sourceCommit=createHash('sha1').update(manifest).digest('hex');
@@ -89,6 +89,7 @@ try{
      requests.push({id:path.match(/([^/]+)\.json$/)[1],stale:!!replacement,query:u.search,headersCache:req.headers['cache-control']??null});
    }
    else if(path.startsWith('/stories/p-data/'))payload=await exactFile(join(sandbox,'p-data'),path.slice(16));
+   else if(path==='/studio/index.html')payload=await exactFile(build,'studio/index.html');
    else if(path.startsWith('/preview/'))payload=await exactFile(build,path.slice(9));
    else if(path.startsWith('/src/'))payload=await exactFile(build,path.slice(1));
    else if(path==='/fixture.json'&&careerFixture)payload=careerFixture;
@@ -160,7 +161,13 @@ try{
   };
   return {js,until,query,click,field,navigate,layout,silent,act,storyAct,lastPage,close:()=>call('Target.closeTarget',{targetId})};
  }
- async function avgHome(t){await t.navigate('/preview/?dev=1');await t.act('dev-center');await t.act('avg-preview');await t.act('avg-settings');}
+ async function avgHome(t){
+  // The legacy ?dev=1 / dev-center game shortcut was retired. The formal
+  // T/G/P AVG player now lives in the existing standalone studio.
+  await t.navigate('/studio/');
+  await t.click('[data-studio-tab="avg"]');
+  await t.until('!!document.querySelector(".avg-settings-body")');
+ }
  async function pick(t,id,ready=true){
   if(!await t.js('!!document.querySelector(".avg-settings-body")'))await t.act('avg-settings');
   await t.act('avg-kind:'+id[0]);await t.field('[data-avg-search]',id);
@@ -171,7 +178,7 @@ try{
   const label=viewport.mobile?'mobile-390':'desktop-1280';
   if(screens.has('preview'))for(const id of subset){
    const avg=await tab(viewport);await avgHome(avg);
-   console.error('CHECK '+id+' /preview/ '+label);
+   console.error('CHECK '+id+' /studio/ '+label);
    await pick(avg,id);
    await avg.until('document.querySelector(".ui2-preview-caption")?.textContent.includes('+JSON.stringify(id)+')');
    await avg.layout('.story-reader');
@@ -209,8 +216,8 @@ try{
     assert.doesNotMatch(text,rankOld);assert.match(text,rankNew);assert.match(text,/五圈/);
    }
    await avg.silent();
-   reports.push({id,entry:'/preview/',viewport:label,openingPages:choices,resultIds:core.results.map(r=>r.id),allResultPagesForG0904:id==='G0904'?outcomePages:undefined,readOnly:true,pass:true});
-   console.error('PASS '+id+' /preview/ '+label);
+   reports.push({id,entry:'/studio/',viewport:label,openingPages:choices,resultIds:core.results.map(r=>r.id),allResultPagesForG0904:id==='G0904'?outcomePages:undefined,readOnly:true,pass:true});
+   console.error('PASS '+id+' /studio/ '+label);
    await avg.close();
   }
   if(screens.has('stories'))for(const id of subset){

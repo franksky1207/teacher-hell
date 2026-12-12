@@ -49,8 +49,9 @@ import {renderStoryView} from './story-view.js';
 import {selectScene} from './scene-context.js';
 import {studentArtForActor} from './story-scene.js';
 import {storyCostume} from './story-art-context.js';
-import {mountSceneBackground} from './scene-background.js';
-import {mountStoryPortraits} from './story-portraits.js';
+import {mountSceneBackground,preparePlayerBackground,keepPlayerBackground,clearSceneImageCache} from './scene-background.js';
+import {mountStoryPortraits,preparePlayerActor,keepPlayerActors,transferReadyPortraits,clearStoryArtCache} from './story-portraits.js';
+import {preloadBudget,adjacentPages,presentationResultIds,createPresentationQueue} from './player-preload.js';
 import {currentStory,makeStoryRequest} from './story-controller.js';
 import {createDirectAbilityDraft,rerollDirectAbilityDraft} from '../src/player/direct-ability-draft.js';
 import {isDirectCareer,isIntegratedDirectCareer} from '../src/runtime/phase20-rules.js';
@@ -78,6 +79,34 @@ const gameDevice=installGameDevice(globalThis,app,document.querySelector('.phase
   for(const [key,callback] of pending)requestAnimationFrame(()=>whilePlayable(key,callback));
  },
 });
+const decodeBudget=preloadBudget(gameDevice.profile,navigator.deviceMemory);
+const previewQueue=createPresentationQueue({
+ concurrency:decodeBudget.concurrency,
+ idle:callback=>globalThis.requestIdleCallback?.(callback,{timeout:120})??setTimeout(callback,0),
+});
+let preloadEpoch=0;
+function warmFrames(currentFrame, frames){
+ const epoch=++preloadEpoch;
+ const cast=currentFrame.view?.sceneView?.cast??[];
+ keepPlayerBackground(currentFrame.entry,gameDevice.profile,decodeBudget.backgrounds);
+ void keepPlayerActors(cast,decodeBudget.portraits).catch(()=>{});
+ const tasks=[];
+ for(const [index,mkFrame] of frames.entries()){
+  // Each item computes only the visual projection of a known page.
+  let frame;
+  const projection=()=>frame??=mkFrame();
+  tasks.push({key:epoch+':bg:'+index,load:()=>preparePlayerBackground(projection().entry,gameDevice.profile)});
+  for(let actor=0;actor<2;actor++)tasks.push({key:epoch+':art:'+index+':'+actor,load:()=>{
+   const role=projection().view?.sceneView?.cast?.[actor];
+   return role?preparePlayerActor(role):undefined;
+  }});
+ }
+ previewQueue.replace(tasks);
+}
+function clearPresentationBuffers(){
+ previewQueue.clear();careerPStories.clear();careerTGCache.clear();careerTGState=null;
+ clearStoryArtCache();clearSceneImageCache();
+}
 const music=new MusicPlayer();
 function preferenceStorage(){try{return globalThis.localStorage;}catch{return null;}}
 setAvgTextSize(document.documentElement,readAvgTextSize(preferenceStorage()),null);
@@ -113,6 +142,7 @@ function careerPContent(world,record){
  if(!meta)return {error:'存檔中的 P 故事不在這次建置。'};
  const key=meta.sha256;
  if(careerPStories.has(key))return careerPStories.get(key);
+ if(careerPStories.size>=12)careerPStories.delete(careerPStories.keys().next().value);
  const state={};careerPStories.set(key,state);
  // Keep networking separate from authoritative transaction progress.
  loadPCareerStory(document.baseURI,meta).then(story=>{state.story=story;},error=>{state.error=error.message;}).then(()=>{
@@ -128,6 +158,11 @@ function careerPViewport(world,record){
  const replay=record.completed?pCareerReplay:null;
  try{
   const {view,scene,metadata}=projectPCareerStory(world,content.story,replay?{...record,page:replay.page,completed:replay.ended}:record);
+  const currentPage=replay?.page??record.page;
+  warmFrames({entry:scene.entry,view},adjacentPages(currentPage,content.story.pages.length).map(page=>()=>{
+   const preview=projectPCareerStory(world,content.story,{...record,page,completed:false});
+   return {entry:preview.scene.entry,view:preview.view};
+  }));
   const label=esc(content.story.title);
   return {html:`<div class="p-career-view" data-p-career="${esc(record.storyId)}">
    <div class="p-career-view__status"><strong>${label}</strong>${metadata}${replay?button('離開重播','p-career-close-replay'):''}</div>
@@ -166,7 +201,22 @@ function careerTGViewport(world,reservation){
  try{
   const confirmed=status.confirmed?{...status.confirmed,reservationKey:key}:null,branch=confirmed?.resultId??'opening';
   if(careerTGState.branch!==branch)Object.assign(careerTGState,{branch,page:0,selection:null,seen:new Map()});
-  const projection=projectTGCareerAvg(world,loaded.story,reservation,careerTGState,confirmed);
+  const presentation={...careerTGState};
+  const projection=projectTGCareerAvg(world,loaded.story,reservation,presentation,confirmed);
+  const frames=adjacentPages(projection.view.pageIndex,projection.view.pageCount).map(page=>
+   ()=>projectTGCareerAvg(world,loaded.story,reservation,{...presentation,page,selection:null},confirmed));
+  if(!confirmed&&projection.view.pageIndex>=projection.view.pageCount-2){
+   const detail=loaded.story.detail;
+   for(const resultId of presentationResultIds(reservation.type,detail,presentation.selection)){
+    // This value is consumed only by the projection, never by any command,
+    // handoff, transaction or saved result.
+    const index=detail.results.findIndex(result=>result.id===resultId);
+    const optionId=presentation.selection??(reservation.type==='G'?detail.options[index].id:
+      detail.options.find(option=>detail.matrix[option.id][index]>0)?.id);
+    if(optionId)frames.push(()=>projectTGCareerAvg(world,loaded.story,reservation,{page:0},{reservationKey:key,optionId,resultId}));
+   }
+  }
+  warmFrames(projection,frames);
   return {...projection,html:'<div class="p-career-view" data-tg-career="'+esc(reservation.storyId)+'" data-tg-branch="'+esc(branch)+'">'+
    '<div class="p-career-view__status"><strong>'+esc(loaded.story.detail.title)+'</strong></div>'+
    renderStoryView(projection.view)+'</div>'};
@@ -207,7 +257,10 @@ const value=displayPlayerValue;
 function panelBars(p,names){return `<div class="bars">${names.map(n=>`<div class="bar"><span>${n}</span><progress max="100" value="${p[n]}"></progress><span>${value(p[n],n)}</span></div>`).join('')}</div>`;}
 function set(html,track='school'){
  const dock=document.querySelector('.music-dock');if(app.querySelector('.rescue-layer')&&dock)dock.inert=false;
- app.innerHTML=html;music.sync();music.select(track);
+ const next=document.createElement('template');
+ next.innerHTML=html;
+ transferReadyPortraits(app,next.content);
+ app.replaceChildren(next.content);music.sync();music.select(track);
 }
 /** Retain the student's list scroll within an open notebook; a new notebook
  * always starts at the top. Avoid scrollIntoView (which can move the modal).
@@ -315,7 +368,7 @@ async function create(){if(screen!=='review'||!proposal)return;return storageAct
   const {record,nameMemoryWarning}=await workerRead({slot,...operation,expectedToken:token,confirmed:true});current={snapshot:()=>record};draft=null;proposal=null;resetNotebook();openingPage=hasBalance21D(record.payload.world)?0:1;ceremonyPage=0;showGame();if(nameMemoryWarning)alert('生涯已成功儲存，但姓名歷史暫時無法更新；下次重玩可能再次出現相同名字。');
  }catch(error){await showReview();throw error;}
 });}
-async function load(i){resetNotebook();slot=i;set('<main class="screen"><p role="status">正在讀取並驗證存檔…</p></main>');try{const {record}=await workerRead({slot:i});if(!record.payload)throw Error('存檔是空的');current={snapshot:()=>record};openingPage=0;ceremonyPage=0;showGame();}catch(error){showHome();throw error;}}
+async function load(i){clearPresentationBuffers();resetNotebook();slot=i;set('<main class="screen"><p role="status">正在讀取並驗證存檔…</p></main>');try{const {record}=await workerRead({slot:i});if(!record.payload)throw Error('存檔是空的');current={snapshot:()=>record};openingPage=0;ceremonyPage=0;showGame();}catch(error){showHome();throw error;}}
 // Widgets share one detached read-only snapshot; every transaction replaces current.
 let displayedSession=null,displayedWorld=null,displayedToken=null;
 function gameData(){if(displayedSession!==current){displayedSession=current;const snap=current.snapshot();displayedWorld=snap.payload.world;displayedToken=snap.token;notebookCache.clear();notebookOwner=null;}return displayedWorld;}
@@ -432,6 +485,7 @@ const tgView=tgReservation?careerTGViewport(w,tgReservation):null;
 const pAftermath=pOccurrence?.status==='zero'&&pOccurrence.zeroLine?
  '<p data-p-career-zero>'+esc(pOccurrence.zeroLine)+'</p>':
  pRecord?.completed?'<p>本次故事已完成。 '+button('重播本次故事','p-career-replay')+'</p>'+recap:'';
+if(!pView&&!tgView)previewQueue.clear();
 const visualScene=tgView?tgView.entry:pView?pView.entry:selectScene({...sceneContext,sceneTag:visibleStory?.page?.scene??null,presentation:visibleStory?.page?.presentation??null});
 app.dataset.sceneName=visualScene?.filename??'neutral';
 const lowRescueStates=rescueCardInventory(w)?rescueCardEligibleStates(n.teacherStates):[];
@@ -485,7 +539,7 @@ function progressionControls(w){
  if(inv?.pendingUse||inv?.supply.pending)return '<p role="status">請先完成已保存的救命卡提示。</p>';
  if(rescueCardSupplyOpportunity(w))return '<p>'+button('處理今日的小確幸','rescue-supply-draw')+'</p>';
  const next=nextProgression(w,progressionOptions);if(next.automaticP||next.automaticTG)return schedulePCareerAction(w,next);if(w.extensions['teacher-hell/world'].plan.vacation&&next.status==='action'){const controls=vacationControls(w);if(controls)return controls;}if(next.status==='review-required')return `<p>${button('閱讀學期報告','review-open')}</p>`;return next.status==='action'?`<p>${button(next.label,'progress')}</p>`+vacationControls(w):`<p role="status">${esc(next.label??({ 'review-required':'請先閱讀學期報告','attention-required':'請先處理事件','failed':'本次任期已結束',boundary:'已到結算邊界' }[next.status]??''))}</p>`;}
-function forgetCurrentView(){directionDeferred.clear();endingPlayback=null;resetNotebook();current=null;displayedSession=null;displayedWorld=null;displayedToken=null;notebookCache.clear();notebookOwner=null;}
+function forgetCurrentView(){clearPresentationBuffers();directionDeferred.clear();endingPlayback=null;resetNotebook();current=null;displayedSession=null;displayedWorld=null;displayedToken=null;notebookCache.clear();notebookOwner=null;}
 const writesSave=data=>['request','initialize','restart','replaceOpening','import','delete','retry','summerAdvance'].some(k=>Object.hasOwn(data,k));
 function workerRead(data){
  if(writesSave(data)&&!gameDevice.allowed())return Promise.reject(Object.assign(Error('請先轉回可遊玩的方向。'),{code:'DIRECTION'}));

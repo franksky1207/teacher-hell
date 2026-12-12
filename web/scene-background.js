@@ -3,12 +3,24 @@
  * The only gradient fallback is for missing/invalid artwork.
  */
 import {sceneImageUrls} from './scene-context.js';
+import {evictPresentationCache} from './player-preload.js';
 const query=window.matchMedia('(max-width:650px), (orientation:portrait)');
 const neutralDesktop='linear-gradient(135deg,#263a52,#121f34)';
 const neutralMobile='linear-gradient(180deg,#30445b,#131f33)';
 const surfaces=new Map();
 const decoded=new Map();
-const MAX_SCENES=6;
+let sceneLimit=6;
+let protectedScenes=new Set();
+export function preparePlayerBackground(entry,profile){
+ const url=sceneImageUrls(entry,document.baseURI)?.[profile.background];
+ return url ? imageFor(url,null) : Promise.resolve();
+}
+export function keepPlayerBackground(entry,profile,limit){
+ const url=sceneImageUrls(entry,document.baseURI)?.[profile.background];
+ protectedScenes=new Set(url?[url]:[]);
+ sceneLimit=limit;
+ evictPresentationCache(decoded,sceneLimit,protectedScenes);
+}
 function imageFor(url,sha){
  if(decoded.has(url)){const found=decoded.get(url);decoded.delete(url);decoded.set(url,found);return found;}
  const img=new Image();
@@ -17,7 +29,7 @@ function imageFor(url,sha){
   img.onerror=()=>{decoded.delete(url);reject(new Error('Background unavailable'));};
  });
  decoded.set(url,task);
- while(decoded.size>MAX_SCENES)decoded.delete(decoded.keys().next().value);
+ evictPresentationCache(decoded,sceneLimit,protectedScenes);
  if(!sha)img.src=url;
  else void (async()=>{
   const r=await fetch(url,{cache:'force-cache',mode:'same-origin',redirect:'error'});
@@ -36,10 +48,15 @@ function update(target,item){
  const token=++item.revision;
  const game=!!item.device,profile=item.device;
  const prefix=item.preview?'--scene-preview-':'--current-scene-';
- if(game)target.style.setProperty('--game-scene-art',profile.background==='mobile'?neutralMobile:neutralDesktop);
+ const neutral = () => {
+  if(game)target.style.setProperty('--game-scene-art',profile.background==='mobile'?neutralMobile:neutralDesktop);
+ };
+ // Retain the visible frame while the next approved background decodes.
+ if(game){if(!target.style.getPropertyValue('--game-scene-art'))neutral();}
  else{target.style.setProperty(prefix+'desktop',neutralDesktop);target.style.setProperty(prefix+'mobile',neutralMobile);}
  const fail=()=>{
   if(item.revision!==token||!target.isConnected)return;
+  neutral();
   target.dataset.sceneAsset='neutral';
   if(item.caption)item.caption.textContent='背景素材無法使用，已改為中性背景；遊戲進度不受影響。';
  };

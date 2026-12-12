@@ -7,7 +7,9 @@ import {loadPortraitCalibration,calibrationEntry,calibratedPortraitLayout} from 
 import {fullSheetCrop,fullSheetAssetUrl,FULL_SHEET_EXPRESSIONS,FULL_SHEET_CASUAL_SCENES,STUDENT_ART_OUTFITS} from './full-sheet-preview.js';
 import {NPC_SILHOUETTE_IDS,NPC_SILHOUETTE_POSES,npcSilhouetteAssetUrl} from './npc-silhouette-preview.js';
 
-const MAX_IMAGES=10;
+import {evictPresentationCache} from './player-preload.js';
+let imageLimit=10;
+let protectedImages=new Set();
 const images=new Map();
 const adultLayouts=new Map();
 function cachedImage(key,url){
@@ -20,11 +22,51 @@ function cachedImage(key,url){
   image.onerror=()=>{images.delete(key);reject(new Error('Art unavailable'));};
  });
  images.set(key,task);
- while(images.size>MAX_IMAGES)images.delete(images.keys().next().value);
+ evictPresentationCache(images,imageLimit,protectedImages);
  image.src=url;
  return task;
 }
-export function clearStoryArtCache(){images.clear();adultLayouts.clear();}
+export function clearStoryArtCache(){images.clear();adultLayouts.clear();protectedImages.clear();keepRevision++;}
+const artKey = (id,wear,entry) => 'student/'+id+'/'+wear+'/'+entry.sha256;
+async function actorAsset(actor){
+ const id=actor.artId,wear=actor.wear??'uniform-summer';
+ if(isStudent(id)&&legalWear.has(wear)){
+  const entry=calibrationEntry(await loadPortraitCalibration(),id,wear);
+  return entry?[artKey(id,wear,entry),fullSheetAssetUrl(id,wear,document.baseURI,entry.sha256)]:null;
+ }
+ if(NPC_SILHOUETTE_IDS.some(row=>row.id===id))
+  return ['adult/'+id,npcSilhouetteAssetUrl(id,document.baseURI,'formal')];
+ return null;
+}
+export async function preparePlayerActor(actor){
+ const asset=await actorAsset(actor);
+ if(asset)await cachedImage(...asset);
+}
+let keepRevision=0;
+export async function keepPlayerActors(cast,limit){
+ const revision=++keepRevision;
+ const assets=await Promise.all(cast.map(actorAsset));
+ if(revision!==keepRevision)return;
+ protectedImages=new Set(assets.filter(Boolean).map(a=>a[0]));
+ imageLimit=limit;
+ evictPresentationCache(images,imageLimit,protectedImages);
+}
+export function transferReadyPortraits(oldRoot,newRoot){
+ const selector='.story-actor canvas';
+ const fingerprint=c=>JSON.stringify([c.dataset.storyPortrait,c.dataset.storyAdult,
+  c.dataset.expression,c.dataset.storyWear,c.dataset.storyCell,c.dataset.adultPose]);
+ const ready=new Map();
+ for(const canvas of oldRoot.querySelectorAll(selector)){
+  if(canvas.closest('.story-actor--art-ready'))ready.set(fingerprint(canvas),canvas);
+ }
+ for(const canvas of newRoot.querySelectorAll(selector)){
+  const key=fingerprint(canvas), previous=ready.get(key);
+  if(!previous)continue;
+  canvas.closest('.story-actor').classList.add('story-actor--art-ready');
+  canvas.replaceWith(previous);
+  ready.delete(key);
+ }
+}
 function isStudent(id){return /^student-0(?:[0-3][0-9]|4[0-4])$/.test(id);}
 const legalWear=new Set(STUDENT_ART_OUTFITS.map(([key])=>key));
 const legalCasual=new Set(FULL_SHEET_CASUAL_SCENES.map(([key])=>key));
@@ -66,7 +108,7 @@ async function paintStudent(canvas,manifest){
  // Missing outfit does NOT silently substitute a different outfit.
  if(!entry)return;
  try{
-  const image=await cachedImage('student/'+id+'/'+wear+'/'+entry.sha256,
+  const image=await cachedImage(artKey(id,wear,entry),
    fullSheetAssetUrl(id,wear,document.baseURI,entry.sha256));
   if(!canvas.isConnected)return;
   const tile=canvas.hasAttribute('data-phase20-lazy-portrait');

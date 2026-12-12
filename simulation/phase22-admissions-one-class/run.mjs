@@ -10,7 +10,7 @@ import {createLearner,academicMark,emptyAcademics,GENERAL_HIGH_SCHOOL_PATHS,INIT
 import {GENERAL_ENTRANCE_POLICY,STUDENT_FLOW_POLICY,applyEntrance} from '../../src/academics/admissions.js';
 import {FICTIONAL_PROGRAMME_POLICY,FICTIONAL_UNIVERSITIES} from '../../src/academics/fictional-programmes.js';
 import {CAMPUS_ADMISSION_POLICY,campusSeats,namedCampusProgramme,campusProgrammes} from '../../src/academics/campus-admissions.js';
-import {CAMPUS_PREFERENCE_POLICY} from '../../src/academics/campus-preferences.js';
+import {CAMPUS_PREFERENCE_POLICY,CAMPUS_TIER_FIT_POLICY} from '../../src/academics/campus-preferences.js';
 import {ORDINARY_FINAL_POLICY} from '../../src/academics/ordinary-campus-entry.js';
 import {SUMMER_STUDENT_CHOICE} from '../../src/academics/summer-student-choice.js';
 import {GSAT_JOURNAL_POLICY} from '../../src/academics/gsat-journal.js';
@@ -18,6 +18,8 @@ import {projectSummerIntake} from '../../src/runtime/summer-intake.js';
 import {officialSummerAuthority} from '../../src/runtime/official-summer.js';
 import {summerAdmissionsPolicy,verifiedSummerSeasonComplete,publicSummerAdmissionView} from '../../src/runtime/summer-admissions.js';
 import {createPostGraduationSection,applyPostGraduationSection,replayPostGraduationSection} from '../../src/runtime/post-graduation.js';
+import {subjectAdmissionGrades,subjectAdmissionRules} from '../../src/academics/subject-admission-rules.js';
+import {distributionCandidateScore} from '../../src/academics/distribution-score.js';
 import {readStudentSummerDestination} from '../../web/summer-admissions-view.js';
 
 const SEED=2400189059,COHORT_YEAR=2026,policy=GENERAL_ENTRANCE_POLICY;
@@ -28,7 +30,7 @@ const routeLabel={special:'特殊選才',stars:'繁星推薦',stars8:'繁星第�
  distribution:'分科分發',vacancy:'缺額補錄','final-score':'最後成績分發','ordinary-final':'普通校系末段管道'};
 const source='../phase21e/subject60-study-snapshot.json';
 const decimal=n=>Math.round(10*n)/10;
-function run(){
+function run(tierFit=false){
  const frozen=JSON.parse(readFileSync(new URL(source,import.meta.url),'utf8')).cohorts.find(c=>c.seed===SEED).students;
  assert.equal(frozen.length,40);
  const students=frozen.map((r,i)=>({...r,seat:i+1,personId:'isolation-student-'+String(i+1).padStart(2,'0')}));
@@ -57,10 +59,10 @@ function run(){
   state.terms[termId]={termId,year:Number(termId.slice(0,4)),grade:1+Math.floor(i/2),closed:true,results};
  }
  const campusPolicy=CAMPUS_ADMISSION_POLICY,campusPreferencePolicy=CAMPUS_PREFERENCE_POLICY,ordinaryFinalPolicy=ORDINARY_FINAL_POLICY;
- const campusPreferenceSeed=String(SEED);
+ const campusPreferenceSeed=String(SEED),fit=tierFit?{campusTierFitPolicy:CAMPUS_TIER_FIT_POLICY}:{};
  applyEntrance(state,{node:'init',date:'2028-07-24',cohort:2026,people,continuousIds,policy,seed:campusPreferenceSeed,
   gsatPolicy:GSAT_JOURNAL_POLICY,fictionalProgrammePolicy:FICTIONAL_PROGRAMME_POLICY,studentFlowPolicy:STUDENT_FLOW_POLICY,
-  campusAdmissionPolicy:campusPolicy,campusPreferencePolicy,ordinaryFinalPolicy});
+  campusAdmissionPolicy:campusPolicy,campusPreferencePolicy,ordinaryFinalPolicy,...fit});
  for(const s of students){
   const p=state.entrance.students[s.personId];
   Object.assign(p,{group:s.group,secondaryGroup:s.secondaryGroup,intent:s.intent,preparation:s.preparation});
@@ -96,9 +98,9 @@ function run(){
  });
  const frozenAcademic={...anchor,seed:SEED,candidates};
  const authority=officialSummerAuthority(anchor,candidates,campusSeats('distribution'),
-  {unresolved,campusPolicy,finalApplicants,seed:SEED,campusPreferenceSeed,ordinaryFinalPolicy});
+  {unresolved,campusPolicy,finalApplicants,seed:SEED,campusPreferenceSeed,ordinaryFinalPolicy,...fit});
  const summerPolicy=summerAdmissionsPolicy({frozenAcademic,authority,vacancyRound:true,
-  finalRound:{unresolved,campusPolicy,applicants:finalApplicants,campusPreferenceSeed,ordinaryFinalPolicy},
+  finalRound:{unresolved,campusPolicy,applicants:finalApplicants,campusPreferenceSeed,ordinaryFinalPolicy,...fit},
   seasonComplete:s=>verifiedSummerSeasonComplete(s,candidates,unresolved)});
  let legal=replayPostGraduationSection(createPostGraduationSection(anchor,summerPolicy),anchor,summerPolicy);
  let next;
@@ -117,16 +119,33 @@ function run(){
   const school=schools.get(programme?.binding.universityId);
   const course=school?.departments.find(d=>d.id===programme.binding.departmentId);
   const gsat=person.gsat?.results??{};
-  const level=decimal(mean(Object.values(gsat).map(x=>x.grade15)));
+   const rawLevel=mean(Object.values(gsat).map(x=>x.grade15));
+  const level=decimal(rawLevel),studentBand=rawLevel>=11?'前段':rawLevel>=8?'中段':'後段';
+  const schoolBand=programme?['一般','中段','頂尖'][programme.tier]:null;
   const ast=legal.state.publication?.[id]??null;
   const reason=admission?null:(later?.status==='employment'?'自主就業':
    unresolved.find(x=>x.personId===id)?.reason??projected.finalScore?.dispositions?.find(row=>row.personId===id)?.reason??'缺已確認錄取');
+  const schoolRank=e.ranking?.find(row=>row.personId===id);
+  const displayRoute=admission?.route??null;
+  const astCourse=programme&&['distribution','vacancy'].includes(displayRoute)?distributionCandidateScore(programme.id,{gsat:{published:true,subjects:gsat},ast,listening:person.listening}):null;
+  const earlyChannel=displayRoute==='stars'||displayRoute==='stars8'?'stars':displayRoute==='technical'?'technical':'application';
+  const early=programme&&['stars','stars8','application','technical'].includes(displayRoute)?
+   subjectAdmissionGrades(programme,{published:true,subjects:Object.fromEntries(Object.entries(gsat).map(([k,m])=>[k,m.grade15]))},earlyChannel):null;
+  const criteria=programme?(astCourse?{kind:'weighted-ast',score:decimal(100*astCourse.score/astCourse.vector.reduce((n,x)=>n+x.weight*60,0)),vector:astCourse.vector}:early?
+   {kind:earlyChannel,score:decimal(early.score100),subjects:subjectAdmissionRules(programme).subjects.slice(0,earlyChannel==='stars'?2:3),
+    primary:early.primary,passed:early.passed,schoolPercentile:earlyChannel==='stars'?schoolRank?.percentile??null:null}:null):null;
   return {seat:s.seat,personId:id,group:person.group,secondaryGroup:person.secondaryGroup,intent:person.intent,
    credential:s.eligibility.educationEligibility,gsat:level,gsatBySubject:gsat,school:school?.name??null,department:course?.name??null,
-   programmeId:programme?.id??null,route:admission?.route??null,reason,
+   programmeId:programme?.id??null,route:displayRoute,reason,...(tierFit?{studentBand,schoolBand,schoolType:school?.tier??null,criteria}:{}),
    astParticipated:!!ast&&Object.values(ast.subjects).some(x=>x.status==='present'),ast,
    initialApplicationIDs:person.applications.map(x=>x.programmeId)};
  });
+ if(tierFit){
+  const baseline=JSON.parse(readFileSync(new URL('./results.json',import.meta.url),'utf8'));
+  assert.deepEqual(rows.map(r=>[r.seat,r.group,r.secondaryGroup,r.intent,r.credential,r.gsatBySubject]),
+   baseline.rows.map(r=>[r.seat,r.group,r.secondaryGroup,r.intent,r.credential,r.gsatBySubject]),'original GSAT marks or frozen conditions changed');
+  assert.deepEqual(rows.map(r=>r.ast?.subjects??null),baseline.rows.map(r=>r.ast?.subjects??null),'same cohort AST marks or participation changed');
+ }
  const bySchool=new Set(),byProgramme=new Map(),counts={};
  for(const r of rows){
   if(!r.route)continue;counts[r.route]=(counts[r.route]??0)+1;
@@ -137,8 +156,9 @@ function run(){
  assert.equal(rows.length,40);assert(rows.every(r=>r.route?!!r.school&&!!r.department:!!r.reason));
  assert.deepEqual(replayPostGraduationSection(JSON.parse(JSON.stringify(legal.section)),anchor,summerPolicy).state,legal.state);
  return {kind:'isolated-admissions-only',seed:SEED,
-  policies:{campusPolicy,campusPreferencePolicy,ordinaryFinalPolicy,gsatPolicy:GSAT_JOURNAL_POLICY,summerJournal:summerPolicy.id},
+  policies:{campusPolicy,campusPreferencePolicy,ordinaryFinalPolicy,gsatPolicy:GSAT_JOURNAL_POLICY,summerJournal:summerPolicy.id,...fit},
   source:'simulation/phase21e/subject60-study-snapshot.json; frozen skills/readiness, preferences and credentials only',
+  ...(tierFit?{crossTable:Object.fromEntries(['前段','中段','後段'].map(b=>[b,Object.fromEntries(['頂尖','中段','一般','無'].map(k=>[k,rows.filter(r=>r.studentBand===b&&(r.schoolBand??'無')===k).length]))]))}:{}),
   catalogue:{universities:FICTIONAL_UNIVERSITIES.length,fixedPairs:FICTIONAL_UNIVERSITIES.reduce((n,s)=>n+s.departments.length,0),selectable:campusProgrammes().length},
   summary:{enrolled:rows.filter(r=>r.route).length,counts,astParticipants:rows.filter(r=>r.astParticipated).length,
    universities:bySchool.size,programmes:byProgramme.size,repeated,unplaced:rows.filter(r=>!r.route).map(r=>({seat:r.seat,reason:r.reason})),
@@ -147,8 +167,13 @@ function run(){
 }
 const groups=['','人文社會','理工','商管','傳播','美術設計','音樂','體育／相關','醫學／生命'];
 const saved=process.argv.find(a=>a.startsWith('--from='));
-const output=saved?JSON.parse(readFileSync(saved.slice('--from='.length),'utf8')):run();
+const output=saved?JSON.parse(readFileSync(saved.slice('--from='.length),'utf8')):run(process.argv.includes('--tier-fit'));
 if(process.argv.includes('--markdown')){
+ if(output.crossTable){
+  console.log('| 座號 | 主／次學群 | 學生程度 | 學測均級分 | 錄取大學 | 大學層級 | 科系 | 管道 |\n|---:|---|---|---:|---|---|---|---|');
+  for(const r of output.rows)console.log(`| ${r.seat} | ${r.group}${r.secondaryGroup===r.group?'':'／'+r.secondaryGroup} | ${r.studentBand} | ${r.gsat.toFixed(1)} | ${r.school??'無'} | ${r.schoolBand??'無'} | ${r.department??'無'} | ${routeLabel[r.route]??r.reason} |`);
+ }else{
  console.log('| 座號 | 學群 | 學測均級分 | 錄取大學 | 錄取科系 | 錄取管道 |\n|---:|---|---:|---|---|---|');
  for(const r of output.rows)console.log(`| ${r.seat} | ${r.group} ${groups[r.group]}${r.secondaryGroup===r.group?'':'／'+r.secondaryGroup+' '+groups[r.secondaryGroup]} | ${r.gsat.toFixed(1)} | ${r.school??'無'} | ${r.department??'無'} | ${routeLabel[r.route]??r.reason} |`);
+ }
 }else console.log(JSON.stringify(output,null,2));

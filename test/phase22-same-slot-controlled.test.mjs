@@ -12,7 +12,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as career from '../src/runtime/career.js';
 import * as terminal from '../src/runtime/post-graduation.js';
-import {CAMPUS_PREFERENCE_POLICY} from '../src/academics/campus-preferences.js';
+import {CAMPUS_PREFERENCE_POLICY,CAMPUS_TIER_FIT_POLICY} from '../src/academics/campus-preferences.js';
 import {CAMPUS_ADMISSION_POLICY,campusSeats,campusProgrammes} from '../src/academics/campus-admissions.js';
 import {secondStageSubjectMerit} from '../src/academics/subject-admission-rules.js';
 import * as office from '../src/runtime/official-summer.js';
@@ -245,10 +245,10 @@ test('controlled single-slot lifecycle: restore certified results and seal exact
   {personId:weakId,intent:'university',group:8,secondaryGroup:8,credential:'high-school-diploma',credentialReceiptId:'frozen-roster',
    gsat:{published:true,subjects:{英文:0,數學A:0,自然:0}},preferences:[],applications:[],offers:[],
    gsatEvidence:{registrationOrder:31,publicationOrder:92,registeredOn:'2028-11-01',examOn:'2029-01-22',publishedOn:'2029-02-26'}}];
- const campusPolicy=CAMPUS_ADMISSION_POLICY,campusPreferenceSeed='controlled-individual-preferences',ordinaryFinalPolicy=ORDINARY_FINAL_POLICY;
- authority=office.officialSummerAuthority(anchor,candidates,campusSeats('distribution'),{unresolved,campusPolicy,finalApplicants,seed,campusPreferenceSeed,ordinaryFinalPolicy});
+ const campusPolicy=CAMPUS_ADMISSION_POLICY,campusPreferenceSeed='controlled-individual-preferences',ordinaryFinalPolicy=ORDINARY_FINAL_POLICY,campusTierFitPolicy=CAMPUS_TIER_FIT_POLICY;
+ authority=office.officialSummerAuthority(anchor,candidates,campusSeats('distribution'),{unresolved,campusPolicy,finalApplicants,seed,campusPreferenceSeed,ordinaryFinalPolicy,campusTierFitPolicy});
  policy=summerAdmissionsPolicy({frozenAcademic:{...anchor,seed,candidates},authority,vacancyRound:true,
-  finalRound:{unresolved,campusPolicy,applicants:finalApplicants,campusPreferenceSeed,ordinaryFinalPolicy},seasonComplete:s=>verifiedSummerSeasonComplete(s,candidates,unresolved)});
+  finalRound:{unresolved,campusPolicy,applicants:finalApplicants,campusPreferenceSeed,ordinaryFinalPolicy,campusTierFitPolicy},seasonComplete:s=>verifiedSummerSeasonComplete(s,candidates,unresolved)});
  slots.delete(1);slots.delete(2);
  const named=await createStoredSession(db,1);
  await named.import(encodeSave(frozen),{expectedToken:null});
@@ -282,7 +282,7 @@ test('controlled single-slot lifecycle: restore certified results and seal exact
  await command(ordinary,'seal');
  const enrolled=restoreSave(await ordinary.export());
  assert.equal(enrolled.postGraduation.stage,'sealed');
- assert.ok(enrolled.postGraduation.admissions.policy.endsWith(CAMPUS_ADMISSION_POLICY+':'+CAMPUS_PREFERENCE_POLICY+':'+ORDINARY_FINAL_POLICY));
+ assert.ok(enrolled.postGraduation.admissions.policy.endsWith(CAMPUS_ADMISSION_POLICY+':'+CAMPUS_PREFERENCE_POLICY+':'+ORDINARY_FINAL_POLICY+':'+CAMPUS_TIER_FIT_POLICY));
  assert.deepEqual(enrolled.postGraduation.anchor,anchor);
  assert.deepEqual(enrolled.world,world);
 

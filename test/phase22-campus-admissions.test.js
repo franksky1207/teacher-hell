@@ -206,3 +206,51 @@ test('same-grade homeroom uses individual choices without an anti-duplicate quot
  assert.ok(new Set(submitted.map(a=>a[0].programmeId)).size>1);
  assert.equal(school.entrance.campusPreferencePolicy,CAMPUS_PREFERENCE_POLICY);
 });
+
+test('academic fit reads the actual programme courses, retains student choices and never changes the original floor',async()=>{
+ const {CAMPUS_PREFERENCE_POLICY,CAMPUS_TIER_FIT_POLICY,academicTargetTier}=await import('../src/academics/campus-preferences.js');
+ const s=emptyAcademics(2),people=['humanities-strength','other-strength'];s.paths=GENERAL_HIGH_SCHOOL_PATHS;
+ for(const [i,id] of people.entries())s.students[id]=createLearner(createRandom(352+i),2,s.paths);
+ applyEntrance(s,{node:'init',date:'2028-07-24',cohort:2026,policy:GENERAL_ENTRANCE_POLICY,
+  gsatPolicy:GSAT_JOURNAL_POLICY,fictionalProgrammePolicy:FICTIONAL_PROGRAMME_POLICY,studentFlowPolicy:STUDENT_FLOW_POLICY,
+  campusAdmissionPolicy:CAMPUS_ADMISSION_POLICY,campusPreferencePolicy:CAMPUS_PREFERENCE_POLICY,campusTierFitPolicy:CAMPUS_TIER_FIT_POLICY,
+  people,continuousIds:people,seed:'same-mean-course-fit'});
+ for(const [i,id] of people.entries()){
+  const marks=publishedMarks(7),core=new Set(['國文','英文','社會']);
+  for(const subject of Object.keys(marks))marks[subject].grade15=core.has(subject)!==Boolean(i)?13:4;
+  Object.assign(s.entrance.students[id],{intent:'university',group:1,secondaryGroup:1,schoolAverage:80,preparation:95,
+   gsat:{registered:true,published:true,results:marks}});
+ }
+ const dateFor={register:'2029-03-23',screen:'2029-03-30',review:'2029-05-28',result:'2029-05-31',allocation:'2029-06-12',confirm:'2029-06-14'};
+ const go=kind=>applyEntrance(s,{node:'application-'+kind,nodeId:kind,date:dateFor[kind],sourceOrder:50,people,continuousIds:people});
+ go('register');
+ const excellent=s.entrance.students[people[0]],different=s.entrance.students[people[1]];
+ assert.deepEqual(Object.values(excellent.gsat.results).map(m=>m.grade15).sort(),Object.values(different.gsat.results).map(m=>m.grade15).sort());
+ assert.equal(namedCampusProgramme(excellent.applications[0].programmeId).tier,2);
+ assert.equal(namedCampusProgramme(different.applications[0].programmeId).tier,0);
+ assert.equal(academicTargetTier(88,{percentile:28}),1,'Stars ranking is a soft fit cue');
+ assert.equal(academicTargetTier(88,{percentile:22}),2);
+ go('screen');go('review');go('result');
+ const chosen=excellent.offers.find(o=>o.status==='regular'&&namedCampusProgramme(o.programmeId).tier===0);
+ assert.ok(chosen);
+ applyEntrance(s,{node:'decision',date:'2029-06-02',personId:excellent.personId,sourceOrder:56,
+  decision:{kind:'preferences',programmeIds:[chosen.programmeId]},windows:[{kind:'application-result',date:dateFor.result},
+   {kind:'application-allocation',date:dateFor.allocation}]});
+ go('allocation');go('confirm');
+ assert.equal(excellent.confirmed.programmeId,chosen.programmeId,'authored choice is not overwritten');
+ assert.deepEqual(excellent.preferences,[chosen.programmeId]);
+});
+
+test('August fit uses the recorded weighted marks; the same legal set can rank different tiers',async()=>{
+ const {CAMPUS_TIER_FIT_POLICY}=await import('../src/academics/campus-preferences.js');
+ const {chooseAugustPreferences}=await import('../src/academics/summer-student-choice.js');
+ const source=grade=>({published:true,subjects:Object.fromEntries(['歷史','地理','公民與社會'].map(s=>[s,{raw:grade,grade,status:'present'}]))});
+ const person={personId:'distribution-fit',group:1,secondaryGroup:1,gsat:grade60(10)};
+ const low=source(20),high=source(58);
+ const original=chooseAugustPreferences(person,low,true,'fit-seed');
+ const chosen=chooseAugustPreferences(person,low,true,'fit-seed',CAMPUS_TIER_FIT_POLICY);
+ assert.deepEqual([...original].sort(),[...chosen].sort());
+ assert.equal(namedCampusProgramme(original[0]).tier,2);
+ assert.equal(namedCampusProgramme(chosen[0]).tier,0);
+ assert.equal(namedCampusProgramme(chooseAugustPreferences(person,high,true,'fit-seed',CAMPUS_TIER_FIT_POLICY)[0]).tier,2);
+});

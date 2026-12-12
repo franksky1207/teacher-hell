@@ -1,5 +1,5 @@
 import {ORDINARY_FINAL_POLICY} from './ordinary-campus-entry.js';
-import {CAMPUS_PREFERENCE_POLICY,campusPreferenceKey} from './campus-preferences.js';
+import {CAMPUS_PREFERENCE_POLICY,campusPreferenceKey,CAMPUS_TIER_FIT_POLICY,academicTargetTier,tierFitDistance} from './campus-preferences.js';
 import {CAMPUS_ADMISSION_POLICY,campusProgrammes,campusNominationProgrammes,campusOffersForIntent,programmeById} from './campus-admissions.js';
 import {PROGRAMMES,universityProgrammes} from './programme-templates.js';
 export {PROGRAMMES} from './programme-templates.js';
@@ -49,21 +49,35 @@ function offer(p,route,programme,merit,status,date){
  const chosen=route==='special'?p.special:route==='stars'||route==='stars8'?p.stars:p.applications.find(a=>a.programmeId===programme.id);
  return {id:`${route}:${programme.id}`,route,programmeId:programme.id,programmeLabel:chosen?.programmeLabel??programme.label,...existingBinding(chosen),university:programme.university,group:programme.group,field:programme.field,merit,publishedStatus:status,publishedAt:date,status,date};}
 const ordered=p=>PROGRAMMES.filter(c=>p.intent==='technical'?c.kind==='technical':c.group===p.group||c.group===p.secondaryGroup).sort((a,b)=>Math.abs(a.threshold-(p.gsat?.score??p.schoolAverage))+0.01*a.threshold-(Math.abs(b.threshold-(p.gsat?.score??p.schoolAverage))+0.01*b.threshold));
-const programmeOrder=(p,e)=>{
+const programmeOrder=(p,e,{route,rank}={})=>{
  if(e.campusAdmissionPolicy!==CAMPUS_ADMISSION_POLICY)return ordered(p);
  const source=campusOffersForIntent(p.intent,p.group,p.secondaryGroup);
  const n=p.gsat?.score??p.schoolAverage;
  const individual=e.campusPreferencePolicy===CAMPUS_PREFERENCE_POLICY;
  const key=new Map(individual?source.map(c=>[c.id,campusPreferenceKey(e.flowSeed,p.personId,c)]):[]);
+ const fit=e.campusTierFitPolicy===CAMPUS_TIER_FIT_POLICY&&p.gsat?.published&&route;
+ const cached=new Map(),scores=fit?recordedGrades(p):null;
+ const signal=c=>{
+  if(!cached.has(c.templateId)){
+   const grades=subjectAdmissionGrades(c,scores,route==='stars'?'stars':c.kind==='technical'?'technical':'application');
+   const target=academicTargetTier(grades?.score100,{percentile:rank?.percentile,technical:c.kind==='technical'});
+   cached.set(c.templateId,{score:grades?.score100??-1,distance:tierFitDistance(c.tier,target),
+    qualified:!!(grades?.passed&&prerequisites(p,c))});
+  }
+  return cached.get(c.templateId);
+ };
  const order=(a,b)=>{
   const distance=x=>Math.abs(x.threshold-n)+.01*x.threshold;
-  return distance(a)-distance(b)||Number(a.group!==p.group)-Number(b.group!==p.group)||
+  const aa=fit?signal(a):null,bb=fit?signal(b):null;
+  const primary=Number(a.group!==p.group)-Number(b.group!==p.group);
+  const academic=fit?Number(bb.qualified)-Number(aa.qualified)||aa.distance-bb.distance||primary||bb.score-aa.score:distance(a)-distance(b)||primary;
+  return academic||
    (individual?key.get(a.id)-key.get(b.id):hash(e.flowSeed+':'+p.personId+':'+a.id)-hash(e.flowSeed+':'+p.personId+':'+b.id))||a.id.localeCompare(b.id);
  };
  return source.sort(order);
 };
 function campusApplications(p,e){
- const choices=[...programmeOrder(p,e),...(p.intent==='university'&&p.technicalBackup?programmeOrder({...p,intent:'technical'},e):[])];
+ const choices=[...programmeOrder(p,e,{route:'application'}),...(p.intent==='university'&&p.technicalBackup?programmeOrder({...p,intent:'technical'},e,{route:'technical'}):[])];
  const selected=[];
  for(const kind of ['university','technical']){
   const allowed=choices.filter(c=>c.kind===kind&&prerequisites(p,c)&&!(c.group===8&&c.university===p.restrictions.sameMedicalUniversity));
@@ -121,10 +135,11 @@ export function applyEntrance(s,i){
   need(i.campusAdmissionPolicy===undefined||i.campusAdmissionPolicy===CAMPUS_ADMISSION_POLICY&&i.fictionalProgrammePolicy===FICTIONAL_PROGRAMME_POLICY,'incompatible named campus admission policy');
   need(i.campusPreferencePolicy===undefined||i.campusPreferencePolicy===CAMPUS_PREFERENCE_POLICY&&i.campusAdmissionPolicy===CAMPUS_ADMISSION_POLICY,'incompatible individual campus preference policy');
   need(i.ordinaryFinalPolicy===undefined||i.ordinaryFinalPolicy===ORDINARY_FINAL_POLICY&&i.campusPreferencePolicy===CAMPUS_PREFERENCE_POLICY,'incompatible ordinary final policy');
+  need(i.campusTierFitPolicy===undefined||i.campusTierFitPolicy===CAMPUS_TIER_FIT_POLICY&&i.campusPreferencePolicy===CAMPUS_PREFERENCE_POLICY,'incompatible campus tier-fit policy');
   need(i.studentFlowPolicy===undefined||i.studentFlowPolicy===STUDENT_FLOW_POLICY&&i.gsatPolicy===GSAT_JOURNAL_POLICY,'incompatible student flow policy');
   const ranking=schoolRanking(s,i.cohort),students={};
   for(const id of i.people){students[id]=profile(s,id,i.continuousIds.includes(id),date,i.policy,i.seed,i.studentFlowPolicy);const rank=ranking.find(r=>r.personId===id);if(rank)students[id].schoolAverage=rank.average;}
-  s.entrance={policy:i.policy,...(i.policy===GENERAL_ENTRANCE_POLICY?{flowSeed:i.seed}:{}),...(i.fictionalProgrammePolicy?{fictionalProgrammePolicy:i.fictionalProgrammePolicy}:{}),...(i.campusAdmissionPolicy?{campusAdmissionPolicy:i.campusAdmissionPolicy}:{}),...(i.campusPreferencePolicy?{campusPreferencePolicy:i.campusPreferencePolicy}:{}),...(i.ordinaryFinalPolicy?{ordinaryFinalPolicy:i.ordinaryFinalPolicy}:{}),cohort:i.cohort,adoptedAt:date,...(i.gsatPolicy?{gsatPolicy:i.gsatPolicy}:{}),...(i.studentFlowPolicy?{studentFlowPolicy:i.studentFlowPolicy}:{}),random:createRandom(hash(i.seed)).snapshot(),completed:[],students};return {policy:i.policy,people:i.people.length,...proof(s.entrance,i.people)};
+  s.entrance={policy:i.policy,...(i.policy===GENERAL_ENTRANCE_POLICY?{flowSeed:i.seed}:{}),...(i.fictionalProgrammePolicy?{fictionalProgrammePolicy:i.fictionalProgrammePolicy}:{}),...(i.campusAdmissionPolicy?{campusAdmissionPolicy:i.campusAdmissionPolicy}:{}),...(i.campusPreferencePolicy?{campusPreferencePolicy:i.campusPreferencePolicy}:{}),...(i.ordinaryFinalPolicy?{ordinaryFinalPolicy:i.ordinaryFinalPolicy}:{}),...(i.campusTierFitPolicy?{campusTierFitPolicy:i.campusTierFitPolicy}:{}),cohort:i.cohort,adoptedAt:date,...(i.gsatPolicy?{gsatPolicy:i.gsatPolicy}:{}),...(i.studentFlowPolicy?{studentFlowPolicy:i.studentFlowPolicy}:{}),random:createRandom(hash(i.seed)).snapshot(),completed:[],students};return {policy:i.policy,people:i.people.length,...proof(s.entrance,i.people)};
  }
  const e=s.entrance;need(e&&[ENTRANCE_POLICY,GENERAL_ENTRANCE_POLICY].includes(e.policy),'entrance policy required');const modern=e.policy===GENERAL_ENTRANCE_POLICY;
  if(node==='guidance'){
@@ -170,7 +185,7 @@ export function applyEntrance(s,i){
   const ranks=schoolRanking(s,e.cohort);e.ranking=structuredClone(ranks);const quotas={};
   e.recommendationReservations=[];
   for(const rank of ranks){const p=e.students[rank.personId];if(!p){if(rank.percentile<=50&&hash(rank.personId)%3!==0){const group=[1,2,3,8][hash(rank.personId)%4],c=(named?campusNominationProgrammes():universityProgrammes).filter(c=>c.group===group).sort((a,b)=>Math.abs(a.threshold-rank.average)-Math.abs(b.threshold-rank.average)||(named?hash(rank.personId+':'+a.id)-hash(rank.personId+':'+b.id):0))[0],key=`${c.university}:${group}`;if((quotas[key]??0)<2){quotas[key]=(quotas[key]??0)+1;const priorityKey=`${c.university}:${group<=3?'1-3':group}priority`;quotas[priorityKey]=(quotas[priorityKey]??0)+1;e.recommendationReservations.push({rankingId:rank.personId,programmeId:c.id,priority:quotas[priorityKey]});}}continue;}if(!students.includes(p)||!active(p)||p.intent!=='university'||p.graduationFlow==='employment'||!p.continuous||rank.percentile>50||!p.gsat?.published)continue;
-   const c=e.gsatPolicy?programmeOrder(p,e).find(c=>p.starsGroups.includes(c.group)&&prerequisites(p,c)&&starsGrade(p,c)?.passed&&(!named||c.capacityByRoute.stars>0&&(quotas[c.university+':'+c.group]??0)<2)):
+   const c=e.gsatPolicy?programmeOrder(p,e,{route:'stars',rank}).find(c=>p.starsGroups.includes(c.group)&&prerequisites(p,c)&&starsGrade(p,c)?.passed&&(!named||c.capacityByRoute.stars>0&&(quotas[c.university+':'+c.group]??0)<2)):
     ordered(p).find(c=>p.starsGroups.includes(c.group)&&prerequisites(p,c)&&p.gsat.score>=c.threshold);if(!c)continue;
    const key=`${c.university}:${c.group}`,priorityKey=`${c.university}:${c.group<=3?'1-3':c.group}`;
    if((quotas[key]??0)>=2)continue;quotas[key]=(quotas[key]??0)+1;quotas[priorityKey+'priority']=(quotas[priorityKey+'priority']??0)+1;

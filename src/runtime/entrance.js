@@ -1,5 +1,5 @@
 import {ORDINARY_FINAL_POLICY} from '../academics/ordinary-campus-entry.js';
-import {CAMPUS_PREFERENCE_POLICY} from '../academics/campus-preferences.js';
+import {CAMPUS_PREFERENCE_POLICY,CAMPUS_TIER_FIT_POLICY} from '../academics/campus-preferences.js';
 import {CAMPUS_ADMISSION_POLICY} from '../academics/campus-admissions.js';
 import {FICTIONAL_PROGRAMME_POLICY} from '../academics/fictional-programmes.js';
 import {SUMMER_STUDENT_CHOICE} from '../academics/summer-student-choice.js';
@@ -49,7 +49,7 @@ export function graduatedEntrantsForAftercarePhase(registry,entrance,node,isAfte
 
 export function entranceCalendarEnabled(w){const p=runtime(w).plan,registry=w.numeric.evolution.world.registry;return p.calendarVersion===SENIOR_CALENDAR_VERSION&&planMode(p)===THREE_YEAR&&registry.academicYear-registry.cohortStart===2;}
 export function entranceCompatible(w,s){const registry=w.numeric.evolution.world.registry;return entranceCalendarEnabled(w)&&s.version===2&&!s.admissions.some(a=>a.year===registry.cohortStart+2);}
-export function entranceInput(w,op,s,{historicalInit=false,useFictionalCatalogue=true,useNamedCampus=true,useIndividualCampusPreferences=true,useOrdinaryFinal=true}={}){
+export function entranceInput(w,op,s,{historicalInit=false,useFictionalCatalogue=true,useNamedCampus=true,useIndividualCampusPreferences=true,useOrdinaryFinal=true,useCampusTierFit=true}={}){
  assertShape(op,['type','action','node',...['nodeId','personId','delta','decision','groups','basisFactId'].filter(k=>Object.hasOwn(op,k))]);
  need(op.action==='entrance'&&entranceCompatible(w,s),'incompatible admissions/calendar/academic policy');
  const r=runtime(w),registry=w.numeric.evolution.world.registry,date=w.position.date,cohort=registry.cohortStart;
@@ -61,7 +61,7 @@ export function entranceInput(w,op,s,{historicalInit=false,useFictionalCatalogue
  const people=[...new Set([...roster.people.map(p=>p.id).filter(id=>s.students[id]),...graduates])].sort();
  const continuousIds=people.filter(id=>{if(graduates.includes(id))return s.entrance.students[id]?.continuous===true;const entries=registry.enrollments.filter(e=>e.personId===id&&knownEnrollments.has(e.id)).sort((a,b)=>a.from.localeCompare(b.from));return entries[0]?.from<=semester(`${cohort}:autumn`).start&&entries.every(e=>registry.classes[e.classId].cohortStart===cohort)&&entries.every((e,n)=>!e.until||e.until>=date||e.status==='change-class'&&entries[n+1]?.from<=e.until);});
  if(op.node==='init'){
-  return {...input,cohort,people,continuousIds,...(policy===GENERAL_ENTRANCE_POLICY&&isIntegratedDirectCareer(w)?{gsatPolicy:GSAT_JOURNAL_POLICY,...(historicalInit?{}:{studentFlowPolicy:STUDENT_FLOW_POLICY}),...(useFictionalCatalogue?{fictionalProgrammePolicy:FICTIONAL_PROGRAMME_POLICY,...(useNamedCampus?{campusAdmissionPolicy:CAMPUS_ADMISSION_POLICY,...(useIndividualCampusPreferences?{campusPreferencePolicy:CAMPUS_PREFERENCE_POLICY,...(useOrdinaryFinal?{ordinaryFinalPolicy:ORDINARY_FINAL_POLICY}:{})}:{})}:{})}:{})}:{}),seed:`${w.identity.careerId}:${cohort}:${ADMISSIONS_POLICY}`};
+  return {...input,cohort,people,continuousIds,...(policy===GENERAL_ENTRANCE_POLICY&&isIntegratedDirectCareer(w)?{gsatPolicy:GSAT_JOURNAL_POLICY,...(historicalInit?{}:{studentFlowPolicy:STUDENT_FLOW_POLICY}),...(useFictionalCatalogue?{fictionalProgrammePolicy:FICTIONAL_PROGRAMME_POLICY,...(useNamedCampus?{campusAdmissionPolicy:CAMPUS_ADMISSION_POLICY,...(useIndividualCampusPreferences?{campusPreferencePolicy:CAMPUS_PREFERENCE_POLICY,...(useOrdinaryFinal?{ordinaryFinalPolicy:ORDINARY_FINAL_POLICY}:{}),...(useCampusTierFit?{campusTierFitPolicy:CAMPUS_TIER_FIT_POLICY}:{})}:{})}:{})}:{})}:{}),seed:`${w.identity.careerId}:${cohort}:${ADMISSIONS_POLICY}`};
  }
  need(s.entrance,'admissions not initialized');
  if(['guidance','withdraw','decision','eligibility'].includes(op.node)){

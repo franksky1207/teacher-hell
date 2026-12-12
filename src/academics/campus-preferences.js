@@ -16,3 +16,19 @@ export function campusPreferenceKey(seed,personId,programme){
   3*mixedWord([...base,'department',departmentId])+
   mixedWord([...base,'pair',programme.id]);
 }
+
+/** Academic fit shapes new simulated preferences, not admission eligibility.
+ * Existing cutoffs, seat counts, score formulas and submitted choices are
+ * intentionally outside this module. */
+export const CAMPUS_TIER_FIT_POLICY='named-campus-subject-tier-fit-v1';
+export function academicTargetTier(score100,{percentile,technical=false}={}){
+ if(!Number.isFinite(score100))return null;
+ // Soft fit bands expressed in the route's own official score scale.
+ const tier=score100>=70?2:score100>=60?1:0;
+ return Math.min(tier,technical?1:2,Number.isFinite(percentile)&&percentile>25?1:2);
+}
+export function tierFitDistance(tier,target){
+ if(target===null)return 0;
+ // When equally far, prefer a realistic option, not an aspirational one.
+ return Math.abs(tier-target)*2+Number(tier>target);
+}

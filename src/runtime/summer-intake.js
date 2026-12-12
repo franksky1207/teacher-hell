@@ -61,7 +61,7 @@ export function projectSummerIntake({anchor,completion,academic,eligibilityRecei
    ...(Number.isInteger(p.group)?{group:p.group}:{}),...(Number.isInteger(p.secondaryGroup)?{secondaryGroup:p.secondaryGroup}:{}),
    ...(e.fictionalProgrammePolicy&&!campus?{schoolCatalogue:fictionalProgrammeBindings(e.flowSeed)}:{}),academic:academic.students[id],preparation:p.preparation});
  }
- return copy({candidates,unresolved,excluded,...(campus?{campusPolicy:CAMPUS_ADMISSION_POLICY,finalApplicants,...(e.ordinaryFinalPolicy?{ordinaryFinalPolicy:e.ordinaryFinalPolicy}:{}),...(e.campusPreferencePolicy===CAMPUS_PREFERENCE_POLICY?{campusPreferenceSeed:e.flowSeed}:{} )}:{})});
+ return copy({candidates,unresolved,excluded,...(campus?{campusPolicy:CAMPUS_ADMISSION_POLICY,finalApplicants,...(e.campusTierFitPolicy?{campusTierFitPolicy:e.campusTierFitPolicy}:{}),...(e.ordinaryFinalPolicy?{ordinaryFinalPolicy:e.ordinaryFinalPolicy}:{}),...(e.campusPreferencePolicy===CAMPUS_PREFERENCE_POLICY?{campusPreferenceSeed:e.flowSeed}:{} )}:{})});
 }
 export function readVerifiedSummerIntake(world){return summerIntakeOfValidatedWorld(world,readFrozenTeacherArchive(world));}
 export function summerIntakeOfValidatedWorld(world,anchor=frozenTeacherArchiveOfValidatedWorld(world)){

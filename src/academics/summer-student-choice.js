@@ -1,4 +1,4 @@
-import {campusPreferenceKey} from './campus-preferences.js';
+import {campusPreferenceKey,CAMPUS_TIER_FIT_POLICY,academicTargetTier,tierFitDistance} from './campus-preferences.js';
 /** NPC decisions, not admission determinations. Only existing approved
  * programmes and already-published qualifications can inform a choice. */
 import {AST_SUBJECTS} from './ast-score.js';
@@ -26,7 +26,16 @@ export function chooseJuneSubjects(student,named=false,preferenceSeed=null){
  const subjects=new Set(intended.flatMap(id=>distributionTemplateFor(id).subjects.filter(x=>x.exam==='subject').map(x=>x.name)));
  return {programmeIds:intended,subjects:Object.keys(AST_SUBJECTS).filter(subject=>subjects.has(subject))};
 }
-export function chooseAugustPreferences(student,ast,named=false,preferenceSeed=null){
+export function chooseAugustPreferences(student,ast,named=false,preferenceSeed=null,tierFitPolicy=null){
  const exams={gsat:student.gsat,listening:student.listening,ast};
- return options(student,exams,named,preferenceSeed).filter(id=>distributionCandidateScore(id,exams));
+ const sorted=options(student,exams,named,preferenceSeed);
+ const eligible=sorted.flatMap((id,index)=>{
+  const actual=distributionCandidateScore(id,exams);
+  if(!actual)return [];
+  const percent=100*actual.score/actual.vector.reduce((n,part)=>n+60*part.weight,0);
+  return [{id,index,percent,distance:tierFitDistance(programmeById(id)?.tier,academicTargetTier(percent))}];
+ });
+ if(named&&tierFitPolicy===CAMPUS_TIER_FIT_POLICY)
+  eligible.sort((a,b)=>a.distance-b.distance||Number(groupOf(a.id)!==student.group)-Number(groupOf(b.id)!==student.group)||b.percent-a.percent||a.index-b.index);
+ return eligible.map(row=>row.id);
 }

@@ -2,7 +2,7 @@
  * cutoff. Basic eligibility, the actual GSAT journal and a new student
  * submission are required; original template subjects decide merit. */
 import {campusProgrammes,namedCampusProgramme} from './campus-admissions.js';
-import {campusPreferenceKey} from './campus-preferences.js';
+import {campusPreferenceKey,CAMPUS_TIER_FIT_POLICY,academicTargetTier} from './campus-preferences.js';
 import {subjectAdmissionGrades,subjectAdmissionRules} from './subject-admission-rules.js';
 export const ORDINARY_FINAL_POLICY='named-campus-ordinary-stage-v1';
 const credentials=new Set(['high-school-diploma','equivalent-full-study-transcript']);
@@ -42,9 +42,9 @@ function direction(p,c){
  return Math.min(Infinity,...ranked);
 }
 
-export function ordinaryChoiceRows(p,seed,blocked=new Set()){
+export function ordinaryChoiceRows(p,seed,blocked=new Set(),tierFitPolicy=null){
  if(!profileEligible(p))return [];
- const options=[];
+ const options=[],target=x=>tierFitPolicy===CAMPUS_TIER_FIT_POLICY?Math.min(1,academicTargetTier(x.score)):Number(x.score>=45);
  for(const c of catalogue){
   if(blocked.has(c.id))continue;
   const fit=direction(p,c);
@@ -60,7 +60,7 @@ export function ordinaryChoiceRows(p,seed,blocked=new Set()){
    fit,oldPreference:p.preferences.includes(c.id)?rank:Infinity,tier:c.tier,key:campusPreferenceKey(seed,p.personId,c)});
  }
  return options.sort((a,b)=>cmp(a.oldPreference,b.oldPreference)||a.fit-b.fit||
-  Math.abs(a.tier-Number(a.score>=45))-Math.abs(b.tier-Number(b.score>=45))||
+  Math.abs(a.tier-target(a))-Math.abs(b.tier-target(b))||
   b.score-a.score||a.key-b.key||cmp(a.programmeId,b.programmeId));
 }
 
@@ -72,10 +72,10 @@ export function ordinaryFinalStudents(applicants,state){
  const waiting=new Set((state.finalScore?.dispositions??[]).filter(r=>r.status==='requires-resolution').map(r=>r.personId));
  return applicants.filter(p=>waiting.has(p.personId)&&profileEligible(p)).sort((a,b)=>cmp(a.personId,b.personId));
 }
-export function ordinaryFinalAllocation(submissions,applicants,state,preferenceSeed){
+export function ordinaryFinalAllocation(submissions,applicants,state,preferenceSeed,tierFitPolicy=null){
  const people=ordinaryFinalStudents(applicants,state);
  const queue=people.map(p=>{
-  const byId=new Map(ordinaryChoiceRows(p,preferenceSeed,ordinaryBlockedChoices(state,p.personId)).map(c=>[c.programmeId,c]));
+  const byId=new Map(ordinaryChoiceRows(p,preferenceSeed,ordinaryBlockedChoices(state,p.personId),tierFitPolicy).map(c=>[c.programmeId,c]));
   const submitted=submissions.find(r=>r.personId===p.personId);
   const choices=submitted.choices.map(id=>byId.get(id));
   return {p,submitted,choices,next:0};

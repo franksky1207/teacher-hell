@@ -1,5 +1,5 @@
 import {ORDINARY_FINAL_POLICY,ordinaryFinalStudents,ordinaryChoiceRows,ordinaryBlockedChoices,ordinaryFinalAllocation} from '../academics/ordinary-campus-entry.js';
-import {CAMPUS_PREFERENCE_POLICY} from '../academics/campus-preferences.js';
+import {CAMPUS_PREFERENCE_POLICY,CAMPUS_TIER_FIT_POLICY} from '../academics/campus-preferences.js';
 import {CAMPUS_ADMISSION_POLICY,campusSeats,distributionTemplateFor,namedCampusProgramme} from '../academics/campus-admissions.js';
 import {namedFinalProjection} from './campus-final-round.js';
 export {distributionCapacityAudit} from '../academics/distribution-diagnostics.js';
@@ -296,7 +296,7 @@ export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=
   const submissions=participants.map(p=>{
    const row=rows.get(p.personId);
    need(row?.submittedBy===p.personId&&row.date===node.date,'ordinary application must come from the student on the recorded date');
-   const eligible=ordinaryChoiceRows(p,finalRound.campusPreferenceSeed,ordinaryBlockedChoices(state,p.personId)).slice(0,12).map(c=>c.programmeId);
+   const eligible=ordinaryChoiceRows(p,finalRound.campusPreferenceSeed,ordinaryBlockedChoices(state,p.personId),finalRound.campusTierFitPolicy).slice(0,12).map(c=>c.programmeId);
    need(same(row.choices,eligible),'ordinary choices must use held courses and verified scores without protected programmes');
    uniqueReceipt(state.evidenceIds,row.id);
    return {personId:p.personId,evidenceId:row.id,choices:row.choices};
@@ -307,7 +307,7 @@ export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=
  function releaseOrdinaryOffers(state,node,proof){
   const round=state.ordinary;
   need(round?.submissions&&proof.preferenceRef===round.preferenceRef,'ordinary offers must bind to the submitted preferences');
-  const plan=ordinaryFinalAllocation(round.submissions,namedApplicants,state,finalRound.campusPreferenceSeed);
+  const plan=ordinaryFinalAllocation(round.submissions,namedApplicants,state,finalRound.campusPreferenceSeed,finalRound.campusTierFitPolicy);
   need(same(proof.rows,plan.rows)&&same(proof.capacities,plan.capacities),'ordinary allocation must replay the named programme capacity and merit');
   uniqueReceipt(state.evidenceIds,proof.capacityRef);
   round.offers=plan.rows;round.offerRef=proof.id;round.capacityRef=proof.capacityRef;
@@ -361,7 +361,7 @@ export function summerAdmissionsPolicy({frozenAcademic,authority,seasonComplete=
    return {id:'distribution-confirmation',kind:'confirmation',date:row.date};
  }
  return {
-  id:campus?POST_GRADUATION_CALENDAR+':'+CAMPUS_ADMISSION_POLICY+(finalRound.campusPreferenceSeed?':'+CAMPUS_PREFERENCE_POLICY:'')+(ordinary?':'+ORDINARY_FINAL_POLICY:''):POST_GRADUATION_CALENDAR,
+  id:campus?POST_GRADUATION_CALENDAR+':'+CAMPUS_ADMISSION_POLICY+(finalRound.campusPreferenceSeed?':'+CAMPUS_PREFERENCE_POLICY:'')+(ordinary?':'+ORDINARY_FINAL_POLICY:'')+(finalRound.campusTierFitPolicy===CAMPUS_TIER_FIT_POLICY?':'+CAMPUS_TIER_FIT_POLICY:''):POST_GRADUATION_CALENDAR,
   initial(anchor){
    need(anchor.careerId===snapshot.careerId&&anchor.completionId===snapshot.completionId,'frozen academic roster belongs to another career');
    return {index:0,evidenceIds:[...used],sealed:[],publication:null,preferences:null,outcomes:null,allocationRef:null,confirmation:null};

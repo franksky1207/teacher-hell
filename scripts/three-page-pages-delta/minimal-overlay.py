@@ -70,24 +70,39 @@ for p,b in code.items():
     if p.endswith('.css'):
         assert not re.search(rb'@import\b', b), ('CSS @import needs version graph support',p)
 save_modules = {'preview/web/game.js','preview/web/progress-worker.js'}
-versioned = {p for p,b in code.items() if before.get(p,{}).get('sha') != blob(b)} | save_modules
-while True:
-    new = {p for p,rows in deps.items() if any(t in versioned for _,_,t in rows)} - versioned
-    if not new:
-        break
-    versioned |= new
-def release_path(p):
-    if p not in versioned:
-        return p
-    stem, ext = posixpath.splitext(p)
-    return f'{stem}.r-{rid[:16]}{ext}'
-staged = {}
-for p in sorted(code):
+
+def pinned_blob(path):
+    stored = before[path]['sha']
+    data = subprocess.check_output(['git','cat-file','blob',stored])
+    assert blob(data) == stored, ('mismatched pinned blob', path)
+    return data
+
+# An existing release may already use immutable siblings. Reuse their exact
+# bytes and URLs instead of cloning that whole graph under the next release id.
+prior_paths = {}
+if 'three-page-release.json' in before:
+    old_seal = json.loads(pinned_blob('three-page-release.json'))
+    if old_manifest_path := old_seal.get('moduleManifest'):
+        assert re.fullmatch(r'preview/manifest-[a-f0-9]{16}\.json', old_manifest_path)
+        old_manifest = pinned_blob(old_manifest_path)
+        assert sha(old_manifest) == old_seal['moduleManifestSHA256']
+        for path in json.loads(old_manifest):
+            logical = re.sub(r'\.r-[a-f0-9]{16}(?=\.(?:js|css)$)', '',path)
+            if logical not in code:
+                continue
+            assert path in before and logical not in prior_paths
+            prior_paths[logical] = path
+
+def prior_path(p):
+    return prior_paths.get(p,p)
+
+def render_module(p, path_for):
     b = code[p]
     for start,end,target in reversed(deps.get(p,[])):
-        if target not in versioned:
+        path = path_for(target)
+        if path == target:
             continue
-        relative = posixpath.relpath(release_path(target),posixpath.dirname(p))
+        relative = posixpath.relpath(path,posixpath.dirname(p))
         if not relative.startswith('.'):
             relative = './' + relative
         b = b[:start] + json.dumps(relative).encode() + b[end:]
@@ -96,7 +111,23 @@ for p in sorted(code):
         anchor = b'three-page-formal-candidate-v1'
         assert b.count(anchor) == 1
         b = b.replace(anchor,b'three-page-formal-integrated-v1')
-    staged[release_path(p)] = b
+    return b
+
+versioned = {p for p in code if before.get(prior_path(p),{}).get('sha') != blob(render_module(p,prior_path))}
+while True:
+    new = {p for p,rows in deps.items() if any(t in versioned for _,_,t in rows)} - versioned
+    if not new:
+        break
+    versioned |= new
+
+def release_path(p):
+    if p not in versioned:
+        return prior_path(p)
+    stem, ext = posixpath.splitext(p)
+    return f'{stem}.r-{rid[:16]}{ext}'
+
+staged = {release_path(p): render_module(p,release_path) for p in sorted(code)}
+assert len(staged) == len(code)
 
 manifest_path = 'preview/manifest-'+rid[:16]+'.json'
 manifest = dump({p:sha(b) for p,b in sorted(staged.items())})

@@ -63,6 +63,29 @@ export function careerDestinationLabel(row,programmeName=careerProgrammeLabel){
  if(row?.status==='outside-class')return '未列於本班結屆紀錄';
  return '尚待正式升學結果';
 }
+/** Count exactly one public destination per original roster identity. The
+ * employment flow includes a verified non-enrollment, not a pending offer.
+ * Keep direct employment and non-enrollment separate for the displayed detail. */
+export function summarizeCareerDestinations(rows){
+ const priority={pending:0,'not-enrolled':1,employment:2,confirmed:3};
+ const byId=new Map(),outside=new Set();
+ for(const {id,status} of rows){
+  if(typeof id!=='string'||!id)continue;
+  if(status==='outside-class'){outside.add(id);continue;}
+  const resolved=Object.hasOwn(priority,status)?status:'pending';
+  if(!byId.has(id)||priority[resolved]>priority[byId.get(id)])byId.set(id,resolved);
+ }
+ const result={roster:0,confirmed:0,employment:0,directEmployment:0,notEnrolled:0,pending:0};
+ for(const [id,status] of byId){
+  if(outside.has(id))continue;
+  result.roster++;
+  if(status==='employment')result.directEmployment++;
+  else if(status==='not-enrolled')result.notEnrolled++;
+  else result[status]++;
+ }
+ result.employment=result.directEmployment+result.notEnrolled;
+ return result;
+}
 export function careerProgrammeLabel(id,binding,route){
  return fictionalProgrammeLabel(binding)??(['stars','stars8','application','special','technical'].includes(route)
   ?earlierAdmissionLabel(id,route):admissionProgrammeLabel(id));

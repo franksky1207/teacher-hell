@@ -1,3 +1,4 @@
+import {summarizeCareerDestinations} from './summer-admissions-view.js';
 import {seatLabel} from './seat-label.js';
 import {lineChart,radarChart} from './phase20-charts.js';
 const esc=value=>String(value??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -36,17 +37,17 @@ const navigation=(values,active,action,label,style='')=>'<div role="group" aria-
  values.map(([id,name])=>'<button type="button" data-action="notebook-summary-'+action+':'+esc(id)+'" aria-pressed="'+(id===active)+'">'+esc(name)+'</button>').join('')+'</div>';
 const kinds=[['exams','段考總表'],['semester','學期成績總表'],['gsat','學測總表'],['ast','分科總表'],['admissions','升學總表']];
 const routeLabels={special:'特殊選才',stars:'繁星推薦',stars8:'繁星第八學群',application:'申請入學',technical:'四技申請',distribution:'分科分發',vacancy:'缺額補錄','final-score':'最後成績分發','final-score-one-seat':'最後成績分發','ordinary-final':'普通校系末段管道'};
-const resultLabels={regular:'正取，待確認',waitlist:'備取',allocated:'已分發，待確認',published:'已放榜，待確認',confirmed:'已確認',declined:'已放棄',withdrawn:'已撤回',employment:'就業','not-enrolled':'未取得入學結果'};
+const resultLabels={regular:'正取，待確認',waitlist:'備取',allocated:'已分發，待確認',published:'已放榜，待確認',confirmed:'已確認',declined:'已放棄',withdrawn:'已撤回',employment:'畢業後直接就業','not-enrolled':'未取得合法升學結果（非自主就業）'};
 const headings=cols=>'<thead><tr>'+cols.map(col=>'<th scope="col">'+esc(col)+'</th>').join('')+'</tr></thead>';
 function classOverview(selected,kind,allExams,admissions){
  if(kind==='admissions'){
   if(!admissions?.length)return '<section class="class-summary-overview"><h3>已公開升學概況</h3><p>尚無可查閱的正式學生去向。</p></section>';
-  const count=state=>admissions.filter(r=>r.results?.some(o=>o.status===state)).length;
-  const confirmed=count('confirmed');
-  const employment=admissions.filter(r=>r.results?.some(o=>o.status==='employment')).length;
+  const totals=summarizeCareerDestinations(admissions.flatMap(({id,results})=>
+   results?.length?results.map(({status})=>({id,status})):[{id,status:'pending'}]));
+  const employmentDetail=totals.notEnrolled?'就業去向包含直接就業 '+totals.directEmployment+' 人及未取得合法升學結果 '+totals.notEnrolled+' 人。':'';
   return '<section class="class-summary-overview"><h3>已公開升學概況</h3><div class="notebook-visual-stat-grid">'+
-   [['已確認錄取',confirmed],['已公布就業去向',employment],['名冊人數',admissions.length]].map(([label,value])=>'<p class="notebook-visual-stat"><span>'+esc(label)+'</span><strong>'+value+' 人</strong></p>').join('')+
-   '</div><p class="notebook-hint">僅依正式已公開結果統計，不推定其餘學生去向。</p></section>';
+   [['已確認錄取',totals.confirmed],['已公布就業去向',totals.employment],['名冊人數',totals.roster]].map(([label,value])=>'<p class="notebook-visual-stat"><span>'+esc(label)+'</span><strong>'+value+' 人</strong></p>').join('')+
+   '</div><p class="notebook-hint">'+employmentDetail+'僅依正式已公開結果統計，不推定其餘學生去向。</p></section>';
  }
  if(!selected?.published)return '<section class="class-summary-overview"><h3>班級學業概況</h3><p>尚未公布；公布前不提供平均、分布或排名。</p></section>';
  if(!['exams','semester'].includes(kind))return '<section class="class-summary-overview"><h3>'+esc(kind==='gsat'?'六科學測級分':'正式分科選考成績')+'</h3><p>'+esc(kind==='gsat'?'六科各採 0～15 級分，不與校內成績混算。':'各科依實際選考記錄顯示原始分數及 60 級分，不跨科混算平均。')+'</p></section>';

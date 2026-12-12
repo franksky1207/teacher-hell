@@ -1,7 +1,7 @@
 /** Playback presents an already validated archive; navigation is UI state only. */
 import {BACKGROUND_ENTRIES} from './background-scenes.js';
 import {projectCompletionRating,renderPhase20RatingCard} from './phase20-career-view.js';
-import {careerDestinationLabel,readStudentCareerDestination} from './summer-admissions-view.js';
+import {careerDestinationLabel,readStudentCareerDestination,summarizeCareerDestinations} from './summer-admissions-view.js';
 import {seatNameMarkup} from './seat-label.js';
 import {renderStoryView} from './story-view.js';
 const byFile=new Map(BACKGROUND_ENTRIES.map(e=>[e.scene+'-'+e.variant+'.webp',e]));
@@ -68,8 +68,9 @@ export function endingDestinationRows(sequence,completion,summer){
 export function renderEndingDestinations(rows,programmeName,{summary=false}={}){
  const label=row=>careerDestinationLabel(row,programmeName);
  const list='<ul>'+rows.map(row=>'<li>'+seatNameMarkup(row.seat,row.name)+'：'+esc(label(row))+'</li>').join('')+'</ul>';
- const count=status=>rows.filter(row=>row.status===status).length;
- return summary?'<section aria-label="學生最終去向"><p>本班結屆 '+(rows.length-count('outside-class'))+' 人；升學 '+count('confirmed')+' 人、就業 '+(count('employment')+count('not-enrolled'))+' 人'+
-  (count('pending')||count('published')?'、尚待正式結果 '+(count('pending')+count('published'))+' 人':'')+'。</p>'+list+'</section>':
+ const totals=summarizeCareerDestinations(rows);
+ const employmentDetail=totals.notEnrolled?'（直接就業 '+totals.directEmployment+' 人、未取得合法升學結果 '+totals.notEnrolled+' 人）':'';
+ return summary?'<section aria-label="學生最終去向"><p>本班結屆 '+totals.roster+' 人；升學 '+totals.confirmed+' 人、就業 '+totals.employment+' 人'+employmentDetail+
+  (totals.pending?'、尚待正式結果 '+totals.pending+' 人':'')+'。</p>'+list+'</section>':
   '<details data-ending-destinations open><summary>學生去向紀錄</summary>'+list+'</details>';
 }

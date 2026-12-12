@@ -4,13 +4,13 @@ import assert from 'node:assert/strict';
 import {FICTIONAL_UNIVERSITIES} from '../src/academics/fictional-programmes.js';
 import {EIGHT_CAMPUS_POLICY} from '../src/runtime/academics.js';
 import {projectClassAdmissions} from '../src/runtime/notebook-class-summary.js';
-import {careerDestinationLabel,currentCareerPending,readStudentCareerDestination,readPublishedSubjectResult,renderSummerAdmissions} from '../web/summer-admissions-view.js';
+import {careerDestinationLabel,currentCareerPending,readStudentCareerDestination,readPublishedSubjectResult,renderSummerAdmissions,summarizeCareerDestinations} from '../web/summer-admissions-view.js';
 import {renderNotebookAcademics} from '../web/notebook-academics.js';
 import {renderClassSummary} from '../web/phase20-academics.js';
 import {projectCompletionAlbum,projectCompletionRating,renderCompletionSummary,renderPhase20Career} from '../web/phase20-career-view.js';
 import {careerSlotStage,renderPhase20Menu} from '../web/phase20-menu.js';
 import {renderPhase20Notebook} from '../web/phase20-notebook.js';
-import {endingDestinationRows,savedEndingView} from '../web/phase22-ending-view.js';
+import {endingDestinationRows,renderEndingDestinations,savedEndingView} from '../web/phase22-ending-view.js';
 import {publicSummerAdmissionView} from '../src/runtime/summer-admissions.js';
 
 const seats=['june','late','partial','out'];
@@ -100,4 +100,51 @@ test('stage and public publication fences do not fabricate results, assert seale
  assert.match(savedEndingView(seq,1,{...preview,previewTerminal:terminal}).html,/87.95/);
  assert.doesNotMatch(savedEndingView(seq,1,{...preview,previewTerminal:terminal}).html,/ending-seal/);
  assert.doesNotMatch(savedEndingView(seq,1,{completion,summer:{stage:'sealed'}}).html,/ending-seal/);
+});
+
+test('CAREER-39 counts the same archived student dispositions once per person on both surfaces',()=>{
+ const roster=['work','ineligible','evidence-missing','pending','confirmed','prior','not-member']
+  .map((id,i)=>({id,name:id,seat:i+1,seatNo:i+1}));
+ const classRoster=roster.slice(0,-1);
+ // Just public read-side inputs, not a generated completed world or a save.
+ const currentCompletion={postCareerPlacements:[{personId:'prior',flow:'education',
+  placement:{source:'confirmed-offer',programmeId:'p',programmeBinding:bind,route:'stars'}}]};
+ const readOnlyLane={stage:'admissions-pending',next:{id:'seal'},date:'2029-08-30',
+  excluded:[{personId:'work',reason:'employment'},{personId:'not-member',reason:'employment'}],
+  finalScore:{dispositions:[
+   {personId:'ineligible',status:'not-enrolled',reason:'credential-ineligible',evidenceId:'read-side:evidence'},
+   {personId:'evidence-missing',status:'not-enrolled',reason:'credential-ineligible'},
+   {personId:'pending',status:'requires-resolution',reason:'no-seat',evidenceId:'read-side:pending'},
+  ]},
+  ordinary:{offers:[offer('confirmed')],confirmation:[confirmed('confirmed')]},
+ };
+ const before=structuredClone(readOnlyLane);
+ const resolve=(lane,id)=>readStudentCareerDestination(currentCompletion,lane,id);
+ const admissions=projectClassAdmissions({academic:{},students:classRoster,now:'2029-06-29',
+  summer:readOnlyLane,readSummerDestination:resolve});
+ const ending=endingDestinationRows({students:roster,graduatingIds:classRoster.map(p=>p.id)},
+  currentCompletion,readOnlyLane);
+ assert.deepEqual(ending.map(r=>r.status),[
+  'employment','not-enrolled','pending','pending','confirmed','confirmed','outside-class',
+ ]);
+ assert.deepEqual(summarizeCareerDestinations([...ending,ending[0],ending[1],ending[5],{id:'not-member',status:'employment'}]),
+  {roster:6,confirmed:2,employment:2,directEmployment:1,notEnrolled:1,pending:2});
+ const notebook=renderClassSummary({exams:[],students:classRoster,admissions},{kind:'admissions'});
+ const finale=renderEndingDestinations(ending,undefined,{summary:true});
+ assert.match(notebook,/已確認錄取<\/span><strong>2 人/);
+ assert.match(notebook,/已公布就業去向<\/span><strong>2 人/);
+ assert.match(notebook,/直接就業 1 人及未取得合法升學結果 1 人/);
+ assert.match(notebook,/未取得合法升學結果（非自主就業）/);
+ assert.match(finale,/本班結屆 6 人；升學 2 人、就業 2 人（直接就業 1 人、未取得合法升學結果 1 人）、尚待正式結果 2 人/);
+ const zeroAdmissions=admissions.filter(r=>['confirmed','prior'].includes(r.id));
+ const zeroEnding=ending.filter(r=>['confirmed','prior'].includes(r.id));
+ assert.match(renderClassSummary({exams:[],students:classRoster,admissions:zeroAdmissions},{kind:'admissions'}),
+  /已公布就業去向<\/span><strong>0 人/);
+ assert.match(renderEndingDestinations(zeroEnding,undefined,{summary:true}),/就業 0 人/);
+ const sealed={...readOnlyLane,stage:'sealed',next:null};
+ assert.deepEqual(projectClassAdmissions({academic:{},students:classRoster,now:'2029-06-29',
+  summer:sealed,readSummerDestination:resolve}),admissions);
+ assert.deepEqual(endingDestinationRows({students:roster,graduatingIds:classRoster.map(p=>p.id)},
+  currentCompletion,sealed),ending);
+ assert.deepEqual(readOnlyLane,before);
 });

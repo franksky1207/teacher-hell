@@ -3,62 +3,101 @@ const audio=new Audio();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const menu=$('#scene'), choices=$('#variant'), statusButton=$('#status');
 const range=$('input'), sound=$('#sound');
-const web=new URL('./web/',parent.document.baseURI);
-const calibration=fetch(new URL('portrait-calibration.json',web)).then(r=>r.json());
+const career=frameElement?.careerAnimationOptions??null;
+const web=career?new URL(career.assetWeb):new URL('./web/',parent.document.baseURI);
+if(career)mode=career.mode;
+const finish=$('#continue');
+const displayTitle=()=>career?.title??program[index].title;
+let calibration;
+const getCalibration=()=>calibration??=fetch(new URL('portrait-calibration.json',web)).then(r=>{
+ if(!r.ok)throw Error('Portrait calibration unavailable');
+ return r.json();
+}).catch(error=>{calibration=null;throw error;});
 let index=0,variant=0,versionData,shots=[],ticket=0,ready=false,muted=false;
+let clipStart=0,clipEnd=0,clock=null,playEpoch=0,blockedResume=false,viewResume=false;
 function paint(t){
   time=t;
-  // Reduced motion uses stills at each cut, including all three travel days.
   const {start:begin,end}=cutAt(t);
-  const at=!reduced?t:!index?duration:begin+(end-begin)*.88;
-  if(index===0) classroom(at);
-  else if(program[index].moment) momentScene(at);
-  else if(program[index].art) encounter(at);
+  const at=!reduced?t:!index?duration:Math.min(clipEnd,begin+(end-begin)*.88);
+  if(index===0)classroom(at);
+  else if(program[index].moment)momentScene(at);
+  else if(program[index].art)encounter(at);
   else montage(at);
   range.value=t;
-  $('output').value=t.toFixed(1)+' / '+duration+' s';
-  audio.volume=.52*Math.min(1,t*3,(duration-t)*2);
+  $('output').value=(t-clipStart).toFixed(1)+' / '+(clipEnd-clipStart).toFixed(1)+' s';
+  audio.volume=(career?.volume??.52)*Math.max(0,Math.min(1,(t-clipStart)*3,(clipEnd-t)*2));
 }
 function pause(){
+  ++playEpoch;
   cancelAnimationFrame(frame);
-  frame=null;
+  frame=null;clock=null;
   audio.pause();
   $('#play').textContent='播放';
 }
-function tick(){
-  paint(Math.min(duration,(performance.now()-start)/1000));
-  if(time===duration) pause();
-  else frame=requestAnimationFrame(tick);
+function silentClock(now,at){
+  audio.pause();
+  clock={kind:'silent',start:now,at};
+}
+function tick(now){
+  if(!clock)return;
+  if(career&&!career.allowed()){blockedResume=true;pause();return;}
+  let next;
+  if(clock.kind==='audio'){
+    // Audio clocks drive the visible playhead after playback is accepted.
+    // Decode/network stalls stop the image too; permanently stalled or
+    // blocked music falls back once to a monotonic, silent clock.
+    const a=audio.currentTime;
+    if(!audio.paused&&a>clock.last+.001){
+      clock.last=a;clock.moved=now;next=a;
+    }else if(now-clock.moved>1200||audio.ended||audio.error){
+      silentClock(now,time);
+    }else next=time;
+  }
+  if(clock.kind==='silent')next=clock.at+(now-clock.start)/1000;
+  paint(Math.min(clipEnd,Math.max(time,next)));
+  if(time===clipEnd){
+    pause();
+    if(career){
+      if(career.important){finish.hidden=false;finish.focus({preventScroll:true});}
+      else career.onFinish();
+    }
+  }else frame=requestAnimationFrame(tick);
 }
 function soundLabel(){
   sound.textContent=muted?'開啟音樂':'關閉音樂';
   sound.setAttribute('aria-pressed',!muted);
 }
-function sync(){
-  if(muted||!ready)return;
-  audio.currentTime=time;
-  const id=ticket;
-  audio.play().catch(error=>{
-    if(id!==ticket||error.name==='AbortError')return;
-    muted=true;soundLabel();
-    if(error.name!=='NotAllowedError')sound.textContent='重試音樂';
-  });
-}
 function play(from){
-  pause();time=from;
-  start=performance.now()-time*1000;
+  pause();if(!ready||career&&!career.allowed())return;
+  if(finish)finish.hidden=true;
+  const epoch=playEpoch,now=performance.now();time=from;
   $('#play').textContent='暫停';
-  tick();if(frame)sync();
+  if(muted) silentClock(now,from);
+  else {
+    clock={kind:'audio',last:from,moved:now};
+    // Some engines reject a seek before metadata exists. Only fall back
+    // for this play request; a stale promise never revives a stopped clip.
+    const fallback=()=>{
+     if(epoch===playEpoch&&clock?.kind==='audio')silentClock(performance.now(),time);
+    };
+    try {
+      audio.currentTime=from;
+      Promise.resolve(audio.play()).catch(fallback);
+    }catch{fallback();}
+  }
+  tick(now);
 }
 async function prepare(){
   const id=++ticket;
   pause();ready=false;shots=[];
   $('fieldset').disabled=true;
   statusButton.hidden=false;statusButton.disabled=true;statusButton.textContent='載入中…';
-  index=menu.selectedIndex;variant=choices.selectedIndex;
+  index=menu.selectedIndex;variant=career?.version??choices.selectedIndex;
   const item=program[index];
   versionData=item.versions[variant];
-  duration=item.seconds;range.max=duration;
+  duration=item.seconds;clipStart=career?.clip?.[0]??0;clipEnd=career?.clip?.[1]??duration;
+  if(career?.date)versionData={...versionData,date:career.date.replaceAll('-','.')};
+  range.min=clipStart;range.max=clipEnd;
   const source=new URL('assets/music/'+item.music+'.ogg',web).href;
   audio.preload='auto';
   if(audio.src!==source)audio.src=source;
@@ -80,16 +119,23 @@ async function prepare(){
     return cache.get(path);
   }
   try{
-    const {sheets}=await calibration;
+    const {sheets}=career&&!career.actors?.length&&!career.actorsByShot?.some(row=>row.length)?{sheets:{}}:await getCalibration();
     if(id!==ticket)return;
-    const result=await Promise.all(versionData.shots.map(async shot=>{
-      const people=await Promise.all((shot.students??pairs[shot.group]).map(async num=>{
+    const result=await Promise.all(versionData.shots.map(async(original,shotIndex)=>{
+      const shot=career?{...original,caption:career.caption??original.caption,bg:career.background??original.bg}:original;
+      const castForShot=career
+       ?career.actorsByShot?.[shotIndex]??(career.actors??[]).slice(!index?shotIndex*2:0,!index?shotIndex*2+2:2)
+       :(shot.students??pairs[shot.group]).map(art=>({art,wear:shot.wear,cell:shot.cell}));
+      const people=(await Promise.all(castForShot.map(async({art:num,wear,cell})=>{
+        if(!/^student-0(?:[0-3][0-9]|4[0-4])$/.test('student-'+String(num).padStart(3,'0')))return null;
         const key='student-'+String(num).padStart(3,'0');
-        const meta=sheets[key+'/'+shot.wear];
-        const image=await get('characters/students/'+key+'/'+key+'-full-sheet-'+shot.wear+'.png');
-        if(!meta||image.naturalWidth!==meta.width||image.naturalHeight!==meta.height)throw Error(key);
-        return {image,meta,num};
-      }));
+        const meta=sheets[key+'/'+wear];
+        // Unknown/absent art never gets swapped to a different child.
+        if(!meta)return null;
+        const image=await get('characters/students/'+key+'/'+key+'-full-sheet-'+wear+'.png');
+        if(image.naturalWidth!==meta.width||image.naturalHeight!==meta.height)throw Error(key);
+        return {image,meta,num,cell};
+      }))).filter(Boolean);
       const image=await get('backgrounds/'+mode+'/'+shot.bg+'.webp');
       return {...shot,image,people};
     }));
@@ -102,7 +148,7 @@ async function prepare(){
     if(!index){
       view.bg=shots[0].image;
       const people=shots.flatMap(s=>s.people);
-      for(const student of cast)student.image=people.find(p=>p.num===Number(student[0])).image;
+      if(!career)for(const student of cast)student.image=people.find(p=>p.num===Number(student[0])).image;
     }else{
       for(const student of cast)delete student.image;
       for(const layout of Object.values(layouts))delete layout.bg;
@@ -110,7 +156,14 @@ async function prepare(){
     $('#wide').setAttribute('aria-pressed',mode==='desktop');
     $('#tall').setAttribute('aria-pressed',mode==='mobile');
     $('fieldset').disabled=false;statusButton.hidden=true;ready=true;
-    if(resume&&!document.hidden)play(time);else paint(time);
+    if(resume&&!document.hidden&&(!career||career.allowed()))play(time);
+    else {if(resume&&career)blockedResume=true;paint(time);}
+    if(career&&!resume&&reduced){
+      paint(clipEnd);
+      if(career.important)finish.hidden=false;
+      else if(career.allowed())career.onFinish();
+      else blockedResume=true;
+    }
   }catch(error){
     if(id!==ticket)return;
     console.error(error);statusButton.disabled=false;statusButton.textContent='載入失敗，點此重試';
@@ -118,7 +171,7 @@ async function prepare(){
 }
 let resume;
 function select(){
-  time=0;resume=!reduced;prepare();
+  time=career?.clip?.[0]??0;resume=!reduced;prepare();
 }
 function changeMenu(){
   choices.replaceChildren(...program[menu.selectedIndex].versions.map(v=>new Option(v.name)));
@@ -141,16 +194,31 @@ menu.onchange=changeMenu;
 choices.onchange=select;
 $('#wide').onclick=()=>switchMode('desktop');
 $('#tall').onclick=()=>switchMode('mobile');
-$('#again').onclick=()=>play(0);
-$('#skip').onclick=()=>{pause();paint(duration)};
-$('#play').onclick=()=>frame?pause():play(time===duration?0:time);
+$('#again').onclick=()=>play(clipStart);
+$('#skip').onclick=()=>{if(career){career.onFinish();return;}pause();paint(clipEnd)};
+if(finish)finish.onclick=()=>career.onFinish();
+$('#play').onclick=()=>frame?pause():play(time===clipEnd?clipStart:time);
 range.oninput=()=>{pause();paint(Number(range.value))};
 sound.onclick=()=>{
   muted=!muted;soundLabel();
-  if(muted)audio.pause();
-  else if(ready&&!frame)play(time===duration?0:time);
-  else sync();
+  if(ready&&frame)play(time);
+  else if(!muted&&ready)play(time===clipEnd?clipStart:time);
 };
-statusButton.onclick=()=>parent.location.reload();
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+statusButton.onclick=()=>career?prepare():parent.location.reload();
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){viewResume=!!frame;pause();}
+ else if(career&&viewResume){viewResume=false;play(time);}
+});
+if(career){
+ muted=career.muted;
+ window.addEventListener('career-direction',()=>{
+  if(!career.allowed()){blockedResume||=!!frame;pause();}
+  else if(blockedResume&&ready&&!document.hidden){
+   blockedResume=false;
+   if(reduced&&time===clipEnd&&!career.important)career.onFinish();
+   else play(time);
+  }
+ });
+}
+window.addEventListener('gallery-close',()=>{++ticket;pause();audio.removeAttribute('src');audio.load()},{once:true});
 soundLabel();changeMenu();

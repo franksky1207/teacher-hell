@@ -127,7 +127,7 @@ function momentScene(t){
    for(let j=0;j<7;j++)box(-320,-104+j*48,640*phase(.02*j,.34+.02*j),2,'#d4b88b');
    box(-2,-230,4,460,'#dfcba4');
   }
-  const title=album?(2026+n)+' — '+(2027+n):id===20?String(2026+n):program[index].title.replace(/開啟|完成$/,'');
+  const title=album?(2026+n)+' — '+(2027+n):id===20?String(2026+n):displayTitle().replace(/開啟|完成$/,'');
   label(title,0,-183,40,id===11?gold:ink);
   if(id===7){
    for(let j=0;j<5;j++)box(-312+132*j,-70+j%3*63,96*phase(.08*j,.35+.08*j),29,['#daa565','#82a99f'][j%2]);
@@ -195,7 +195,7 @@ function momentScene(t){
  shade.addColorStop(0,'#081f2900');shade.addColorStop(1,'#061e29fa');
  ctx.fillStyle=shade;ctx.fillRect(0,0,w,h);
  ctx.globalAlpha=phase(.04,.32);
- label(program[index].title,mid,h*.825,34,gold);
+ label(displayTitle(),mid,h*.825,34,gold);
  label(caption,mid,h*.91,tall?47:52);
  ctx.globalAlpha=1;
  if(n)box(0,0,w*(1-ease(u*5)),h,paper);

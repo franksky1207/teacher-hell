@@ -1,6 +1,8 @@
 import {careerProgrammeLabel,renderSummerAdmissions} from './summer-admissions-view.js';
 import {renderCompletionSummary} from './phase20-career-view.js';
 import {admissionProgrammeLabel} from '../src/runtime/academics.js';
+import {mountCareerAnimation} from './career-animation-player.js';
+import {admittedAnimationCast,createAnimationJournal,milestoneCareerAnimations,careerRatingAnimation,careerSummerExamAnimation,careerUiAnimation} from './career-animation-triggers.js';
 import {installGameDevice} from './game-device.js';
 import {renderPlannedSummerCalendar} from './summer-admissions-calendar-view.js';
 import {savedEndingView,savedEndingPageIndex,readEndingBookmark,storeEndingBookmark} from './phase22-ending-view.js';
@@ -75,12 +77,15 @@ let resourceBlocked=false;
 navigator.serviceWorker?.addEventListener('message',event=>{
  if(event.source!==navigator.serviceWorker.controller||event.data?.type!=='player-resource-unavailable'||resourceBlocked)return;
  resourceBlocked=true;
+ // A repair nudge must stay above any optional presentation and must
+ // never acknowledge or continue its interrupted formal activity.
+ app.querySelector('.career-animation-layer')?.remove();
  app.inert=true;
  const repair=document.createElement('section');
  repair.className='player-download';
  repair.innerHTML='<h2>本機遊戲資源缺漏</h2><p role="alert">已暫停操作，已保存的進度不受影響。請連網檢查並修復。</p><button type="button">重新檢查資源</button>';
  repair.querySelector('button').onclick=()=>{
-  const url=new URL('./',document.baseURI);
+  const url=new URL(location.href);url.hash='';
   url.searchParams.set('repair-player-assets','1');
   location.assign(url);
  };
@@ -129,6 +134,54 @@ function clearPresentationBuffers(){
 }
 const music=new MusicPlayer();
 function preferenceStorage(){try{return globalThis.localStorage;}catch{return null;}}
+const animationJournal=createAnimationJournal(preferenceStorage());
+const DAILY_ANIMATION_KEY='teacher-hell:daily-animation-enabled:v1';
+function dailyAnimationEnabled(){
+ try{return preferenceStorage()?.getItem(DAILY_ANIMATION_KEY)!=='false';}catch{return true;}
+}
+let newCareerAnimationBoundary=null;
+function delayForCareerAnimation(w,selection,resume){
+ if(!selection||resourceBlocked||!current||gameData()!==w||!gameDevice.allowed()||
+    app.querySelector('.career-animation-layer')||failureResult(w))return false;
+ const id=w.identity.careerId,state=animationJournal.state(id,selection.key);
+ if(state==='seen'||(selection.daily&&(!dailyAnimationEnabled()||
+    state!=='pending'&&!animationJournal.dailyAllowed(id,selection.date))))return false;
+ if(!animationJournal.begin(id,selection))return false;
+ const owner=current;
+ try{
+  mountCareerAnimation(app,{...selection,actors:selection.actors??admittedAnimationCast(
+   w,selection.date,selection.key,selection.cast,null,selection.maxActors)},{music,device:gameDevice.profile,
+   allowed:()=>!resourceBlocked&&gameDevice.allowed(),
+   onFinish(){
+    animationJournal.finish(id,selection);
+    if(owner===current&&screen==='game')whilePlayable('career-animation-return',()=>{
+     if(owner!==current||screen!=='game')return;
+     Promise.resolve(resume()).catch(error=>alert('無法返回原畫面：'+error.message));
+    });
+   }
+  });
+  return true;
+ }catch(error){
+  // A presentation failure never prevents the player resuming the legal
+  // transaction path. Do not replay a broken resource indefinitely at a slot.
+  animationJournal.finish(id,selection);console.warn('無法顯示校園動畫',error);
+  return false;
+ }
+}
+function exposedCareerRatingAnimation(w){
+ const record=current?.snapshot().payload;
+ return careerRatingAnimation(w,record);
+}
+function showCareerMilestone(w,options){
+ if(!isIntegratedDirectCareer(w)||pVacationRunning||resourceBlocked||app.querySelector('.career-animation-layer'))return;
+ whilePlayable('career-animation-boundary',()=>{
+  if(screen!=='game'||!current||gameData()!==w||app.querySelector('.career-animation-layer'))return;
+  try{
+   const rows=milestoneCareerAnimations(w,options);
+   for(const row of rows)if(delayForCareerAnimation(w,row,options.review?()=>{}:showGame))break;
+  }catch(error){console.warn('無法確認校園動畫條件',error);}
+ });
+}
 setAvgTextSize(document.documentElement,readAvgTextSize(preferenceStorage()),null);
 // Only one orientation-specific URL is bound to the actual playing surface.
 const gateArt=new URL('./web/assets/backgrounds/'+gameDevice.profile.background+'/school-gate-day.webp',document.baseURI).href;
@@ -418,7 +471,7 @@ async function create(){if(screen!=='review'||!proposal)return;return storageAct
   command:{slot:target,...operation,expectedToken:token,confirmed:true},
   accept(record,nameMemoryWarning){
    if(record?.token?.careerId!==careerId||record.token.attemptId!==attemptId)throw Error('新生涯識別未確認');
-   current={snapshot:()=>record};resetNotebook();openingPage=hasBalance21D(record.payload.world)?0:1;ceremonyPage=0;showGame();draft=null;proposal=null;
+   current={snapshot:()=>record};newCareerAnimationBoundary=careerId;resetNotebook();openingPage=hasBalance21D(record.payload.world)?0:1;ceremonyPage=0;showGame();draft=null;proposal=null;
    if(nameMemoryWarning)alert('生涯已成功儲存，但姓名歷史暫時無法更新；下次重玩可能再次出現相同名字。');
   },
   restore:()=>showReview()
@@ -459,6 +512,8 @@ function currentSemesterStart(w,phase){
 }
 async function paintEndingPlayback(){
  const owner=endingPlayback,{sequence,page,context}=owner;
+ if(!owner.replay&&sequence.pages[page].act==='rating'&&
+    delayForCareerAnimation(gameData(),exposedCareerRatingAnimation(gameData()),()=>paintEndingPlayback()))return;
  const {html,entry}=savedEndingView(sequence,page,context);
  set(html);app.dataset.sceneName=entry.filename??'neutral';
  const canAnimate=!matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -540,6 +595,10 @@ function showGame(){screen='game';const w=gameData();
   mountGameScene(scene);
   app.querySelector('.story-reader')?.setAttribute('tabindex','0');
   app.querySelector(last?'[data-story-action="finish"]':'[data-story-action="next"]')?.focus({preventScroll:true});
+  if(kind==='opening'&&page===0&&(newCareerAnimationBoundary===w.identity.careerId||
+     animationJournal.state(w.identity.careerId,'C06/opening')==='pending')){
+   newCareerAnimationBoundary=null;showCareerMilestone(w,{opening:true});
+  }
   return;
  }
  const failed=!!failureResult(w),activeStory=currentStory(w),plan=w.extensions['teacher-hell/world'].plan,n=w.numeric.evolution.world,day=runtimeCalendarDay(w),panel=careerPanelForDisplay(w),done=!!careerResult(w),grade=gradeAt(w.position.date,plan.startYear),period=periodLabel(w.position.date,day),aftercarePhase=!!aftercareWindow(w)&&w.position.date>=aftercareWindow(w).startDate,slotText=slotDisplayName(w.position.slotId);
@@ -566,7 +625,14 @@ const lowRescueStates=rescueCardInventory(w)?rescueCardEligibleStates(n.teacherS
 set(`<main class="game game--story ${done?'phase20-completion':''} ${visibleStory||pView||tgView||done?'game--active-dialogue':''}" data-revision="${w.extensions['teacher-hell/world'].revision}"${visibleStory||!!pView?.entry||!!tgView?.entry?' data-phase20-story':''}><div class="top">${labelParts(w.position.date,'星期'+'一二三四五六日'[weekday(w.position.date)-1],'任教第 '+teacherTenure(w)+' 年','導師 '+teacherDisplayName(w),'高'+'一二三'[grade-1])}${labelParts('遊玩第 '+w.position.serviceYear+' 學年',aftercarePhase?'六月教師善後':period,aftercarePhase?'週進度':pView&&pRecord?.interlude?'午餐':slotText)}</div><nav class="game-nav">${button('月曆','calendar')}${button('筆記本','notebook')}${button('選單','menu')}</nav><section class="states" aria-label="教師當前狀態">${STATE_NAMES.map(k=>`<div class="state-meter"><span class="state-meter__head"><span class="state-meter__name">${esc(k)}${lowRescueStates.includes(k)?'<span class="rescue-state-low" title="真實值低於 10">偏低</span>':''}</span><span class="state-meter__value">${value(panel[k],k)}</span></span><progress max="100" value="${Math.max(0,Math.min(100,Number(panel[k])||0))}" aria-label="${esc(k)}"></progress></div>`).join('')}<div class="rescue-state-actions">${!done?rescueCardButton(rescueCardInventory(w)): ''}${button('<span aria-hidden="true">▤</span> 教師能力與狀態 <span aria-hidden="true">›</span>','panel','class="state-detail-button" aria-label="查看教師六項長期能力與四項當前狀態"')}</div></section>${tgView?tgView.html:pView?pView.html:visibleStory?renderStoryView(visibleStory):`<div class="story ${!done&&!failed?'story--idle':''}">${done?completionCard(w):failed?failureCard(w):openingPage===1?'【開場 1／2】暑輔的第一天，你站在校門前。新的三年，從這裡開始。':openingPage===2?'【開場 2／2】走進校園，準備迎接你的導師班。接下來依校曆與班級近況展開。':routineNotice(aftercarePhase?'aftercare':w.position.date===aftercareWindow(w)?.ceremonyDate?'graduation':null)}${!done&&!failed&&!openingPage?renderScheduledNotice(day,w.position.slotId)+pAftermath+(tgZero?'<p data-tg-career-zero>'+esc(tgZero)+'</p>':'')+h4Controls(w)+progressionControls(w):''}${openingPage?`<p>${button(openingPage===1?'下一頁':'結束開場','opening-next')}</p>`:''}</div>`}</main>`,tgView?.music??gameMusic(w,visibleStory,sceneContext));mountGameScene(visualScene);
 if(tgView?.evidence&&!careerTGState.seen.has(tgView.evidence.id)&&app.querySelector('[data-tg-career] .story-view'))
  careerTGState.seen.set(tgView.evidence.id,tgView.evidence);
-if(visibleStory||pView||tgView)void mountStoryPortraits(app);if(!done&&!openingPage)showPanelSettlement(w);showPendingReview();if(!openingPage&&!visibleStory&&!pView&&!tgView&&!done&&!failed)syncRescueDialogs(w);}
+if(visibleStory||pView||tgView)void mountStoryPortraits(app);if(!done&&!openingPage)showPanelSettlement(w);showPendingReview();if(!openingPage&&!visibleStory&&!pView&&!tgView&&!done&&!failed)syncRescueDialogs(w);
+if(!openingPage&&!failed&&!done&&!visibleStory&&!pView&&!tgView&&!rescueCardSupplyOpportunity(w)&&!app.querySelector('.overlay,.rescue-layer'))
+ showCareerMilestone(w,{allowDaily:dailyAnimationEnabled()});
+if(done&&current.snapshot().payload.graduationStage==='sealed'){
+ const id=careerResult(w).id;
+ if(animationJournal.state(w.identity.careerId,`C17/${id}`)==='pending')
+  delayForCareerAnimation(w,careerUiAnimation(w,'C17',id,{important:true}),()=>{});
+}}
 function h4Controls(w){
  const bounds=aftercareWindow(w);if(!bounds)return '';
  const fact=w.extensions['teacher-hell/world'].facts.findLast(f=>f.data.graduationSummary);
@@ -751,6 +817,7 @@ function showPendingReview(){
  const d=projectNotebookReviews(gameData());if(!d.pendingId)return;
  dialog('學期總結｜必須閱讀後才能繼續',renderNotebookReviews(d,d.pendingId,true));
  app.querySelector('.overlay .dialog')?.classList.add('phase20-review');
+ showCareerMilestone(gameData(),{review:pendingSemesterReview(gameData())});
 }
 async function acknowledgeReview(id){
  const w=gameData(),pending=pendingSemesterReview(w);
@@ -915,6 +982,7 @@ async function submitSummerNode(nodeId){
     storeEndingBookmark(preferenceStorage(),completionId,null);endingPlayback=null;
    }
    current={snapshot:()=>record};showGame();
+   if(nodeId==='seal')delayForCareerAnimation(gameData(),careerUiAnimation(gameData(),'C17',completionId,{important:true}),()=>{});
   },
   restore(record){
    if(!record?.payload)throw Error('找不到原升學存檔');
@@ -932,7 +1000,8 @@ async function act(action,el){if(resourceBlocked||!gameDevice.allowed())return;i
 }if(action==='settings'){
  const returnTo=screen==='game'&&app.querySelector('.phase20-menu')?app.querySelector('[data-action="menu"]'):el;
  if(app.querySelector('.phase20-menu'))close();
- deskDialog('遊戲設定',renderPlayerSettings(document.documentElement.dataset.avgTextSize)+'<div data-resource-settings hidden></div>','phase20-settings-dialog',returnTo);
+ deskDialog('遊戲設定',renderPlayerSettings(document.documentElement.dataset.avgTextSize)+
+  '<p><label><input type="checkbox" data-career-daily-animation '+(dailyAnimationEnabled()?'checked':'')+'> 播放隨機日常動畫</label></p><div data-resource-settings hidden></div>','phase20-settings-dialog',returnTo);
  mountStudioEntry(app.querySelector('.phase20-settings-dialog'));
  void mountPlayerResourceSettings(app.querySelector('[data-resource-settings]')).catch(()=>{});
  music.sync();return;
@@ -991,10 +1060,21 @@ if(cmd==='career-guide-chapter'){
  return;
 }if(cmd==='new'){draftStart(Number(arg));return;}if(cmd==='load'){await load(Number(arg));return;}if(cmd==='difficulty'){if(arg&&Object.hasOwn(labels,arg)){if(draft.difficulty!==arg)draft.abilityDraft=rerollDirectAbilityDraft(draft.abilityDraft,arg);draft.difficulty=arg;proposal=null;showDifficulty();}else showDifficulty();return;}if(cmd==='teacher'){try{makeTeacherProfile(draft.surname,draft.givenName);}catch(e){alert(e.message);return;}await showTeacher();return;}if(cmd==='reroll'){if(screen==='teacher'&&draft){draft.abilityDraft=rerollDirectAbilityDraft(draft.abilityDraft);proposal=null;await showTeacher();}return;}if(cmd==='subjects'){showSubjects();return;}if(cmd==='subject'){draft.subject=arg;proposal=null;showSubjects();return;}if(cmd==='review'){await showReview();return;}if(cmd==='create'){await create();return;}if(cmd==='opening-next'){openingPage=openingPage===1?2:0;showGame();return;}if(cmd==='ceremony-page'){ceremonyPage=Math.max(0,ceremonyPage+Number(arg));showGame();return;}if(cmd==='progress'){const next=nextProgression(gameData(),progressionOptions);if(next.status==='action')await executeProgress(next.request);else showGame();return;}if(cmd==='completion-details'){
  if(!current||!careerResult(gameData())||app.querySelector('.overlay'))return;
- notebookTab='career';careerOptions={...careerOptions,mode:'rating'};await paintNotebook({initial:true,trigger:el});return;
+ notebookTab='career';careerOptions={...careerOptions,mode:'rating'};
+ const w=gameData(),resume=()=>paintNotebook({initial:true,trigger:el}),record=current.snapshot().payload;
+ if(record.graduationStage==='sealed'&&delayForCareerAnimation(w,careerUiAnimation(w,'C16','completed-entry',{important:true}),resume))return;
+ if(!delayForCareerAnimation(w,exposedCareerRatingAnimation(w),resume))await resume();
+ return;
 }if(cmd==='summer-advance'){
  if(arg==='seal'||!current||!careerResult(gameData())||current.snapshot().payload.summer?.next?.id!==arg)return;
- await submitSummerNode(arg);
+ const node=current.snapshot().payload.summer.next,w=gameData(),resume=async()=>{
+  if(gameData()===w&&current.snapshot().payload.summer?.next?.id===arg)await submitSummerNode(arg);
+ };
+ // The movie is optional presentation only; its continuation re-enters
+ // the same already-selected legal operation with normal Worker/CAS guards.
+ let exam=null;
+ try{exam=careerSummerExamAnimation(w,node);}catch(error){console.warn('無法確認分科動畫條件',error);}
+ if(!delayForCareerAnimation(w,exam,resume))await resume();
  return;
 }if(cmd==='ending-seal'){
  if(!current||endingPlayback?.sequence.pages[endingPlayback.page]?.act!=='rating'||
@@ -1042,7 +1122,10 @@ if(cmd==='year-result-page'){
 }
 if(cmd==='year-retry'){if(!document.querySelector('.overlay .year-result'))return;await retryFailedYear();return;}
 if(cmd==='notebook'){
- if(optionalDeskAllowed()||current&&careerResult(gameData())&&!app.querySelector('.overlay'))await paintNotebook({initial:true,trigger:el});
+ if(optionalDeskAllowed()||current&&careerResult(gameData())&&!app.querySelector('.overlay')){
+  const w=gameData(),resume=()=>paintNotebook({initial:true,trigger:el});
+  if(!delayForCareerAnimation(w,careerUiAnimation(w,'C10',w.position.statisticsPeriodId),resume))await resume();
+ }
  return;
 }
 if(cmd==='notebook-portrait-toggle'){
@@ -1058,6 +1141,36 @@ if(cmd==='notebook-portrait-toggle'){
 if(['notebook-career-mode','notebook-career-stage','notebook-album-person','notebook-log-mode','notebook-log-date','notebook-log-month','notebook-log-page','notebook-known-person','notebook-roster-mode','notebook-relation-metric','notebook-relation-sort','notebook-academic-from-person','notebook-summary-kind','notebook-summary-term','notebook-summary-exam','notebook-events-from-person','notebook-tab','notebook-person','notebook-person-category','notebook-academic-student','notebook-academic-term'].includes(cmd)){
  if(!current||!document.querySelector('.overlay .notebook'))return;
  const w=gameData(),plan=w.extensions['teacher-hell/world'].plan;
+ const existingOverlay=app.querySelector('.overlay .notebook');
+ const resume=()=>act(action,el);
+ const period=w.position.statisticsPeriodId;
+ let postAnimation=null;
+ if(cmd==='notebook-tab'&&arg==='events'&&notebookTab!==arg&&(await notebookData('events')).entries.length){
+  if(current&&gameData()===w&&existingOverlay.isConnected&&
+   delayForCareerAnimation(w,careerUiAnimation(w,'C13',period),resume))return;
+ }
+ if(cmd==='notebook-tab'&&arg==='academics'&&notebookTab!==arg){
+  const data=await notebookData('academics',notebookAcademicStudent,notebookAcademicTerm);
+  if(data?.published?.exams?.length&&current&&gameData()===w&&existingOverlay.isConnected&&
+   delayForCareerAnimation(w,careerUiAnimation(w,'C12',period),resume))return;
+ }
+ if((cmd==='notebook-career-mode'&&['album','timeline','rating'].includes(arg)&&careerOptions.mode!==arg)||
+   (cmd==='notebook-tab'&&arg==='career'&&notebookTab!==arg&&careerOptions.mode==='timeline')){
+  const data=await notebookData('career');
+  if(current&&gameData()===w&&existingOverlay.isConnected){
+   if(arg==='album'&&data?.album?.length)postAnimation=careerUiAnimation(w,'C15','archived-album',{important:true});
+   if((arg==='timeline'||arg==='career')&&data?.stage?.readOnly&&data.stages.some(row=>row.status==='已完成'))
+    postAnimation=careerUiAnimation(w,'C20','archived-timeline',{important:true});
+   if(arg==='rating'&&data?.terminal?.grade)postAnimation=exposedCareerRatingAnimation(w);
+   if(delayForCareerAnimation(w,postAnimation,resume))return;
+  }
+ }
+ if(cmd==='notebook-career-stage'&&/^[0-5]$/.test(arg)){
+  const data=await notebookData('career');
+  const stage=data?.stages[Number(arg)];
+  if(stage?.status==='已完成'&&current&&gameData()===w&&existingOverlay.isConnected&&
+   delayForCareerAnimation(w,careerUiAnimation(w,'C14','review-'+arg),resume))return;
+ }
  if(cmd==='notebook-tab'){
   if(!PHASE20_TABS.some(([id])=>id===arg))return;
   notebookTab=arg;
@@ -1167,7 +1280,10 @@ app.addEventListener('keydown',event=>{
 });
 app.addEventListener('change',event=>{
  const field=event.target;
- if(field.matches('[data-avg-text-size]'))setAvgTextSize(document.documentElement,field.value,preferenceStorage());
+ if(field.matches('[data-career-daily-animation]')){
+  try{preferenceStorage()?.setItem(DAILY_ANIMATION_KEY,String(field.checked));}catch{}
+ }
+ else if(field.matches('[data-avg-text-size]'))setAvgTextSize(document.documentElement,field.value,preferenceStorage());
  else if(field.matches('[data-journal-filter]')){
   const prop=field.dataset.journalFilter==='term'?'termFilter':field.dataset.journalFilter;
   if(['date','termFilter','person','search'].includes(prop)){
@@ -1195,6 +1311,13 @@ app.addEventListener('change',async event=>{
 });
 app.addEventListener('click',async event=>{
  if(resourceBlocked||!gameDevice.allowed())return;
+ const heat=event.target.closest('.roster-heat > summary')?.parentElement;
+ if(heat&&!heat.open&&current&&screen==='game'){
+  const w=gameData(),selection=careerUiAnimation(w,'C11',w.position.statisticsPeriodId,{title:'班級關係熱力圖'});
+  if(delayForCareerAnimation(w,selection,()=>{if(heat.isConnected)heat.open=true;})){
+   event.preventDefault();return;
+  }
+ }
  const chartPoint=event.target.closest('[data-chart-point]');
  if(chartPoint){
   const value=chartPoint.closest('figure')?.querySelector('.phase20-chart__point');

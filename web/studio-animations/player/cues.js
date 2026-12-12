@@ -179,7 +179,7 @@ function award(w,h,t,reveal){
   }else if(variant===5)glow(0,-155,130,'#c5dcff57');
   ctx.fillStyle=['#634419','#61482d','#573d32','#354447','#26323a','#151d27'][variant];
   ctx.beginPath();ctx.arc(0,0,138,0,2*Math.PI);ctx.fill();ctx.stroke();
-  label('SABCDE'[variant],0,31,130,ink);label('展示範例',0,82,28);
+  label(career?.grade??'SABCDE'[variant],0,31,career?.grade?.length>1?96:130,ink);label(career?'正式評等':'展示範例',0,82,28);
 }
 function schoolCue(art,w,h,t){
   const x=w/2,tall=h>w;
@@ -210,7 +210,7 @@ function schoolCue(art,w,h,t){
     ctx.translate(x+(1-ease(u*4))*w*.4,h*(tall ? .17:.2));
     ctx.fillStyle=['#134956','#604967','#884730'][zone];
     ctx.fillRect(-305,-94,610,188);
-    label('探索展區  0'+(zone+1)+'  ／  示範',0,-24,32,'#ffdc9c');
+    label('探索展區  0'+(zone+1)+(career?'':'  ／  示範'),0,-24,32,'#ffdc9c');
     label(['人文與社會','工程與資訊','生命與環境'][zone],0,52,60);
   }
   if(art==='gsat'||art==='ast'){
@@ -222,7 +222,7 @@ function schoolCue(art,w,h,t){
     ctx.fillStyle='#132f3ef5';ctx.fillRect(-395,-104,790,208);
     label(date+'　／　'+(ast?'分科測驗':'大學學測'),0,-25,42,'#ffdfa2');
     ctx.globalAlpha=ease((t-3.3)/.85);
-    label(ast?['物理・化學・數學甲・生物','歷史・地理・數學乙・公民與社會'][variant]:'考場入口　｜　首日',0,51,ast?39:48);
+    label(ast?(career?.subjects?.join('・')??['物理・化學・數學甲・生物','歷史・地理・數學乙・公民與社會'][variant]):'考場入口　｜　首日',0,51,ast?39:48);
   }
   ctx.restore();
 }

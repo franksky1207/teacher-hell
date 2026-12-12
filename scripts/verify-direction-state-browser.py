@@ -67,6 +67,21 @@ SNAP='''async()=>{const {createIndexedDBStorage}=await import('/src/storage/inde
 def rotate(cdp,portrait):
  cdp.send('Emulation.setDeviceMetricsOverride',{'width':393 if portrait else 852,'height':852 if portrait else 393,'deviceScaleFactor':1,'mobile':True,'screenOrientation':{'type':'portraitPrimary' if portrait else 'landscapePrimary','angle':0 if portrait else 90}})
 def action(page,key):page.locator('[data-action='+json.dumps(key,ensure_ascii=False)+']').click(timeout=45000)
+def skip_optional_opening_animation(page):
+ # Keep the actual opening AVG and its v3 writes under test. If 25-B's
+ # visual-only C06 precedes it, use the normal player Skip control, not JS.
+ page.wait_for_function("""() => {
+   const visible = element => element?.getClientRects().length && getComputedStyle(element).visibility !== 'hidden';
+   const animation = document.querySelector('.career-animation-layer iframe[data-scene="C06"]');
+   const narration = document.querySelector('[data-phase21d-narration]');
+   return visible(animation) || (visible(narration) && !narration.closest('[inert]'));
+ }""",timeout=60000)
+ opening=page.locator('.career-animation-layer').filter(has=page.locator('iframe[data-scene="C06"]'))
+ if opening.is_visible():
+  opening.get_by_role('button',name='略過動畫',exact=True).click(timeout=45000)
+  expect(opening).to_have_count(0)
+  return True
+ return False
 def blocked_input(page,selector):
  page.locator(selector).evaluate("e=>{e.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));e.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));}")
 with sync_playwright() as p:
@@ -74,6 +89,7 @@ with sync_playwright() as p:
  context=browser.new_context(viewport={'width':393,'height':852},is_mobile=True,has_touch=True,service_workers='block',user_agent='Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile Safari/604.1')
  context.add_init_script(SHIM);page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)));cdp=context.new_cdp_session(page);rotate(cdp,True)
  page.goto(URL,wait_until='domcontentloaded');action(page,'slots');action(page,'new:1');page.locator('[name="teacher-surname"]').fill('林');page.locator('[name="teacher-given-name"]').fill('明德');action(page,'teacher');action(page,'subjects');action(page,'subject:數學');action(page,'review');action(page,'create')
+ opening_animation_skipped=skip_optional_opening_animation(page)
  expect(page.locator('[data-phase21d-narration]')).to_be_visible(timeout=60000)
  expect(page.locator('.story-page-number')).to_have_text('1／5')
  before=page.evaluate(SNAP);writes=page.evaluate('rotationWrites')
@@ -92,7 +108,7 @@ with sync_playwright() as p:
  # Notebook controls are unavailable during mandatory opening; page and receipt
  # remain saved after a document reload, without driving date or RNG.
  page.reload(wait_until='domcontentloaded');action(page,'slots');action(page,'load:1');expect(page.locator('.story-page-number')).to_have_text('2／5',timeout=45000);assert page.evaluate(SNAP)==after
- player={'avgPagePreserved':True,'blockedMouseKeyboardNoWrite':True,'nativeIDBBarrier':True,'oneGenerationAndRevision':True,'restoredPage':2,'sameDate':after['date'],'reloadPreserved':True}
+ player={'setupC06Skipped':opening_animation_skipped,'avgPagePreserved':True,'blockedMouseKeyboardNoWrite':True,'nativeIDBBarrier':True,'oneGenerationAndRevision':True,'restoredPage':2,'sameDate':after['date'],'reloadPreserved':True}
  # Separate component-only option state: no player session or fake receipt.
  component=context.new_page();component.on('pageerror',lambda e:errors.append(str(e)));ccdp=context.new_cdp_session(component);rotate(ccdp,True);component.goto(URL+'/rotation-component');component.wait_for_function('componentReady===true');component.locator('[data-option-id="option-2"]').click();expect(component.locator('[aria-label="待確認選項"]')).to_contain_text('隔離選項 3')
  rotate(ccdp,False);expect(component.locator('#rotate')).to_be_visible();blocked_input(component,'[data-story-action="confirm"]');assert component.evaluate('optionState')=={'selected':'option-2','confirmed':0}

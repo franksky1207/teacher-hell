@@ -55,7 +55,15 @@ function classroom(t) {
 
   const sunrise=ease(t/3.8),door=ease(t/1.15);
   t=Math.max(0,t-1.5);
-  cast.forEach((student,i) => {
+  if(career)shots.flatMap(s=>s.people).forEach((person,i)=>{
+    const enter=ease((t-2.22-i*.51)/.95);
+    if(!enter)return;
+    const [cx,base,depth]=seats[i];
+    ctx.globalAlpha=enter;
+    portrait(person,(cx+(cx-.5)*.24*(1-enter))*w,base*h,h*depth*.94,
+     person.cell??Number(t>=5.05+i*.35));
+  });
+  else cast.forEach((student,i) => {
     const enter = ease((t-2.22-i*.51)/.95);
     if (!enter) return;
     const [cx,base,depth] = seats[i];
@@ -97,6 +105,7 @@ function label(text,x,y,size,color='#fff8e4'){
 }
 function portrait(person,x,base,height,cell){
   const {image,meta}=person;
+  cell=person.cell??cell;
   const [left,top,width,visible]=meta.bounds[cell];
   const s=height*meta.scales[cell]/1000;
   ctx.drawImage(image,cell%3*512,Math.floor(cell/3)*1152,512,1152,
@@ -187,13 +196,13 @@ function montage(t){
   }
   ctx.save();
   ctx.shadowColor='#072322';ctx.shadowBlur=9;
-  const sub=index===7&&n===1?'三年的回憶':index===4?'2028.05.'+[10,10,10,11,11,12,12][n]:finale?'展示範例・未讀取存檔':index===5?'學期回顧':versionData.date;
+  const sub=index===7&&n===1?'三年的回憶':index===4?'2028.05.'+[10,10,10,11,11,12,12][n]:finale?(career?'正式三年總評':'展示範例・未讀取存檔'):index===5?'學期回顧':versionData.date;
   label(sub,w/2,h*.835,tall?34:28,'#ffdf9c');
   label(index===6&&reveal<.5?'查詢前的幾秒鐘':caption,w/2,h*.915,tall?54:56);
   ctx.restore();
-  const join=index===1&&t>=4&&t<=5.3;
+  const join=index===1&&!career?.clip&&t>=4&&t<=5.3;
   if(join)wipe(w,h,(t-4)/1.3,'校　慶');
-  const fade=join?1:Math.min(ease(u*9),n===count-1?1:ease((1-u)*9));
+  const fade=join?1:Math.min(ease(u*9),n===count-1||career?.clip&&t>=clipEnd-0.02?1:ease((1-u)*9));
   ctx.globalAlpha=1-fade;ctx.fillStyle=index===7?'#fff5da':'#0b2a2c';
   ctx.fillRect(0,0,w,h);ctx.globalAlpha=1;
 }

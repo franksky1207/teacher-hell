@@ -15,7 +15,7 @@ export class MusicPlayer {
   this.doc=doc;this.store=store;this.AudioClass=AudioClass;this.assetBase=assetBase;
   let saved=null;try{saved=store?.getItem(MUSIC_STORE_KEY)}catch{}
   this.settings=parseMusicSettings(saved);this.unlocked=false;this.mood='school';
-  this.active=null;this.incoming=null;this.token=0;this.frame=0;this.expanded=false;
+  this.active=null;this.incoming=null;this.token=0;this.frame=0;this.expanded=false;this.suspensions=0;
   this.mount();
  }
  save(){try{this.store?.setItem(MUSIC_STORE_KEY,JSON.stringify(this.settings));}catch{}}
@@ -59,12 +59,19 @@ export class MusicPlayer {
   audio.addEventListener('error',()=>{console.warn('背景音樂無法載入：'+track.title);},{once:true});
   return {key,audio,gain:0};
  }
+ /** Mute and pause the background channels while a cutscene owns audio.
+  * Unlike the settings button, a lease never alters or persists preferences. */
+ suspend(){
+  this.suspensions++;this.apply();
+  let released=false;
+  return ()=>{if(released)return;released=true;this.suspensions--;this.apply();};
+ }
  applyVolume(){for(const ch of [this.active,this.incoming])if(ch)ch.audio.volume=Math.min(1,Math.max(0,ch.gain*this.settings.volume));}
  // 600 ms crossfade. Same channel never restarts on a normal re-render.
  apply(){
   ++this.token;const token=this.token;
   if(this.frame)cancelAnimationFrame(this.frame);
-  if(!this.unlocked||!this.settings.enabled){
+  if(!this.unlocked||!this.settings.enabled||this.suspensions){
    if(this.active)this.active.audio.pause();
    if(this.incoming){this.stopChannel(this.incoming);this.incoming=null;}
    return;

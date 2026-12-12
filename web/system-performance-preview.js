@@ -10,6 +10,7 @@ import {renderPanelSettlement} from './panel-settlement-view.js';
 import {renderCareerGuide} from './career-guide.js';
 import {renderPhase20RatingCard} from './phase20-career-view.js';
 import {ENDING_RATING_PREVIEWS,ENDING_PREVIEW_COPY as ending} from './ending-preview-copy.js';
+import {endingSequenceForStudents} from './phase22-ending-pages.js';
 
 export const SYSTEM_GROUPS=[['opening','開場與學期'],['rescue','年度與救命卡'],['enrollment','學籍變動'],['review','學期結算與失敗'],['ending','畢業與結局']];
 const narrationSource='src/runtime/phase21d-narration-copy.js';
@@ -79,13 +80,10 @@ export function endingPreviewPages(id,count=40){
  if(id==='system/ending-semesters')return ending.semesters;
  if(id==='system/ending-ceremony')return ceremony;
  if(id==='system/ending-classroom')return classroom;
- const pages=ending.groups.slice(0,Math.ceil(count/2)).map((g,i)=>{
-  const slots=Math.min(2,count-i*2);
-  const cast=Array.from({length:slots},(_,j)=>student(i*2+j+1,slots===1?'center':j===0?'left':'right','happy'));
-  if(!byFile(g.background))throw Error('缺少謝幕背景');
-  return {...g,cast};
- });
- return [...(id==='system/ending-full'?ending.semesters:[]),...pages,...ceremony,...classroom];
+ const students=Array.from({length:count},(_,i)=>student(i+1,'center','happy'));
+ const pages=endingSequenceForStudents(students,{recap:id==='system/ending-full'});
+ if(pages.some(page=>page.background&&!byFile(page.background)))throw Error('缺少終局背景');
+ return pages;
 }
 function student(n,position,expression){
  const id='student-'+String(n).padStart(3,'0');

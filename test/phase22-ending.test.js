@@ -1,0 +1,55 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createIntegratedDirectOpening} from '../src/runtime/opening.js';
+import {createDirectAbilityDraft} from '../src/player/direct-ability-draft.js';
+import {endingStudents,readFormalEndingSequence} from '../web/phase22-ending-sequence.js';
+import {endingSequenceForStudents} from '../web/phase22-ending-pages.js';
+import {ENDING_PREVIEW_COPY as copy} from '../web/ending-preview-copy.js';
+
+const start=()=>{
+ const seed=224,difficulty='normal';
+ return createIntegratedDirectOpening({seed,difficulty,subject:'數學',careerKey:'22e-farewell',taipeiDate:'2026-12-12',abilityDraft:createDirectAbilityDraft(seed,difficulty)});
+};
+const until='2029-06-29';
+test('official opening uses real profiles and portraits, but never unlocks an ending',()=>{
+ const world=start(),r=world.numeric.evolution.world.registry;
+ const roster=endingStudents(r,r.homeClassId,until);
+ assert.deepEqual(roster.map(s=>s.id),r.cohorts[0].initialStudentIds);
+ for(const s of roster)assert.deepEqual(s,{id:s.id,name:r.profiles[s.id].displayName,artId:'student-'+String(r.profiles[s.id].appearance.portraitIndex).padStart(3,'0')});
+ assert.equal(new Set(roster.map(s=>s.artId)).size,40);
+ assert.equal(readFormalEndingSequence(world),null);
+});
+
+test('40 to 44 farewell cast: transferred-out, re-entry, arrival order, exact text and final single',()=>{
+ const r=start().numeric.evolution.world.registry;
+ const original=r.cohorts[0].initialStudentIds,home=r.homeClassId;
+ r.enrollments.find(e=>e.personId===original[5]).until='2027-01-25';
+ for(const n of [0,1,2,3,4]){
+  if(n){
+   const id=['c','b','a','d'][n-1],from=['2027-07-19','2027-07-19','2028-01-25','2028-01-25'][n-1];
+   // Isolated roster-only fixture, not a legal world or terminal credential.
+   r.profiles[id]={displayName:'轉入測試'+id,appearance:{portraitIndex:40+n}};
+   r.enrollments.push({classId:home,personId:id,from,until:null});
+   if(n===1)r.enrollments.push({classId:home,personId:id,from:'2029-01-28',until:null});
+  }
+  const students=endingStudents(r,home,until);
+  assert.deepEqual(students.map(x=>x.id),[...original,...[[],['c'],['b','c'],['b','c','a'],['b','c','a','d']][n]]);
+  const pages=endingSequenceForStudents(students),cast=pages.filter(p=>p.act==='farewell');
+  assert.equal(cast.length,Math.ceil((40+n)/2));
+  assert.equal(cast.at(-1).cast[0].position,n%2?'center':'left');
+  assert.deepEqual(cast.flatMap(p=>p.cast.map(c=>c.id)),students.map(s=>s.id));
+  assert.equal(pages.findIndex(p=>p.act==='ceremony'),6+cast.length);
+  assert.deepEqual(pages.slice(0,6).map(p=>p.paragraphs),copy.semesters.map(p=>p.paragraphs));
+  for(let i=0;i<cast.length;i++){
+   assert.equal(cast[i].background,copy.groups[i].background);
+   assert.deepEqual(cast[i].paragraphs,copy.groups[i].paragraphs);
+   assert.ok(cast[i].cast.every(c=>c.expression==='happy'&&c.wear==='uniform-summer'));
+  }
+  const page=cast[0];page.paragraphs[0]='test';
+  assert.equal(endingSequenceForStudents(students).find(p=>p.act==='farewell').paragraphs[0],copy.groups[0].paragraphs[0]);
+ }
+ r.enrollments.push({classId:home,personId:'irrelevant',from:'2029-07-01',until:null},{classId:'elsewhere',personId:'other',from:'2027-01-01',until:null});
+ assert.equal(endingStudents(r,home,until).length,44);
+ r.profiles.b.appearance.portraitIndex=r.profiles.c.appearance.portraitIndex;
+ assert.throws(()=>endingStudents(r,home,until),/repeated durable/);
+});

@@ -55,7 +55,7 @@ def bootstrap(pg):
  if identity or a.restore:
   visible_click(pg,'[data-action="load:1"]')
  else:
-  if not pg.locator('[data-action="new:1"]').count():raise RuntimeError('New test profile not empty')
+  pg.locator('[data-action="new:1"]').first.wait_for(state='visible',timeout=120000)
   # Durable intent is written before the one and only create click, so an
   # uncertain reply cannot accidentally cause another launch of a new career.
   identity={'intent':'one-ui-create','phase':'creation-requested'}

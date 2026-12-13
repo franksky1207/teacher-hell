@@ -12,14 +12,17 @@ import { canonicalData } from '../changes/settlement.js';
 import { ANNUAL_KEY } from '../runtime/annual.js';
 export const SAVE_VERSION=3;
 export const SAVE_KIND='teacher-hell-save';
-function checkedSave(input,detach,fromLiveCommit=false,onVerifiedSummer) {
+const checkedTransactionReads=new WeakSet(),openingClaims=new WeakMap();
+function checkedSave(input,detach,fromLiveCommit=false,onVerifiedSummer,knownOpening=null) {
   const value=typeof input==='string'?JSON.parse(input):input;
   ensure(value&&value.kind===SAVE_KIND&&value.version===SAVE_VERSION,'VERSION','Unsupported save format/version');
   const envelope=Object.keys(value).sort().join(',');
   ensure(['kind,opening,version,world','kind,opening,postGraduation,version,world'].includes(envelope),'SCHEMA','Unexpected save fields');
   const world=value.world,opening=value.opening;
   return validateWorldState(world,academicProof=>{
-  if(opening!==null)validateWorldState(opening);
+  // The witness covers only the snapshot's own validation. All dependencies
+  // between it and the proposal below are checked, even with a witness.
+  if(opening!==null&&opening!==knownOpening)validateWorldState(opening);
   for(const saved of [world,opening].filter(Boolean))ensure([LEGACY_RULES,DIRECT_RULES].includes(saved.versions.rules),'VERSION','Unsupported rules version');
   if(isDirectCareer(world))ensure(opening,'SNAPSHOT','Direct profile requires its opening checkpoint');
   if(opening){
@@ -68,13 +71,38 @@ export async function restoreOwnedText(loadText,{onVerifiedSummer,transactionSou
   let text=await loadText();
   ensure(typeof text==='string','FORMAT','Expected save JSON text');
   const parsed=transactionSource?parseStoredTransactionSource(text):JSON.parse(text);text=null;
-  return checkedSave(parsed,false,false,onVerifiedSummer);
+  const saved=checkedSave(parsed,false,false,onVerifiedSummer);
+  if(transactionSource&&saved.opening){
+    // The transaction parser freezes nested data. Seal the new wrapper too,
+    // so checked references cannot be replaced after validation.
+    Object.freeze(saved);
+    checkedTransactionReads.add(saved);
+  }
+  return saved;
 }
 /** Inspect a fully validated save without altering it or guessing missing values. */
 export function savedRuleGeneration(payload){
  return isDirectCareer(checkedSave(payload,false).world)?'direct':'legacy';
 }
 export const createSave=(world,opening=null)=>checkedSave({kind:SAVE_KIND,version:SAVE_VERSION,world,opening},true,true);
+/** Used only after the IDB adapter has claimed a strict, exact slot read. */
+export function claimCheckedOpening(source){
+  if(!checkedTransactionReads.delete(source)||source.opening.identity.attemptId!==source.world.identity.attemptId)return null;
+  const claim=Object.freeze({});
+  openingClaims.set(claim,source);
+  return claim;
+}
+/** An absent, spent, or nonmatching proof always takes the original validator. */
+export function createSaveForStoredTransaction(world,opening,claim){
+  const source=openingClaims.get(claim);
+  openingClaims.delete(claim);
+  const prior=source?.world,prev=prior?.identity,next=world?.identity;
+  const reusable=prior&&opening===source.opening&&
+    ['careerId','attemptId','playerId','schoolId'].every(k=>prev[k]===next?.[k])&&
+    opening.identity.attemptId===prev.attemptId&&
+    prior.versions.rules===world.versions.rules&&runtimeOf(prior).revision+1===runtimeOf(world).revision;
+  return checkedSave({kind:SAVE_KIND,version:SAVE_VERSION,world,opening},true,true,undefined,reusable?opening:null);
+}
 export function saveToken(record) {
   if(record===undefined)return null;
   ensure(Number.isSafeInteger(record.generation)&&record.generation>0,'VERSION','Invalid storage generation');

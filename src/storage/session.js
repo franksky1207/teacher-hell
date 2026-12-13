@@ -1,4 +1,4 @@
-import {prepareVerifiedCommit} from './verified-import.js';
+import {prepareVerifiedCommit,prepareVerifiedStoredCommit} from './verified-import.js';
 import {summerState,advanceSummer} from './summer.js';
 import {isDirectCareer,isIntegratedDirectCareer} from '../runtime/phase20-rules.js';
 import { semesterRetry,captureRetryCheckpoint,validateRetryCheckpoint } from '../runtime/retry-checkpoint.js';
@@ -39,7 +39,8 @@ export async function createStoredSession(storage,slot,{afterPersist,loadTgSourc
     return {committed:true,recoveryRequired:false,receipt:structuredClone(receipt),duplicate,token:structuredClone(saved.token)};
   }
   const publishWorld=(world,opening,token,receipt=null,authority)=>storage.writeVerified?
-    publish(prepareVerifiedCommit(world,opening),token,receipt,false,true,authority):publish(createSave(world,opening),token,receipt);
+    publish(authority?.openingClaim?prepareVerifiedStoredCommit(world,opening,authority.openingClaim):prepareVerifiedCommit(world,opening),
+      token,receipt,false,true,authority):publish(createSave(world,opening),token,receipt);
   return Object.freeze({
     restart:(world,{expectedToken,confirmed=false}={})=>serial(async()=>{
       ready();ensure(confirmed===true,'CONFIRM','Review and confirm replacement of the completed career');

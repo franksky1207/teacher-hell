@@ -1,0 +1,2485 @@
+{
+  "source": {
+    "bytes": 209665175,
+    "sha256": "60618d26a00eadc28626a1e978cacc27366a9a90aaed9578a74a011df05deb37"
+  },
+  "sourceUnchanged": true,
+  "commit": "6aa201604b6293066e0a8c00ce93dde6f6e44b33",
+  "manifestSha256": "0acdcbdf8c161871ddb5b5c7f21a77a2890001de8c5910d8520237e549f0d2cf",
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "schoolAction": {
+    "t": 68906.70000000298,
+    "k": "request",
+    "view": null,
+    "slot": 1,
+    "ops": [
+      "school-action"
+    ],
+    "provided": {
+      "revision": 16944,
+      "generation": 1
+    },
+    "sequence": 1,
+    "elapsed": 63234.60000000149,
+    "ok": true,
+    "reading": null,
+    "stages": [
+      {
+        "stage": "all-pages",
+        "ms": 54,
+        "pages": 41
+      },
+      {
+        "stage": "idb-transaction",
+        "ms": 54.69999999552965,
+        "mode": "readonly",
+        "stores": [
+          "state",
+          "pages"
+        ]
+      },
+      {
+        "stage": "gzip-inflate-decode",
+        "ms": 1746.1000000014901,
+        "bytes": 209665175
+      },
+      {
+        "stage": "v3-json-parse",
+        "ms": 1279.3000000044703
+      },
+      {
+        "stage": "immutable-input-seal",
+        "ms": 385.5
+      },
+      {
+        "stage": "v3-json-parse-or-seal",
+        "ms": 1665.1000000014901,
+        "chars": 206033471
+      },
+      {
+        "stage": "validateAcademicHistory",
+        "ms": 5252.79999999702,
+        "object": 1,
+        "revision": 16944,
+        "history": 53440
+      },
+      {
+        "stage": "validateAcademicHistory",
+        "ms": 2964.60000000149,
+        "object": 2,
+        "revision": 16396,
+        "history": 51938
+      },
+      {
+        "stage": "validateWorldState",
+        "ms": 10679.69999999553,
+        "object": 2,
+        "revision": 16396,
+        "history": 51938
+      },
+      {
+        "stage": "validateWorldState",
+        "ms": 25304.39999999851,
+        "object": 1,
+        "revision": 16944,
+        "history": 53440
+      },
+      {
+        "stage": "checkedSave",
+        "ms": 25304.80000000447,
+        "world": {
+          "object": 1,
+          "revision": 16944,
+          "history": 53440
+        },
+        "opening": {
+          "object": 2,
+          "revision": 16396,
+          "history": 51938
+        },
+        "live": false
+      },
+      {
+        "stage": "restoreOwnedText",
+        "ms": 28741.20000000298
+      },
+      {
+        "stage": "idb-transaction",
+        "ms": 1.2000000029802322,
+        "mode": "readonly",
+        "stores": [
+          "state",
+          "pages"
+        ]
+      },
+      {
+        "stage": "structuredClone(world)",
+        "ms": 1327.6999999955297,
+        "input": {
+          "object": 1,
+          "revision": 16944,
+          "history": 53440
+        },
+        "output": {
+          "object": 3,
+          "revision": 16944,
+          "history": 53440
+        }
+      },
+      {
+        "stage": "academicProjection",
+        "ms": 3211.3000000044703,
+        "object": 3,
+        "revision": 16944,
+        "history": 53445,
+        "start": 0,
+        "replayed": 328,
+        "academicTotal": 328,
+        "lastOrder": 53445,
+        "lastIdFingerprint": "e0daab22",
+        "lastType": "campus",
+        "lastAcademicAction": "support",
+        "academicsRngTag": "ca3c4b4b",
+        "registryRngIndependentTag": "4b1a2cc5",
+        "changes": [
+          [
+            53441,
+            "stage",
+            null
+          ],
+          [
+            53442,
+            "fact",
+            null
+          ],
+          [
+            53443,
+            "effect",
+            null
+          ],
+          [
+            53444,
+            "result",
+            null
+          ],
+          [
+            53445,
+            "campus",
+            null
+          ]
+        ],
+        "caller": [
+          "replayAcademicProjection",
+          "academicProjection",
+          "academicTermStatus",
+          "execute",
+          "execute",
+          "perform",
+          "projectionScope"
+        ],
+        "replayMs": 3201.4000000059605
+      },
+      {
+        "stage": "academicProjection",
+        "ms": 1.6999999955296516,
+        "object": 3,
+        "revision": 16944,
+        "history": 53445,
+        "start": 53445,
+        "replayed": 0,
+        "academicTotal": 328,
+        "lastOrder": 53445,
+        "lastIdFingerprint": "e0daab22",
+        "lastType": "campus",
+        "lastAcademicAction": "support",
+        "academicsRngTag": "ca3c4b4b",
+        "registryRngIndependentTag": "4b1a2cc5",
+        "changes": [
+          [
+            53441,
+            "stage",
+            null
+          ],
+          [
+            53442,
+            "fact",
+            null
+          ],
+          [
+            53443,
+            "effect",
+            null
+          ],
+          [
+            53444,
+            "result",
+            null
+          ],
+          [
+            53445,
+            "campus",
+            null
+          ]
+        ],
+        "caller": [
+          "replayAcademicProjection",
+          "academicProjection",
+          "academicTermStatus",
+          "execute",
+          "execute",
+          "perform",
+          "projectionScope"
+        ],
+        "replayMs": 0
+      },
+      {
+        "stage": "academicProjection",
+        "ms": 1.2999999970197678,
+        "object": 3,
+        "revision": 16944,
+        "history": 53445,
+        "start": 53445,
+        "replayed": 0,
+        "academicTotal": 328,
+        "lastOrder": 53445,
+        "lastIdFingerprint": "e0daab22",
+        "lastType": "campus",
+        "lastAcademicAction": "support",
+        "academicsRngTag": "ca3c4b4b",
+        "registryRngIndependentTag": "4b1a2cc5",
+        "changes": [
+          [
+            53441,
+            "stage",
+            null
+          ],
+          [
+            53442,
+            "fact",
+            null
+          ],
+          [
+            53443,
+            "effect",
+            null
+          ],
+          [
+            53444,
+            "result",
+            null
+          ],
+          [
+            53445,
+            "campus",
+            null
+          ]
+        ],
+        "caller": [
+          "replayAcademicProjection",
+          "academicProjection",
+          "academicState",
+          "execute",
+          "execute",
+          "perform",
+          "projectionScope"
+        ],
+        "replayMs": 0
+      },
+      {
+        "stage": "academicProjection",
+        "ms": 2.399999998509884,
+        "object": 3,
+        "revision": 16944,
+        "history": 53445,
+        "start": 53445,
+        "replayed": 0,
+        "academicTotal": 328,
+        "lastOrder": 53445,
+        "lastIdFingerprint": "e0daab22",
+        "lastType": "campus",
+        "lastAcademicAction": "support",
+        "academicsRngTag": "ca3c4b4b",
+        "registryRngIndependentTag": "4b1a2cc5",
+        "changes": [
+          [
+            53441,
+            "stage",
+            null
+          ],
+          [
+            53442,
+            "fact",
+            null
+          ],
+          [
+            53443,
+            "effect",
+            null
+          ],
+          [
+            53444,
+            "result",
+            null
+          ],
+          [
+            53445,
+            "campus",
+            null
+          ]
+        ],
+        "caller": [
+          "replayAcademicProjection",
+          "academicProjection",
+          "academicState",
+          "academicSupportActiveIds",
+          "execute",
+          "execute",
+          "perform"
+        ],
+        "replayMs": 0
+      },
+      {
+        "stage": "academicProjection",
+        "ms": 1.7000000029802322,
+        "object": 3,
+        "revision": 16944,
+        "history": 53445,
+        "start": 53445,
+        "replayed": 0,
+        "academicTotal": 328,
+        "lastOrder": 53445,
+        "lastIdFingerprint": "e0daab22",
+        "lastType": "campus",
+        "lastAcademicAction": "support",
+        "academicsRngTag": "ca3c4b4b",
+        "registryRngIndependentTag": "4b1a2cc5",
+        "changes": [
+          [
+            53441,
+            "stage",
+            null
+          ],
+          [
+            53442,
+            "fact",
+            null
+          ],
+          [
+            53443,
+            "effect",
+            null
+          ],
+          [
+            53444,
+            "result",
+            null
+          ],
+          [
+            53445,
+            "campus",
+            null
+          ]
+        ],
+        "caller": [
+          "replayAcademicProjection",
+          "academicProjection",
+          "academicState",
+          "academicInput",
+          "compileAcademic",
+          "execute",
+          "execute"
+        ],
+        "replayMs": 0
+      },
+      {
+        "stage": "academicProjection",
+        "ms": 1.8999999985098839,
+        "object": 3,
+        "revision": 16944,
+        "history": 53445,
+        "start": 53445,
+        "replayed": 0,
+        "academicTotal": 328,
+        "lastOrder": 53445,
+        "lastIdFingerprint": "e0daab22",
+        "lastType": "campus",
+        "lastAcademicAction": "support",
+        "academicsRngTag": "ca3c4b4b",
+        "registryRngIndependentTag": "4b1a2cc5",
+        "changes": [
+          [
+            53441,
+            "stage",
+            null
+          ],
+          [
+            53442,
+            "fact",
+            null
+          ],
+          [
+            53443,
+            "effect",
+            null
+          ],
+          [
+            53444,
+            "result",
+            null
+          ],
+          [
+            53445,
+            "campus",
+            null
+          ]
+        ],
+        "caller": [
+          "replayAcademicProjection",
+          "academicProjection",
+          "academicState",
+          "compileAcademic",
+          "execute",
+          "execute",
+          "execute"
+        ],
+        "replayMs": 0
+      },
+      {
+        "stage": "academicProjection",
+        "ms": 21.899999998509884,
+        "object": 3,
+        "revision": 16944,
+        "history": 53447,
+        "start": 53445,
+        "replayed": 1,
+        "academicTotal": 329,
+        "lastOrder": 53447,
+        "lastIdFingerprint": "f6142a9c",
+        "lastType": "slot-complete",
+        "lastAcademicAction": "support",
+        "academicsRngTag": "8cf4d3c3",
+        "registryRngIndependentTag": "4b1a2cc5",
+        "changes": [
+          [
+            53441,
+            "stage",
+            null
+          ],
+          [
+            53442,
+            "fact",
+            null
+          ],
+          [
+            53443,
+            "effect",
+            null
+          ],
+          [
+            53444,
+            "result",
+            null
+          ],
+          [
+            53445,
+            "campus",
+            null
+          ],
+          [
+            53446,
+            "academic",
+            "support"
+          ],
+          [
+            53447,
+            "slot-complete",
+            null
+          ]
+        ],
+        "caller": [
+          "replayAcademicProjection",
+          "academicProjection",
+          "academicTermStatus",
+          "execute",
+          "execute",
+          "perform",
+          "projectionScope"
+        ],
+        "replayMs": 20.5
+      },
+      {
+        "stage": "academicProjection",
+        "ms": 1.1999999955296516,
+        "object": 3,
+        "revision": 16944,
+        "history": 53447,
+        "start": 53447,
+        "replayed": 0,
+        "academicTotal": 329,
+        "lastOrder": 53447,
+        "lastIdFingerprint": "f6142a9c",
+        "lastType": "slot-complete",
+        "lastAcademicAction": "support",
+        "academicsRngTag": "8cf4d3c3",
+        "registryRngIndependentTag": "4b1a2cc5",
+        "changes": [
+          [
+            53441,
+            "stage",
+            null
+          ],
+          [
+            53442,
+            "fact",
+            null
+          ],
+          [
+            53443,
+            "effect",
+            null
+          ],
+          [
+            53444,
+            "result",
+            null
+          ],
+          [
+            53445,
+            "campus",
+            null
+          ],
+          [
+            53446,
+            "academic",
+            "support"
+          ],
+          [
+            53447,
+            "slot-complete",
+            null
+          ]
+        ],
+        "caller": [
+          "replayAcademicProjection",
+          "academicProjection",
+          "academicState",
+          "execute",
+          "execute",
+          "perform",
+          "projectionScope"
+        ],
+        "replayMs": 0
+      },
+      {
+        "stage": "academicProjection",
+        "ms": 1.5999999940395355,
+        "object": 3,
+        "revision": 16944,
+        "history": 53447,
+        "start": 53447,
+        "replayed": 0,
+        "academicTotal": 329,
+        "lastOrder": 53447,
+        "lastIdFingerprint": "f6142a9c",
+        "lastType": "slot-complete",
+        "lastAcademicAction": "support",
+        "academicsRngTag": "8cf4d3c3",
+        "registryRngIndependentTag": "4b1a2cc5",
+        "changes": [
+          [
+            53441,
+            "stage",
+            null
+          ],
+          [
+            53442,
+            "fact",
+            null
+          ],
+          [
+            53443,
+            "effect",
+            null
+          ],
+          [
+            53444,
+            "result",
+            null
+          ],
+          [
+            53445,
+            "campus",
+            null
+          ],
+          [
+            53446,
+            "academic",
+            "support"
+          ],
+          [
+            53447,
+            "slot-complete",
+            null
+          ]
+        ],
+        "caller": [
+          "replayAcademicProjection",
+          "academicProjection",
+          "academicTermStatus",
+          "execute",
+          "execute",
+          "perform",
+          "projectionScope"
+        ],
+        "replayMs": 0
+      },
+      {
+        "stage": "prepareDraft",
+        "ms": 4620.10000000149,
+        "object": 3,
+        "revision": 16945,
+        "history": 53448
+      },
+      {
+        "stage": "prepareWorldDraftForStoredCommit",
+        "ms": 5948,
+        "object": 1,
+        "revision": 16944,
+        "history": 53440
+      },
+      {
+        "stage": "validateAcademicHistory",
+        "ms": 3653.2000000029802,
+        "object": 3,
+        "revision": 16945,
+        "history": 53448
+      },
+      {
+        "stage": "validateAcademicHistory",
+        "ms": 2939.89999999851,
+        "object": 2,
+        "revision": 16396,
+        "history": 51938
+      },
+      {
+        "stage": "validateWorldState",
+        "ms": 10722.10000000149,
+        "object": 2,
+        "revision": 16396,
+        "history": 51938
+      },
+      {
+        "stage": "structuredClone(world)",
+        "ms": 1189.8999999985099,
+        "input": {
+          "object": 3,
+          "revision": 16945,
+          "history": 53448
+        },
+        "output": {
+          "object": 4,
+          "revision": 16945,
+          "history": 53448
+        }
+      },
+      {
+        "stage": "structuredClone(world)",
+        "ms": 856.6000000014901,
+        "input": {
+          "object": 2,
+          "revision": 16396,
+          "history": 51938
+        },
+        "output": {
+          "object": 5,
+          "revision": 16396,
+          "history": 51938
+        }
+      },
+      {
+        "stage": "validateWorldState",
+        "ms": 21568.39999999851,
+        "object": 3,
+        "revision": 16945,
+        "history": 53448
+      },
+      {
+        "stage": "checkedSave",
+        "ms": 21568.39999999851,
+        "world": {
+          "object": 3,
+          "revision": 16945,
+          "history": 53448
+        },
+        "opening": {
+          "object": 2,
+          "revision": 16396,
+          "history": 51938
+        },
+        "live": true
+      },
+      {
+        "stage": "prepareVerifiedCommit",
+        "ms": 21568.80000000447,
+        "world": {
+          "object": 3,
+          "revision": 16945,
+          "history": 53448
+        },
+        "opening": {
+          "object": 2,
+          "revision": 16396,
+          "history": 51938
+        }
+      },
+      {
+        "stage": "streamed-serialization",
+        "ms": 1093.3999999314547,
+        "rawBytes": 209681080
+      },
+      {
+        "stage": "pack-gzip-wall-includes-stringify",
+        "ms": 3402
+      },
+      {
+        "stage": "idb-transaction",
+        "ms": 55,
+        "mode": "readwrite",
+        "stores": [
+          "state",
+          "pages"
+        ]
+      },
+      {
+        "stage": "writeOwned",
+        "ms": 3462.2999999970198
+      },
+      {
+        "stage": "structuredClone(world)",
+        "ms": 732.0999999940395,
+        "input": {
+          "object": 4,
+          "revision": 16945,
+          "history": 53448
+        },
+        "output": {
+          "object": 6,
+          "revision": 16945,
+          "history": 53448
+        }
+      }
+    ],
+    "token": {
+      "revision": 16945,
+      "generation": 2
+    },
+    "recordWorld": true,
+    "history": 53448
+  },
+  "worldValidations": [
+    {
+      "stage": "validateWorldState",
+      "ms": 10679.69999999553,
+      "object": 2,
+      "revision": 16396,
+      "history": 51938
+    },
+    {
+      "stage": "validateWorldState",
+      "ms": 25304.39999999851,
+      "object": 1,
+      "revision": 16944,
+      "history": 53440
+    },
+    {
+      "stage": "validateWorldState",
+      "ms": 10722.10000000149,
+      "object": 2,
+      "revision": 16396,
+      "history": 51938
+    },
+    {
+      "stage": "validateWorldState",
+      "ms": 21568.39999999851,
+      "object": 3,
+      "revision": 16945,
+      "history": 53448
+    }
+  ],
+  "verifyTransactions": [
+    {
+      "t": 135512.30000000447,
+      "k": "request",
+      "view": null,
+      "slot": 1,
+      "ops": [
+        "tg-career-draw"
+      ],
+      "provided": {
+        "revision": 16945,
+        "generation": 2
+      },
+      "sequence": 1,
+      "elapsed": 54149.5,
+      "ok": true,
+      "reading": null,
+      "stages": [
+        {
+          "stage": "all-pages",
+          "ms": 264.20000000298023,
+          "pages": 41
+        },
+        {
+          "stage": "idb-transaction",
+          "ms": 265.3999999985099,
+          "mode": "readonly",
+          "stores": [
+            "state",
+            "pages"
+          ]
+        },
+        {
+          "stage": "gzip-inflate-decode",
+          "ms": 1086.1000000014901,
+          "bytes": 209681080
+        },
+        {
+          "stage": "v3-json-parse",
+          "ms": 768.2000000029802
+        },
+        {
+          "stage": "immutable-input-seal",
+          "ms": 313.29999999701977
+        },
+        {
+          "stage": "v3-json-parse-or-seal",
+          "ms": 1084,
+          "chars": 206049304
+        },
+        {
+          "stage": "validateAcademicHistory",
+          "ms": 4835.20000000298,
+          "object": 1,
+          "revision": 16945,
+          "history": 53448
+        },
+        {
+          "stage": "validateAcademicHistory",
+          "ms": 3031.7999999970198,
+          "object": 2,
+          "revision": 16396,
+          "history": 51938
+        },
+        {
+          "stage": "validateWorldState",
+          "ms": 9103.79999999702,
+          "object": 2,
+          "revision": 16396,
+          "history": 51938
+        },
+        {
+          "stage": "validateWorldState",
+          "ms": 20596.30000000447,
+          "object": 1,
+          "revision": 16945,
+          "history": 53448
+        },
+        {
+          "stage": "checkedSave",
+          "ms": 20597.60000000149,
+          "world": {
+            "object": 1,
+            "revision": 16945,
+            "history": 53448
+          },
+          "opening": {
+            "object": 2,
+            "revision": 16396,
+            "history": 51938
+          },
+          "live": false
+        },
+        {
+          "stage": "restoreOwnedText",
+          "ms": 22807.20000000298
+        },
+        {
+          "stage": "idb-transaction",
+          "ms": 1.6000000014901161,
+          "mode": "readonly",
+          "stores": [
+            "state",
+            "pages"
+          ]
+        },
+        {
+          "stage": "structuredClone(world)",
+          "ms": 1282.5,
+          "input": {
+            "object": 1,
+            "revision": 16945,
+            "history": 53448
+          },
+          "output": {
+            "object": 3,
+            "revision": 16945,
+            "history": 53448
+          }
+        },
+        {
+          "stage": "academicProjection",
+          "ms": 3257.2000000029802,
+          "object": 3,
+          "revision": 16945,
+          "history": 53448,
+          "start": 0,
+          "replayed": 329,
+          "academicTotal": 329,
+          "lastOrder": 53448,
+          "lastIdFingerprint": "bfc47d35",
+          "lastType": "time",
+          "lastAcademicAction": "support",
+          "academicsRngTag": "8cf4d3c3",
+          "registryRngIndependentTag": "4b1a2cc5",
+          "changes": [
+            [
+              53441,
+              "stage",
+              null
+            ],
+            [
+              53442,
+              "fact",
+              null
+            ],
+            [
+              53443,
+              "effect",
+              null
+            ],
+            [
+              53444,
+              "result",
+              null
+            ],
+            [
+              53445,
+              "campus",
+              null
+            ],
+            [
+              53446,
+              "academic",
+              "support"
+            ],
+            [
+              53447,
+              "slot-complete",
+              null
+            ],
+            [
+              53448,
+              "time",
+              null
+            ]
+          ],
+          "caller": [
+            "replayAcademicProjection",
+            "academicProjection",
+            "academicState",
+            "academic",
+            "(anonymous)",
+            "Array.map",
+            "buildContext"
+          ],
+          "replayMs": 3243
+        },
+        {
+          "stage": "prepareDraft",
+          "ms": 4811.39999999851,
+          "object": 3,
+          "revision": 16946,
+          "history": 53449
+        },
+        {
+          "stage": "prepareWorldDraftForStoredCommit",
+          "ms": 6094,
+          "object": 1,
+          "revision": 16945,
+          "history": 53448
+        },
+        {
+          "stage": "validateAcademicHistory",
+          "ms": 3568.39999999851,
+          "object": 3,
+          "revision": 16946,
+          "history": 53449
+        },
+        {
+          "stage": "validateAcademicHistory",
+          "ms": 2883.10000000149,
+          "object": 2,
+          "revision": 16396,
+          "history": 51938
+        },
+        {
+          "stage": "validateWorldState",
+          "ms": 8869.10000000149,
+          "object": 2,
+          "revision": 16396,
+          "history": 51938
+        },
+        {
+          "stage": "structuredClone(world)",
+          "ms": 1472.4000000059605,
+          "input": {
+            "object": 3,
+            "revision": 16946,
+            "history": 53449
+          },
+          "output": {
+            "object": 4,
+            "revision": 16946,
+            "history": 53449
+          }
+        },
+        {
+          "stage": "structuredClone(world)",
+          "ms": 817.3999999985099,
+          "input": {
+            "object": 2,
+            "revision": 16396,
+            "history": 51938
+          },
+          "output": {
+            "object": 5,
+            "revision": 16396,
+            "history": 51938
+          }
+        },
+        {
+          "stage": "validateWorldState",
+          "ms": 19032.80000000447,
+          "object": 3,
+          "revision": 16946,
+          "history": 53449
+        },
+        {
+          "stage": "checkedSave",
+          "ms": 19032.90000000596,
+          "world": {
+            "object": 3,
+            "revision": 16946,
+            "history": 53449
+          },
+          "opening": {
+            "object": 2,
+            "revision": 16396,
+            "history": 51938
+          },
+          "live": true
+        },
+        {
+          "stage": "prepareVerifiedCommit",
+          "ms": 19033.20000000298,
+          "world": {
+            "object": 3,
+            "revision": 16946,
+            "history": 53449
+          },
+          "opening": {
+            "object": 2,
+            "revision": 16396,
+            "history": 51938
+          }
+        },
+        {
+          "stage": "streamed-serialization",
+          "ms": 1219.800000011921,
+          "rawBytes": 209684662
+        },
+        {
+          "stage": "pack-gzip-wall-includes-stringify",
+          "ms": 3675.2000000029802
+        },
+        {
+          "stage": "idb-transaction",
+          "ms": 191.10000000149012,
+          "mode": "readwrite",
+          "stores": [
+            "state",
+            "pages"
+          ]
+        },
+        {
+          "stage": "writeOwned",
+          "ms": 3877.10000000149
+        },
+        {
+          "stage": "structuredClone(world)",
+          "ms": 670.5,
+          "input": {
+            "object": 4,
+            "revision": 16946,
+            "history": 53449
+          },
+          "output": {
+            "object": 6,
+            "revision": 16946,
+            "history": 53449
+          }
+        }
+      ],
+      "token": {
+        "revision": 16946,
+        "generation": 3
+      },
+      "recordWorld": true,
+      "history": 53449
+    },
+    {
+      "t": 212364.6000000015,
+      "k": "request",
+      "view": null,
+      "slot": 1,
+      "ops": [
+        "tg-career-start"
+      ],
+      "provided": {
+        "revision": 16946,
+        "generation": 3
+      },
+      "sequence": 1,
+      "elapsed": 59812.20000000298,
+      "ok": true,
+      "reading": null,
+      "stages": [
+        {
+          "stage": "all-pages",
+          "ms": 45.20000000298023,
+          "pages": 41
+        },
+        {
+          "stage": "idb-transaction",
+          "ms": 45.70000000298023,
+          "mode": "readonly",
+          "stores": [
+            "state",
+            "pages"
+          ]
+        },
+        {
+          "stage": "gzip-inflate-decode",
+          "ms": 2907.10000000149,
+          "bytes": 209684662
+        },
+        {
+          "stage": "v3-json-parse",
+          "ms": 1243.3000000044703
+        },
+        {
+          "stage": "immutable-input-seal",
+          "ms": 228.79999999701977
+        },
+        {
+          "stage": "v3-json-parse-or-seal",
+          "ms": 1472.2999999970198,
+          "chars": 206052886
+        },
+        {
+          "stage": "validateAcademicHistory",
+          "ms": 4334.30000000447,
+          "object": 1,
+          "revision": 16946,
+          "history": 53449
+        },
+        {
+          "stage": "validateAcademicHistory",
+          "ms": 3074.5,
+          "object": 2,
+          "revision": 16396,
+          "history": 51938
+        },
+        {
+          "stage": "validateWorldState",
+          "ms": 8893.90000000596,
+          "object": 2,
+          "revision": 16396,
+          "history": 51938
+        },
+        {
+          "stage": "validateWorldState",
+          "ms": 20186.79999999702,
+          "object": 1,
+          "revision": 16946,
+          "history": 53449
+        },
+        {
+          "stage": "checkedSave",
+          "ms": 20187.10000000149,
+          "world": {
+            "object": 1,
+            "revision": 16946,
+            "history": 53449
+          },
+          "opening": {
+            "object": 2,
+            "revision": 16396,
+            "history": 51938
+          },
+          "live": false
+        },
+        {
+          "stage": "restoreOwnedText",
+          "ms": 24591.30000000447
+        },
+        {
+          "stage": "idb-transaction",
+          "ms": 1,
+          "mode": "readonly",
+          "stores": [
+            "state",
+            "pages"
+          ]
+        },
+        {
+          "stage": "academicProjection",
+          "ms": 3449.2000000029802,
+          "object": 1,
+          "revision": 16946,
+          "history": 53449,
+          "start": 0,
+          "replayed": 329,
+          "academicTotal": 329,
+          "lastOrder": 53449,
+          "lastIdFingerprint": "1384f3af",
+          "lastType": "tg-career-draw",
+          "lastAcademicAction": "support",
+          "academicsRngTag": "8cf4d3c3",
+          "registryRngIndependentTag": "4b1a2cc5",
+          "changes": [
+            [
+              53441,
+              "stage",
+              null
+            ],
+            [
+              53442,
+              "fact",
+              null
+            ],
+            [
+              53443,
+              "effect",
+              null
+            ],
+            [
+              53444,
+              "result",
+              null
+            ],
+            [
+              53445,
+              "campus",
+              null
+            ],
+            [
+              53446,
+              "academic",
+              "support"
+            ],
+            [
+              53447,
+              "slot-complete",
+              null
+            ],
+            [
+              53448,
+              "time",
+              null
+            ],
+            [
+              53449,
+              "tg-career-draw",
+              null
+            ]
+          ],
+          "caller": [
+            "replayAcademicProjection",
+            "academicProjection",
+            "academicState",
+            "academic",
+            "(anonymous)",
+            "Array.map",
+            "buildContext"
+          ],
+          "replayMs": 3436.9000000059605
+        },
+        {
+          "stage": "structuredClone(world)",
+          "ms": 1014.1999999955297,
+          "input": {
+            "object": 1,
+            "revision": 16946,
+            "history": 53449
+          },
+          "output": {
+            "object": 3,
+            "revision": 16946,
+            "history": 53449
+          }
+        },
+        {
+          "stage": "academicProjection",
+          "ms": 3117.8000000044703,
+          "object": 3,
+          "revision": 16946,
+          "history": 53449,
+          "start": 0,
+          "replayed": 329,
+          "academicTotal": 329,
+          "lastOrder": 53449,
+          "lastIdFingerprint": "1384f3af",
+          "lastType": "tg-career-draw",
+          "lastAcademicAction": "support",
+          "academicsRngTag": "8cf4d3c3",
+          "registryRngIndependentTag": "4b1a2cc5",
+          "changes": [
+            [
+              53441,
+              "stage",
+              null
+            ],
+            [
+              53442,
+              "fact",
+              null
+            ],
+            [
+              53443,
+              "effect",
+              null
+            ],
+            [
+              53444,
+              "result",
+              null
+            ],
+            [
+              53445,
+              "campus",
+              null
+            ],
+            [
+              53446,
+              "academic",
+              "support"
+            ],
+            [
+              53447,
+              "slot-complete",
+              null
+            ],
+            [
+              53448,
+              "time",
+              null
+            ],
+            [
+              53449,
+              "tg-career-draw",
+              null
+            ]
+          ],
+          "caller": [
+            "replayAcademicProjection",
+            "academicProjection",
+            "academicState",
+            "academic",
+            "(anonymous)",
+            "Array.map",
+            "buildContext"
+          ],
+          "replayMs": 3109.8000000044703
+        },
+        {
+          "stage": "prepareDraft",
+          "ms": 3724.60000000149,
+          "object": 3,
+          "revision": 16947,
+          "history": 53451
+        },
+        {
+          "stage": "prepareWorldDraftForStoredCommit",
+          "ms": 4739.20000000298,
+          "object": 1,
+          "revision": 16946,
+          "history": 53449
+        },
+        {
+          "stage": "validateAcademicHistory",
+          "ms": 3729.89999999851,
+          "object": 3,
+          "revision": 16947,
+          "history": 53451
+        },
+        {
+          "stage": "validateAcademicHistory",
+          "ms": 2772.1999999955297,
+          "object": 2,
+          "revision": 16396,
+          "history": 51938
+        },
+        {
+          "stage": "validateWorldState",
+          "ms": 8481.60000000149,
+          "object": 2,
+          "revision": 16396,
+          "history": 51938
+        },
+        {
+          "stage": "structuredClone(world)",
+          "ms": 1364.7999999970198,
+          "input": {
+            "object": 3,
+            "revision": 16947,
+            "history": 53451
+          },
+          "output": {
+            "object": 4,
+            "revision": 16947,
+            "history": 53451
+          }
+        },
+        {
+          "stage": "structuredClone(world)",
+          "ms": 1234.5,
+          "input": {
+            "object": 2,
+            "revision": 16396,
+            "history": 51938
+          },
+          "output": {
+            "object": 5,
+            "revision": 16396,
+            "history": 51938
+          }
+        },
+        {
+          "stage": "validateWorldState",
+          "ms": 19307.79999999702,
+          "object": 3,
+          "revision": 16947,
+          "history": 53451
+        },
+        {
+          "stage": "checkedSave",
+          "ms": 19307.89999999851,
+          "world": {
+            "object": 3,
+            "revision": 16947,
+            "history": 53451
+          },
+          "opening": {
+            "object": 2,
+            "revision": 16396,
+            "history": 51938
+          },
+          "live": true
+        },
+        {
+          "stage": "prepareVerifiedCommit",
+          "ms": 19308.10000000149,
+          "world": {
+            "object": 3,
+            "revision": 16947,
+            "history": 53451
+          },
+          "opening": {
+            "object": 2,
+            "revision": 16396,
+            "history": 51938
+          }
+        },
+        {
+          "stage": "streamed-serialization",
+          "ms": 1378.5000000745058,
+          "rawBytes": 209688818
+        },
+        {
+          "stage": "pack-gzip-wall-includes-stringify",
+          "ms": 3874.2999999970198
+        },
+        {
+          "stage": "idb-transaction",
+          "ms": 78,
+          "mode": "readwrite",
+          "stores": [
+            "state",
+            "pages"
+          ]
+        },
+        {
+          "stage": "writeOwned",
+          "ms": 3956.60000000149
+        },
+        {
+          "stage": "structuredClone(world)",
+          "ms": 1234.5,
+          "input": {
+            "object": 4,
+            "revision": 16947,
+            "history": 53451
+          },
+          "output": {
+            "object": 6,
+            "revision": 16947,
+            "history": 53451
+          }
+        }
+      ],
+      "token": {
+        "revision": 16947,
+        "generation": 4
+      },
+      "recordWorld": true,
+      "history": 53451
+    }
+  ],
+  "rootWorldClones": [
+    {
+      "stage": "structuredClone(world)",
+      "ms": 1327.6999999955297,
+      "input": {
+        "object": 1,
+        "revision": 16944,
+        "history": 53440
+      },
+      "output": {
+        "object": 3,
+        "revision": 16944,
+        "history": 53440
+      }
+    },
+    {
+      "stage": "structuredClone(world)",
+      "ms": 1189.8999999985099,
+      "input": {
+        "object": 3,
+        "revision": 16945,
+        "history": 53448
+      },
+      "output": {
+        "object": 4,
+        "revision": 16945,
+        "history": 53448
+      }
+    },
+    {
+      "stage": "structuredClone(world)",
+      "ms": 856.6000000014901,
+      "input": {
+        "object": 2,
+        "revision": 16396,
+        "history": 51938
+      },
+      "output": {
+        "object": 5,
+        "revision": 16396,
+        "history": 51938
+      }
+    },
+    {
+      "stage": "structuredClone(world)",
+      "ms": 732.0999999940395,
+      "input": {
+        "object": 4,
+        "revision": 16945,
+        "history": 53448
+      },
+      "output": {
+        "object": 6,
+        "revision": 16945,
+        "history": 53448
+      }
+    }
+  ],
+  "academicProjections": [
+    {
+      "stage": "academicProjection",
+      "ms": 3211.3000000044703,
+      "object": 3,
+      "revision": 16944,
+      "history": 53445,
+      "start": 0,
+      "replayed": 328,
+      "academicTotal": 328,
+      "lastOrder": 53445,
+      "lastIdFingerprint": "e0daab22",
+      "lastType": "campus",
+      "lastAcademicAction": "support",
+      "academicsRngTag": "ca3c4b4b",
+      "registryRngIndependentTag": "4b1a2cc5",
+      "changes": [
+        [
+          53441,
+          "stage",
+          null
+        ],
+        [
+          53442,
+          "fact",
+          null
+        ],
+        [
+          53443,
+          "effect",
+          null
+        ],
+        [
+          53444,
+          "result",
+          null
+        ],
+        [
+          53445,
+          "campus",
+          null
+        ]
+      ],
+      "caller": [
+        "replayAcademicProjection",
+        "academicProjection",
+        "academicTermStatus",
+        "execute",
+        "execute",
+        "perform",
+        "projectionScope"
+      ],
+      "replayMs": 3201.4000000059605
+    },
+    {
+      "stage": "academicProjection",
+      "ms": 1.6999999955296516,
+      "object": 3,
+      "revision": 16944,
+      "history": 53445,
+      "start": 53445,
+      "replayed": 0,
+      "academicTotal": 328,
+      "lastOrder": 53445,
+      "lastIdFingerprint": "e0daab22",
+      "lastType": "campus",
+      "lastAcademicAction": "support",
+      "academicsRngTag": "ca3c4b4b",
+      "registryRngIndependentTag": "4b1a2cc5",
+      "changes": [
+        [
+          53441,
+          "stage",
+          null
+        ],
+        [
+          53442,
+          "fact",
+          null
+        ],
+        [
+          53443,
+          "effect",
+          null
+        ],
+        [
+          53444,
+          "result",
+          null
+        ],
+        [
+          53445,
+          "campus",
+          null
+        ]
+      ],
+      "caller": [
+        "replayAcademicProjection",
+        "academicProjection",
+        "academicTermStatus",
+        "execute",
+        "execute",
+        "perform",
+        "projectionScope"
+      ],
+      "replayMs": 0
+    },
+    {
+      "stage": "academicProjection",
+      "ms": 1.2999999970197678,
+      "object": 3,
+      "revision": 16944,
+      "history": 53445,
+      "start": 53445,
+      "replayed": 0,
+      "academicTotal": 328,
+      "lastOrder": 53445,
+      "lastIdFingerprint": "e0daab22",
+      "lastType": "campus",
+      "lastAcademicAction": "support",
+      "academicsRngTag": "ca3c4b4b",
+      "registryRngIndependentTag": "4b1a2cc5",
+      "changes": [
+        [
+          53441,
+          "stage",
+          null
+        ],
+        [
+          53442,
+          "fact",
+          null
+        ],
+        [
+          53443,
+          "effect",
+          null
+        ],
+        [
+          53444,
+          "result",
+          null
+        ],
+        [
+          53445,
+          "campus",
+          null
+        ]
+      ],
+      "caller": [
+        "replayAcademicProjection",
+        "academicProjection",
+        "academicState",
+        "execute",
+        "execute",
+        "perform",
+        "projectionScope"
+      ],
+      "replayMs": 0
+    },
+    {
+      "stage": "academicProjection",
+      "ms": 2.399999998509884,
+      "object": 3,
+      "revision": 16944,
+      "history": 53445,
+      "start": 53445,
+      "replayed": 0,
+      "academicTotal": 328,
+      "lastOrder": 53445,
+      "lastIdFingerprint": "e0daab22",
+      "lastType": "campus",
+      "lastAcademicAction": "support",
+      "academicsRngTag": "ca3c4b4b",
+      "registryRngIndependentTag": "4b1a2cc5",
+      "changes": [
+        [
+          53441,
+          "stage",
+          null
+        ],
+        [
+          53442,
+          "fact",
+          null
+        ],
+        [
+          53443,
+          "effect",
+          null
+        ],
+        [
+          53444,
+          "result",
+          null
+        ],
+        [
+          53445,
+          "campus",
+          null
+        ]
+      ],
+      "caller": [
+        "replayAcademicProjection",
+        "academicProjection",
+        "academicState",
+        "academicSupportActiveIds",
+        "execute",
+        "execute",
+        "perform"
+      ],
+      "replayMs": 0
+    },
+    {
+      "stage": "academicProjection",
+      "ms": 1.7000000029802322,
+      "object": 3,
+      "revision": 16944,
+      "history": 53445,
+      "start": 53445,
+      "replayed": 0,
+      "academicTotal": 328,
+      "lastOrder": 53445,
+      "lastIdFingerprint": "e0daab22",
+      "lastType": "campus",
+      "lastAcademicAction": "support",
+      "academicsRngTag": "ca3c4b4b",
+      "registryRngIndependentTag": "4b1a2cc5",
+      "changes": [
+        [
+          53441,
+          "stage",
+          null
+        ],
+        [
+          53442,
+          "fact",
+          null
+        ],
+        [
+          53443,
+          "effect",
+          null
+        ],
+        [
+          53444,
+          "result",
+          null
+        ],
+        [
+          53445,
+          "campus",
+          null
+        ]
+      ],
+      "caller": [
+        "replayAcademicProjection",
+        "academicProjection",
+        "academicState",
+        "academicInput",
+        "compileAcademic",
+        "execute",
+        "execute"
+      ],
+      "replayMs": 0
+    },
+    {
+      "stage": "academicProjection",
+      "ms": 1.8999999985098839,
+      "object": 3,
+      "revision": 16944,
+      "history": 53445,
+      "start": 53445,
+      "replayed": 0,
+      "academicTotal": 328,
+      "lastOrder": 53445,
+      "lastIdFingerprint": "e0daab22",
+      "lastType": "campus",
+      "lastAcademicAction": "support",
+      "academicsRngTag": "ca3c4b4b",
+      "registryRngIndependentTag": "4b1a2cc5",
+      "changes": [
+        [
+          53441,
+          "stage",
+          null
+        ],
+        [
+          53442,
+          "fact",
+          null
+        ],
+        [
+          53443,
+          "effect",
+          null
+        ],
+        [
+          53444,
+          "result",
+          null
+        ],
+        [
+          53445,
+          "campus",
+          null
+        ]
+      ],
+      "caller": [
+        "replayAcademicProjection",
+        "academicProjection",
+        "academicState",
+        "compileAcademic",
+        "execute",
+        "execute",
+        "execute"
+      ],
+      "replayMs": 0
+    },
+    {
+      "stage": "academicProjection",
+      "ms": 21.899999998509884,
+      "object": 3,
+      "revision": 16944,
+      "history": 53447,
+      "start": 53445,
+      "replayed": 1,
+      "academicTotal": 329,
+      "lastOrder": 53447,
+      "lastIdFingerprint": "f6142a9c",
+      "lastType": "slot-complete",
+      "lastAcademicAction": "support",
+      "academicsRngTag": "8cf4d3c3",
+      "registryRngIndependentTag": "4b1a2cc5",
+      "changes": [
+        [
+          53441,
+          "stage",
+          null
+        ],
+        [
+          53442,
+          "fact",
+          null
+        ],
+        [
+          53443,
+          "effect",
+          null
+        ],
+        [
+          53444,
+          "result",
+          null
+        ],
+        [
+          53445,
+          "campus",
+          null
+        ],
+        [
+          53446,
+          "academic",
+          "support"
+        ],
+        [
+          53447,
+          "slot-complete",
+          null
+        ]
+      ],
+      "caller": [
+        "replayAcademicProjection",
+        "academicProjection",
+        "academicTermStatus",
+        "execute",
+        "execute",
+        "perform",
+        "projectionScope"
+      ],
+      "replayMs": 20.5
+    },
+    {
+      "stage": "academicProjection",
+      "ms": 1.1999999955296516,
+      "object": 3,
+      "revision": 16944,
+      "history": 53447,
+      "start": 53447,
+      "replayed": 0,
+      "academicTotal": 329,
+      "lastOrder": 53447,
+      "lastIdFingerprint": "f6142a9c",
+      "lastType": "slot-complete",
+      "lastAcademicAction": "support",
+      "academicsRngTag": "8cf4d3c3",
+      "registryRngIndependentTag": "4b1a2cc5",
+      "changes": [
+        [
+          53441,
+          "stage",
+          null
+        ],
+        [
+          53442,
+          "fact",
+          null
+        ],
+        [
+          53443,
+          "effect",
+          null
+        ],
+        [
+          53444,
+          "result",
+          null
+        ],
+        [
+          53445,
+          "campus",
+          null
+        ],
+        [
+          53446,
+          "academic",
+          "support"
+        ],
+        [
+          53447,
+          "slot-complete",
+          null
+        ]
+      ],
+      "caller": [
+        "replayAcademicProjection",
+        "academicProjection",
+        "academicState",
+        "execute",
+        "execute",
+        "perform",
+        "projectionScope"
+      ],
+      "replayMs": 0
+    },
+    {
+      "stage": "academicProjection",
+      "ms": 1.5999999940395355,
+      "object": 3,
+      "revision": 16944,
+      "history": 53447,
+      "start": 53447,
+      "replayed": 0,
+      "academicTotal": 329,
+      "lastOrder": 53447,
+      "lastIdFingerprint": "f6142a9c",
+      "lastType": "slot-complete",
+      "lastAcademicAction": "support",
+      "academicsRngTag": "8cf4d3c3",
+      "registryRngIndependentTag": "4b1a2cc5",
+      "changes": [
+        [
+          53441,
+          "stage",
+          null
+        ],
+        [
+          53442,
+          "fact",
+          null
+        ],
+        [
+          53443,
+          "effect",
+          null
+        ],
+        [
+          53444,
+          "result",
+          null
+        ],
+        [
+          53445,
+          "campus",
+          null
+        ],
+        [
+          53446,
+          "academic",
+          "support"
+        ],
+        [
+          53447,
+          "slot-complete",
+          null
+        ]
+      ],
+      "caller": [
+        "replayAcademicProjection",
+        "academicProjection",
+        "academicTermStatus",
+        "execute",
+        "execute",
+        "perform",
+        "projectionScope"
+      ],
+      "replayMs": 0
+    }
+  ],
+  "readAndCommitPhysical": [
+    {
+      "stage": "idb-transaction",
+      "ms": 54.69999999552965,
+      "mode": "readonly",
+      "stores": [
+        "state",
+        "pages"
+      ]
+    },
+    {
+      "stage": "idb-transaction",
+      "ms": 1.2000000029802322,
+      "mode": "readonly",
+      "stores": [
+        "state",
+        "pages"
+      ]
+    },
+    {
+      "stage": "idb-transaction",
+      "ms": 55,
+      "mode": "readwrite",
+      "stores": [
+        "state",
+        "pages"
+      ]
+    }
+  ],
+  "playerWindowsMs": {
+    "clickToSchoolControl": 63719.542896003986,
+    "schoolControlToObservedDrawButton": 76210.11760499823,
+    "clickStoryToVisiblePage": 71113.08191200078,
+    "coldClickToControl": 24370.902681999723
+  },
+  "followupWorkers": [
+    {
+      "t": 135512.30000000447,
+      "ops": [
+        "tg-career-draw"
+      ],
+      "provided": {
+        "revision": 16945,
+        "generation": 2
+      },
+      "elapsed": 54149.5,
+      "ok": true,
+      "token": {
+        "revision": 16946,
+        "generation": 3
+      },
+      "history": 53449
+    },
+    {
+      "t": 212364.6000000015,
+      "ops": [
+        "tg-career-start"
+      ],
+      "provided": {
+        "revision": 16946,
+        "generation": 3
+      },
+      "elapsed": 59812.20000000298,
+      "ok": true,
+      "token": {
+        "revision": 16947,
+        "generation": 4
+      },
+      "history": 53451
+    }
+  ],
+  "followupAcademic": {
+    "tg-career-draw": [
+      {
+        "stage": "academicProjection",
+        "ms": 3257.2000000029802,
+        "object": 3,
+        "revision": 16945,
+        "history": 53448,
+        "start": 0,
+        "replayed": 329,
+        "academicTotal": 329,
+        "lastOrder": 53448,
+        "lastIdFingerprint": "bfc47d35",
+        "lastType": "time",
+        "lastAcademicAction": "support",
+        "academicsRngTag": "8cf4d3c3",
+        "registryRngIndependentTag": "4b1a2cc5",
+        "changes": [
+          [
+            53441,
+            "stage",
+            null
+          ],
+          [
+            53442,
+            "fact",
+            null
+          ],
+          [
+            53443,
+            "effect",
+            null
+          ],
+          [
+            53444,
+            "result",
+            null
+          ],
+          [
+            53445,
+            "campus",
+            null
+          ],
+          [
+            53446,
+            "academic",
+            "support"
+          ],
+          [
+            53447,
+            "slot-complete",
+            null
+          ],
+          [
+            53448,
+            "time",
+            null
+          ]
+        ],
+        "caller": [
+          "replayAcademicProjection",
+          "academicProjection",
+          "academicState",
+          "academic",
+          "(anonymous)",
+          "Array.map",
+          "buildContext"
+        ],
+        "replayMs": 3243
+      }
+    ],
+    "tg-career-start": [
+      {
+        "stage": "academicProjection",
+        "ms": 3449.2000000029802,
+        "object": 1,
+        "revision": 16946,
+        "history": 53449,
+        "start": 0,
+        "replayed": 329,
+        "academicTotal": 329,
+        "lastOrder": 53449,
+        "lastIdFingerprint": "1384f3af",
+        "lastType": "tg-career-draw",
+        "lastAcademicAction": "support",
+        "academicsRngTag": "8cf4d3c3",
+        "registryRngIndependentTag": "4b1a2cc5",
+        "changes": [
+          [
+            53441,
+            "stage",
+            null
+          ],
+          [
+            53442,
+            "fact",
+            null
+          ],
+          [
+            53443,
+            "effect",
+            null
+          ],
+          [
+            53444,
+            "result",
+            null
+          ],
+          [
+            53445,
+            "campus",
+            null
+          ],
+          [
+            53446,
+            "academic",
+            "support"
+          ],
+          [
+            53447,
+            "slot-complete",
+            null
+          ],
+          [
+            53448,
+            "time",
+            null
+          ],
+          [
+            53449,
+            "tg-career-draw",
+            null
+          ]
+        ],
+        "caller": [
+          "replayAcademicProjection",
+          "academicProjection",
+          "academicState",
+          "academic",
+          "(anonymous)",
+          "Array.map",
+          "buildContext"
+        ],
+        "replayMs": 3436.9000000059605
+      },
+      {
+        "stage": "academicProjection",
+        "ms": 3117.8000000044703,
+        "object": 3,
+        "revision": 16946,
+        "history": 53449,
+        "start": 0,
+        "replayed": 329,
+        "academicTotal": 329,
+        "lastOrder": 53449,
+        "lastIdFingerprint": "1384f3af",
+        "lastType": "tg-career-draw",
+        "lastAcademicAction": "support",
+        "academicsRngTag": "8cf4d3c3",
+        "registryRngIndependentTag": "4b1a2cc5",
+        "changes": [
+          [
+            53441,
+            "stage",
+            null
+          ],
+          [
+            53442,
+            "fact",
+            null
+          ],
+          [
+            53443,
+            "effect",
+            null
+          ],
+          [
+            53444,
+            "result",
+            null
+          ],
+          [
+            53445,
+            "campus",
+            null
+          ],
+          [
+            53446,
+            "academic",
+            "support"
+          ],
+          [
+            53447,
+            "slot-complete",
+            null
+          ],
+          [
+            53448,
+            "time",
+            null
+          ],
+          [
+            53449,
+            "tg-career-draw",
+            null
+          ]
+        ],
+        "caller": [
+          "replayAcademicProjection",
+          "academicProjection",
+          "academicState",
+          "academic",
+          "(anonymous)",
+          "Array.map",
+          "buildContext"
+        ],
+        "replayMs": 3109.8000000044703
+      }
+    ]
+  },
+  "UI": [
+    {
+      "label": "import:1",
+      "startS": 5.037896797002759,
+      "ms": 32528.600876998098,
+      "ok": true
+    },
+    {
+      "label": "cold-open:1",
+      "startS": 37.58425007600454,
+      "ms": 24370.902681999723,
+      "ok": true
+    },
+    {
+      "label": "before-write:people",
+      "startS": 61.98393542400299,
+      "ms": 3373.7994760012953,
+      "ok": true
+    },
+    {
+      "label": "late-live-person-and-relationships",
+      "startS": 65.39665046400478,
+      "ms": 4393.573223998828,
+      "ok": true
+    },
+    {
+      "label": "progress",
+      "startS": 70.0349707159985,
+      "ms": 63719.542896003986,
+      "ok": true
+    },
+    {
+      "label": "tg-open",
+      "startS": 209.96463121700071,
+      "ms": 71113.08191200078,
+      "ok": true
+    }
+  ],
+  "lateStop": "interactive story reached; stop before choices, further writes, or a calendar step",
+  "blocked": null,
+  "peakSchoolActionRssMiB": 3041.33984375,
+  "peakSchoolActionPssMiB": 2692.5205078125,
+  "memorySamplingPoints": 77,
+  "sampledBrowserGroupMemory": {
+    "schoolClick": {
+      "samples": 77,
+      "rssMiB": 3041.33984375,
+      "pssMiB": 2692.5205078125
+    },
+    "automaticDrawWindow": {
+      "samples": 91,
+      "rssMiB": 3009.296875,
+      "pssMiB": 2659.4150390625
+    },
+    "storyClick": {
+      "samples": 86,
+      "rssMiB": 3029.83203125,
+      "pssMiB": 2681.2333984375
+    }
+  },
+  "pageErrors": [],
+  "pageCrashes": 0,
+  "httpErrors": [],
+  "headStart": {
+    "revision": 16944,
+    "generation": 1,
+    "rawBytes": 209665175,
+    "pages": 41,
+    "physicalSha256": "2a526a192f134c9c1de0798296981fc7bdc9cbbc850a25a131f2a1f625a33ad9"
+  },
+  "headEnd": {
+    "revision": 16947,
+    "generation": 4,
+    "rawBytes": 209688818,
+    "pages": 41,
+    "physicalSha256": "7699d4f76cb1ff9950f854313fee74d13ce5fd5bb79c2bf0b2cec78ec2404b80"
+  }
+}

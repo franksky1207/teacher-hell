@@ -1,13 +1,16 @@
 /** Private-ownership handoff from immutable backup review to the IDB writer.
  * A caller can only mint a capsule by doing the normal strict v3 validation.
  * The parsed world is never returned to the UI or exposed before consumption. */
-import {restoreOwnedText,createSave} from './format.js';
+import {restoreOwnedText,createSave,createSaveForStoredTransaction} from './format.js';
 import {ensure} from '../runtime/model.js';
 
 const verified=new WeakMap();
 function capsuleFor(payload){const capsule=Object.freeze({});verified.set(capsule,payload);return capsule;}
 // A live proposal is still validated and detached from its caller exactly once.
 export const prepareVerifiedCommit=(world,opening)=>capsuleFor(createSave(world,opening));
+export function prepareVerifiedStoredCommit(world,opening,openingClaim){
+ return capsuleFor(createSaveForStoredTransaction(world,opening,openingClaim));
+}
 export async function prepareVerifiedImport(input){
  ensure(typeof input==='string'||input instanceof Blob,'IMPORT','Expected a JSON string or immutable file');
  const digest=async data=>Array.from(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',data)),v=>v.toString(16).padStart(2,'0')).join('');

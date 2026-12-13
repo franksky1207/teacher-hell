@@ -27,19 +27,19 @@ function copyStored(record){
   const {world,opening,...envelope}=record.payload;
   copy.payload={...structuredClone(envelope),world:structuredClone(world),opening:structuredClone(opening)};return copy;
 }
-export async function createStoredSession(storage,slot,{afterPersist,loadTgSource,transactionSource=false}={}) {
-  let current=await storage.read(slot,transactionSource?{transactionSource:true}:undefined),recoveryRequired=false,tail=Promise.resolve(),sourceAvailable=transactionSource;
+export async function createStoredSession(storage,slot,{afterPersist,loadTgSource,transactionSource=false,resident=false}={}) {
+  let current=await storage.read(slot,transactionSource?{transactionSource:true}:undefined),recoveryRequired=false,tail=Promise.resolve(),sourceAvailable=transactionSource,retained=false,residentUsed=false;
   const serial=fn=>{const result=tail.then(fn);tail=result.catch(()=>{});return result;};
   const ready=()=>ensure(!recoveryRequired,'RECOVERY_REQUIRED','Disk committed; recover before continuing');
   async function publish(payload,expectedToken,receipt=null,duplicate=false,verified=false,authority){
-    const writing=verified?storage.writeVerified(slot,payload,expectedToken,authority):storage.write(slot,payload,expectedToken);payload=null;
+    const writing=verified?storage.writeVerified(slot,payload,expectedToken,authority,resident):storage.write(slot,payload,expectedToken);payload=null;
     const saved=await writing; // The adapter's detached result owns the proposal.
-    try{afterPersist?.();current=saved;}
+    try{afterPersist?.();current=saved;retained=sourceAvailable=!!(resident&&verified&&storage.hasTransactionSource?.(saved));}
     catch{recoveryRequired=true;return {committed:true,recoveryRequired:true,receipt:structuredClone(receipt),duplicate,token:saved.token};}
     return {committed:true,recoveryRequired:false,receipt:structuredClone(receipt),duplicate,token:structuredClone(saved.token)};
   }
   const publishWorld=(world,opening,token,receipt=null,authority)=>storage.writeVerified?
-    publish(authority?.openingClaim?prepareVerifiedStoredCommit(world,opening,authority.openingClaim):prepareVerifiedCommit(world,opening),
+    publish((authority?.openingClaim||resident&&authority)?prepareVerifiedStoredCommit(world,opening,authority.openingClaim,{resident}):prepareVerifiedCommit(world,opening),
       token,receipt,false,true,authority):publish(createSave(world,opening),token,receipt);
   return Object.freeze({
     restart:(world,{expectedToken,confirmed=false}={})=>serial(async()=>{
@@ -51,9 +51,12 @@ export async function createStoredSession(storage,slot,{afterPersist,loadTgSourc
       return publish(fresh,expectedToken);
     }),
     snapshot(){ready();return copyStored(current);},
+    canResume:()=>!recoveryRequired&&retained&&sourceAvailable,
     token(){ready();return structuredClone(current.token);},
-    playerSnapshot(){ready();const p=current.payload;
-      return {payload:p?{world:structuredClone(p.world),graduationStage:p.postGraduation?.stage??null,
+    playerSnapshot({forTransport=false}={}){ready();const p=current.payload;
+      // Only a verified, deeply frozen envelope can cross the worker's
+      // structured-clone boundary without a redundant first full clone.
+      return {payload:p?{world:forTransport&&retained&&Object.isFrozen(p)?p.world:structuredClone(p.world),graduationStage:p.postGraduation?.stage??null,
         summer:summerState(p)}:null,token:structuredClone(current.token),retryStreams:Object.keys(p?.opening?.random??{})};},
     inspectWrite(check,assess){ready();return assess({token:structuredClone(current.token),payload:current.payload?{world:{identity:structuredClone(current.payload.world.identity)},opening:current.payload.opening?{identity:structuredClone(current.payload.opening.identity)}:null,postGraduation:structuredClone(current.payload.postGraduation)}:null},check);},
     summerState(){ready();return summerState(current.payload);},
@@ -70,12 +73,16 @@ export async function createStoredSession(storage,slot,{afterPersist,loadTgSourc
     // Tiny name-only projection prevents cloning the entire three-year save
     // merely to detect newly generated people for the independent LRU ledger.
     savedGivenNames(){ready();return generatedGivenNames(current.payload?.world);},
-    recover:()=>serial(async()=>{current=await storage.read(slot);recoveryRequired=false;return copyStored(current);}),
+    recover:()=>serial(async()=>{current=await storage.read(slot);sourceAvailable=retained=false;recoveryRequired=false;return copyStored(current);}),
     initialize:(world)=>serial(async()=>{ready();ensure(current.payload===null,'OVERWRITE','Slot occupied; use reviewed import');return publishWorld(world,world,null);}),
     execute:(request,{captureOpening=false,expectedToken}={})=>serial(async()=>{
       // Do not reuse the read proof for a second operation, including failure
       // before preparation or a failed write.
-      const useSource=sourceAvailable;sourceAvailable=false;
+      if(resident){
+        ensure(!residentUsed||retained&&sourceAvailable,'RECOVERY_REQUIRED','Reopen the saved career before another transaction');
+        residentUsed=true;
+      }
+      const useSource=sourceAvailable,verifyRetained=retained;sourceAvailable=retained=false;
       ready();ensure(current.payload,'EMPTY','Slot is empty');
       ensure(!isDirectCareer(current.payload.world)||isIntegratedDirectCareer(current.payload.world)&&request.operations?.length&&request.operations.every(allowedDirectOp),'PHASE20_NOT_ACTIVE','This prepared profile or operation is not part of the formal direct career');
       // A short-lived worker must still fence the token originally shown by its
@@ -83,7 +90,10 @@ export async function createStoredSession(storage,slot,{afterPersist,loadTgSourc
       if(expectedToken!==undefined&&!sameToken(current.token,expectedToken)){
         ensure(expectedToken?.careerId===current.token?.careerId&&runtimeOf(current.payload.world).commits.some(c=>c.id===request.id&&c.attemptId===request.attemptId),'STALE','Displayed slot changed; reload before continuing');
       }
-      const inspected=await (storage.inspect?storage.inspect(slot,useSource?{readView:true}:undefined):storage.read(slot));
+      // Check exact durable bytes even for a duplicate return. CAS checks them
+      // once more when writing, closing races with a second tab.
+      const inspected=verifyRetained?await storage.inspectTransactionSuccessor(slot,current):
+        await (storage.inspect?storage.inspect(slot,useSource?{readView:true}:undefined):storage.read(slot));
       ensure(inspected.token,'STALE','Slot was deleted');
       if(!sameToken(inspected.token,current.token)){
         const disk=storage.inspect?await storage.read(slot):inspected;
@@ -97,7 +107,7 @@ export async function createStoredSession(storage,slot,{afterPersist,loadTgSourc
       const needsTg=!already&&request.operations?.some(op=>['tg-career-start','tg-career-confirm','tg-career-finish'].includes(op.type));
       const tgSource=needsTg&&loadTgSource?await loadTgSource(current.payload.world):null;
       const authority=useSource&&storage.writeVerified?storage.claimTransactionSource?.(slot,current,inspected):null;
-      const next=authority?prepareWorldDraftForStoredCommit(current.payload.world,request,{tgSource}):
+      const next=authority?prepareWorldDraftForStoredCommit(current.payload.world,request,{tgSource,shareLedger:resident}):
         prepareWorldOperation(current.payload.world,request,{tgSource});
       if(next.duplicate)return {committed:true,recoveryRequired:false,receipt:next.receipt,duplicate:true,token:structuredClone(current.token)};
       return publishWorld(next.world,(semesterRetry(next.world)?captureRetryCheckpoint(current.payload.world,next.world,current.payload.opening):captureOpening||captureRetryCheckpoint(current.payload.world,next.world,current.payload.opening))?next.world:current.payload.opening,current.token,next.receipt,authority);

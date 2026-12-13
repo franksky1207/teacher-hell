@@ -1,0 +1,55 @@
+{
+  "chromium": "151.0.7922.34",
+  "passed": 12,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "formal retained session commits three exact transitions with one strict read",
+      "ok": true
+    },
+    {
+      "name": "retained world rejects normal overwrite and remains stale after peer commit",
+      "ok": true
+    },
+    {
+      "name": "same-generation corruption blocks retained duplicate acknowledgement",
+      "ok": true
+    },
+    {
+      "name": "aborted retained successor never advances generation or eligibility",
+      "ok": true
+    },
+    {
+      "name": "above retention budget still durably saves and requires a strict restart",
+      "ok": true
+    },
+    {
+      "name": "same exact valid command / portable V3 / full receipt / no proof on serialized results",
+      "ok": true
+    },
+    {
+      "name": "identical-token slots are isolated and context cannot cross adapters",
+      "ok": true
+    },
+    {
+      "name": "cross-connection CAS rejects generation change immediately before publishing",
+      "ok": true
+    },
+    {
+      "name": "physical page count change under unchanged token fences commit and fails strict read",
+      "ok": true
+    },
+    {
+      "name": "same token, same header and same page count: changed bytes reject an opening-reuse commit",
+      "ok": true
+    },
+    {
+      "name": "native transaction abort does not mutate old slot; reload and lost-reply retry advance once",
+      "ok": true
+    },
+    {
+      "name": "reopen/overwrite/delete invalidates adapter context; strict path never trusts unverified object",
+      "ok": true
+    }
+  ]
+}

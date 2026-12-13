@@ -499,7 +499,7 @@ function selectRecoveryBackup(target){
  };
  input.click();
 }
-async function load(i){screen='loading';dropProjectionWorker();clearPresentationBuffers();resetNotebook();slot=i;set('<main class="screen"><p role="status">正在讀取並驗證存檔…</p></main>');try{const {record}=await workerRead({slot:i,cacheRead:true});if(!record.payload)throw Error('存檔是空的');current={snapshot:()=>record};openingPage=0;ceremonyPage=0;showGame();}catch(error){showHome();throw error;}}
+async function load(i){screen='loading';dropTransactionWorker();dropProjectionWorker();clearPresentationBuffers();resetNotebook();slot=i;set('<main class="screen"><p role="status">正在讀取並驗證存檔…</p></main>');try{const {record}=await workerRead({slot:i,cacheRead:true});if(!record.payload)throw Error('存檔是空的');current={snapshot:()=>record};openingPage=0;ceremonyPage=0;showGame();}catch(error){showHome();throw error;}}
 // Widgets share one detached read-only snapshot; every transaction replaces current.
 let displayedSession=null,displayedWorld=null,displayedToken=null;
 function gameData(){if(displayedSession!==current){displayedSession=current;const snap=current.snapshot();displayedWorld=snap.payload.world;displayedToken=snap.token;}return displayedWorld;}
@@ -702,10 +702,15 @@ function progressionControls(w){
  if(choices.length)return '<div class="row">'+choices.map(([id,label])=>
   button(label,id===next.request.operations[0].activity?'progress':'routine:'+id)).join('')+'</div>';
  return next.status==='action'?`<p>${button(next.label,'progress')}</p>`+vacationControls(w):`<p role="status">${esc(next.label??({ 'review-required':'請先閱讀學期報告','attention-required':'請先處理事件','failed':'本次任期已結束',boundary:'已到結算邊界' }[next.status]??''))}</p>`;}
-function forgetCurrentView(){dropProjectionWorker();clearPresentationBuffers();directionDeferred.clear();endingPlayback=null;resetNotebook();current=null;displayedSession=null;displayedWorld=null;displayedToken=null;}
+function forgetCurrentView(){dropTransactionWorker();dropProjectionWorker();clearPresentationBuffers();directionDeferred.clear();endingPlayback=null;resetNotebook();current=null;displayedSession=null;displayedWorld=null;displayedToken=null;}
 const writesSave=data=>['request','initialize','restart','replaceOpening','import','reviewedImport','delete','retry','summerAdvance','recoveryImport'].some(k=>Object.hasOwn(data,k));
 const makeSaveWorker=()=>new Worker(new URL('./progress-worker.js',import.meta.url),{type:'module'});
-let projectionWorker=null;
+let projectionWorker=null,transactionWorker=null;
+const TRANSACTION_WORKER_IDLE_MS=45_000;
+function dropTransactionWorker(){
+ const prior=transactionWorker;transactionWorker=null;
+ if(prior){clearTimeout(prior.timer);prior.worker.terminate();}
+}
 const changeClient=globalThis.crypto?.randomUUID?.();
 const saveChanges=typeof BroadcastChannel==='function'?new BroadcastChannel('teacher-hell:save-commit'):null;
 let checkingView=false,recheckView=false,localSaveWrites=0;
@@ -732,9 +737,19 @@ async function checkOpenView(){
  }
 }
 if(saveChanges)saveChanges.onmessage=({data})=>{
- if(data?.namespace===storage.namespace&&data.slot===slot&&(!changeClient||data.client!==changeClient))void checkOpenView();
+ if(data?.namespace===storage.namespace&&data.slot===slot&&(!changeClient||data.client!==changeClient)){
+  // Do not interrupt an in-flight write merely for this signal: native CAS
+  // settles it, then the ordinary caller reconciles the durable outcome.
+  if(transactionWorker?.pending)transactionWorker.invalidate=true;
+  else dropTransactionWorker();
+  void checkOpenView();
+ }
 };
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)void checkOpenView();});
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden)void checkOpenView();
+ else if(transactionWorker?.pending)transactionWorker.invalidate=true;
+ else dropTransactionWorker();
+});
 window.addEventListener('focus',()=>void checkOpenView());
 // Also catches older tabs without notifications and a writer interrupted
 // immediately after commit. A hidden tab checks before displaying on return.
@@ -749,7 +764,7 @@ setInterval(()=>{
   if(authority)void projectionRead({slot,checkViewToken:true,maintainReading:true,token,authority}).catch(()=>{});
  }
 },5000);
-window.addEventListener('pagehide',()=>dropProjectionWorker());
+window.addEventListener('pagehide',()=>{dropProjectionWorker();dropTransactionWorker();});
 function dropProjectionWorker(){
  const old=projectionWorker;projectionWorker=null;
  if(old){clearTimeout(old.timer);old.controller.abort();old.worker.terminate();}
@@ -784,8 +799,32 @@ async function projectionRead(data){
 }
 async function workerRead(data,{worker=null,retain=false,isolated=false,signal=null}={}){
  const writing=writesSave(data);
+ const eligible=!worker&&!isolated&&data.request&&screen==='game'&&!document.hidden;
+ if(writing&&!eligible&&!data.transactionLease)dropTransactionWorker();
+ if(eligible){
+  if(transactionWorker?.slot!==data.slot||transactionWorker?.invalidate)dropTransactionWorker();
+  const lease=transactionWorker??={slot:data.slot,worker:makeSaveWorker(),timer:null,pending:false,invalidate:false};
+  if(lease.pending)throw Object.assign(Error('存檔交易尚未結束。'),{code:'BUSY'});
+  clearTimeout(lease.timer);lease.pending=true;
+  try{
+   const result=await workerRead({...data,transactionLease:true},{worker:lease.worker,retain:true,signal});
+   if(transactionWorker===lease){
+    if(!result.transactionRetained||lease.invalidate||document.hidden)dropTransactionWorker();
+    else lease.timer=setTimeout(()=>{if(transactionWorker===lease)dropTransactionWorker();},TRANSACTION_WORKER_IDLE_MS);
+   }
+   return result;
+  }catch(error){
+   if(transactionWorker===lease)dropTransactionWorker();
+   throw error;
+  }finally{lease.pending=false;}
+ }
  if(writing&&!gameDevice.allowed())throw Object.assign(Error('請先轉回可遊玩的方向。'),{code:'DIRECTION'});
  if(writing){dropProjectionWorker();localSaveWrites++;}
+ // A large notebook projection or portable export must not keep a
+ // second full save session alive alongside the active transaction world.
+ if(!worker&&(data.view||data.cacheRead||data.export)){
+  if(transactionWorker?.pending)transactionWorker.invalidate=true;else dropTransactionWorker();
+ }
  if(!worker&&!isolated&&(data.view||data.cacheRead||data.checkViewToken))return projectionRead(data);
  const controller=new AbortController();
  let notice=null;const cancel=()=>controller.abort(signal?.reason);
@@ -811,7 +850,7 @@ async function workerRead(data,{worker=null,retain=false,isolated=false,signal=n
  }
 }
 async function importInSaveWorker(target,incoming){
- dropProjectionWorker();
+ dropTransactionWorker();dropProjectionWorker();
  const worker=makeSaveWorker();
  try{
   const {review}=await workerRead({slot:target,reviewImport:incoming},{worker,retain:true});

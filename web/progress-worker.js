@@ -22,7 +22,15 @@ import {blobFromRestoredSave} from './save-export-blob.js';
 
 import {displayProjectionCache,READ_PRIME_DELAY_MS,READ_WORLD_LIMIT_MS,READ_PROJECTION_IDLE_MS,storageAuthorityMatches} from './save-reading-session.js';
 
-let resident=null,review=null,reviewTimer,busy=false;
+let resident=null,review=null,reviewTimer,busy=false,transactionOwner=null,transactionTimer;
+const TRANSACTION_IDLE_MS=45_000;
+const memoryHint=Number(self.navigator?.deviceMemory);
+const maxRetainedRawBytes=(memoryHint>0&&memoryHint<4?48:memoryHint>=4&&memoryHint<8?96:224)*1024*1024;
+async function releaseTransactionOwner(){
+ clearTimeout(transactionTimer);
+ const owner=transactionOwner;transactionOwner=null;
+ await owner?.storage.close();
+}
 const channel=typeof BroadcastChannel==='function'?new BroadcastChannel('teacher-hell:save-commit'):null;
 const stale=()=>Object.assign(Error('存檔已在其他頁面更新，請重新讀取'),{code:'STALE'});
 const fixedViews=['academic-context','teacher','events','people','classSummary','career','reviews','ending'];
@@ -110,10 +118,15 @@ const playerRecord=(record,summer)=>({payload:record.payload?{world:record.paylo
 async function inputText(input){if(typeof input==='string')return input;if(input instanceof Blob)return input.text();throw new TypeError('Expected a JSON string or immutable file');}
 self.onmessage=async({data})=>{
  if(busy){self.postMessage({ok:false,code:'BUSY',message:'存檔工具正在處理另一項要求。'});return;}
- busy=true;let storage;
+ busy=true;let storage,keepTransaction=false;
  try{
   // Separate clean preview saves do not overwrite older development careers.
-  storage=createIndexedDBStorage({factory:indexedDB,namespace:'test',testId:'preview-no-events',
+  const retainTransaction=data.transactionLease===true&&Object.hasOwn(data,'request');
+  const storyBase=new URL(data.storySourceBase??'../',self.location.href);
+  if(transactionOwner&&(!retainTransaction||transactionOwner.slot!==data.slot||
+     transactionOwner.client!==data.changeClient||transactionOwner.storyBase!==storyBase.href))await releaseTransactionOwner();
+  clearTimeout(transactionTimer);
+  storage=transactionOwner?.storage??createIndexedDBStorage({factory:indexedDB,namespace:'test',testId:'preview-no-events',maxRetainedRawBytes,
     onCommit:change=>channel?.postMessage({...change,client:data.changeClient})});
   const operations=['request','initialize','restart','replaceOpening','import','reviewedImport','delete','retry','summerAdvance','recoveryReview','recoveryImport','writeCheck'].filter(k=>Object.hasOwn(data,k));
   if(operations.length>1||operations.length&&(data.view||data.cacheRead||data.checkViewToken||data.export||Object.hasOwn(data,'reviewImport')))
@@ -211,8 +224,8 @@ self.onmessage=async({data})=>{
    return;
   }
   dropResident();clearReview();
-  const session=await createStoredSession(storage,data.slot,{transactionSource:Object.hasOwn(data,'request'),async loadTgSource(world){
-   const base=new URL(data.storySourceBase??'../',self.location.href);
+  const session=transactionOwner?.session??await createStoredSession(storage,data.slot,{transactionSource:Object.hasOwn(data,'request'),resident:retainTransaction,async loadTgSource(world){
+   const base=storyBase;
    if(base.origin!==self.location.origin)throw Error('正式故事來源必須同源');
    const reservation=tgCurrentCareerReservation(world);
    return loadTgCareerResultSource(reservation,async path=>{
@@ -255,8 +268,18 @@ self.onmessage=async({data})=>{
   if(Object.hasOwn(data,'import')){await session.import(await inputText(data.import),{expectedToken:data.expectedToken,confirmed:data.confirmed});await rememberCommitted(session.savedGivenNames());self.postMessage({ok:true,nameMemoryWarning});return;}
   if(data.delete){await session.delete({expectedToken:data.expectedToken,confirmed:data.confirmed});self.postMessage({ok:true});return;}
   if(data.summary&&!data.writeCheck){await replySlotSummary();return;}
-  self.postMessage({ok:true,record:session.playerSnapshot(),nameMemoryWarning,
+  const record=session.playerSnapshot({forTransport:true});
+  if(retainTransaction&&session.canResume()){
+   transactionOwner={storage,session,slot:data.slot,client:data.changeClient,storyBase:storyBase.href};
+   transactionTimer=setTimeout(()=>{void releaseTransactionOwner();},TRANSACTION_IDLE_MS);
+   keepTransaction=true;
+  }
+  self.postMessage({ok:true,record,nameMemoryWarning,transactionRetained:keepTransaction,
    ...(data.writeCheck?{writeOutcome:session.inspectWrite(data.writeCheck,assessSaveWrite)}:{})});
  }catch(error){self.postMessage({ok:false,message:error.message,code:error.code});}
- finally{try{await storage?.close();}finally{busy=false;}}
+ finally{
+  try{if(!keepTransaction){
+    if(transactionOwner?.storage===storage)await releaseTransactionOwner();else await storage?.close();
+  }}finally{busy=false;}
+ }
 };

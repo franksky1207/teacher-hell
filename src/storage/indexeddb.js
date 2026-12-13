@@ -16,6 +16,7 @@ const PAGE_BYTES=262144;
 // bytes until CAS, never another logical world. Large/legacy saves simply use
 // the ordinary complete opening check.
 const MAX_OPENING_WITNESS_BYTES=32*1024*1024;
+const MAX_RETAINED_RAW_BYTES=224*1024*1024;
 function sameStoredBytePages(expected,actual){
   if(expected.length!==actual.length)return false;
   return expected.every((page,i)=>{
@@ -102,7 +103,7 @@ export async function unpackStoredText(head,pages){
   finally{await reader.cancel().catch(()=>{});reader.releaseLock();}
   ensure(total===head.rawBytes,'CORRUPT','Expanded save size differs');return parts.join('');
 }
-export function createIndexedDBStorage({factory,namespace,testId, faults={},onCommit}) {
+export function createIndexedDBStorage({factory,namespace,testId, faults={},onCommit,maxRetainedRawBytes=MAX_RETAINED_RAW_BYTES}) {
   ensure(factory&&typeof factory.open==='function','STORAGE','IndexedDB unavailable');
   ensure(['player','development','test'].includes(namespace),'NAMESPACE','Explicit storage namespace required');
   ensure(namespace!=='test'||(typeof testId==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.test(testId)),'NAMESPACE','Unique test namespace required');
@@ -176,6 +177,24 @@ export function createIndexedDBStorage({factory,namespace,testId, faults={},onCo
     }
     return {token:structuredClone(token),generation,summary,...(readView?{authority:viewAuthority(head,counter,count)}:{})};
   }
+  async function inspectTransactionSuccessor(slot,record){
+    const stored=transactionReads.get(record);
+    ensure(!closed&&stored?.slot===slot&&stored.witnessPages,'STALE','No durable transaction witness for this slot');
+    const db=await open(slot);
+    const live=await new Promise((resolve,reject)=>{
+      const tx=db.transaction(['state','pages'],'readonly'),state=tx.objectStore('state');
+      const head=state.get('save'),counter=state.get('generation');
+      // Bounded by the original witness, including one extra row to detect growth.
+      const pages=tx.objectStore('pages').getAll(undefined,stored.witnessPages.length+1);
+      tx.oncomplete=()=>resolve({head:head.result,counter:counter.result,pages:pages.result});
+      tx.onabort=()=>reject(tx.error??new WorldError('ABORT','Verification read aborted'));tx.onerror=()=>{};
+    });
+    const authority=viewAuthority(live.head,live.counter,live.pages.length);
+    ensure(sameToken(live.head?.token??null,stored.token)&&authority&&
+      stored.authority.every((value,i)=>value===authority[i])&&sameStoredBytePages(stored.witnessPages,live.pages),
+      'STALE','The retained slot changed; reload the saved career before continuing');
+    return {token:structuredClone(stored.token),generation:live.counter,authority};
+  }
   // Adapter-local, single-use authority. Identity, revision and attempt are
   // part of the token; the immutable world cannot outlive its checked rule set.
   function claimTransactionSource(slot,record,live){
@@ -215,16 +234,16 @@ export function createIndexedDBStorage({factory,namespace,testId, faults={},onCo
     // The untrusted input path still checks the entire formal logical save.
     return writeOwned(slot,payload===null?null:restoreSave(payload),expectedToken);
   }
-  function writeVerified(slot,capsule,expectedToken,options={}){
+  function writeVerified(slot,capsule,expectedToken,options={},resident=false){
     const source=transactionClaims.get(options);
     transactionClaims.delete(options);
     const {expectedGeneration,expectedAuthority}=options;
     if(expectedAuthority)ensure(!closed&&source?.slot===slot&&sameToken(source.token,expectedToken),
       'STALE','Transaction write requires its original slot claim');
     // Unforgeable, one-use proof of v3 validation on detached data.
-    return writeOwned(slot,consumeVerifiedImport(capsule),expectedToken,expectedGeneration,expectedAuthority,source?.pages);
+    return writeOwned(slot,consumeVerifiedImport(capsule),expectedToken,expectedGeneration,expectedAuthority,source?.pages,resident&&!!source?.pages);
   }
-  async function writeOwned(slot,checked,expectedToken,expectedGeneration,expectedAuthority,witnessPages){
+  async function writeOwned(slot,checked,expectedToken,expectedGeneration,expectedAuthority,witnessPages,retainWitness=false){
     const packed=checked?await packStoredPayload(checked):null;
     const summary=packed?.metadata.format===2?slotSummary(checked):null;
     const digest=await slotSummaryDigest(summary,physicalLink(packed?.metadata));
@@ -232,7 +251,16 @@ export function createIndexedDBStorage({factory,namespace,testId, faults={},onCo
     return new Promise((resolve,reject)=>{
       const tx=db.transaction(['state','pages'],'readwrite'),store=tx.objectStore('state'),pages=tx.objectStore('pages');let failure,result;
       const abort=error=>{failure=error;tx.abort();};
-      tx.oncomplete=()=>{try{onCommit?.({slot,namespace:prefix});}catch{/* Notification cannot affect a committed write. */}resolve(result);};tx.onabort=()=>reject(failure??tx.error??new WorldError('ABORT','Write aborted'));tx.onerror=()=>{};
+      tx.oncomplete=()=>{
+        // Only this adapter's confirmed IDB commit can arm a successor.
+        if(retainWitness&&!closed&&Object.isFrozen(result.payload)&&result.payload.opening&&!result.payload.postGraduation&&
+           packed.metadata.format===2&&packed.metadata.rawBytes<=Math.min(MAX_RETAINED_RAW_BYTES,maxRetainedRawBytes)&&
+           packed.pages.length*PAGE_BYTES<=MAX_OPENING_WITNESS_BYTES){
+          Object.freeze(result.token);Object.freeze(result);
+          transactionReads.set(result,{slot,world:result.payload.world,rules:result.payload.world.versions.rules,
+            token:result.token,authority:Object.freeze(physicalLink(packed.metadata)),witnessPages:packed.pages});
+        }
+        try{onCommit?.({slot,namespace:prefix});}catch{/* Notification cannot affect a committed write. */}resolve(result);};tx.onabort=()=>reject(failure??tx.error??new WorldError('ABORT','Write aborted'));tx.onerror=()=>{};
       const r=store.get('save');r.onsuccess=()=>{
         try{
           ensure(sameToken(r.result?.token??null,expectedToken),'STALE','Slot changed in another tab; reload before writing');
@@ -241,7 +269,7 @@ export function createIndexedDBStorage({factory,namespace,testId, faults={},onCo
             ensure(expectedAuthority.every((value,i)=>value===physical[i]),'STALE','Physical save source changed before commit');
           }
           const counter=store.get('generation');
-          const contents=witnessPages?pages.getAll():null,count=!contents&&expectedAuthority?pages.count():null;
+          const contents=witnessPages?pages.getAll(undefined,witnessPages.length+1):null,count=!contents&&expectedAuthority?pages.count():null;
           const replace=()=>{
             try{
               if(count)ensure(count.result===expectedAuthority[4],'STALE','Physical save pages changed before commit');
@@ -263,5 +291,5 @@ export function createIndexedDBStorage({factory,namespace,testId, faults={},onCo
       };
     });
   }
-  return Object.freeze({namespace:prefix,read,write,writeVerified,inspect,backfillSummary,claimTransactionSource,async close(){closed=true;for(const connection of connections.values())try{(await connection).close();}catch{}connections.clear();}});
+  return Object.freeze({namespace:prefix,read,write,writeVerified,inspect,backfillSummary,claimTransactionSource,inspectTransactionSuccessor,hasTransactionSource:record=>!closed&&transactionReads.has(record),async close(){closed=true;for(const connection of connections.values())try{(await connection).close();}catch{}connections.clear();}});
 }

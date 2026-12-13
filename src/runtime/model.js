@@ -216,31 +216,65 @@ export function syncWorldKnowledgeReferences(world){
 }
 // Only fresh JSON parsed here can enter the validation hand-off. No caller
 // object, metadata, flag or previously cached world can assert this proof.
-const immutableInputs=new WeakSet(),checkedInputs=new WeakSet();
+const immutableInputs=new WeakSet(),checkedInputs=new WeakSet(),ledgerOrigins=new WeakMap();
+function sealTransactionData(node,shared=null){
+  if(node===null||typeof node!=='object')return;
+  const prefix=shared?.get(node),values=Object.values(node);
+  for(let i=0;i<values.length;i++){
+    if(!prefix||i>=prefix.length||values[i]!==prefix[i])sealTransactionData(values[i],shared);
+  }
+  Object.freeze(node);
+}
 export function parseStoredTransactionSource(text){
   const value=JSON.parse(text);
-  function seal(node){
-    if(node===null||typeof node!=='object')return;
-    for(const child of Object.values(node))seal(child);
-    Object.freeze(node);
-  }
-  seal(value);
+  sealTransactionData(value);
   if(value?.world&&typeof value.world==='object')immutableInputs.add(value.world);
   return value;
 }
-export function cloneCheckedTransactionSource(world){
+/** Seal the private engine-created draft. Freezing does not validate anything;
+ * only validateWorldState can certify this exact owned object for a draft. */
+export function sealStoredTransactionDraft(value,{world=true}={}){
+  const origin=world?ledgerOrigins.get(value):null,r=origin?runtimeOf(value):null;
+  // Exact previously sealed rows do not need another recursive tree walk.
+  const shared=origin?new Map([[r.history,origin.history],[r.commits,origin.commits]]):null;
+  sealTransactionData(value,shared);
+  if(world)immutableInputs.add(value);
+  return value;
+}
+export function cloneCheckedTransactionSource(world,{shareLedger=false}={}){
   ensure(checkedInputs.delete(world),'UNVERIFIED_TRANSACTION','Expected an unspent, strictly validated transaction source');
-  return structuredClone(world);
+  if(!shareLedger)return structuredClone(world);
+  // Under the retained transaction contract the formal compiler may append,
+  // but never change an existing ledger row. Share only these frozen rows;
+  // other systems still own detached mutable data in the draft.
+  const r=runtimeOf(world);
+  const draft=structuredClone({...world,extensions:{...world.extensions,[WORLD_KEY]:{...r,history:[],commits:[]}}});
+  const next=runtimeOf(draft);
+  next.history=r.history.slice();next.commits=r.commits.slice();
+  ledgerOrigins.set(draft,{history:r.history,commits:r.commits,identity:world.identity,versions:world.versions,revision:r.revision});
+  return draft;
+}
+function checkedLedgerPrefix(world,prior){
+  if(!prior)return null;
+  const r=runtimeOf(world);
+  ensure(Object.isFrozen(world)&&Object.isFrozen(r.history)&&Object.isFrozen(r.commits)&&
+    same(world.identity,prior.identity)&&same(world.versions,prior.versions)&&r.revision===prior.revision+1&&
+    r.commits.length===prior.commits.length+1&&r.history.length>=prior.history.length,
+    'LEDGER','A verified ledger successor must append to the same career and attempt');
+  return prior;
 }
 export function validateWorldState(world,onVerified=null) {
-  const owned=immutableInputs.delete(world);
-  const checked=validateWorldStateInternal(world,onVerified);
+  const owned=immutableInputs.delete(world),origin=ledgerOrigins.get(world);
+  // One use even if earlier unrelated checks throw.
+  ledgerOrigins.delete(world);
+  const prefix=checkedLedgerPrefix(world,origin);
+  const checked=validateWorldStateInternal(world,onVerified,prefix);
   // The save validator performs its opening, ancestry and summer checks in
   // onVerified. Do not issue a proof if that callback or any world check fails.
   if(owned)checkedInputs.add(world);
   return checked;
 }
-function validateWorldStateInternal(world,onVerified) {
+function validateWorldStateInternal(world,onVerified,prefix=null) {
   validateFoundationEnvelope(world);
   validateInstitutionHistory(world);
   return withCheckedAcademicHistory(world,academicProof=>{
@@ -302,6 +336,10 @@ function validateWorldStateInternal(world,onVerified) {
   for(const h of r.history)if(h.type==='result'&&!resultHistory.has(h.data.resultId))resultHistory.set(h.data.resultId,h);
 
   r.commits.forEach((commit,i)=>{
+    // The immutable old row's grammar, JSON command and draw shapes have
+    // already been validated. Its links to the live world still run below.
+    if(prefix&&i<prefix.commits.length)ensure(commit===prefix.commits[i],'LEDGER','Verified commit prefix was changed');
+    else {
     assertShape(commit,['id','attemptId','revision','request','historyIds','numericReceiptIds','draws']);
     validateId(commit.id,'operation');identifier(commit.attemptId);
     ensure(commit.revision===i+1,'LEDGER','Nonconsecutive world revision');
@@ -317,13 +355,20 @@ function validateWorldStateInternal(world,onVerified) {
         ensure(draw.stream==='events'&&Number.isSafeInteger(draw.poolSize)&&draw.poolSize>0&&Number.isInteger(draw.index)&&draw.index>=0&&draw.index<draw.poolSize&&Number.isFinite(draw.totalWeight)&&draw.totalWeight>0&&Number.isFinite(draw.selectedWeight)&&draw.selectedWeight>0&&draw.selectedWeight<=draw.totalWeight,'LEDGER','Invalid compact event draw');
       }else{assertShape(draw,['id','stream','index','weights',...(Object.hasOwn(draw,'binding')?['binding','bindingContract','options']:[])]);if(Object.hasOwn(draw,'binding'))ensure(draw.stream==='events'&&draw.id.startsWith('event-root:')&&draw.bindingContract===1&&Array.isArray(draw.options)&&typeof draw.binding==='string','LEDGER','Invalid root draw binding');ensure(Array.isArray(draw.weights)&&draw.weights.length>0&&draw.weights.every(n=>Number.isFinite(n)&&n>=0)&&Number.isInteger(draw.index)&&draw.index>=0&&draw.index<draw.weights.length&&draw.weights[draw.index]>0,'LEDGER','Invalid recorded draw');}
     }
+    }
     for(const id of commit.historyIds)ensure(history.get(id)?.operationId===commit.id&&history.get(id)?.attemptId===commit.attemptId,'LEDGER','Missing commit history');
   });
   unique(r.commits,c=>key(c.attemptId,c.id),'operation IDs');ensure(r.commits.length===r.revision,'LEDGER','Commit count/revision mismatch');
   const commits=new Map(r.commits.map(c=>[key(c.attemptId,c.id),c]));
   r.history.forEach((h,i)=>{
-    assertShape(h,['id','order','operationId','attemptId','type','eventId','stageId','factIds','at','cursor','data']);
-    validateId(h.id,'history');ensure(h.order===i+1,'LEDGER','History order mismatch');stamp(world,h.at,h.cursor);
+    if(prefix&&i<prefix.history.length)ensure(h===prefix.history[i],'LEDGER','Verified history prefix was changed');
+    else {
+      assertShape(h,['id','order','operationId','attemptId','type','eventId','stageId','factIds','at','cursor','data']);
+      validateId(h.id,'history');ensure(h.order===i+1,'LEDGER','History order mismatch');
+    }
+    // The current calendar, event/fact links, ownership and chronology are
+    // cross-system checks and do not inherit pure row-shape proof.
+    stamp(world,h.at,h.cursor);
     ensure(commits.get(key(h.attemptId,h.operationId))?.historyIds.includes(h.id),'LEDGER','Unowned history');
     ensure(i===0||h.cursor>=r.history[i-1].cursor,'TIME','History moved backwards');
     if(h.eventId!==null)findEvent(world,h.eventId);

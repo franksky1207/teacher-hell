@@ -794,8 +794,12 @@ export function prepareWorldOperation(saved,request,{tgSource=null}={}){
  * The session sends it only through prepareVerifiedCommit (full v3 validation).
  * All unrestricted transaction entry points still validate both sides.
  */
-export function prepareWorldDraftForStoredCommit(saved,request,{tgSource=null}={}){
-  const {world,receipt,duplicate}=prepareDraft(cloneCheckedTransactionSource(saved),request,null,tgSource);
+const ledgerAppendOperations=new Set(['school-action','advance-time','academic','tg-career-draw','tg-career-start',
+  'tg-career-confirm','tg-career-finish','p-adopt','p-draw','p-page','p-complete','phase21d-narration-page',
+  'phase20-avg-page','phase20-avg-finish','panel-settlement-read']);
+export function prepareWorldDraftForStoredCommit(saved,request,{tgSource=null,shareLedger=false}={}){
+  const append=shareLedger&&request.operations?.length===1&&ledgerAppendOperations.has(request.operations[0]?.type);
+  const {world,receipt,duplicate}=prepareDraft(cloneCheckedTransactionSource(saved,{shareLedger:append}),request,null,tgSource);
   return {world,receipt,duplicate};
 }
 

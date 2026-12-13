@@ -7,7 +7,7 @@ import { semesterRetry,validateCheckedRetryPair,sameCheckedJson } from '../runti
 import { HOMEROOM_KEY } from '../runtime/homeroom.js';
 import { isFormal } from '../runtime/schedule.js';
 /** Versioned, complete save payload. No migration guesses and no replay on restore. */
-import { validateWorldState, parseStoredTransactionSource, runtimeOf, ensure, same } from '../runtime/model.js';
+import { validateWorldState, parseStoredTransactionSource, sealStoredTransactionDraft, runtimeOf, ensure, same } from '../runtime/model.js';
 import { canonicalData } from '../changes/settlement.js';
 import { ANNUAL_KEY } from '../runtime/annual.js';
 export const SAVE_VERSION=3;
@@ -93,7 +93,7 @@ export function claimCheckedOpening(source){
   return claim;
 }
 /** An absent, spent, or nonmatching proof always takes the original validator. */
-export function createSaveForStoredTransaction(world,opening,claim){
+export function createSaveForStoredTransaction(world,opening,claim,{resident=false}={}){
   const source=openingClaims.get(claim);
   openingClaims.delete(claim);
   const prior=source?.world,prev=prior?.identity,next=world?.identity;
@@ -101,7 +101,14 @@ export function createSaveForStoredTransaction(world,opening,claim){
     ['careerId','attemptId','playerId','schoolId'].every(k=>prev[k]===next?.[k])&&
     opening.identity.attemptId===prev.attemptId&&
     prior.versions.rules===world.versions.rules&&runtimeOf(prior).revision+1===runtimeOf(world).revision;
-  return checkedSave({kind:SAVE_KIND,version:SAVE_VERSION,world,opening},true,true,undefined,reusable?opening:null);
+  if(!resident)return checkedSave({kind:SAVE_KIND,version:SAVE_VERSION,world,opening},true,true,undefined,reusable?opening:null);
+  // The caller hands over the draft already isolated from its source by the
+  // formal transaction engine. Freeze before validating or issuing credentials.
+  const owned=sealStoredTransactionDraft(world);
+  const saved=checkedSave({kind:SAVE_KIND,version:SAVE_VERSION,world:owned,
+    opening:reusable||opening===world?opening:opening===null?null:sealStoredTransactionDraft(structuredClone(opening),{world:false})},false,true,undefined,reusable?opening:null);
+  if(saved.opening){Object.freeze(saved);checkedTransactionReads.add(saved);}
+  return saved;
 }
 export function saveToken(record) {
   if(record===undefined)return null;

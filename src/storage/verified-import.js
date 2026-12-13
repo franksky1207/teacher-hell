@@ -8,8 +8,8 @@ const verified=new WeakMap();
 function capsuleFor(payload){const capsule=Object.freeze({});verified.set(capsule,payload);return capsule;}
 // A live proposal is still validated and detached from its caller exactly once.
 export const prepareVerifiedCommit=(world,opening)=>capsuleFor(createSave(world,opening));
-export function prepareVerifiedStoredCommit(world,opening,openingClaim){
- return capsuleFor(createSaveForStoredTransaction(world,opening,openingClaim));
+export function prepareVerifiedStoredCommit(world,opening,openingClaim,options){
+ return capsuleFor(createSaveForStoredTransaction(world,opening,openingClaim,options));
 }
 export async function prepareVerifiedImport(input){
  ensure(typeof input==='string'||input instanceof Blob,'IMPORT','Expected a JSON string or immutable file');

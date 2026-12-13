@@ -1,0 +1,94 @@
+{
+  "checks": [
+    {
+      "name": "new legal opening is persisted and strict v3 readable",
+      "ok": true
+    },
+    {
+      "name": "three compiler proposals with actual delta counts and strict byte/receipt parity",
+      "ok": true
+    },
+    {
+      "name": "native journal reconstructs the exact strict V3 across browser DB connections",
+      "ok": true
+    },
+    {
+      "name": "exact duplicate with original displayed token does not write",
+      "ok": true
+    },
+    {
+      "name": "mismatched duplicate is rejected",
+      "ok": true
+    },
+    {
+      "name": "stale displayed generation cannot change progress",
+      "ok": true
+    },
+    {
+      "name": "aborted native write leaves old bytes and generation, reopen can continue",
+      "ok": true
+    },
+    {
+      "name": "another connection replacement invalidates retained authority",
+      "ok": true
+    },
+    {
+      "name": "one tail byte change is rejected on cold read without erasing the slot",
+      "ok": true
+    }
+  ],
+  "evidence": [
+    {
+      "operation": "p-adopt",
+      "revision": 2,
+      "proof": {
+        "stage": "experimental-delta-validation",
+        "revision": 2,
+        "newHistory": 1,
+        "oldHistoryValidated": 0
+      },
+      "persisted": {
+        "stage": "journal-persisted",
+        "revision": 2,
+        "generation": 2,
+        "bytes": 1501,
+        "delta": true
+      }
+    },
+    {
+      "operation": "academic",
+      "revision": 3,
+      "proof": {
+        "stage": "experimental-delta-validation",
+        "revision": 3,
+        "newHistory": 1,
+        "oldHistoryValidated": 0
+      },
+      "persisted": {
+        "stage": "journal-persisted",
+        "revision": 3,
+        "generation": 3,
+        "bytes": 8726,
+        "delta": true
+      }
+    },
+    {
+      "operation": "tg-career-draw",
+      "revision": 4,
+      "proof": {
+        "stage": "experimental-delta-validation",
+        "revision": 4,
+        "newHistory": 1,
+        "oldHistoryValidated": 0
+      },
+      "persisted": {
+        "stage": "journal-persisted",
+        "revision": 4,
+        "generation": 4,
+        "bytes": 2638,
+        "delta": true
+      }
+    }
+  ],
+  "chromium": "151.0.7922.34"
+}

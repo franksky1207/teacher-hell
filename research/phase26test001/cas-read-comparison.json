@@ -1,0 +1,1008 @@
+{
+  "baseline": {
+    "commit": "86ec964341335f97c4b2f4051d3616e617fdd3a4",
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+    "stopReason": "bounded comparison",
+    "headEnd": {
+      "revision": 278,
+      "generation": 278,
+      "rawBytes": 2858667,
+      "pages": 2,
+      "physicalSha256": "ac7f6014dc9478019adf2bdb5d421e2dba7a742a44b0f3726ea1a7cda234904a"
+    }
+  },
+  "candidate": {
+    "commit": "26test001-cas-only",
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+    "stopReason": "bounded comparison",
+    "headEnd": {
+      "revision": 278,
+      "generation": 278,
+      "rawBytes": 2858667,
+      "pages": 2,
+      "physicalSha256": "ac7f6014dc9478019adf2bdb5d421e2dba7a742a44b0f3726ea1a7cda234904a"
+    }
+  },
+  "matchingCommits": 14,
+  "warmPairs": 13,
+  "warmAverages": {
+    "baseline": {
+      "readMs": 3.8538461539607782,
+      "readonlyPageBytes": 318083.0,
+      "casPageBytes": 318083.0,
+      "workerMs": 322.83846153892006
+    },
+    "candidate": {
+      "readMs": 1.330769230539982,
+      "readonlyPageBytes": 0.0,
+      "casPageBytes": 318083.0,
+      "workerMs": 302.9307692297376
+    }
+  },
+  "pairs": [
+    {
+      "baseline": {
+        "key": "operation:[\"attempt:[\\\"8fc2e266-005c-4c68-85a1-fdc73fc5ca81\\\",\\\"1\\\"]\",\"progression\",\"264\"]",
+        "date": "2026-07-31",
+        "operation": [
+          "finish-slot"
+        ],
+        "head": {
+          "revision": 265,
+          "generation": 265,
+          "physicalSha256": "c8e261b3d25173464a24d247ad40083260357fe880b8400bdb255fcbe96251e7",
+          "rawBytes": 2758753
+        },
+        "readMs": 247.8999999910593,
+        "readonlyPageBytes": 316618,
+        "casPageBytes": 316618,
+        "strictWorldRead": 1,
+        "fullWorldValidationCalls": 3,
+        "workerMs": 1223.8999999985099,
+        "ledger": [
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0.10000000149011612,
+            "revision": 264,
+            "sharedHistory": 0,
+            "sharedCommits": 0,
+            "intrinsicHistory": 809,
+            "intrinsicCommits": 264,
+            "historyReferencesRechecked": 809
+          },
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0,
+            "revision": 1,
+            "sharedHistory": 0,
+            "sharedCommits": 0,
+            "intrinsicHistory": 1,
+            "intrinsicCommits": 1,
+            "historyReferencesRechecked": 1
+          },
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0,
+            "revision": 265,
+            "sharedHistory": 0,
+            "sharedCommits": 0,
+            "intrinsicHistory": 810,
+            "intrinsicCommits": 265,
+            "historyReferencesRechecked": 810
+          }
+        ],
+        "retained": true
+      },
+      "candidate": {
+        "key": "operation:[\"attempt:[\\\"8fc2e266-005c-4c68-85a1-fdc73fc5ca81\\\",\\\"1\\\"]\",\"progression\",\"264\"]",
+        "date": "2026-07-31",
+        "operation": [
+          "finish-slot"
+        ],
+        "head": {
+          "revision": 265,
+          "generation": 265,
+          "physicalSha256": "c8e261b3d25173464a24d247ad40083260357fe880b8400bdb255fcbe96251e7",
+          "rawBytes": 2758753
+        },
+        "readMs": 250.20000000298023,
+        "readonlyPageBytes": 316618,
+        "casPageBytes": 316618,
+        "strictWorldRead": 1,
+        "fullWorldValidationCalls": 3,
+        "workerMs": 1138.8999999985099,
+        "ledger": [
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0.10000000149011612,
+            "revision": 264,
+            "sharedHistory": 0,
+            "sharedCommits": 0,
+            "intrinsicHistory": 809,
+            "intrinsicCommits": 264,
+            "historyReferencesRechecked": 809
+          },
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0,
+            "revision": 1,
+            "sharedHistory": 0,
+            "sharedCommits": 0,
+            "intrinsicHistory": 1,
+            "intrinsicCommits": 1,
+            "historyReferencesRechecked": 1
+          },
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0,
+            "revision": 265,
+            "sharedHistory": 0,
+            "sharedCommits": 0,
+            "intrinsicHistory": 810,
+            "intrinsicCommits": 265,
+            "historyReferencesRechecked": 810
+          }
+        ],
+        "retained": true
+      }
+    },
+    {
+      "baseline": {
+        "key": "operation:[\"attempt:[\\\"8fc2e266-005c-4c68-85a1-fdc73fc5ca81\\\",\\\"1\\\"]\",\"progression\",\"265\"]",
+        "date": "2026-07-31",
+        "operation": [
+          "advance-time"
+        ],
+        "head": {
+          "revision": 266,
+          "generation": 266,
+          "physicalSha256": "cab783424e7f8b34dccab742668f00891d595745fa6aa8f020690f38cfb284de",
+          "rawBytes": 2760415
+        },
+        "readMs": 4.600000001490116,
+        "readonlyPageBytes": 316671,
+        "casPageBytes": 316671,
+        "strictWorldRead": 0,
+        "fullWorldValidationCalls": 1,
+        "workerMs": 372.6000000014901,
+        "ledger": [
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0,
+            "revision": 266,
+            "sharedHistory": 810,
+            "sharedCommits": 265,
+            "intrinsicHistory": 1,
+            "intrinsicCommits": 1,
+            "historyReferencesRechecked": 811
+          }
+        ],
+        "retained": true
+      },
+      "candidate": {
+        "key": "operation:[\"attempt:[\\\"8fc2e266-005c-4c68-85a1-fdc73fc5ca81\\\",\\\"1\\\"]\",\"progression\",\"265\"]",
+        "date": "2026-07-31",
+        "operation": [
+          "advance-time"
+        ],
+        "head": {
+          "revision": 266,
+          "generation": 266,
+          "physicalSha256": "cab783424e7f8b34dccab742668f00891d595745fa6aa8f020690f38cfb284de",
+          "rawBytes": 2760415
+        },
+        "readMs": 0.7999999970197678,
+        "readonlyPageBytes": 0,
+        "casPageBytes": 316671,
+        "strictWorldRead": 0,
+        "fullWorldValidationCalls": 1,
+        "workerMs": 280.40000000596046,
+        "ledger": [
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0,
+            "revision": 266,
+            "sharedHistory": 810,
+            "sharedCommits": 265,
+            "intrinsicHistory": 1,
+            "intrinsicCommits": 1,
+            "historyReferencesRechecked": 811
+          }
+        ],
+        "retained": true
+      }
+    },
+    {
+      "baseline": {
+        "key": "operation:[\"attempt:[\\\"8fc2e266-005c-4c68-85a1-fdc73fc5ca81\\\",\\\"1\\\"]\",\"progression\",\"266\"]",
+        "date": "2026-07-31",
+        "operation": [
+          "school-action"
+        ],
+        "head": {
+          "revision": 267,
+          "generation": 267,
+          "physicalSha256": "e4d0cad4bc1af91720459367160a914dfe54408b9cbf180063a99efa46d30826",
+          "rawBytes": 2762806
+        },
+        "readMs": 2.899999998509884,
+        "readonlyPageBytes": 316693,
+        "casPageBytes": 316693,
+        "strictWorldRead": 0,
+        "fullWorldValidationCalls": 1,
+        "workerMs": 355.6000000014901,
+        "ledger": [
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0,
+            "revision": 267,
+            "sharedHistory": 811,
+            "sharedCommits": 266,
+            "intrinsicHistory": 2,
+            "intrinsicCommits": 1,
+            "historyReferencesRechecked": 813
+          }
+        ],
+        "retained": true
+      },
+      "candidate": {
+        "key": "operation:[\"attempt:[\\\"8fc2e266-005c-4c68-85a1-fdc73fc5ca81\\\",\\\"1\\\"]\",\"progression\",\"266\"]",
+        "date": "2026-07-31",
+        "operation": [
+          "school-action"
+        ],
+        "head": {
+          "revision": 267,
+          "generation": 267,
+          "physicalSha256": "e4d0cad4bc1af91720459367160a914dfe54408b9cbf180063a99efa46d30826",
+          "rawBytes": 2762806
+        },
+        "readMs": 0.9000000059604645,
+        "readonlyPageBytes": 0,
+        "casPageBytes": 316693,
+        "strictWorldRead": 0,
+        "fullWorldValidationCalls": 1,
+        "workerMs": 296,
+        "ledger": [
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0,
+            "revision": 267,
+            "sharedHistory": 811,
+            "sharedCommits": 266,
+            "intrinsicHistory": 2,
+            "intrinsicCommits": 1,
+            "historyReferencesRechecked": 813
+          }
+        ],
+        "retained": true
+      }
+    },
+    {
+      "baseline": {
+        "key": "operation:[\"attempt:[\\\"8fc2e266-005c-4c68-85a1-fdc73fc5ca81\\\",\\\"1\\\"]\",\"progression\",\"267\"]",
+        "date": "2026-07-31",
+        "operation": [
+          "school-action"
+        ],
+        "head": {
+          "revision": 268,
+          "generation": 268,
+          "physicalSha256": "dbfd13015eafc7a4506759503608760b5d656eb3ee790300896539adb62d1c71",
+          "rawBytes": 2775971
+        },
+        "readMs": 3.100000001490116,
+        "readonlyPageBytes": 316786,
+        "casPageBytes": 316786,
+        "strictWorldRead": 0,
+        "fullWorldValidationCalls": 1,
+        "workerMs": 300.20000000298023,
+        "ledger": [
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0,
+            "revision": 268,
+            "sharedHistory": 813,
+            "sharedCommits": 267,
+            "intrinsicHistory": 7,
+            "intrinsicCommits": 1,
+            "historyReferencesRechecked": 820
+          }
+        ],
+        "retained": true
+      },
+      "candidate": {
+        "key": "operation:[\"attempt:[\\\"8fc2e266-005c-4c68-85a1-fdc73fc5ca81\\\",\\\"1\\\"]\",\"progression\",\"267\"]",
+        "date": "2026-07-31",
+        "operation": [
+          "school-action"
+        ],
+        "head": {
+          "revision": 268,
+          "generation": 268,
+          "physicalSha256": "dbfd13015eafc7a4506759503608760b5d656eb3ee790300896539adb62d1c71",
+          "rawBytes": 2775971
+        },
+        "readMs": 1.3999999985098839,
+        "readonlyPageBytes": 0,
+        "casPageBytes": 316786,
+        "strictWorldRead": 0,
+        "fullWorldValidationCalls": 1,
+        "workerMs": 296.29999999701977,
+        "ledger": [
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0.09999999403953552,
+            "revision": 268,
+            "sharedHistory": 813,
+            "sharedCommits": 267,
+            "intrinsicHistory": 7,
+            "intrinsicCommits": 1,
+            "historyReferencesRechecked": 820
+          }
+        ],
+        "retained": true
+      }
+    },
+    {
+      "baseline": {
+        "key": "operation:[\"attempt:[\\\"8fc2e266-005c-4c68-85a1-fdc73fc5ca81\\\",\\\"1\\\"]\",\"progression\",\"268\"]",
+        "date": "2026-07-31",
+        "operation": [
+          "school-action"
+        ],
+        "head": {
+          "revision": 269,
+          "generation": 269,
+          "physicalSha256": "1ee9d69b4c59b7bbb7dab26a5bd534e98cc629077a8125202e52046299824305",
+          "rawBytes": 2789123
+        },
+        "readMs": 5.5,
+        "readonlyPageBytes": 317514,
+        "casPageBytes": 317514,
+        "strictWorldRead": 0,
+        "fullWorldValidationCalls": 1,
+        "workerMs": 292,
+        "ledger": [
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0,
+            "revision": 269,
+            "sharedHistory": 820,
+            "sharedCommits": 268,
+            "intrinsicHistory": 7,
+            "intrinsicCommits": 1,
+            "historyReferencesRechecked": 827
+          }
+        ],
+        "retained": true
+      },
+      "candidate": {
+        "key": "operation:[\"attempt:[\\\"8fc2e266-005c-4c68-85a1-fdc73fc5ca81\\\",\\\"1\\\"]\",\"progression\",\"268\"]",
+        "date": "2026-07-31",
+        "operation": [
+          "school-action"
+        ],
+        "head": {
+          "revision": 269,
+          "generation": 269,
+          "physicalSha256": "1ee9d69b4c59b7bbb7dab26a5bd534e98cc629077a8125202e52046299824305",
+          "rawBytes": 2789123
+        },
+        "readMs": 4.800000004470348,
+        "readonlyPageBytes": 0,
+        "casPageBytes": 317514,
+        "strictWorldRead": 0,
+        "fullWorldValidationCalls": 1,
+        "workerMs": 273.70000000298023,
+        "ledger": [
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0.10000000149011612,
+            "revision": 269,
+            "sharedHistory": 820,
+            "sharedCommits": 268,
+            "intrinsicHistory": 7,
+            "intrinsicCommits": 1,
+            "historyReferencesRechecked": 827
+          }
+        ],
+        "retained": true
+      }
+    },
+    {
+      "baseline": {
+        "key": "operation:[\"attempt:[\\\"8fc2e266-005c-4c68-85a1-fdc73fc5ca81\\\",\\\"1\\\"]\",\"progression\",\"269\"]",
+        "date": "2026-07-31",
+        "operation": [
+          "school-action"
+        ],
+        "head": {
+          "revision": 270,
+          "generation": 270,
+          "physicalSha256": "674fec019eeac07449576a0affb0c096422b435b3af58a3bc2371d84d96e946c",
+          "rawBytes": 2791508
+        },
+        "readMs": 3,
+        "readonlyPageBytes": 317962,
+        "casPageBytes": 317962,
+        "strictWorldRead": 0,
+        "fullWorldValidationCalls": 1,
+        "workerMs": 336,
+        "ledger": [
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0.10000000149011612,
+            "revision": 270,
+            "sharedHistory": 827,
+            "sharedCommits": 269,
+            "intrinsicHistory": 2,
+            "intrinsicCommits": 1,
+            "historyReferencesRechecked": 829
+          }
+        ],
+        "retained": true
+      },
+      "candidate": {
+        "key": "operation:[\"attempt:[\\\"8fc2e266-005c-4c68-85a1-fdc73fc5ca81\\\",\\\"1\\\"]\",\"progression\",\"269\"]",
+        "date": "2026-07-31",
+        "operation": [
+          "school-action"
+        ],
+        "head": {
+          "revision": 270,
+          "generation": 270,
+          "physicalSha256": "674fec019eeac07449576a0affb0c096422b435b3af58a3bc2371d84d96e946c",
+          "rawBytes": 2791508
+        },
+        "readMs": 0.7999999970197678,
+        "readonlyPageBytes": 0,
+        "casPageBytes": 317962,
+        "strictWorldRead": 0,
+        "fullWorldValidationCalls": 1,
+        "workerMs": 275.19999999552965,
+        "ledger": [
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0.10000000149011612,
+            "revision": 270,
+            "sharedHistory": 827,
+            "sharedCommits": 269,
+            "intrinsicHistory": 2,
+            "intrinsicCommits": 1,
+            "historyReferencesRechecked": 829
+          }
+        ],
+        "retained": true
+      }
+    },
+    {
+      "baseline": {
+        "key": "operation:[\"attempt:[\\\"8fc2e266-005c-4c68-85a1-fdc73fc5ca81\\\",\\\"1\\\"]\",\"progression\",\"270\"]",
+        "date": "2026-07-31",
+        "operation": [
+          "school-action"
+        ],
+        "head": {
+          "revision": 271,
+          "generation": 271,
+          "physicalSha256": "9c07fb25e143979782e9d8a71b327c351e744a47e36994b726c518fb6fa876a8",
+          "rawBytes": 2793893
+        },
+        "readMs": 3.5,
+        "readonlyPageBytes": 318027,
+        "casPageBytes": 318027,
+        "strictWorldRead": 0,
+        "fullWorldValidationCalls": 1,
+        "workerMs": 277.29999999701977,
+        "ledger": [
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0.10000000149011612,
+            "revision": 271,
+            "sharedHistory": 829,
+            "sharedCommits": 270,
+            "intrinsicHistory": 2,
+            "intrinsicCommits": 1,
+            "historyReferencesRechecked": 831
+          }
+        ],
+        "retained": true
+      },
+      "candidate": {
+        "key": "operation:[\"attempt:[\\\"8fc2e266-005c-4c68-85a1-fdc73fc5ca81\\\",\\\"1\\\"]\",\"progression\",\"270\"]",
+        "date": "2026-07-31",
+        "operation": [
+          "school-action"
+        ],
+        "head": {
+          "revision": 271,
+          "generation": 271,
+          "physicalSha256": "9c07fb25e143979782e9d8a71b327c351e744a47e36994b726c518fb6fa876a8",
+          "rawBytes": 2793893
+        },
+        "readMs": 2.2999999970197678,
+        "readonlyPageBytes": 0,
+        "casPageBytes": 318027,
+        "strictWorldRead": 0,
+        "fullWorldValidationCalls": 1,
+        "workerMs": 325.79999999701977,
+        "ledger": [
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0,
+            "revision": 271,
+            "sharedHistory": 829,
+            "sharedCommits": 270,
+            "intrinsicHistory": 2,
+            "intrinsicCommits": 1,
+            "historyReferencesRechecked": 831
+          }
+        ],
+        "retained": true
+      }
+    },
+    {
+      "baseline": {
+        "key": "operation:[\"attempt:[\\\"8fc2e266-005c-4c68-85a1-fdc73fc5ca81\\\",\\\"1\\\"]\",\"progression\",\"271\"]",
+        "date": "2026-07-31",
+        "operation": [
+          "school-action"
+        ],
+        "head": {
+          "revision": 272,
+          "generation": 272,
+          "physicalSha256": "e16fe2b39be13b7247540397306c121b70f1fae6dea0c2ef7a91a75cfe44eccb",
+          "rawBytes": 2796278
+        },
+        "readMs": 4.5,
+        "readonlyPageBytes": 318108,
+        "casPageBytes": 318108,
+        "strictWorldRead": 0,
+        "fullWorldValidationCalls": 1,
+        "workerMs": 251.10000000149012,
+        "ledger": [
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0.09999999403953552,
+            "revision": 272,
+            "sharedHistory": 831,
+            "sharedCommits": 271,
+            "intrinsicHistory": 2,
+            "intrinsicCommits": 1,
+            "historyReferencesRechecked": 833
+          }
+        ],
+        "retained": true
+      },
+      "candidate": {
+        "key": "operation:[\"attempt:[\\\"8fc2e266-005c-4c68-85a1-fdc73fc5ca81\\\",\\\"1\\\"]\",\"progression\",\"271\"]",
+        "date": "2026-07-31",
+        "operation": [
+          "school-action"
+        ],
+        "head": {
+          "revision": 272,
+          "generation": 272,
+          "physicalSha256": "e16fe2b39be13b7247540397306c121b70f1fae6dea0c2ef7a91a75cfe44eccb",
+          "rawBytes": 2796278
+        },
+        "readMs": 0.7999999970197678,
+        "readonlyPageBytes": 0,
+        "casPageBytes": 318108,
+        "strictWorldRead": 0,
+        "fullWorldValidationCalls": 1,
+        "workerMs": 281.5,
+        "ledger": [
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0,
+            "revision": 272,
+            "sharedHistory": 831,
+            "sharedCommits": 271,
+            "intrinsicHistory": 2,
+            "intrinsicCommits": 1,
+            "historyReferencesRechecked": 833
+          }
+        ],
+        "retained": true
+      }
+    },
+    {
+      "baseline": {
+        "key": "operation:[\"attempt:[\\\"8fc2e266-005c-4c68-85a1-fdc73fc5ca81\\\",\\\"1\\\"]\",\"progression\",\"272\"]",
+        "date": "2026-07-31",
+        "operation": [
+          "school-action"
+        ],
+        "head": {
+          "revision": 273,
+          "generation": 273,
+          "physicalSha256": "f5f2fa87e7bc8437c4a5a95d07e1b87575532bfc18dc537ab0bc7f47b334217a",
+          "rawBytes": 2798673
+        },
+        "readMs": 3.7000000029802322,
+        "readonlyPageBytes": 318193,
+        "casPageBytes": 318193,
+        "strictWorldRead": 0,
+        "fullWorldValidationCalls": 1,
+        "workerMs": 308,
+        "ledger": [
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0,
+            "revision": 273,
+            "sharedHistory": 833,
+            "sharedCommits": 272,
+            "intrinsicHistory": 2,
+            "intrinsicCommits": 1,
+            "historyReferencesRechecked": 835
+          }
+        ],
+        "retained": true
+      },
+      "candidate": {
+        "key": "operation:[\"attempt:[\\\"8fc2e266-005c-4c68-85a1-fdc73fc5ca81\\\",\\\"1\\\"]\",\"progression\",\"272\"]",
+        "date": "2026-07-31",
+        "operation": [
+          "school-action"
+        ],
+        "head": {
+          "revision": 273,
+          "generation": 273,
+          "physicalSha256": "f5f2fa87e7bc8437c4a5a95d07e1b87575532bfc18dc537ab0bc7f47b334217a",
+          "rawBytes": 2798673
+        },
+        "readMs": 0.8999999985098839,
+        "readonlyPageBytes": 0,
+        "casPageBytes": 318193,
+        "strictWorldRead": 0,
+        "fullWorldValidationCalls": 1,
+        "workerMs": 310.79999999701977,
+        "ledger": [
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0,
+            "revision": 273,
+            "sharedHistory": 833,
+            "sharedCommits": 272,
+            "intrinsicHistory": 2,
+            "intrinsicCommits": 1,
+            "historyReferencesRechecked": 835
+          }
+        ],
+        "retained": true
+      }
+    },
+    {
+      "baseline": {
+        "key": "operation:[\"attempt:[\\\"8fc2e266-005c-4c68-85a1-fdc73fc5ca81\\\",\\\"1\\\"]\",\"progression\",\"273\"]",
+        "date": "2026-08-01",
+        "operation": [
+          "school-action"
+        ],
+        "head": {
+          "revision": 274,
+          "generation": 274,
+          "physicalSha256": "b131105c97f44fc6bd62cfc62e98aa86ae00b77374028022393c5f4eefb69ac2",
+          "rawBytes": 2811878
+        },
+        "readMs": 3,
+        "readonlyPageBytes": 318267,
+        "casPageBytes": 318267,
+        "strictWorldRead": 0,
+        "fullWorldValidationCalls": 1,
+        "workerMs": 446.5,
+        "ledger": [
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0,
+            "revision": 274,
+            "sharedHistory": 835,
+            "sharedCommits": 273,
+            "intrinsicHistory": 7,
+            "intrinsicCommits": 1,
+            "historyReferencesRechecked": 842
+          }
+        ],
+        "retained": true
+      },
+      "candidate": {
+        "key": "operation:[\"attempt:[\\\"8fc2e266-005c-4c68-85a1-fdc73fc5ca81\\\",\\\"1\\\"]\",\"progression\",\"273\"]",
+        "date": "2026-08-01",
+        "operation": [
+          "school-action"
+        ],
+        "head": {
+          "revision": 274,
+          "generation": 274,
+          "physicalSha256": "b131105c97f44fc6bd62cfc62e98aa86ae00b77374028022393c5f4eefb69ac2",
+          "rawBytes": 2811878
+        },
+        "readMs": 0.8999999985098839,
+        "readonlyPageBytes": 0,
+        "casPageBytes": 318267,
+        "strictWorldRead": 0,
+        "fullWorldValidationCalls": 1,
+        "workerMs": 427.5,
+        "ledger": [
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0,
+            "revision": 274,
+            "sharedHistory": 835,
+            "sharedCommits": 273,
+            "intrinsicHistory": 7,
+            "intrinsicCommits": 1,
+            "historyReferencesRechecked": 842
+          }
+        ],
+        "retained": true
+      }
+    },
+    {
+      "baseline": {
+        "key": "operation:[\"attempt:[\\\"8fc2e266-005c-4c68-85a1-fdc73fc5ca81\\\",\\\"1\\\"]\",\"progression\",\"274\"]",
+        "date": "2026-08-01",
+        "operation": [
+          "p-draw"
+        ],
+        "head": {
+          "revision": 275,
+          "generation": 275,
+          "physicalSha256": "0127d4ee4e40337ab9b669394565a0289fcc015d3c4df4b4bef204bcc9133f04",
+          "rawBytes": 2815049
+        },
+        "readMs": 5.799999997019768,
+        "readonlyPageBytes": 318660,
+        "casPageBytes": 318660,
+        "strictWorldRead": 0,
+        "fullWorldValidationCalls": 1,
+        "workerMs": 223.10000000149012,
+        "ledger": [
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0.09999999403953552,
+            "revision": 275,
+            "sharedHistory": 842,
+            "sharedCommits": 274,
+            "intrinsicHistory": 1,
+            "intrinsicCommits": 1,
+            "historyReferencesRechecked": 843
+          }
+        ],
+        "retained": true
+      },
+      "candidate": {
+        "key": "operation:[\"attempt:[\\\"8fc2e266-005c-4c68-85a1-fdc73fc5ca81\\\",\\\"1\\\"]\",\"progression\",\"274\"]",
+        "date": "2026-08-01",
+        "operation": [
+          "p-draw"
+        ],
+        "head": {
+          "revision": 275,
+          "generation": 275,
+          "physicalSha256": "0127d4ee4e40337ab9b669394565a0289fcc015d3c4df4b4bef204bcc9133f04",
+          "rawBytes": 2815049
+        },
+        "readMs": 0.8999999985098839,
+        "readonlyPageBytes": 0,
+        "casPageBytes": 318660,
+        "strictWorldRead": 0,
+        "fullWorldValidationCalls": 1,
+        "workerMs": 200.89999999850988,
+        "ledger": [
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0,
+            "revision": 275,
+            "sharedHistory": 842,
+            "sharedCommits": 274,
+            "intrinsicHistory": 1,
+            "intrinsicCommits": 1,
+            "historyReferencesRechecked": 843
+          }
+        ],
+        "retained": true
+      }
+    },
+    {
+      "baseline": {
+        "key": "operation:[\"attempt:[\\\"8fc2e266-005c-4c68-85a1-fdc73fc5ca81\\\",\\\"1\\\"]\",\"progression\",\"275\"]",
+        "date": "2026-08-01",
+        "operation": [
+          "school-action"
+        ],
+        "head": {
+          "revision": 276,
+          "generation": 276,
+          "physicalSha256": "9bd69731e9f18c715914f318a7cd3c6e08c54c6effbae5e6b2f2a64949e8b16c",
+          "rawBytes": 2828222
+        },
+        "readMs": 3,
+        "readonlyPageBytes": 318926,
+        "casPageBytes": 318926,
+        "strictWorldRead": 0,
+        "fullWorldValidationCalls": 1,
+        "workerMs": 336.3999999985099,
+        "ledger": [
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0,
+            "revision": 276,
+            "sharedHistory": 843,
+            "sharedCommits": 275,
+            "intrinsicHistory": 7,
+            "intrinsicCommits": 1,
+            "historyReferencesRechecked": 850
+          }
+        ],
+        "retained": true
+      },
+      "candidate": {
+        "key": "operation:[\"attempt:[\\\"8fc2e266-005c-4c68-85a1-fdc73fc5ca81\\\",\\\"1\\\"]\",\"progression\",\"275\"]",
+        "date": "2026-08-01",
+        "operation": [
+          "school-action"
+        ],
+        "head": {
+          "revision": 276,
+          "generation": 276,
+          "physicalSha256": "9bd69731e9f18c715914f318a7cd3c6e08c54c6effbae5e6b2f2a64949e8b16c",
+          "rawBytes": 2828222
+        },
+        "readMs": 0.6000000014901161,
+        "readonlyPageBytes": 0,
+        "casPageBytes": 318926,
+        "strictWorldRead": 0,
+        "fullWorldValidationCalls": 1,
+        "workerMs": 261.69999999552965,
+        "ledger": [
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0,
+            "revision": 276,
+            "sharedHistory": 843,
+            "sharedCommits": 275,
+            "intrinsicHistory": 7,
+            "intrinsicCommits": 1,
+            "historyReferencesRechecked": 850
+          }
+        ],
+        "retained": true
+      }
+    },
+    {
+      "baseline": {
+        "key": "operation:[\"attempt:[\\\"8fc2e266-005c-4c68-85a1-fdc73fc5ca81\\\",\\\"1\\\"]\",\"progression\",\"276\"]",
+        "date": "2026-08-01",
+        "operation": [
+          "school-action"
+        ],
+        "head": {
+          "revision": 277,
+          "generation": 277,
+          "physicalSha256": "e6194afda271b72c80df954f542e7ed59e42e4e9c479f334d884a32a61b46a54",
+          "rawBytes": 2841409
+        },
+        "readMs": 4.100000001490116,
+        "readonlyPageBytes": 319416,
+        "casPageBytes": 319416,
+        "strictWorldRead": 0,
+        "fullWorldValidationCalls": 1,
+        "workerMs": 311.6000000014901,
+        "ledger": [
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0,
+            "revision": 277,
+            "sharedHistory": 850,
+            "sharedCommits": 276,
+            "intrinsicHistory": 7,
+            "intrinsicCommits": 1,
+            "historyReferencesRechecked": 857
+          }
+        ],
+        "retained": true
+      },
+      "candidate": {
+        "key": "operation:[\"attempt:[\\\"8fc2e266-005c-4c68-85a1-fdc73fc5ca81\\\",\\\"1\\\"]\",\"progression\",\"276\"]",
+        "date": "2026-08-01",
+        "operation": [
+          "school-action"
+        ],
+        "head": {
+          "revision": 277,
+          "generation": 277,
+          "physicalSha256": "e6194afda271b72c80df954f542e7ed59e42e4e9c479f334d884a32a61b46a54",
+          "rawBytes": 2841409
+        },
+        "readMs": 1.3999999985098839,
+        "readonlyPageBytes": 0,
+        "casPageBytes": 319416,
+        "strictWorldRead": 0,
+        "fullWorldValidationCalls": 1,
+        "workerMs": 300.79999999701977,
+        "ledger": [
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0,
+            "revision": 277,
+            "sharedHistory": 850,
+            "sharedCommits": 276,
+            "intrinsicHistory": 7,
+            "intrinsicCommits": 1,
+            "historyReferencesRechecked": 857
+          }
+        ],
+        "retained": true
+      }
+    },
+    {
+      "baseline": {
+        "key": "operation:[\"attempt:[\\\"8fc2e266-005c-4c68-85a1-fdc73fc5ca81\\\",\\\"1\\\"]\",\"progression\",\"277\"]",
+        "date": "2026-08-02",
+        "operation": [
+          "school-action"
+        ],
+        "head": {
+          "revision": 278,
+          "generation": 278,
+          "physicalSha256": "ac7f6014dc9478019adf2bdb5d421e2dba7a742a44b0f3726ea1a7cda234904a",
+          "rawBytes": 2858667
+        },
+        "readMs": 3.399999998509884,
+        "readonlyPageBytes": 319856,
+        "casPageBytes": 319856,
+        "strictWorldRead": 0,
+        "fullWorldValidationCalls": 1,
+        "workerMs": 386.5,
+        "ledger": [
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0.10000000149011612,
+            "revision": 278,
+            "sharedHistory": 857,
+            "sharedCommits": 277,
+            "intrinsicHistory": 9,
+            "intrinsicCommits": 1,
+            "historyReferencesRechecked": 866
+          }
+        ],
+        "retained": true
+      },
+      "candidate": {
+        "key": "operation:[\"attempt:[\\\"8fc2e266-005c-4c68-85a1-fdc73fc5ca81\\\",\\\"1\\\"]\",\"progression\",\"277\"]",
+        "date": "2026-08-02",
+        "operation": [
+          "school-action"
+        ],
+        "head": {
+          "revision": 278,
+          "generation": 278,
+          "physicalSha256": "ac7f6014dc9478019adf2bdb5d421e2dba7a742a44b0f3726ea1a7cda234904a",
+          "rawBytes": 2858667
+        },
+        "readMs": 0.8000000044703484,
+        "readonlyPageBytes": 0,
+        "casPageBytes": 319856,
+        "strictWorldRead": 0,
+        "fullWorldValidationCalls": 1,
+        "workerMs": 407.5,
+        "ledger": [
+          {
+            "stage": "ledger-proof-scope",
+            "ms": 0,
+            "revision": 278,
+            "sharedHistory": 857,
+            "sharedCommits": 277,
+            "intrinsicHistory": 9,
+            "intrinsicCommits": 1,
+            "historyReferencesRechecked": 866
+          }
+        ],
+        "retained": true
+      }
+    }
+  ]
+}

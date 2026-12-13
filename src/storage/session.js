@@ -85,16 +85,19 @@ export async function createStoredSession(storage,slot,{afterPersist,loadTgSourc
       const useSource=sourceAvailable,verifyRetained=retained;sourceAvailable=retained=false;
       ready();ensure(current.payload,'EMPTY','Slot is empty');
       ensure(!isDirectCareer(current.payload.world)||isIntegratedDirectCareer(current.payload.world)&&request.operations?.length&&request.operations.every(allowedDirectOp),'PHASE20_NOT_ACTIVE','This prepared profile or operation is not part of the formal direct career');
-      // A short-lived worker must still fence the token originally shown by its
-      // caller. Exact committed retries remain eligible for normal replay below.
+      const already=runtimeOf(current.payload.world).commits.some(c=>c.id===request.id&&c.attemptId===request.attemptId);
+      // A caller's displayed token may be old only for a committed replay.
       if(expectedToken!==undefined&&!sameToken(current.token,expectedToken)){
-        ensure(expectedToken?.careerId===current.token?.careerId&&runtimeOf(current.payload.world).commits.some(c=>c.id===request.id&&c.attemptId===request.attemptId),'STALE','Displayed slot changed; reload before continuing');
+        ensure(expectedToken?.careerId===current.token?.careerId&&already,'STALE','Displayed slot changed; reload before continuing');
       }
-      // Check exact durable bytes even for a duplicate return. CAS checks them
-      // once more when writing, closing races with a second tab.
-      const inspected=verifyRetained?await storage.inspectTransactionSuccessor(slot,current):
+      // New transactions are speculative on the private immutable world.
+      // Confirm head/generation here, then compare the exact old pages inside
+      // the same native CAS that publishes the result. A replay does not write,
+      // so it still needs its own exact byte inspection before acknowledging.
+      const inspected=verifyRetained&&already?await storage.inspectTransactionSuccessor(slot,current):
         await (storage.inspect?storage.inspect(slot,useSource?{readView:true}:undefined):storage.read(slot));
       ensure(inspected.token,'STALE','Slot was deleted');
+      if(verifyRetained)ensure(sameToken(inspected.token,current.token),'STALE','The retained slot changed; reload the saved career before continuing');
       if(!sameToken(inspected.token,current.token)){
         const disk=storage.inspect?await storage.read(slot):inspected;
         ensure(disk.payload&&disk.token?.careerId===current.token.careerId,'STALE','Slot now belongs to another career; do not replay an old career request');
@@ -103,10 +106,10 @@ export async function createStoredSession(storage,slot,{afterPersist,loadTgSourc
         const repeated=prepareWorldOperation(disk.payload.world,request);
         current=disk;return {committed:true,recoveryRequired:false,receipt:repeated.receipt,duplicate:true,token:structuredClone(disk.token)};
       }
-      const already=runtimeOf(current.payload.world).commits.some(c=>c.id===request.id&&c.attemptId===request.attemptId);
+      const authority=useSource&&storage.writeVerified?storage.claimTransactionSource?.(slot,current,inspected):null;
+      if(verifyRetained)ensure(authority,'STALE','The retained slot no longer has its native CAS authority');
       const needsTg=!already&&request.operations?.some(op=>['tg-career-start','tg-career-confirm','tg-career-finish'].includes(op.type));
       const tgSource=needsTg&&loadTgSource?await loadTgSource(current.payload.world):null;
-      const authority=useSource&&storage.writeVerified?storage.claimTransactionSource?.(slot,current,inspected):null;
       const next=authority?prepareWorldDraftForStoredCommit(current.payload.world,request,{tgSource,shareLedger:resident}):
         prepareWorldOperation(current.payload.world,request,{tgSource});
       if(next.duplicate)return {committed:true,recoveryRequired:false,receipt:next.receipt,duplicate:true,token:structuredClone(current.token)};

@@ -1,0 +1,1720 @@
+{
+  "scope": "Bounded isolated formal UI requests; r10197 original is read-only; no new career or three-year run.",
+  "matchedRequests": 28,
+  "restartOperationsPerArm": 0,
+  "runs": {
+    "base": {
+      "initialToken": [
+        10197,
+        10197
+      ],
+      "afterPairToken": [
+        10225,
+        10225
+      ],
+      "afterRestartToken": null,
+      "opCounts": {
+        "school-action": 15,
+        "tg-career-draw": 1,
+        "tg-career-start": 2,
+        "tg-career-confirm": 2,
+        "tg-career-finish": 2,
+        "panel-settlement-read": 2,
+        "finish-slot": 2,
+        "advance-time": 2
+      },
+      "academicActions": {
+        "support": 1
+      },
+      "v3Bytes": 139891386,
+      "v3Sha256": "7d4395d16ba4764dc5a073326e6a922c91efb5b42fc67aff55f733f9f6e29220",
+      "restartV3Sha256": null,
+      "navigationLoadMs": [
+        20961.20671700919,
+        19713.49058400665
+      ],
+      "loadReceiptStages": [
+        [
+          {
+            "stage": "input-inspect",
+            "ms": 70.30000001192093
+          }
+        ],
+        [
+          {
+            "stage": "validateAcademicHistory",
+            "ms": 1641.9000000059605
+          },
+          {
+            "stage": "validateAcademicHistory",
+            "ms": 1052.5
+          },
+          {
+            "stage": "validateWorldState",
+            "ms": 3746
+          },
+          {
+            "stage": "validateWorldState",
+            "ms": 8814.29999999702
+          },
+          {
+            "stage": "input-read",
+            "ms": 18137.40000000596
+          },
+          {
+            "stage": "input-inspect",
+            "ms": 66.19999998807907
+          }
+        ],
+        [
+          {
+            "stage": "input-inspect",
+            "ms": 33.79999999701977
+          }
+        ],
+        [
+          {
+            "stage": "validateAcademicHistory",
+            "ms": 1673.2000000029802
+          },
+          {
+            "stage": "validateAcademicHistory",
+            "ms": 1063
+          },
+          {
+            "stage": "validateWorldState",
+            "ms": 3961.1000000089407
+          },
+          {
+            "stage": "validateWorldState",
+            "ms": 8881.5
+          },
+          {
+            "stage": "input-read",
+            "ms": 16879.20000000298
+          },
+          {
+            "stage": "input-inspect",
+            "ms": 8.699999988079071
+          }
+        ]
+      ],
+      "firstTransaction": {
+        "g": 10198,
+        "op": [
+          "school-action"
+        ],
+        "date": "2028-02-21",
+        "slot": "p8",
+        "workerMs": 2063.4000000059605,
+        "prepareMs": 2019.5999999940395,
+        "draftMs": 1996.699999988079,
+        "coreMs": 1919.800000011921,
+        "persistMs": 14.800000011920929,
+        "academicProjectionMs": 1282.7999999970198,
+        "academicReplayMs": 1253.5,
+        "academicReplayCount": 187,
+        "academicReuseCommits": 0,
+        "academicSuffixReads": 0,
+        "academicSuffixRows": 0,
+        "academicSuffixMs": null,
+        "history": 32065,
+        "commits": 10198
+      },
+      "restartFirstTransaction": null,
+      "all": {
+        "workerMs": {
+          "n": 28,
+          "meanMs": 1488.6535714305937,
+          "p50Ms": 1805.800000011921,
+          "p95Ms": 2355.9000000059605,
+          "p99Ms": 2571.2000000029802,
+          "maxMs": 2571.2000000029802
+        },
+        "prepareMs": {
+          "n": 28,
+          "meanMs": 1451.4285714307002,
+          "p50Ms": 1782.7999999970198,
+          "p95Ms": 2321.7000000029802,
+          "p99Ms": 2499.5,
+          "maxMs": 2499.5
+        },
+        "draftMs": {
+          "n": 28,
+          "meanMs": 1426.3892857139665,
+          "p50Ms": 1762.0999999940395,
+          "p95Ms": 2276.199999988079,
+          "p99Ms": 2460.7000000029802,
+          "maxMs": 2460.7000000029802
+        },
+        "coreMs": {
+          "n": 28,
+          "meanMs": 1360.7500000015966,
+          "p50Ms": 1688.7000000029802,
+          "p95Ms": 2202.9000000059605,
+          "p99Ms": 2398.0999999940395,
+          "maxMs": 2398.0999999940395
+        },
+        "persistMs": {
+          "n": 28,
+          "meanMs": 9.600000001490116,
+          "p50Ms": 5.600000008940697,
+          "p95Ms": 20.900000005960464,
+          "p99Ms": 52.79999999701977,
+          "maxMs": 52.79999999701977
+        },
+        "academicProjectionMs": {
+          "n": 19,
+          "meanMs": 1311.0842105252177,
+          "p50Ms": 1302.5,
+          "p95Ms": 1681.9999999850988,
+          "p99Ms": 1681.9999999850988,
+          "maxMs": 1681.9999999850988
+        },
+        "academicReplayMs": {
+          "n": 28,
+          "meanMs": 868.0071428561849,
+          "p50Ms": 1178.5,
+          "p95Ms": 1447.5,
+          "p99Ms": 1660.3999999910593,
+          "maxMs": 1660.3999999910593
+        },
+        "academicSuffixMs": {
+          "n": 0
+        }
+      },
+      "warm": {
+        "workerMs": {
+          "n": 27,
+          "meanMs": 1467.366666668543,
+          "p50Ms": 1805.800000011921,
+          "p95Ms": 2355.9000000059605,
+          "p99Ms": 2571.2000000029802,
+          "maxMs": 2571.2000000029802
+        },
+        "prepareMs": {
+          "n": 27,
+          "meanMs": 1430.3851851876136,
+          "p50Ms": 1782.7999999970198,
+          "p95Ms": 2321.7000000029802,
+          "p99Ms": 2499.5,
+          "maxMs": 2499.5
+        },
+        "draftMs": {
+          "n": 27,
+          "meanMs": 1405.2666666667772,
+          "p50Ms": 1762.0999999940395,
+          "p95Ms": 2276.199999988079,
+          "p99Ms": 2460.7000000029802,
+          "maxMs": 2460.7000000029802
+        },
+        "coreMs": {
+          "n": 27,
+          "meanMs": 1340.0444444456587,
+          "p50Ms": 1688.7000000029802,
+          "p95Ms": 2202.9000000059605,
+          "p99Ms": 2398.0999999940395,
+          "maxMs": 2398.0999999940395
+        },
+        "persistMs": {
+          "n": 27,
+          "meanMs": 9.407407408511197,
+          "p50Ms": 5.600000008940697,
+          "p95Ms": 20.900000005960464,
+          "p99Ms": 52.79999999701977,
+          "maxMs": 52.79999999701977
+        },
+        "academicProjectionMs": {
+          "n": 18,
+          "meanMs": 1312.6555555545622,
+          "p50Ms": 1302.5,
+          "p95Ms": 1681.9999999850988,
+          "p99Ms": 1681.9999999850988,
+          "maxMs": 1681.9999999850988
+        },
+        "academicReplayMs": {
+          "n": 27,
+          "meanMs": 853.7296296286362,
+          "p50Ms": 1178.5,
+          "p95Ms": 1447.5,
+          "p99Ms": 1660.3999999910593,
+          "maxMs": 1660.3999999910593
+        },
+        "academicSuffixMs": {
+          "n": 0
+        }
+      },
+      "observedClickToNext": {
+        "n": 44,
+        "meanMs": 1059.75,
+        "p50Ms": 438.5,
+        "p95Ms": 2466.3999999910593,
+        "p99Ms": 3465.5,
+        "maxMs": 3465.5
+      },
+      "rows": [
+        {
+          "g": 10198,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-21",
+          "slot": "p8",
+          "workerMs": 2063.4000000059605,
+          "prepareMs": 2019.5999999940395,
+          "draftMs": 1996.699999988079,
+          "coreMs": 1919.800000011921,
+          "persistMs": 14.800000011920929,
+          "academicProjectionMs": 1282.7999999970198,
+          "academicReplayMs": 1253.5,
+          "academicReplayCount": 187,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 32065,
+          "commits": 10198
+        },
+        {
+          "g": 10199,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-21",
+          "slot": "dinner",
+          "workerMs": 1933.9000000059605,
+          "prepareMs": 1908.2999999970198,
+          "draftMs": 1886.699999988079,
+          "coreMs": 1813.1000000089407,
+          "persistMs": 5.600000008940697,
+          "academicProjectionMs": 1214.2999999821186,
+          "academicReplayMs": 1178.5,
+          "academicReplayCount": 187,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 32067,
+          "commits": 10199
+        },
+        {
+          "g": 10200,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-21",
+          "slot": "study1",
+          "workerMs": 2330,
+          "prepareMs": 2300.9000000059605,
+          "draftMs": 2268.5,
+          "coreMs": 2202,
+          "persistMs": 8.099999994039536,
+          "academicProjectionMs": 1417.800000011921,
+          "academicReplayMs": 1264.5,
+          "academicReplayCount": 187,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 32074,
+          "commits": 10200
+        },
+        {
+          "g": 10201,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-21",
+          "slot": "study2",
+          "workerMs": 2206.2000000029802,
+          "prepareMs": 2179.4000000059605,
+          "draftMs": 2141.1000000089407,
+          "coreMs": 2073.6000000089407,
+          "persistMs": 7.200000002980232,
+          "academicProjectionMs": 1315.699999988079,
+          "academicReplayMs": 1291.199999988079,
+          "academicReplayCount": 187,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 32081,
+          "commits": 10201
+        },
+        {
+          "g": 10202,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-21",
+          "slot": "study3",
+          "workerMs": 2255,
+          "prepareMs": 2213.6000000089407,
+          "draftMs": 2184.7000000029802,
+          "coreMs": 2105.5,
+          "persistMs": 20.900000005960464,
+          "academicProjectionMs": 1319.5000000149012,
+          "academicReplayMs": 1292.300000011921,
+          "academicReplayCount": 187,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 32088,
+          "commits": 10202
+        },
+        {
+          "g": 10203,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-21",
+          "slot": "private",
+          "workerMs": 2355.9000000059605,
+          "prepareMs": 2321.7000000029802,
+          "draftMs": 2276.199999988079,
+          "coreMs": 2202.9000000059605,
+          "persistMs": 11.5,
+          "academicProjectionMs": 1436.8999999761581,
+          "academicReplayMs": 1410,
+          "academicReplayCount": 187,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 32095,
+          "commits": 10203
+        },
+        {
+          "g": 10204,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-22",
+          "slot": "early",
+          "workerMs": 2571.2000000029802,
+          "prepareMs": 2499.5,
+          "draftMs": 2460.7000000029802,
+          "coreMs": 2398.0999999940395,
+          "persistMs": 52.79999999701977,
+          "academicProjectionMs": 1328.800000026822,
+          "academicReplayMs": 1276.2000000029802,
+          "academicReplayCount": 188,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 32103,
+          "commits": 10204
+        },
+        {
+          "g": 10205,
+          "op": [
+            "tg-career-draw"
+          ],
+          "date": "2028-02-22",
+          "slot": "early",
+          "workerMs": 426.90000000596046,
+          "prepareMs": 398.59999999403954,
+          "draftMs": 372.1000000089407,
+          "coreMs": 335.5,
+          "persistMs": 7.200000002980232,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 32104,
+          "commits": 10205
+        },
+        {
+          "g": 10206,
+          "op": [
+            "tg-career-start"
+          ],
+          "date": "2028-02-22",
+          "slot": "early",
+          "workerMs": 251.8999999910593,
+          "prepareMs": 188.90000000596046,
+          "draftMs": 175.19999998807907,
+          "coreMs": 148.70000000298023,
+          "persistMs": 10.300000011920929,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 32106,
+          "commits": 10206
+        },
+        {
+          "g": 10207,
+          "op": [
+            "tg-career-confirm"
+          ],
+          "date": "2028-02-22",
+          "slot": "early",
+          "workerMs": 556.5,
+          "prepareMs": 498.1000000089407,
+          "draftMs": 455,
+          "coreMs": 426.1000000089407,
+          "persistMs": 12.099999994039536,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 32114,
+          "commits": 10207
+        },
+        {
+          "g": 10208,
+          "op": [
+            "tg-career-finish"
+          ],
+          "date": "2028-02-22",
+          "slot": "early",
+          "workerMs": 249.90000000596046,
+          "prepareMs": 202.8999999910593,
+          "draftMs": 190,
+          "coreMs": 127.5,
+          "persistMs": 4.5,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 32115,
+          "commits": 10208
+        },
+        {
+          "g": 10209,
+          "op": [
+            "panel-settlement-read"
+          ],
+          "date": "2028-02-22",
+          "slot": "early",
+          "workerMs": 107.8999999910593,
+          "prepareMs": 85.29999999701977,
+          "draftMs": 64.70000000298023,
+          "coreMs": 29.200000002980232,
+          "persistMs": 4.5,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 32116,
+          "commits": 10209
+        },
+        {
+          "g": 10210,
+          "op": [
+            "finish-slot"
+          ],
+          "date": "2028-02-22",
+          "slot": "early",
+          "workerMs": 1778.7999999970198,
+          "prepareMs": 1755.4000000059605,
+          "draftMs": 1730.5,
+          "coreMs": 1658.2000000029802,
+          "persistMs": 4.9000000059604645,
+          "academicProjectionMs": 1397.5,
+          "academicReplayMs": 1377.9000000059605,
+          "academicReplayCount": 188,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 32117,
+          "commits": 10210
+        },
+        {
+          "g": 10211,
+          "op": [
+            "advance-time"
+          ],
+          "date": "2028-02-22",
+          "slot": "p1",
+          "workerMs": 1774.1000000089407,
+          "prepareMs": 1748.300000011921,
+          "draftMs": 1733,
+          "coreMs": 1609.5,
+          "persistMs": 6.800000011920929,
+          "academicProjectionMs": 1455.2000000029802,
+          "academicReplayMs": 1447.5,
+          "academicReplayCount": 188,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 32118,
+          "commits": 10211
+        },
+        {
+          "g": 10212,
+          "op": [
+            "tg-career-start"
+          ],
+          "date": "2028-02-22",
+          "slot": "p1",
+          "workerMs": 339.79999999701977,
+          "prepareMs": 265.1000000089407,
+          "draftMs": 246.29999999701977,
+          "coreMs": 213.29999999701977,
+          "persistMs": 15.099999994039536,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 32120,
+          "commits": 10212
+        },
+        {
+          "g": 10213,
+          "op": [
+            "tg-career-confirm"
+          ],
+          "date": "2028-02-22",
+          "slot": "p1",
+          "workerMs": 628.0999999940395,
+          "prepareMs": 538.2999999970198,
+          "draftMs": 507.40000000596046,
+          "coreMs": 465.8999999910593,
+          "persistMs": 14.200000002980232,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 32128,
+          "commits": 10213
+        },
+        {
+          "g": 10214,
+          "op": [
+            "tg-career-finish"
+          ],
+          "date": "2028-02-22",
+          "slot": "p1",
+          "workerMs": 308.09999999403954,
+          "prepareMs": 255.3999999910593,
+          "draftMs": 238.5,
+          "coreMs": 170.20000000298023,
+          "persistMs": 5,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 32129,
+          "commits": 10214
+        },
+        {
+          "g": 10215,
+          "op": [
+            "panel-settlement-read"
+          ],
+          "date": "2028-02-22",
+          "slot": "p1",
+          "workerMs": 143,
+          "prepareMs": 108.5,
+          "draftMs": 86.6000000089407,
+          "coreMs": 38.099999994039536,
+          "persistMs": 5.0999999940395355,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 32130,
+          "commits": 10215
+        },
+        {
+          "g": 10216,
+          "op": [
+            "finish-slot"
+          ],
+          "date": "2028-02-22",
+          "slot": "p1",
+          "workerMs": 2138,
+          "prepareMs": 2110.2000000029802,
+          "draftMs": 2090.7000000029802,
+          "coreMs": 1999.3999999910593,
+          "persistMs": 5.200000002980232,
+          "academicProjectionMs": 1681.9999999850988,
+          "academicReplayMs": 1660.3999999910593,
+          "academicReplayCount": 188,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 32131,
+          "commits": 10216
+        },
+        {
+          "g": 10217,
+          "op": [
+            "advance-time"
+          ],
+          "date": "2028-02-22",
+          "slot": "p2",
+          "workerMs": 1687.9000000059605,
+          "prepareMs": 1663.7999999970198,
+          "draftMs": 1650,
+          "coreMs": 1574.4000000059605,
+          "persistMs": 4.9000000059604645,
+          "academicProjectionMs": 1396.2999999970198,
+          "academicReplayMs": 1387.3999999910593,
+          "academicReplayCount": 188,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 32132,
+          "commits": 10217
+        },
+        {
+          "g": 10218,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-22",
+          "slot": "p3",
+          "workerMs": 1960.6000000089407,
+          "prepareMs": 1932.5,
+          "draftMs": 1910.7999999970198,
+          "coreMs": 1834.800000011921,
+          "persistMs": 4.299999997019768,
+          "academicProjectionMs": 1259.0000000149012,
+          "academicReplayMs": 1234.7000000029802,
+          "academicReplayCount": 188,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 32134,
+          "commits": 10218
+        },
+        {
+          "g": 10219,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-22",
+          "slot": "p4",
+          "workerMs": 1805.800000011921,
+          "prepareMs": 1782.7999999970198,
+          "draftMs": 1762.0999999940395,
+          "coreMs": 1688.7000000029802,
+          "persistMs": 5.5,
+          "academicProjectionMs": 1170.2000000029802,
+          "academicReplayMs": 1141.8999999910593,
+          "academicReplayCount": 188,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 32136,
+          "commits": 10219
+        },
+        {
+          "g": 10220,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-22",
+          "slot": "lunch",
+          "workerMs": 1809.2000000029802,
+          "prepareMs": 1787.6000000089407,
+          "draftMs": 1770.7000000029802,
+          "coreMs": 1696.5,
+          "persistMs": 4.5999999940395355,
+          "academicProjectionMs": 1168.699999988079,
+          "academicReplayMs": 1144.7999999970198,
+          "academicReplayCount": 188,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 32138,
+          "commits": 10220
+        },
+        {
+          "g": 10221,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-22",
+          "slot": "noon",
+          "workerMs": 2162.4000000059605,
+          "prepareMs": 2136.9000000059605,
+          "draftMs": 2105.1000000089407,
+          "coreMs": 2027.7000000029802,
+          "persistMs": 7,
+          "academicProjectionMs": 1225.2000000029802,
+          "academicReplayMs": 1199,
+          "academicReplayCount": 188,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 32145,
+          "commits": 10221
+        },
+        {
+          "g": 10222,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-22",
+          "slot": "p5",
+          "workerMs": 2280.9000000059605,
+          "prepareMs": 2247.6000000089407,
+          "draftMs": 2215.699999988079,
+          "coreMs": 2150.5999999940395,
+          "persistMs": 12.700000002980232,
+          "academicProjectionMs": 1302.5,
+          "academicReplayMs": 1277.2999999970198,
+          "academicReplayCount": 188,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 32152,
+          "commits": 10222
+        },
+        {
+          "g": 10223,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-22",
+          "slot": "p6",
+          "workerMs": 1956.2999999970198,
+          "prepareMs": 1933.7999999970198,
+          "draftMs": 1905.7000000029802,
+          "coreMs": 1827,
+          "persistMs": 4.5999999940395355,
+          "academicProjectionMs": 1261.3999999910593,
+          "academicReplayMs": 1235.7000000029802,
+          "academicReplayCount": 188,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 32154,
+          "commits": 10223
+        },
+        {
+          "g": 10224,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-22",
+          "slot": "p7",
+          "workerMs": 1834.6000000089407,
+          "prepareMs": 1813.7000000029802,
+          "draftMs": 1788.6000000089407,
+          "coreMs": 1712.7000000029802,
+          "persistMs": 4.200000002980232,
+          "academicProjectionMs": 1143.2000000029802,
+          "academicReplayMs": 1120.5999999940395,
+          "academicReplayCount": 188,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 32156,
+          "commits": 10224
+        },
+        {
+          "g": 10225,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-22",
+          "slot": "p8",
+          "workerMs": 1766,
+          "prepareMs": 1743.300000011921,
+          "draftMs": 1725.5999999940395,
+          "coreMs": 1652,
+          "persistMs": 5.200000002980232,
+          "academicProjectionMs": 1133.5999999940395,
+          "academicReplayMs": 1110.7999999970198,
+          "academicReplayCount": 188,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 32158,
+          "commits": 10225
+        }
+      ]
+    },
+    "broad": {
+      "initialToken": [
+        10197,
+        10197
+      ],
+      "afterPairToken": [
+        10225,
+        10225
+      ],
+      "afterRestartToken": null,
+      "opCounts": {
+        "school-action": 15,
+        "tg-career-draw": 1,
+        "tg-career-start": 2,
+        "tg-career-confirm": 2,
+        "tg-career-finish": 2,
+        "panel-settlement-read": 2,
+        "finish-slot": 2,
+        "advance-time": 2
+      },
+      "academicActions": {
+        "support": 1
+      },
+      "v3Bytes": 139891386,
+      "v3Sha256": "7d4395d16ba4764dc5a073326e6a922c91efb5b42fc67aff55f733f9f6e29220",
+      "restartV3Sha256": null,
+      "navigationLoadMs": [
+        17661.52776099625
+      ],
+      "loadReceiptStages": [
+        [
+          {
+            "stage": "input-inspect",
+            "ms": 39.599999994039536
+          }
+        ],
+        [
+          {
+            "stage": "validateAcademicHistory",
+            "ms": 1670.7000000029802
+          },
+          {
+            "stage": "validateAcademicHistory",
+            "ms": 1133.2000000029802
+          },
+          {
+            "stage": "validateWorldState",
+            "ms": 3958.300000011921
+          },
+          {
+            "stage": "validateWorldState",
+            "ms": 8951.90000000596
+          },
+          {
+            "stage": "input-read",
+            "ms": 14676.59999999404
+          },
+          {
+            "stage": "input-inspect",
+            "ms": 8.400000005960464
+          }
+        ]
+      ],
+      "firstTransaction": {
+        "g": 10198,
+        "op": [
+          "school-action"
+        ],
+        "date": "2028-02-21",
+        "slot": "p8",
+        "workerMs": 546.6000000089407,
+        "prepareMs": 499.5,
+        "draftMs": 472.29999999701977,
+        "coreMs": 436.20000000298023,
+        "persistMs": 15.700000002980232,
+        "academicProjectionMs": null,
+        "academicReplayMs": 0,
+        "academicReplayCount": 0,
+        "academicReuseCommits": 1,
+        "academicSuffixReads": 2,
+        "academicSuffixRows": 0,
+        "academicSuffixMs": 0.6000000089406967,
+        "history": 32065,
+        "commits": 10198
+      },
+      "restartFirstTransaction": null,
+      "all": {
+        "workerMs": {
+          "n": 28,
+          "meanMs": 342.8535714287843,
+          "p50Ms": 334.90000000596046,
+          "p95Ms": 584.7000000029802,
+          "p99Ms": 944.2000000029802,
+          "maxMs": 944.2000000029802
+        },
+        "prepareMs": {
+          "n": 28,
+          "meanMs": 302.7178571426443,
+          "p50Ms": 297.20000000298023,
+          "p95Ms": 549,
+          "p99Ms": 875.8999999910593,
+          "maxMs": 875.8999999910593
+        },
+        "draftMs": {
+          "n": 28,
+          "meanMs": 279.68214285693,
+          "p50Ms": 281.40000000596046,
+          "p95Ms": 520,
+          "p99Ms": 823.8999999910593,
+          "maxMs": 823.8999999910593
+        },
+        "coreMs": {
+          "n": 28,
+          "meanMs": 250.89285714232497,
+          "p50Ms": 250.20000000298023,
+          "p95Ms": 484.5,
+          "p99Ms": 791.8999999910593,
+          "maxMs": 791.8999999910593
+        },
+        "persistMs": {
+          "n": 28,
+          "meanMs": 11.021428570683513,
+          "p50Ms": 8.599999994039536,
+          "p95Ms": 17.799999997019768,
+          "p99Ms": 43.29999999701977,
+          "maxMs": 43.29999999701977
+        },
+        "academicProjectionMs": {
+          "n": 1,
+          "meanMs": 25.400000005960464,
+          "p50Ms": 25.400000005960464,
+          "p95Ms": 25.400000005960464,
+          "p99Ms": 25.400000005960464,
+          "maxMs": 25.400000005960464
+        },
+        "academicReplayMs": {
+          "n": 28,
+          "meanMs": 0.5464285718543189,
+          "p50Ms": 0,
+          "p95Ms": 0,
+          "p99Ms": 15.300000011920929,
+          "maxMs": 15.300000011920929
+        },
+        "academicSuffixMs": {
+          "n": 28,
+          "meanMs": 2.5928571426442693,
+          "p50Ms": 0.09999999403953552,
+          "p95Ms": 0.6000000089406967,
+          "p99Ms": 69.3999999910593,
+          "maxMs": 69.3999999910593
+        }
+      },
+      "warm": {
+        "workerMs": {
+          "n": 27,
+          "meanMs": 335.30740740729703,
+          "p50Ms": 334.90000000596046,
+          "p95Ms": 584.7000000029802,
+          "p99Ms": 944.2000000029802,
+          "maxMs": 944.2000000029802
+        },
+        "prepareMs": {
+          "n": 27,
+          "meanMs": 295.42962962940885,
+          "p50Ms": 297.20000000298023,
+          "p95Ms": 549,
+          "p99Ms": 875.8999999910593,
+          "maxMs": 875.8999999910593
+        },
+        "draftMs": {
+          "n": 27,
+          "meanMs": 272.5481481480378,
+          "p50Ms": 281.40000000596046,
+          "p95Ms": 520,
+          "p99Ms": 823.8999999910593,
+          "maxMs": 823.8999999910593
+        },
+        "coreMs": {
+          "n": 27,
+          "meanMs": 244.02962962896734,
+          "p50Ms": 250.20000000298023,
+          "p95Ms": 484.5,
+          "p99Ms": 791.8999999910593,
+          "maxMs": 791.8999999910593
+        },
+        "persistMs": {
+          "n": 27,
+          "meanMs": 10.848148147265116,
+          "p50Ms": 8.599999994039536,
+          "p95Ms": 17.799999997019768,
+          "p99Ms": 43.29999999701977,
+          "maxMs": 43.29999999701977
+        },
+        "academicProjectionMs": {
+          "n": 1,
+          "meanMs": 25.400000005960464,
+          "p50Ms": 25.400000005960464,
+          "p95Ms": 25.400000005960464,
+          "p99Ms": 25.400000005960464,
+          "maxMs": 25.400000005960464
+        },
+        "academicReplayMs": {
+          "n": 27,
+          "meanMs": 0.5666666671081826,
+          "p50Ms": 0,
+          "p95Ms": 0,
+          "p99Ms": 15.300000011920929,
+          "maxMs": 15.300000011920929
+        },
+        "academicSuffixMs": {
+          "n": 27,
+          "meanMs": 2.666666666114772,
+          "p50Ms": 0.09999999403953552,
+          "p95Ms": 0.30000001192092896,
+          "p99Ms": 69.3999999910593,
+          "maxMs": 69.3999999910593
+        }
+      },
+      "observedClickToNext": {
+        "n": 44,
+        "meanMs": 407.9181818179786,
+        "p50Ms": 353.3999999910593,
+        "p95Ms": 753.5999999940395,
+        "p99Ms": 1806.0,
+        "maxMs": 1806.0
+      },
+      "rows": [
+        {
+          "g": 10198,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-21",
+          "slot": "p8",
+          "workerMs": 546.6000000089407,
+          "prepareMs": 499.5,
+          "draftMs": 472.29999999701977,
+          "coreMs": 436.20000000298023,
+          "persistMs": 15.700000002980232,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 2,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0.6000000089406967,
+          "history": 32065,
+          "commits": 10198
+        },
+        {
+          "g": 10199,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-21",
+          "slot": "dinner",
+          "workerMs": 334.90000000596046,
+          "prepareMs": 303.70000000298023,
+          "draftMs": 284.1000000089407,
+          "coreMs": 250.70000000298023,
+          "persistMs": 11.599999994039536,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 2,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0.29999998211860657,
+          "history": 32067,
+          "commits": 10199
+        },
+        {
+          "g": 10200,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-21",
+          "slot": "study1",
+          "workerMs": 522.7999999970198,
+          "prepareMs": 492.6000000089407,
+          "draftMs": 447.8999999910593,
+          "coreMs": 411,
+          "persistMs": 8,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 7,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0.09999999403953552,
+          "history": 32074,
+          "commits": 10200
+        },
+        {
+          "g": 10201,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-21",
+          "slot": "study2",
+          "workerMs": 584.7000000029802,
+          "prepareMs": 549,
+          "draftMs": 520,
+          "coreMs": 484.5,
+          "persistMs": 14.600000008940697,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 7,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0.19999998807907104,
+          "history": 32081,
+          "commits": 10201
+        },
+        {
+          "g": 10202,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-21",
+          "slot": "study3",
+          "workerMs": 483,
+          "prepareMs": 446.79999999701977,
+          "draftMs": 413.09999999403954,
+          "coreMs": 375,
+          "persistMs": 15.299999997019768,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 7,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0.19999998807907104,
+          "history": 32088,
+          "commits": 10202
+        },
+        {
+          "g": 10203,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-21",
+          "slot": "private",
+          "workerMs": 483.40000000596046,
+          "prepareMs": 455,
+          "draftMs": 405.59999999403954,
+          "coreMs": 370.29999999701977,
+          "persistMs": 7.299999997019768,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 7,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0.20000000298023224,
+          "history": 32095,
+          "commits": 10203
+        },
+        {
+          "g": 10204,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-22",
+          "slot": "early",
+          "workerMs": 944.2000000029802,
+          "prepareMs": 875.8999999910593,
+          "draftMs": 823.8999999910593,
+          "coreMs": 791.8999999910593,
+          "persistMs": 43.29999999701977,
+          "academicProjectionMs": 25.400000005960464,
+          "academicReplayMs": 15.300000011920929,
+          "academicReplayCount": 1,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 8,
+          "academicSuffixRows": 1,
+          "academicSuffixMs": 69.3999999910593,
+          "history": 32103,
+          "commits": 10204
+        },
+        {
+          "g": 10205,
+          "op": [
+            "tg-career-draw"
+          ],
+          "date": "2028-02-22",
+          "slot": "early",
+          "workerMs": 388.20000000298023,
+          "prepareMs": 356,
+          "draftMs": 326.1000000089407,
+          "coreMs": 309.79999999701977,
+          "persistMs": 4.299999997019768,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 1,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0.09999999403953552,
+          "history": 32104,
+          "commits": 10205
+        },
+        {
+          "g": 10206,
+          "op": [
+            "tg-career-start"
+          ],
+          "date": "2028-02-22",
+          "slot": "early",
+          "workerMs": 184.70000000298023,
+          "prepareMs": 113,
+          "draftMs": 95.5,
+          "coreMs": 78.70000000298023,
+          "persistMs": 17.799999997019768,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 2,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0.10000000894069672,
+          "history": 32106,
+          "commits": 10206
+        },
+        {
+          "g": 10207,
+          "op": [
+            "tg-career-confirm"
+          ],
+          "date": "2028-02-22",
+          "slot": "early",
+          "workerMs": 343.09999999403954,
+          "prepareMs": 287.70000000298023,
+          "draftMs": 252.6000000089407,
+          "coreMs": 240,
+          "persistMs": 11.900000005960464,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 8,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0,
+          "history": 32114,
+          "commits": 10207
+        },
+        {
+          "g": 10208,
+          "op": [
+            "tg-career-finish"
+          ],
+          "date": "2028-02-22",
+          "slot": "early",
+          "workerMs": 167.90000000596046,
+          "prepareMs": 106.70000000298023,
+          "draftMs": 94.79999999701977,
+          "coreMs": 69.20000000298023,
+          "persistMs": 10.799999997019768,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 1,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0,
+          "history": 32115,
+          "commits": 10208
+        },
+        {
+          "g": 10209,
+          "op": [
+            "panel-settlement-read"
+          ],
+          "date": "2028-02-22",
+          "slot": "early",
+          "workerMs": 100.70000000298023,
+          "prepareMs": 73.09999999403954,
+          "draftMs": 60.29999999701977,
+          "coreMs": 41.3999999910593,
+          "persistMs": 4.700000002980232,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 1,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0,
+          "history": 32116,
+          "commits": 10209
+        },
+        {
+          "g": 10210,
+          "op": [
+            "finish-slot"
+          ],
+          "date": "2028-02-22",
+          "slot": "early",
+          "workerMs": 240.79999999701977,
+          "prepareMs": 217.5,
+          "draftMs": 204.20000000298023,
+          "coreMs": 172.09999999403954,
+          "persistMs": 3.8999999910593033,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 1,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0.20000000298023224,
+          "history": 32117,
+          "commits": 10210
+        },
+        {
+          "g": 10211,
+          "op": [
+            "advance-time"
+          ],
+          "date": "2028-02-22",
+          "slot": "p1",
+          "workerMs": 150.19999998807907,
+          "prepareMs": 124.19999998807907,
+          "draftMs": 115.09999999403954,
+          "coreMs": 70.20000000298023,
+          "persistMs": 6.600000008940697,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 1,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0,
+          "history": 32118,
+          "commits": 10211
+        },
+        {
+          "g": 10212,
+          "op": [
+            "tg-career-start"
+          ],
+          "date": "2028-02-22",
+          "slot": "p1",
+          "workerMs": 172.90000000596046,
+          "prepareMs": 109.79999999701977,
+          "draftMs": 92,
+          "coreMs": 77.40000000596046,
+          "persistMs": 16.099999994039536,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 2,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0,
+          "history": 32120,
+          "commits": 10212
+        },
+        {
+          "g": 10213,
+          "op": [
+            "tg-career-confirm"
+          ],
+          "date": "2028-02-22",
+          "slot": "p1",
+          "workerMs": 434.19999998807907,
+          "prepareMs": 316.29999999701977,
+          "draftMs": 282.90000000596046,
+          "coreMs": 269.79999999701977,
+          "persistMs": 14.599999994039536,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 8,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0,
+          "history": 32128,
+          "commits": 10213
+        },
+        {
+          "g": 10214,
+          "op": [
+            "tg-career-finish"
+          ],
+          "date": "2028-02-22",
+          "slot": "p1",
+          "workerMs": 146.70000000298023,
+          "prepareMs": 95.79999999701977,
+          "draftMs": 83.29999999701977,
+          "coreMs": 57.099999994039536,
+          "persistMs": 9.100000008940697,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 1,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0.10000000894069672,
+          "history": 32129,
+          "commits": 10214
+        },
+        {
+          "g": 10215,
+          "op": [
+            "panel-settlement-read"
+          ],
+          "date": "2028-02-22",
+          "slot": "p1",
+          "workerMs": 83.70000000298023,
+          "prepareMs": 59.099999994039536,
+          "draftMs": 48.20000000298023,
+          "coreMs": 32.099999994039536,
+          "persistMs": 4.5,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 1,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0,
+          "history": 32130,
+          "commits": 10215
+        },
+        {
+          "g": 10216,
+          "op": [
+            "finish-slot"
+          ],
+          "date": "2028-02-22",
+          "slot": "p1",
+          "workerMs": 218.8999999910593,
+          "prepareMs": 182.09999999403954,
+          "draftMs": 169,
+          "coreMs": 137.70000000298023,
+          "persistMs": 17.19999998807907,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 1,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0.09999999403953552,
+          "history": 32131,
+          "commits": 10216
+        },
+        {
+          "g": 10217,
+          "op": [
+            "advance-time"
+          ],
+          "date": "2028-02-22",
+          "slot": "p2",
+          "workerMs": 149.40000000596046,
+          "prepareMs": 121.30000001192093,
+          "draftMs": 102.90000000596046,
+          "coreMs": 71.29999999701977,
+          "persistMs": 4.5999999940395355,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 1,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0,
+          "history": 32132,
+          "commits": 10217
+        },
+        {
+          "g": 10218,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-22",
+          "slot": "p3",
+          "workerMs": 344.70000000298023,
+          "prepareMs": 308.20000000298023,
+          "draftMs": 282.69999998807907,
+          "coreMs": 251,
+          "persistMs": 14,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 2,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0.10000000894069672,
+          "history": 32134,
+          "commits": 10218
+        },
+        {
+          "g": 10219,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-22",
+          "slot": "p4",
+          "workerMs": 317.69999998807907,
+          "prepareMs": 294,
+          "draftMs": 278.90000000596046,
+          "coreMs": 247.5,
+          "persistMs": 5.5999999940395355,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 2,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0.20000000298023224,
+          "history": 32136,
+          "commits": 10219
+        },
+        {
+          "g": 10220,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-22",
+          "slot": "lunch",
+          "workerMs": 317.20000000298023,
+          "prepareMs": 290.09999999403954,
+          "draftMs": 275.19999998807907,
+          "coreMs": 245.20000000298023,
+          "persistMs": 5.100000008940697,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 2,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0.10000000894069672,
+          "history": 32138,
+          "commits": 10220
+        },
+        {
+          "g": 10221,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-22",
+          "slot": "noon",
+          "workerMs": 478.40000000596046,
+          "prepareMs": 443,
+          "draftMs": 420.90000000596046,
+          "coreMs": 390.79999999701977,
+          "persistMs": 16.200000002980232,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 7,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0.09999999403953552,
+          "history": 32145,
+          "commits": 10221
+        },
+        {
+          "g": 10222,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-22",
+          "slot": "p5",
+          "workerMs": 430.79999999701977,
+          "prepareMs": 406.70000000298023,
+          "draftMs": 385.5,
+          "coreMs": 347.29999999701977,
+          "persistMs": 6.5999999940395355,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 7,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0.10000000894069672,
+          "history": 32152,
+          "commits": 10222
+        },
+        {
+          "g": 10223,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-22",
+          "slot": "p6",
+          "workerMs": 358.5,
+          "prepareMs": 330.1000000089407,
+          "draftMs": 315.5,
+          "coreMs": 283.70000000298023,
+          "persistMs": 8.599999994039536,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 2,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0.09999999403953552,
+          "history": 32154,
+          "commits": 10223
+        },
+        {
+          "g": 10224,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-22",
+          "slot": "p7",
+          "workerMs": 324.3999999910593,
+          "prepareMs": 297.20000000298023,
+          "draftMs": 281.40000000596046,
+          "coreMs": 250.20000000298023,
+          "persistMs": 5.800000011920929,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 2,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0,
+          "history": 32156,
+          "commits": 10224
+        },
+        {
+          "g": 10225,
+          "op": [
+            "school-action"
+          ],
+          "date": "2028-02-22",
+          "slot": "p8",
+          "workerMs": 347.20000000298023,
+          "prepareMs": 321.70000000298023,
+          "draftMs": 297.20000000298023,
+          "coreMs": 262.90000000596046,
+          "persistMs": 4.799999997019768,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 2,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0.30000001192092896,
+          "history": 32158,
+          "commits": 10225
+        }
+      ]
+    }
+  }
+}

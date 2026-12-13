@@ -1,0 +1,776 @@
+--- a/src/runtime/academics.js
++++ b/src/runtime/academics.js
+@@ -1,3 +1,4 @@
++import {hasAppendOnlyPrefix} from './tracked-cow.js';
+ import {applyTransferRecognition,transferRecognitionInput} from './transfer-academics.js';
+ export {EIGHT_CAMPUS_POLICY,competitionLabel} from '../academics/campus-competition.js';
+ import {COMPLETE_RECORDS,COMPLETE_RECORDS_KEY} from '../academics/complete-records.js';
+@@ -25,7 +26,7 @@
+  '校系資格待核對':admissionProgrammeLabel(programmeId);
+ const runtime=w=>w.extensions['teacher-hell/world'];
+ const equal=(a,b)=>canonicalData(a)===canonicalData(b);
+-export const academicVersion=w=>runtime(w).history.find(h=>h.type==='academic')?.data.version??runtime(w).history.findLast(h=>h.type==='retry')?.data.academicPolicy??2;
++export const academicVersion=w=>trustedVersion(w)??runtime(w).history.find(h=>h.type==='academic')?.data.version??runtime(w).history.findLast(h=>h.type==='retry')?.data.academicPolicy??2;
+ const versionOf=s=>s.version??1;
+ const addDays=(date,n)=>new Date(Date.parse(date+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);
+ const annualAverage=(autumn,spring,pass,version)=>{const registered=c=>c.makeup?.registered??(c.makeup?c.makeup.mark>=pass?pass:Math.round(c.makeup.mark):0);return score((Math.max(version===2?autumn.originalMark??autumn.mark:autumn.mark,registered(autumn))+Math.max(version===2?spring.originalMark??spring.mark:spring.mark,registered(spring)))/2);};
+@@ -39,7 +40,90 @@
+ }
+ // Only an exclusive, unpublished transaction/ordered-command draft may follow its journal.
+ // Import validation still independently replays every academic row below.
+-const projections=new WeakMap();
++const projections=new WeakMap(), committedProjections=new WeakMap(), pendingProjections=new WeakMap();
++const academicHead=w=>JSON.stringify(w.random.academics??w.random.events);
++const binding=w=>JSON.stringify([w.identity.careerId,w.identity.attemptId,w.versions.rules,runtime(w).plan.calendarVersion]);
++function freezeOwnedProjection(x){
++ if(!x||typeof x!=='object'||Object.isFrozen(x))return;
++ for(const child of Object.values(x))freezeOwnedProjection(child);
++ Object.freeze(x);
++}
++function snapshot(w,state,version,hasPolicy){
++ const r=runtime(w);
++ freezeOwnedProjection(state);
++ return {history:r.history,revision:r.revision,identity:binding(w),head:academicHead(w),state,version,hasPolicy};
++}
++function trustedVersion(w){
++ const f=projections.get(w);
++ return f?.stored&&f.hasPolicy&&validStoredPrefix(w,f)?f.version:undefined;
++}
++function validStoredPrefix(w,f){
++ const r=runtime(w);
++ return binding(w)===f.identity&&hasAppendOnlyPrefix(r.history,f.prefix);
++}
++// The only cold seed comes from the existing strict validator's private,
++// synchronous proof for this exact, already immutable restored world.
++export function retainCheckedAcademicProjection(w,proof,{proposal=false}={}){
++ const checked=checkedAcademics.get(proof);
++ if(!checked||checked.history!==runtime(w).history||!Object.isFrozen(w)||!Object.isFrozen(checked.history))return;
++ const target=proposal?pendingProjections:committedProjections;
++ target.set(w,snapshot(w,checked.state,checked.version,checked.lastAcademic>=0));
++}
++// Called only after the storage layer's native commit resolves and it arms
++// the resulting exact object as the next source. No file or worker message
++// can construct a draft frame or publish speculative state.
++export function promoteStoredAcademicProjection(w){
++ const next=pendingProjections.get(w);
++ pendingProjections.delete(w);
++ if(next&&Object.isFrozen(w)&&next.history===runtime(w).history)committedProjections.set(w,next);
++ globalThis.phase26gPerf?.('academic-resident-publish',performance.now(),{retained:committedProjections.has(w)});
++}
++export function withStoredDraftAcademicProjection(w,prior,work){
++ const before=committedProjections.get(prior),r=runtime(prior);
++ if(!before||before.history!==r.history||before.revision!==r.revision||before.identity!==binding(prior)||
++    before.head!==academicHead(prior)||!Object.isFrozen(prior))return {result:work(false)};
++ const frame={stored:true,prefix:before.history,identity:before.identity,state:before.state,version:before.version,
++  hasPolicy:before.hasPolicy,head:before.head,cursor:before.history.length,seen:[],detached:false};
++ need(!projections.has(w),'academic projection already owned');
++ projections.set(w,frame);
++ try{
++  const result=work(true);
++  if(result.duplicate||!frame.stored||!validStoredPrefix(w,frame))return {result};
++  if(!updateStoredProjection(w,frame))return {result};
++  // The immutable COW successor, not this draft, will be the handoff key.
++  return {result,stage:next=>{
++   const nextHistory=runtime(next).history;
++   if(nextHistory.length===frame.cursor&&binding(next)===frame.identity&&academicHead(next)===frame.head)
++    pendingProjections.set(next,snapshot(next,frame.state,frame.version,frame.hasPolicy));
++   globalThis.phase26gPerf?.('academic-resident-stage',performance.now(),{staged:pendingProjections.has(next)});
++  }};
++ }finally{projections.delete(w);}
++}
++function updateStoredProjection(w,f){
++ const t=performance.now(),history=runtime(w).history,head=academicHead(w),version=academicVersion(w);
++ if(!validStoredPrefix(w,f)||history.length<f.cursor||version!==f.version||
++    !f.seen.every((row,i)=>row===history[f.prefix.length+i]))return false;
++ let random=f.head,academicRows=0;
++ for(let i=f.cursor;i<history.length;i++){
++  const h=history[i];
++  if(h.order!==i+1||h.attemptId!==w.identity.attemptId||h.type==='retry')return false;
++  if(h.type!=='academic')continue;
++  if(h.data.version!==version||JSON.stringify(h.data.randomBefore)!==random)return false;
++  random=JSON.stringify(h.data.randomAfter);academicRows++;
++ }
++ if(random!==head)return false;
++ if(academicRows){
++  if(!f.detached){f.state=structuredClone(f.state);f.detached=true;}
++  replayAcademicProjection(w,f.state,history,f.cursor,null);
++ }
++ globalThis.phase26gPerf?.('academic-resident-suffix',t,{rows:academicRows,historyRows:history.length-f.cursor});
++ for(let i=f.cursor;i<history.length;i++){
++  const h=history[i];if(h.type==='academic')sealReplayEvidence(h.data);
++  Object.freeze(h);f.seen.push(h);
++ }
++ f.hasPolicy||=academicRows>0;f.head=head;f.cursor=history.length;
++ return true;
++}
+ export const withAcademicProjection=(w,work)=>projectionScope(w,work,false);
+ // This entry point is reserved for the detached writable transaction world.
+ // Existing validation views may share rows or advance by historical slices.
+@@ -63,18 +147,28 @@
+  Object.freeze(value);
+ }
+ function replayAcademicProjection(w,s,history,start,rows){
++ const t=performance.now();let count=0;
+  for(let i=start;i<history.length;i++){
+   const h=history[i];
+   if(rows){
+    if(h.type==='academic'||h.type==='retry')sealReplayEvidence(h.data);
+    Object.freeze(h);rows.push(h);
+   }
++  if(h.type==='academic')count++;
+   if(h.type==='academic')applyAcademic(s,structuredClone(h.data.input),restoreRandom(h.data.randomBefore),h.data.version);
+  }
++ globalThis.phase26gPerf?.('academic-replay',t,{rows:count,historyRows:history.length-start});
+  return s;
+ }
+ function academicProjection(w){
+- const history=runtime(w).history,version=academicVersion(w),owned=projections.get(w);
++ const history=runtime(w).history,owned=projections.get(w);
++ if(owned?.stored){
++  if(updateStoredProjection(w,owned))return owned.state;
++  // Unrecognized history shape or RNG goes back to the existing replay
++  // path, without handing any projection from this proposal to the session.
++  Object.assign(owned,{stored:false,guarded:true,state:null,rows:[],identity:null,history:null});
++ }
++ const version=academicVersion(w);
+  if(!owned)return replayAcademicProjection(w,emptyAcademics(version),history,0,null);
+  if(!owned.guarded){
+   // Retain the forward-only contract of the independent checked views and
+--- a/src/runtime/annual.js
++++ b/src/runtime/annual.js
+@@ -1,3 +1,4 @@
++import {firstJournalRow} from './history-query.js';
+ import {isDirectCareer} from './phase20-rules.js';
+ import {isCampOpeningPosition} from './schedule.js';
+ import { compileCohortCompletion,beforeCohortCompletion } from './cohort.js';
+@@ -26,7 +27,7 @@
+  need(w.position.date===careerRange(state.plan.startYear,planMode(state.plan)).start&&w.position.slotId==='early','first summer opening required');
+  w.extensions[ANNUAL_KEY]={version:1,at:structuredClone(w.position),start:snapshot(w,'start'),relations:relations(w)};return w;
+ }
+-export function annualResult(w){return r(w).history.find(h=>h.type==='annual-success'&&h.data.year===w.position.serviceYear)??null;}
++export function annualResult(w){return firstJournalRow(w,'annual-success',h=>h.data.year===w.position.serviceYear)??null;}
+ export function annualBaseline(w,year=w.position.serviceYear){
+  const openings=r(w).history.filter(h=>h.type==='academic-opening');
+  return openings.find(h=>h.data.annual.start.year===year)?.data.annual??openings[0]?.data.previousAnnual??w.extensions[ANNUAL_KEY];
+--- a/src/runtime/campus.js
++++ b/src/runtime/campus.js
+@@ -1,3 +1,4 @@
++import {journalRows,firstJournalRow,lastJournalRow} from './history-query.js';
+ import {isDirectCareer} from './phase20-rules.js';
+ import {issueFollowupAllowed} from './event-candidates.js';
+ import {rejectedIssueReservation} from './issue-candidates.js';
+@@ -14,16 +15,17 @@
+ import { formalSlot,isFormal } from './schedule.js';
+ const r=w=>w.extensions['teacher-hell/world'];
+ const need=(ok,message)=>{if(!ok)throw new RangeError(`CAMPUS: ${message}`);};
+-export function schoolEnabled(w){return r(w).history.some(h=>h.type==='academic');}
+-export function pendingSchoolEvent(w){const state=r(w),stories=new Map(state.history.filter(h=>h.type==='story').map(h=>[h.eventId,h.data.state])),admitted=new Set(w.events.map(e=>e.id));return state.history.some(h=>h.type==='event-selection'&&h.data.selected.some(s=>s.date===w.position.date&&s.slotId===w.position.slotId&&!retiredAftercareReservation(w,s.eventId)&&!rejectedIssueReservation(w,s.eventId)&&!admitted.has(s.eventId)))||w.events.some(e=>{const story=stories.get(e.id);return e.choice&&e.choice.confirmedOptionId===null||story&&story.mode!=='ended'&&(story.mode!=='waiting'||story.dueDate<=w.position.date&&permitsStoryFollowup(w,e)&&issueFollowupAllowed(w,e.id));});}
+-export function readSchoolTodos(w){return w.events.filter(e=>e.type==='cumulative').map(e=>{const state=r(w).history.findLast(h=>h.type==='story'&&h.eventId===e.id)?.data.state,life=r(w).history.findLast(h=>h.type==='event-lifecycle'&&h.eventId===e.id)?.data.status;return {eventId:e.id,state:state?.mode==='ended'||life==='ended'?'completed':state?.mode==='waiting'&&state.dueDate>w.position.date?'deferred':'pending',eligible:!!state&&state.mode==='waiting'&&state.dueDate<=w.position.date&&issueFollowupAllowed(w,e.id)&&!formalSlot(w).slot.protected,dueDate:state?.dueDate??null};});}
+-export function schoolEventOccupied(w){return r(w).history.some(h=>h.cursor===r(w).plan.cursor&&h.eventId&&w.events.some(e=>e.id===h.eventId&&!/^(procedure:|activity:)/.test(e.definitionId)));}
++export function schoolEnabled(w){return !!firstJournalRow(w,'academic');}
++export function pendingSchoolEvent(w){const state=r(w),stories=new Map(journalRows(w,'story').map(h=>[h.eventId,h.data.state])),admitted=new Set(w.events.map(e=>e.id));return !!firstJournalRow(w,w.position.date,h=>h.type==='event-selection'&&h.data.selected.some(s=>s.date===w.position.date&&s.slotId===w.position.slotId&&!retiredAftercareReservation(w,s.eventId)&&!rejectedIssueReservation(w,s.eventId)&&!admitted.has(s.eventId)),'date')||w.events.some(e=>{const story=stories.get(e.id);return e.choice&&e.choice.confirmedOptionId===null||story&&story.mode!=='ended'&&(story.mode!=='waiting'||story.dueDate<=w.position.date&&permitsStoryFollowup(w,e)&&issueFollowupAllowed(w,e.id));});}
++export function readSchoolTodos(w){return w.events.filter(e=>e.type==='cumulative').map(e=>{const state=lastJournalRow(w,e.id,h=>h.type==='story','event')?.data.state,life=lastJournalRow(w,e.id,h=>h.type==='event-lifecycle','event')?.data.status;return {eventId:e.id,state:state?.mode==='ended'||life==='ended'?'completed':state?.mode==='waiting'&&state.dueDate>w.position.date?'deferred':'pending',eligible:!!state&&state.mode==='waiting'&&state.dueDate<=w.position.date&&issueFollowupAllowed(w,e.id)&&!formalSlot(w).slot.protected,dueDate:state?.dueDate??null};});}
++export function schoolEventOccupied(w){return !!firstJournalRow(w,r(w).plan.cursor,h=>h.eventId&&w.events.some(e=>e.id===h.eventId&&!/^(procedure:|activity:)/.test(e.definitionId)),'cursor');}
+ export function schoolActions(w){
+  need(isFormal(r(w).plan),'formal calendar required');const {day,slot}=formalSlot(w),id=w.position.slotId;
+  if(aftercareActive(w))return pendingSchoolEvent(w)?[]:['aftercare-admin','rest','private-life','todo'];
+- if(!slot.protected&&(pendingSchoolEvent(w)||schoolEventOccupied(w)))return [];
++ const pending=!slot.protected&&pendingSchoolEvent(w);
++ if(!slot.protected&&(pending||schoolEventOccupied(w)))return [];
+  if(slot.protected||['exam','assembly','class-meeting'].includes(slot.kind)||['lunch','noon','dinner'].includes(id))return ['automatic'];
+- if(pendingSchoolEvent(w))return [];
++ if(pending)return [];
+  if(id==='early')return ['routine','classwork','class-talk'];
+  if(slot.kind==='period')return ['automatic'];
+  if(id.startsWith('study')||day.kind==='grade3-saturday'&&id!=='private')return ['supervise','todo'];
+@@ -31,7 +33,7 @@
+  return ['rest','private-life','todo'];
+ }
+ export function compileCampus(w,activity){
+- const {day,slot}=formalSlot(w),state=r(w);need(slot.kind!=='period','ordinary calendar period does not generate a campus result');need(!state.history.some(h=>h.type==='campus'&&h.cursor===state.plan.cursor),'slot already has a school outcome');
++ const {day,slot}=formalSlot(w),state=r(w);need(slot.kind!=='period','ordinary calendar period does not generate a campus result');need(!firstJournalRow(w,state.plan.cursor,h=>h.type==='campus','cursor'),'slot already has a school outcome');
+  need(schoolActions(w).includes(activity)&&activity!=='todo','choose a legal free action; real todos use their story continuation');
+  // Fixed activity still occurs when a formal event occupies this slot; no free benefit.
+  if(pendingSchoolEvent(w))need(activity==='automatic','formal event has priority');
+--- a/src/runtime/career.js
++++ b/src/runtime/career.js
+@@ -1,3 +1,4 @@
++import {firstJournalRow} from './history-query.js';
+ import {postCareerContinuation,postCareerPlacements} from '../academics/admissions.js';
+ import {STABLE_ANONYMOUS_COHORT} from '../academics/learning.js';
+ import {isDirectCareer} from './phase20-rules.js';
+@@ -21,7 +22,7 @@
+ const runtime=w=>w.extensions['teacher-hell/world'];
+ const need=(ok,message)=>{if(!ok)throw new RangeError(`CAREER: ${message}`);};
+ const equal=(a,b)=>canonicalData(a)===canonicalData(b);
+-export const careerResult=w=>runtime(w).history.find(h=>h.type==='career-completion')??null;
++export const careerResult=w=>firstJournalRow(w,'career-completion')??null;
+ 
+ /** Only reports already checked by validateAnnualObservations enter this adapter.
+  * Shared records are referenced; just cohort headers and remapped rows are small projections. */
+--- /dev/null
++++ b/src/runtime/history-query.js
+@@ -0,0 +1,123 @@
++/** Derived indexes for the native V4 compiler, never a save or a validation authority.
++ * A private draft sees its exact committed prefix and a live-equivalent suffix.
++ * Store publication advances the index only after native CAS success. */
++import {hasAppendOnlyPrefix} from './tracked-cow.js';
++const runtime=w=>w.extensions['teacher-hell/world'];
++const durable=new WeakMap(),drafts=new WeakMap(),pending=new WeakMap();
++const bind=w=>JSON.stringify([w.identity.careerId,w.identity.attemptId,w.versions.rules,runtime(w).plan.calendarVersion]);
++const push=(map,k,row)=>{let values=map.get(k);if(!values)map.set(k,values=[]);values.push(row);};
++const fields=()=>({type:new Map(),date:new Map(),cursor:new Map(),event:new Map()});
++function add(i,row){
++ push(i.type,row.type,row);
++ if(row.at?.date)push(i.date,row.at.date,row);
++ if(Number.isInteger(row.cursor))push(i.cursor,row.cursor,row);
++ if(row.eventId!==null&&row.eventId!==undefined)push(i.event,row.eventId,row);
++}
++export function initializeCompilerHistory(w,{proposal=false}={}){
++ if(!Object.isFrozen(w)||!Object.isFrozen(runtime(w).history))return;
++ const history=runtime(w).history,lookup=fields();
++ for(const row of history)add(lookup,row);
++ const index={history,lookup,reducers:new Map()};
++ if(proposal)pending.set(w,{history,initialized:index});else durable.set(w,index);
++}
++export function withCompilerHistory(w,prior,work){
++ const base=durable.get(prior);
++ const f=base?.history===runtime(prior).history?{base,identity:bind(prior),offset:base.history.length,extra:fields(),reductions:new Map()}:null;
++ if(f)drafts.set(w,f);
++ try{
++  const result=work();
++  if(!f||result.result.duplicate||!sync(w,f))return result;
++  return {...result,stageHistory:next=>{
++   const r=runtime(next);
++   if(bind(next)===f.identity&&r.history.length===f.offset&&Object.isFrozen(r.history))
++    pending.set(next,{before:base,history:r.history,from:base.history.length});
++  }};
++ }finally{drafts.delete(w);}
++}
++export function publishCompilerHistory(w){
++ const entry=pending.get(w);
++ pending.delete(w);
++ if(!entry||entry.history!==runtime(w).history)return;
++ if(entry.initialized){durable.set(w,entry.initialized);return;}
++ // The serial session publishes the index only after durable success. The old
++ // world no longer matches index.history and cannot use the advanced index.
++ const index=entry.before;
++ const owner=index.history;
++ if(owner.length!==entry.from)return;
++ for(let k=entry.from;k<entry.history.length;k++)add(index.lookup,entry.history[k]);
++ for(const [spec,state] of index.reducers){
++  try{for(let k=entry.from;k<entry.history.length;k++){const row=entry.history[k];if(spec.accept(row))spec.apply(state,row);}}
++  catch{index.reducers.delete(spec);} // Cache only; the save is already durable.
++ }
++ index.history=entry.history;
++ durable.set(w,index);
++}
++function sync(w,f){
++ const history=runtime(w).history;
++ if(!hasAppendOnlyPrefix(history,f.base.history)||bind(w)!==f.identity||history.length<f.offset) return false;
++ // Rebuild only the speculative suffix when length changed: an operation may
++ // replace a row it just appended before calling another query.
++ f.extra=fields();
++ for(let k=f.base.history.length;k<history.length;k++)add(f.extra,history[k]);
++ f.offset=history.length;
++ return true;
++}
++const keys={type:r=>r.type,date:r=>r.at?.date,cursor:r=>r.cursor,event:r=>r.eventId};
++function parts(w,kind,key){
++ const f=drafts.get(w);
++ return f&&sync(w,f)?[f.base.lookup[kind].get(key)??[],f.extra[kind].get(key)??[]]:null;
++}
++export function journalRows(w,key,kind='type'){
++ const found=parts(w,kind,key);
++ if(found)return found[0].concat(found[1]);
++ return runtime(w).history.filter(h=>keys[kind](h)===key);
++}
++export function firstJournalRow(w,key,accept=()=>true,kind='type'){
++ const found=parts(w,kind,key);
++ return found?found[0].find(accept)??found[1].find(accept):
++  runtime(w).history.find(h=>keys[kind](h)===key&&accept(h));
++}
++export function lastJournalRow(w,key,accept=()=>true,kind='type'){
++ const found=parts(w,kind,key);
++ return found?found[1].findLast(accept)??found[0].findLast(accept):
++  runtime(w).history.findLast(h=>keys[kind](h)===key&&accept(h));
++}
++
++
++// Reducers share the same exact-prefix and durable-publication contract as
++// indexes. Draft state is never mutated back into the committed accumulator.
++export function compilerJournalProjection(w,spec){
++ const f=drafts.get(w);
++ if(!f||!sync(w,f))return null;
++ if(!f.base.reducers.has(spec)){
++  const state=spec.create();
++  for(const row of f.base.history)if(spec.accept(row))spec.apply(state,row);
++  f.base.reducers.set(spec,state);
++ }
++ const rows=runtime(w).history;
++ let owned=f.reductions.get(spec);
++ if(!owned||owned.rows.length>rows.length-f.base.history.length||
++    !owned.rows.every((row,i)=>rows[f.base.history.length+i]===row)){
++  owned={state:spec.fork(f.base.reducers.get(spec)),rows:[]};
++  f.reductions.set(spec,owned);
++ }
++ for(let i=f.base.history.length+owned.rows.length;i<rows.length;i++){
++  const row=rows[i];if(spec.accept(row))spec.apply(owned.state,row);owned.rows.push(row);
++ }
++ return owned.state;
++}
++
++
++// A reducer spec forks only the collection it actually edits. Objects inside
++// the durable Map must be treated as read-only; copy a modified row first.
++export function forkJournalMap(base){
++ const added=new Map();
++ return {get:k=>added.has(k)?added.get(k):base.get(k),has:k=>added.has(k)||base.has(k),
++  set:(k,v)=>added.set(k,v),
++  *values(){for(const [k,v] of base)yield added.has(k)?added.get(k):v;
++   for(const [k,v] of added)if(!base.has(k))yield v;}};
++}
++export function forkJournalSet(base){
++ const added=new Set();return {add:x=>added.add(x),has:x=>added.has(x)||base.has(x),
++  *[Symbol.iterator](){yield* base;for(const x of added)if(!base.has(x))yield x;}};
++}
+--- a/src/runtime/homeroom.js
++++ b/src/runtime/homeroom.js
+@@ -1,3 +1,4 @@
++import {firstJournalRow} from './history-query.js';
+ import {pendingPhase20Avg} from './phase20-avg-state.js';
+ import {isIntegratedDirectCareer} from './phase20-rules.js';
+ import {gradeAt} from '../calendar/calendar.js';
+@@ -24,7 +25,7 @@
+ }
+ const hasPriorResultForCurrentPeriod=w=>r(w).history.some(h=>h.type==='annual-success'&&h.data.year===w.position.serviceYear)&&
+  !(isIntegratedDirectCareer(w)&&gradeAt(w.position.date,r(w).plan.startYear)>w.position.serviceYear);
+-export const failureResult=w=>r(w).history.find(h=>h.type==='annual-failure'&&h.data.year===w.position.serviceYear)??null;
++export const failureResult=w=>firstJournalRow(w,'annual-failure',h=>h.data.year===w.position.serviceYear)??null;
+ export function crisisObservation(w){
+  const date=w.position.date,last=r(w).history.findLast(h=>h.type==='crisis-observation'),states=worldCrisisStates(w.numeric.evolution.world),risk=crisisFromStates(states);
+  const elapsed=last?Math.max(0,dayNumber(date)-dayNumber(last.at.date)):0;
+--- a/src/runtime/p-career-state.js
++++ b/src/runtime/p-career-state.js
+@@ -1,3 +1,4 @@
++import {compilerJournalProjection,forkJournalMap,forkJournalSet} from './history-query.js';
+ import {BALANCE_21D,hasBalance21D} from '../player/phase21d-balance.js';
+ import {isDirectCareer} from './phase20-rules.js';
+ /** The P-v1 journal is part of the existing world transaction history (not a
+@@ -48,6 +49,7 @@
+   if(h.type===prefix+'draw'){state.random=h.data.plan.random;state.attemptId=h.attemptId;}return;
+  }
+  draw=state.draws.get(h.data.occurrenceKey);
++ need(draw,'P 事件演出缺少抽選紀錄');draw={...draw};state.draws.set(h.data.occurrenceKey,draw);
+  if(h.type===prefix+'page'){draw.page=h.data.page;return;}
+  draw.completed=true;draw.settlement=h.data.receiptId;draw.completedAt=h.at.date;
+ }
+@@ -94,7 +96,9 @@
+  return journal;
+ }
+ export const progressionSlotSelections=(journal,position)=>journal.bySlot.get(slotKey(position.date,position.slotId))??[];
+-const projectedPCareerState=world=>progressionJournal(world)?.state??pCareerState(world);
++const pReducer=Object.freeze({create:historyFields,accept:h=>h.type.startsWith(prefix),apply:pEventData,
++ fork:s=>({...s,draws:forkJournalMap(s.draws),used:forkJournalSet(s.used)})});
++const projectedPCareerState=world=>progressionJournal(world)?.state??compilerJournalProjection(world,pReducer)??pCareerState(world);
+ function adoptedAt(world,state=projectedPCareerState(world)){
+  return pMode(world)&&!!state.adoption&&world.position.date>=state.adoption.eligibleFrom;
+ }
+--- a/src/runtime/phase20-avg-state.js
++++ b/src/runtime/phase20-avg-state.js
+@@ -1,3 +1,4 @@
++import {lastJournalRow} from './history-query.js';
+ import {isIntegratedDirectCareer} from './phase20-rules.js';
+ import {assertShape} from '../player/panel.js';
+ 
+@@ -10,7 +11,9 @@
+ export function pendingPhase20Avg(w){
+  if(!isIntegratedDirectCareer(w))return null;
+  const history=runtime(w).history;
+- const source=history.findLast(h=>sourceKind(h));
++ const transfer=lastJournalRow(w,'school-movement-check',h=>sourceKind(h));
++ const failure=lastJournalRow(w,'annual-failure',h=>sourceKind(h));
++ const source=(transfer?.order??-1)>(failure?.order??-1)?transfer:failure;
+  if(!source)return null;
+  const last=history.findLast(h=>h.data?.sourceId===source.id&&h.type.startsWith('phase20-avg-'));
+  return last?.type==='phase20-avg-finish'?null:{id:source.id,kind:sourceKind(source),page:last?.data.page??0,source};
+--- a/src/runtime/reviews.js
++++ b/src/runtime/reviews.js
+@@ -1,3 +1,4 @@
++import {journalRows,firstJournalRow,lastJournalRow} from './history-query.js';
+ import { aftercareOwnsSlot } from './aftercare-calendar.js';
+ /** Saved semester reports. History is the authority; viewing never samples or settles. */
+ import { ABILITY_NAMES, assertShape } from '../player/panel.js';
+@@ -11,8 +12,8 @@
+ const need=(ok,message)=>{if(!ok)throw new RangeError(message);};
+ const equal=(a,b)=>canonicalData(a)===canonicalData(b);
+ const abilities=w=>{const p=deriveWorldPanel(w.numeric.evolution.world);return Object.fromEntries(ABILITY_NAMES.map(n=>[n,p[n]]));};
+-const reports=w=>runtime(w).history.filter(h=>h.type==='semester-review');
+-const reads=w=>runtime(w).history.filter(h=>h.type==='semester-review-read');
++const reports=w=>journalRows(w,'semester-review');
++const reads=w=>journalRows(w,'semester-review-read');
+ 
+ /** Opt-in initialization only at the untouched, real first summer opening. Existing
+  * engineering date baselines must not be presented as completed semester play. */
+@@ -69,11 +70,11 @@
+ export function semesterReviewData(world){
+  const baseline=world.extensions[REVIEW_KEY];if(!baseline)return null;
+  const r=runtime(world),day=calendarDay(world.position.date,gradeAt(world.position.date,r.plan.startYear),r.plan.calendarVersion);
+- if(!day.finalReview||day.slots.at(-1).id!==world.position.slotId||!r.history.some(h=>h.type==='slot-complete'&&h.cursor===r.plan.cursor))return null;
++ if(!day.finalReview||day.slots.at(-1).id!==world.position.slotId||!firstJournalRow(world,r.plan.cursor,h=>h.type==='slot-complete','cursor'))return null;
+  const previous=reports(world).at(-1),periodId=world.position.statisticsPeriodId;
+  if(reports(world).some(h=>h.data.periodId===periodId))return null;
+  need(!pendingSemesterReview(world),'Read the previous semester report first');
+- need(!world.events.some(e=>{const story=r.history.findLast(h=>h.type==='story'&&h.eventId===e.id)?.data.state;return e.choice&&e.choice.confirmedOptionId===null||story&&story.mode!=='ended'&&(story.mode!=='waiting'||story.dueDate<=world.position.date); }),'Finish pending story presentation/decisions before the semester report');
++ need(!world.events.some(e=>{const story=lastJournalRow(world,e.id,h=>h.type==='story','event')?.data.state;return e.choice&&e.choice.confirmedOptionId===null||story&&story.mode!=='ended'&&(story.mode!=='waiting'||story.dueDate<=world.position.date); }),'Finish pending story presentation/decisions before the semester report');
+  const start=previous?.data.end??baseline.abilities,end=abilities(world),fromOrder=previous?.order??1,untilOrder=r.history.length;
+  return {version:1,periodId,from:previous?.at??baseline.at,fromOrder,untilOrder,start,end,delta:Object.fromEntries(ABILITY_NAMES.map(n=>[n,end[n]-start[n]])),events:representativeEvents(world,fromOrder,untilOrder),summary:'本期紀錄已保存；假期與尚未結束的事項依原時間繼續。'};
+ }
+--- a/src/runtime/schedule.js
++++ b/src/runtime/schedule.js
+@@ -1,3 +1,4 @@
++import {firstJournalRow} from './history-query.js';
+ import { SCHOOL_SUBJECTS } from '../world/school-subjects.js';
+ import {rejectedIssueReservation} from './issue-candidates.js';
+ import {currentPCareerStory,pAllowsTG,pCareerAction} from './p-career-state.js';
+@@ -64,7 +65,7 @@
+  assertShape(context,context.kind==='activity'?['kind','activityId']:['kind']);
+  need(['formal-event','activity','procedure','routine'].includes(context.kind),'CALENDAR_CONTEXT','Unknown calendar result channel');
+  if(aftercareActive(world)&&op.type==='open-event'&&context.kind==='formal-event')need(world.extensions['teacher-hell/world'].history.some(h=>h.type==='event-selection'&&h.data.selected.some(s=>s.eventId===op.event.id))&&!retiredAftercareReservation(world,op.event.id),'AFTERCARE','Aftercare formal events require a qualified registered reservation');
+- need(op.type==='transition-school-year'||op.type==='settle-school-year'||op.type==='read-semester-review'||op.type==='advance-time'||op.type==='aftercare-week'||!world.extensions['teacher-hell/world'].history.some(h=>h.type==='slot-complete'&&h.cursor===plan.cursor),'TIME_BARRIER','Completed slot is closed to further work; advance before starting another action');
++ need(op.type==='transition-school-year'||op.type==='settle-school-year'||op.type==='read-semester-review'||op.type==='advance-time'||op.type==='aftercare-week'||!firstJournalRow(world,plan.cursor,h=>h.type==='slot-complete','cursor'),'TIME_BARRIER','Completed slot is closed to further work; advance before starting another action');
+  if(['academic','campus','school-action','institution'].includes(op.type))need(context.kind==='routine'||context.kind==='procedure','CALENDAR_CONTEXT','School operations require routine/procedure context');
+  if(['advance-time','finish-slot','plan-vacation'].includes(op.type))return;
+  const domain=['story','draw-events','admit-event','event-lifecycle','event-exposure','school','open-event','fact','link-fact','claim','learn','belief','reveal','result','confirm-choice','stage','enrollment-reference','role'].includes(op.type);
+@@ -86,13 +87,13 @@
+ export function finishCalendarSlot(world,op){
+  assertShape(op,['type','completedActivityIds']);const r=world.extensions['teacher-hell/world'];need(isFormal(r.plan),'CALENDAR','Formal slot completion requires calendar');
+  const {slot}=formalSlot(world);need(Array.isArray(op.completedActivityIds)&&new Set(op.completedActivityIds).size===op.completedActivityIds.length&&JSON.stringify([...op.completedActivityIds].sort())===JSON.stringify([...slot.activityIds].sort()),'TIME_BARRIER','Must acknowledge exactly the occupied activities');
+- need(!r.history.some(h=>h.type==='event-selection'&&h.data.selected.some(s=>s.date===world.position.date&&s.slotId===world.position.slotId&&!retiredAftercareReservation(world,s.eventId)&&!rejectedIssueReservation(world,s.eventId)&&!world.events.some(e=>e.id===s.eventId))),'TIME_BARRIER','Admit the locked event before leaving its slot');
++ need(!firstJournalRow(world,'event-selection',h=>h.data.selected.some(s=>s.date===world.position.date&&s.slotId===world.position.slotId&&!retiredAftercareReservation(world,s.eventId)&&!rejectedIssueReservation(world,s.eventId)&&!world.events.some(e=>e.id===s.eventId))),'TIME_BARRIER','Admit the locked event before leaving its slot');
+  need(!world.events.some(e=>e.choice&&e.choice.confirmedOptionId===null),'TIME_BARRIER','Unresolved player decision blocks time');
+- need(!r.history.some(h=>h.type==='slot-complete'&&h.cursor===r.plan.cursor),'DUPLICATE','Slot already completed');
++ need(!firstJournalRow(world,r.plan.cursor,h=>h.type==='slot-complete','cursor'),'DUPLICATE','Slot already completed');
+ }
+ export function advanceFormalSlot(world,op){
+  const r=world.extensions['teacher-hell/world'];need(op.steps===1,'TIME_BARRIER','Formal time advances exactly one legal slot; vacation drivers must stop at each required operation');
+- need(r.history.some(h=>h.type==='slot-complete'&&h.cursor===r.plan.cursor),'TIME_BARRIER','Complete current slot before advancing');
++ need(firstJournalRow(world,r.plan.cursor,h=>h.type==='slot-complete','cursor'),'TIME_BARRIER','Complete current slot before advancing');
+  need(!world.events.some(e=>e.choice&&e.choice.confirmedOptionId===null),'TIME_BARRIER','Unresolved player decision blocks time');
+  const next=nextPosition(world.position,r.plan.startYear,planMode(r.plan),r.plan.calendarVersion);
+  world.position=next;r.plan.cursor=cursorFor(next.date,next.slotId,r.plan.startYear,r.plan.calendarVersion);
+@@ -166,7 +167,7 @@
+ /** Milestones are permissions for the later annual controller, never a pass/fail verdict. */
+ export function calendarMilestones(world){
+  const plan=world.extensions['teacher-hell/world'].plan;need(isFormal(plan),'CALENDAR','Formal calendar required');
+- const {day}=formalSlot(world),complete=world.extensions['teacher-hell/world'].history.some(h=>h.type==='slot-complete'&&h.cursor===plan.cursor),lastSlot=day.slots.at(-1).id===world.position.slotId;
++ const {day}=formalSlot(world),complete=firstJournalRow(world,plan.cursor,h=>h.type==='slot-complete','cursor'),lastSlot=day.slots.at(-1).id===world.position.slotId;
+  const ready=complete&&lastSlot&&!world.events.some(e=>e.choice&&e.choice.confirmedOptionId===null),y=Number(world.position.date.slice(0,4)),meta=yearData(y);
+  return {semesterReviewReady:ready&&day.finalReview,annualSettlementReady:ready&&day.annualBoundary,postAnnualSummer:y>plan.startYear&&world.position.date>meta.springFinal&&world.position.date<meta.autumnStart,backgroundProceduresContinue:true};
+ }
+--- a/src/runtime/tg-career-state.js
++++ b/src/runtime/tg-career-state.js
+@@ -1,3 +1,4 @@
++import {compilerJournalProjection,forkJournalMap,forkJournalSet,firstJournalRow} from './history-query.js';
+ import {BALANCE_21D,hasBalance21D} from '../player/phase21d-balance.js';
+ import {storyAbilityAverage} from '../player/p-state.js';
+ import {isDirectCareer} from './phase20-rules.js';
+@@ -38,16 +39,22 @@
+ export function enableTgCareerHistoryIndex(w){
+  ownedIndexes.set(w,null);
+ }
++function acceptDraw(index,h){
++ index.dates.set(h.at.date,h.data);index.latest=h;
++ for(const s of h.data.selected)index.used.add(s.storyId);
++ if(h.data.zero!==null)index.zeroIndex=(index.zeroIndex+1)%zeroPool.lineCount;
++}
++const drawReducer=Object.freeze({create:()=>emptyIndex(null),accept:h=>h.type===entryType,apply:acceptDraw,
++ fork:s=>({...s,dates:forkJournalMap(s.dates),used:forkJournalSet(s.used)})});
+ function journal(w,fresh=false){
++ if(!fresh&&!ownedIndexes.has(w)){const projection=compilerJournalProjection(w,drawReducer);if(projection)return projection;}
+  const rows=get(w).history,owned=!fresh&&ownedIndexes.has(w);
+  let index=owned?ownedIndexes.get(w):null;
+  if(index?.rows!==rows||index.cursor>rows.length)index=emptyIndex(rows);
+  for(;index.cursor<rows.length;index.cursor++){
+   const h=rows[index.cursor];
+   if(h.type===entryType){
+-   index.dates.set(h.at.date,h.data);index.latest=h;
+-   for(const s of h.data.selected)index.used.add(s.storyId);
+-   if(h.data.zero!==null)index.zeroIndex=(index.zeroIndex+1)%zeroPool.lineCount;
++   acceptDraw(index,h);
+   }else if(owned&&lifecycleTypes.has(h.type)){
+    let entries=index.lifecycle.get(h.eventId);
+    if(!entries)index.lifecycle.set(h.eventId,entries=new Map());
+@@ -94,7 +101,7 @@
+   zeroLine:lock.zero!==null&&day.slots.at(-1)?.id===w.position.slotId?zeroPool.lines[lock.zero]:null};
+ }
+ export function guardTgCareerTime(w){
+- if(!(ownedIndexes.has(w)?journal(w).latest:get(w).history.some(h=>h.type===entryType)))return;
++ if(!(ownedIndexes.has(w)?journal(w).latest:firstJournalRow(w,entryType)))return;
+  const p=tgCareerProgress(w,true);
+  need(!p.action,'須先透過交易鎖定今日正式事件');
+  need(!p.blocked,'此時段有已保存但未完成的正式事件，不得略過或代結算','TG_PRESENTATION_PENDING');
+@@ -166,9 +173,8 @@
+ export function tgCareerStatus(w,reservation){
+  if(!reservation)return null;
+  const {eventId,stageId}=tgCareerEventIdentity(w,reservation);
+- const rows=get(w).history;
+  const owned=ownedIndexes.has(w),entries=owned?journal(w).lifecycle.get(eventId):null;
+- const find=owned?type=>entries?.get(type):type=>rows.find(h=>h.type===type&&h.eventId===eventId);
++ const find=owned?type=>entries?.get(type):type=>firstJournalRow(w,eventId,h=>h.type===type,'event');
+  const started=find('tg-career-start'),confirmed=find('tg-career-confirm'),finished=find('tg-career-finish');
+  return {eventId,stageId,started:!!started,finished:!!finished,confirmed:confirmed?.data??null};
+ }
+--- a/src/runtime/tracked-cow.js
++++ b/src/runtime/tracked-cow.js
+@@ -19,7 +19,9 @@
+    if(prev&&prev.base===v)return prev.proxy;
+    const nested=draft(v,Array.isArray(v)&&['history','commits'].includes(k));r.children.set(k,{base:v,proxy:nested});return nested;
+   },
+-  set(_,k,v){r.children.delete(k);r.dirty.add(k);return Reflect.set(modify(),k,v);},
++  set(_,k,v){
++   if(ledgerRows&&k==='length'&&Number(v)<base.length)r.prefixTruncated=true;
++   r.children.delete(k);r.dirty.add(k);return Reflect.set(modify(),k,v);},
+   deleteProperty(_,k){r.children.delete(k);r.dirty.add(k);return Reflect.deleteProperty(modify(),k);},
+   has:(_,k)=>Reflect.has(object(),k),
+   ownKeys:()=>Reflect.ownKeys(object()),
+@@ -32,6 +34,15 @@
+  drafts.set(proxy,r);return proxy;
+ }
+ export const beginDraft=draft;
++// Only the actual compiler array proxy rooted at this exact immutable ledger
++// gets a prefix witness. Any old-index write, truncation or array replacement
++// invalidates it, even if length/revision happen to coincide.
++export function hasAppendOnlyPrefix(value,base){
++ const d=drafts.get(value);
++ if(!d||d.prefixTruncated||d.base!==base||!Object.isFrozen(base)||value.length<base.length)return false;
++ return [...d.dirty].every(k=>k==='length'||typeof k==='string'&&
++   /^(0|[1-9][0-9]*)$/.test(k)&&Number(k)>=base.length);
++}
+ export function finishDraft(v){
+  const memo=new Map();
+  function visit(x,force=false){
+--- a/src/runtime/transactions.js
++++ b/src/runtime/transactions.js
+@@ -1,3 +1,4 @@
++import {withCompilerHistory,firstJournalRow,lastJournalRow} from './history-query.js';
+ import {COMPLETE_RECORDS,COMPLETE_RECORDS_KEY} from '../academics/complete-records.js';
+ import {INITIAL_ACADEMIC_LEVEL,INITIAL_ACADEMIC_KEY} from '../academics/learning.js';
+ import {phase21dNarrationStep} from './phase21d-narration.js';
+@@ -32,7 +33,7 @@
+ import { initializeSemesterReviews, pendingSemesterReview, semesterReviewData, acknowledgeSemesterReview } from './reviews.js';
+ import { initializeAnnualObservations,compileAnnualSuccess,compileThreeYearCohortCompletion,annualResult,ANNUAL_KEY,openAnnualObservations } from './annual.js';
+ import { compileInstitution,tickOperation } from './procedures.js';
+-import { compileAcademic,academicState,academicSupportActiveIds,withAcademicProjection,withDraftAcademicProjection,academicSupportDue,academicVersion } from './academics.js';
++import { compileAcademic,academicState,academicSupportActiveIds,withAcademicProjection,withDraftAcademicProjection,withStoredDraftAcademicProjection,academicSupportDue,academicVersion } from './academics.js';
+ import { compileCampus,schoolEnabled,schoolActions,schoolEventOccupied } from './campus.js';
+ import { formalSlot,calendarMilestones,teacherTenureAt } from './schedule.js';
+ import { assessmentCalendar,planMode,THREE_YEAR,newThreeYearStart,semester,teachingTerm,yearData,nextPosition } from '../calendar/calendar.js';
+@@ -217,7 +218,7 @@
+     return numericSession;
+   }
+   if(!aftercareAdoption(world)){const adoption=adoptionData(world);if(adoption)history(world,command,'aftercare-adoption',null,null,[],adoption);}
+-  ensure(storyInternal||npcInternal||['story','institution-tick'].includes(op.type)||!r.history.some(h=>h.type==='homeroom-result'&&h.data.effectiveAt),'YEAR_FAILED','No ordinary actions after effective interruption');
++  ensure(storyInternal||npcInternal||['story','institution-tick'].includes(op.type)||!firstJournalRow(world,'homeroom-result',h=>h.data.effectiveAt),'YEAR_FAILED','No ordinary actions after effective interruption');
+   ensure(!pendingSemesterReview(world)||['read-semester-review','institution-tick'].includes(op.type),'REVIEW_PENDING','Read the saved semester review before continuing');
+   if(['finish-slot','advance-time','school-action','campus'].includes(op.type)){guardPCareerTime(world);guardTgCareerTime(world);}
+   if(['draw-events','admit-event','story'].includes(op.type))ensure(pAllowsTG(world),'P_DATE_OWNERSHIP','P 日期不能執行 T/G 正式故事');
+@@ -327,7 +328,7 @@
+     assertShape(op,['type']);ensure(command.actorId===world.identity.playerId,'ACTOR','Only the player continues a year');
+     syncNumeric(world,numericSession);const n=numericSession.world(),target=n.registry.academicYear+1,y=yearData(target),next=nextPosition(world.position,r.plan.startYear,planMode(r.plan),r.plan.calendarVersion);
+     ensure(world.extensions[ANNUAL_KEY]&&annualResult(world),'ANNUAL_PENDING','A verified annual success is required');
+-    ensure(next.date===y.summerCamp&&isCampOpeningPosition(r.plan,next)&&r.history.some(h=>h.type==='slot-complete'&&h.cursor===r.plan.cursor),'TIME','Transition immediately before the next summer camp');
++    ensure(next.date===y.summerCamp&&isCampOpeningPosition(r.plan,next)&&firstJournalRow(world,r.plan.cursor,h=>h.type==='slot-complete','cursor'),'TIME','Transition immediately before the next summer camp');
+     ensure(world.position.serviceYear<3,'ANNUAL','The original cohort ends after its third year; no new cohort opens');
+     applyDepartureHoliday(world,command,numericSession,receipt);
+     numericSession=execute(world,command,{type:'school',basisFactId:null,change:{type:'school-year',academicYear:target}},numericSession,receipt,false,false,true);
+@@ -417,7 +418,7 @@
+   } else if(op.type==='register-event-catalogue'){
+     history(world,command,'event-catalogue',null,null,[],registerEventCatalogue(world,op));
+   } else if(op.type==='draw-events'){
+-    ensure(!r.history.some(h=>h.type==='tg-career-draw'&&h.at.date===world.position.date),
++    ensure(!firstJournalRow(world,world.position.date,h=>h.type==='tg-career-draw','date'),
+       'TG_CAREER','正式 T/G 日鎖不接受舊代表事件的抽選');
+     syncNumeric(world,numericSession);
+     const data=selectWorldEvents(world,op,command,receipt);
+@@ -575,22 +576,22 @@
+     if(!task){task=weekStartData(world);history(world,command,'aftercare-week-start',null,null,[],task);}
+     for(let count=0;count<160;count++){
+       syncNumeric(world,numericSession);
+-      if(!isDirectCareer(world)&&world.extensions[HOMEROOM_KEY]&&!r.history.some(h=>h.type==='crisis-observation'&&h.at.date===world.position.date)&&!annualResult(world))history(world,command,'crisis-observation',null,null,[],crisisObservation(world));
++      if(!isDirectCareer(world)&&world.extensions[HOMEROOM_KEY]&&!firstJournalRow(world,world.position.date,h=>h.type==='crisis-observation','date')&&!annualResult(world))history(world,command,'crisis-observation',null,null,[],crisisObservation(world));
+       if(pendingSchoolEvent(world))break;
+-      if(!r.history.some(h=>h.type==='event-selection'&&h.at.date===world.position.date)){
+-        const catalogue=r.history.findLast(h=>h.type==='event-catalogue');
++      if(!firstJournalRow(world,world.position.date,h=>h.type==='event-selection','date')){
++        const catalogue=lastJournalRow(world,'event-catalogue');
+         const draw=catalogue?{type:'draw-events',catalogueId:catalogue.data.catalogueId}:{type:'draw-events',definitions:[],bindings:[],engineering:true};
+         // Selection keeps its original formal channel; the weekly driver owns no story decisions.
+         numericSession=execute(world,{...command,calendarContext:{kind:'formal-event'}},draw,numericSession,receipt);
+         if(pendingSchoolEvent(world))break;
+       }
+-      const complete=r.history.some(h=>h.type==='slot-complete'&&h.cursor===r.plan.cursor);
++      const complete=firstJournalRow(world,r.plan.cursor,h=>h.type==='slot-complete','cursor');
+       if(!complete){
+         const draw=includeP6?pH4DrawRecord(world):null;
+         if(draw){history(world,command,'p-career-h4-draw',null,null,[],draw);break;}
+         if(pendingPCareerH4(world))break;
+         const day=runtimeCalendarDay(world);
+-        if(day.slots.at(-1).id===world.position.slotId&&!r.history.some(h=>h.type==='campus'&&h.cursor===r.plan.cursor)&&!schoolEventOccupied(world))numericSession=execute(world,command,{type:'campus',activity:world.position.date===task.startDate?'aftercare-admin':'rest'},numericSession,receipt);
++        if(day.slots.at(-1).id===world.position.slotId&&!firstJournalRow(world,r.plan.cursor,h=>h.type==='campus','cursor')&&!schoolEventOccupied(world))numericSession=execute(world,command,{type:'campus',activity:world.position.date===task.startDate?'aftercare-admin':'rest'},numericSession,receipt);
+         numericSession=execute(world,command,{type:'finish-slot',completedActivityIds:[]},numericSession,receipt);
+       }
+       if(world.position.date===task.endDate&&runtimeCalendarDay(world).slots.at(-1).id===world.position.slotId){
+@@ -607,7 +608,7 @@
+   } else if(op.type==='finish-slot') {
+     const activeSlot=formalSlot(world).slot;
+     const consumed=pCareerConsumesSlot(world)&&!activeSlot.protected&&!['exam','assembly','class-meeting'].includes(activeSlot.kind)&&!['lunch','noon','dinner'].includes(world.position.slotId);
+-    if(schoolEnabled(world)&&activeSlot.kind!=='period'&&!consumed&&!aftercareActive(world)&&!schoolEventOccupied(world)&&!r.history.some(h=>h.type==='campus'&&h.cursor===r.plan.cursor)){
++    if(schoolEnabled(world)&&activeSlot.kind!=='period'&&!consumed&&!aftercareActive(world)&&!schoolEventOccupied(world)&&!firstJournalRow(world,r.plan.cursor,h=>h.type==='campus','cursor')){
+       const activity=r.plan.vacation?.direction??(schoolActions(world).includes('automatic')?'automatic':null);
+       ensure(activity,'SCHOOL_ACTION','Choose the legal routine activity before completing this slot');
+       numericSession=execute(world,command,{type:'campus',activity},numericSession,receipt);
+@@ -616,7 +617,7 @@
+       const term=teachingTerm(world.position.date);
+       if(term){const savedTerm=academicTermStatus(world,term.id);if(!savedTerm)numericSession=execute(world,command,{type:'academic',action:'open',termId:term.id},numericSession,receipt,false,false,true);else if(assessmentCalendar(term.id,savedTerm.grade,r.plan.calendarVersion).assessmentPolicy&&!savedTerm.assessmentPolicy)numericSession=execute(world,command,{type:'academic',action:'adopt-senior-policy',termId:term.id},numericSession,receipt,false,false,true);}
+       if(term&&!term.camp){const policy=assessmentCalendar(term.id,formalSlot(world).day.grade,r.plan.calendarVersion),rounds=[...policy.exams,...(policy.ordinaryAssessmentDates?[{round:0,dates:policy.ordinaryAssessmentDates}]:[])];
+-        for(const {round,dates} of rounds)if(['p8','dinner','study1','study2','study3','private'].includes(world.position.slotId)&&world.position.date===dates.at(-1)&&!r.history.some(h=>h.type==='academic'&&h.data.input.termId===term.id&&h.data.input.action==='assess'&&h.data.input.round===round))numericSession=execute(world,command,{type:'academic',action:'assess',termId:term.id,round},numericSession,receipt,false,false,true);
++        for(const {round,dates} of rounds)if(['p8','dinner','study1','study2','study3','private'].includes(world.position.slotId)&&world.position.date===dates.at(-1)&&!firstJournalRow(world,'academic',h=>h.data.input.termId===term.id&&h.data.input.action==='assess'&&h.data.input.round===round))numericSession=execute(world,command,{type:'academic',action:'assess',termId:term.id,round},numericSession,receipt,false,false,true);
+       }
+     }
+     if(schoolEnabled(world)){const term=teachingTerm(world.position.date),day=formalSlot(world).day;if(term&&!term.camp&&world.position.date===(assessmentCalendar(term.id,day.grade,r.plan.calendarVersion).marksCloseDate??semester(term.id).end)&&day.slots.at(-1).id===world.position.slotId&&!academicTermStatus(world,term.id)?.closed)numericSession=execute(world,command,{type:'academic',action:'close',termId:term.id},numericSession,receipt,false,false,true);}
+@@ -637,7 +638,7 @@
+     // Routine composite actions usually finish + advance together. Preserve the
+     // optional window until a subsequent, independent player decision to advance.
+     if(command.operations[0].type!=='advance-time'&&
+-      r.history.findLast(h=>h.type==='slot-complete'&&h.cursor===r.plan.cursor)?.operationId===command.id&&
++      lastJournalRow(world,r.plan.cursor,h=>h.type==='slot-complete','cursor')?.operationId===command.id&&
+       (rescueCardSupplyOpportunity(world)||rescueCardOptions(world).length))return numericSession;
+     if(directStateCareer(world)&&world.extensions[HOMEROOM_KEY]&&STATE_NAMES.some(k=>numericSession.teacherStates()?.[k]===0))return numericSession;
+     ensure(!rescueCardSupplyOpportunity(world),'RESCUE_SUPPLY_PENDING','請先完成今日的小確幸補給');
+@@ -671,7 +672,7 @@
+     const annualAward=world.position.date!==previousDate&&annualRescueDay(world);
+     if(annualAward){
+       const inventory=rescueCardInventory(world),beforeCount=inventory.count;
+-      ensure(!r.history.some(h=>h.type==='rescue-annual-award'&&h.at.date===world.position.date),'RESCUE_CARD','年度獎勵已結算');
++      ensure(!firstJournalRow(world,world.position.date,h=>h.type==='rescue-annual-award','date'),'RESCUE_CARD','年度獎勵已結算');
+       const award=annualRescueAward(beforeCount);
+       inventory.count=award.afterCount;
+       history(world,command,'rescue-annual-award',null,null,[],award);
+@@ -720,7 +721,7 @@
+ 
+ /** Pure preparation. All changes occur on a detached draft; callers publish the returned
+  * world only after success. No callbacks, platform I/O, global state or implicit draws. */
+-function prepareDraft(world,request,ownedNumeric=null,tgSource=null,initializingDirect=false,isolatedDirectTg=false,trustedNumeric=null) {
++function prepareDraft(world,request,ownedNumeric=null,tgSource=null,initializingDirect=false,isolatedDirectTg=false,trustedNumeric=null,storedAcademic=false) {
+   try {
+     ensure(!isDirectCareer(world)||isIntegratedDirectCareer(world)||isolatedDirectTg||initializingDirect&&runtimeOf(world).revision===0,'PHASE20_NOT_ACTIVE','Direct profiles are prepared only; formal opening and settlement are not yet connected');
+     canonicalData(request);
+@@ -762,7 +763,7 @@
+     // Each detached player transaction may replay its academic journal once,
+     // then consume only appended rows. Ordered headless sequences already own
+     // an isolated projection. The strict input/output validators stay separate.
+-    const tExecute=performance.now();if(ownedNumeric)perform();else withDraftAcademicProjection(world,perform);
++    const tExecute=performance.now();if(ownedNumeric||storedAcademic)perform();else withDraftAcademicProjection(world,perform);
+     globalThis.phase26gPerf?.('v4-execute-end',tExecute,{kind:command.operations[0].type});
+     const tFinish=performance.now();
+     const readingOnly=initializingDirect||isPhase20AvgOperation(command.operations[0])||['tg-career-start','tg-career-confirm','tg-career-finish','panel-settlement-read','read-semester-review','settle-school-year','transition-school-year','tg-career-draw','p-adopt','p-draw','p-page','p-complete','rescue-card-use','rescue-card-ack','rescue-reminder-defer','phase21d-narration-page','rescue-supply-draw','rescue-supply-ack'].includes(command.operations[0].type);
+@@ -781,7 +782,7 @@
+       ensure(count>=38||allGraduated,'ENROLLMENT','Sub-38 exceptional rule is undecided');
+     }
+     const pPresentation=isPhase20AvgOperation(command.operations[0])||['tg-career-start','tg-career-confirm','panel-settlement-read','tg-career-draw','p-adopt','p-draw','p-page'].includes(command.operations[0].type)||(command.operations[0].type==='p-complete'&&!receipt.numericReceiptIds.length);
+-    if(!pPresentation&&!isDirectCareer(world)&&world.extensions[HOMEROOM_KEY]&&!r.history.some(h=>h.type==='crisis-observation'&&h.at.date===world.position.date)&&!annualResult(world))history(world,command,'crisis-observation',null,null,[],crisisObservation(world));
++    if(!pPresentation&&!isDirectCareer(world)&&world.extensions[HOMEROOM_KEY]&&!firstJournalRow(world,world.position.date,h=>h.type==='crisis-observation','date')&&!annualResult(world))history(world,command,'crisis-observation',null,null,[],crisisObservation(world));
+     if(panelBefore&&command.actorId===world.identity.playerId){
+       const visible=schoolPanelRecord(world,command,panelBefore,checkedPanel(world,school));
+       if(visible)history(world,command,'panel-settlement-record',null,null,[],visible);
+@@ -829,13 +830,15 @@
+     ops.length===1&&ledgerAppendOperations.has(ops[0]?.type)||
+     ops.length===2&&ops[0]?.type==='finish-slot'&&ops[1]?.type==='advance-time');
+   const run=()=>{const draft=cloneCheckedTransactionSource(saved,{shareLedger:append});
+-   if(append)bindDraftIndex(draft,saved);return prepareDraft(draft,request,null,tgSource,false,false,append?saved.numeric:null);};
+-  const result=append?runCompilerWithDraftClones(run):run();
++   if(append)bindDraftIndex(draft,saved);
++   const prepare=stored=>prepareDraft(draft,request,null,tgSource,false,false,append?saved.numeric:null,stored);
++   return append?withCompilerHistory(draft,saved,()=>withStoredDraftAcademicProjection(draft,saved,prepare)):{result:prepare(false)};};
++  const {result,stage,stageHistory}=append?runCompilerWithDraftClones(run):run();
+   const {receipt,duplicate}=result;
+   const world=append&&!duplicate?commitCompilerCow(result.world):result.world;
+   // The capability never comes from the request or the Worker message. Freeze
+   // while the compiler still owns every mutable part of the proposal.
+-  if(append&&!duplicate){sealStoredTransactionDraft(world);emitCompilerDelta(world,saved);formalSuccessors.set(world,saved);}
++  if(append&&!duplicate){sealStoredTransactionDraft(world);stage?.(world);stageHistory?.(world);emitCompilerDelta(world,saved);formalSuccessors.set(world,saved);}
+   return {world,receipt,duplicate};
+ }
+ 
+--- a/src/storage/format.js
++++ b/src/storage/format.js
+@@ -1,3 +1,5 @@
++import {initializeCompilerHistory} from '../runtime/history-query.js';
++import {retainCheckedAcademicProjection} from '../runtime/academics.js';
+ import {consumeExperimentalSuccessor} from '../runtime/transactions.js';
+ import {validateSummerSection} from './summer.js';
+ import {careerResult} from '../runtime/career.js';
+@@ -14,7 +16,7 @@
+ export const SAVE_VERSION=3;
+ export const SAVE_KIND='teacher-hell-save';
+ const checkedTransactionReads=new WeakSet(),openingClaims=new WeakMap();
+-function checkedSave(input,detach,fromLiveCommit=false,onVerifiedSummer,knownOpening=null) {
++function checkedSave(input,detach,fromLiveCommit=false,onVerifiedSummer,knownOpening=null,retainAcademic=false) {
+   const value=typeof input==='string'?JSON.parse(input):input;
+   ensure(value&&value.kind===SAVE_KIND&&value.version===SAVE_VERSION,'VERSION','Unsupported save format/version');
+   const envelope=Object.keys(value).sort().join(',');
+@@ -60,6 +62,8 @@
+   if(!fromLiveCommit||Object.hasOwn(value,'postGraduation'))
+     ensure(finalSection?same(value.postGraduation??null,finalSection):!Object.hasOwn(value,'postGraduation'),
+       'POST_GRADUATION','Save has no valid frozen June section or has invalid admission receipts');
++  if(retainAcademic){const proposal=retainAcademic==='proposal';
++   retainCheckedAcademicProjection(world,academicProof,{proposal});initializeCompilerHistory(world,{proposal});}
+   return {kind:SAVE_KIND,version:SAVE_VERSION,world:detach?structuredClone(world):world,opening:opening===null?null:detach?structuredClone(opening):opening,
+     ...(finalSection?{postGraduation:finalSection}:{})};
+   });
+@@ -72,7 +76,7 @@
+  // solely to route it through the old JSON-string reader.
+  export function restoreMaterializedV3(fresh,{transactionSource=false,onVerifiedSummer}={}){
+    if(transactionSource){sealStoredTransactionDraft(fresh.world);if(fresh.opening)sealStoredTransactionDraft(fresh.opening,{world:false});}
+-   const saved=checkedSave(fresh,false,false,onVerifiedSummer);
++   const saved=checkedSave(fresh,false,false,onVerifiedSummer,null,transactionSource);
+    if(transactionSource&&saved.opening){Object.freeze(saved);checkedTransactionReads.add(saved);}
+    return saved;
+  }
+@@ -81,7 +85,7 @@
+   let text=await loadText();
+   ensure(typeof text==='string','FORMAT','Expected save JSON text');
+   const parsed=transactionSource?parseStoredTransactionSource(text):JSON.parse(text);text=null;
+-  const saved=checkedSave(parsed,false,false,onVerifiedSummer);
++  const saved=checkedSave(parsed,false,false,onVerifiedSummer,null,transactionSource);
+   if(transactionSource&&saved.opening){
+     // The transaction parser freezes nested data. Seal the new wrapper too,
+     // so checked references cannot be replaced after validation.
+@@ -123,7 +127,7 @@
+   // formal transaction engine. Freeze before validating or issuing credentials.
+   const owned=sealStoredTransactionDraft(world);
+   const saved=checkedSave({kind:SAVE_KIND,version:SAVE_VERSION,world:owned,
+-    opening:reusable||opening===world?opening:opening===null?null:sealStoredTransactionDraft(structuredClone(opening),{world:false})},false,true,undefined,reusable?opening:null);
++    opening:reusable||opening===world?opening:opening===null?null:sealStoredTransactionDraft(structuredClone(opening),{world:false})},false,true,undefined,reusable?opening:null,'proposal');
+   if(saved.opening){Object.freeze(saved);checkedTransactionReads.add(saved);}
+   return saved;
+ }
+--- a/src/storage/session.js
++++ b/src/storage/session.js
+@@ -1,3 +1,5 @@
++import {publishCompilerHistory} from '../runtime/history-query.js';
++import {promoteStoredAcademicProjection} from '../runtime/academics.js';
+ import {findIndexedCommit} from '../runtime/commit-index.js';
+ import {prepareVerifiedCommit,prepareVerifiedStoredCommit} from './verified-import.js';
+ import {summerState,advanceSummer} from './summer.js';
+@@ -35,7 +37,8 @@
+   async function publish(payload,expectedToken,receipt=null,duplicate=false,verified=false,authority){
+     const writing=verified?storage.writeVerified(slot,payload,expectedToken,authority,resident):storage.write(slot,payload,expectedToken);payload=null;
+     const saved=await writing; // The adapter's detached result owns the proposal.
+-    try{afterPersist?.();current=saved;retained=sourceAvailable=!!(resident&&verified&&storage.hasTransactionSource?.(saved));}
++    try{afterPersist?.();current=saved;retained=sourceAvailable=!!(resident&&verified&&storage.hasTransactionSource?.(saved));
++      if(retained){promoteStoredAcademicProjection(saved.payload.world);publishCompilerHistory(saved.payload.world);}}
+     catch{recoveryRequired=true;return {committed:true,recoveryRequired:true,receipt:structuredClone(receipt),duplicate,token:saved.token};}
+     return {committed:true,recoveryRequired:false,receipt:structuredClone(receipt),duplicate,token:structuredClone(saved.token)};
+   }

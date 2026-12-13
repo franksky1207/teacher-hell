@@ -1,0 +1,1163 @@
+{
+  "scope": "Bounded isolated formal UI requests; r10197 original is read-only; no new career or three-year run.",
+  "matchedRequests": 16,
+  "restartOperationsPerArm": 0,
+  "runs": {
+    "base-early": {
+      "initialToken": [
+        3612,
+        3612
+      ],
+      "afterPairToken": [
+        3628,
+        3628
+      ],
+      "afterRestartToken": null,
+      "opCounts": {
+        "school-action": 6,
+        "read-semester-review": 1,
+        "panel-settlement-read": 1,
+        "phase21d-narration-page": 3,
+        "advance-time": 1,
+        "p-draw": 1,
+        "p-page": 3
+      },
+      "academicActions": {
+        "assess": 2,
+        "close": 1,
+        "support": 1
+      },
+      "v3Bytes": 49830081,
+      "v3Sha256": "a16290888728fe2a9a8dc502677fa8e82b3c0c52659b0cb9e5b3b5da3080e767",
+      "restartV3Sha256": null,
+      "navigationLoadMs": [
+        5361.830032998114,
+        4677.25084500853
+      ],
+      "loadReceiptStages": [
+        [
+          {
+            "stage": "input-inspect",
+            "ms": 2.5
+          }
+        ],
+        [
+          {
+            "stage": "validateAcademicHistory",
+            "ms": 125.09999999403954
+          },
+          {
+            "stage": "validateAcademicHistory",
+            "ms": 0.20000000298023224
+          },
+          {
+            "stage": "validateWorldState",
+            "ms": 14.199999988079071
+          },
+          {
+            "stage": "validateWorldState",
+            "ms": 1031.5
+          },
+          {
+            "stage": "input-read",
+            "ms": 2918.7999999970198
+          },
+          {
+            "stage": "input-inspect",
+            "ms": 5.100000008940697
+          }
+        ]
+      ],
+      "firstTransaction": {
+        "g": 3613,
+        "op": [
+          "school-action"
+        ],
+        "date": "2027-01-22",
+        "slot": "p5",
+        "workerMs": 359.1000000089407,
+        "prepareMs": 338.69999998807907,
+        "draftMs": 322.1000000089407,
+        "coreMs": 299.79999999701977,
+        "persistMs": 7.4000000059604645,
+        "academicProjectionMs": 62.0,
+        "academicReplayMs": 47.20000000298023,
+        "academicReplayCount": 3,
+        "academicReuseCommits": 0,
+        "academicSuffixReads": 0,
+        "academicSuffixRows": 0,
+        "academicSuffixMs": null,
+        "history": 11033,
+        "commits": 3613
+      },
+      "restartFirstTransaction": null,
+      "all": {
+        "workerMs": {
+          "n": 16,
+          "meanMs": 780.6562499981374,
+          "p50Ms": 69.09999999403954,
+          "p95Ms": 7943.0999999940395,
+          "p99Ms": 7943.0999999940395,
+          "maxMs": 7943.0999999940395
+        },
+        "prepareMs": {
+          "n": 16,
+          "meanMs": 283.0687500014901,
+          "p50Ms": 55.400000005960464,
+          "p95Ms": 1864.7000000029802,
+          "p99Ms": 1864.7000000029802,
+          "maxMs": 1864.7000000029802
+        },
+        "draftMs": {
+          "n": 16,
+          "meanMs": 266.73750000074506,
+          "p50Ms": 49.30000001192093,
+          "p95Ms": 1852.3999999910593,
+          "p99Ms": 1852.3999999910593,
+          "maxMs": 1852.3999999910593
+        },
+        "coreMs": {
+          "n": 16,
+          "meanMs": 240.9499999973923,
+          "p50Ms": 25.099999994039536,
+          "p95Ms": 1830.3999999910593,
+          "p99Ms": 1830.3999999910593,
+          "maxMs": 1830.3999999910593
+        },
+        "persistMs": {
+          "n": 16,
+          "meanMs": 332.5249999994412,
+          "p50Ms": 7.299999997019768,
+          "p95Ms": 5141.20000000298,
+          "p99Ms": 5141.20000000298,
+          "maxMs": 5141.20000000298
+        },
+        "academicProjectionMs": {
+          "n": 6,
+          "meanMs": 76.83333333581686,
+          "p50Ms": 44.99999998509884,
+          "p95Ms": 147.70000003278255,
+          "p99Ms": 147.70000003278255,
+          "maxMs": 147.70000003278255
+        },
+        "academicReplayMs": {
+          "n": 16,
+          "meanMs": 19.362500000745058,
+          "p50Ms": 0,
+          "p95Ms": 90.8999999910593,
+          "p99Ms": 90.8999999910593,
+          "maxMs": 90.8999999910593
+        },
+        "academicSuffixMs": {
+          "n": 0
+        }
+      },
+      "warm": {
+        "workerMs": {
+          "n": 15,
+          "meanMs": 808.7599999974171,
+          "p50Ms": 69.09999999403954,
+          "p95Ms": 7943.0999999940395,
+          "p99Ms": 7943.0999999940395,
+          "maxMs": 7943.0999999940395
+        },
+        "prepareMs": {
+          "n": 15,
+          "meanMs": 279.3600000023842,
+          "p50Ms": 55.400000005960464,
+          "p95Ms": 1864.7000000029802,
+          "p99Ms": 1864.7000000029802,
+          "maxMs": 1864.7000000029802
+        },
+        "draftMs": {
+          "n": 15,
+          "meanMs": 263.04666666686535,
+          "p50Ms": 49.30000001192093,
+          "p95Ms": 1852.3999999910593,
+          "p99Ms": 1852.3999999910593,
+          "maxMs": 1852.3999999910593
+        },
+        "coreMs": {
+          "n": 15,
+          "meanMs": 237.0266666640838,
+          "p50Ms": 25.099999994039536,
+          "p95Ms": 1830.3999999910593,
+          "p99Ms": 1830.3999999910593,
+          "maxMs": 1830.3999999910593
+        },
+        "persistMs": {
+          "n": 15,
+          "meanMs": 354.1999999990066,
+          "p50Ms": 7.299999997019768,
+          "p95Ms": 5141.20000000298,
+          "p99Ms": 5141.20000000298,
+          "maxMs": 5141.20000000298
+        },
+        "academicProjectionMs": {
+          "n": 5,
+          "meanMs": 79.80000000298023,
+          "p50Ms": 44.99999998509884,
+          "p95Ms": 147.70000003278255,
+          "p99Ms": 147.70000003278255,
+          "maxMs": 147.70000003278255
+        },
+        "academicReplayMs": {
+          "n": 15,
+          "meanMs": 17.506666667262714,
+          "p50Ms": 0,
+          "p95Ms": 90.8999999910593,
+          "p99Ms": 90.8999999910593,
+          "maxMs": 90.8999999910593
+        },
+        "academicSuffixMs": {
+          "n": 0
+        }
+      },
+      "observedClickToNext": {
+        "n": 13,
+        "meanMs": 1145.7846153836983,
+        "p50Ms": 347.19999998807907,
+        "p95Ms": 8056.399999991059,
+        "p99Ms": 8056.399999991059,
+        "maxMs": 8056.399999991059
+      },
+      "rows": [
+        {
+          "g": 3613,
+          "op": [
+            "school-action"
+          ],
+          "date": "2027-01-22",
+          "slot": "p5",
+          "workerMs": 359.1000000089407,
+          "prepareMs": 338.69999998807907,
+          "draftMs": 322.1000000089407,
+          "coreMs": 299.79999999701977,
+          "persistMs": 7.4000000059604645,
+          "academicProjectionMs": 62.0,
+          "academicReplayMs": 47.20000000298023,
+          "academicReplayCount": 3,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 11033,
+          "commits": 3613
+        },
+        {
+          "g": 3614,
+          "op": [
+            "school-action"
+          ],
+          "date": "2027-01-22",
+          "slot": "p6",
+          "workerMs": 291.30000001192093,
+          "prepareMs": 279.6000000089407,
+          "draftMs": 270.40000000596046,
+          "coreMs": 251.40000000596046,
+          "persistMs": 7.299999997019768,
+          "academicProjectionMs": 41.900000005960464,
+          "academicReplayMs": 34.1000000089407,
+          "academicReplayCount": 3,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 11040,
+          "commits": 3614
+        },
+        {
+          "g": 3615,
+          "op": [
+            "school-action"
+          ],
+          "date": "2027-01-22",
+          "slot": "p7",
+          "workerMs": 352.8999999910593,
+          "prepareMs": 340.29999999701977,
+          "draftMs": 332.5,
+          "coreMs": 314.8999999910593,
+          "persistMs": 9.399999991059303,
+          "academicProjectionMs": 44.99999998509884,
+          "academicReplayMs": 36.8999999910593,
+          "academicReplayCount": 3,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 11047,
+          "commits": 3615
+        },
+        {
+          "g": 3616,
+          "op": [
+            "school-action"
+          ],
+          "date": "2027-01-22",
+          "slot": "p8",
+          "workerMs": 289.29999999701977,
+          "prepareMs": 280.69999998807907,
+          "draftMs": 272.69999998807907,
+          "coreMs": 255.5,
+          "persistMs": 4.5,
+          "academicProjectionMs": 42.400000005960464,
+          "academicReplayMs": 34,
+          "academicReplayCount": 3,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 11054,
+          "commits": 3616
+        },
+        {
+          "g": 3617,
+          "op": [
+            "school-action"
+          ],
+          "date": "2027-01-22",
+          "slot": "private",
+          "workerMs": 711.3999999910593,
+          "prepareMs": 680.3000000119209,
+          "draftMs": 666.9000000059605,
+          "coreMs": 645,
+          "persistMs": 19.700000002980232,
+          "academicProjectionMs": 147.70000003278255,
+          "academicReplayMs": 66.7000000178814,
+          "academicReplayCount": 5,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 11063,
+          "commits": 3617
+        },
+        {
+          "g": 3618,
+          "op": [
+            "school-action"
+          ],
+          "date": "2027-01-22",
+          "slot": "private",
+          "workerMs": 1939.699999988079,
+          "prepareMs": 1864.7000000029802,
+          "draftMs": 1852.3999999910593,
+          "coreMs": 1830.3999999910593,
+          "persistMs": 30,
+          "academicProjectionMs": 121.99999998509884,
+          "academicReplayMs": 90.8999999910593,
+          "academicReplayCount": 7,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 11072,
+          "commits": 3618
+        },
+        {
+          "g": 3619,
+          "op": [
+            "read-semester-review"
+          ],
+          "date": "2027-01-22",
+          "slot": "private",
+          "workerMs": 7943.0999999940395,
+          "prepareMs": 320.40000000596046,
+          "draftMs": 181.29999999701977,
+          "coreMs": 29.799999997019768,
+          "persistMs": 5141.20000000298,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 11076,
+          "commits": 3619
+        },
+        {
+          "g": 3620,
+          "op": [
+            "panel-settlement-read"
+          ],
+          "date": "2027-01-22",
+          "slot": "private",
+          "workerMs": 52.3999999910593,
+          "prepareMs": 32.20000000298023,
+          "draftMs": 26.5,
+          "coreMs": 12,
+          "persistMs": 5.199999988079071,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 11077,
+          "commits": 3620
+        },
+        {
+          "g": 3621,
+          "op": [
+            "phase21d-narration-page"
+          ],
+          "date": "2027-01-22",
+          "slot": "private",
+          "workerMs": 46.20000000298023,
+          "prepareMs": 33.19999998807907,
+          "draftMs": 28.19999998807907,
+          "coreMs": 14,
+          "persistMs": 6,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 11078,
+          "commits": 3621
+        },
+        {
+          "g": 3622,
+          "op": [
+            "phase21d-narration-page"
+          ],
+          "date": "2027-01-22",
+          "slot": "private",
+          "workerMs": 49.599999994039536,
+          "prepareMs": 30.80000001192093,
+          "draftMs": 26.900000005960464,
+          "coreMs": 13.200000002980232,
+          "persistMs": 9.700000002980232,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 11079,
+          "commits": 3622
+        },
+        {
+          "g": 3623,
+          "op": [
+            "phase21d-narration-page"
+          ],
+          "date": "2027-01-22",
+          "slot": "private",
+          "workerMs": 44.599999994039536,
+          "prepareMs": 35.20000000298023,
+          "draftMs": 29.799999997019768,
+          "coreMs": 12.5,
+          "persistMs": 3.1000000089406967,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 11080,
+          "commits": 3623
+        },
+        {
+          "g": 3624,
+          "op": [
+            "advance-time"
+          ],
+          "date": "2027-01-23",
+          "slot": "vacation-day",
+          "workerMs": 181.70000000298023,
+          "prepareMs": 131.09999999403954,
+          "draftMs": 118.29999999701977,
+          "coreMs": 95.69999998807907,
+          "persistMs": 41.69999998807907,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 11081,
+          "commits": 3624
+        },
+        {
+          "g": 3625,
+          "op": [
+            "p-draw"
+          ],
+          "date": "2027-01-23",
+          "slot": "vacation-day",
+          "workerMs": 69.09999999403954,
+          "prepareMs": 55.400000005960464,
+          "draftMs": 49.30000001192093,
+          "coreMs": 25.099999994039536,
+          "persistMs": 3.7000000029802322,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 11082,
+          "commits": 3625
+        },
+        {
+          "g": 3626,
+          "op": [
+            "p-page"
+          ],
+          "date": "2027-01-23",
+          "slot": "vacation-day",
+          "workerMs": 49,
+          "prepareMs": 39,
+          "draftMs": 32.29999999701977,
+          "coreMs": 18.600000008940697,
+          "persistMs": 3.5,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 11083,
+          "commits": 3626
+        },
+        {
+          "g": 3627,
+          "op": [
+            "p-page"
+          ],
+          "date": "2027-01-23",
+          "slot": "vacation-day",
+          "workerMs": 65.80000001192093,
+          "prepareMs": 31.100000008940697,
+          "draftMs": 27.600000008940697,
+          "coreMs": 17.099999994039536,
+          "persistMs": 25.299999997019768,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 11084,
+          "commits": 3627
+        },
+        {
+          "g": 3628,
+          "op": [
+            "p-page"
+          ],
+          "date": "2027-01-23",
+          "slot": "vacation-day",
+          "workerMs": 45.29999999701977,
+          "prepareMs": 36.400000005960464,
+          "draftMs": 30.600000008940697,
+          "coreMs": 20.19999998807907,
+          "persistMs": 2.7000000029802322,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 0,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 11085,
+          "commits": 3628
+        }
+      ]
+    },
+    "candidate-early": {
+      "initialToken": [
+        3612,
+        3612
+      ],
+      "afterPairToken": [
+        3628,
+        3628
+      ],
+      "afterRestartToken": null,
+      "opCounts": {
+        "school-action": 6,
+        "read-semester-review": 1,
+        "panel-settlement-read": 1,
+        "phase21d-narration-page": 3,
+        "advance-time": 1,
+        "p-draw": 1,
+        "p-page": 3
+      },
+      "academicActions": {
+        "assess": 2,
+        "close": 1,
+        "support": 1
+      },
+      "v3Bytes": 49830081,
+      "v3Sha256": "a16290888728fe2a9a8dc502677fa8e82b3c0c52659b0cb9e5b3b5da3080e767",
+      "restartV3Sha256": null,
+      "navigationLoadMs": [
+        4949.992188005126,
+        4952.158872998552
+      ],
+      "loadReceiptStages": [
+        [
+          {
+            "stage": "input-inspect",
+            "ms": 3.2999999970197678
+          }
+        ],
+        [
+          {
+            "stage": "validateAcademicHistory",
+            "ms": 79.5
+          },
+          {
+            "stage": "validateAcademicHistory",
+            "ms": 0.29999999701976776
+          },
+          {
+            "stage": "validateWorldState",
+            "ms": 14.5
+          },
+          {
+            "stage": "validateWorldState",
+            "ms": 989.7999999970198
+          },
+          {
+            "stage": "input-read",
+            "ms": 2606.0999999940395
+          },
+          {
+            "stage": "input-inspect",
+            "ms": 7.299999997019768
+          }
+        ]
+      ],
+      "firstTransaction": {
+        "g": 3613,
+        "op": [
+          "school-action"
+        ],
+        "date": "2027-01-22",
+        "slot": "p5",
+        "workerMs": 385.79999999701977,
+        "prepareMs": 369.29999999701977,
+        "draftMs": 356.79999999701977,
+        "coreMs": 343.70000000298023,
+        "persistMs": 7.399999991059303,
+        "academicProjectionMs": null,
+        "academicReplayMs": 0,
+        "academicReplayCount": 0,
+        "academicReuseCommits": 1,
+        "academicSuffixReads": 7,
+        "academicSuffixRows": 0,
+        "academicSuffixMs": 1.0000000149011612,
+        "history": 11033,
+        "commits": 3613
+      },
+      "restartFirstTransaction": null,
+      "all": {
+        "workerMs": {
+          "n": 16,
+          "meanMs": 663.6375000001863,
+          "p50Ms": 65.3999999910593,
+          "p95Ms": 8084.100000008941,
+          "p99Ms": 8084.100000008941,
+          "maxMs": 8084.100000008941
+        },
+        "prepareMs": {
+          "n": 16,
+          "meanMs": 159.44999999832362,
+          "p50Ms": 39,
+          "p95Ms": 507.8999999910593,
+          "p99Ms": 507.8999999910593,
+          "maxMs": 507.8999999910593
+        },
+        "draftMs": {
+          "n": 16,
+          "meanMs": 136.24375000037253,
+          "p50Ms": 28.700000002980232,
+          "p95Ms": 428.90000000596046,
+          "p99Ms": 428.90000000596046,
+          "maxMs": 428.90000000596046
+        },
+        "coreMs": {
+          "n": 16,
+          "meanMs": 112.5625,
+          "p50Ms": 19.19999998807907,
+          "p95Ms": 414.29999999701977,
+          "p99Ms": 414.29999999701977,
+          "maxMs": 414.29999999701977
+        },
+        "persistMs": {
+          "n": 16,
+          "meanMs": 328.0249999985099,
+          "p50Ms": 7.399999991059303,
+          "p95Ms": 5089.5999999940395,
+          "p99Ms": 5089.5999999940395,
+          "maxMs": 5089.5999999940395
+        },
+        "academicProjectionMs": {
+          "n": 2,
+          "meanMs": 30.450000002980232,
+          "p50Ms": 24.399999991059303,
+          "p95Ms": 36.50000001490116,
+          "p99Ms": 36.50000001490116,
+          "maxMs": 36.50000001490116
+        },
+        "academicReplayMs": {
+          "n": 16,
+          "meanMs": 2.4812500001862645,
+          "p50Ms": 0,
+          "p95Ms": 20.50000001490116,
+          "p99Ms": 20.50000001490116,
+          "maxMs": 20.50000001490116
+        },
+        "academicSuffixMs": {
+          "n": 15,
+          "meanMs": 8.159999999403954,
+          "p50Ms": 0,
+          "p95Ms": 71.40000000596046,
+          "p99Ms": 71.40000000596046,
+          "maxMs": 71.40000000596046
+        }
+      },
+      "warm": {
+        "workerMs": {
+          "n": 15,
+          "meanMs": 682.1600000003974,
+          "p50Ms": 65.3999999910593,
+          "p95Ms": 8084.100000008941,
+          "p99Ms": 8084.100000008941,
+          "maxMs": 8084.100000008941
+        },
+        "prepareMs": {
+          "n": 15,
+          "meanMs": 145.45999999841055,
+          "p50Ms": 39,
+          "p95Ms": 507.8999999910593,
+          "p99Ms": 507.8999999910593,
+          "maxMs": 507.8999999910593
+        },
+        "draftMs": {
+          "n": 15,
+          "meanMs": 121.54000000059605,
+          "p50Ms": 28.700000002980232,
+          "p95Ms": 428.90000000596046,
+          "p99Ms": 428.90000000596046,
+          "maxMs": 428.90000000596046
+        },
+        "coreMs": {
+          "n": 15,
+          "meanMs": 97.15333333313465,
+          "p50Ms": 19.19999998807907,
+          "p95Ms": 414.29999999701977,
+          "p99Ms": 414.29999999701977,
+          "maxMs": 414.29999999701977
+        },
+        "persistMs": {
+          "n": 15,
+          "meanMs": 349.3999999990066,
+          "p50Ms": 7.4000000059604645,
+          "p95Ms": 5089.5999999940395,
+          "p99Ms": 5089.5999999940395,
+          "maxMs": 5089.5999999940395
+        },
+        "academicProjectionMs": {
+          "n": 2,
+          "meanMs": 30.450000002980232,
+          "p50Ms": 24.399999991059303,
+          "p95Ms": 36.50000001490116,
+          "p99Ms": 36.50000001490116,
+          "maxMs": 36.50000001490116
+        },
+        "academicReplayMs": {
+          "n": 15,
+          "meanMs": 2.646666666865349,
+          "p50Ms": 0,
+          "p95Ms": 20.50000001490116,
+          "p99Ms": 20.50000001490116,
+          "maxMs": 20.50000001490116
+        },
+        "academicSuffixMs": {
+          "n": 14,
+          "meanMs": 8.671428569725581,
+          "p50Ms": 0,
+          "p95Ms": 71.40000000596046,
+          "p99Ms": 71.40000000596046,
+          "maxMs": 71.40000000596046
+        }
+      },
+      "observedClickToNext": {
+        "n": 13,
+        "meanMs": 916.6307692309985,
+        "p50Ms": 211.29999999701977,
+        "p95Ms": 8226.40000000596,
+        "p99Ms": 8226.40000000596,
+        "maxMs": 8226.40000000596
+      },
+      "rows": [
+        {
+          "g": 3613,
+          "op": [
+            "school-action"
+          ],
+          "date": "2027-01-22",
+          "slot": "p5",
+          "workerMs": 385.79999999701977,
+          "prepareMs": 369.29999999701977,
+          "draftMs": 356.79999999701977,
+          "coreMs": 343.70000000298023,
+          "persistMs": 7.399999991059303,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 7,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 1.0000000149011612,
+          "history": 11033,
+          "commits": 3613
+        },
+        {
+          "g": 3614,
+          "op": [
+            "school-action"
+          ],
+          "date": "2027-01-22",
+          "slot": "p6",
+          "workerMs": 178.59999999403954,
+          "prepareMs": 158.09999999403954,
+          "draftMs": 148.3999999910593,
+          "coreMs": 135.1000000089407,
+          "persistMs": 14.5,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 7,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0.29999999701976776,
+          "history": 11040,
+          "commits": 3614
+        },
+        {
+          "g": 3615,
+          "op": [
+            "school-action"
+          ],
+          "date": "2027-01-22",
+          "slot": "p7",
+          "workerMs": 152.3999999910593,
+          "prepareMs": 141.1000000089407,
+          "draftMs": 133.40000000596046,
+          "coreMs": 122.90000000596046,
+          "persistMs": 7.4000000059604645,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 7,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0.09999999403953552,
+          "history": 11047,
+          "commits": 3615
+        },
+        {
+          "g": 3616,
+          "op": [
+            "school-action"
+          ],
+          "date": "2027-01-22",
+          "slot": "p8",
+          "workerMs": 159.5,
+          "prepareMs": 150.79999999701977,
+          "draftMs": 143,
+          "coreMs": 132.09999999403954,
+          "persistMs": 4.799999997019768,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 7,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0.09999999403953552,
+          "history": 11054,
+          "commits": 3616
+        },
+        {
+          "g": 3617,
+          "op": [
+            "school-action"
+          ],
+          "date": "2027-01-22",
+          "slot": "private",
+          "workerMs": 477.40000000596046,
+          "prepareMs": 443.09999999403954,
+          "draftMs": 422.70000000298023,
+          "coreMs": 404,
+          "persistMs": 22.900000005960464,
+          "academicProjectionMs": 36.50000001490116,
+          "academicReplayMs": 20.50000001490116,
+          "academicReplayCount": 2,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 9,
+          "academicSuffixRows": 2,
+          "academicSuffixMs": 71.40000000596046,
+          "history": 11063,
+          "commits": 3617
+        },
+        {
+          "g": 3618,
+          "op": [
+            "school-action"
+          ],
+          "date": "2027-01-22",
+          "slot": "private",
+          "workerMs": 608.6000000089407,
+          "prepareMs": 507.8999999910593,
+          "draftMs": 428.90000000596046,
+          "coreMs": 414.29999999701977,
+          "persistMs": 12.5,
+          "academicProjectionMs": 24.399999991059303,
+          "academicReplayMs": 19.19999998807907,
+          "academicReplayCount": 2,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 9,
+          "academicSuffixRows": 2,
+          "academicSuffixMs": 49.3999999910593,
+          "history": 11072,
+          "commits": 3618
+        },
+        {
+          "g": 3619,
+          "op": [
+            "read-semester-review"
+          ],
+          "date": "2027-01-22",
+          "slot": "private",
+          "workerMs": 8084.100000008941,
+          "prepareMs": 409.3999999910593,
+          "draftMs": 241.3999999910593,
+          "coreMs": 33.5,
+          "persistMs": 5089.5999999940395,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 0,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": null,
+          "history": 11076,
+          "commits": 3619
+        },
+        {
+          "g": 3620,
+          "op": [
+            "panel-settlement-read"
+          ],
+          "date": "2027-01-22",
+          "slot": "private",
+          "workerMs": 59.6000000089407,
+          "prepareMs": 33.1000000089407,
+          "draftMs": 26.5,
+          "coreMs": 19.19999998807907,
+          "persistMs": 5.200000002980232,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 1,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0,
+          "history": 11077,
+          "commits": 3620
+        },
+        {
+          "g": 3621,
+          "op": [
+            "phase21d-narration-page"
+          ],
+          "date": "2027-01-22",
+          "slot": "private",
+          "workerMs": 65.3999999910593,
+          "prepareMs": 34.29999999701977,
+          "draftMs": 27,
+          "coreMs": 14.5,
+          "persistMs": 14.299999997019768,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 1,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0,
+          "history": 11078,
+          "commits": 3621
+        },
+        {
+          "g": 3622,
+          "op": [
+            "phase21d-narration-page"
+          ],
+          "date": "2027-01-22",
+          "slot": "private",
+          "workerMs": 42.099999994039536,
+          "prepareMs": 29.400000005960464,
+          "draftMs": 23,
+          "coreMs": 10.700000002980232,
+          "persistMs": 3.2999999970197678,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 1,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0,
+          "history": 11079,
+          "commits": 3622
+        },
+        {
+          "g": 3623,
+          "op": [
+            "phase21d-narration-page"
+          ],
+          "date": "2027-01-22",
+          "slot": "private",
+          "workerMs": 41,
+          "prepareMs": 27,
+          "draftMs": 21,
+          "coreMs": 9.899999991059303,
+          "persistMs": 4.0999999940395355,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 1,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0,
+          "history": 11080,
+          "commits": 3623
+        },
+        {
+          "g": 3624,
+          "op": [
+            "advance-time"
+          ],
+          "date": "2027-01-23",
+          "slot": "vacation-day",
+          "workerMs": 191.29999999701977,
+          "prepareMs": 132.29999999701977,
+          "draftMs": 117.70000000298023,
+          "coreMs": 103.20000000298023,
+          "persistMs": 42.900000005960464,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 1,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0,
+          "history": 11081,
+          "commits": 3624
+        },
+        {
+          "g": 3625,
+          "op": [
+            "p-draw"
+          ],
+          "date": "2027-01-23",
+          "slot": "vacation-day",
+          "workerMs": 55.70000000298023,
+          "prepareMs": 39,
+          "draftMs": 28.700000002980232,
+          "coreMs": 18.5,
+          "persistMs": 4,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 1,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0.09999999403953552,
+          "history": 11082,
+          "commits": 3625
+        },
+        {
+          "g": 3626,
+          "op": [
+            "p-page"
+          ],
+          "date": "2027-01-23",
+          "slot": "vacation-day",
+          "workerMs": 38.29999999701977,
+          "prepareMs": 26,
+          "draftMs": 20.80000001192093,
+          "coreMs": 13.400000005960464,
+          "persistMs": 4.0999999940395355,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 1,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0,
+          "history": 11083,
+          "commits": 3626
+        },
+        {
+          "g": 3627,
+          "op": [
+            "p-page"
+          ],
+          "date": "2027-01-23",
+          "slot": "vacation-day",
+          "workerMs": 41.79999999701977,
+          "prepareMs": 25.099999994039536,
+          "draftMs": 20.899999991059303,
+          "coreMs": 12,
+          "persistMs": 8.200000002980232,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 1,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0,
+          "history": 11084,
+          "commits": 3627
+        },
+        {
+          "g": 3628,
+          "op": [
+            "p-page"
+          ],
+          "date": "2027-01-23",
+          "slot": "vacation-day",
+          "workerMs": 36.6000000089407,
+          "prepareMs": 25.299999997019768,
+          "draftMs": 19.700000002980232,
+          "coreMs": 14,
+          "persistMs": 3.199999988079071,
+          "academicProjectionMs": null,
+          "academicReplayMs": 0,
+          "academicReplayCount": 0,
+          "academicReuseCommits": 1,
+          "academicSuffixReads": 1,
+          "academicSuffixRows": 0,
+          "academicSuffixMs": 0,
+          "history": 11085,
+          "commits": 3628
+        }
+      ]
+    }
+  }
+}

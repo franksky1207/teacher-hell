@@ -46,7 +46,8 @@ export function createMaterializedStorage({factory,namespace,testId,faults={},on
  const databases=new Map(),owned=new WeakMap(),claims=new WeakMap();
  let closed=false;
  function open(slot){
-  ensure([1,2,3].includes(slot)&&!closed,'STORAGE','Invalid slot or closed storage');
+  ensure([1,2,3].includes(slot),'SLOT','Only slots 1, 2, 3 exist');
+  ensure(!closed,'STORAGE','Storage closed');
   if(!databases.has(slot))databases.set(slot,new Promise((yes,no)=>{
    const q=factory.open(prefix+':slot'+slot,1);
    let rejected=false;

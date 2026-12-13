@@ -104,7 +104,7 @@ server=Server(('127.0.0.1',a.port),partial(Handler,directory=str(root)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 origin=f'http://127.0.0.1:{server.server_port}/'
 spy=r"""(()=>{
- window.rows=[];window.frames=[];window.tasks=[];window.endedWorkers=0;window.createdWorkers=0;
+ window.rows=[];window.completedRows=[];window.frames=[];window.tasks=[];window.endedWorkers=0;window.createdWorkers=0;
  let last=performance.now();requestAnimationFrame(function tick(t){
   if(t-last>48)window.frames.push({t,ms:t-last});
   last=t;requestAnimationFrame(tick);
@@ -128,7 +128,8 @@ spy=r"""(()=>{
    super(url,opts);let pending,sequence=0;
    if(!String(url).includes('/web/progress-worker.js'))return;
    const id=++window.createdWorkers,post=this.postMessage.bind(this),end=this.terminate.bind(this);
-   this.terminate=()=>{window.endedWorkers++;return end()};
+   this.terminate=()=>{window.endedWorkers++;if(pending){pending.ok=false;pending.terminated=true;window.completedRows.push(pending);pending=null;}return end()};
+   this.addEventListener('error',()=>{if(pending){pending.ok=false;pending.transportError=true;window.completedRows.push(pending);pending=null;}});
    this.postMessage=(p,...args)=>{
     pending={interaction:visual,workerId:id,t:performance.now(),k:Object.keys(p).filter(k=>!['token','expectedToken','changeClient','storySourceBase','authority','studentId','termId','slot'].includes(k))[0],view:p.view??null,
      slot:p.slot,build:window.formalMeasurementBuild,opId:p.request?.id??null,ops:p.request?.operations?.map(q=>q.type)??[],provided:safeToken(p.token||p.expectedToken),sequence:++sequence};
@@ -156,13 +157,15 @@ spy=r"""(()=>{
        return {ack:ack?.id??null,departure:departure?.id??null,departureFinished:today.some(h=>h.type==='phase20-avg-finish'&&h.data.sourceId===departure?.id)};
       })(),retained:data.transactionRetained??false,reading:data.reading??null,stages:data.phase26g??[],token:safeToken(data.record?.token??data.token),
       recordWorld:Boolean(data.record?.payload?.world),history:data.record?.payload?.world?.extensions?.['teacher-hell/world']?.history?.length??null});
-    pending=null;
+    window.completedRows.push(pending);pending=null;
    });
   }
  };
 })()"""
 previous=json.loads(output.read_text()) if a.resume and output.exists() else {}
 oldRows=previous.get('worker',[])
+segmentRows=[]
+eventDirty=True
 receipt={'mode':a.mode,'secondsRequested':a.seconds,'paceSeconds':a.pace,'commit':a.commit,'manifestSha256':digest(root/'manifest.json'),
  'startUtc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'platform':platform.platform(),
  'source':previous.get('source',{'mode':'new-formal-UI'}),'samples':[],'actions':previous.get('actions',[]),'windows':[],'pageErrors':[],'pageCrashes':0,'dialogs':[],'httpErrors':[]}
@@ -201,6 +204,18 @@ def mode_click(pg,act,selector):
  pg.wait_for_function('s=>!!document.querySelector(s)||!!document.querySelector(".career-animation-layer")',arg=selector,timeout=95000)
  if alt.is_visible():alt.click(timeout=4500)
  wait_ready(pg,selector)
+def harvest(pg):
+ global eventDirty
+ new=pg.evaluate('window.completedRows.splice(0)')
+ if any(any(h['type'].endswith(('-finish','-complete')) for h in w.get('appended',[])) for w in new):eventDirty=True
+ segmentRows.extend(new)
+ receipt['worker']=oldRows+segmentRows
+ return new
+
+def frame_sample(pg):
+ receipt.setdefault('frames',[]).extend(pg.evaluate('window.frames.splice(0)'))
+ receipt.setdefault('longTasks',[]).extend(pg.evaluate('window.tasks.splice(0)'))
+
 def track(pg,label,fn):
  before=browser_state(pg); start=time.monotonic(); row={'label':label,'startS':start-procStart,'before':before}
  receipt['actions'].append(row)
@@ -214,8 +229,8 @@ def track(pg,label,fn):
   if not pg.is_closed():
    after=browser_state(pg);row['after']=after
    row['workerIndexes']=list(range(before['rows'],after['rows']))
-   receipt.update(worker=oldRows+pg.evaluate('window.rows'),frames=pg.evaluate('window.frames'),longTasks=pg.evaluate('window.tasks'))
-  if len(receipt['actions'])%8==0 or not row['ok']:save()
+   if len(receipt['actions'])%8==0 or not row['ok']:
+    harvest(pg);frame_sample(pg);save()
  return row
 tabs={'teacher':'.teacher-record','people':'.notebook-people','classSummary':'.phase20-class-summary','academics':'.notebook-academics','events':'.phase20-log','career':'.phase20-career__terms'}
 def close_book(pg):pg.get_by_role('dialog',name='筆記本').get_by_role('button',name='關閉',exact=True).click(timeout=10000)
@@ -288,7 +303,7 @@ def step(pg):
  return None
 
 def durable_rows(pg):
- receipt['worker']=oldRows+pg.evaluate('window.rows')
+ harvest(pg);frame_sample(pg)
  receipt['headEnd']=native_heads(pg)
  save()
 def groups():
@@ -318,7 +333,10 @@ def groups():
  return finished
 raw_pending_p={}
 def add_groups(pg,announced):
- receipt['worker']=oldRows+pg.evaluate('window.rows')
+ global eventDirty
+ harvest(pg)
+ if not eventDirty:return announced
+ eventDirty=False
  events=groups()
  receipt['events']=events
  count=len(events)//5

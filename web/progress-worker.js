@@ -211,7 +211,7 @@ self.onmessage=async({data})=>{
    return;
   }
   dropResident();clearReview();
-  const session=await createStoredSession(storage,data.slot,{async loadTgSource(world){
+  const session=await createStoredSession(storage,data.slot,{transactionSource:Object.hasOwn(data,'request'),async loadTgSource(world){
    const base=new URL(data.storySourceBase??'../',self.location.href);
    if(base.origin!==self.location.origin)throw Error('正式故事來源必須同源');
    const reservation=tgCurrentCareerReservation(world);

@@ -52,7 +52,7 @@ import { createRandom, restoreRandom } from '../numeric/random.js';
 import { assertShape, identifier } from '../player/panel.js';
 import { probability } from '../numeric/math.js';
 import { validateRoles } from '../world/roles.js';
-import { WORLD_KEY, ATTEMPT_LINEAGE_KEY, worldAttemptIds, WorldError, ensure, same, runtimeOf, key, momentOf, knownActor, findEvent, findFact, findClaim, findKnowledge, syncWorldKnowledgeReferences, withDraftReferenceIndexes, validatePlan, validateSource, restoreWorldState,validateWorldState } from './model.js';
+import { WORLD_KEY, ATTEMPT_LINEAGE_KEY, worldAttemptIds, WorldError, ensure, same, runtimeOf, key, momentOf, knownActor, findEvent, findFact, findClaim, findKnowledge, syncWorldKnowledgeReferences, withDraftReferenceIndexes, validatePlan, validateSource, restoreWorldState,validateWorldState,cloneCheckedTransactionSource } from './model.js';
 
 const clone=value=>structuredClone(value);
 const verifiedTgCommands=new WeakMap(),isolatedHeadless=new WeakSet(),syncedNumbers=new WeakMap(),syncedEnrollments=new WeakMap();
@@ -787,6 +787,16 @@ function prepareDraft(world,request,ownedNumeric=null,tgSource=null,initializing
 export function prepareWorldOperation(saved,request,{tgSource=null}={}){
  try{const result=prepareDraft(restoreWorldState(saved),request,null,tgSource);return {world:restoreWorldState(result.world),receipt:result.receipt,duplicate:result.duplicate};}
  catch(error){if(error instanceof WorldError)throw error;const wrapped=new WorldError(error.code??'INVALID',error.message);wrapped.cause=error;throw wrapped;}
+}
+
+/** Storage-only preparation from a one-use proof of the immutable input.
+ * The returned draft has NOT been validated and must never be published directly.
+ * The session sends it only through prepareVerifiedCommit (full v3 validation).
+ * All unrestricted transaction entry points still validate both sides.
+ */
+export function prepareWorldDraftForStoredCommit(saved,request,{tgSource=null}={}){
+  const {world,receipt,duplicate}=prepareDraft(cloneCheckedTransactionSource(saved),request,null,tgSource);
+  return {world,receipt,duplicate};
 }
 
 /** Isolated story verification, never exposed by the storage session, worker

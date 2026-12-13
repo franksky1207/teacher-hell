@@ -214,7 +214,33 @@ export function syncWorldKnowledgeReferences(world){
   }
   for(const event of world.events)event.knowledge=knowledgeReferences(world,event);
 }
+// Only fresh JSON parsed here can enter the validation hand-off. No caller
+// object, metadata, flag or previously cached world can assert this proof.
+const immutableInputs=new WeakSet(),checkedInputs=new WeakSet();
+export function parseStoredTransactionSource(text){
+  const value=JSON.parse(text);
+  function seal(node){
+    if(node===null||typeof node!=='object')return;
+    for(const child of Object.values(node))seal(child);
+    Object.freeze(node);
+  }
+  seal(value);
+  if(value?.world&&typeof value.world==='object')immutableInputs.add(value.world);
+  return value;
+}
+export function cloneCheckedTransactionSource(world){
+  ensure(checkedInputs.delete(world),'UNVERIFIED_TRANSACTION','Expected an unspent, strictly validated transaction source');
+  return structuredClone(world);
+}
 export function validateWorldState(world,onVerified=null) {
+  const owned=immutableInputs.delete(world);
+  const checked=validateWorldStateInternal(world,onVerified);
+  // The save validator performs its opening, ancestry and summer checks in
+  // onVerified. Do not issue a proof if that callback or any world check fails.
+  if(owned)checkedInputs.add(world);
+  return checked;
+}
+function validateWorldStateInternal(world,onVerified) {
   validateFoundationEnvelope(world);
   validateInstitutionHistory(world);
   return withCheckedAcademicHistory(world,academicProof=>{

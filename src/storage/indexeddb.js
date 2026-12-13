@@ -94,7 +94,7 @@ export function createIndexedDBStorage({factory,namespace,testId, faults={},onCo
   ensure(['player','development','test'].includes(namespace),'NAMESPACE','Explicit storage namespace required');
   ensure(namespace!=='test'||(typeof testId==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.test(testId)),'NAMESPACE','Unique test namespace required');
   const prefix=`teacher-hell:${namespace}${namespace==='test'?':'+testId:''}:v1`;
-  const connections=new Map(),verifiedReads=new WeakMap();let closed=false;
+  const connections=new Map(),verifiedReads=new WeakMap(),transactionReads=new WeakMap();let closed=false;
   function open(slot){
     ensure([1,2,3].includes(slot),'SLOT','Only slots 1, 2, 3 exist');ensure(!closed,'STORAGE','Storage closed');
     if(!connections.has(slot))connections.set(slot,new Promise((resolve,reject)=>{
@@ -106,7 +106,7 @@ export function createIndexedDBStorage({factory,namespace,testId, faults={},onCo
     }));
     return connections.get(slot);
   }
-  async function read(slot,{readView=false}={}){
+  async function read(slot,{readView=false,transactionSource=false}={}){
     const db=await open(slot);
     const record=await new Promise((resolve,reject)=>{
       const tx=db.transaction(['state','pages'],'readonly'),state=tx.objectStore('state'),head=state.get('save'),counter=state.get('generation'),pages=tx.objectStore('pages').getAll();
@@ -115,16 +115,19 @@ export function createIndexedDBStorage({factory,namespace,testId, faults={},onCo
     ensure(record.counter===undefined||Number.isSafeInteger(record.counter)&&record.counter>=0,'CORRUPT','Unreadable slot generation');
     if(!record.head){ensure(record.pages.length===0,'CORRUPT','Orphan save pages');return {payload:null,token:null};}
     ensure(record.counter===undefined||record.counter===record.head.token?.generation,'CORRUPT','Slot generation disagrees with save metadata');
-    const authority=readView?viewAuthority(record.head,record.counter,record.pages.length):null;
+    const authority=(readView||transactionSource)?viewAuthority(record.head,record.counter,record.pages.length):null;
     let projectSummer;
     const payload=await restoreOwnedText(async()=>{
       const unpacking=unpackStoredText(record.head,record.pages);
       record.pages=null;
       return unpacking;
-    },readView?{onVerifiedSummer:view=>{projectSummer=view;}}:undefined),token=saveToken({generation:record.head.token?.generation,payload});
+    },{transactionSource:transactionSource&&!readView&&!!authority,
+      ...(readView?{onVerifiedSummer:view=>{projectSummer=view;}}:{})}),token=saveToken({generation:record.head.token?.generation,payload});
     ensure(sameToken(token,record.head.token),'CORRUPT','Save metadata disagrees with world');
     const result={payload,token,...(readView?{authority}:{}),...(projectSummer?{projectSummer}:{})};
     validatedWorlds.add(payload.world);
+    if(transactionSource&&!readView&&authority)
+      transactionReads.set(result,{slot,world:payload.world,rules:payload.world.versions.rules,token:structuredClone(token),authority:Object.freeze(authority)});
     const metadata=readLinkedSlotSummary(token,record.head.slotSummary),physical=physicalLink(record.head);
     if(record.counter===token.generation&&record.head.format===2&&(!metadata||await slotSummaryDigest(metadata,physical)!==record.head.slotSummary.digest))
       verifiedReads.set(result,{slot,token:structuredClone(token),summary:slotSummary(payload),physical});
@@ -158,6 +161,18 @@ export function createIndexedDBStorage({factory,namespace,testId, faults={},onCo
     }
     return {token:structuredClone(token),generation,summary,...(readView?{authority:viewAuthority(head,counter,count)}:{})};
   }
+  // Adapter-local, single-use authority. Identity, revision and attempt are
+  // part of the token; the immutable world cannot outlive its checked rule set.
+  function claimTransactionSource(slot,record,live){
+    const source=transactionReads.get(record);
+    transactionReads.delete(record);
+    if(!source)return null;
+    ensure(!closed&&source.slot===slot&&source.world===record.payload.world&&source.rules===source.world.versions.rules&&
+      sameToken(source.token,record.token)&&sameToken(source.token,live.token)&&
+      live.generation===source.token.generation&&source.authority.every((v,i)=>v===live.authority?.[i]),
+      'STALE','Transaction source no longer matches the slot');
+    return {expectedGeneration:source.token.generation,expectedAuthority:source.authority};
+  }
   async function backfillSummary(slot,record){
     const verified=verifiedReads.get(record);
     if(verified?.slot!==slot||!verified.summary)return false;
@@ -182,11 +197,11 @@ export function createIndexedDBStorage({factory,namespace,testId, faults={},onCo
     // The untrusted input path still checks the entire formal logical save.
     return writeOwned(slot,payload===null?null:restoreSave(payload),expectedToken);
   }
-  function writeVerified(slot,capsule,expectedToken,{expectedGeneration}={}){
-    // Unforgeable, one-use proof of validation on an isolated immutable import input.
-    return writeOwned(slot,consumeVerifiedImport(capsule),expectedToken,expectedGeneration);
+  function writeVerified(slot,capsule,expectedToken,{expectedGeneration,expectedAuthority}={}){
+    // Unforgeable, one-use proof of full v3 validation on detached data.
+    return writeOwned(slot,consumeVerifiedImport(capsule),expectedToken,expectedGeneration,expectedAuthority);
   }
-  async function writeOwned(slot,checked,expectedToken,expectedGeneration){
+  async function writeOwned(slot,checked,expectedToken,expectedGeneration,expectedAuthority){
     const packed=checked?await packStoredPayload(checked):null;
     const summary=packed?.metadata.format===2?slotSummary(checked):null;
     const digest=await slotSummaryDigest(summary,physicalLink(packed?.metadata));
@@ -198,8 +213,14 @@ export function createIndexedDBStorage({factory,namespace,testId, faults={},onCo
       const r=store.get('save');r.onsuccess=()=>{
         try{
           ensure(sameToken(r.result?.token??null,expectedToken),'STALE','Slot changed in another tab; reload before writing');
-          const counter=store.get('generation');counter.onsuccess=()=>{
+          if(expectedAuthority){
+            const physical=physicalLink(r.result);
+            ensure(expectedAuthority.every((value,i)=>value===physical[i]),'STALE','Physical save source changed before commit');
+          }
+          const counter=store.get('generation'),count=expectedAuthority?pages.count():null;
+          const replace=()=>{
             try{
+              if(count)ensure(count.result===expectedAuthority[4],'STALE','Physical save pages changed before commit');
               const previous=counter.result===undefined?0:counter.result,headGeneration=r.result?.token?.generation??0;
               ensure(Number.isSafeInteger(previous)&&previous>=0&&Number.isSafeInteger(headGeneration)&&headGeneration>=0,'CORRUPT','Unreadable storage generation');
               ensure(expectedGeneration===undefined||previous===expectedGeneration,'STALE','Slot generation changed since review; review again');
@@ -212,9 +233,10 @@ export function createIndexedDBStorage({factory,namespace,testId, faults={},onCo
               faults.beforeCommit?.({slot,transaction:tx});
             }catch(error){abort(error);}
           };
+          if(count)count.onsuccess=replace;else counter.onsuccess=replace;
         }catch(error){abort(error);}
       };
     });
   }
-  return Object.freeze({namespace:prefix,read,write,writeVerified,inspect,backfillSummary,async close(){closed=true;for(const connection of connections.values())try{(await connection).close();}catch{}connections.clear();}});
+  return Object.freeze({namespace:prefix,read,write,writeVerified,inspect,backfillSummary,claimTransactionSource,async close(){closed=true;for(const connection of connections.values())try{(await connection).close();}catch{}connections.clear();}});
 }

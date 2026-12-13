@@ -7,7 +7,7 @@ import { semesterRetry,validateCheckedRetryPair,sameCheckedJson } from '../runti
 import { HOMEROOM_KEY } from '../runtime/homeroom.js';
 import { isFormal } from '../runtime/schedule.js';
 /** Versioned, complete save payload. No migration guesses and no replay on restore. */
-import { validateWorldState, runtimeOf, ensure, same } from '../runtime/model.js';
+import { validateWorldState, parseStoredTransactionSource, runtimeOf, ensure, same } from '../runtime/model.js';
 import { canonicalData } from '../changes/settlement.js';
 import { ANNUAL_KEY } from '../runtime/annual.js';
 export const SAVE_VERSION=3;
@@ -64,10 +64,10 @@ function checkedSave(input,detach,fromLiveCommit=false,onVerifiedSummer) {
 // two full careers after the same validation cannot add isolation.
 export const restoreSave=input=>checkedSave(input,typeof input!=='string');
 // Slow validation does not need to keep the full decoded envelope string.
-export async function restoreOwnedText(loadText,{onVerifiedSummer}={}){
+export async function restoreOwnedText(loadText,{onVerifiedSummer,transactionSource=false}={}){
   let text=await loadText();
   ensure(typeof text==='string','FORMAT','Expected save JSON text');
-  const parsed=JSON.parse(text);text=null;
+  const parsed=transactionSource?parseStoredTransactionSource(text):JSON.parse(text);text=null;
   return checkedSave(parsed,false,false,onVerifiedSummer);
 }
 /** Inspect a fully validated save without altering it or guessing missing values. */

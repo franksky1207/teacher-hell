@@ -119,10 +119,9 @@ test('group 5: v3 roundtrip, gzip, three slots, CAS/failed-write atomicity and s
  await assert.rejects(s.import(text,{expectedToken:before.token,confirmed:true}),{code:'STALE'});
  assert.throws(()=>restoreSave({...JSON.parse(text),version:1}),{code:'VERSION'});
  const adapter=createIndexedDBStorage({factory:{open(){throw Error('unexpected');}},namespace:'test',testId:'semester'});await assert.rejects(adapter.read(4),{code:'SLOT'});
- const workerSource=readFileSync(new URL('../web/progress-worker.js',import.meta.url),'utf8');
- assert.match(workerSource,/const \{payload,token,projectSummer\}=await storage.read\(slot,\{readView:true\}\)/);
- assert.match(workerSource,/retryStreams:Object.keys\(payload\?\.opening\?\.random/);
- assert.match(readFileSync(new URL('../src/storage/session.js',import.meta.url),'utf8'),/retryStreams:Object.keys\(p\?\.opening\?\.random/);
+ // Verify the actual player snapshot contract, not the worker's old
+ // destructured local names. Native Worker/IndexedDB is covered separately.
+ assert.deepEqual(copy.playerSnapshot().retryStreams,Object.keys(cp.random));
  assert.match(readFileSync(new URL('../web/game.js',import.meta.url),'utf8'),/current.snapshot\(\).retryStreams.map/);
  const oldText=JSON.stringify({kind:'teacher-hell-save',version:1,world:cp,opening:upper}),oldPacked=await packStoredText(oldText);
  t.diagnostic(JSON.stringify({representative:'2027-01-22 final confirmation',before:{json:Buffer.byteLength(oldText),gzip:oldPacked.pages.reduce((n,p)=>n+p.byteLength,0)},after:{json:Buffer.byteLength(text),gzip:packed.pages.reduce((n,p)=>n+p.byteLength,0)}}));

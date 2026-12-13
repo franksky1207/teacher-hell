@@ -125,3 +125,13 @@ test('procedure clock: existing daily slot layouts and next-position progression
   assert.equal(runtimeOf(w).plan.cursor,cursor,'read-only clock inspection does not advance the plan');
  }
 });
+
+test('procedure clock: finishing an ordinary school period records same-day expiry through the automatic runtime hook',()=>{
+ const initial=academicBaseline(clockWorld(),'2026-11-02','p5');
+ const restored=restoreSave(encodeSave(createSave(initial))).world;
+ const command={...request(restored,'period-finish-overdue',[{type:'finish-slot',completedActivityIds:[]}]),calendarContext:{kind:'routine'}};
+ const result=prepareWorldOperation(restored,command);
+ assert.deepEqual(acceptNotice(result.world).overdueAt,{date:'2026-11-02',slotId:'p5'});
+ assert.equal(institutionState(result.world).cases[0].history.filter(h=>h.action==='overdue'&&h.obligationId==='accept-notice').length,1);
+ assert.equal(prepareWorldOperation(restoreSave(encodeSave(createSave(result.world))).world,command).duplicate,true);
+});

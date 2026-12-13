@@ -1,0 +1,76 @@
+✔ eight ranks cover all 60 schools and all 1,024 unchanged pairs, including the 51 not open (2.621866ms)
+✔ named programmes sharing a template can pass different competitive cutoffs while keeping the same subjects, weights and seats (1.974901ms)
+✔ regulated AST competitiveness and ordinary guarantee are separate, and labels display the right hierarchy (5.426126ms)
+✔ 22-D formal senior entrance uses the pinned no-quota policy and historical input still replays (659.593839ms)
+✔ 22-D certified student chooses work explicitly; missing credentials/seat and unconfirmed enrollment do not (4.763623ms)
+✔ 22-D model inventory is shared and reports qualification, unused choice and capacity without changing outcomes (0.950701ms)
+✔ transfer 2027-01-25 recognizes exactly 1 completed terms; no invented marks (8.471517ms)
+✔ transfer 2027-07-19 recognizes exactly 2 completed terms; no invented marks (1.946859ms)
+✔ transfer 2028-02-07 recognizes exactly 3 completed terms; no invented marks (2.839023ms)
+✔ transfer 2028-07-24 recognizes exactly 4 completed terms; no invented marks (1.554006ms)
+✔ transfer 2029-02-19 recognizes exactly 5 completed terms; no invented marks (16.989246ms)
+✔ requires actual transfer, correct identifier and immutable school receipt; no duplicate course ownership (0.954276ms)
+✔ senior date switch keeps the same seeded roll; historical January decision is not repeated (0.822379ms)
+✔ 41 original GSAT students unchanged; separate prior-school registration, three sittings, sealed six scores and single publication (38.456808ms)
+✔ production academic compile and journal replay require the unique recognition in the enrollment transaction (9.5779ms)
+✔ directed time entry commits formal enrollment and past credits as one transaction, and replay does not add credits (1581.331414ms)
+✔ cohort credentials recognize a transfer diploma while never treating ungraded credits as a full transcript (5.440081ms)
+✔ directed Stars: five excellent results do not replace uninterrupted enrollment (369.289199ms)
+✔ directed transferred applicants reach published general and technical reviews and confirmation without earlier transcripts (62.512876ms)
+✔ directed unconfirmed transfer enters June AST, July sitting/publication and August distribution (65.918792ms)
+✔ directed unconfirmed transfer enters June AST, July sitting/publication and August vacancy (124.008093ms)
+✔ directed unconfirmed transfer enters June AST, July sitting/publication and August final-score (182.368816ms)
+✔ notebook projections used by the Worker hide six external marks until committed publication and include them without changing home roster (22.144681ms)
+✔ directed ordinary final relies on original-school record, not a fictitious home registration order (128.975377ms)
+✔ procedure clock: Saturday expiry rolls to Monday noon; before and exactly at expiry do not tick (735.838576ms)
+✔ procedure clock: Monday p5 immediately records overdue once through the production transaction and save reload (659.678085ms)
+✔ procedure clock: date-only panel obligation retains strict next-date comparison (2797.050426ms)
+✔ procedure clock: completed minute obligations do not activate the clock (334.363351ms)
+✔ procedure clock: sourced suspension excludes an expired investigation (1827.122062ms)
+✔ procedure clock: pre-fix pending and late-overdue save bytes retain their historical replay (583.015206ms)
+✔ procedure clock: existing daily slot layouts and next-position progression remain unchanged (372.360569ms)
+✔ procedure clock: finishing an ordinary school period records same-day expiry through the automatic runtime hook (532.439501ms)
+node:internal/modules/package_json_reader:331
+  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+        ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'acorn' imported from <isolated-worktree>/test/retake-reachability.test.js
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)
+    at packageResolve (node:internal/modules/esm/resolve:784:25)
+    at moduleResolve (node:internal/modules/esm/resolve:873:18)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at #resolve (node:internal/modules/esm/loader:687:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+
+Node.js v24.24.0
+✖ test/retake-reachability.test.js (80.417477ms)
+✔ H1-A: autumn/spring nights, Saturday seven-period grouping, holidays and other grades (5.348452ms)
+✔ H1-A: production advancement skips nonexistent nights and uses ordinary Saturday evening (1464.28713ms)
+✔ H1-A: actual event draws reserve only existing slots and Saturday shares one daily quota (1166.323365ms)
+✔ H1-B: two legal graduation-exam days, first exam retained, no third, all other semesters unchanged (2.023615ms)
+✔ H1-B: no third graduation exam and the three-year teacher boundary is June 29 (0.467075ms)
+✔ H1-B: after graduation exams normal lessons/nights continue through ceremony eve (603.171612ms)
+✔ H1-C: four two-day GSAT mocks and two subject mocks belong only to the fixed cohort (0.324386ms)
+✔ H1-C: every generated mock avoids holidays, exams and existing senior activities (0.444538ms)
+✔ H1-C: two-day mocks remain protected activities and never school exam grades (0.418713ms)
+✔ H1 current version: three-year opening roundtrip, legacy calendar rejected (257.029033ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 42
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17821.146059
+
+✖ failing tests:
+
+test at test/retake-reachability.test.js:1:1
+✖ test/retake-reachability.test.js (80.417477ms)
+  'test failed'

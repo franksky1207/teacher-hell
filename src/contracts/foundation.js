@@ -68,7 +68,10 @@ function enrollment(record, path) {
  * Results identify subject + facet independently of event/fact and numeric receipt IDs.
  */
 export function validateEventEnvelope(event, path = 'event') {
-  canonicalData(event); // Reject getters, sparse arrays, undefined and non-JSON data first.
+  validateData(event); // Standalone event inputs still need the full JSON-data check.
+  return checkedEventEnvelope(event,path);
+}
+function checkedEventEnvelope(event,path) {
   shape(event, ['schemaVersion','id','definitionId','contentVersion','type','participantIds','stageId','facts','knowledge','results','choice'], path);
   if (event.schemaVersion !== 1) fail(`${path}.schemaVersion`, 'unsupported version');
   ref(event.id, 'event', `${path}.id`); ref(event.stageId, 'stage', `${path}.stageId`);
@@ -164,7 +167,10 @@ export function validateFoundationEnvelope(value) {
   const people = new Set([world.player.current.playerId, ...Object.keys(world.people)]);
   for (const e of value.enrollments) if (!people.has(e.personId)) fail('enrollments.personId', 'missing numeric person');
   if(world.registry&&canonicalData(value.enrollments)!==canonicalData(schoolEnrollmentReferences(world)))fail('enrollments','carrier differs from school registry authority');
-  list(value.events, 'events', validateEventEnvelope);
+  // validateData(value) above already traversed every nested event. The
+  // event schema, participants, links, versions and duplicates are still
+  // checked below; only the second generic walk is removed.
+  list(value.events, 'events', checkedEventEnvelope);
   distinct(value.events.map(e => e.id), 'events');
   const factRefs = new Map();
   for (const event of value.events) for (const fact of event.facts) {

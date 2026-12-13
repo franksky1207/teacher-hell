@@ -1,3 +1,4 @@
+import {journalRows} from './history-query.js';
 /** Sole authority is the existing world journal. Detached views are never save state. */
 import { assertShape,identifier } from '../player/panel.js';
 import { canonicalData } from '../changes/settlement.js';
@@ -25,7 +26,7 @@ function caseFor(s,id){const c=s.cases.find(c=>c.id===id);need(c,'unknown case')
 function active(c){need(!c.closedAt,'case already closed');}
 function authorization(w,c,actorId,at,order){need(c.handlerId===actorId&&office(w,actorId,c.handlerRoles,at.date,order),'case handler lacks current office authority; explicit handover required');}
 function stamp(c,action,op,at,extra={}){c.history.push({action,actorId:op.actorId,basisFactId:op.basisFactId,at:clone(at),...clone(extra)});}
-export function institutionState(w){const s=empty();for(const h of runtime(w).history)if(h.type==='institution')applyInstitution(s,w,h.data.operation,h.at,h.order);return s;}
+export function institutionState(w){const s=empty();for(const h of journalRows(w,'institution'))applyInstitution(s,w,h.data.operation,h.at,h.order);return s;}
 export function applyInstitution(s,w,op,at,order){
  assertShape(op,['type','actorId','basisFactId','change']);need(op.type==='institution','institution operation');actor(w,op.actorId);const x=op.change;identifier(x.action);const f=source(w,op,at,order);
  if(x.action==='open'){

@@ -25,7 +25,11 @@ function checkedSave(input,detach,fromLiveCommit=false,onVerifiedSummer,knownOpe
   return validateWorldState(world,academicProof=>{
   // The witness covers only the snapshot's own validation. All dependencies
   // between it and the proposal below are checked, even with a witness.
-  if(opening!==null&&opening!==knownOpening)validateWorldState(opening);
+  // Capturing a new opening intentionally points at this exact sealed
+  // proposal. Its full world audit just ran. Only this resident live path
+  // can reuse that audit; all opening and pair checks below still run.
+  const sameResidentOpening=fromLiveCommit&&retainAcademic==='proposal'&&opening===world&&Object.isFrozen(world);
+  if(opening!==null&&opening!==knownOpening&&!sameResidentOpening)validateWorldState(opening);
   for(const saved of [world,opening].filter(Boolean))ensure([LEGACY_RULES,DIRECT_RULES].includes(saved.versions.rules),'VERSION','Unsupported rules version');
   if(isDirectCareer(world))ensure(opening,'SNAPSHOT','Direct profile requires its opening checkpoint');
   if(opening){

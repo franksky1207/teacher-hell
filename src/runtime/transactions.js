@@ -33,7 +33,7 @@ import { HOMEROOM_KEY,initializeHomeroom,failureResult,compileFailure,crisisObse
 import { initializeSemesterReviews, pendingSemesterReview, semesterReviewData, acknowledgeSemesterReview } from './reviews.js';
 import { initializeAnnualObservations,compileAnnualSuccess,compileThreeYearCohortCompletion,annualResult,ANNUAL_KEY,openAnnualObservations } from './annual.js';
 import { compileInstitution,tickOperation } from './procedures.js';
-import { compileAcademic,academicState,academicSupportActiveIds,withAcademicProjection,withDraftAcademicProjection,withStoredDraftAcademicProjection,academicSupportDue,academicVersion } from './academics.js';
+import { compileAcademic,academicState,academicSupportDueForWorld,withAcademicProjection,withDraftAcademicProjection,withStoredDraftAcademicProjection,academicVersion } from './academics.js';
 import { compileCampus,schoolEnabled,schoolActions,schoolEventOccupied } from './campus.js';
 import { formalSlot,calendarMilestones,teacherTenureAt } from './schedule.js';
 import { assessmentCalendar,planMode,THREE_YEAR,newThreeYearStart,semester,teachingTerm,yearData,nextPosition } from '../calendar/calendar.js';
@@ -77,7 +77,14 @@ function atCurrentStage(world,eventId,stageId) {
   const event=findEvent(world,eventId);ensure(event.stageId===stageId,'STAGE','Operation targets a different current stage');return event;
 }
 function involve(event,...ids) { event.participantIds=[...new Set([...event.participantIds,...ids])]; }
-function syncReferences(world) { syncWorldKnowledgeReferences(world); }
+const knownEmptyCarrierKnowledge=new WeakSet();
+function syncReferences(world) {
+  // The strictly validated base had no knowledge rows and therefore only
+  // empty carrier projections. open-event enforces an empty carrier, and a
+  // fact/link can only affect the projection after a knowledge row exists.
+  if(knownEmptyCarrierKnowledge.has(world)&&runtimeOf(world).knowledge.length===0)return;
+  syncWorldKnowledgeReferences(world);
+}
 function syncNumeric(world,session){const t=performance.now();try{return syncNumericV4(world,session);}finally{globalThis.phase26gPerf?.('v4-sync-numeric',t);}}
 function syncNumericV4(world,session){
   const cache=isolatedHeadless.has(world)||trustedDrafts.has(world),prior=cache?syncedNumbers.get(world):null;
@@ -622,7 +629,7 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
     }
     if(schoolEnabled(world)){const term=teachingTerm(world.position.date),day=formalSlot(world).day;if(term&&!term.camp&&world.position.date===(assessmentCalendar(term.id,day.grade,r.plan.calendarVersion).marksCloseDate??semester(term.id).end)&&day.slots.at(-1).id===world.position.slotId&&!academicTermStatus(world,term.id)?.closed)numericSession=execute(world,command,{type:'academic',action:'close',termId:term.id},numericSession,receipt,false,false,true);}
     if(schoolEnabled(world)){const term=teachingTerm(world.position.date),saved=term&&academicTermStatus(world,term.id);if(saved?.assessmentPolicy&&saved.closed&&!saved.publishedAt&&world.position.date>=saved.assessmentWindow.publicationDate)numericSession=execute(world,command,{type:'academic',action:'release',termId:term.id},numericSession,receipt,false,false,true);}
-    if(schoolEnabled(world)&&formalSlot(world).day.slots.at(-1).id===world.position.slotId&&academicSupportDue(academicState(world),world.position.date,academicSupportActiveIds(world)))numericSession=execute(world,command,{type:'academic',action:'support'},numericSession,receipt,false,false,true);
+    if(schoolEnabled(world)&&formalSlot(world).day.slots.at(-1).id===world.position.slotId&&academicSupportDueForWorld(world))numericSession=execute(world,command,{type:'academic',action:'support'},numericSession,receipt,false,false,true);
     numericSession=execute(world,command,{type:'institution-tick'},numericSession,receipt);
     numericSession=execute(world,command,{type:'npc-update'},numericSession,receipt);
     finishCalendarSlot(world,op);naturalAt(world,numericSession,world.position);history(world,command,'slot-complete',null,null,[],{activityIds:op.completedActivityIds});
@@ -751,7 +758,7 @@ function prepareDraft(world,request,ownedNumeric=null,tgSource=null,initializing
     let numerical=ownedNumeric??(trustedNumeric?createCompilerSettlementSession(trustedNumeric):createSettlementSession(world.numeric));
     // cloneCheckedTransactionSource has already claimed the exact prior
     // world. Only this transaction's detached compiler draft can reuse it.
-    if(trustedNumeric){trustedDrafts.add(world);syncedNumbers.set(world,
+    if(trustedNumeric){trustedDrafts.add(world);if(r.knowledge.length===0)knownEmptyCarrierKnowledge.add(world);syncedNumbers.set(world,
       {session:numerical,generation:numerical.projectionGeneration(),numeric:world.numeric});}
     if(directStateCareer(world)&&!numerical.teacherStates()&&command.operations[0].type!=='panel-settlement-read'){
       // Adopt a legacy save once, on a committed draft. Do not rewrite its

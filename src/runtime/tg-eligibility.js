@@ -1,3 +1,4 @@
+import {journalRows} from './history-query.js';
 /** Read-only 19-B qualification of formal story IDs. No draws or writes here. */
 import {SENIOR_CALENDAR_VERSION,THREE_YEAR,planMode,gradeAt,calendarDay,CALENDAR,seniorCalendar,teachingTerm,yearData,assessmentCalendar} from '../calendar/calendar.js';
 import {admissionCalendar} from '../calendar/admissions.js';
@@ -132,11 +133,11 @@ function temporalRule(story,day,qualification){
 
 function buildContext(world,day,reservations,omitted){
  const rt=runtime(world),n=world.numeric.evolution.world,registry=n.registry;
- const occupied=new Set(rt.history.filter(h=>h.type==='event-selection').flatMap(h=>h.data.selected)
+ const occupied=new Set(journalRows(world,'event-selection').flatMap(h=>h.data.selected)
   .filter(r=>r.date===day.date&&!retiredAftercareReservation(world,r.eventId)&&!rejectedIssueReservation(world,r.eventId)).map(r=>r.slotId));
  for(const r of reservations)
    if(r.date===day.date&&r!==omitted&&r.storyId!==omitted?.storyId)occupied.add(r.slotId);
- for(const h of rt.history)if(h.type==='slot-complete'&&h.at.date===day.date)occupied.add(h.at.slotId);
+ for(const h of journalRows(world,day.date,'date'))if(h.type==='slot-complete')occupied.add(h.at.slotId);
  const home=[...new Set(registry.enrollments.filter(e=>e.classId===registry.homeClassId&&e.status==='enrolled'&&active(e,day.date)&&n.people[e.personId]?.kind==='student').map(e=>e.personId))].sort();
  let academics;
  const academic=()=>academics??=academicState(world);
@@ -154,13 +155,16 @@ function buildContext(world,day,reservations,omitted){
  const staff=registry.assignments.filter(a=>a.personId!==world.identity.playerId&&active(a,day.date));
  const before=rt.history.length+1;
  const current=day.slots.findIndex(s=>s.id===world.position.slotId);
- const facts=rt.facts.filter(f=>{
+ let facts;
+ // A context is local to one eligibility query. Only evidence-sensitive
+ // qualifications need this exact ordered, time-bounded view.
+ return {rt,n,registry,home,presentStudent,staff,academic,occupied,before,world,day,bindingCache,eligibleTransfers,
+  get facts(){return facts??=rt.facts.filter(f=>{
    if(f.order>=before)return false;
    if(f.occurredAt.date!==day.date)return f.occurredAt.date<day.date;
    const actual=day.slots.findIndex(s=>s.id===f.occurredAt.slotId);
    return actual>=0&&actual<=current;
- });
- return {rt,n,registry,home,presentStudent,staff,academic,occupied,facts,before,world,day,bindingCache,eligibleTransfers};
+  });}};
 }
 
 // The registry provisions named subject identities and their school-level

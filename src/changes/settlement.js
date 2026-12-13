@@ -45,10 +45,11 @@ export function canonicalData(value) {
   return `{${Object.keys(value).sort().map(key=>`${JSON.stringify(key)}:${canonicalData(value[key])}`).join(',')}}`;
 }
 function requestShape(request) {
-  canonicalData(request);
+  const encoded=canonicalData(request);
   assertShape(request,['attemptId','id','sequence','date','operation']);
   identifier(request.attemptId);identifier(request.id);gameDate(request.date);
   if (!Number.isSafeInteger(request.sequence)||request.sequence<1) throw new RangeError('Positive confirmation sequence required');
+  return encoded;
 }
 function validateOperation(world,operation,receiptDate=null) {
   const balanced=Object.hasOwn(operation,'balance');
@@ -101,8 +102,8 @@ export function validateSettlement(state,{historical=false,openingAbilities=null
     assertShape(r,['id','sequence','date','request','changes','recovery',...(Object.hasOwn(r,'pTeacherState')?['pTeacherState']:[]),...(Object.hasOwn(r,'tgTeacherAbilities')?['tgTeacherAbilities']:[]),...(Object.hasOwn(r,'tgTeacherState')?['tgTeacherState']:[]),...(Object.hasOwn(r,'teacherStatePolicy')?['teacherStatePolicy']:[]),...(Object.hasOwn(r,'rescueCardState')?['rescueCardState']:[])]);identifier(r.id);gameDate(r.date);
     if(r.sequence!==i+1||ids.has(r.id)||r.date>state.evolution.clock.date||(priorDate!==null&&r.date<priorDate)) throw new RangeError('Invalid receipt order');
     ids.add(r.id);priorDate=r.date;
-    const request=JSON.parse(r.request);requestShape(request);
-    if(canonicalData(request)!==r.request||request.attemptId!==state.attemptId||request.id!==r.id||request.sequence!==r.sequence||request.date!==r.date) throw new RangeError('Receipt identity mismatch');
+    const request=JSON.parse(r.request);
+    if(requestShape(request)!==r.request||request.attemptId!==state.attemptId||request.id!==r.id||request.sequence!==r.sequence||request.date!==r.date) throw new RangeError('Receipt identity mismatch');
     validateOperation(state.evolution.world,request.operation,r.date);
     if ((request.operation.type==='recovery') !== (r.recovery!==null)) throw new RangeError('Recovery receipt type mismatch');
     for(const [type,field] of [['p-teacher-state','pTeacherState'],['tg-teacher-state','tgTeacherState']]){

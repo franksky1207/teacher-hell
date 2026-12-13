@@ -225,7 +225,10 @@ export function academicInput(w,op){
  }
  assertShape(op,['type','action',...['termId','round','personId','subject','basisFactId','delta','status','node','track','aspiration','offered','classSizes','attendance','records','course','netMajorDemerits'].filter(k=>Object.hasOwn(op,k))]);
  const action=op.action;need(['adopt-senior-policy','release','complete-study','review','support','supplement-plan','supplement','conduct','recognize','attendance','retake-plan','publish','sync','open','assess','close','influence','makeup','retake','annual-credit','direction','admission','standard','participation','size'].includes(action),'unknown academic operation');
- const state=academicState(w),termId=op.termId??termAt(w).id,t=termForInput(state,{...op,termId}),meta=semester(termId,r.plan.calendarVersion);
+ // Support input reads dates, eligibility and the senior window only.
+ // The reducer still runs against a detached academic state; copy the one
+ // object that may leave this read-only path rather than the full ledger.
+ const state=action==='support'?academicProjection(w):academicState(w),termId=op.termId??termAt(w).id,t=termForInput(state,{...op,termId}),meta=semester(termId,r.plan.calendarVersion);
  const input={action,date:w.position.date,termId,...Object.fromEntries(Object.entries(op).filter(([k])=>!['type','action','termId'].includes(k)))};
  if(action==='open'||action==='sync'){
   need(termAt(w).id===termId,'cannot open another semester');
@@ -262,7 +265,7 @@ export function academicInput(w,op){
   if(action==='participation')need(f.data.type==='academic-participation'&&equal(f.data.change,{personId:op.personId,subject:op.subject,delta:op.delta}),'participation source mismatch');
   if(action==='size')need(f.data.type==='school-sizes'&&equal(f.data.classSizes,op.classSizes)&&op.classSizes.every(c=>registry.classes[c.id]),'class population needs an actual school source');
  }
- if(action==='support'){input.activeIds=academicSupportActiveIds(w,state);const senior=Object.values(state.terms).find(isSeniorTerm);if(senior&&w.position.date>=senior.assessmentWindow.marksCloseDate){input.supportWindow=senior.assessmentWindow;input.studyAllowed=legalSeniorSupportDate(w.position.date,r.plan.calendarVersion);}}
+ if(action==='support'){input.activeIds=academicSupportActiveIds(w,state);const senior=Object.values(state.terms).find(isSeniorTerm);if(senior&&w.position.date>=senior.assessmentWindow.marksCloseDate){input.supportWindow=structuredClone(senior.assessmentWindow);input.studyAllowed=legalSeniorSupportDate(w.position.date,r.plan.calendarVersion);}}
  if(op.personId&&academicVersion(w)===2&&['makeup','retake-plan','retake','supplement-plan','supplement'].includes(action))need(registry.enrollments.some(e=>e.personId===op.personId&&e.until===null),'remedial study requires current enrollment');
  if(action==='support')need(w.position.slotId===calendarDay(w.position.date,gradeAt(w.position.date,r.plan.startYear),r.plan.calendarVersion).slots.at(-1).id,'academic support settles at the actual day end');
  if(['support','supplement-plan','supplement','conduct'].includes(action))need(academicVersion(w)===2,'v2 academic policy required');
@@ -567,10 +570,29 @@ function refreshRow(row){
 const scoreTotal=(courses,fn)=>Math.round(courses.reduce((n,c)=>n+fn(c),0)*10)/10;
 const retakeRequestDue=(s,c)=>!c.earned&&c.supportDecisionTermCount!==Object.keys(s.terms).length&&(!c.makeupEligible||c.makeup||c.makeupExpired)&&(!c.retakePlan||c.retakePlan.completed);
 const fullCourses=s=>{
- const rows=[...Object.values(s.terms).filter(t=>t.closed&&(!isSeniorTerm(t)||t.publishedAt)).flatMap(t=>(t.results??[]).filter(r=>s.students[r.id]).flatMap(row=>row.courses.map(course=>({t,row,course})))),...reviewedCourses(s).map(course=>({t:{termId:supplementTermId(course),year:course.year,grade:course.level,closed:true,closedAt:course.date},row:{id:course.personId,courses:[course]},course}))],unique=new Map();
- for(const x of rows){const key=x.row.id+'/'+creditIdentity({...x.course,level:x.t.grade,half:x.t.termId.endsWith('spring')?'spring':'autumn'}),old=unique.get(key);if(!old||x.course.earned>old.course.earned)unique.set(key,x);}const frozen=new Set(Object.values(s.terms).flatMap(t=>t.review?.outcomes.map(o=>o.personId)??[]));return [...unique.values()].filter(x=>!frozen.has(x.row.id));
+ const frozen=new Set(Object.values(s.terms).flatMap(t=>t.review?.outcomes.map(o=>o.personId)??[])),unique=new Map();
+ const add=(t,row,course,half)=>{
+  if(frozen.has(row.id))return;
+  const key=row.id+'/'+creditIdentity({level:t.grade,half,required:course.required,subject:course.subject}),old=unique.get(key);
+  // Map replaces the value without moving the first insertion position.
+  if(!old||course.earned>old.course.earned)unique.set(key,{t,row,course});
+ };
+ for(const t of Object.values(s.terms))if(t.closed&&(!isSeniorTerm(t)||t.publishedAt)){
+  const half=t.termId.endsWith('spring')?'spring':'autumn';
+  for(const row of t.results??[])if(s.students[row.id])for(const course of row.courses)add(t,row,course,half);
+ }
+ for(const course of reviewedCourses(s)){
+  const termId=supplementTermId(course),t={termId,year:course.year,grade:course.level,closed:true,closedAt:course.date};
+  add(t,{id:course.personId,courses:[course]},course,termId.endsWith('spring')?'spring':'autumn');
+ }
+ return [...unique.values()];
 };
 function annualReviews(s,active){const pending=[];for(const t of Object.values(s.terms).filter(t=>t.closed&&t.termId.endsWith('spring')&&(!isSeniorTerm(t)||t.publishedAt&&t.studyCompletedAt&&!t.review)))for(const row of t.results.filter(r=>active(r.id)&&s.students[r.id]))for(const c of row.courses){const autumn=s.terms[`${t.year}:autumn`]?.results?.find(r=>r.id===row.id)?.courses.find(a=>a.subject===c.subject),pass=standard(rulesFor(t.year,2),s.students[row.id].status,t.grade).pass;if(autumn&&(!c.annual||annualAverage(autumn,c,pass,2)>c.annual.average))pending.push({t,row,c});}return pending;}
+// Return a boolean only: callers cannot retain internal projection rows.
+export function academicSupportDueForWorld(w){
+ const state=academicProjection(w);
+ return academicSupportDue(state,w.position.date,academicSupportActiveIds(w,state));
+}
 export function academicSupportDue(s,date,activeIds=null){
  const active=id=>activeIds===null||activeIds.includes(id);
  if(s.version!==2||s.supportDates?.includes(date))return false;

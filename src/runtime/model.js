@@ -160,7 +160,8 @@ export function stamp(world,at,cursor) {
     const {date,slotId}=planPosition(plan,cursor);expected={date,slotId};
     if(moments){if(moments.size===64)moments.delete(moments.keys().next().value);moments.set(cursor,expected);}
   }
-  ensure(same(at,expected),'TIME','Recorded moment differs from supplied order');
+  // validateMoment already requires exactly these two own string fields.
+  ensure(at.date===expected.date&&at.slotId===expected.slotId,'TIME','Recorded moment differs from supplied order');
 }
 /** All historical sources must precede acquisition, including within one slot. */
 export function validateSource(world,actor,factId,claimId,versionId,source,at,cursor,order) {

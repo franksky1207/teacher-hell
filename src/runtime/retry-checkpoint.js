@@ -1,3 +1,4 @@
+import {firstJournalRow,journalRows} from './history-query.js';
 import {COMPLETE_RECORDS_KEY} from '../academics/complete-records.js';
 import {INITIAL_ACADEMIC_KEY} from '../academics/learning.js';
 import {RESCUE_CARD_KEY} from './rescue-card-state.js';
@@ -15,9 +16,7 @@ export function retrySemester(w){
  for(let i=0;i<3;i++){
   const year=r.plan.startYear+i,summer=yearData(year).summerCamp,winter=yearData(year+1).winterFinal;
   if(date>=summer&&!(date===summer&&pendingPhase20Avg(w)?.kind==='in'))key=`${year}:autumn`;
-  const read=r.history.some(h=>h.type==='semester-review-read'&&h.at.date===winter)&&
-   !(date===winter&&pendingPhase20Avg(w)?.kind==='out');
-  if(date>winter||date===winter&&read)key=`${year+1}:spring`;
+  if(date>winter||date===winter&&firstJournalRow(w,winter,h=>h.type==='semester-review-read','date')&&pendingPhase20Avg(w)?.kind!=='out')key=`${year+1}:spring`;
  }
  need(key,'Outside semester retry range');return key;
 }
@@ -25,7 +24,7 @@ export function validateRetryCheckpoint(w){
  if(!semesterRetry(w)){validateOpeningSnapshot(w);return;}
  const r=runtime(w),p=w.position,date=p.date,y=yearData(Number(date.slice(0,4))),day=calendarDay(date,gradeAt(date,r.plan.startYear),r.plan.calendarVersion),last=r.commits.at(-1);
  if(date===yearData(r.plan.startYear).summerCamp){validateOpeningSnapshot(w);return;}
- const entries=r.history.filter(h=>h.cursor===r.plan.cursor);
+ const entries=journalRows(w,r.plan.cursor,'cursor');
  if(date===y.summerCamp){
   const entry=entries.find(h=>h.type==='time'),arrival=entries.find(h=>h.type==='school-movement-check'&&h.data.direction==='in'&&h.data.gender!==null);
   const finished=arrival&&entries.find(h=>h.type==='phase20-avg-finish'&&h.data.sourceId===arrival.id);

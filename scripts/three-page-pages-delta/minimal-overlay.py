@@ -231,6 +231,14 @@ for page in pages:
     manifest_url = '../' + manifest_path
     s = s.replace(anchor,
        f' if(r.moduleManifest!=={json.dumps(manifest_path)}||await hex(await (await load({json.dumps(manifest_url)})).arrayBuffer())!==r.moduleManifestSHA256)throw Error("程式清冊與發布不符");\n'+anchor)
+    if page == 'studio':
+        # The gallery scripts are classic iframe scripts. Pass them a lazy
+        # reader tied to the already verified release, not a second manifest.
+        store = './' + release_path('preview/web/player-resource-store.js').removeprefix('preview/')
+        s = s.replace(anchor,
+            f' let studioReader; document.studioAnimationAsset = async url => (await '
+            f'(studioReader ??= import(new URL({json.dumps(store)},document.baseURI).href).then(m=>m.createStudioAssetReader('
+            f'new URL("../",document.baseURI),{{...r,commonSHA256:meta.commonSHA256}}))))(url);\n'+anchor)
     if page == 'preview':
         launcher = './' + release_path('preview/web/player-download-ui.js').removeprefix('preview/')
         s = s.replace(anchor,
@@ -288,11 +296,6 @@ with tempfile.TemporaryDirectory(dir=candidate.parent) as directory:
     staged[player_path] = subprocess.check_output(
         ['node', str(Path(__file__).resolve().parents[1]/'build-player-resources.mjs'),
          directory, candidate, legacy, diff_path], input=json.dumps(graph).encode())
-    for pack in json.loads(staged[player_path]).get('packs',[]):
-        path = pack['path']
-        b = (Path(directory)/path).read_bytes()
-        assert path == 'preview/player-packs/'+sha(b)+'.bin' and len(b) == pack['size']
-        staged[path] = b
     player_diff = json.loads(diff_path.read_bytes())
 staged.update(worker_scripts)
 if root_player:
@@ -313,7 +316,6 @@ for p,b in sorted(staged.items()):
         continue
     is_versioned = p in {release_path(x) for x in versioned} or p in (manifest_path, player_path, player_path + '.sha256') or p in {f'{page}/release-entry-{rid[:16]}.js' for page in pages}
     is_versioned |= p in player_animation_pack or bool(root_player and p.startswith(f'studio/animations-r-{rid[:16]}/'))
-    is_versioned |= bool(re.fullmatch(r'preview/player-packs/[0-9a-f]{64}\.bin',p))
     assert p in replaceable or (is_versioned and prev is None), ('unapproved path or immutable collision',p)
     assert prev is None or prev['mode'] == '100644'
     after[p] = {'path':p,'size':len(b),'sha':h,'mode':'100644','type':'blob'}

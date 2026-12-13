@@ -17,9 +17,9 @@ const cast = [
   ['030',.87,[40,52,430,1050],[32,84,450,984]],
   ['021',.87,[48,48,418,1052],[18,44,444,1056]]
 ];
-async function load(path) {
+async function load(path, objectURL) {
   const image = new Image();
-  image.src = new URL('assets/'+path,web);
+  image.src = objectURL || new URL('assets/'+path,web);
   await image.decode();
   return image;
 }

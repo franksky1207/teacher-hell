@@ -161,6 +161,7 @@ function openGallery(){
  frame.title='2D 動畫播放器';
  frame.allow='autoplay; fullscreen';
  frame.dataset.scene=code||selected||'';
+ frame.galleryAnimationOptions={version,muted:!restoreMusic,read:document.studioAnimationAsset};
  frame.srcdoc=playerDocument;
  const current=frame;
  const fail=()=>{
@@ -175,12 +176,6 @@ function openGallery(){
   bridge.src=new URL('catalog.js',import.meta.url);
   bridge.onerror=fail;
   win.addEventListener('gallery-selection',update);
-  bridge.onload=()=>{
-   if(frame!==current)return;
-   const sound=current.contentDocument.querySelector('#sound');
-   if(!restoreMusic&&sound.getAttribute('aria-pressed')==='true')sound.click();
-   if(code&&version)choose(code,version);
-  };
   frame.contentDocument.body.append(bridge);
  };
  $('.film-player').replaceChildren(frame);

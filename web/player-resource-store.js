@@ -227,6 +227,48 @@ export function createResourceStore({root, cache, device, fetcher = fetch}) {
 
 // Resource maintenance is confined to this site-root and this cache. Neither
 // Local Storage nor IndexedDB is opened by any operation in this module.
+// Studio is outside the player navigation/pin flow. Reuse only bytes
+// already verified by the downloader for this exact sealed release. This
+// reader never creates cache entries, changes the active marker, or pins a client.
+export function createStudioAssetReader(root, release, storage = globalThis.caches) {
+  let inventory, checkedAt = 0;
+  const read = async () => {
+    try {
+      if (!storage || !await storage.has(CACHE)) return null;
+      const cache = await storage.open(CACHE);
+      const active = await cache.match(markerKey(root, 'active'));
+      const manifest = (await active?.json())?.manifest;
+      if (manifest?.releaseId !== release.releaseId || manifest.sourceCommit !== release.sourceCommit) return null;
+      const rows = new Map(validateManifest(manifest).files.map(row => [row.path, row]));
+      if (rows.get('three-page-release.json')?.sha256 !== release.commonSHA256 ||
+          rows.get(release.moduleManifest)?.sha256 !== release.moduleManifestSHA256) return null;
+      return {cache, rows};
+    } catch { return null; }
+  };
+  const base = new URL('preview/web/', root).href;
+  return async input => {
+    let url;
+    try { url = new URL(input); } catch { return null; }
+    if (!url.href.startsWith(base) || url.search || url.hash) return null;
+    const path = url.href.slice(base.length);
+    if (!/^(?:portrait-calibration\.json|assets\/(?:backgrounds\/(?:mobile|desktop)\/[\w-]+\.webp|characters\/students\/student-\d{3}\/[\w-]+\.png|music\/[\w-]+\.ogg))$/.test(path)) return null;
+    if (!inventory) { checkedAt = performance.now(); inventory = read(); }
+    let found = await inventory;
+    if (!found && performance.now() - checkedAt >= 2000) {
+      checkedAt = performance.now(); inventory = read();
+      found = await inventory;
+    }
+    try {
+      const row = found?.rows.get('preview/web/' + path);
+      if (!row) return null;
+      const response = await found.cache.match(resourceKey(root, row.sha256));
+      if (!response?.ok || response.headers.get('x-player-bytes') !== String(row.size)) return null;
+      const blob = await response.blob();
+      return blob.size === row.size ? blob : null;
+    } catch { return null; }
+  };
+}
+
 export async function resourceInventory({root, cache, record}) {
   const prefix = markerKey(root, 'sha256/');
   const keys = (await cache.keys()).map(key => key.url ?? key).filter(url => url.startsWith(prefix));

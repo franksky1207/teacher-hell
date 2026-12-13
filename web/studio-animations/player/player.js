@@ -4,16 +4,24 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const menu=$('#scene'), choices=$('#variant'), statusButton=$('#status');
 const range=$('input'), sound=$('#sound');
 const career=frameElement?.careerAnimationOptions??null;
+const gallery=career?null:frameElement?.galleryAnimationOptions;
 const web=career?new URL(career.assetWeb):new URL('./web/',parent.document.baseURI);
 if(career)mode=career.mode;
 const finish=$('#continue');
 const displayTitle=()=>career?.title??program[index].title;
+const sharedAsset=async url=>{
+ try{return await gallery?.read?.(url.href)??null;}catch{return null;}
+};
 let calibration;
-const getCalibration=()=>calibration??=fetch(new URL('portrait-calibration.json',web)).then(r=>{
+const getCalibration=()=>calibration??=(async()=>{
+ const url=new URL('portrait-calibration.json',web);
+ const blob=await sharedAsset(url);
+ if(blob)try{return JSON.parse(await blob.text());}catch{/* Retry by URL. */}
+ const r=await fetch(url);
  if(!r.ok)throw Error('Portrait calibration unavailable');
  return r.json();
-}).catch(error=>{calibration=null;throw error;});
-let index=0,variant=0,versionData,shots=[],ticket=0,ready=false,muted=false;
+})().catch(error=>{calibration=null;throw error;});
+let index=0,variant=0,versionData,shots=[],ticket=0,ready=false,muted=gallery?.muted??false;
 let clipStart=0,clipEnd=0,clock=null,playEpoch=0,blockedResume=false,viewResume=false;
 function paint(t){
   time=t;
@@ -87,9 +95,83 @@ function play(from){
   }
   tick(now);
 }
+// Hold at most one outgoing clip's reusable decoded images, excluding any
+// pictures shared with the selected clip. Never accumulate a gallery of clips.
+const decodedBudget=72*1024*1024;
+let activeImages=new Map(),warmImages=new Map(),decodedBytes=0;
+let decodeLanes=0,decodeWait=[],musicBlob,stopMusic;
+const pending=new Map();
+async function galleryImage(path,id){
+ const use=result=>result.catch(error=>{
+  if(id===ticket&&error.message==='Superseded animation')return galleryImage(path,id);
+  throw error;
+ });
+ if(pending.has(path))return use(pending.get(path));
+ const work=(async()=>{
+  if(decodeLanes>=4)await new Promise(resolve=>decodeWait.push(resolve));
+  else decodeLanes++;
+  try{
+   if(id!==ticket)throw Error('Superseded animation');
+   const url=new URL('assets/'+path,web),blob=await sharedAsset(url);
+   const objectURL=blob&&URL.createObjectURL(blob);
+   try{return await load(path,objectURL);}
+   catch(error){if(!objectURL||id!==ticket)throw error;return await load(path);}
+   finally{if(objectURL)URL.revokeObjectURL(objectURL);}
+  }finally{
+   if(decodeWait.length)decodeWait.shift()();else decodeLanes--;
+  }
+ })();
+ const result=work.finally(()=>{if(pending.get(path)===result)pending.delete(path);});
+ pending.set(path,result);
+ return use(result);
+}
+function rememberImages(outgoing,loaded){
+ activeImages=loaded;
+ warmImages=new Map();
+ decodedBytes=0;
+ for(const [path,image] of outgoing){
+  if(loaded.has(path))continue;
+  const size=image.naturalWidth*image.naturalHeight*4;
+  if(decodedBytes+size>decodedBudget)continue;
+  warmImages.set(path,image);decodedBytes+=size;
+ }
+}
+if(gallery)audio.addEventListener('error',()=>{
+ if(!musicBlob||audio.src!==musicBlob)return;
+ URL.revokeObjectURL(musicBlob);musicBlob=null;
+ audio.src=audio.dataset.source;
+});
+async function selectMusic(source,id){
+ if(!gallery){if(audio.src!==source)audio.src=source;return;}
+ if(audio.dataset.source===source)return;
+ const blob=await sharedAsset(new URL(source));
+ if(id!==ticket)return;
+ const previous=musicBlob;
+ musicBlob=blob&&URL.createObjectURL(blob);
+ audio.src=musicBlob||source;
+ audio.dataset.source=source;
+ if(previous)URL.revokeObjectURL(previous);
+}
+function awaitMusic(){
+ if(muted||audio.readyState>=3||audio.error||gallery&&!audio.canPlayType('audio/ogg'))return null;
+ return new Promise(resolve=>{
+  const done=()=>{
+   clearTimeout(timeout);
+   audio.removeEventListener('canplay',done);
+   audio.removeEventListener('error',done);
+   if(stopMusic===done)stopMusic=null;
+   resolve();
+  };
+  const timeout=setTimeout(done,1800);
+  stopMusic=done;
+  audio.addEventListener('canplay',done);
+  audio.addEventListener('error',done);
+ });
+}
 async function prepare(){
   const id=++ticket;
-  pause();ready=false;shots=[];
+  pause();stopMusic?.();ready=false;shots=[];
+  if(gallery){for(const person of cast)delete person.image;for(const layout of Object.values(layouts))delete layout.bg;}
   $('fieldset').disabled=true;
   statusButton.hidden=false;statusButton.disabled=true;statusButton.textContent='載入中…';
   index=menu.selectedIndex;variant=career?.version??choices.selectedIndex;
@@ -100,25 +182,29 @@ async function prepare(){
   range.min=clipStart;range.max=clipEnd;
   const source=new URL('assets/music/'+item.music+'.ogg',web).href;
   audio.preload='auto';
-  if(audio.src!==source)audio.src=source;
-  // Buffer alongside image decoding, never block a silent preview indefinitely.
-  const musicReady=muted||audio.readyState>=3?null:new Promise(resolve=>{
-    const done=()=>{
-      clearTimeout(timeout);
-      audio.removeEventListener('canplay',done);
-      audio.removeEventListener('error',done);
-      resolve();
-    };
-    const timeout=setTimeout(done,1800);
-    audio.addEventListener('canplay',done);
-    audio.addEventListener('error',done);
-  });
-  const cache=new Map();
+  const musicReady=gallery
+   ?muted?null:selectMusic(source,id).then(()=>id===ticket?awaitMusic():null)
+   :(audio.src!==source&&(audio.src=source),awaitMusic());
+  const cache=new Map(),loaded=new Map();
+  const outgoing=activeImages,reusable=warmImages;
+  if(gallery){activeImages=new Map();warmImages=new Map();decodedBytes=0;}
   function get(path){
-    if(!cache.has(path))cache.set(path,load(path));
+    if(!cache.has(path)){
+     if(gallery){
+      const hit=outgoing.get(path)??reusable.get(path);
+      cache.set(path,(hit?Promise.resolve(hit):galleryImage(path,id)).then(image=>{
+       loaded.set(path,image);return image;
+      }));
+     }else cache.set(path,load(path));
+    }
     return cache.get(path);
   }
   try{
+    if(gallery)for(const shot of versionData.shots){
+     // Start background IO alongside calibration and portraits. Observe
+     // errors here until the same promise joins the real shot below.
+     get('backgrounds/'+mode+'/'+shot.bg+'.webp').catch(()=>{});
+    }
     const {sheets}=career&&!career.actors?.length&&!career.actorsByShot?.some(row=>row.length)?{sheets:{}}:await getCalibration();
     if(id!==ticket)return;
     const result=await Promise.all(versionData.shots.map(async(original,shotIndex)=>{
@@ -140,7 +226,7 @@ async function prepare(){
       return {...shot,image,people};
     }));
     if(id!==ticket)return;
-    await musicReady;
+    if(!gallery)await musicReady;
     if(id!==ticket)return;
     shots=result;
     const view=layouts[mode];
@@ -155,6 +241,13 @@ async function prepare(){
     }
     $('#wide').setAttribute('aria-pressed',mode==='desktop');
     $('#tall').setAttribute('aria-pressed',mode==='mobile');
+    if(gallery){
+     rememberImages(outgoing,loaded);
+     paint(time);
+     statusButton.hidden=true;
+     if(musicReady)await musicReady;
+     if(id!==ticket)return;
+    }
     $('fieldset').disabled=false;statusButton.hidden=true;ready=true;
     if(resume&&!document.hidden&&(!career||career.allowed()))play(time);
     else {if(resume&&career)blockedResume=true;paint(time);}
@@ -166,16 +259,23 @@ async function prepare(){
     }
   }catch(error){
     if(id!==ticket)return;
-    console.error(error);statusButton.disabled=false;statusButton.textContent='載入失敗，點此重試';
+    console.error(error);statusButton.hidden=false;statusButton.disabled=false;statusButton.textContent='載入失敗，點此重試';
   }
 }
 let resume;
 function select(){
-  time=career?.clip?.[0]??0;resume=!reduced;prepare();
+  time=career?.clip?.[0]??0;resume=!reduced;
+  if(gallery&&ready&&index===menu.selectedIndex&&variant===choices.selectedIndex){
+   if(resume&&!document.hidden)play(time);
+   else {pause();paint(time);}
+   return;
+  }
+  prepare();
 }
-function changeMenu(){
+function changeMenu(initial=0){
   choices.replaceChildren(...program[menu.selectedIndex].versions.map(v=>new Option(v.name)));
   choices.disabled=choices.length===1;
+  if(Number.isInteger(initial)&&initial>=0&&initial<choices.length)choices.selectedIndex=initial;
   select();
 }
 function switchMode(next){
@@ -199,12 +299,18 @@ $('#skip').onclick=()=>{if(career){career.onFinish();return;}pause();paint(clipE
 if(finish)finish.onclick=()=>career.onFinish();
 $('#play').onclick=()=>frame?pause():play(time===clipEnd?clipStart:time);
 range.oninput=()=>{pause();paint(Number(range.value))};
-sound.onclick=()=>{
+sound.onclick=async ()=>{
+  const id=ticket;
   muted=!muted;soundLabel();
+  if(gallery&&!muted){
+   const source=new URL('assets/music/'+program[index].music+'.ogg',web).href;
+   await selectMusic(source,id);
+   if(id!==ticket||muted)return;
+  }else if(muted)stopMusic?.();
   if(ready&&frame)play(time);
   else if(!muted&&ready)play(time===clipEnd?clipStart:time);
 };
-statusButton.onclick=()=>career?prepare():parent.location.reload();
+statusButton.onclick=()=>career||gallery?prepare():parent.location.reload();
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){viewResume=!!frame;pause();}
  else if(career&&viewResume){viewResume=false;play(time);}
@@ -220,5 +326,7 @@ if(career){
   }
  });
 }
-window.addEventListener('gallery-close',()=>{++ticket;pause();audio.removeAttribute('src');audio.load()},{once:true});
-soundLabel();changeMenu();
+window.addEventListener('gallery-close',()=>{++ticket;pause();stopMusic?.();audio.removeAttribute('src');audio.load();
+ if(musicBlob)URL.revokeObjectURL(musicBlob);activeImages.clear();warmImages.clear();decodedBytes=0;
+},{once:true});
+soundLabel();changeMenu(gallery?.version??0);

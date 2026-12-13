@@ -183,7 +183,9 @@ export function mayReadProcedureFact(w,actorId,factId,order=Infinity){
 export function readProcedures(w){return clone(institutionState(w));}
 export function tickOperation(w){
  const s=institutionState(w),r=runtime(w),date=w.position.date;
- if(!s.cases.some(c=>!c.closedAt&&c.obligations.some(o=>!o.completedAt&&!o.suspendedAt&&(o.automatic||o.due<date&&!o.overdueAt)))&&!s.duties.some(d=>!d.endedAt&&d.until!==null&&d.until<=date))return null;
+ // Match the executor's deadline comparison without changing historical replay.
+ const overdue=o=>o.dueMinute!==null&&o.dueMinute!==undefined?minuteOfMoment(w.position)>o.dueMinute:o.due<date;
+ if(!s.cases.some(c=>!c.closedAt&&c.obligations.some(o=>!o.completedAt&&!o.suspendedAt&&(o.automatic||overdue(o)&&!o.overdueAt)))&&!s.duties.some(d=>!d.endedAt&&d.until!==null&&d.until<=date))return null;
  const change={action:'tick'},actorId=w.identity.playerId,parts=[w.identity.attemptId,'institution-tick',String(r.plan.cursor),String(r.history.length)];const eventId=createId('event',parts),stageId=createId('stage',parts),basisFactId=createId('fact',parts);
  return {event:{schemaVersion:1,id:eventId,definitionId:'procedure:institution-clock',contentVersion:'1',type:'direct',participantIds:[actorId],stageId,facts:[],knowledge:[],results:[],choice:null},fact:{type:'fact',id:basisFactId,eventId,stageId,subjectIds:[actorId],witnessIds:[actorId],description:'既有校曆推進必要校務措施與期限。',data:{type:'institution-action',operation:change},categoryCodes:[],causeIds:[]},operation:{type:'institution',actorId,basisFactId,change}};
 }

@@ -1,0 +1,65 @@
+{
+  "checks": [
+    {
+      "name": "new legal opening is persisted and strict v3 readable",
+      "ok": true
+    },
+    {
+      "name": "three compiler proposals with actual delta counts and strict byte/receipt parity",
+      "ok": true
+    },
+    {
+      "name": "exact duplicate with original displayed token does not write",
+      "ok": true
+    },
+    {
+      "name": "mismatched duplicate is rejected",
+      "ok": true
+    },
+    {
+      "name": "stale displayed generation cannot change progress",
+      "ok": true
+    },
+    {
+      "name": "aborted native write leaves old bytes and generation, reopen can continue",
+      "ok": true
+    },
+    {
+      "name": "another connection replacement invalidates retained authority",
+      "ok": true
+    }
+  ],
+  "evidence": [
+    {
+      "operation": "p-adopt",
+      "revision": 2,
+      "proof": {
+        "stage": "experimental-delta-validation",
+        "revision": 2,
+        "newHistory": 1,
+        "oldHistoryValidated": 0
+      }
+    },
+    {
+      "operation": "academic",
+      "revision": 3,
+      "proof": {
+        "stage": "experimental-delta-validation",
+        "revision": 3,
+        "newHistory": 1,
+        "oldHistoryValidated": 0
+      }
+    },
+    {
+      "operation": "tg-career-draw",
+      "revision": 4,
+      "proof": {
+        "stage": "experimental-delta-validation",
+        "revision": 4,
+        "newHistory": 1,
+        "oldHistoryValidated": 0
+      }
+    }
+  ],
+  "chromium": "151.0.7922.34"
+}

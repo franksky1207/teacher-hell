@@ -1,0 +1,66 @@
+{
+  "scope": "26-F targeted formal v3/storage/player regression; no three-year run",
+  "candidateTree": "8f0c4ae98f01d64c50f2cf3d393d416f21a28914",
+  "candidateRemoteCodeCommit": "23785e43f0e9019fcda19e20971a36d063024d3a",
+  "node": "24.24.0",
+  "command": "node --experimental-test-module-mocks --test --test-concurrency=2 test/{phase26f-reading-session,phase26e-save-pipeline,phase26e-projection,phase26-verified-storage,storage,save-worker-request,save-recovery-worker,save-write-reconcile,phase22-ending,phase20-g-notebook,phase20-g-people,phase20-g-journal,phase20-g-academics,phase20-g-menu,notebook-academics-view,notebook-visual-academics,notebook-visual-journal-career,save-index-performance}.test.js test/{phase25-terminal-contract,phase25-terminal-receipts,player-resource-store,player-resources}.test.mjs",
+  "totals": {
+    "tests": 98,
+    "pass": 98,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "browserNativeSmallSuites": {
+    "worker-browser": {
+      "passed": 31,
+      "failure": 0
+    },
+    "short-safety-browser": {
+      "passed": 27,
+      "failure": 0
+    },
+    "projection-browser": {
+      "passed": 23,
+      "failure": 0
+    },
+    "physical-browser": {
+      "passed": 55,
+      "failure": 0
+    }
+  },
+  "nativeBrowserSmallTotalIndividualChecks": 136,
+  "candidateTightenFollowup": {
+    "sourceCommit": "4515c7567df2866bdcbca545fd85920fc7d9205a",
+    "tree": "d9053d5b749bcd7424fd185e72dd18b58248e247",
+    "command": "node --test --test-concurrency=1 test/{phase26f-reading-session,phase20-g-career,phase26e-projection}.test.js",
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "skipped": 0,
+    "note": "Focused career replay parity; includes targeted reruns and four additional cases vs core test set."
+  },
+  "finalProductBrowserScopes": {
+    "worker": {
+      "passed": 31,
+      "failure": 0
+    },
+    "ui": {
+      "passed": 27,
+      "failure": 0
+    },
+    "projection": {
+      "passed": 23,
+      "failure": 0
+    },
+    "physical": {
+      "passed": 55,
+      "failure": 0
+    }
+  },
+  "finalProductDbRoundtrip": {
+    "checks": 10,
+    "passed": 10,
+    "fail": 0
+  }
+}

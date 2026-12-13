@@ -36,3 +36,18 @@ test('physical authority is fail closed and the short world limit is independent
  assert.equal(READ_WORLD_LIMIT_MS,20000);
  assert.ok(READ_PROJECTION_IDLE_MS>=120000);
 });
+
+test('career projection reuses the supplied replay for the same world and yields the same display',async()=>{
+ const {createIntegratedDirectOpening}=await import('../src/runtime/opening.js');
+ const {createDirectAbilityDraft}=await import('../src/player/direct-ability-draft.js');
+ const {academicState}=await import('../src/runtime/academics.js');
+ const {projectPhase20CareerView}=await import('../web/phase20-career-view.js');
+ const normal='normal',seed=26006;
+ const world=createIntegratedDirectOpening({seed,difficulty:normal,subject:'數學',careerKey:'phase26f-career-parity',
+  taipeiDate:'2026-12-13',abilityDraft:createDirectAbilityDraft(seed,normal)});
+ const baseline=projectPhase20CareerView(world),viewInput=academicState(world);
+ let calls=0;
+ const actual=projectPhase20CareerView(world,{readAcademics(input){assert.equal(input,world);calls++;return viewInput;}});
+ assert.equal(calls,1);
+ assert.deepEqual(actual,baseline);
+});

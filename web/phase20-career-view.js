@@ -20,10 +20,10 @@ const score=n=>Number.isFinite(n)?n.toLocaleString('zh-TW',{maximumFractionDigit
 const k='teacher-hell/world';
 const grades=['高一','高二','高三'];
 const label=(i)=>grades[Math.floor(i/2)]+(i%2?'下':'上')+'學期';
-export function projectPhase20CareerView(world,{summer=null}={}){
+export function projectPhase20CareerView(world,{summer=null,readAcademics=academicState}={}){
  const rt=world.extensions[k],now=world.position.date,r=world.numeric.evolution.world.registry;
  const reviews=readSemesterReviews(world),career=readCareerCompletion(world),teacher=projectNotebookTeacher(world);
- const academic=academicState(world),release=academic.entrance?readAdmissions(world,null,academic):null;
+ const academic=readAcademics(world),release=academic.entrance?readAdmissions(world,null,academic):null;
  const history=rt.history;
  const first=rt.plan.startYear;
  const active=retrySemester(world);

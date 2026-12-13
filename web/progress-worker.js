@@ -11,7 +11,7 @@ import {createStoredSession} from '../src/storage/session.js';
 import {reviewDamagedSlotBackup,restoreDamagedSlotBackup} from './save-recovery-worker.js';
 import {assessSaveWrite} from './save-write-reconcile.js';
 import {sameToken,createSave,encodeSave} from '../src/storage/format.js';
-import {projectStoredAcademicReading,storedAcademicReadingContext,projectNotebookAcademicsFromStoredWorld} from './notebook-academics.js';
+import {academicReplayForStoredNotebook,projectStoredAcademicReading,storedAcademicReadingContext,projectNotebookAcademicsFromStoredWorld} from './notebook-academics.js';
 import {projectPhase20JournalFromStoredWorld} from './phase20-journal.js';
 import {projectNotebookReviews} from './notebook-reviews.js';
 import {projectPhase20CareerView} from './phase20-career-view.js';
@@ -52,7 +52,7 @@ function buildProjection(owner,view,data={}){
   case 'people':return projectPhase20PeopleFromStoredWorld(w);
   case 'events':return projectPhase20JournalFromStoredWorld(w);
   case 'reviews':return projectNotebookReviews(w);
-  case 'career':return projectPhase20CareerView(w,{summer:summerOf(owner)});
+  case 'career':return projectPhase20CareerView(w,{summer:summerOf(owner),readAcademics:academicReplayForStoredNotebook});
   case 'ending':return readFormalEndingSequenceFromStoredWorld(w);
   default:throw Error('Unknown notebook projection');
  }

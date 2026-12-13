@@ -33,19 +33,24 @@ export function projectNotebookAcademics(world,studentId=null,termId=null,option
 // The Worker holds only one read owner and drops it on slot/token change or idle
 // expiry. A weak key ties this detached, lazy replay to the exact owner lifetime.
 const academicsByOwner=new WeakMap();
-export function projectNotebookAcademicsFromStoredWorld(world,studentId=null,termId=null,options={}){
+// Only formal Worker projection consumers use this exact, read-only replay.
+// Its weak owner is the already validated world; nothing survives its release
+// except the explicitly bounded presentation context built below.
+export function academicReplayForStoredNotebook(world){
  requireDurablyValidatedWorld(world);
  let academic=academicsByOwner.get(world);
  if(!academic){academic=academicState(world);academicsByOwner.set(world,academic);}
+ return academic;
+}
+export function projectNotebookAcademicsFromStoredWorld(world,studentId=null,termId=null,options={}){
+ const academic=academicReplayForStoredNotebook(world);
  return structuredClone(projectAcademics(world,notebookRosterFromStoredWorld(world),academic,studentId,termId,options));
 }
 // Build an isolated read context from the strict storage reader, not a
 // reduced world that could ever enter the validator or transaction engine.
 // See projectAcademics and its published ranking/qualification helpers.
 export function storedAcademicReadingContext(world,summer){
- requireDurablyValidatedWorld(world);
- let academic=academicsByOwner.get(world);
- if(!academic){academic=academicState(world);academicsByOwner.set(world,academic);}
+ const academic=academicReplayForStoredNotebook(world);
  const registry=world.numeric.evolution.world.registry;
  const plan=world.extensions['teacher-hell/world'].plan;
  const terms=Object.fromEntries(Object.entries(academic.terms).map(([id,t])=>[id,{

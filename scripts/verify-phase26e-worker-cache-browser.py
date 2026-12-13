@@ -55,8 +55,15 @@ class Handler(SimpleHTTPRequestHandler):
             super().do_GET()
 
 
+class TestServer(ThreadingHTTPServer):
+    request_queue_size=64
+    def handle_error(self,request,address):
+        kind=__import__('sys').exc_info()[0]
+        if kind not in (BrokenPipeError,ConnectionResetError):super().handle_error(request,address)
+
+
 def main():
-    server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+    server = TestServer(('127.0.0.1', 0), Handler)
     Thread(target=server.serve_forever, daemon=True).start()
     origin = f'http://127.0.0.1:{server.server_port}'
     with sync_playwright() as playwright:

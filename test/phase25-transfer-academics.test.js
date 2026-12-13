@@ -4,7 +4,7 @@ import { curriculum,creditIdentity,graduation,rulesFor } from '../src/academics/
 import { COMPLETE_RECORDS,COMPLETE_RECORDS_KEY } from '../src/academics/complete-records.js';
 import { acceptOriginalSchoolGsat,completeGsatResults,formalGsatRegistrationIds,GSAT_JOURNAL_POLICY,GSAT_ROSTER_POLICY,ORIGINAL_SCHOOL_GSAT_POLICY,publishGsatRecord } from '../src/academics/gsat-journal.js';
 import { GSAT_CALIBRATED_V1,GSAT_SUBJECTS } from '../src/academics/gsat-score.js';
-import { applyEntrance,GENERAL_ENTRANCE_POLICY,publicEntrance,STUDENT_FLOW_POLICY } from '../src/academics/admissions.js';
+import { applyEntrance,GENERAL_ENTRANCE_POLICY,postCareerContinuation,publicEntrance,STUDENT_FLOW_POLICY } from '../src/academics/admissions.js';
 import { createLearner,emptyAcademics,GENERAL_HIGH_SCHOOL_PATHS,INITIAL_ACADEMIC_LEVEL } from '../src/academics/learning.js';
 import { admissionCalendar } from '../src/calendar/admissions.js';
 import { gsatExamDays } from '../src/calendar/gsat.js';
@@ -169,4 +169,65 @@ test('production academic compile and journal replay require the unique recognit
  assert.throws(()=>validateAcademicMovements(bad),/unique academic receipt/);
  const wrong=structuredClone(world);wrong.extensions['teacher-hell/world'].history.at(-1).data.input.previousTerms.push(termList[1]);
  assert.throws(()=>validateAcademicHistory(wrong),/authoritative evidence/);
+});
+
+test('directed time entry commits formal enrollment and past credits as one transaction, and replay does not add credits',async()=>{
+ const {createIntegratedDirectOpening}=await import('../src/runtime/opening.js');
+ const {createDirectAbilityDraft}=await import('../src/player/direct-ability-draft.js');
+ const {prepareWorldOperation}=await import('../src/runtime/transactions.js');
+ const {planProgression,progressionContext}=await import('../src/runtime/progression.js');
+ const {restoreWorldState,runtimeOf}=await import('../src/runtime/model.js');
+ const {academicBaseline}=await import('./support/academic-scenario.js');
+ const seed=75,difficulty='normal';
+ const opening=createIntegratedDirectOpening({abilityDraft:createDirectAbilityDraft(seed,difficulty),seed,difficulty,subject:'數學',
+  careerKey:'25-transfer-hook-8',taipeiDate:'2026-12-09'});
+ // Engineering fixture only, one holiday slot into winter camp. It is not
+ // a played semester or a valid candidate for a natural retry checkpoint.
+ let before=academicBaseline(opening,'2027-01-24','vacation-day');
+ const next=w=>planProgression(progressionContext(w)).request;
+ before=prepareWorldOperation(before,next(before)).world; // opens the academic term
+ const request=next(before),result=prepareWorldOperation(before,request);
+ const reloaded=restoreWorldState(result.world),journal=runtimeOf(reloaded).history;
+ assert.equal(reloaded.position.date,'2027-01-25');
+ const enrollment=journal.findLast(h=>h.type==='school'&&h.data.change.action==='transfer-in');
+ const award=journal.findLast(h=>h.type==='academic'&&h.data.input.action==='recognize');
+ assert.ok(enrollment&&award&&enrollment.order<award.order);
+ assert.equal(enrollment.operationId,award.operationId);
+ assert.equal(award.data.input.transferReceiptId,enrollment.id);
+ const recognized=academicState(reloaded).recognized;
+ assert.equal(recognized.length,15);
+ assert.equal(recognized.reduce((sum,course)=>sum+course.earned,0),31);
+ const duplicate=prepareWorldOperation(reloaded,request);
+ assert.equal(duplicate.duplicate,true);
+ assert.deepEqual(academicState(duplicate.world).recognized,recognized);
+});
+
+test('cohort credentials recognize a transfer diploma while never treating ungraded credits as a full transcript',()=>{
+ for(const i of [2,4]) {
+  const {s,ids,phase}=setupEntrance(1);
+  if(i===2)s.students[personId]=learner();
+  const input=academicInput(evidence(dateList[i]),op);
+  const {records}=applyAcademic(s,input,createRandom(5));
+  if(i===2)s.entrance.students[personId]={personId,confirmed:null,offers:[]};
+  applyEntrance(s,phase('gsat-release',12,i===4?[...ids,personId]:ids));
+  s.entrance.completed.push({kind:'subject-register'});
+  const after=termList.slice(i+1);
+  const finalCourses=previousCourses(after);
+  for(const {level,half,year} of after){
+   const id=(half==='spring'?year+1:year)+':'+half;
+   s.terms[id]={closed:true,studyCompletedAt:'2029-05-31',
+    results:[{id:personId,courses:finalCourses.filter(r=>r.level===level&&r.half===half)}]};
+  }
+  const rule=rulesFor(cohort),qualification=graduation([...records,...finalCourses],rule);
+  const eligible=postCareerContinuation(s,[{personId,qualification}]).eligibility[0];
+  assert.equal(eligible.educationEligibility,'high-school-diploma');
+  assert.equal(eligible.secondarySchool.transcriptTermIds.length,after.length);
+  // A pupil who remains ineligible for the diploma still needs each actual
+  // transcript for the existing independent equivalence route.
+  const lower=graduation([...records,...finalCourses.map(r=>({...r,earned:0}))],rule);
+  assert.equal(lower.complete,true);
+  assert.equal(lower.eligible,false);
+  const review=postCareerContinuation(s,[{personId,qualification:lower}]).eligibility[0];
+  assert.equal(review.educationEligibility,'not-established');
+ }
 });

@@ -2,13 +2,13 @@
 import argparse,ast,fcntl,functools,gzip,hashlib,http.server,json,os,re,shutil,sys,threading,time,traceback
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from checkpoint import capture,pull,DB
+from checkpoint import capture,pull,DB,CheckpointAdvanced
 here=Path(__file__).resolve().parent
 q=argparse.ArgumentParser(description=__doc__)
 for x in ('dist','chrome','work'):q.add_argument('--'+x,type=Path,required=True)
 q.add_argument('--port',type=int,default=42626);q.add_argument('--restore',type=Path)
 q.add_argument('--rotate',type=int,default=224);q.add_argument('--checkpoint',type=int,default=96)
-q.add_argument('--cold',action='store_true');q.add_argument('--expected-generation',type=int);q.add_argument('--stop-after-generation',type=int);a=q.parse_args()
+q.add_argument('--minimum-generation',type=int);q.add_argument('--cold',action='store_true');q.add_argument('--expected-generation',type=int);q.add_argument('--stop-after-generation',type=int);a=q.parse_args()
 a.dist=a.dist.resolve();root=a.work.resolve();root.mkdir(parents=True,exist_ok=True)
 run_lock=(root/'runner.lock').open('a');fcntl.flock(run_lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
 statepath=root/'career.json'; profile=root/'profile'; cp=root/'checkpoints';cp.mkdir(exist_ok=True)
@@ -148,6 +148,10 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',a.port),functools.partial(Hand
     if a.expected_generation is not None:
      if baseline!=a.expected_generation:raise RuntimeError('Native generation differs from the expected recovery checkpoint')
      a.expected_generation=None
+    if a.minimum_generation is not None:
+     if baseline<a.minimum_generation:raise RuntimeError('Native generation predates last observed durable UI receipt')
+     a.minimum_generation=None
+    checkpointRaces=0
     while True:
      info=pg.evaluate("""()=>{const y=window.yy;return {last:y.last,pending:y.pending,rows:y.done.splice(0),now:performance.now()};}""")
      m=info['last'] or m;gen=m['token']['generation']; ph=stage(m)
@@ -158,7 +162,16 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',a.port),functools.partial(Hand
      if abnormal:raise RuntimeError(str(abnormal)[:1000])
      if not info['pending']:
       if gen!=lastSnap and (lastSnap<0 or gen-lastSnap>=a.checkpoint or ph!=phase or gen-baseline>=a.rotate or m.get('graduationStage')=='sealed' or (root/'pause').exists() or (a.stop_after_generation is not None and gen>=a.stop_after_generation)):
-       rc=capture(pg,cp,m,ph);lastSnap=gen;action=None
+       try:rc=capture(pg,cp,m,ph)
+       except CheckpointAdvanced as e:
+        checkpointRaces+=1
+        append('segments.jsonl',{'checkpointDeferred':{'from':e.before['generation'],'to':e.after['generation']},'time':time.time()},True)
+        if checkpointRaces>=5:raise
+        # No harness click while an auto-transaction is advancing authority.
+        # Drain the live receipt and retry at its new durable boundary.
+        time.sleep(.1);continue
+       checkpointRaces=0
+       lastSnap=gen;action=None
        # Retain the latest two group snapshots plus distinct phase boundaries, never delete evidence metadata.
        summary=root/'status.json';put_json(summary,rc)
        print(json.dumps(dict(progress=m,checkpoint=rc['file']),ensure_ascii=False),flush=True)

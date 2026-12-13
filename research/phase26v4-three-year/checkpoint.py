@@ -15,12 +15,25 @@ JS=r"""async({db,last,limit,headOnly})=>{
  });}finally{d.close();}
 }"""
 def pull(page,last=None,head=False):return page.evaluate(JS,dict(db=DB,last=last,limit=96,headOnly=head))
+class CheckpointAdvanced(RuntimeError):
+ def __init__(self,before,after):
+  super().__init__('Official UI saved while the test checkpoint was being read')
+  self.before=before;self.after=after
+
+def check_head(before,part):
+ after=(part.get('head') or {}).get('token') if part else None
+ if (after and before['careerId']==after['careerId'] and
+     after['generation']>before['generation'] and part['generation']==after['generation']):
+  raise CheckpointAdvanced(before,after)
+ raise RuntimeError('Native checkpoint authority mismatch')
+
 def capture(page,dir,mark,stage):
  t=time.monotonic()
  dir=Path(dir); first=pull(page,head=True)
  if not first or not first['head']:raise RuntimeError('No original native save head')
  h=first['head']; rev=h['token']['revision']; gen=first['generation']
- if h['last']!=gen or h['token']['generation']!=gen or mark['token']!=h['token']:raise RuntimeError('Checkpoint token differs from accepted UI')
+ if h['last']!=gen or h['token']['generation']!=gen:raise RuntimeError('Inconsistent native checkpoint generation')
+ if mark['token']!=h['token']:check_head(mark['token'],first)
  name=f'r{rev:06d}-g{gen:06d}'
  target=dir/(name+'.native.jsonl.gz')
  tmp=target.with_suffix('.tmp')
@@ -33,7 +46,9 @@ def capture(page,dir,mark,stage):
    write(f,{'head':h,'generation':gen,'mark':mark,'stage':stage})
    while True:
     part=pull(page,last)
-    if not part or part['head']!=h:raise RuntimeError('Concurrent save moved checkpoint')
+    if not part or part['head']!=h:
+     tmp.unlink(missing_ok=True)
+     check_head(h['token'],part)
     for row in part['rows']:
      key=row['key'];body=row['body'].encode()
      rh=hashlib.sha256(key.encode()+b'\x00'+body).hexdigest()

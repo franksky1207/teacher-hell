@@ -1,0 +1,128 @@
+{
+  "scope": "Directed tests and read-only verification of the original v3; no career rerun, release seal, or deployment",
+  "baselineMain": "e349f29a4622ce140826c7de209e8f85fc19e90d",
+  "baselinePages": "83a05b462d52ee881137e5351fc615e684b52df2",
+  "strictOriginalV3": {
+    "assertions": "official decoder + encoder, v3, sealed, one seal receipt, unchanged sha256",
+    "bytes": 223196151,
+    "sha256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41",
+    "revision": 18701,
+    "historyCount": 59040,
+    "sealed": true,
+    "engine": "4bef112f3f08719293a4faf05557cd1f6b244827"
+  },
+  "directed": {
+    "affectedAndNeighboring": 181,
+    "controlledTerminal": 3,
+    "seniorCreditsSubset": 4,
+    "atomicTransferAndCredential": 2,
+    "pass": 190,
+    "fail": 0,
+    "skip": 0,
+    "durationMs": {
+      "affectedAndNeighboring": 122102.868902,
+      "controlledTerminal": 16834.88727,
+      "seniorCreditsSubset": 81771.406543,
+      "atomicTransferAndCredential": 2559.522152
+    }
+  },
+  "originalEligibilityRecords": [
+    {
+      "id": "person:school:1",
+      "enrollment": [
+        {
+          "from": "2028-02-07",
+          "until": "2029-06-29",
+          "status": "incomplete"
+        }
+      ],
+      "academicTerms": [
+        "2028:spring",
+        "2028:autumn",
+        "2029:spring"
+      ],
+      "priorRecognizedCourses": 0,
+      "earned": 90,
+      "requiredEarned": 42,
+      "electiveEarned": 48,
+      "offered": 90,
+      "studyLoads": {
+        "chinese": 16,
+        "foreignLanguage": 14,
+        "practical": 11
+      },
+      "missingRequiredCount": 42,
+      "academicReviewReasons": [
+        "study-period",
+        "required-study-load",
+        "unattended-compulsory",
+        "total-credits",
+        "required-credits",
+        "chinese-study-load",
+        "foreign-language-study-load"
+      ],
+      "gsat": {
+        "registered": true,
+        "published": true,
+        "examDate": "2029-01-22"
+      },
+      "educationEligibility": "not-established",
+      "admissions": {
+        "route": "application",
+        "offerId": "application:U34/D46087275",
+        "routeEligibility": "not-established"
+      }
+    },
+    {
+      "id": "person:school:2",
+      "enrollment": [
+        {
+          "from": "2029-01-22",
+          "until": "2029-06-29",
+          "status": "incomplete"
+        }
+      ],
+      "academicTerms": [
+        "2029:spring"
+      ],
+      "priorRecognizedCourses": 0,
+      "earned": 30,
+      "requiredEarned": 8,
+      "electiveEarned": 22,
+      "offered": 30,
+      "studyLoads": {
+        "chinese": 6,
+        "foreignLanguage": 5,
+        "practical": 3
+      },
+      "missingRequiredCount": 62,
+      "academicReviewReasons": [
+        "study-period",
+        "required-study-load",
+        "unattended-compulsory",
+        "total-credits",
+        "required-credits",
+        "elective-credits",
+        "chinese-study-load",
+        "foreign-language-study-load",
+        "practical-study-load"
+      ],
+      "gsat": {
+        "registered": false,
+        "published": false,
+        "examDate": null
+      },
+      "educationEligibility": "not-established",
+      "admissions": {
+        "route": null,
+        "offerId": null,
+        "routeEligibility": "no-confirmation"
+      }
+    }
+  ],
+  "originalGsatOrderByPhase": {
+    "gsat-register": 47211,
+    "gsat-exam": 52034,
+    "gsat-release": 52831
+  }
+}

@@ -1,0 +1,2562 @@
+{
+  "sourceCommit": "2742d5a223084c2d8256702788360de426769faf",
+  "scope": "isolated genuine current-version browser UI, original complete v3, native IndexedDB",
+  "timeoutSecondsPerOperation": 180,
+  "original": {
+    "sha256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41",
+    "bytes": 223196151
+  },
+  "cases": [
+    {
+      "name": "cold-empty-three-slots",
+      "status": "ok",
+      "baselineBrowserFamilyRssBytes": 528945152,
+      "baselineBrowserFamilyPssBytes": 217195520,
+      "beforeMainJSHeap": {
+        "usedSize": 10681056,
+        "totalSize": 13950976,
+        "embedderHeapUsedSize": 3193368,
+        "backingStorageSize": 4796231
+      },
+      "result": {
+        "display": null,
+        "requests": [
+          {
+            "keys": [
+              "summary"
+            ],
+            "type": "other",
+            "view": null,
+            "workerMs": 848.3000000007451,
+            "worldRead": false,
+            "nativePagesRead": false
+          },
+          {
+            "keys": [
+              "summary"
+            ],
+            "type": "other",
+            "view": null,
+            "workerMs": 687.5999999996275,
+            "worldRead": false,
+            "nativePagesRead": false
+          },
+          {
+            "keys": [
+              "summary"
+            ],
+            "type": "other",
+            "view": null,
+            "workerMs": 729.7999999988824,
+            "worldRead": false,
+            "nativePagesRead": false
+          }
+        ]
+      },
+      "ms": 2454.2,
+      "peakBrowserFamilyRssBytes": 700301312,
+      "peakBrowserFamilyPssBytes": 324483072,
+      "afterBrowserFamilyRssLastSampleBytes": 686714880,
+      "afterBrowserFamilyPssLastSampleBytes": 324483072,
+      "rssSamples": 7,
+      "pssSamples": 2,
+      "rssAboveStageBaselineBytes": 171356160,
+      "afterMainJSHeap": {
+        "usedSize": 9098828,
+        "totalSize": 14475264,
+        "embedderHeapUsedSize": 2951264,
+        "backingStorageSize": 4796467
+      }
+    },
+    {
+      "name": "player-import-empty-slot-1-including-menu",
+      "status": "ok",
+      "baselineBrowserFamilyRssBytes": 686714880,
+      "baselineBrowserFamilyPssBytes": 324483072,
+      "beforeMainJSHeap": {
+        "usedSize": 9198132,
+        "totalSize": 14475264,
+        "embedderHeapUsedSize": 2960464,
+        "backingStorageSize": 4796488
+      },
+      "result": {
+        "display": {
+          "confirmationsSoFar": 1,
+          "summaryVisible": true
+        },
+        "requests": [
+          {
+            "keys": [
+              "reviewImport"
+            ],
+            "type": "other",
+            "view": null,
+            "workerMs": 24721.700000001118,
+            "worldRead": true,
+            "nativePagesRead": false
+          },
+          {
+            "keys": [
+              "reviewedImport"
+            ],
+            "type": "other",
+            "view": null,
+            "workerMs": 3794.300000000745,
+            "worldRead": false,
+            "nativePagesRead": false
+          },
+          {
+            "keys": [
+              "summary"
+            ],
+            "type": "other",
+            "view": null,
+            "workerMs": 720.7999999988824,
+            "worldRead": false,
+            "nativePagesRead": true
+          },
+          {
+            "keys": [
+              "summary"
+            ],
+            "type": "other",
+            "view": null,
+            "workerMs": 668,
+            "worldRead": false,
+            "nativePagesRead": false
+          },
+          {
+            "keys": [
+              "summary"
+            ],
+            "type": "other",
+            "view": null,
+            "workerMs": 728.0999999996275,
+            "worldRead": false,
+            "nativePagesRead": false
+          }
+        ]
+      },
+      "ms": 31223.2,
+      "peakBrowserFamilyRssBytes": 1803288576,
+      "peakBrowserFamilyPssBytes": 1443152896,
+      "afterBrowserFamilyRssLastSampleBytes": 1041043456,
+      "afterBrowserFamilyPssLastSampleBytes": 681487360,
+      "rssSamples": 101,
+      "pssSamples": 25,
+      "rssAboveStageBaselineBytes": 1116573696,
+      "afterMainJSHeap": {
+        "usedSize": 10498544,
+        "totalSize": 11649024,
+        "embedderHeapUsedSize": 3683536,
+        "backingStorageSize": 4797292
+      }
+    },
+    {
+      "name": "player-export-first-large-slot",
+      "status": "ok",
+      "baselineBrowserFamilyRssBytes": 1041043456,
+      "baselineBrowserFamilyPssBytes": 681487360,
+      "beforeMainJSHeap": {
+        "usedSize": 9941632,
+        "totalSize": 12173312,
+        "embedderHeapUsedSize": 3683536,
+        "backingStorageSize": 4797292
+      },
+      "result": {
+        "display": {
+          "sha256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41",
+          "bytes": 223196151
+        },
+        "requests": [
+          {
+            "keys": [
+              "export"
+            ],
+            "type": "other",
+            "view": null,
+            "workerMs": 28621.60000000149,
+            "worldRead": true,
+            "nativePagesRead": true
+          }
+        ]
+      },
+      "ms": 33468.6,
+      "peakBrowserFamilyRssBytes": 2333044736,
+      "peakBrowserFamilyPssBytes": 1890526208,
+      "afterBrowserFamilyRssLastSampleBytes": 1272442880,
+      "afterBrowserFamilyPssLastSampleBytes": 914828288,
+      "rssSamples": 108,
+      "pssSamples": 27,
+      "rssAboveStageBaselineBytes": 1292001280,
+      "afterMainJSHeap": {
+        "usedSize": 10375444,
+        "totalSize": 12435456,
+        "embedderHeapUsedSize": 6157976,
+        "backingStorageSize": 4797471
+      }
+    },
+    {
+      "name": "player-import-cross-slot-2-from-slot1-export-including-menu",
+      "status": "ok",
+      "baselineBrowserFamilyRssBytes": 1272442880,
+      "baselineBrowserFamilyPssBytes": 914828288,
+      "beforeMainJSHeap": {
+        "usedSize": 10628276,
+        "totalSize": 12697600,
+        "embedderHeapUsedSize": 6157976,
+        "backingStorageSize": 4797471
+      },
+      "result": {
+        "display": {
+          "confirmationsSoFar": 2,
+          "summaryVisible": true
+        },
+        "requests": [
+          {
+            "keys": [
+              "reviewImport"
+            ],
+            "type": "other",
+            "view": null,
+            "workerMs": 26399.60000000149,
+            "worldRead": true,
+            "nativePagesRead": false
+          },
+          {
+            "keys": [
+              "reviewedImport"
+            ],
+            "type": "other",
+            "view": null,
+            "workerMs": 3846.2999999988824,
+            "worldRead": false,
+            "nativePagesRead": false
+          },
+          {
+            "keys": [
+              "summary"
+            ],
+            "type": "other",
+            "view": null,
+            "workerMs": 717,
+            "worldRead": false,
+            "nativePagesRead": true
+          },
+          {
+            "keys": [
+              "summary"
+            ],
+            "type": "other",
+            "view": null,
+            "workerMs": 915.8999999985099,
+            "worldRead": false,
+            "nativePagesRead": true
+          },
+          {
+            "keys": [
+              "summary"
+            ],
+            "type": "other",
+            "view": null,
+            "workerMs": 844.2000000011176,
+            "worldRead": false,
+            "nativePagesRead": false
+          }
+        ]
+      },
+      "ms": 32925.2,
+      "peakBrowserFamilyRssBytes": 2369585152,
+      "peakBrowserFamilyPssBytes": 2014852096,
+      "afterBrowserFamilyRssLastSampleBytes": 1265684480,
+      "afterBrowserFamilyPssLastSampleBytes": 916260864,
+      "rssSamples": 106,
+      "pssSamples": 26,
+      "rssAboveStageBaselineBytes": 1097142272,
+      "afterMainJSHeap": {
+        "usedSize": 10442564,
+        "totalSize": 11649024,
+        "embedderHeapUsedSize": 3039296,
+        "backingStorageSize": 4797103
+      }
+    },
+    {
+      "name": "native-two-slots-physical-metadata",
+      "status": "ok",
+      "baselineBrowserFamilyRssBytes": 1265684480,
+      "baselineBrowserFamilyPssBytes": 916260864,
+      "beforeMainJSHeap": {
+        "usedSize": 10442564,
+        "totalSize": 11649024,
+        "embedderHeapUsedSize": 3039296,
+        "backingStorageSize": 4797103
+      },
+      "result": [
+        {
+          "generation": 1,
+          "revision": 18701,
+          "rawBytes": 223196151,
+          "physicalFormat": 2,
+          "codec": "gzip",
+          "pages": 43,
+          "compressedBytes": 11257639
+        },
+        {
+          "generation": 1,
+          "revision": 18701,
+          "rawBytes": 223196151,
+          "physicalFormat": 2,
+          "codec": "gzip",
+          "pages": 43,
+          "compressedBytes": 11257639
+        },
+        null
+      ],
+      "ms": 116.4,
+      "peakBrowserFamilyRssBytes": 1265684480,
+      "peakBrowserFamilyPssBytes": 916260864,
+      "afterBrowserFamilyRssLastSampleBytes": 1265684480,
+      "afterBrowserFamilyPssLastSampleBytes": 916260864,
+      "rssSamples": 0,
+      "pssSamples": 0,
+      "afterMainJSHeap": {
+        "usedSize": 10044060,
+        "totalSize": 12173312,
+        "embedderHeapUsedSize": 2373808,
+        "backingStorageSize": 27312223
+      }
+    },
+    {
+      "name": "cold-two-large-slots-menu",
+      "status": "ok",
+      "baselineBrowserFamilyRssBytes": 533393408,
+      "baselineBrowserFamilyPssBytes": 237487104,
+      "beforeMainJSHeap": {
+        "usedSize": 11175424,
+        "totalSize": 14475264,
+        "embedderHeapUsedSize": 3194696,
+        "backingStorageSize": 4796231
+      },
+      "result": {
+        "display": null,
+        "requests": [
+          {
+            "keys": [
+              "summary"
+            ],
+            "type": "other",
+            "view": null,
+            "workerMs": 1006.6999999992549,
+            "worldRead": false,
+            "nativePagesRead": true
+          },
+          {
+            "keys": [
+              "summary"
+            ],
+            "type": "other",
+            "view": null,
+            "workerMs": 946.3000000007451,
+            "worldRead": false,
+            "nativePagesRead": true
+          },
+          {
+            "keys": [
+              "summary"
+            ],
+            "type": "other",
+            "view": null,
+            "workerMs": 743.8999999985099,
+            "worldRead": false,
+            "nativePagesRead": false
+          }
+        ]
+      },
+      "ms": 2999.6,
+      "peakBrowserFamilyRssBytes": 702439424,
+      "peakBrowserFamilyPssBytes": 337554432,
+      "afterBrowserFamilyRssLastSampleBytes": 687869952,
+      "afterBrowserFamilyPssLastSampleBytes": 337554432,
+      "rssSamples": 9,
+      "pssSamples": 2,
+      "rssAboveStageBaselineBytes": 169046016,
+      "afterMainJSHeap": {
+        "usedSize": 9254432,
+        "totalSize": 14999552,
+        "embedderHeapUsedSize": 3231800,
+        "backingStorageSize": 4796681
+      }
+    },
+    {
+      "name": "cold-load-prior-cross-slot-2",
+      "status": "ok",
+      "baselineBrowserFamilyRssBytes": 687869952,
+      "baselineBrowserFamilyPssBytes": 337554432,
+      "beforeMainJSHeap": {
+        "usedSize": 9345392,
+        "totalSize": 14999552,
+        "embedderHeapUsedSize": 3238400,
+        "backingStorageSize": 4796681
+      },
+      "result": {
+        "display": {
+          "readonly": true,
+          "teacherEndVisible": true
+        },
+        "requests": [
+          {
+            "keys": [
+              "cacheRead"
+            ],
+            "type": "coldRead",
+            "view": null,
+            "workerMs": 26979.099999999627,
+            "worldRead": true,
+            "nativePagesRead": true
+          }
+        ]
+      },
+      "ms": 27196.7,
+      "peakBrowserFamilyRssBytes": 1890160640,
+      "peakBrowserFamilyPssBytes": 1426732032,
+      "afterBrowserFamilyRssLastSampleBytes": 1890160640,
+      "afterBrowserFamilyPssLastSampleBytes": 1426732032,
+      "rssSamples": 89,
+      "pssSamples": 22,
+      "rssAboveStageBaselineBytes": 1202290688,
+      "afterMainJSHeap": {
+        "usedSize": 137723436,
+        "totalSize": 195334144,
+        "embedderHeapUsedSize": 3282368,
+        "backingStorageSize": 4799111
+      }
+    },
+    {
+      "name": "player-first-notebook",
+      "status": "ok",
+      "baselineBrowserFamilyRssBytes": 1890160640,
+      "baselineBrowserFamilyPssBytes": 1426732032,
+      "beforeMainJSHeap": {
+        "usedSize": 137847572,
+        "totalSize": 195334144,
+        "embedderHeapUsedSize": 3282368,
+        "backingStorageSize": 4799111
+      },
+      "result": {
+        "display": {
+          "stateMeters": 4
+        },
+        "requests": [
+          {
+            "keys": [
+              "view"
+            ],
+            "type": "project",
+            "view": "teacher",
+            "workerMs": 74.89999999850988,
+            "worldRead": false,
+            "nativePagesRead": false
+          }
+        ]
+      },
+      "ms": 270.5,
+      "peakBrowserFamilyRssBytes": 1941704704,
+      "peakBrowserFamilyPssBytes": 1426732032,
+      "afterBrowserFamilyRssLastSampleBytes": 1941704704,
+      "afterBrowserFamilyPssLastSampleBytes": 1426732032,
+      "rssSamples": 1,
+      "pssSamples": 0,
+      "rssAboveStageBaselineBytes": 51544064,
+      "afterMainJSHeap": {
+        "usedSize": 140717164,
+        "totalSize": 197332992,
+        "embedderHeapUsedSize": 4897432,
+        "backingStorageSize": 4800295
+      }
+    },
+    {
+      "name": "cold-two-large-slots-menu-2",
+      "status": "ok",
+      "baselineBrowserFamilyRssBytes": 541835264,
+      "baselineBrowserFamilyPssBytes": 245066752,
+      "beforeMainJSHeap": {
+        "usedSize": 10477908,
+        "totalSize": 13950976,
+        "embedderHeapUsedSize": 3194600,
+        "backingStorageSize": 4796231
+      },
+      "result": {
+        "display": null,
+        "requests": [
+          {
+            "keys": [
+              "summary"
+            ],
+            "type": "other",
+            "view": null,
+            "workerMs": 916.1999999992549,
+            "worldRead": false,
+            "nativePagesRead": true
+          },
+          {
+            "keys": [
+              "summary"
+            ],
+            "type": "other",
+            "view": null,
+            "workerMs": 821.4000000003725,
+            "worldRead": false,
+            "nativePagesRead": true
+          },
+          {
+            "keys": [
+              "summary"
+            ],
+            "type": "other",
+            "view": null,
+            "workerMs": 732.2999999988824,
+            "worldRead": false,
+            "nativePagesRead": false
+          }
+        ]
+      },
+      "ms": 2965.0,
+      "peakBrowserFamilyRssBytes": 720084992,
+      "peakBrowserFamilyPssBytes": 338465792,
+      "afterBrowserFamilyRssLastSampleBytes": 690810880,
+      "afterBrowserFamilyPssLastSampleBytes": 328498176,
+      "rssSamples": 8,
+      "pssSamples": 2,
+      "rssAboveStageBaselineBytes": 178249728,
+      "afterMainJSHeap": {
+        "usedSize": 9254592,
+        "totalSize": 13950976,
+        "embedderHeapUsedSize": 3232128,
+        "backingStorageSize": 4796681
+      }
+    },
+    {
+      "name": "cold-load-prior-cross-slot-2-2",
+      "status": "ok",
+      "baselineBrowserFamilyRssBytes": 690810880,
+      "baselineBrowserFamilyPssBytes": 328498176,
+      "beforeMainJSHeap": {
+        "usedSize": 9345552,
+        "totalSize": 13950976,
+        "embedderHeapUsedSize": 3240408,
+        "backingStorageSize": 4796681
+      },
+      "result": {
+        "display": {
+          "readonly": true,
+          "teacherEndVisible": true
+        },
+        "requests": [
+          {
+            "keys": [
+              "cacheRead"
+            ],
+            "type": "coldRead",
+            "view": null,
+            "workerMs": 27293.800000000745,
+            "worldRead": true,
+            "nativePagesRead": true
+          }
+        ]
+      },
+      "ms": 27493.3,
+      "peakBrowserFamilyRssBytes": 1884454912,
+      "peakBrowserFamilyPssBytes": 1408603136,
+      "afterBrowserFamilyRssLastSampleBytes": 1884454912,
+      "afterBrowserFamilyPssLastSampleBytes": 1399249920,
+      "rssSamples": 90,
+      "pssSamples": 22,
+      "rssAboveStageBaselineBytes": 1193644032,
+      "afterMainJSHeap": {
+        "usedSize": 137770884,
+        "totalSize": 194809856,
+        "embedderHeapUsedSize": 3030056,
+        "backingStorageSize": 4799199
+      }
+    },
+    {
+      "name": "player-first-notebook-2",
+      "status": "ok",
+      "baselineBrowserFamilyRssBytes": 1884454912,
+      "baselineBrowserFamilyPssBytes": 1399249920,
+      "beforeMainJSHeap": {
+        "usedSize": 137895176,
+        "totalSize": 194809856,
+        "embedderHeapUsedSize": 3030056,
+        "backingStorageSize": 4799199
+      },
+      "result": {
+        "display": {
+          "stateMeters": 4
+        },
+        "requests": [
+          {
+            "keys": [
+              "view"
+            ],
+            "type": "project",
+            "view": "teacher",
+            "workerMs": 87.20000000111759,
+            "worldRead": false,
+            "nativePagesRead": false
+          }
+        ]
+      },
+      "ms": 201.0,
+      "peakBrowserFamilyRssBytes": 1923334144,
+      "peakBrowserFamilyPssBytes": 1399249920,
+      "afterBrowserFamilyRssLastSampleBytes": 1923334144,
+      "afterBrowserFamilyPssLastSampleBytes": 1399249920,
+      "rssSamples": 1,
+      "pssSamples": 0,
+      "rssAboveStageBaselineBytes": 38879232,
+      "afterMainJSHeap": {
+        "usedSize": 139480800,
+        "totalSize": 195235840,
+        "embedderHeapUsedSize": 4145048,
+        "backingStorageSize": 4799862
+      }
+    },
+    {
+      "name": "cold-two-large-slots-menu-3",
+      "status": "ok",
+      "baselineBrowserFamilyRssBytes": 531611648,
+      "baselineBrowserFamilyPssBytes": 75267072,
+      "beforeMainJSHeap": {
+        "usedSize": 10624628,
+        "totalSize": 13950976,
+        "embedderHeapUsedSize": 3191896,
+        "backingStorageSize": 4796231
+      },
+      "result": {
+        "display": null,
+        "requests": [
+          {
+            "keys": [
+              "summary"
+            ],
+            "type": "other",
+            "view": null,
+            "workerMs": 1069.9000000003725,
+            "worldRead": false,
+            "nativePagesRead": true
+          },
+          {
+            "keys": [
+              "summary"
+            ],
+            "type": "other",
+            "view": null,
+            "workerMs": 768.9000000003725,
+            "worldRead": false,
+            "nativePagesRead": true
+          },
+          {
+            "keys": [
+              "summary"
+            ],
+            "type": "other",
+            "view": null,
+            "workerMs": 701.7999999988824,
+            "worldRead": false,
+            "nativePagesRead": false
+          }
+        ]
+      },
+      "ms": 2934.0,
+      "peakBrowserFamilyRssBytes": 740782080,
+      "peakBrowserFamilyPssBytes": 334919680,
+      "afterBrowserFamilyRssLastSampleBytes": 686968832,
+      "afterBrowserFamilyPssLastSampleBytes": 325860352,
+      "rssSamples": 9,
+      "pssSamples": 3,
+      "rssAboveStageBaselineBytes": 209170432,
+      "afterMainJSHeap": {
+        "usedSize": 9252732,
+        "totalSize": 14475264,
+        "embedderHeapUsedSize": 3047992,
+        "backingStorageSize": 4796681
+      }
+    },
+    {
+      "name": "cold-load-prior-cross-slot-2-3",
+      "status": "ok",
+      "baselineBrowserFamilyRssBytes": 686968832,
+      "baselineBrowserFamilyPssBytes": 325860352,
+      "beforeMainJSHeap": {
+        "usedSize": 9343692,
+        "totalSize": 14475264,
+        "embedderHeapUsedSize": 3058144,
+        "backingStorageSize": 4796681
+      },
+      "result": {
+        "display": {
+          "readonly": true,
+          "teacherEndVisible": true
+        },
+        "requests": [
+          {
+            "keys": [
+              "cacheRead"
+            ],
+            "type": "coldRead",
+            "view": null,
+            "workerMs": 25325.200000001118,
+            "worldRead": true,
+            "nativePagesRead": true
+          }
+        ]
+      },
+      "ms": 25558.2,
+      "peakBrowserFamilyRssBytes": 2291310592,
+      "peakBrowserFamilyPssBytes": 1810946048,
+      "afterBrowserFamilyRssLastSampleBytes": 2291310592,
+      "afterBrowserFamilyPssLastSampleBytes": 1810946048,
+      "rssSamples": 82,
+      "pssSamples": 20,
+      "rssAboveStageBaselineBytes": 1604341760,
+      "afterMainJSHeap": {
+        "usedSize": 142914544,
+        "totalSize": 211197952,
+        "embedderHeapUsedSize": 3144728,
+        "backingStorageSize": 4799199
+      }
+    },
+    {
+      "name": "player-first-notebook-3",
+      "status": "ok",
+      "baselineBrowserFamilyRssBytes": 2291310592,
+      "baselineBrowserFamilyPssBytes": 1810946048,
+      "beforeMainJSHeap": {
+        "usedSize": 143038684,
+        "totalSize": 211197952,
+        "embedderHeapUsedSize": 3144728,
+        "backingStorageSize": 4799199
+      },
+      "result": {
+        "display": {
+          "stateMeters": 4
+        },
+        "requests": [
+          {
+            "keys": [
+              "view"
+            ],
+            "type": "project",
+            "view": "teacher",
+            "workerMs": 63.59999999962747,
+            "worldRead": false,
+            "nativePagesRead": false
+          }
+        ]
+      },
+      "ms": 161.0,
+      "peakBrowserFamilyRssBytes": 2358292480,
+      "peakBrowserFamilyPssBytes": 1810946048,
+      "afterBrowserFamilyRssLastSampleBytes": 2358292480,
+      "afterBrowserFamilyPssLastSampleBytes": 1810946048,
+      "rssSamples": 1,
+      "pssSamples": 0,
+      "rssAboveStageBaselineBytes": 66981888,
+      "afterMainJSHeap": {
+        "usedSize": 144623976,
+        "totalSize": 211623936,
+        "embedderHeapUsedSize": 4452536,
+        "backingStorageSize": 4799892
+      }
+    },
+    {
+      "name": "player-same-token-teacher-notebook",
+      "status": "ok",
+      "baselineBrowserFamilyRssBytes": 2358292480,
+      "baselineBrowserFamilyPssBytes": 1810946048,
+      "beforeMainJSHeap": {
+        "usedSize": 145077780,
+        "totalSize": 211623936,
+        "embedderHeapUsedSize": 4611552,
+        "backingStorageSize": 4800430
+      },
+      "result": {
+        "display": {
+          "stateMeters": 4
+        },
+        "requests": [
+          {
+            "keys": [
+              "checkViewToken"
+            ],
+            "type": "cacheCheck",
+            "view": null,
+            "workerMs": 6.5,
+            "worldRead": false,
+            "nativePagesRead": false
+          }
+        ]
+      },
+      "ms": 67.1,
+      "peakBrowserFamilyRssBytes": 2358292480,
+      "peakBrowserFamilyPssBytes": 1810946048,
+      "afterBrowserFamilyRssLastSampleBytes": 2358292480,
+      "afterBrowserFamilyPssLastSampleBytes": 1810946048,
+      "rssSamples": 0,
+      "pssSamples": 0,
+      "afterMainJSHeap": {
+        "usedSize": 145695724,
+        "totalSize": 211886080,
+        "embedderHeapUsedSize": 5171424,
+        "backingStorageSize": 4800430
+      }
+    },
+    {
+      "name": "player-first-history",
+      "status": "ok",
+      "baselineBrowserFamilyRssBytes": 2358292480,
+      "baselineBrowserFamilyPssBytes": 1810946048,
+      "beforeMainJSHeap": {
+        "usedSize": 145864436,
+        "totalSize": 211886080,
+        "embedderHeapUsedSize": 5171424,
+        "backingStorageSize": 4800430
+      },
+      "result": {
+        "display": {
+          "panelReady": true
+        },
+        "requests": [
+          {
+            "keys": [
+              "view"
+            ],
+            "type": "project",
+            "view": "events",
+            "workerMs": 85.89999999850988,
+            "worldRead": false,
+            "nativePagesRead": false
+          },
+          {
+            "keys": [
+              "checkViewToken"
+            ],
+            "type": "cacheCheck",
+            "view": null,
+            "workerMs": 5.599999999627471,
+            "worldRead": false,
+            "nativePagesRead": false
+          },
+          {
+            "keys": [
+              "checkViewToken"
+            ],
+            "type": "cacheCheck",
+            "view": null,
+            "workerMs": 3.299999998882413,
+            "worldRead": false,
+            "nativePagesRead": false
+          }
+        ]
+      },
+      "ms": 290.6,
+      "peakBrowserFamilyRssBytes": 2372554752,
+      "peakBrowserFamilyPssBytes": 2005401600,
+      "afterBrowserFamilyRssLastSampleBytes": 2372554752,
+      "afterBrowserFamilyPssLastSampleBytes": 2005401600,
+      "rssSamples": 1,
+      "pssSamples": 1,
+      "rssAboveStageBaselineBytes": 14262272,
+      "afterMainJSHeap": {
+        "usedSize": 150435924,
+        "totalSize": 212672512,
+        "embedderHeapUsedSize": 9042560,
+        "backingStorageSize": 4813261
+      }
+    },
+    {
+      "name": "player-first-people",
+      "status": "ok",
+      "baselineBrowserFamilyRssBytes": 2372554752,
+      "baselineBrowserFamilyPssBytes": 2005401600,
+      "beforeMainJSHeap": {
+        "usedSize": 150677516,
+        "totalSize": 212672512,
+        "embedderHeapUsedSize": 9042560,
+        "backingStorageSize": 4813261
+      },
+      "result": {
+        "display": {
+          "panelReady": true
+        },
+        "requests": [
+          {
+            "keys": [
+              "view"
+            ],
+            "type": "project",
+            "view": "people",
+            "workerMs": 64.30000000074506,
+            "worldRead": false,
+            "nativePagesRead": false
+          }
+        ]
+      },
+      "ms": 165.5,
+      "peakBrowserFamilyRssBytes": 2398564352,
+      "peakBrowserFamilyPssBytes": 2005401600,
+      "afterBrowserFamilyRssLastSampleBytes": 2398564352,
+      "afterBrowserFamilyPssLastSampleBytes": 2005401600,
+      "rssSamples": 1,
+      "pssSamples": 0,
+      "rssAboveStageBaselineBytes": 26009600,
+      "afterMainJSHeap": {
+        "usedSize": 155470368,
+        "totalSize": 212672512,
+        "embedderHeapUsedSize": 12964024,
+        "backingStorageSize": 4878614
+      }
+    },
+    {
+      "name": "player-people-select-student",
+      "status": "ok",
+      "baselineBrowserFamilyRssBytes": 2398564352,
+      "baselineBrowserFamilyPssBytes": 2005401600,
+      "beforeMainJSHeap": {
+        "usedSize": 155740236,
+        "totalSize": 212672512,
+        "embedderHeapUsedSize": 12900536,
+        "backingStorageSize": 4878614
+      },
+      "result": {
+        "display": {
+          "identityVisible": true
+        },
+        "requests": [
+          {
+            "keys": [
+              "checkViewToken"
+            ],
+            "type": "cacheCheck",
+            "view": null,
+            "workerMs": 18,
+            "worldRead": false,
+            "nativePagesRead": false
+          },
+          {
+            "keys": [
+              "checkViewToken"
+            ],
+            "type": "cacheCheck",
+            "view": null,
+            "workerMs": 20.5,
+            "worldRead": false,
+            "nativePagesRead": false
+          }
+        ]
+      },
+      "ms": 1539.2,
+      "peakBrowserFamilyRssBytes": 2668081152,
+      "peakBrowserFamilyPssBytes": 2185313280,
+      "afterBrowserFamilyRssLastSampleBytes": 2668081152,
+      "afterBrowserFamilyPssLastSampleBytes": 2185313280,
+      "rssSamples": 5,
+      "pssSamples": 1,
+      "rssAboveStageBaselineBytes": 269516800,
+      "afterMainJSHeap": {
+        "usedSize": 156934184,
+        "totalSize": 212672512,
+        "embedderHeapUsedSize": 21774952,
+        "backingStorageSize": 4880701
+      }
+    },
+    {
+      "name": "player-first-relationship",
+      "status": "failed",
+      "baselineBrowserFamilyRssBytes": 2668081152,
+      "baselineBrowserFamilyPssBytes": 2185313280,
+      "beforeMainJSHeap": {
+        "usedSize": 157246856,
+        "totalSize": 212672512,
+        "embedderHeapUsedSize": 21913288,
+        "backingStorageSize": 4880701
+      },
+      "errorType": "Error",
+      "ms": 51.5,
+      "peakBrowserFamilyRssBytes": 2668081152,
+      "peakBrowserFamilyPssBytes": 2185313280,
+      "afterBrowserFamilyRssLastSampleBytes": 2668081152,
+      "afterBrowserFamilyPssLastSampleBytes": 2185313280,
+      "rssSamples": 0,
+      "pssSamples": 0,
+      "afterMainJSHeap": {
+        "usedSize": 158912464,
+        "totalSize": 213196800,
+        "embedderHeapUsedSize": 21912064,
+        "backingStorageSize": 4881597
+      }
+    }
+  ],
+  "traceSemantics": "per-operation delta from cumulative worker probe; separate from full native DOM timings",
+  "checks": {
+    "warmTeacherSameTokenMetadataFenceWithoutWorldRead": true
+  },
+  "omittedCases": [],
+  "workerReplies": [
+    {
+      "keys": [
+        "summary"
+      ],
+      "slot": 1,
+      "view": null,
+      "start": 1294,
+      "ms": 848.3000000007451,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 26.199999999254942
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.30000000074505806,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.30000000074505806,
+          "store": "state"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 0.8000000007450581,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "summary"
+      ],
+      "slot": 2,
+      "view": null,
+      "start": 2142.9000000003725,
+      "ms": 687.5999999996275,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 9.800000000745058
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.19999999925494194,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.30000000074505806,
+          "store": "state"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 0.599999999627471,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "summary"
+      ],
+      "slot": 3,
+      "view": null,
+      "start": 2830.800000000745,
+      "ms": 729.7999999988824,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 5.699999999254942
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.19999999925494194,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.19999999925494194,
+          "store": "state"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 0.6999999992549419,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "reviewImport"
+      ],
+      "slot": 1,
+      "view": null,
+      "start": 3800.5999999996275,
+      "ms": 24721.700000001118,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 1
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.19999999925494194,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.30000000074505806,
+          "store": "state"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 0.7999999988824129,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        },
+        {
+          "kind": "SHA-256",
+          "ms": 891.3999999985099,
+          "bytes": 223196151
+        },
+        {
+          "kind": "JSON.parse",
+          "ms": 805.2999999988824
+        }
+      ]
+    },
+    {
+      "keys": [
+        "reviewedImport"
+      ],
+      "slot": 1,
+      "view": null,
+      "start": 28527.900000000373,
+      "ms": 3794.300000000745,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "SHA-256",
+          "ms": 49.90000000037253,
+          "bytes": 11257639
+        },
+        {
+          "kind": "idb.open",
+          "ms": 2.700000001117587
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.40000000037252903,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.2000000011175871,
+          "store": "state"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 45.90000000037253,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readwrite"
+        },
+        {
+          "kind": "idb.open",
+          "ms": 3.200000001117587
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 0.599999999627471,
+          "stores": [
+            "history"
+          ],
+          "mode": "readwrite"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "summary"
+      ],
+      "slot": 1,
+      "view": null,
+      "start": 32323.300000000745,
+      "ms": 720.7999999988824,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 0.7999999988824129
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.19999999925494194,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.30000000074505806,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.getAll",
+          "ms": 52.79999999888241,
+          "store": "pages"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 53.600000001490116,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        },
+        {
+          "kind": "SHA-256",
+          "ms": 14.199999999254942,
+          "bytes": 11257639
+        }
+      ]
+    },
+    {
+      "keys": [
+        "summary"
+      ],
+      "slot": 2,
+      "view": null,
+      "start": 33044.70000000112,
+      "ms": 668,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 0.8000000007450581
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.599999999627471,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.599999999627471,
+          "store": "state"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 0.900000000372529,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "summary"
+      ],
+      "slot": 3,
+      "view": null,
+      "start": 33713.300000000745,
+      "ms": 728.0999999996275,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 1.099999999627471
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.19999999925494194,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.2000000011175871,
+          "store": "state"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 0.6999999992549419,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "export"
+      ],
+      "slot": 1,
+      "view": null,
+      "start": 35003.59999999963,
+      "ms": 28621.60000000149,
+      "ok": true,
+      "blobBytes": 223196151,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 0.7999999988824129
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.2999999988824129,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.19999999925494194,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.getAll",
+          "ms": 38.29999999888241,
+          "store": "pages"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 38.70000000111759,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        },
+        {
+          "kind": "SHA-256",
+          "ms": 14.100000001490116,
+          "bytes": 11257639
+        },
+        {
+          "kind": "JSON.parse",
+          "ms": 947
+        }
+      ]
+    },
+    {
+      "keys": [
+        "reviewImport"
+      ],
+      "slot": 2,
+      "view": null,
+      "start": 68512.09999999963,
+      "ms": 26399.60000000149,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 5
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.599999999627471,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.599999999627471,
+          "store": "state"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 1.1000000014901161,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        },
+        {
+          "kind": "SHA-256",
+          "ms": 769.9000000003725,
+          "bytes": 223196151
+        },
+        {
+          "kind": "JSON.parse",
+          "ms": 941
+        }
+      ]
+    },
+    {
+      "keys": [
+        "reviewedImport"
+      ],
+      "slot": 2,
+      "view": null,
+      "start": 94919.70000000112,
+      "ms": 3846.2999999988824,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "SHA-256",
+          "ms": 40,
+          "bytes": 11257639
+        },
+        {
+          "kind": "idb.open",
+          "ms": 10.800000000745058
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.2999999988824129,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.2000000011175871,
+          "store": "state"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 71.79999999888241,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readwrite"
+        },
+        {
+          "kind": "idb.open",
+          "ms": 0.5
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 0.900000000372529,
+          "stores": [
+            "history"
+          ],
+          "mode": "readwrite"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "summary"
+      ],
+      "slot": 1,
+      "view": null,
+      "start": 98766.90000000037,
+      "ms": 717,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 0.900000000372529
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.30000000074505806,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.8000000007450581,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.getAll",
+          "ms": 34,
+          "store": "pages"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 35.09999999962747,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        },
+        {
+          "kind": "SHA-256",
+          "ms": 14.599999999627471,
+          "bytes": 11257639
+        }
+      ]
+    },
+    {
+      "keys": [
+        "summary"
+      ],
+      "slot": 2,
+      "view": null,
+      "start": 99484.70000000112,
+      "ms": 915.8999999985099,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 0.900000000372529
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.5,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.6000000014901161,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.getAll",
+          "ms": 81.29999999888241,
+          "store": "pages"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 82.40000000037253,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        },
+        {
+          "kind": "SHA-256",
+          "ms": 16.799999998882413,
+          "bytes": 11257639
+        }
+      ]
+    },
+    {
+      "keys": [
+        "summary"
+      ],
+      "slot": 3,
+      "view": null,
+      "start": 100401.09999999963,
+      "ms": 844.2000000011176,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 0.8000000007450581
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.2000000011175871,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.2000000011175871,
+          "store": "state"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 0.6999999992549419,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "summary"
+      ],
+      "slot": 1,
+      "view": null,
+      "start": 1251.300000000745,
+      "ms": 1006.6999999992549,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 13.199999999254942
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.2999999988824129,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.40000000037252903,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.getAll",
+          "ms": 35,
+          "store": "pages"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 35.899999998509884,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        },
+        {
+          "kind": "SHA-256",
+          "ms": 14,
+          "bytes": 11257639
+        }
+      ]
+    },
+    {
+      "keys": [
+        "summary"
+      ],
+      "slot": 2,
+      "view": null,
+      "start": 2259.5,
+      "ms": 946.3000000007451,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 1.799999998882413
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.40000000037252903,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.8000000007450581,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.getAll",
+          "ms": 51.09999999962747,
+          "store": "pages"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 52.19999999925494,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        },
+        {
+          "kind": "SHA-256",
+          "ms": 14.900000000372529,
+          "bytes": 11257639
+        }
+      ]
+    },
+    {
+      "keys": [
+        "summary"
+      ],
+      "slot": 3,
+      "view": null,
+      "start": 3206.60000000149,
+      "ms": 743.8999999985099,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 2.300000000745058
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 3.599999999627471,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 3.599999999627471,
+          "store": "state"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 4.800000000745058,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cacheRead"
+      ],
+      "slot": 2,
+      "view": null,
+      "start": 4281.9000000003725,
+      "ms": 26979.099999999627,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": true,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 1.800000000745058
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.599999999627471,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.6000000014901161,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.getAll",
+          "ms": 57.70000000111759,
+          "store": "pages"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 58.09999999962747,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        },
+        {
+          "kind": "SHA-256",
+          "ms": 15.5,
+          "bytes": 11257639
+        },
+        {
+          "kind": "JSON.parse",
+          "ms": 1211.9000000003725
+        }
+      ]
+    },
+    {
+      "keys": [
+        "view"
+      ],
+      "slot": 2,
+      "view": "teacher",
+      "start": 31583.60000000149,
+      "ms": 74.89999999850988,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 1.400000000372529
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.5,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.5,
+          "store": "state"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 0.8999999985098839,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "summary"
+      ],
+      "slot": 1,
+      "view": null,
+      "start": 1113.800000000745,
+      "ms": 916.1999999992549,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 7.400000000372529
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.5,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.599999999627471,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.getAll",
+          "ms": 118.5,
+          "store": "pages"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 120.80000000074506,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        },
+        {
+          "kind": "SHA-256",
+          "ms": 15.400000000372529,
+          "bytes": 11257639
+        }
+      ]
+    },
+    {
+      "keys": [
+        "summary"
+      ],
+      "slot": 2,
+      "view": null,
+      "start": 2031.5999999996275,
+      "ms": 821.4000000003725,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 0.900000000372529
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.40000000037252903,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.7000000011175871,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.getAll",
+          "ms": 38,
+          "store": "pages"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 39.19999999925494,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        },
+        {
+          "kind": "SHA-256",
+          "ms": 14.699999999254942,
+          "bytes": 11257639
+        }
+      ]
+    },
+    {
+      "keys": [
+        "summary"
+      ],
+      "slot": 3,
+      "view": null,
+      "start": 2853.9000000003725,
+      "ms": 732.2999999988824,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 1
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.5,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.5,
+          "store": "state"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 3,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cacheRead"
+      ],
+      "slot": 2,
+      "view": null,
+      "start": 4094.699999999255,
+      "ms": 27293.800000000745,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": true,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 1.300000000745058
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.5,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.3999999985098839,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.getAll",
+          "ms": 32.79999999888241,
+          "store": "pages"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 33.40000000037253,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        },
+        {
+          "kind": "SHA-256",
+          "ms": 14.299999998882413,
+          "bytes": 11257639
+        },
+        {
+          "kind": "JSON.parse",
+          "ms": 1227.5999999996275
+        }
+      ]
+    },
+    {
+      "keys": [
+        "view"
+      ],
+      "slot": 2,
+      "view": "teacher",
+      "start": 31643.099999999627,
+      "ms": 87.20000000111759,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 0.599999999627471
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.5,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.5,
+          "store": "state"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 0.7000000011175871,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "summary"
+      ],
+      "slot": 1,
+      "view": null,
+      "start": 1049.5,
+      "ms": 1069.9000000003725,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 23.40000000037253
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.2000000011175871,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.5,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.getAll",
+          "ms": 38.100000001490116,
+          "store": "pages"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 39,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        },
+        {
+          "kind": "SHA-256",
+          "ms": 15.800000000745058,
+          "bytes": 11257639
+        }
+      ]
+    },
+    {
+      "keys": [
+        "summary"
+      ],
+      "slot": 2,
+      "view": null,
+      "start": 2120.4000000003725,
+      "ms": 768.9000000003725,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 1.400000000372529
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.40000000037252903,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.6999999992549419,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.getAll",
+          "ms": 35.90000000037253,
+          "store": "pages"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 37,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        },
+        {
+          "kind": "SHA-256",
+          "ms": 16.59999999962747,
+          "bytes": 11257639
+        }
+      ]
+    },
+    {
+      "keys": [
+        "summary"
+      ],
+      "slot": 3,
+      "view": null,
+      "start": 2889.800000000745,
+      "ms": 701.7999999988824,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 1.5
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.30000000074505806,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.30000000074505806,
+          "store": "state"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 1.099999999627471,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cacheRead"
+      ],
+      "slot": 2,
+      "view": null,
+      "start": 3995.5999999996275,
+      "ms": 25325.200000001118,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": true,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 0.900000000372529
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 1,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 1,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.getAll",
+          "ms": 37.79999999888241,
+          "store": "pages"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 38.40000000037253,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        },
+        {
+          "kind": "SHA-256",
+          "ms": 15.400000000372529,
+          "bytes": 11257639
+        },
+        {
+          "kind": "JSON.parse",
+          "ms": 855
+        }
+      ]
+    },
+    {
+      "keys": [
+        "view"
+      ],
+      "slot": 2,
+      "view": "teacher",
+      "start": 29605.400000000373,
+      "ms": 63.59999999962747,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 0.5
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.5,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.5,
+          "store": "state"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 0.8000000007450581,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "checkViewToken"
+      ],
+      "slot": 2,
+      "view": null,
+      "start": 29817.5,
+      "ms": 6.5,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 0.900000000372529
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.40000000037252903,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.5,
+          "store": "state"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 0.6999999992549419,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "view"
+      ],
+      "slot": 2,
+      "view": "events",
+      "start": 29894.800000000745,
+      "ms": 85.89999999850988,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 0.30000000074505806
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.30000000074505806,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.30000000074505806,
+          "store": "state"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 0.40000000037252903,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "checkViewToken"
+      ],
+      "slot": 2,
+      "view": null,
+      "start": 30068.599999999627,
+      "ms": 5.599999999627471,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 0.40000000037252903
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.19999999925494194,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.09999999962747097,
+          "store": "state"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 0.5,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "checkViewToken"
+      ],
+      "slot": 2,
+      "view": null,
+      "start": 30080.800000000745,
+      "ms": 3.299999998882413,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 0.5
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.19999999925494194,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.2999999988824129,
+          "store": "state"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 0.5,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "view"
+      ],
+      "slot": 2,
+      "view": "people",
+      "start": 30210.5,
+      "ms": 64.30000000074506,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 0.40000000037252903
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.09999999962747097,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.2000000011175871,
+          "store": "state"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 0.40000000037252903,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "checkViewToken"
+      ],
+      "slot": 2,
+      "view": null,
+      "start": 31773,
+      "ms": 18,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 0.8000000007450581
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.40000000037252903,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.30000000074505806,
+          "store": "state"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 0.6999999992549419,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "checkViewToken"
+      ],
+      "slot": 2,
+      "view": null,
+      "start": 31791.800000000745,
+      "ms": 20.5,
+      "ok": true,
+      "blobBytes": null,
+      "recordContainsWorld": false,
+      "storageTrace": [
+        {
+          "kind": "idb.open",
+          "ms": 1.699999999254942
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.5,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.40000000037252903,
+          "store": "state"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 1.099999999627471,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        }
+      ]
+    }
+  ],
+  "inputConfirmations": [
+    "confirm",
+    "confirm"
+  ],
+  "pageErrors": 0,
+  "pageCrashes": 0,
+  "pssFrequencySeconds": 1.2,
+  "rssFrequencySeconds": 0.3,
+  "rssNotes": "Processes descended from measurement runner, filtered to Chromium; sums can double count shared pages.",
+  "jsHeapNotes": "Main page CDP Runtime.getHeapUsage points only, not Worker heap nor peak.",
+  "assetManifestSha256": "96a9fa880f4fe5219f44318b19163148722a2746b511dacf4ff0b1753606d0e9",
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "hostMemoryBytes": 10451398656,
+  "asInPhase26AWorkerTimingWrapper": true,
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+  "summary": "not-passed",
+  "errorType": "Error",
+  "harnessSelectorFailure": {
+    "stage": "player-first-relationship",
+    "kind": "Playwright strict locator matched the outer and two nested summary elements",
+    "fix": "Direct-child summary only; same candidate and isolated data subsequently passed the relationship/heatmap",
+    "browserErrorCount": 0,
+    "browserCrashCount": 0
+  }
+}

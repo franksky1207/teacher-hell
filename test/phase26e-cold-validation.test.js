@@ -57,3 +57,27 @@ test('directed official transaction, v3 bytes, and corrupted prefix rejection ag
   assert.throws(()=>format.restoreSave(JSON.stringify(invalid)),error=>error.name===rejection.name&&error.code===rejection.code);
  }
 });
+
+test('missing, duplicated, forged, reordered, other-person and other-semester academy data keep their rejection class',async()=>{
+ const opening=eventWorld(74),world=prepareWorldOperation(opening,openRequest(opening)).world;
+ const text=encodeSave(createSave(world,opening));
+ const root=process.env.PHASE26E_BASELINE;
+ const base=root?await import(pathToFileURL(resolve(root)+'/src/storage/format.js').href):null;
+ const variants=[
+  ['missing',(_journal,h)=>delete h.data.input.roster],
+  ['duplicate',(journal,h)=>journal.splice(journal.indexOf(h)+1,0,structuredClone(h))],
+  ['forged',(_journal,h)=>{h.operationId='operation:["forged-26e"]';}],
+  ['out of order',(_journal,h)=>{h.order=0;}],
+  ['other person',(_journal,h)=>{h.data.input.roster[0].personId='person:unrelated';}],
+  ['other semester',(_journal,h)=>{h.data.input.termId='2099:spring';}],
+ ];
+ for(const [name,change] of variants){
+  const x=JSON.parse(text),journal=runtimeOf(x.world).history,h=journal.find(row=>row.type==='academic');
+  change(journal,h);
+  const invalid=JSON.stringify(x);
+  let rejected;
+  try{restoreSave(invalid);}catch(error){rejected={name:error.name,code:error.code};}
+  assert.ok(rejected,name);
+  if(base)assert.throws(()=>base.restoreSave(invalid),error=>error.name===rejected.name&&error.code===rejected.code,name);
+ }
+});

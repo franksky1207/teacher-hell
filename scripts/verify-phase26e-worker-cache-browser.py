@@ -151,6 +151,25 @@ def main():
         check(counters()['pageReads'] == 4, 'stale metadata check does not load saved pages')
         check(ask(slot=1, view='teacher', token=changed1) == teacher1, 'fresh token reads post-invalidation view')
         check(counters()['pageReads'] == 5, 'invalidated resident must be rebuilt from storage')
+        # Use a purposely counterless header in this isolated fixture only.
+        # Old v3 data remains eligible via strict read; it cannot use the shortcut.
+        def legacy_counter(remove):
+            return tab_b.evaluate(r'''async remove=>{
+              const db=await new Promise((resolve,reject)=>{
+                const r=indexedDB.open('teacher-hell:test:preview-no-events:v1:slot1',1);
+                r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);
+              });
+              await new Promise((resolve,reject)=>{
+                const tx=db.transaction('state','readwrite'),states=tx.objectStore('state');
+                if(remove)states.delete('generation');
+                else{const r=states.get('save');r.onsuccess=()=>states.put(r.result.token.generation,'generation');}
+                tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);
+              });db.close();
+            }''', remove)
+        legacy_counter(True)
+        check(ask(slot=1, checkViewToken=True, token=changed1)['viewTokenCurrent'], 'counterless legacy record uses verified memo fence fallback')
+        check(counters()['pageReads'] == 6, 'counterless fallback strictly reads the actual payload')
+        legacy_counter(False)
         check(counters()['writes'] == 0, 'Worker did not change any pages or metadata')
         untouched = tab_b.evaluate(r"""async()=>{
           const {storage,encoded,encodeSave}=fixture;

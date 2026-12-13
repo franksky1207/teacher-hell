@@ -1,0 +1,27 @@
+{
+  "baselineCommit": "d0e390f76bc621be0186f70282c9c737647a4431",
+  "candidateProductTree": "2a99f197cc8fb20e45c6a16767968a33c370676c",
+  "candidateRemoteCodeCommit": "838b5cd0b9fcd71667b7385c892a2f9cd007e1f6",
+  "node": "24.24.0",
+  "suites": [
+    {
+      "command": "node --experimental-test-module-mocks --test --test-concurrency=2 test/{phase26e-save-pipeline,phase26e-projection,phase26-verified-storage,storage,save-worker-request,save-recovery-worker,save-write-reconcile,phase22-ending,phase20-g-notebook,phase20-g-people,phase20-g-journal,phase20-g-academics,phase20-g-menu}.test.js test/{phase25-terminal-contract,phase25-terminal-receipts,player-resource-store,player-resources}.test.mjs",
+      "total": 83, "pass": 83, "fail": 0, "skip": 0
+    },
+    {
+      "command": "PHASE26E_BASELINE=<local baseline checkout> node --test --test-concurrency=2 test/{phase26e-cold-validation,academic-roster,academics,annual,aftercare,cohort,semester-retry,phase20-g-career,phase25-transfer-academics,phase25-transfer-admissions}.test.js",
+      "total": 117, "pass": 113, "fail": 2, "skip": 2,
+      "knownExistingFailures": [
+        {"file":"test/annual.test.js:98","test":"real choices in the same admitted story create different official snapshot evidence","reason":"AssertionError: expected different fixture snapshots; both snapshots equal in baseline and candidate."},
+        {"file":"test/cohort.test.js:92","test":"T3 archive contract: ordered fact/qualification/leave replay rejects missing students, altered credits, duplicate and forged archives","reason":"RangeError: COHORT: grade three terminal required, in baseline and candidate."}
+      ],
+      "skippedReason": "Two existing H5 summer cross-year handoff tests require a retained prior annual-success fixture not used in this run."
+    }
+  ],
+  "baselineFailureReproduction": {"command":"node --test --test-name-pattern='real choices in the same admitted story|archive contract: ordered fact' test/annual.test.js test/cohort.test.js","total":2,"pass":0,"fail":2,"skip":0},
+  "distinctCandidateTotals": {"total":200,"pass":196,"failExisting":2,"failNew":0,"skipExisting":2},
+  "standaloneParityRerunIncludedInCore": {"total":4,"pass":4,"fail":0},
+  "nativeChromiumSupplemental": {"guardedProjections":23,"crossPageCacheCasAndLegacy":28,"indexedDbGenerationsCapsuleRecovery":55,"failed":0},
+  "largeNativeChromium": {"successfulMeasuredSteps":52,"pageErrors":0,"pageCrashes":0,"resolvedHarnessIssues":2},
+  "noFullCareerReplay": true
+}

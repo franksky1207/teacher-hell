@@ -59,21 +59,18 @@ self.onmessage=async({data})=>{
  try{
   // Separate clean preview saves do not overwrite older development careers.
   storage=createIndexedDBStorage({factory:indexedDB,namespace:'test',testId:'preview-no-events'});
-  if(['request','initialize','restart','replaceOpening','import','reviewedImport','delete','retry','summerAdvance','recoveryReview','recoveryImport','writeCheck'].filter(k=>Object.hasOwn(data,k)).length>1)throw Error('One stored operation per worker request');
-  if(Object.hasOwn(data,'recoveryReview')){
-   self.postMessage({ok:true,review:await reviewDamagedSlotBackup(storage,data.slot,await inputText(data.recoveryReview))});return;
-  }
-  if(Object.hasOwn(data,'recoveryImport')){
-   self.postMessage({ok:true,...await restoreDamagedSlotBackup(storage,data.slot,await inputText(data.recoveryImport),{expectedToken:data.expectedToken,confirmed:data.confirmed})});return;
-  }
-  if(data.summary){
+  const operations=['request','initialize','restart','replaceOpening','import','reviewedImport','delete','retry','summerAdvance','recoveryReview','recoveryImport','writeCheck'].filter(k=>Object.hasOwn(data,k));
+  if(operations.length>1||operations.length&&(data.view||data.cacheRead||data.export||Object.hasOwn(data,'reviewImport')))
+   throw Error('One stored operation per worker request');
+  async function replySlotSummary(){
    const {token,summary}=await storage.inspect(data.slot,{verifyPages:true});
    if(summary!==undefined){self.postMessage({ok:true,token,summary,metadataOnly:!!summary});return;}
    const record=await storage.read(data.slot);
    const checked=slotSummary(record.payload);
    await storage.backfillSummary(data.slot,record).catch(()=>false);
-   self.postMessage({ok:true,token:record.token,summary:checked,metadataOnly:false});return;
+   self.postMessage({ok:true,token:record.token,summary:checked,metadataOnly:false});
   }
+  if(data.summary&&!operations.length){await replySlotSummary();return;}
   if(Object.hasOwn(data,'reviewImport')){
    clearReview();dropResident();
    const {token,summary,generation}=await storage.inspect(data.slot,{verifyPages:true});
@@ -159,6 +156,7 @@ self.onmessage=async({data})=>{
   if(data.replaceOpening)await saveNewCareer(data.replaceOpening,()=>session.import(encodeSave(createSave(data.replaceOpening,data.replaceOpening)),{expectedToken:data.expectedToken,confirmed:data.confirmed}));
   if(Object.hasOwn(data,'import')){await session.import(await inputText(data.import),{expectedToken:data.expectedToken,confirmed:data.confirmed});await rememberCommitted(session.savedGivenNames());self.postMessage({ok:true,nameMemoryWarning});return;}
   if(data.delete){await session.delete({expectedToken:data.expectedToken,confirmed:data.confirmed});self.postMessage({ok:true});return;}
+  if(data.summary&&!data.writeCheck){await replySlotSummary();return;}
   self.postMessage({ok:true,record:session.playerSnapshot(),nameMemoryWarning,
    ...(data.writeCheck?{writeOutcome:session.inspectWrite(data.writeCheck,assessSaveWrite)}:{})});
  }catch(error){self.postMessage({ok:false,message:error.message,code:error.code});}

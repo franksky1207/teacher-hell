@@ -5,7 +5,7 @@ import {BALANCE_21D,BALANCE_21D_KEY,hasBalance21D,openingStates21D} from '../pla
 import {RESCUE_CARD_KEY,annualRescueAward,annualRescueDay,openingRescueCards,rescueCardInventory,rescueCardReceiptId,rescueSupplyRoll} from './rescue-card-state.js';
 import {completedRescueSupplyDay,rescueCardOptions,rescueCardSupplyOpportunity,rescueReminderDeferred} from './rescue-card-window.js';
 import {pendingPhase20Avg,planPhase20Avg,isPhase20AvgOperation} from './phase20-avg-state.js';
-import {movementAt,planAcademicMovement,academicMovementOperations} from './academic-movement.js';
+import {movementAt,planAcademicMovement,academicMovementOperations,TRANSFER_ACADEMIC_POLICY,transferPolicyBoundary,isSeniorTransferStart,legacySeniorTransferChecked} from './academic-movement.js';
 import {storyAbilityAverage} from '../player/p-state.js';
 import {PHASE20_RATING_KEY,capturePhase20RatingOpening,capturePhase20RatingTerminal} from './phase20-rating-data.js';
 import {isDirectCareer,isIntegratedDirectCareer} from './phase20-rules.js';
@@ -121,12 +121,21 @@ function preconditions(world,conditions) {
   }
 }
 function applyAcademicMovement(world,command,numericSession,receipt,boundary){
- const direction=isIntegratedDirectCareer(world)?movementAt(world.position.date,boundary):null;
+ const modern=boundary==='enter'&&world.extensions[COMPLETE_RECORDS_KEY]===COMPLETE_RECORDS;
+ const r=runtimeOf(world);
+ const direction=isIntegratedDirectCareer(world)?movementAt(world.position.date,boundary,{historical:!modern,
+  seniorWinterAlreadyChecked:modern&&isSeniorTransferStart(world.position.date)&&legacySeniorTransferChecked(r.history)}):null;
  if(!direction)return numericSession;
  const n=numericSession.world(),decision=planAcademicMovement(world,n,direction);
  history(world,command,'school-movement-check',null,null,[],decision);
  if(direction==='out')return numericSession; // Commit departure only when the locked scene finishes.
  for(const op of academicMovementOperations(world,n,decision))numericSession=execute(world,command,op,numericSession,receipt,false,false,true);
+ if(modern&&decision.gender){
+  const school=r.history.findLast(h=>h.type==='school'&&h.operationId===command.id&&h.data.change.type==='school-enroll');
+  const entry=numericSession.world().registry.enrollments.find(e=>e.from===world.position.date&&e.reason===school?.data.basisFactId);
+  ensure(school&&entry,'SCHOOL_MOVEMENT','Transfer academic records require the actual enrollment receipt');
+  numericSession=execute(world,command,{type:'academic',action:'recognize',personId:entry.personId,transferReceiptId:school.id},numericSession,receipt,false,false,true);
+ }
  return numericSession;
 }
 function execute(world,command,op,numericSession,receipt,selectedAdmission=false,storyInternal=false,npcInternal=false) {
@@ -348,6 +357,7 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
     syncNumeric(world,numericSession);const data=compileInstitution(world,op);history(world,command,'institution',null,null,[op.basisFactId],data);
   } else if(op.type==='academic'){
     ensure(command.actorId===world.identity.playerId,'ACTOR','Academic operations belong to the teacher');
+    if(Object.hasOwn(op,'transferReceiptId'))ensure(npcInternal&&op.action==='recognize','SCHOOL_MOVEMENT','Transfer recognition is internal to the legal enrollment');
     syncNumeric(world,numericSession);const data=compileAcademic(world,op);world.random.academics=data.randomAfter;history(world,command,'academic',null,null,op.basisFactId?[op.basisFactId]:[],data);
     if(op.action==='publish'){
       const make=kind=>createId(kind,[world.identity.attemptId,'academic-report',data.input.termId,op.personId]),eventId=make('event'),stageId=make('stage'),factId=make('fact'),claimId=make('claim'),accessId=createId('fact',[factId,'student-access']),teacher=world.identity.playerId;
@@ -649,7 +659,9 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
       history(world,command,'school',null,null,[pending.basisFactId],completed.data);numericSession=createSettlementSession(completed.snapshot);world.numeric=clone(completed.snapshot);
     }
     if(schoolEnabled(world)){const term=teachingTerm(world.position.date),saved=term?academicTermStatus(world,term.id):null;if(saved&&!saved.closed&&(isolatedHeadless.has(world)?numericSession.classroomStudentIds():numericSession.world().classroom.studentIds).some(id=>!saved.rows.some(row=>row.id===id)))numericSession=execute(world,command,{type:'academic',action:'sync',termId:term.id},numericSession,receipt,false,false,true);}
-    history(world,command,'time',null,null,[],{planId:r.plan.id,steps:op.steps});
+    const transferAcademicPolicy=world.position.date!==previousDate&&isIntegratedDirectCareer(world)&&
+      world.extensions[COMPLETE_RECORDS_KEY]===COMPLETE_RECORDS&&transferPolicyBoundary(world.position.date)?TRANSFER_ACADEMIC_POLICY:undefined;
+    history(world,command,'time',null,null,[],{planId:r.plan.id,steps:op.steps,...(transferAcademicPolicy?{transferAcademicPolicy}:{})});
     const annualAward=world.position.date!==previousDate&&annualRescueDay(world);
     if(annualAward){
       const inventory=rescueCardInventory(world),beforeCount=inventory.count;

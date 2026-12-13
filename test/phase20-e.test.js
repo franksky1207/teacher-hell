@@ -41,7 +41,11 @@ test('The fixed transfer dates and FIFO pairing are independent of the 10% gate'
  assert.equal(movementAt('2026-07-20','enter'),null);
  assert.equal(movementAt('2029-06-29','review'),null);
  for(const date of ['2027-01-22','2027-06-25','2028-01-21','2028-06-30','2029-01-19'])assert.equal(movementAt(date,'review'),'out');
- for(const date of ['2027-01-25','2027-07-19','2028-02-07','2028-07-24','2029-01-22'])assert.equal(movementAt(date,'enter'),'in');
+ for(const date of ['2027-01-25','2027-07-19','2028-02-07','2028-07-24','2029-02-19'])assert.equal(movementAt(date,'enter'),'in');
+ assert.equal(movementAt('2029-01-22','enter'),null);
+ assert.equal(movementAt('2029-01-22','enter',{historical:true}),'in');
+ assert.equal(movementAt('2029-02-19','enter',{historical:true}),null);
+ assert.equal(movementAt('2029-02-19','enter',{seniorWinterAlreadyChecked:true}),null);
  const row=(direction,gender)=>({direction,gender});
  assert.deepEqual(pendingMovementGenders([row('out','male'),row('out','female'),row('in','male')]),[row('out','female')]);
  assert.throws(()=>pendingMovementGenders([row('in','male'),row('out','female')]),/FIFO/);

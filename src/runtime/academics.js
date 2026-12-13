@@ -1,3 +1,4 @@
+import {applyTransferRecognition,transferRecognitionInput} from './transfer-academics.js';
 export {EIGHT_CAMPUS_POLICY,competitionLabel} from '../academics/campus-competition.js';
 import {COMPLETE_RECORDS,COMPLETE_RECORDS_KEY} from '../academics/complete-records.js';
 import {programmeById} from '../academics/campus-admissions.js';
@@ -5,7 +6,7 @@ export {fictionalProgrammeLabel} from '../academics/fictional-programmes.js';
 import {isIntegratedDirectCareer} from './phase20-rules.js';
 import {academicRecordEligible} from './record-qualifications.js';
 import { aftercareOwnsSlot } from './aftercare-calendar.js';
-import { applyEntrance,publicEntrance } from '../academics/admissions.js';
+import { applyEntrance,publicEntrance,registerOriginalSchoolEntrant } from '../academics/admissions.js';
 import { entranceInput } from './entrance.js';
 import { seniorRosterAt } from './academic-roster.js';
 import { SENIOR_ASSESSMENT_POLICY,isSeniorTerm,assessmentPolicy } from '../academics/policy.js';
@@ -69,6 +70,10 @@ function checkAssessmentRoster(w,term,ids){
 export function academicInput(w,op){
  const r=runtime(w),registry=w.numeric.evolution.world.registry;need(registry,'formal school identities required');
  if(op.action==='entrance')return entranceInput(w,op,academicState(w));
+ if(op.action==='recognize'&&Object.hasOwn(op,'transferReceiptId')){
+  assertShape(op,['type','action','personId','transferReceiptId']);
+  return transferRecognitionInput(w,op);
+ }
  assertShape(op,['type','action',...['termId','round','personId','subject','basisFactId','delta','status','node','track','aspiration','offered','classSizes','attendance','records','course','netMajorDemerits'].filter(k=>Object.hasOwn(op,k))]);
  const action=op.action;need(['adopt-senior-policy','release','complete-study','review','support','supplement-plan','supplement','conduct','recognize','attendance','retake-plan','publish','sync','open','assess','close','influence','makeup','retake','annual-credit','direction','admission','standard','participation','size'].includes(action),'unknown academic operation');
  const state=academicState(w),termId=op.termId??termAt(w).id,t=termForInput(state,{...op,termId}),meta=semester(termId,r.plan.calendarVersion);
@@ -138,6 +143,12 @@ export function academicInput(w,op){
 export function applyAcademic(s,input,rng,version=versionOf(s)){
  need(version===versionOf(s),'academic policy cannot change during replay');
  if(input.action==='entrance')return applyEntrance(s,input);
+ if(input.action==='recognize'&&Object.hasOwn(input,'transferReceiptId')){
+  need(!Object.values(s.terms).some(t=>t.review?.outcomes.some(o=>o.personId===input.personId)),'reviewed academic record is frozen');
+  const learner=s.students[input.personId]??=createLearner(rng,version,s.paths,s.initialLevel??null);
+  const records=applyTransferRecognition(s,input,learner);
+  return {records,...(input.originalSchool?{entrance:registerOriginalSchoolEntrant(s,input)}:{})};
+ }
  const {action,termId,personId,subject}=input,t=termForInput(s,input),learner=s.students[personId];
  const frozen=new Set(Object.values(s.terms).flatMap(t=>t.review?.outcomes.map(o=>o.personId)??[]));if(personId&&!['admission','direction','influence','participation'].includes(action))need(!frozen.has(personId),'reviewed student academic record is frozen');if(action==='support')need(!input.activeIds?.some(id=>frozen.has(id)),'reviewed students cannot receive academic support');
  if(action==='open')return openTerm(s,input,rng);
@@ -243,6 +254,11 @@ export function validateAcademicHistory(w){
  for(const h of r.history)if(h.type==='academic'){
   const d=h.data;assertShape(d,['version','operation','input','result','randomBefore','randomAfter']);need(Object.entries(d.operation).filter(([k])=>k!=='type').every(([k,v])=>equal(d.input[k],v)),'academic operation/input differs');need([1,2].includes(d.version)&&d.version===academicVersion(w)&&d.input.action===d.operation.action&&d.input.date===h.at.date,'academic version/action/date');
   if(d.input.action==='entrance'){const past={...w,position:{...w.position,...h.at},extensions:{...w.extensions,'teacher-hell/world':{...r,history:r.history.slice(0,h.order-1)}}};need(equal(entranceInput(past,d.operation,s,{historicalInit:d.input.node==='init'&&!Object.hasOwn(d.input,'studentFlowPolicy'),useFictionalCatalogue:Object.hasOwn(d.input,'fictionalProgrammePolicy'),useNamedCampus:Object.hasOwn(d.input,'campusAdmissionPolicy'),useIndividualCampusPreferences:Object.hasOwn(d.input,'campusPreferencePolicy'),useOrdinaryFinal:Object.hasOwn(d.input,'ordinaryFinalPolicy'),useCampusTierFit:Object.hasOwn(d.input,'campusTierFitPolicy'),useEightCampus:Object.hasOwn(d.input,'campusCompetitionPolicy'),useFormalGsatRoster:Object.hasOwn(d.input,'gsatRosterPolicy')}),d.input),'entrance source/calendar changed');}
+  if(d.input.action==='recognize'&&Object.hasOwn(d.input,'transferReceiptId')){
+   const prior={...w,position:{...w.position,...h.at},extensions:{...w.extensions,'teacher-hell/world':{...r,history:r.history.slice(0,h.order-1)}}};
+   need(completeRecords===COMPLETE_RECORDS&&equal(transferRecognitionInput(prior,d.operation),d.input)&&
+    r.history.find(x=>x.id===d.input.transferReceiptId)?.operationId===h.operationId,'transfer recognition changed its authoritative evidence');
+  }
   need(d.input.completeRecords===(d.input.action==='open'?completeRecords:undefined)||d.input.action==='entrance','academic completeness differs from career policy');
   need(d.input.initialLevel===(d.input.action==='open'?initialLevel:undefined),'academic initial level differs from career policy');
   if(Object.hasOwn(d.input,'paths'))need(d.input.action==='open'&&d.input.paths===GENERAL_HIGH_SCHOOL_PATHS&&d.version===2&&isIntegratedDirectCareer(w),'invalid formal upper-secondary paths marker');

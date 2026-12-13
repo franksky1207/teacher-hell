@@ -4,11 +4,21 @@ import {addDays} from '../calendar/civil.js';
 import {admissionCalendar} from '../calendar/admissions.js';
 import {POST_GRADUATION_MILESTONES} from '../calendar/post-graduation.js';
 import {GSAT_SUBJECTS} from '../academics/gsat-score.js';
+import {completeGsatResults,ORIGINAL_SCHOOL_GSAT_POLICY} from '../academics/gsat-journal.js';
 import {AST_SUBJECTS} from '../academics/ast-score.js';
 import {ranking} from '../academics/learning.js';
 import {FICTIONAL_UNIVERSITIES} from '../academics/fictional-programmes.js';
 import {EIGHT_CAMPUS_POLICY,competitionForBinding} from '../academics/campus-competition.js';
 import {seatNumbers} from './seats.js';
+
+// The national result may include a spring transfer's verified original-school
+// record. Listing it here does not add that student to our January sitting.
+function belongsToPublishedGsat(e,p){
+ if(!e.gsatSittingIds||e.gsatSittingIds.includes(p.personId))return true;
+ const record=p.gsat, external=record.originalSchool;
+ return external?.policy===ORIGINAL_SCHOOL_GSAT_POLICY&&
+  typeof external.resultReceiptId==='string'&&external.resultReceiptId.length>0&&completeGsatResults(record.results);
+}
 
 const marks=row=>row.marks??Object.fromEntries(row.courses.map(c=>[c.subject,c.mark]));
 export function projectClassSummary({world,academic,students,summer}){
@@ -44,7 +54,7 @@ export function projectClassSummary({world,academic,students,summer}){
  const gsatDay=admissionCalendar(registry.cohortStart,calendarVersion).find(n=>n.kind==='gsat-release');
  if(gsatDay){
   const released=now>=gsatDay.date&&entrance?.completed?.some(n=>n.kind==='gsat-release'&&n.date<=now);
-  const records=released?Object.values(entrance.students).filter(p=>p.gsat?.published&&p.gsat.publishedAt<=now&&(!entrance.gsatSittingIds||entrance.gsatSittingIds.includes(p.personId))).map(p=>({id:p.personId,marks:p.gsat.results??p.gsat.subjects??{}})):[];
+  const records=released?Object.values(entrance.students).filter(p=>p.gsat?.published&&p.gsat.publishedAt<=now&&belongsToPublishedGsat(entrance,p)).map(p=>({id:p.personId,marks:p.gsat.results??p.gsat.subjects??{}})):[];
   exams.push({key:'gsat',label:'學測',date:gsatDay.date,published:!!released,subjects:[...GSAT_SUBJECTS],rows:rows(records)});
  }
  if(summer||gsatDay){

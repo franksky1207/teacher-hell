@@ -115,7 +115,8 @@ export function renderNotebookAcademics(data){
   const entranceStatus={registered:'已報名',screened:'通過一階',reviewed:'二階已完成',regular:'正取',waitlist:'備取',rejected:'未錄取',allocated:'分發待確認',confirmed:'已確認',declined:'放棄或不列入志願',withdrawn:'已依法放棄'};
   const exam=p?.gsat;
   const recorded=exam?.registration;
-  const examSummary=recorded?'<p>學測：六科已報名。'+(exam.published?'成績已公布。':exam.examEvidenceIncomplete?'舊制考試紀錄未完整，未公布成績。':'尚未公布。')+'</p>'+
+  const registrationLabel=exam?.originalSchool?.resultReceiptId?'原校六科報名及應試已核驗。':'六科已報名。';
+  const examSummary=recorded?'<p>學測：'+registrationLabel+(exam.published?'成績已公布。':exam.examEvidenceIncomplete?'舊制考試紀錄未完整，未公布成績。':'尚未公布。')+'</p>'+
    (exam.published&&exam.results?'<div class="notebook-academic-table-wrap"><table class="notebook-academic-table"><caption>正式學測成績</caption><thead><tr><th scope="col">考科</th><th scope="col">原始分數</th><th scope="col">級分</th></tr></thead><tbody>'+
     Object.entries(exam.results).map(([name,mark])=>'<tr><th scope="row">'+esc(name)+'</th><td>'+finite(mark.raw)+'／'+finite(mark.rawMax)+(mark.status==='absent'?'（缺考）':'')+'</td><td>'+finite(mark.grade15)+'</td></tr>').join('')+'</tbody></table></div>':''):
    '<p>學測表現指標（0–100）：'+(exam?.published?finite(exam.score):'尚無已公布成績')+'</p>';

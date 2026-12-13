@@ -5,6 +5,8 @@ import {EIGHT_CAMPUS_POLICY,campusCompetition,eightTarget,eightFitDistance} from
 import {campusProgrammes,namedCampusProgramme} from './campus-admissions.js';
 import {campusPreferenceKey,CAMPUS_TIER_FIT_POLICY,academicTargetTier} from './campus-preferences.js';
 import {subjectAdmissionGrades,subjectAdmissionRules} from './subject-admission-rules.js';
+import {originalSchoolGsatEvidence,ORIGINAL_SCHOOL_GSAT_POLICY} from './gsat-journal.js';
+import {GSAT_SUBJECTS} from './gsat-score.js';
 export const ORDINARY_FINAL_POLICY='named-campus-ordinary-stage-v1';
 const credentials=new Set(['high-school-diploma','equivalent-full-study-transcript']);
 const fields={
@@ -17,12 +19,35 @@ const fields={
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
 const receiptOrder=n=>Number.isSafeInteger(n)&&n>0;
 const catalogue=campusProgrammes().filter(p=>p.capacityByRoute.final>0);
+function authenticGsatEvidence(p){
+ const proof=p.gsatEvidence;
+ if(p.gsat?.published!==true||!receiptOrder(proof?.publicationOrder)||
+  !(proof.registeredOn<proof.examOn&&proof.examOn<proof.publishedOn))return false;
+ if(!Object.hasOwn(proof,'originalSchool'))return receiptOrder(proof.registrationOrder)&&proof.registrationOrder<proof.publicationOrder;
+ const source=proof.originalSchool,transfer=source?.transfer,reg=source?.registration,sittings=source?.sittings;
+ // Source receipt and official dates are already validated at the school
+ // transaction. Recheck the frozen input here; an external score alone or
+ // a late home registration cannot establish ordinary-admission eligibility.
+ const hasId=value=>typeof value==='string'&&value.trim().length>0;
+ const sameSubjects=(given,expected)=>Array.isArray(given)&&given.length===expected.length&&expected.every(s=>given.includes(s));
+ if(source?.policy!==ORIGINAL_SCHOOL_GSAT_POLICY||source.personId!==p.personId||source.publicationDate!==proof.publishedOn||
+  Object.hasOwn(proof,'registrationOrder')||!hasId(source.schoolId)||!hasId(transfer?.enrollmentId)||
+  !hasId(transfer.schoolReceiptId)||!hasId(transfer.movementReceiptId)||
+  !receiptOrder(transfer.sourceOrder)||transfer.sourceOrder>=proof.publicationOrder||
+  !(proof.examOn<transfer.acceptedAt&&transfer.acceptedAt<proof.publishedOn)||transfer.acceptedAt!==proof.transferredOn||
+  proof.registeredOn!==reg?.date||!sameSubjects(reg.subjects,GSAT_SUBJECTS)||
+  !Array.isArray(sittings)||sittings.length!==3)return false;
+ const ids=[reg.id,source.resultReceiptId,...sittings.map(s=>s?.id),transfer.schoolReceiptId,transfer.movementReceiptId];
+ if(!ids.every(hasId)||new Set(ids).size!==ids.length||
+  sittings.some((s,i)=>!Array.isArray(s.subjects)||s.subjects.length!==2||!(s.date>(sittings[i-1]?.date??reg.date)))||
+  !sameSubjects(sittings.flatMap(s=>s.subjects),GSAT_SUBJECTS)||sittings.at(-1).date!==proof.examOn)return false;
+ const reference=originalSchoolGsatEvidence({personId:p.personId,transfer,registrationDate:reg.date,days:sittings,publicationDate:source.publicationDate});
+ return source.schoolId===reference.schoolId&&reg.id===reference.registration.id&&source.resultReceiptId===reference.resultReceiptId&&
+  sittings.every((s,i)=>s.id===reference.sittings[i].id)&&
+  GSAT_SUBJECTS.every(subject=>Number.isInteger(p.gsat.subjects?.[subject])&&p.gsat.subjects[subject]>=0&&p.gsat.subjects[subject]<=15);
+}
 const profileEligible=p=>p&&['university','technical'].includes(p.intent)&&credentials.has(p.credential)&&
- typeof p.credentialReceiptId==='string'&&p.credentialReceiptId&&
- receiptOrder(p.gsatEvidence?.registrationOrder)&&receiptOrder(p.gsatEvidence?.publicationOrder)&&
- p.gsatEvidence.registrationOrder<p.gsatEvidence.publicationOrder&&
- p.gsatEvidence.registeredOn<p.gsatEvidence.examOn&&p.gsatEvidence.examOn<p.gsatEvidence.publishedOn&&
- p.gsat?.published===true;
+ typeof p.credentialReceiptId==='string'&&p.credentialReceiptId&&authenticGsatEvidence(p);
 
 function direction(p,c){
  const existing=p.preferences.indexOf(c.id);

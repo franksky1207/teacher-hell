@@ -11,7 +11,7 @@ import {AST_SUBJECTS} from './ast-score.js';
 import {subjectAdmissionGrades,firstStageSubjectOrder,secondStageSubjectMerit,subjectAdmissionRules,selectSubjectApplicationAllocations} from './subject-admission-rules.js';
 /** Admissions is a projection inside the academic journal. No marks/credits mutation.
  * Abstract programmes and thresholds are game policy, not real university cutoffs. */
-import {GSAT_JOURNAL_POLICY,gsatRegistration,compileGsatRecord,publishGsatRecord,completeGsatResults,GSAT_ROSTER_POLICY,formalGsatRegistrationIds} from './gsat-journal.js';
+import {ORIGINAL_SCHOOL_GSAT_POLICY,acceptOriginalSchoolGsat,GSAT_JOURNAL_POLICY,gsatRegistration,compileGsatRecord,publishGsatRecord,completeGsatResults,GSAT_ROSTER_POLICY,formalGsatRegistrationIds} from './gsat-journal.js';
 import { createRandom,restoreRandom } from '../numeric/random.js';
 import { assertShape } from '../player/panel.js';
 import {GENERAL_HIGH_SCHOOL_PATHS} from './learning.js';
@@ -132,6 +132,17 @@ function scoredAllocation(students,date,e){
  }
 }
 const proof=(e,ids)=>({results:ids.map(id=>structuredClone(e.students[id])),entranceRandomAfter:structuredClone(e.random)});
+export function registerOriginalSchoolEntrant(s,input){
+ const e=s.entrance,id=input.personId;
+ need(e?.gsatPolicy===GSAT_JOURNAL_POLICY&&e.completeRecords===COMPLETE_RECORDS&&
+  e.completed.some(n=>n.kind==='gsat-exam')&&!e.completed.some(n=>n.kind==='gsat-release')&&
+  !e.students[id]&&input.originalSchool?.personId===id&&input.originalSchoolPolicy===ORIGINAL_SCHOOL_GSAT_POLICY,
+ 'original-school GSAT must enter once as a distinct student before publication');
+ const p=profile(s,id,false,input.date,e.policy,e.flowSeed,e.studentFlowPolicy);
+ p.gsat=acceptOriginalSchoolGsat(s.students[id],p.preparation,e.flowSeed,input.originalSchool);
+ e.students[id]=p;
+ return {personId:id,originalSchool:structuredClone(p.gsat.originalSchool)};
+}
 export function applyEntrance(s,i){
  const {node,date}=i;
  if(node==='init'){
@@ -200,11 +211,13 @@ export function applyEntrance(s,i){
  const complete=e.completeRecords===COMPLETE_RECORDS;
  // Publish the full sitting roster, even if an original examinee has since left.
  const sitting=complete&&node==='gsat-release'?new Set(e.gsatSittingIds):null;
+ if(sitting)for(const p of Object.values(e.students))if(p.gsat?.originalSchool?.policy===ORIGINAL_SCHOOL_GSAT_POLICY)
+  sitting.add(p.personId);
  const rng=restoreRandom(e.random),students=Object.values(e.students).filter(p=>!i.people||i.people.includes(p.personId)||sitting?.has(p.personId)),changes=[];
  if(complete&&['gsat-register','gsat-exam','gsat-release'].includes(node)){
   need(students.every(p=>s.students[p.personId]),'official GSAT roster lacks academic records');
   if(node==='gsat-exam')need(students.every(p=>p.gsat?.registered),'all scheduled GSAT students must be registered');
-  if(node==='gsat-release')need(Array.isArray(e.gsatSittingIds)&&e.gsatSittingIds.every(id=>completeGsatResults(e.students[id]?.gsat?.sealedResults)),
+  if(node==='gsat-release')need(Array.isArray(e.gsatSittingIds)&&[...sitting].every(id=>completeGsatResults(e.students[id]?.gsat?.sealedResults)),
    'cannot publish a partial class GSAT result');
  }
  if(node==='stars-nominate'){

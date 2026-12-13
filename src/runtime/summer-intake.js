@@ -9,10 +9,35 @@ import {careerResult} from './career.js';
 import {academicState} from './academics.js';
 import {runtimeOf} from './model.js';
 import {fictionalProgrammeBindings} from '../academics/fictional-programmes.js';
-import {GSAT_JOURNAL_POLICY} from '../academics/gsat-journal.js';
+import {completeGsatResults,GSAT_JOURNAL_POLICY,originalSchoolGsatEvidence} from '../academics/gsat-journal.js';
+import {admissionCalendar} from '../calendar/admissions.js';
+import {semester,SENIOR_CALENDAR_VERSION} from '../calendar/calendar.js';
+import {gsatExamDays} from '../calendar/gsat.js';
+import {canonicalData} from '../changes/settlement.js';
 
 const need=(ok,msg)=>{if(!ok)throw new RangeError('SUMMER_INTAKE: '+msg);};
 const copy=structuredClone;
+function ordinaryGsatEvidence(p,entrance){
+ const {gsat}=p;
+ const common={publicationOrder:gsat.publicationOrder??null,registeredOn:gsat.registration?.date??null,
+  examOn:gsat.examDate??null,publishedOn:gsat.publishedAt??null};
+ if(!Object.hasOwn(gsat,'originalSchool'))return {registrationOrder:gsat.registration?.sourceOrder??null,...common};
+ // This source is the validated world journal's detached projection. Audit its
+ // canonical dates and receipt binding before offering evidence to the pure
+ // admissions allocator, which never reads the calendar or the world journal.
+ const source=gsat.originalSchool,transfer=source?.transfer;
+ const schedule=admissionCalendar(entrance.cohort,SENIOR_CALENDAR_VERSION);
+ const node=kind=>schedule.find(n=>n.kind===kind);
+ const register=node('gsat-register'),exam=node('gsat-exam'),release=node('gsat-release');
+ const published=entrance.completed.find(n=>n.kind==='gsat-release');
+ if(!transfer||!register||!exam||!release||!completeGsatResults(gsat.results)||
+  transfer.acceptedAt!==p.joinedAt||transfer.acceptedAt!==semester(release.date.slice(0,4)+':spring',SENIOR_CALENDAR_VERSION).start||
+  common.registeredOn!==register.date||common.examOn!==exam.date||common.publishedOn!==release.date||
+  published?.id!==release.id||published.date!==release.date||published.sourceOrder!==common.publicationOrder)return null;
+ const expected=originalSchoolGsatEvidence({personId:p.personId,transfer,registrationDate:register.date,days:gsatExamDays(exam),publicationDate:release.date});
+ if(canonicalData(source)!==canonicalData(expected))return null;
+ return {...common,transferredOn:p.joinedAt,originalSchool:source};
+}
 export function projectSummerIntake({anchor,completion,academic,eligibilityReceiptId}){
  const e=academic.entrance;
  need(e?.gsatPolicy===GSAT_JOURNAL_POLICY&&e.completed.some(n=>n.kind==='subject-register'&&n.date==='2029-06-19'),'a completed formal June registration window is required');
@@ -42,10 +67,7 @@ export function projectSummerIntake({anchor,completion,academic,eligibilityRecei
    finalApplicants.push({personId:id,credential,credentialReceiptId:eligibilityReceiptId,intent:p.intent,
     technicalBackup:p.technicalBackup===true,group:p.group??null,secondaryGroup:p.secondaryGroup??null,
     gsat:{published:true,subjects:Object.fromEntries(Object.entries(p.gsat.results).map(([name,mark])=>[name,mark.grade15]))},
-    ...(e.ordinaryFinalPolicy===ORDINARY_FINAL_POLICY?{gsatEvidence:{
-     registrationOrder:p.gsat.registration?.sourceOrder??null,publicationOrder:p.gsat.publicationOrder??null,
-     registeredOn:p.gsat.registration?.date??null,examOn:p.gsat.examDate??null,publishedOn:p.gsat.publishedAt??null,
-    }}:{}),preferences,offers:p.offers.filter(o=>['application','technical'].includes(o.route)&&['regular','waitlist'].includes(o.status)&&o.publishedAt),
+    ...(e.ordinaryFinalPolicy===ORDINARY_FINAL_POLICY?{gsatEvidence:ordinaryGsatEvidence(p,e)}:{}),preferences,offers:p.offers.filter(o=>['application','technical'].includes(o.route)&&['regular','waitlist'].includes(o.status)&&o.publishedAt),
     applications:p.applications.filter(a=>preferences.includes(a.programmeId)&&a.review!==undefined),
     confirmed:false});
   }

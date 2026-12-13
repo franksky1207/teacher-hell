@@ -50,6 +50,43 @@ export function compileGsatRecord(gsat,learner,preparation,{days,attendance,pers
 }
 export function publishGsatRecord(gsat,date,sourceOrder){
  need(order(sourceOrder)&&gsat?.examDate<date&&gsat.sealedResults&&!gsat.published,'GSAT publication requires a preceding sealed exam');
+ if(gsat.originalSchool)need(gsat.originalSchool.policy===ORIGINAL_SCHOOL_GSAT_POLICY&&gsat.originalSchool.publicationDate===date,
+  'original-school GSAT may only be released on the regular publication day');
  const {sealedResults,...saved}=gsat;
  return {...saved,results:sealedResults,published:true,publishedAt:date,publicationOrder:sourceOrder};
+}
+
+// The game models the original school as its own institution, not as another
+// official sitting at the home school. The transfer is the source event for
+// accepting custody; the three dated external sitting receipts belong to it.
+export const ORIGINAL_SCHOOL_GSAT_POLICY='gsat-original-school-transfer-v1';
+export function originalSchoolGsatEvidence({personId,transfer,registrationDate,days,publicationDate}){
+ const schoolId='origin-school:'+JSON.stringify([ORIGINAL_SCHOOL_GSAT_POLICY,personId,transfer.enrollmentId]);
+ const id=(kind,date)=>'gsat-source:'+JSON.stringify([schoolId,kind,date]);
+ return {policy:ORIGINAL_SCHOOL_GSAT_POLICY,schoolId,personId,transfer:structuredClone(transfer),
+  registration:{id:id('registration',registrationDate),date:registrationDate,subjects:[...GSAT_SUBJECTS]},
+  sittings:days.map(({date,subjects})=>({id:id('sitting',date),date,subjects:[...subjects]})),
+  resultReceiptId:id('sealed-result',days.at(-1).date),publicationDate};
+}
+
+const canonicalProof=value=>JSON.stringify(value,(_key,node)=>node&&typeof node==='object'&&!Array.isArray(node)?
+ Object.fromEntries(Object.keys(node).sort().map(key=>[key,node[key]])):node);
+export function acceptOriginalSchoolGsat(learner,preparation,seed,evidence){
+ const {personId,transfer,registration,sittings,publicationDate}=evidence;
+ need(evidence.policy===ORIGINAL_SCHOOL_GSAT_POLICY&&sittings.length===3&&
+  registration.date<sittings[0].date&&sittings.every((d,i)=>!i||d.date>sittings[i-1].date)&&
+  sittings.at(-1).date<transfer.acceptedAt&&transfer.acceptedAt<publicationDate,
+ 'invalid original-school GSAT custody dates');
+ const rebuilt=originalSchoolGsatEvidence({personId,transfer,registrationDate:registration.date,days:sittings,publicationDate});
+ need(canonicalProof(rebuilt)===canonicalProof(evidence),'invalid original-school GSAT receipt linkage');
+ const subjects=sittings.flatMap(day=>day.subjects);
+ need(subjects.length===GSAT_SUBJECTS.length&&GSAT_SUBJECTS.every(subject=>subjects.includes(subject)),
+ 'original-school GSAT must evidence all six sittings');
+ const attendance=Object.fromEntries(subjects.map(subject=>[subject,'present']));
+ const sealedResults=scoreGsatSitting(learner,preparation,attendance,keyed(JSON.stringify([ORIGINAL_SCHOOL_GSAT_POLICY,seed]),personId));
+ need(completeGsatResults(sealedResults),'original-school GSAT requires complete scores');
+ return {registered:true,published:false,registration:structuredClone(registration),
+  examDate:sittings.at(-1).date,examDates:sittings.map(day=>day.date),
+  sittings:sittings.flatMap(day=>day.subjects.map(subject=>({subject,date:day.date,receiptId:day.id,status:'present'}))),
+  scale:GSAT_CALIBRATED_V1,sealedResults,originalSchool:structuredClone(evidence)};
 }

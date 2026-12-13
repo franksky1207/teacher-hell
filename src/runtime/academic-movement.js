@@ -1,15 +1,28 @@
 /** Boundary-only transfer policy. The canonical enrollment and school history
  * own the identities and FIFO pairing; a dated decision only fences replays. */
-import {yearData} from '../calendar/calendar.js';
+import {yearData,SENIOR_CALENDAR_VERSION} from '../calendar/calendar.js';
 import {createRandom} from '../numeric/random.js';
 import {homeroomMovementBudget} from '../world/registry.js';
+import {COMPLETE_RECORDS,COMPLETE_RECORDS_KEY} from '../academics/complete-records.js';
 import {createId} from '../contracts/foundation.js';
 
 const dates=(from,to)=>Array.from({length:to-from+1},(_,i)=>yearData(from+i));
 const winters=dates(2027,2029);
 const outDates=new Set([...winters.map(y=>y.winterFinal),...dates(2027,2028).map(y=>y.springFinal)]);
+export const TRANSFER_ACADEMIC_POLICY='phase25-transfer-academics-v1';
+const seniorWinter=yearData(2029,SENIOR_CALENDAR_VERSION);
 const inDates=new Set([...winters.map(y=>y.winterCamp),...dates(2027,2028).map(y=>y.summerCamp)]);
-export const movementAt=(date,boundary)=>boundary==='review'&&outDates.has(date)?'out':boundary==='enter'&&inDates.has(date)?'in':null;
+export const isSeniorTransferStart=date=>date===seniorWinter.springStart;
+export const transferPolicyBoundary=date=>inDates.has(date)||isSeniorTransferStart(date);
+export function movementAt(date,boundary,{historical=false,seniorWinterAlreadyChecked=false}={}){
+ if(boundary==='review')return outDates.has(date)?'out':null;
+ if(boundary!=='enter')return null;
+ if(!historical&&date===seniorWinter.winterCamp)return null;
+ if(!historical&&date===seniorWinter.springStart)return seniorWinterAlreadyChecked?null:'in';
+ return inDates.has(date)?'in':null;
+}
+export const legacySeniorTransferChecked=history=>history.some(h=>h.type==='school-movement-check'&&
+ h.at.date===seniorWinter.winterCamp&&h.data.direction==='in');
 export function pendingMovementGenders(rows){
  let queue=[];
  for(const row of rows){
@@ -30,7 +43,7 @@ export function planAcademicMovement(w,n,direction){
  const budget=homeroomMovementBudget(n);
  const pair=pendingMovementGenders(r.history.filter(h=>h.type==='school-movement-check'&&h.data.gender!==null)
   .map(h=>({direction:h.data.direction,gender:h.data.gender})))[0];
- const rng=createRandom(movementSeed(w.identity.attemptId,date,direction));
+ const rng=createRandom(movementSeed(w.identity.attemptId,direction==='in'&&date===seniorWinter.springStart?seniorWinter.winterCamp:date,direction));
  const limited=(direction==='in'?budget.joined:budget.left)>=2,forced=direction==='in'&&!limited&&n.classroom.studentIds.length===38;
  const roll=limited||forced?null:rng.integer(0,9);
  let personId=null,gender=null;
@@ -51,7 +64,7 @@ export function academicMovementOperations(w,n,decision){
  return [
   {type:'open-event',event:{schemaVersion:1,id:eventId,stageId,definitionId:'procedure:school-affiliation',contentVersion:'phase20-v1',type:'direct',participantIds:participants,choice:null,facts:[],knowledge:[],results:[]}},
   {type:'fact',id:factId,eventId,stageId,subjectIds:participants,witnessIds:[teacher],
-   description:out?'期末已完成，本班有一位學生向大家道別，轉往其他學校。':'寒暑輔開始，老師向本班介紹從外校轉來的新同學。',
+   description:out?'期末已完成，本班有一位學生向大家道別，轉往其他學校。':w.position.date===seniorWinter.springStart?'高三下學期開學，老師向本班介紹從外校轉來的新同學。':'寒暑輔開始，老師向本班介紹從外校轉來的新同學。',
    data:{type:'phase20-movement',direction:decision.direction,otherSchool:'外校'},categoryCodes:[],causeIds:[]},
   {type:'school',basisFactId:factId,change:out?
    {type:'school-leave',personId:decision.personId,status:'transferred-out',reason:factId}:
@@ -77,12 +90,17 @@ export function validateAcademicMovements(w){
  const active=new Set(original),checked=[],adjusted=new Map();
  const roster=()=>registry.enrollments.filter(e=>original.has(e.personId)||adjusted.has(e.personId))
   .map(e=>original.has(e.personId)?{...e,until:adjusted.get(e.personId)??null}:e);
- const expect=[];
+ const expect=[],modern=new Set(),legacyJanuary=legacySeniorTransferChecked(history);
  let priorDate='2026-07-20';
  for(const h of r.history){
   const boundary=h.type==='semester-review-read'?'review':h.type==='time'&&priorDate!==h.at.date?'enter':null;
   if(h.type==='time')priorDate=h.at.date;
-  const direction=movementAt(h.at.date,boundary);
+  const policy=h.type==='time'?h.data.transferAcademicPolicy:undefined;
+  if(policy!==undefined&&(policy!==TRANSFER_ACADEMIC_POLICY||w.extensions[COMPLETE_RECORDS_KEY]!==COMPLETE_RECORDS||boundary!=='enter'||!transferPolicyBoundary(h.at.date)))
+   throw new RangeError('Invalid transfer academic policy boundary');
+  const direction=movementAt(h.at.date,boundary,{historical:policy===undefined,
+   seniorWinterAlreadyChecked:legacyJanuary});
+  if(policy&&direction==='in')modern.add(h.operationId);
   if(direction)expect.push([h.operationId,h.at.date,direction]);
  }
  if(JSON.stringify(expect)!==JSON.stringify(history.map(h=>[h.operationId,h.at.date,h.data.direction])))throw new RangeError('Missing or misplaced academic movement check');
@@ -108,6 +126,12 @@ export function validateAcademicMovements(w){
     const enrolled=registry.enrollments.find(e=>e.reason===fact.id&&e.from===h.at.date&&e.classId===registry.homeClassId&&!original.has(e.personId));
     if(op.type!=='school-enroll'||op.gender!==calculated.gender||!enrolled||registry.profiles[enrolled.personId]?.gender!==op.gender||
      ![41,42,43,44].includes(registry.profiles[enrolled.personId].appearance.portraitIndex))throw new RangeError('Arrival differs from registry');
+    if(modern.has(h.operationId)){
+     const reviews=r.history.filter(x=>x.operationId===h.operationId&&x.type==='academic'&&
+      x.data.input.action==='recognize'&&x.data.input.transferReceiptId===school.id);
+     if(reviews.length!==1||reviews[0].order<=school.order||reviews[0].data.input.personId!==enrolled.personId)
+      throw new RangeError('Transfer lacks its unique academic receipt');
+    }
     active.add(enrolled.personId);adjusted.set(enrolled.personId,h.at.date);
    }
   }

@@ -81,16 +81,18 @@ export function createIndexedDBStorage({factory,namespace,testId, faults={}}) {
   async function read(slot){
     const db=await open(slot);
     const record=await new Promise((resolve,reject)=>{
-      const tx=db.transaction(['state','pages'],'readonly'),head=tx.objectStore('state').get('save'),pages=tx.objectStore('pages').getAll();
-      tx.oncomplete=()=>resolve({head:head.result,pages:pages.result});tx.onabort=()=>reject(tx.error??new WorldError('ABORT','Read aborted'));tx.onerror=()=>{};
+      const tx=db.transaction(['state','pages'],'readonly'),state=tx.objectStore('state'),head=state.get('save'),counter=state.get('generation'),pages=tx.objectStore('pages').getAll();
+      tx.oncomplete=()=>resolve({head:head.result,counter:counter.result,pages:pages.result});tx.onabort=()=>reject(tx.error??new WorldError('ABORT','Read aborted'));tx.onerror=()=>{};
     });
+    ensure(record.counter===undefined||Number.isSafeInteger(record.counter)&&record.counter>=0,'CORRUPT','Unreadable slot generation');
     if(!record.head){ensure(record.pages.length===0,'CORRUPT','Orphan save pages');return {payload:null,token:null};}
+    ensure(record.counter===undefined||record.counter===record.head.token?.generation,'CORRUPT','Slot generation disagrees with save metadata');
     const text=await unpackStoredText(record.head,record.pages);
     const payload=restoreSave(text),token=saveToken({generation:record.head.token?.generation,payload});
     ensure(sameToken(token,record.head.token),'CORRUPT','Save metadata disagrees with world');
     const result={payload,token};
     const metadata=readLinkedSlotSummary(token,record.head.slotSummary),physical=physicalLink(record.head);
-    if(record.head.format===2&&(!metadata||await slotSummaryDigest(metadata,physical)!==record.head.slotSummary.digest))
+    if(record.counter===token.generation&&record.head.format===2&&(!metadata||await slotSummaryDigest(metadata,physical)!==record.head.slotSummary.digest))
       verifiedReads.set(result,{slot,token:structuredClone(token),summary:slotSummary(payload),physical});
     return result;
   }
@@ -105,14 +107,14 @@ export function createIndexedDBStorage({factory,namespace,testId, faults={}}) {
         const head=r.result;
         if(verifyPages&&head?.format===2&&readLinkedSlotSummary(head.token,head.slotSummary))pages=store.getAll();
       };
-      tx.oncomplete=()=>resolve({head:r.result,generation:generation.result??0,count:count.result,pages:pages?.result});tx.onabort=()=>reject(tx.error??new WorldError('ABORT','Inspection aborted'));tx.onerror=()=>{};
+      tx.oncomplete=()=>resolve({head:r.result,counter:generation.result,count:count.result,pages:pages?.result});tx.onabort=()=>reject(tx.error??new WorldError('ABORT','Inspection aborted'));tx.onerror=()=>{};
     });
-    const {head,count,generation,pages}=record;
+    const {head,count,counter,pages}=record,generation=counter===undefined?0:counter;
     ensure(Number.isSafeInteger(generation)&&generation>=0,'CORRUPT','Unreadable slot generation');
     if(!head){ensure(count===0,'CORRUPT','Orphan save pages');return {token:null,generation,summary:null};}
     const token=head.token;
     ensure(token&&Number.isSafeInteger(token.generation)&&token.generation>0&&Number.isSafeInteger(token.revision)&&token.revision>=0&&typeof token.careerId==='string'&&typeof token.attemptId==='string','CORRUPT','Unreadable slot metadata; refusing blind overwrite');
-    let summary=count>0&&count===head.chunkCount?readLinkedSlotSummary(token,head.slotSummary):undefined;
+    let summary=counter===token.generation&&count>0&&count===head.chunkCount?readLinkedSlotSummary(token,head.slotSummary):undefined;
     if(summary&&await slotSummaryDigest(summary,physicalLink(head))!==head.slotSummary.digest)summary=undefined;
     // Verify the compressed pages without inflating or validating the large world.
     // Plain legacy pages cannot be authenticated at this boundary; use the full read.
@@ -129,10 +131,10 @@ export function createIndexedDBStorage({factory,namespace,testId, faults={}}) {
     const digest=await slotSummaryDigest(verified.summary,verified.physical);if(!digest)return false;
     const db=await open(slot);
     return new Promise((resolve,reject)=>{
-      const tx=db.transaction('state','readwrite'),store=tx.objectStore('state'),r=store.get('save');let updated=false;
-      r.onsuccess=()=>{
+      const tx=db.transaction('state','readwrite'),store=tx.objectStore('state'),r=store.get('save'),counter=store.get('generation');let updated=false;
+      counter.onsuccess=()=>{
         const head=r.result;
-        if(head&&sameToken(head.token,verified.token)&&physicalLink(head).every((value,index)=>value===verified.physical[index])){
+        if(head&&counter.result===verified.token.generation&&sameToken(head.token,verified.token)&&physicalLink(head).every((value,index)=>value===verified.physical[index])){
           const existing=readLinkedSlotSummary(head.token,head.slotSummary);
           if(!existing||head.slotSummary.digest!==digest||JSON.stringify(existing)!==JSON.stringify(verified.summary)){
             store.put({...head,slotSummary:linkedSlotSummary(verified.token,verified.summary,digest)},'save');updated=true;
@@ -164,9 +166,10 @@ export function createIndexedDBStorage({factory,namespace,testId, faults={}}) {
           ensure(sameToken(r.result?.token??null,expectedToken),'STALE','Slot changed in another tab; reload before writing');
           const counter=store.get('generation');counter.onsuccess=()=>{
             try{
-              const previous=counter.result??0;
+              const previous=counter.result===undefined?0:counter.result,headGeneration=r.result?.token?.generation??0;
+              ensure(Number.isSafeInteger(previous)&&previous>=0&&Number.isSafeInteger(headGeneration)&&headGeneration>=0,'CORRUPT','Unreadable storage generation');
               ensure(expectedGeneration===undefined||previous===expectedGeneration,'STALE','Slot generation changed since review; review again');
-              const generation=previous+1;ensure(Number.isSafeInteger(generation)&&generation>0,'VERSION','Generation exhausted');
+              const generation=Math.max(previous,headGeneration)+1;ensure(Number.isSafeInteger(generation)&&generation>0,'VERSION','Generation exhausted');
               pages.clear();
               if(checked){const token=saveToken({generation,payload:checked});packed.pages.forEach((chunk,index)=>pages.put(chunk,index));store.put({token,...packed.metadata,...(digest?{slotSummary:linkedSlotSummary(token,summary,digest)}:{})},'save');result={payload:checked,token};}
               else {store.delete('save');result={payload:null,token:null};}

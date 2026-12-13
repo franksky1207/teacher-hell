@@ -35,8 +35,8 @@ async function withRead(storage,data){
  if(resident?.slot===slot){
   const owner=resident;
   // Capture the owner before yielding: its timer can expire during inspect.
-  const {token}=await storage.inspect(slot);
-  if(resident===owner&&sameToken(owner.record.token,token))return keepResident(slot,owner.record);
+  const {token,generation}=await storage.inspect(slot);
+  if(resident===owner&&token?.generation===generation&&sameToken(owner.record.token,token))return keepResident(slot,owner.record);
  }
  dropResident();
  const {payload,token}=await storage.read(slot);
@@ -77,13 +77,14 @@ self.onmessage=async({data})=>{
   if(Object.hasOwn(data,'reviewImport')){
    clearReview();dropResident();
    const {token,summary,generation}=await storage.inspect(data.slot,{verifyPages:true});
-   const previous=summary===undefined?await storage.read(data.slot):null;
-   if(previous&&!sameToken(previous.token,token))throw Object.assign(Error('存檔已更新，請重新檢查匯入目標'),{code:'STALE'});
+   // Drop the previous world's full fallback read before decoding the new file.
+   if(summary===undefined&&!sameToken((await storage.read(data.slot)).token,token))
+    throw Object.assign(Error('存檔已更新，請重新檢查匯入目標'),{code:'STALE'});
    const checked=await prepareVerifiedImport(data.reviewImport);
    const reviewId=crypto.randomUUID(),deadline=Date.now()+120_000;
    review={...checked,slot:data.slot,token,generation,reviewId,deadline};
    reviewTimer=setTimeout(clearReview,120_000);
-   self.postMessage({ok:true,review:{incoming:checked.incoming,replacing:previous?.payload?true:!!token,token,reviewId,sourceSha256:checked.sourceSha256}});return;
+   self.postMessage({ok:true,review:{incoming:checked.incoming,replacing:!!token,token,reviewId,sourceSha256:checked.sourceSha256}});return;
   }
   if(Object.hasOwn(data,'reviewedImport')){
    const accepted=review;clearReview();

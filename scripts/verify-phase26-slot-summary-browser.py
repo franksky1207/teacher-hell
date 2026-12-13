@@ -113,8 +113,30 @@ with sync_playwright() as playwright:
       await direct(2,(h,s)=>{h.format=9;s.put(h,'save');},true);
       eq((await a.inspect(2,{verifyPages:true})).summary,undefined,'unsupported physical version hides summary');
       await fails(()=>a.read(2),'VERSION','unsupported physical version refused');
-      await a.write(1,null,two.token);
-      eq(await a.inspect(1,{verifyPages:true}),{token:null,generation:two.token.generation+1,summary:null},'delete clears payload and summary');
+      // Existing generations are not interchangeable with the reviewed head's token.
+      await direct(1,(h,s)=>s.put(h.token.generation-1,'generation'),true);
+      const low=await a.inspect(1,{verifyPages:true});
+      eq(low.summary,undefined,'inconsistent lower generation hides linked summary');
+      eq(low.token,two.token,'counter corruption retains typed recovery identity');
+      await fails(()=>a.read(1),'CORRUPT','authoritative read rejects lower generation mismatch');
+      const recovered=await a.writeVerified(1,(await prepareVerifiedImport(encodeSave(q))).capsule,
+        low.token,{expectedGeneration:low.generation});
+      eq(recovered.token.generation,two.token.generation+1,'recovery above head generation, not merely the lower counter');
+      await direct(1,(h,s)=>{delete h.slotSummary;s.put(h,'save');},true);
+      const beforeCounterDamage=await a.read(1);
+      await direct(1,(h,s)=>s.put(h.token.generation+3,'generation'),true);
+      eq(await a.backfillSummary(1,beforeCounterDamage),false,'counter mismatch prevents summary backfill in its transaction');
+      const high=await b.inspect(1,{verifyPages:true});
+      await fails(()=>b.read(1),'CORRUPT','authoritative read rejects higher generation mismatch');
+      const repaired=await b.write(1,q,high.token);
+      eq(repaired.token.generation,high.generation+1,'recovery above the higher permanent counter');
+      await direct(1,(_h,s)=>s.delete('generation'),true);
+      eq((await a.inspect(1,{verifyPages:true})).summary,undefined,'legacy missing counter does not fast-display');
+      eq((await a.read(1)).token,repaired.token,'legacy missing counter full read remains compatible');
+      const written=await a.write(1,q,repaired.token);
+      eq(written.token.generation,repaired.token.generation+1,'legacy missing counter write continues existing head lineage');
+      await a.write(1,null,written.token);
+      eq(await a.inspect(1,{verifyPages:true}),{token:null,generation:written.token.generation+1,summary:null},'delete clears payload and summary');
       const three=await b.write(1,p,null);
       eq(three.token.generation>two.token.generation,true,'delete/recreate generation ABA fence');
       await fails(()=>a.write(1,p,two.token),'STALE','ABA old overwrite refused');

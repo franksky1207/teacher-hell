@@ -1,0 +1,631 @@
+{
+  "mode": "reopened",
+  "source": "61f6cda73df948e6b4e8c5c0d18a7abecb83ec40",
+  "sample": {
+    "sha256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41",
+    "bytes": 223196151
+  },
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "logicalCpuReported": 9,
+  "hostMemoryBytes": 10451398656,
+  "cases": [
+    {
+      "name": "cold-two-large-slots-menu",
+      "status": "ok",
+      "baselineBrowserFamilyRssBytes": 551165952,
+      "result": [
+        {
+          "kind": "summary",
+          "slot": 1,
+          "start": 1040.800000000745,
+          "workerStartupToSendMs": 0,
+          "ms": 71528.29999999888,
+          "ok": true,
+          "stages": [
+            {
+              "kind": "idb.open",
+              "ms": 21.100000001490116
+            },
+            {
+              "kind": "idb.request.get",
+              "ms": 0.5,
+              "store": "state"
+            },
+            {
+              "kind": "idb.request.getAll",
+              "ms": 60.80000000074506,
+              "store": "pages"
+            },
+            {
+              "kind": "idb.transaction.commit",
+              "ms": 61.29999999888241,
+              "stores": [
+                "state",
+                "pages"
+              ],
+              "mode": "readonly"
+            },
+            {
+              "kind": "SHA-256",
+              "ms": 23.899999998509884,
+              "bytes": 11257639
+            },
+            {
+              "kind": "JSON.parse",
+              "ms": 1396.4000000003725
+            },
+            {
+              "kind": "structuredClone:teacher-hell-save",
+              "ms": 0.30000000074505806
+            },
+            {
+              "kind": "structuredClone:teacher-hell-foundation",
+              "ms": 827.1999999992549
+            },
+            {
+              "kind": "structuredClone:teacher-hell-foundation",
+              "ms": 827.2000000011176
+            }
+          ],
+          "sizeBlob": null,
+          "fullWorld": false
+        },
+        {
+          "kind": "summary",
+          "slot": 2,
+          "start": 72570.30000000075,
+          "workerStartupToSendMs": 0.10000000149011612,
+          "ms": 68961.29999999888,
+          "ok": true,
+          "stages": [
+            {
+              "kind": "idb.open",
+              "ms": 1.599999999627471
+            },
+            {
+              "kind": "idb.request.get",
+              "ms": 1.900000000372529,
+              "store": "state"
+            },
+            {
+              "kind": "idb.request.getAll",
+              "ms": 41.90000000037253,
+              "store": "pages"
+            },
+            {
+              "kind": "idb.transaction.commit",
+              "ms": 42.30000000074506,
+              "stores": [
+                "state",
+                "pages"
+              ],
+              "mode": "readonly"
+            },
+            {
+              "kind": "SHA-256",
+              "ms": 15.599999999627471,
+              "bytes": 11257639
+            },
+            {
+              "kind": "JSON.parse",
+              "ms": 986.5999999996275
+            },
+            {
+              "kind": "structuredClone:teacher-hell-save",
+              "ms": 0.8000000007450581
+            },
+            {
+              "kind": "structuredClone:teacher-hell-foundation",
+              "ms": 1352.5999999996275
+            },
+            {
+              "kind": "structuredClone:teacher-hell-foundation",
+              "ms": 1135.800000000745
+            }
+          ],
+          "sizeBlob": null,
+          "fullWorld": false
+        },
+        {
+          "kind": "summary",
+          "slot": 3,
+          "start": 141532.30000000075,
+          "workerStartupToSendMs": 0,
+          "ms": 678.5,
+          "ok": true,
+          "stages": [
+            {
+              "kind": "idb.open",
+              "ms": 0.8000000007450581
+            },
+            {
+              "kind": "idb.request.get",
+              "ms": 0.2999999988824129,
+              "store": "state"
+            },
+            {
+              "kind": "idb.request.getAll",
+              "ms": 0.19999999925494194,
+              "store": "pages"
+            },
+            {
+              "kind": "idb.transaction.commit",
+              "ms": 0.7000000011175871,
+              "stores": [
+                "state",
+                "pages"
+              ],
+              "mode": "readonly"
+            }
+          ],
+          "sizeBlob": null,
+          "fullWorld": false
+        }
+      ],
+      "ms": 141460.6,
+      "peakBrowserFamilyRssBytes": 2220670976
+    },
+    {
+      "name": "cold-load-prior-cross-slot-2",
+      "status": "ok",
+      "baselineBrowserFamilyRssBytes": 1413578752,
+      "result": {
+        "worker": [
+          {
+            "kind": "load",
+            "slot": 2,
+            "start": 142463.30000000075,
+            "workerStartupToSendMs": 0.10000000149011612,
+            "ms": 75188.19999999925,
+            "ok": true,
+            "stages": [
+              {
+                "kind": "idb.open",
+                "ms": 0.900000000372529
+              },
+              {
+                "kind": "idb.request.get",
+                "ms": 0.40000000037252903,
+                "store": "state"
+              },
+              {
+                "kind": "idb.request.getAll",
+                "ms": 41.19999999925494,
+                "store": "pages"
+              },
+              {
+                "kind": "idb.transaction.commit",
+                "ms": 42,
+                "stores": [
+                  "state",
+                  "pages"
+                ],
+                "mode": "readonly"
+              },
+              {
+                "kind": "SHA-256",
+                "ms": 14.699999999254942,
+                "bytes": 11257639
+              },
+              {
+                "kind": "JSON.parse",
+                "ms": 735.8999999985099
+              },
+              {
+                "kind": "structuredClone:teacher-hell-save",
+                "ms": 1.199999999254942
+              },
+              {
+                "kind": "structuredClone:teacher-hell-foundation",
+                "ms": 1344.1000000014901
+              },
+              {
+                "kind": "structuredClone:teacher-hell-foundation",
+                "ms": 1216.8999999985099
+              }
+            ],
+            "sizeBlob": null,
+            "fullWorld": true
+          }
+        ],
+        "readonly": true,
+        "hasMutationButtons": false
+      },
+      "ms": 76336.9,
+      "peakBrowserFamilyRssBytes": 2576957440
+    },
+    {
+      "name": "player-first-notebook",
+      "status": "ok",
+      "baselineBrowserFamilyRssBytes": 2576957440,
+      "result": [
+        {
+          "kind": "teacher",
+          "slot": 2,
+          "start": 218961.90000000037,
+          "workerStartupToSendMs": 0.09999999962747097,
+          "ms": 68508.79999999888,
+          "ok": true,
+          "stages": [
+            {
+              "kind": "idb.open",
+              "ms": 0.900000000372529
+            },
+            {
+              "kind": "idb.request.get",
+              "ms": 0.30000000074505806,
+              "store": "state"
+            },
+            {
+              "kind": "idb.request.getAll",
+              "ms": 50.90000000037253,
+              "store": "pages"
+            },
+            {
+              "kind": "idb.transaction.commit",
+              "ms": 51.29999999888241,
+              "stores": [
+                "state",
+                "pages"
+              ],
+              "mode": "readonly"
+            },
+            {
+              "kind": "SHA-256",
+              "ms": 16.800000000745058,
+              "bytes": 11257639
+            },
+            {
+              "kind": "JSON.parse",
+              "ms": 758
+            },
+            {
+              "kind": "structuredClone:teacher-hell-save",
+              "ms": 0.8000000007450581
+            },
+            {
+              "kind": "structuredClone:teacher-hell-foundation",
+              "ms": 1355.7999999988824
+            },
+            {
+              "kind": "structuredClone:teacher-hell-foundation",
+              "ms": 1100
+            }
+          ],
+          "sizeBlob": null,
+          "fullWorld": false
+        }
+      ],
+      "ms": 68902.1,
+      "peakBrowserFamilyRssBytes": 2783043584
+    },
+    {
+      "name": "player-first-career",
+      "status": "failed-or-timeout",
+      "baselineBrowserFamilyRssBytes": 1659453440,
+      "errorType": "AssertionError",
+      "ms": 240036.8,
+      "peakBrowserFamilyRssBytes": 2571780096
+    }
+  ],
+  "workerResponses": [
+    {
+      "kind": "summary",
+      "slot": 1,
+      "start": 1040.800000000745,
+      "workerStartupToSendMs": 0,
+      "ms": 71528.29999999888,
+      "ok": true,
+      "stages": [
+        {
+          "kind": "idb.open",
+          "ms": 21.100000001490116
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.5,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.getAll",
+          "ms": 60.80000000074506,
+          "store": "pages"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 61.29999999888241,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        },
+        {
+          "kind": "SHA-256",
+          "ms": 23.899999998509884,
+          "bytes": 11257639
+        },
+        {
+          "kind": "JSON.parse",
+          "ms": 1396.4000000003725
+        },
+        {
+          "kind": "structuredClone:teacher-hell-save",
+          "ms": 0.30000000074505806
+        },
+        {
+          "kind": "structuredClone:teacher-hell-foundation",
+          "ms": 827.1999999992549
+        },
+        {
+          "kind": "structuredClone:teacher-hell-foundation",
+          "ms": 827.2000000011176
+        }
+      ],
+      "sizeBlob": null,
+      "fullWorld": false
+    },
+    {
+      "kind": "summary",
+      "slot": 2,
+      "start": 72570.30000000075,
+      "workerStartupToSendMs": 0.10000000149011612,
+      "ms": 68961.29999999888,
+      "ok": true,
+      "stages": [
+        {
+          "kind": "idb.open",
+          "ms": 1.599999999627471
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 1.900000000372529,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.getAll",
+          "ms": 41.90000000037253,
+          "store": "pages"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 42.30000000074506,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        },
+        {
+          "kind": "SHA-256",
+          "ms": 15.599999999627471,
+          "bytes": 11257639
+        },
+        {
+          "kind": "JSON.parse",
+          "ms": 986.5999999996275
+        },
+        {
+          "kind": "structuredClone:teacher-hell-save",
+          "ms": 0.8000000007450581
+        },
+        {
+          "kind": "structuredClone:teacher-hell-foundation",
+          "ms": 1352.5999999996275
+        },
+        {
+          "kind": "structuredClone:teacher-hell-foundation",
+          "ms": 1135.800000000745
+        }
+      ],
+      "sizeBlob": null,
+      "fullWorld": false
+    },
+    {
+      "kind": "summary",
+      "slot": 3,
+      "start": 141532.30000000075,
+      "workerStartupToSendMs": 0,
+      "ms": 678.5,
+      "ok": true,
+      "stages": [
+        {
+          "kind": "idb.open",
+          "ms": 0.8000000007450581
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.2999999988824129,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.getAll",
+          "ms": 0.19999999925494194,
+          "store": "pages"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 0.7000000011175871,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        }
+      ],
+      "sizeBlob": null,
+      "fullWorld": false
+    },
+    {
+      "kind": "load",
+      "slot": 2,
+      "start": 142463.30000000075,
+      "workerStartupToSendMs": 0.10000000149011612,
+      "ms": 75188.19999999925,
+      "ok": true,
+      "stages": [
+        {
+          "kind": "idb.open",
+          "ms": 0.900000000372529
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.40000000037252903,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.getAll",
+          "ms": 41.19999999925494,
+          "store": "pages"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 42,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        },
+        {
+          "kind": "SHA-256",
+          "ms": 14.699999999254942,
+          "bytes": 11257639
+        },
+        {
+          "kind": "JSON.parse",
+          "ms": 735.8999999985099
+        },
+        {
+          "kind": "structuredClone:teacher-hell-save",
+          "ms": 1.199999999254942
+        },
+        {
+          "kind": "structuredClone:teacher-hell-foundation",
+          "ms": 1344.1000000014901
+        },
+        {
+          "kind": "structuredClone:teacher-hell-foundation",
+          "ms": 1216.8999999985099
+        }
+      ],
+      "sizeBlob": null,
+      "fullWorld": true
+    },
+    {
+      "kind": "teacher",
+      "slot": 2,
+      "start": 218961.90000000037,
+      "workerStartupToSendMs": 0.09999999962747097,
+      "ms": 68508.79999999888,
+      "ok": true,
+      "stages": [
+        {
+          "kind": "idb.open",
+          "ms": 0.900000000372529
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.30000000074505806,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.getAll",
+          "ms": 50.90000000037253,
+          "store": "pages"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 51.29999999888241,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        },
+        {
+          "kind": "SHA-256",
+          "ms": 16.800000000745058,
+          "bytes": 11257639
+        },
+        {
+          "kind": "JSON.parse",
+          "ms": 758
+        },
+        {
+          "kind": "structuredClone:teacher-hell-save",
+          "ms": 0.8000000007450581
+        },
+        {
+          "kind": "structuredClone:teacher-hell-foundation",
+          "ms": 1355.7999999988824
+        },
+        {
+          "kind": "structuredClone:teacher-hell-foundation",
+          "ms": 1100
+        }
+      ],
+      "sizeBlob": null,
+      "fullWorld": false
+    },
+    {
+      "kind": "career",
+      "slot": 2,
+      "start": 287706,
+      "workerStartupToSendMs": 0.09999999962747097,
+      "ms": 82123.19999999925,
+      "ok": true,
+      "stages": [
+        {
+          "kind": "idb.open",
+          "ms": 1.200000001117587
+        },
+        {
+          "kind": "idb.request.get",
+          "ms": 0.2000000011175871,
+          "store": "state"
+        },
+        {
+          "kind": "idb.request.getAll",
+          "ms": 33.59999999962747,
+          "store": "pages"
+        },
+        {
+          "kind": "idb.transaction.commit",
+          "ms": 33.90000000037253,
+          "stores": [
+            "state",
+            "pages"
+          ],
+          "mode": "readonly"
+        },
+        {
+          "kind": "SHA-256",
+          "ms": 16.100000001490116,
+          "bytes": 11257639
+        },
+        {
+          "kind": "JSON.parse",
+          "ms": 751.3000000007451
+        },
+        {
+          "kind": "structuredClone:teacher-hell-save",
+          "ms": 1
+        },
+        {
+          "kind": "structuredClone:teacher-hell-foundation",
+          "ms": 1406.4000000003725
+        },
+        {
+          "kind": "structuredClone:teacher-hell-foundation",
+          "ms": 1265.9000000003725
+        }
+      ],
+      "sizeBlob": null,
+      "fullWorld": false
+    }
+  ],
+  "pageErrorCount": 0,
+  "workerProbe": true,
+  "chromium": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36"
+}

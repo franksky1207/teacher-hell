@@ -11,7 +11,7 @@ import {AST_SUBJECTS} from './ast-score.js';
 import {subjectAdmissionGrades,firstStageSubjectOrder,secondStageSubjectMerit,subjectAdmissionRules,selectSubjectApplicationAllocations} from './subject-admission-rules.js';
 /** Admissions is a projection inside the academic journal. No marks/credits mutation.
  * Abstract programmes and thresholds are game policy, not real university cutoffs. */
-import {GSAT_JOURNAL_POLICY,gsatRegistration,compileGsatRecord,publishGsatRecord,completeGsatResults} from './gsat-journal.js';
+import {GSAT_JOURNAL_POLICY,gsatRegistration,compileGsatRecord,publishGsatRecord,completeGsatResults,GSAT_ROSTER_POLICY,formalGsatRegistrationIds} from './gsat-journal.js';
 import { createRandom,restoreRandom } from '../numeric/random.js';
 import { assertShape } from '../player/panel.js';
 import {GENERAL_HIGH_SCHOOL_PATHS} from './learning.js';
@@ -186,6 +186,13 @@ export function applyEntrance(s,i){
  }
  need(!e.completed.some(n=>n.id===i.nodeId)&&date>=e.adoptedAt,'duplicate/predating entrance node');
  need(['mock-gsat','mock-subject','special-register','special-result','special-confirm','gsat-register','listening-exam','listening-exam-second','listening-release','skills-exam','gsat-exam','gsat-release','stars-nominate','stars-screen','stars-second-round','application-register','application-screen','application-review','application-result','stars8-interview','stars8-result','application-allocation','application-confirm','subject-register'].includes(node),'unknown or future admissions phase');
+ if(Object.hasOwn(i,'gsatRosterPolicy')){
+  need(node==='gsat-exam'&&i.gsatRosterPolicy===GSAT_ROSTER_POLICY&&e.completeRecords===COMPLETE_RECORDS,
+   'invalid formal GSAT roster policy');
+  const roster=formalGsatRegistrationIds(e);
+  need(JSON.stringify(i.people)===JSON.stringify(roster)&&Object.keys(i.gsat?.attendance??{}).sort().join('\n')===roster.join('\n'),
+   'GSAT sitting roster must exactly match its formal registration receipt');
+ }
  for(const id of i.people??[]){e.students[id]??=profile(s,id,i.continuousIds.includes(id),date,e.policy,e.flowSeed,e.studentFlowPolicy);e.students[id].continuous=i.continuousIds.includes(id);}
  const named=e.campusAdmissionPolicy===CAMPUS_ADMISSION_POLICY;
  const eight=e.campusCompetitionPolicy===EIGHT_CAMPUS_POLICY;

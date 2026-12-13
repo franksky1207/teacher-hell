@@ -5,7 +5,7 @@ import {CAMPUS_PREFERENCE_POLICY,CAMPUS_TIER_FIT_POLICY} from '../academics/camp
 import {CAMPUS_ADMISSION_POLICY} from '../academics/campus-admissions.js';
 import {FICTIONAL_PROGRAMME_POLICY} from '../academics/fictional-programmes.js';
 import {SUMMER_STUDENT_CHOICE} from '../academics/summer-student-choice.js';
-import {GSAT_JOURNAL_POLICY} from '../academics/gsat-journal.js';
+import {GSAT_JOURNAL_POLICY,GSAT_ROSTER_POLICY,formalGsatRegistrationIds} from '../academics/gsat-journal.js';
 import {gsatExamDays} from '../calendar/gsat.js';
 import {isIntegratedDirectCareer} from './phase20-rules.js';
 import {GENERAL_ENTRANCE_POLICY,STUDENT_FLOW_POLICY} from '../academics/admissions.js';
@@ -20,7 +20,7 @@ import { calendarDay,semester,planMode,THREE_YEAR,SENIOR_CALENDAR_VERSION } from
 import { need } from '../academics/rules.js';
 import { assertShape } from '../player/panel.js';
 const finalSlot=(date,version)=>calendarDay(date,3,version).slots.at(-1).id;
-function gsatEvidence(world,state,node,people){
+function gsatEvidence(world,state,node,people,pinnedRegistration){
  const r=runtime(world),version=r.plan.calendarVersion;
  const days=gsatExamDays(node).map(({date,subjects})=>{
   const end=r.history.findLast(h=>h.type==='slot-complete'&&h.at.date===date&&h.at.slotId===finalSlot(date,version));
@@ -31,7 +31,10 @@ function gsatEvidence(world,state,node,people){
  const attendance=Object.fromEntries(registered.map(id=>[id,[]]));
  for(const {date,subjects,sourceOrder} of days){
   const prior={...world,extensions:{...world.extensions,'teacher-hell/world':{...r,history:r.history.slice(0,sourceOrder)}}};
-  const roster=new Set(seniorRosterAt(prior,date).people.filter(p=>p.cohort===state.entrance.cohort).map(p=>p.id));
+  // The scheduled group is fixed by registration, not the homeroom
+  // membership on the final day. The calendar still owns all three sittings.
+  const roster=new Set(pinnedRegistration?registered:seniorRosterAt(prior,date).people
+   .filter(p=>p.cohort===state.entrance.cohort).map(p=>p.id));
   // In the existing school simulation the registered, scheduled group attends
   // the official external exam day. No daily-absence model or attendance RNG.
   for(const id of registered)if(roster.has(id))
@@ -51,7 +54,7 @@ export function graduatedEntrantsForAftercarePhase(registry,entrance,node,isAfte
 
 export function entranceCalendarEnabled(w){const p=runtime(w).plan,registry=w.numeric.evolution.world.registry;return p.calendarVersion===SENIOR_CALENDAR_VERSION&&planMode(p)===THREE_YEAR&&registry.academicYear-registry.cohortStart===2;}
 export function entranceCompatible(w,s){const registry=w.numeric.evolution.world.registry;return entranceCalendarEnabled(w)&&s.version===2&&!s.admissions.some(a=>a.year===registry.cohortStart+2);}
-export function entranceInput(w,op,s,{historicalInit=false,useFictionalCatalogue=true,useNamedCampus=true,useIndividualCampusPreferences=true,useOrdinaryFinal=true,useCampusTierFit=true,useEightCampus=true}={}){
+export function entranceInput(w,op,s,{historicalInit=false,useFictionalCatalogue=true,useNamedCampus=true,useIndividualCampusPreferences=true,useOrdinaryFinal=true,useCampusTierFit=true,useEightCampus=true,useFormalGsatRoster=true}={}){
  assertShape(op,['type','action','node',...['nodeId','personId','delta','decision','groups','basisFactId'].filter(k=>Object.hasOwn(op,k))]);
  need(op.action==='entrance'&&entranceCompatible(w,s),'incompatible admissions/calendar/academic policy');
  const r=runtime(w),registry=w.numeric.evolution.world.registry,date=w.position.date,cohort=registry.cohortStart;
@@ -88,8 +91,12 @@ export function entranceInput(w,op,s,{historicalInit=false,useFictionalCatalogue
  if(node.kind.startsWith('mock-'))need(mockEvidence(r,node.id,date),'both actual mock stages required');
  need(complete,'admissions phase requires actual completed day (mock morning and afternoon included)');
  const portfolio=node.kind==='application-review'?Object.fromEntries(Object.keys(s.entrance.students).map(id=>[id,{courseTermIds:Object.values(s.terms).filter(t=>t.closed&&t.rows.some(row=>row.id===id)).map(t=>t.termId),activityOrders:r.facts.filter(f=>f.order<=r.history.length&&f.occurredAt.date<=date&&f.subjectIds.includes(id)&&f.data.type==='campus-outcome'&&f.data.activityIds.length).map(f=>f.order),personalHistoryOrders:r.history.filter(h=>h.at.date<=date&&h.type==='event-exposure'&&h.data.participantIds?.includes(id)).map(h=>h.order)}])):null;
- const gsat=node.kind==='gsat-exam'&&s.entrance.gsatPolicy===GSAT_JOURNAL_POLICY?gsatEvidence(w,s,node,people):null;
- return {...input,nodeId:node.id,sourceOrder:complete.order,...(node.kind==='subject-register'&&s.entrance.gsatPolicy===GSAT_JOURNAL_POLICY?{studentChoicePolicy:SUMMER_STUDENT_CHOICE}:{}),...(gsat?{gsat}:{}),...(node.dates?{examDates:[...node.dates]}:{}),...(portfolio?{portfolio}:{}),people,continuousIds};
+ const pinnedRegistration=node.kind==='gsat-exam'&&useFormalGsatRoster&&
+  s.entrance.gsatPolicy===GSAT_JOURNAL_POLICY&&Boolean(s.entrance.completeRecords);
+ const examPeople=pinnedRegistration?formalGsatRegistrationIds(s.entrance):people;
+ const examContinuous=pinnedRegistration?examPeople.filter(id=>people.includes(id)?continuousIds.includes(id):s.entrance.students[id]?.continuous===true):continuousIds;
+ const gsat=node.kind==='gsat-exam'&&s.entrance.gsatPolicy===GSAT_JOURNAL_POLICY?gsatEvidence(w,s,node,examPeople,pinnedRegistration):null;
+ return {...input,nodeId:node.id,sourceOrder:complete.order,...(node.kind==='subject-register'&&s.entrance.gsatPolicy===GSAT_JOURNAL_POLICY?{studentChoicePolicy:SUMMER_STUDENT_CHOICE}:{}),...(gsat?{gsat}:{}),...(pinnedRegistration?{gsatRosterPolicy:GSAT_ROSTER_POLICY}:{}),...(node.dates?{examDates:[...node.dates]}:{}),...(portfolio?{portfolio}:{}),people:examPeople,continuousIds:examContinuous};
 }
 export function nextEntranceOperations(w,s){
  if(!entranceCompatible(w,s))return [];

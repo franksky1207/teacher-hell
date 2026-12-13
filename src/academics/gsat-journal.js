@@ -6,6 +6,16 @@ import {createRandom} from '../numeric/random.js';
 import {need} from './rules.js';
 
 export const GSAT_JOURNAL_POLICY='gsat-six-registered-recorded-v1';
+export const GSAT_ROSTER_POLICY='gsat-formal-registration-roster-v1';
+export function formalGsatRegistrationIds(entrance){
+ const registration=entrance?.completed?.find(n=>n.kind==='gsat-register');
+ need(registration&&order(registration.sourceOrder),'GSAT needs its completed registration receipt');
+ return Object.values(entrance.students).filter(p=>{
+  const row=p.gsat?.registration;
+  return p.gsat?.registered===true&&row?.sourceOrder===registration.sourceOrder&&row.date===registration.date&&
+   row.subjects?.length===GSAT_SUBJECTS.length&&GSAT_SUBJECTS.every(subject=>row.subjects.includes(subject));
+ }).map(p=>p.personId).sort();
+}
 const order=n=>Number.isSafeInteger(n)&&n>0;
 export function gsatRegistration(date,sourceOrder){
  need(order(sourceOrder),'GSAT registration requires an institutional receipt');

@@ -4,7 +4,7 @@ import {COMPLETE_RECORDS,COMPLETE_RECORDS_KEY} from '../src/academics/complete-r
 import {createRandom} from '../src/numeric/random.js';
 import {emptyAcademics,openTerm,assess,closeTerm,GENERAL_HIGH_SCHOOL_PATHS,INITIAL_ACADEMIC_LEVEL} from '../src/academics/learning.js';
 import {applyEntrance,GENERAL_ENTRANCE_POLICY,publicEntrance} from '../src/academics/admissions.js';
-import {GSAT_JOURNAL_POLICY,completeGsatResults} from '../src/academics/gsat-journal.js';
+import {GSAT_JOURNAL_POLICY,GSAT_ROSTER_POLICY,formalGsatRegistrationIds,completeGsatResults} from '../src/academics/gsat-journal.js';
 import {GSAT_SUBJECTS,gsatSubjectResult} from '../src/academics/gsat-score.js';
 import {SENIOR_CALENDAR_VERSION,assessmentCalendar} from '../src/calendar/calendar.js';
 import {admissionCalendar} from '../src/calendar/admissions.js';
@@ -110,6 +110,31 @@ test('GSAT: 40 × six genuine marks, no absent or partial result, one calendar p
  assert.equal(projected(release.date).rows.length,40);
  assert.equal(gsatSubjectResult('數學A',0,-5).raw,0);
  assert.equal(gsatSubjectResult('數學A',0,-5).grade15,0);
+});
+test('GSAT: formal registered cohort still gets six results when a pupil transfers in on the last day',()=>{
+ const {academic}=classroom(),reg=day('gsat-register'),schedule=day('gsat-exam'),release=day('gsat-release');
+ applyEntrance(academic,{node:'init',date:'2028-07-24',cohort:2026,policy:GENERAL_ENTRANCE_POLICY,gsatPolicy:GSAT_JOURNAL_POLICY,
+  completeRecords:COMPLETE_RECORDS,people,continuousIds:people,seed:String(seed)});
+ applyEntrance(academic,{node:reg.kind,nodeId:reg.id,date:reg.date,sourceOrder:5,people,continuousIds:people});
+ const ids=formalGsatRegistrationIds(academic.entrance),late='late-arrival';
+ academic.students[late]=structuredClone(academic.students.p40);
+ const days=gsatExamDays(schedule).map((d,j)=>({...d,sourceOrder:10+j}));
+ const attending=days.flatMap(({date,sourceOrder,subjects})=>subjects.map(subject=>({subject,date,sourceOrder,status:'present'})));
+ const exam={node:schedule.kind,nodeId:schedule.id,date:schedule.date,sourceOrder:12,people:ids,continuousIds:ids,
+  gsatRosterPolicy:GSAT_ROSTER_POLICY,gsat:{days,attendance:Object.fromEntries(ids.map(id=>[id,attending]))}};
+ const added={...exam,people:[...ids,late].sort()};
+ assert.throws(()=>applyEntrance(structuredClone(academic),added),/exactly match/);
+ assert.throws(()=>applyEntrance(structuredClone(academic),{...exam,people:ids.slice(1)}),/exactly match/);
+ assert.throws(()=>applyEntrance(structuredClone(academic),{...exam,gsat:{...exam.gsat,attendance:{...exam.gsat.attendance,[late]:attending}}}),/exactly match/);
+ const old=structuredClone(exam);delete old.gsatRosterPolicy;old.people=[...ids,late].sort();
+ assert.throws(()=>applyEntrance(structuredClone(academic),old),/all scheduled GSAT students must be registered/);
+ applyEntrance(academic,exam);
+ assert.deepEqual(academic.entrance.gsatSittingIds,ids);
+ assert.equal(academic.entrance.students[late]?.gsat,undefined);
+ const classAtRelease=[...ids.slice(1),late].sort();
+ applyEntrance(academic,{node:release.kind,nodeId:release.id,date:release.date,sourceOrder:18,people:classAtRelease,continuousIds:ids.slice(1)});
+ assert.equal(academic.entrance.students[late]?.gsat,undefined);
+ assert.ok(ids.every(id=>completeGsatResults(academic.entrance.students[id].gsat.results)));
 });
 test('AST: publish actual selected subjects only, including a legitimate zero; reject missing or absent evidence',()=>{
  const {academic}=classroom();

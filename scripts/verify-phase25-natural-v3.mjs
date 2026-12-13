@@ -22,6 +22,7 @@ import {careerResult,readCareerCompletion} from '../src/runtime/career.js';
 import {createId} from '../src/contracts/foundation.js';
 import {runtimeOf} from '../src/runtime/model.js';
 import {createSave,encodeSave,restoreSave} from '../src/storage/format.js';
+import {academicState} from '../src/runtime/academics.js';
 import {summerState,advanceSummer} from '../src/storage/summer.js';
 import {sourceFor} from '../simulation/phase21d-source.mjs';
 import {retrySeedInputs} from '../simulation/phase21d-runner.mjs';
@@ -38,7 +39,11 @@ const git=(args)=>execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();
 // The read engine, player interface, and formal sources must be byte-pinned to
 // the 25-E candidate. This harness itself can be an uncommitted test addition.
 const paths=['src','web','content','data'];
-for(const path of paths)assert.equal(git(['rev-parse',source+':'+path]),git(['rev-parse',pinned+':'+path]),'Candidate tree drift: '+path);
+const allowRosterFix=process.env.PHASE25_GSAT_ROSTER_FIX==='1'&&mode==='resume';
+for(const path of paths.filter(p=>!allowRosterFix||p!=='src'))assert.equal(git(['rev-parse',source+':'+path]),git(['rev-parse',pinned+':'+path]),'Candidate tree drift: '+path);
+if(allowRosterFix)assert.deepEqual(git(['diff','--name-only',pinned,source,'--','src']).split('\n'),
+ ['src/academics/admissions.js','src/academics/gsat-journal.js','src/runtime/academics.js','src/runtime/entrance.js'],
+ 'Only the explicitly approved versioned GSAT roster fix may differ');
 assert.equal(git(['status','--porcelain','--',...paths]),'','Working tree must not alter official inputs');
 const seed=25025,difficulty='normal',strategy='lowest';
 const begun=performance.now(),ms=()=>Math.round(performance.now()-begun),cap=mode==='prefix'?70_000:3_355_000;
@@ -70,7 +75,9 @@ if(mode==='resume'){
   if(error.code!=='ENOENT')throw error;
   return readFile(resolve(prior,'resume.lock'),'utf8');
  }));
- assert.deepEqual([run.source,run.seed,run.difficulty],[source,seed,difficulty]);
+ assert.deepEqual([run.seed,run.difficulty],[seed,difficulty]);
+ assert.ok(run.source===source||allowRosterFix&&run.source==='ca8067f6b6d678a1ce06005f8fdd835f1652d62f',
+  'Checkpoint runtime lineage differs without the approved roster fix');
  const raw=await readFile(resolve(prior,'last-verified.v3.json'));
  resumeRows=(await readFile(resolve(prior,'receipts.jsonl'),'utf8')).trim().split('\n').map(JSON.parse);
  const fingerprint=sha(raw);
@@ -119,7 +126,7 @@ const checkTime=()=>{if(aborted||ms()>cap)throw Object.assign(Error('Bounded run
 let validationStage='opening';
 try{
  if(resume){
-  await trace('resume',{source,pinned,seed,difficulty,mode,priorValidatedCheckpoint:resume.attested.sha256,...getBoundary(world)});
+  await trace('resume',{source,pinned,seed,difficulty,mode,priorValidatedCheckpoint:resume.attested.sha256,previousSource:resume.run.source,runtimeTree:git(['rev-parse',source+':src']),versionChange:resume.run.source!==source,...getBoundary(world)});
   checkpoint=await save('last-verified.v3.json',resume.payload);
   assert.equal(checkpoint.sha256,resume.attested.sha256);
   await trace('checkpoint',{reason:'same-career-resume',steps,...getBoundary(world),...checkpoint});
@@ -133,7 +140,7 @@ try{
  }
  while(!careerResult(world)){
    checkTime();const b=world.position.date,term=retrySemester(world);
-   let readReview=false;
+   let readReview=false,cutAfterExam=false;
    let narration=pendingPhase21dNarration(world);
    const commands=testOnly?[]:null;
    const next=async c=>{
@@ -141,7 +148,7 @@ try{
     if(aborted||ms()>cap||c.completed||c.failed&&!c.specialAvg&&!c.panelReceiptId)return null;
     // Exit/reload the official readonly projection immediately after a review
     // or annual opening. All mandatory text pages are then separate commands.
-    if(readReview||c.position.date!==b&&summerDays.has(c.position.date))return null;
+    if(readReview||cutAfterExam||c.position.date!==b&&summerDays.has(c.position.date))return null;
     if(narration&&steps>90000)throw Error('Command budget exceeded');
     if(testOnly&&steps>=65)return null;
     const choose=(id,n)=>choiceIndex(seed,attempt,c.position.date,id,n);
@@ -181,7 +188,10 @@ try{
 
    const limited=!!narration;
    const result=await prepareWorldSequenceWithStories(world,async c=>{
-     const step=await next(c);if(step){if(++steps>90000)throw Error('Command budget exceeded');
+     const step=await next(c);if(step){
+       if(c.position.date==='2029-01-22'&&c.position.slotId==='private'&&!c.slotComplete&&
+          step.request.operations.some(o=>['school-action','finish-slot'].includes(o.type)))cutAfterExam=true;
+       if(++steps>90000)throw Error('Command budget exceeded');
        for(const op of step.request.operations)inc(types,op.type);commands?.push(step);}
      return step;
    },{headless:true,progressionOptions:policy,retryOpening:opening,limit:513,returnAt:limited?1:512});
@@ -202,7 +212,13 @@ try{
      assert.ok(types['tg-career-finish']||types['p-complete'],'Prefix did not exercise a formal story result');
      checkpoint=await save('last-verified.v3.json',createSave(world,opening));status='prefix-pass';break;
    }
-   if(result.checkpoint||world.position.date.slice(0,7)!==savedMonth||careerResult(world)||aborted||ms()>cap){
+   const gsatExam=rows.find(h=>h.type==='academic'&&h.data.input.node==='gsat-exam');
+   if(gsatExam){
+     const a=academicState(world).entrance;
+     await trace('formal-gsat',{id:gsatExam.id,operationId:gsatExam.operationId,policy:gsatExam.data.input.gsatRosterPolicy,
+      at:gsatExam.at,registeredSitting:a.gsatSittingIds?.length,receiptSha256:hash(gsatExam),...getBoundary(world)});
+   }
+   if(gsatExam||result.checkpoint||world.position.date.slice(0,7)!==savedMonth||careerResult(world)||aborted||ms()>cap){
      const report=await save('last-verified.v3.json',createSave(world,opening));checkpoint=report;savedMonth=world.position.date.slice(0,7);
      await trace('checkpoint',{reason:result.checkpoint?'semester-opening':'month-or-June',steps,...getBoundary(world),...report});
    }

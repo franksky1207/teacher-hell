@@ -32,7 +32,7 @@ import { HOMEROOM_KEY,initializeHomeroom,failureResult,compileFailure,crisisObse
 import { initializeSemesterReviews, pendingSemesterReview, semesterReviewData, acknowledgeSemesterReview } from './reviews.js';
 import { initializeAnnualObservations,compileAnnualSuccess,compileThreeYearCohortCompletion,annualResult,ANNUAL_KEY,openAnnualObservations } from './annual.js';
 import { compileInstitution,tickOperation } from './procedures.js';
-import { compileAcademic,academicState,academicSupportActiveIds,withAcademicProjection,academicSupportDue,academicVersion } from './academics.js';
+import { compileAcademic,academicState,academicSupportActiveIds,withAcademicProjection,withDraftAcademicProjection,academicSupportDue,academicVersion } from './academics.js';
 import { compileCampus,schoolEnabled,schoolActions,schoolEventOccupied } from './campus.js';
 import { formalSlot,calendarMilestones,teacherTenureAt } from './schedule.js';
 import { assessmentCalendar,planMode,THREE_YEAR,newThreeYearStart,semester,teachingTerm,yearData,nextPosition } from '../calendar/calendar.js';
@@ -749,10 +749,10 @@ function prepareDraft(world,request,ownedNumeric=null,tgSource=null,initializing
     }
     const panelBefore=r.plan.validation==='fixed-calendar-v2'&&world.extensions[HOMEROOM_KEY]&&capturesSchoolPanel(command)?sessionPanel(world,numerical):null;
     const perform=()=>{for(const operation of command.operations)numerical=execute(world,command,operation,numerical,receipt);};
-    // A bounded week and the final three-year T4 own the same private projection
-    // as ordered sequences. Input/output validation still replays independently.
-    const academicOwner=command.operations[0].type==='aftercare-week'||command.operations[0].type==='settle-school-year'&&planMode(r.plan)===THREE_YEAR&&world.position.serviceYear===3;
-    if(academicOwner&&!ownedNumeric)withAcademicProjection(world,perform);else perform();
+    // Each detached player transaction may replay its academic journal once,
+    // then consume only appended rows. Ordered headless sequences already own
+    // an isolated projection. The strict input/output validators stay separate.
+    if(ownedNumeric)perform();else withDraftAcademicProjection(world,perform);
     const readingOnly=initializingDirect||isPhase20AvgOperation(command.operations[0])||['tg-career-start','tg-career-confirm','tg-career-finish','panel-settlement-read','read-semester-review','settle-school-year','transition-school-year','tg-career-draw','p-adopt','p-draw','p-page','p-complete','rescue-card-use','rescue-card-ack','rescue-reminder-defer','phase21d-narration-page','rescue-supply-draw','rescue-supply-ack'].includes(command.operations[0].type);
     if(!readingOnly)numerical=execute(world,command,{type:'institution-tick'},numerical,receipt);
     const arrangement=readingOnly||isDirectCareer(world)?null:arrangeReplenishment(world,command,numerical);

@@ -40,18 +40,73 @@ function termForInput(s,input){
 // Only an exclusive, unpublished transaction/ordered-command draft may follow its journal.
 // Import validation still independently replays every academic row below.
 const projections=new WeakMap();
-export function withAcademicProjection(w,work){
- need(!projections.has(w),'academic projection already owned');projections.set(w,{state:emptyAcademics(academicVersion(w)),cursor:0});
+export const withAcademicProjection=(w,work)=>projectionScope(w,work,false);
+// This entry point is reserved for the detached writable transaction world.
+// Existing validation views may share rows or advance by historical slices.
+export const withDraftAcademicProjection=(w,work)=>projectionScope(w,work,true);
+function projectionScope(w,work,guarded){
+ need(!projections.has(w),'academic projection already owned');
+ const frame=guarded?{guarded,state:null,rows:[]}:{guarded,state:emptyAcademics(academicVersion(w)),cursor:0};
+ projections.set(w,frame);
+ const release=()=>{if(projections.get(w)===frame)projections.delete(w);};
  try{
   const result=work();
-  if(result instanceof Promise)return result.finally(()=>projections.delete(w));
-  projections.delete(w);return result;
- }catch(error){projections.delete(w);throw error;}
+  if(result instanceof Promise)return result.finally(release);
+  release();return result;
+ }catch(error){release();throw error;}
+}
+// Only a detached transaction's row evidence is frozen. The live registry,
+// date, policy lookups and RNG for compiling the next operation are not cached.
+function sealReplayEvidence(value){
+ if(!value||typeof value!=='object')return;
+ for(const child of Object.values(value))sealReplayEvidence(child);
+ Object.freeze(value);
+}
+function replayAcademicProjection(w,s,history,start,rows){
+ for(let i=start;i<history.length;i++){
+  const h=history[i];
+  if(rows){
+   if(h.type==='academic'||h.type==='retry')sealReplayEvidence(h.data);
+   Object.freeze(h);rows.push(h);
+  }
+  if(h.type==='academic')applyAcademic(s,structuredClone(h.data.input),restoreRandom(h.data.randomBefore),h.data.version);
+ }
+ return s;
 }
 function academicProjection(w){
- const owned=projections.get(w),s=owned?.state??emptyAcademics(academicVersion(w)),history=runtime(w).history;
- for(let i=owned?.cursor??0;i<history.length;i++){const h=history[i];if(h.type==='academic')applyAcademic(s,structuredClone(h.data.input),restoreRandom(h.data.randomBefore),h.data.version);}
- if(owned)owned.cursor=history.length;return s;
+ const history=runtime(w).history,version=academicVersion(w),owned=projections.get(w);
+ if(!owned)return replayAcademicProjection(w,emptyAcademics(version),history,0,null);
+ if(!owned.guarded){
+  // Retain the forward-only contract of the independent checked views and
+  // existing ordered rehearsal; neither is a production transaction proof.
+  const projected=replayAcademicProjection(w,owned.state,history,owned.cursor,null);
+  owned.cursor=history.length;return projected;
+ }
+ const identity=JSON.stringify([w.identity.careerId,w.identity.attemptId,w.versions.rules,version,runtime(w).plan.calendarVersion]);
+ const random=JSON.stringify(w.random.academics??w.random.events);
+ try{
+  // Exact immutable prefix, not a revision/length guess. A new history array,
+  // rewind, reorder, replacement or unexplained RNG head goes through replay.
+  if(!owned.state||owned.identity!==identity||owned.history!==history||
+     history.length<owned.rows.length||!owned.rows.every((row,i)=>row===history[i])){
+   owned.state=emptyAcademics(version);owned.rows=[];
+  }else{
+   const suffix=history.slice(owned.rows.length);
+   let head=owned.random;
+   const ordered=suffix.every((row,i)=>{
+    if(row.order!==owned.rows.length+i+1||row.attemptId!==w.identity.attemptId)return false;
+    if(row.type!=='academic')return true;
+    if(row.data.version!==version||JSON.stringify(row.data.randomBefore)!==head)return false;
+    head=JSON.stringify(row.data.randomAfter);return true;
+   });
+   if(!ordered||head!==random){owned.state=emptyAcademics(version);owned.rows=[];}
+  }
+  owned.identity=identity;owned.history=history;owned.random=random;
+  return replayAcademicProjection(w,owned.state,history,owned.rows.length,owned.rows);
+ }catch(error){
+  // Never retain a state into which only part of a failed suffix was applied.
+  owned.state=null;owned.rows=[];throw error;
+ }
 }
 export function academicState(w){const s=academicProjection(w);return projections.has(w)?structuredClone(s):s;}
 /** Narrow detached lifecycle read: slot checks do not copy six full transcripts. */

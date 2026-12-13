@@ -1,3 +1,4 @@
+import {compilerJournalProjection,forkJournalMap,forkJournalSet} from './history-query.js';
 import {BALANCE_21D,hasBalance21D} from '../player/phase21d-balance.js';
 import {isDirectCareer} from './phase20-rules.js';
 /** The P-v1 journal is part of the existing world transaction history (not a
@@ -48,6 +49,7 @@ function pEventData(state,h){
   if(h.type===prefix+'draw'){state.random=h.data.plan.random;state.attemptId=h.attemptId;}return;
  }
  draw=state.draws.get(h.data.occurrenceKey);
+ need(draw,'P 事件演出缺少抽選紀錄');draw={...draw};state.draws.set(h.data.occurrenceKey,draw);
  if(h.type===prefix+'page'){draw.page=h.data.page;return;}
  draw.completed=true;draw.settlement=h.data.receiptId;draw.completedAt=h.at.date;
 }
@@ -94,7 +96,9 @@ export function progressionJournal(world){
  return journal;
 }
 export const progressionSlotSelections=(journal,position)=>journal.bySlot.get(slotKey(position.date,position.slotId))??[];
-const projectedPCareerState=world=>progressionJournal(world)?.state??pCareerState(world);
+const pReducer=Object.freeze({create:historyFields,accept:h=>h.type.startsWith(prefix),apply:pEventData,
+ fork:s=>({...s,draws:forkJournalMap(s.draws),used:forkJournalSet(s.used)})});
+const projectedPCareerState=world=>progressionJournal(world)?.state??compilerJournalProjection(world,pReducer)??pCareerState(world);
 function adoptedAt(world,state=projectedPCareerState(world)){
  return pMode(world)&&!!state.adoption&&world.position.date>=state.adoption.eligibleFrom;
 }

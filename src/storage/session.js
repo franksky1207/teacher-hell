@@ -1,3 +1,6 @@
+import {publishCompilerHistory} from '../runtime/history-query.js';
+import {promoteStoredAcademicProjection} from '../runtime/academics.js';
+import {findIndexedCommit} from '../runtime/commit-index.js';
 import {prepareVerifiedCommit,prepareVerifiedStoredCommit} from './verified-import.js';
 import {summerState,advanceSummer} from './summer.js';
 import {isDirectCareer,isIntegratedDirectCareer} from '../runtime/phase20-rules.js';
@@ -34,7 +37,8 @@ export async function createStoredSession(storage,slot,{afterPersist,loadTgSourc
   async function publish(payload,expectedToken,receipt=null,duplicate=false,verified=false,authority){
     const writing=verified?storage.writeVerified(slot,payload,expectedToken,authority,resident):storage.write(slot,payload,expectedToken);payload=null;
     const saved=await writing; // The adapter's detached result owns the proposal.
-    try{afterPersist?.();current=saved;retained=sourceAvailable=!!(resident&&verified&&storage.hasTransactionSource?.(saved));}
+    try{afterPersist?.();current=saved;retained=sourceAvailable=!!(resident&&verified&&storage.hasTransactionSource?.(saved));
+      if(retained){promoteStoredAcademicProjection(saved.payload.world);publishCompilerHistory(saved.payload.world);}}
     catch{recoveryRequired=true;return {committed:true,recoveryRequired:true,receipt:structuredClone(receipt),duplicate,token:saved.token};}
     return {committed:true,recoveryRequired:false,receipt:structuredClone(receipt),duplicate,token:structuredClone(saved.token)};
   }
@@ -56,7 +60,7 @@ export async function createStoredSession(storage,slot,{afterPersist,loadTgSourc
     playerSnapshot({forTransport=false}={}){ready();const p=current.payload;
       // Only a verified, deeply frozen envelope can cross the worker's
       // structured-clone boundary without a redundant first full clone.
-      return {payload:p?{world:forTransport&&retained&&Object.isFrozen(p)?p.world:structuredClone(p.world),graduationStage:p.postGraduation?.stage??null,
+      return {payload:p?{world:forTransport&&Object.isFrozen(p)?p.world:structuredClone(p.world),graduationStage:p.postGraduation?.stage??null,
         summer:summerState(p)}:null,token:structuredClone(current.token),retryStreams:Object.keys(p?.opening?.random??{})};},
     inspectWrite(check,assess){ready();return assess({token:structuredClone(current.token),payload:current.payload?{world:{identity:structuredClone(current.payload.world.identity)},opening:current.payload.opening?{identity:structuredClone(current.payload.opening.identity)}:null,postGraduation:structuredClone(current.payload.postGraduation)}:null},check);},
     summerState(){ready();return summerState(current.payload);},
@@ -85,7 +89,7 @@ export async function createStoredSession(storage,slot,{afterPersist,loadTgSourc
       const useSource=sourceAvailable,verifyRetained=retained;sourceAvailable=retained=false;
       ready();ensure(current.payload,'EMPTY','Slot is empty');
       ensure(!isDirectCareer(current.payload.world)||isIntegratedDirectCareer(current.payload.world)&&request.operations?.length&&request.operations.every(allowedDirectOp),'PHASE20_NOT_ACTIVE','This prepared profile or operation is not part of the formal direct career');
-      const already=runtimeOf(current.payload.world).commits.some(c=>c.id===request.id&&c.attemptId===request.attemptId);
+      const already=!!findIndexedCommit(current.payload.world,request.id,request.attemptId);
       // A caller's displayed token may be old only for a committed replay.
       if(expectedToken!==undefined&&!sameToken(current.token,expectedToken)){
         ensure(expectedToken?.careerId===current.token?.careerId&&already,'STALE','Displayed slot changed; reload before continuing');

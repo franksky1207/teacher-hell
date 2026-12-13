@@ -1,3 +1,6 @@
+import {initializeCompilerHistory} from '../runtime/history-query.js';
+import {retainCheckedAcademicProjection} from '../runtime/academics.js';
+import {consumeExperimentalSuccessor} from '../runtime/transactions.js';
 import {validateSummerSection} from './summer.js';
 import {careerResult} from '../runtime/career.js';
 import {frozenTeacherArchiveOfValidatedWorld,frozenTeacherSaveSection} from '../runtime/post-graduation.js';
@@ -13,7 +16,7 @@ import { ANNUAL_KEY } from '../runtime/annual.js';
 export const SAVE_VERSION=3;
 export const SAVE_KIND='teacher-hell-save';
 const checkedTransactionReads=new WeakSet(),openingClaims=new WeakMap();
-function checkedSave(input,detach,fromLiveCommit=false,onVerifiedSummer,knownOpening=null) {
+function checkedSave(input,detach,fromLiveCommit=false,onVerifiedSummer,knownOpening=null,retainAcademic=false) {
   const value=typeof input==='string'?JSON.parse(input):input;
   ensure(value&&value.kind===SAVE_KIND&&value.version===SAVE_VERSION,'VERSION','Unsupported save format/version');
   const envelope=Object.keys(value).sort().join(',');
@@ -59,6 +62,8 @@ function checkedSave(input,detach,fromLiveCommit=false,onVerifiedSummer,knownOpe
   if(!fromLiveCommit||Object.hasOwn(value,'postGraduation'))
     ensure(finalSection?same(value.postGraduation??null,finalSection):!Object.hasOwn(value,'postGraduation'),
       'POST_GRADUATION','Save has no valid frozen June section or has invalid admission receipts');
+  if(retainAcademic){const proposal=retainAcademic==='proposal';
+   retainCheckedAcademicProjection(world,academicProof,{proposal});initializeCompilerHistory(world,{proposal});}
   return {kind:SAVE_KIND,version:SAVE_VERSION,world:detach?structuredClone(world):world,opening:opening===null?null:detach?structuredClone(opening):opening,
     ...(finalSection?{postGraduation:finalSection}:{})};
   });
@@ -66,12 +71,21 @@ function checkedSave(input,detach,fromLiveCommit=false,onVerifiedSummer,knownOpe
 // An input JSON string is parsed into a fresh, unaliased object. Re-cloning
 // two full careers after the same validation cannot add isolation.
 export const restoreSave=input=>checkedSave(input,typeof input!=='string');
+ // A new object built from the complete, hash-verified materialized records
+ // still goes through all existing V3 rule validation. Avoid duplicating it
+ // solely to route it through the old JSON-string reader.
+ export function restoreMaterializedV3(fresh,{transactionSource=false,onVerifiedSummer}={}){
+   if(transactionSource){sealStoredTransactionDraft(fresh.world);if(fresh.opening)sealStoredTransactionDraft(fresh.opening,{world:false});}
+   const saved=checkedSave(fresh,false,false,onVerifiedSummer,null,transactionSource);
+   if(transactionSource&&saved.opening){Object.freeze(saved);checkedTransactionReads.add(saved);}
+   return saved;
+ }
 // Slow validation does not need to keep the full decoded envelope string.
 export async function restoreOwnedText(loadText,{onVerifiedSummer,transactionSource=false}={}){
   let text=await loadText();
   ensure(typeof text==='string','FORMAT','Expected save JSON text');
   const parsed=transactionSource?parseStoredTransactionSource(text):JSON.parse(text);text=null;
-  const saved=checkedSave(parsed,false,false,onVerifiedSummer);
+  const saved=checkedSave(parsed,false,false,onVerifiedSummer,null,transactionSource);
   if(transactionSource&&saved.opening){
     // The transaction parser freezes nested data. Seal the new wrapper too,
     // so checked references cannot be replaced after validation.
@@ -101,12 +115,19 @@ export function createSaveForStoredTransaction(world,opening,claim,{resident=fal
     ['careerId','attemptId','playerId','schoolId'].every(k=>prev[k]===next?.[k])&&
     opening.identity.attemptId===prev.attemptId&&
     prior.versions.rules===world.versions.rules&&runtimeOf(prior).revision+1===runtimeOf(world).revision;
+  // A real, single-use native claim names the exact old world, not a
+  // caller-supplied token. A changed opening or terminal save stays strict.
+  if(resident&&reusable&&!careerResult(world)&&consumeExperimentalSuccessor(world,prior)){
+    const saved=Object.freeze({kind:SAVE_KIND,version:SAVE_VERSION,world,opening});
+    checkedTransactionReads.add(saved);
+    return saved;
+  }
   if(!resident)return checkedSave({kind:SAVE_KIND,version:SAVE_VERSION,world,opening},true,true,undefined,reusable?opening:null);
   // The caller hands over the draft already isolated from its source by the
   // formal transaction engine. Freeze before validating or issuing credentials.
   const owned=sealStoredTransactionDraft(world);
   const saved=checkedSave({kind:SAVE_KIND,version:SAVE_VERSION,world:owned,
-    opening:reusable||opening===world?opening:opening===null?null:sealStoredTransactionDraft(structuredClone(opening),{world:false})},false,true,undefined,reusable?opening:null);
+    opening:reusable||opening===world?opening:opening===null?null:sealStoredTransactionDraft(structuredClone(opening),{world:false})},false,true,undefined,reusable?opening:null,'proposal');
   if(saved.opening){Object.freeze(saved);checkedTransactionReads.add(saved);}
   return saved;
 }

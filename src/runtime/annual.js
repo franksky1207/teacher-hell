@@ -1,3 +1,4 @@
+import {firstJournalRow} from './history-query.js';
 import {isDirectCareer} from './phase20-rules.js';
 import {isCampOpeningPosition} from './schedule.js';
 import { compileCohortCompletion,beforeCohortCompletion } from './cohort.js';
@@ -26,7 +27,7 @@ export function initializeAnnualObservations(w){
  need(w.position.date===careerRange(state.plan.startYear,planMode(state.plan)).start&&w.position.slotId==='early','first summer opening required');
  w.extensions[ANNUAL_KEY]={version:1,at:structuredClone(w.position),start:snapshot(w,'start'),relations:relations(w)};return w;
 }
-export function annualResult(w){return r(w).history.find(h=>h.type==='annual-success'&&h.data.year===w.position.serviceYear)??null;}
+export function annualResult(w){return firstJournalRow(w,'annual-success',h=>h.data.year===w.position.serviceYear)??null;}
 export function annualBaseline(w,year=w.position.serviceYear){
  const openings=r(w).history.filter(h=>h.type==='academic-opening');
  return openings.find(h=>h.data.annual.start.year===year)?.data.annual??openings[0]?.data.previousAnnual??w.extensions[ANNUAL_KEY];

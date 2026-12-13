@@ -1,3 +1,5 @@
+import {applyRecorded} from '../src/runtime/recorded-delta.js';
+import {beginDraft,finishDraft} from '../src/runtime/tracked-cow.js';
 import {READ_PROJECTION_IDLE_MS,storageAuthorityMatches} from './save-reading-session.js';
 import {careerProgrammeLabel,renderSummerAdmissions} from './summer-admissions-view.js';
 import {renderCompletionSummary} from './phase20-career-view.js';
@@ -395,7 +397,7 @@ async function showSlots(){
  const rows=[];
  for(let i=1;i<=3;i++){
   try{
-   const {summary:w,metadataOnly}=await workerRead({slot:i,summary:true});
+   const {summary:w,metadataOnly}=await slotMenuSummary(i);
    if(!w){
     rows.push(`<article class="panel slot ui4-slot-card ui4-slot-card--empty"><header class="ui4-slot-card__top"><span class="ui4-slot-card__number">SLOT ${i}</span><span class="ui4-slot-card__status">尚未使用</span></header><div class="ui4-slot-card__identity"><h2>空存檔</h2><p>從這裡開始三年導師生涯。</p></div><div class="ui4-slot-card__actions">${button('建立新生涯',`new:${i}`,'class="ui4-slot-card__primary"')}<details class="ui4-slot-card__more"><summary>其他管理操作</summary><div class="ui4-slot-card__more-actions">${button('匯入存檔',`import:${i}`)}</div></details></div></article>`);
     continue;
@@ -403,11 +405,11 @@ async function showSlots(){
    const {readOnly:finished,status,action}=careerSlotStage(w),grade=w.grade,validGrade=[1,2,3].includes(grade)?'高'+'一二三'[grade-1]:'年級未確認';
    const totalYears='三年';
    rows.push(`<article class="panel slot ui4-slot-card"><header class="ui4-slot-card__top"><span class="ui4-slot-card__number">SLOT ${i}</span><span class="ui4-slot-card__status ${finished?'ui4-slot-card__status--done':''}">${status}</span></header><div class="ui4-slot-card__identity"><h2>${esc(w.teacherName)}</h2><p>${esc(w.subject)}教師 <span aria-hidden="true">・</span> 任教第 ${w.tenure} 年</p>${metadataOnly?'<small>摘要 · 開啟時驗證完整存檔</small>':''}</div><div class="ui4-slot-card__meta"><div><span>遊戲日期</span><strong>${esc(w.date)}</strong></div><div><span>班級年級</span><strong>${validGrade}</strong></div><div><span>生涯進度</span><strong>第 ${w.serviceYear} 年／${totalYears}</strong></div></div><div class="ui4-slot-card__actions">${button(action,`load:${i}`,'class="ui4-slot-card__primary"')}<details class="ui4-slot-card__more"><summary>存檔管理</summary><div class="ui4-slot-card__more-actions">${button('匯出備份',`export:${i}`)}${button('覆蓋建立新生涯',`new:${i}`)}${button('匯入覆蓋',`import:${i}`)}${button('刪除存檔',`delete:${i}`,'class="ui4-slot-card__danger"')}</div></details></div></article>`);
-  }catch(e){rows.push(`<article class="panel slot ui4-slot-card"><header class="ui4-slot-card__top"><span class="ui4-slot-card__number">SLOT ${i}</span></header><p class="error">無法讀取：${esc(e.code==='VERSION'?'此槽保留舊版存檔，新版使用 v3，不會自動覆蓋。':e.message)}</p><div class="ui4-slot-card__actions">${button('從備份復原',`recover-import:${i}`)}<p>必須有可驗證的 v3 備份及原槽識別資料。系統不會先清空原槽。</p></div></article>`);}
+  }catch(e){dropSlotMenuWorker();rows.push(`<article class="panel slot ui4-slot-card"><header class="ui4-slot-card__top"><span class="ui4-slot-card__number">SLOT ${i}</span></header><p class="error">無法讀取：${esc(e.code==='VERSION'?'此槽保留舊版存檔，新版使用 v3，不會自動覆蓋。':e.message)}</p><div class="ui4-slot-card__actions">${button('從備份復原',`recover-import:${i}`)}<p>必須有可驗證的 v3 備份及原槽識別資料。系統不會先清空原槽。</p></div></article>`);}
  }
  set(`<main class="screen ui4-slots-screen"><header class="ui4-slots-screen__header"><p class="ui4-setup__eyebrow">LOCAL SAVE DATA</p><h1>選擇存檔</h1><p>三個存檔保存在此瀏覽器。重要進度建議定期匯出備份。</p></header><div class="slots">${rows.join('')}</div><footer class="ui4-slots-screen__footer">${button('返回首頁','home')}</footer></main>`);
 }
-function draftStart(i){slot=i;draft={difficulty:'normal',subject:'國文',abilityDraft:createDirectAbilityDraft(seed(),'normal'),seed:seed(),careerKey:crypto.randomUUID(),taipeiDate:taipeiDate(),surname:'',givenName:'',nameMemoryWarning:false};proposal=null;showDifficulty();}
+function draftStart(i){dropSlotMenuWorker();slot=i;draft={difficulty:'normal',subject:'國文',abilityDraft:createDirectAbilityDraft(seed(),'normal'),seed:seed(),careerKey:crypto.randomUUID(),taipeiDate:taipeiDate(),surname:'',givenName:'',nameMemoryWarning:false};proposal=null;showDifficulty();}
 function showDifficulty(){
  screen='difficulty';
  const descriptions={easy:['資深導師','從任教第 20 年起步，帶著長期教學經驗面對新的一屆。'],normal:['中堅導師','從任教第 10 年起步，既有經歷與新的難題並存。'],hard:['新進導師','從任教第 1 年起步，以新手身分迎接校園日常。']};
@@ -499,7 +501,11 @@ function selectRecoveryBackup(target){
  };
  input.click();
 }
-async function load(i){screen='loading';dropTransactionWorker();dropProjectionWorker();clearPresentationBuffers();resetNotebook();slot=i;set('<main class="screen"><p role="status">正在讀取並驗證存檔…</p></main>');try{const {record}=await workerRead({slot:i,cacheRead:true});if(!record.payload)throw Error('存檔是空的');current={snapshot:()=>record};openingPage=0;ceremonyPage=0;showGame();}catch(error){showHome();throw error;}}
+async function load(i){screen='loading';dropTransactionWorker();dropProjectionWorker();clearPresentationBuffers();resetNotebook();slot=i;set('<main class="screen"><p role="status">正在讀取並驗證存檔…</p></main>');try{const lease=transactionWorker={slot:i,worker:takeSlotMenuWorker()??makeSaveWorker(),timer:null,pending:false,invalidate:false};
+ const {record,transactionRetained}=await workerRead({slot:i,primeTransaction:true,transactionLease:true},{worker:lease.worker,retain:true});
+ if(transactionWorker!==lease||!transactionRetained)throw Error('存檔載入工作階段沒有保留');
+ lease.timer=setTimeout(()=>{if(transactionWorker===lease)dropTransactionWorker();},TRANSACTION_WORKER_IDLE_MS);
+ if(!record.payload)throw Error('存檔是空的');current={snapshot:()=>record};openingPage=0;ceremonyPage=0;showGame();}catch(error){showHome();throw error;}}
 // Widgets share one detached read-only snapshot; every transaction replaces current.
 let displayedSession=null,displayedWorld=null,displayedToken=null;
 function gameData(){if(displayedSession!==current){displayedSession=current;const snap=current.snapshot();displayedWorld=snap.payload.world;displayedToken=snap.token;}return displayedWorld;}
@@ -702,10 +708,23 @@ function progressionControls(w){
  if(choices.length)return '<div class="row">'+choices.map(([id,label])=>
   button(label,id===next.request.operations[0].activity?'progress':'routine:'+id)).join('')+'</div>';
  return next.status==='action'?`<p>${button(next.label,'progress')}</p>`+vacationControls(w):`<p role="status">${esc(next.label??({ 'review-required':'請先閱讀學期報告','attention-required':'請先處理事件','failed':'本次任期已結束',boundary:'已到結算邊界' }[next.status]??''))}</p>`;}
-function forgetCurrentView(){dropTransactionWorker();dropProjectionWorker();clearPresentationBuffers();directionDeferred.clear();endingPlayback=null;resetNotebook();current=null;displayedSession=null;displayedWorld=null;displayedToken=null;}
+function forgetCurrentView(){dropSlotMenuWorker();dropTransactionWorker();dropProjectionWorker();clearPresentationBuffers();directionDeferred.clear();endingPlayback=null;resetNotebook();current=null;displayedSession=null;displayedWorld=null;displayedToken=null;}
 const writesSave=data=>['request','initialize','restart','replaceOpening','import','reviewedImport','delete','retry','summerAdvance','recoveryImport'].some(k=>Object.hasOwn(data,k));
 const makeSaveWorker=()=>new Worker(new URL('./progress-worker.js',import.meta.url),{type:'module'});
-let projectionWorker=null,transactionWorker=null;
+let projectionWorker=null,transactionWorker=null,slotMenuWorker=null,slotMenuTimer=null;
+function takeSlotMenuWorker(){
+ const old=slotMenuWorker;slotMenuWorker=null;clearTimeout(slotMenuTimer);return old;
+}
+function dropSlotMenuWorker(){takeSlotMenuWorker()?.terminate();}
+async function slotMenuSummary(slot){
+ // One metadata-only worker for the three summary reads. Opening can take
+ // this worker (and its loaded modules), never a cached slot authority.
+ clearTimeout(slotMenuTimer);
+ const worker=slotMenuWorker??=makeSaveWorker();
+ const result=await workerRead({slot,summary:true},{worker,retain:true});
+ if(slotMenuWorker===worker)slotMenuTimer=setTimeout(dropSlotMenuWorker,15_000);
+ return result;
+}
 const TRANSACTION_WORKER_IDLE_MS=45_000;
 function dropTransactionWorker(){
  const prior=transactionWorker;transactionWorker=null;
@@ -747,8 +766,7 @@ if(saveChanges)saveChanges.onmessage=({data})=>{
 };
 document.addEventListener('visibilitychange',()=>{
  if(!document.hidden)void checkOpenView();
- else if(transactionWorker?.pending)transactionWorker.invalidate=true;
- else dropTransactionWorker();
+ else {dropSlotMenuWorker();if(transactionWorker?.pending)transactionWorker.invalidate=true;else dropTransactionWorker();}
 });
 window.addEventListener('focus',()=>void checkOpenView());
 // Also catches older tabs without notifications and a writer interrupted
@@ -764,7 +782,7 @@ setInterval(()=>{
   if(authority)void projectionRead({slot,checkViewToken:true,maintainReading:true,token,authority}).catch(()=>{});
  }
 },5000);
-window.addEventListener('pagehide',()=>{dropProjectionWorker();dropTransactionWorker();});
+window.addEventListener('pagehide',()=>{dropSlotMenuWorker();dropProjectionWorker();dropTransactionWorker();});
 function dropProjectionWorker(){
  const old=projectionWorker;projectionWorker=null;
  if(old){clearTimeout(old.timer);old.controller.abort();old.worker.terminate();}
@@ -808,6 +826,12 @@ async function workerRead(data,{worker=null,retain=false,isolated=false,signal=n
   clearTimeout(lease.timer);lease.pending=true;
   try{
    const result=await workerRead({...data,transactionLease:true},{worker:lease.worker,retain:true,signal});
+   if(result.worldDelta){
+    const prior=current?.snapshot();
+    if(!prior?.payload?.world||!sameToken(prior.token,result.baseToken)||slot!==data.slot)
+     throw Object.assign(Error('顯示中的存檔與增量結果不同，請重新讀取。'),{code:'STALE'});
+    result.record.payload.world=finishDraft(applyRecorded(beginDraft(prior.payload.world),result.worldDelta));
+   }
    if(transactionWorker===lease){
     if(!result.transactionRetained||lease.invalidate||document.hidden)dropTransactionWorker();
     else lease.timer=setTimeout(()=>{if(transactionWorker===lease)dropTransactionWorker();},TRANSACTION_WORKER_IDLE_MS);

@@ -113,6 +113,7 @@ function summerOf(owner){
  }
  return owner.summer;
 }
+import {committedWorldDelta} from '../src/runtime/recorded-delta.js';
 const playerRecord=(record,summer)=>({payload:record.payload?{world:record.payload.world,
  graduationStage:record.payload.postGraduation?.stage??null,summer}:null,token:record.token,retryStreams:record.retryStreams});
 async function inputText(input){if(typeof input==='string')return input;if(input instanceof Blob)return input.text();throw new TypeError('Expected a JSON string or immutable file');}
@@ -121,7 +122,7 @@ self.onmessage=async({data})=>{
  busy=true;let storage,keepTransaction=false;
  try{
   // Separate clean preview saves do not overwrite older development careers.
-  const retainTransaction=data.transactionLease===true&&Object.hasOwn(data,'request');
+  const retainTransaction=data.transactionLease===true&&(Object.hasOwn(data,'request')||data.primeTransaction===true);
   const storyBase=new URL(data.storySourceBase??'../',self.location.href);
   if(transactionOwner&&(!retainTransaction||transactionOwner.slot!==data.slot||
      transactionOwner.client!==data.changeClient||transactionOwner.storyBase!==storyBase.href))await releaseTransactionOwner();
@@ -224,7 +225,7 @@ self.onmessage=async({data})=>{
    return;
   }
   dropResident();clearReview();
-  const session=transactionOwner?.session??await createStoredSession(storage,data.slot,{transactionSource:Object.hasOwn(data,'request'),resident:retainTransaction,async loadTgSource(world){
+  const session=transactionOwner?.session??await createStoredSession(storage,data.slot,{transactionSource:Object.hasOwn(data,'request')||data.primeTransaction===true,resident:retainTransaction,async loadTgSource(world){
    const base=storyBase;
    if(base.origin!==self.location.origin)throw Error('正式故事來源必須同源');
    const reservation=tgCurrentCareerReservation(world);
@@ -235,6 +236,7 @@ self.onmessage=async({data})=>{
     return new Uint8Array(await response.arrayBuffer());
    });
   }});
+  const previous=data.request?session.playerSnapshot({forTransport:true}):null;
   const before=data.request?new Set(session.savedGivenNames()):null;
   let nameMemoryWarning=false;
   async function rememberCommitted(names){try{await rememberNames({factory:indexedDB,namespace:'development',names});}catch(error){nameMemoryWarning=true;console.warn('Name history could not be updated',error);}}
@@ -269,12 +271,26 @@ self.onmessage=async({data})=>{
   if(data.delete){await session.delete({expectedToken:data.expectedToken,confirmed:data.confirmed});self.postMessage({ok:true});return;}
   if(data.summary&&!data.writeCheck){await replySlotSummary();return;}
   const record=session.playerSnapshot({forTransport:true});
-  if(retainTransaction&&session.canResume()){
+  if(data.primeTransaction){
+   const t=performance.now(),slotAuthority=await storage.inspect(data.slot,{readView:true});
+   if(!record.payload||!sameToken(record.token,slotAuthority.token))throw stale();
+   record.authority=slotAuthority.authority;
+   globalThis.phase26gPerf?.('current-worker-prime-fence',t);
+  }
+  if(retainTransaction&&(data.primeTransaction||session.canResume())){
    transactionOwner={storage,session,slot:data.slot,client:data.changeClient,storyBase:storyBase.href};
    transactionTimer=setTimeout(()=>{void releaseTransactionOwner();},TRANSACTION_IDLE_MS);
    keepTransaction=true;
   }
-  self.postMessage({ok:true,record,nameMemoryWarning,transactionRetained:keepTransaction,
+  const proposed=record.payload?.world,origin=previous?.payload?.world;
+  const tick=performance.now();
+  let worldDelta;
+  if(origin&&proposed&&sameToken(data.expectedToken,previous.token)){
+   worldDelta=committedWorldDelta(proposed,origin);
+   if(worldDelta)record.payload.world=null;
+  }
+  globalThis.phase26gPerf?.(worldDelta?'worker-delta-reply':'worker-full-reply',tick,{edits:worldDelta?.length??null});
+  self.postMessage({ok:true,record,...(worldDelta?{worldDelta,baseToken:previous.token}:{}),nameMemoryWarning,transactionRetained:keepTransaction,
    ...(data.writeCheck?{writeOutcome:session.inspectWrite(data.writeCheck,assessSaveWrite)}:{})});
  }catch(error){self.postMessage({ok:false,message:error.message,code:error.code});}
  finally{

@@ -1,3 +1,4 @@
+import {firstJournalRow} from './history-query.js';
 import {pendingPhase20Avg} from './phase20-avg-state.js';
 import {isIntegratedDirectCareer} from './phase20-rules.js';
 import {gradeAt} from '../calendar/calendar.js';
@@ -24,7 +25,7 @@ export function initializeHomeroom(w){
 }
 const hasPriorResultForCurrentPeriod=w=>r(w).history.some(h=>h.type==='annual-success'&&h.data.year===w.position.serviceYear)&&
  !(isIntegratedDirectCareer(w)&&gradeAt(w.position.date,r(w).plan.startYear)>w.position.serviceYear);
-export const failureResult=w=>r(w).history.find(h=>h.type==='annual-failure'&&h.data.year===w.position.serviceYear)??null;
+export const failureResult=w=>firstJournalRow(w,'annual-failure',h=>h.data.year===w.position.serviceYear)??null;
 export function crisisObservation(w){
  const date=w.position.date,last=r(w).history.findLast(h=>h.type==='crisis-observation'),states=worldCrisisStates(w.numeric.evolution.world),risk=crisisFromStates(states);
  const elapsed=last?Math.max(0,dayNumber(date)-dayNumber(last.at.date)):0;

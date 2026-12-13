@@ -1,3 +1,4 @@
+import {hasAppendOnlyPrefix} from './tracked-cow.js';
 import {applyTransferRecognition,transferRecognitionInput} from './transfer-academics.js';
 export {EIGHT_CAMPUS_POLICY,competitionLabel} from '../academics/campus-competition.js';
 import {COMPLETE_RECORDS,COMPLETE_RECORDS_KEY} from '../academics/complete-records.js';
@@ -25,7 +26,7 @@ export const earlierAdmissionLabel=(programmeId,route)=>route==='special'&&/^gro
  '校系資格待核對':admissionProgrammeLabel(programmeId);
 const runtime=w=>w.extensions['teacher-hell/world'];
 const equal=(a,b)=>canonicalData(a)===canonicalData(b);
-export const academicVersion=w=>runtime(w).history.find(h=>h.type==='academic')?.data.version??runtime(w).history.findLast(h=>h.type==='retry')?.data.academicPolicy??2;
+export const academicVersion=w=>trustedVersion(w)??runtime(w).history.find(h=>h.type==='academic')?.data.version??runtime(w).history.findLast(h=>h.type==='retry')?.data.academicPolicy??2;
 const versionOf=s=>s.version??1;
 const addDays=(date,n)=>new Date(Date.parse(date+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);
 const annualAverage=(autumn,spring,pass,version)=>{const registered=c=>c.makeup?.registered??(c.makeup?c.makeup.mark>=pass?pass:Math.round(c.makeup.mark):0);return score((Math.max(version===2?autumn.originalMark??autumn.mark:autumn.mark,registered(autumn))+Math.max(version===2?spring.originalMark??spring.mark:spring.mark,registered(spring)))/2);};
@@ -39,7 +40,90 @@ function termForInput(s,input){
 }
 // Only an exclusive, unpublished transaction/ordered-command draft may follow its journal.
 // Import validation still independently replays every academic row below.
-const projections=new WeakMap();
+const projections=new WeakMap(), committedProjections=new WeakMap(), pendingProjections=new WeakMap();
+const academicHead=w=>JSON.stringify(w.random.academics??w.random.events);
+const binding=w=>JSON.stringify([w.identity.careerId,w.identity.attemptId,w.versions.rules,runtime(w).plan.calendarVersion]);
+function freezeOwnedProjection(x){
+ if(!x||typeof x!=='object'||Object.isFrozen(x))return;
+ for(const child of Object.values(x))freezeOwnedProjection(child);
+ Object.freeze(x);
+}
+function snapshot(w,state,version,hasPolicy){
+ const r=runtime(w);
+ freezeOwnedProjection(state);
+ return {history:r.history,revision:r.revision,identity:binding(w),head:academicHead(w),state,version,hasPolicy};
+}
+function trustedVersion(w){
+ const f=projections.get(w);
+ return f?.stored&&f.hasPolicy&&validStoredPrefix(w,f)?f.version:undefined;
+}
+function validStoredPrefix(w,f){
+ const r=runtime(w);
+ return binding(w)===f.identity&&hasAppendOnlyPrefix(r.history,f.prefix);
+}
+// The only cold seed comes from the existing strict validator's private,
+// synchronous proof for this exact, already immutable restored world.
+export function retainCheckedAcademicProjection(w,proof,{proposal=false}={}){
+ const checked=checkedAcademics.get(proof);
+ if(!checked||checked.history!==runtime(w).history||!Object.isFrozen(w)||!Object.isFrozen(checked.history))return;
+ const target=proposal?pendingProjections:committedProjections;
+ target.set(w,snapshot(w,checked.state,checked.version,checked.lastAcademic>=0));
+}
+// Called only after the storage layer's native commit resolves and it arms
+// the resulting exact object as the next source. No file or worker message
+// can construct a draft frame or publish speculative state.
+export function promoteStoredAcademicProjection(w){
+ const next=pendingProjections.get(w);
+ pendingProjections.delete(w);
+ if(next&&Object.isFrozen(w)&&next.history===runtime(w).history)committedProjections.set(w,next);
+ globalThis.phase26gPerf?.('academic-resident-publish',performance.now(),{retained:committedProjections.has(w)});
+}
+export function withStoredDraftAcademicProjection(w,prior,work){
+ const before=committedProjections.get(prior),r=runtime(prior);
+ if(!before||before.history!==r.history||before.revision!==r.revision||before.identity!==binding(prior)||
+    before.head!==academicHead(prior)||!Object.isFrozen(prior))return {result:work(false)};
+ const frame={stored:true,prefix:before.history,identity:before.identity,state:before.state,version:before.version,
+  hasPolicy:before.hasPolicy,head:before.head,cursor:before.history.length,seen:[],detached:false};
+ need(!projections.has(w),'academic projection already owned');
+ projections.set(w,frame);
+ try{
+  const result=work(true);
+  if(result.duplicate||!frame.stored||!validStoredPrefix(w,frame))return {result};
+  if(!updateStoredProjection(w,frame))return {result};
+  // The immutable COW successor, not this draft, will be the handoff key.
+  return {result,stage:next=>{
+   const nextHistory=runtime(next).history;
+   if(nextHistory.length===frame.cursor&&binding(next)===frame.identity&&academicHead(next)===frame.head)
+    pendingProjections.set(next,snapshot(next,frame.state,frame.version,frame.hasPolicy));
+   globalThis.phase26gPerf?.('academic-resident-stage',performance.now(),{staged:pendingProjections.has(next)});
+  }};
+ }finally{projections.delete(w);}
+}
+function updateStoredProjection(w,f){
+ const t=performance.now(),history=runtime(w).history,head=academicHead(w),version=academicVersion(w);
+ if(!validStoredPrefix(w,f)||history.length<f.cursor||version!==f.version||
+    !f.seen.every((row,i)=>row===history[f.prefix.length+i]))return false;
+ let random=f.head,academicRows=0;
+ for(let i=f.cursor;i<history.length;i++){
+  const h=history[i];
+  if(h.order!==i+1||h.attemptId!==w.identity.attemptId||h.type==='retry')return false;
+  if(h.type!=='academic')continue;
+  if(h.data.version!==version||JSON.stringify(h.data.randomBefore)!==random)return false;
+  random=JSON.stringify(h.data.randomAfter);academicRows++;
+ }
+ if(random!==head)return false;
+ if(academicRows){
+  if(!f.detached){f.state=structuredClone(f.state);f.detached=true;}
+  replayAcademicProjection(w,f.state,history,f.cursor,null);
+ }
+ globalThis.phase26gPerf?.('academic-resident-suffix',t,{rows:academicRows,historyRows:history.length-f.cursor});
+ for(let i=f.cursor;i<history.length;i++){
+  const h=history[i];if(h.type==='academic')sealReplayEvidence(h.data);
+  Object.freeze(h);f.seen.push(h);
+ }
+ f.hasPolicy||=academicRows>0;f.head=head;f.cursor=history.length;
+ return true;
+}
 export const withAcademicProjection=(w,work)=>projectionScope(w,work,false);
 // This entry point is reserved for the detached writable transaction world.
 // Existing validation views may share rows or advance by historical slices.
@@ -63,18 +147,28 @@ function sealReplayEvidence(value){
  Object.freeze(value);
 }
 function replayAcademicProjection(w,s,history,start,rows){
+ const t=performance.now();let count=0;
  for(let i=start;i<history.length;i++){
   const h=history[i];
   if(rows){
    if(h.type==='academic'||h.type==='retry')sealReplayEvidence(h.data);
    Object.freeze(h);rows.push(h);
   }
+  if(h.type==='academic')count++;
   if(h.type==='academic')applyAcademic(s,structuredClone(h.data.input),restoreRandom(h.data.randomBefore),h.data.version);
  }
+ globalThis.phase26gPerf?.('academic-replay',t,{rows:count,historyRows:history.length-start});
  return s;
 }
 function academicProjection(w){
- const history=runtime(w).history,version=academicVersion(w),owned=projections.get(w);
+ const history=runtime(w).history,owned=projections.get(w);
+ if(owned?.stored){
+  if(updateStoredProjection(w,owned))return owned.state;
+  // Unrecognized history shape or RNG goes back to the existing replay
+  // path, without handing any projection from this proposal to the session.
+  Object.assign(owned,{stored:false,guarded:true,state:null,rows:[],identity:null,history:null});
+ }
+ const version=academicVersion(w);
  if(!owned)return replayAcademicProjection(w,emptyAcademics(version),history,0,null);
  if(!owned.guarded){
   // Retain the forward-only contract of the independent checked views and

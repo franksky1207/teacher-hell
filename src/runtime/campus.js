@@ -1,3 +1,4 @@
+import {journalRows,firstJournalRow,lastJournalRow,indexedReference,pendingReferenceEvents} from './history-query.js';
 import {isDirectCareer} from './phase20-rules.js';
 import {issueFollowupAllowed} from './event-candidates.js';
 import {rejectedIssueReservation} from './issue-candidates.js';
@@ -14,16 +15,26 @@ import { assertShape } from '../player/panel.js';
 import { formalSlot,isFormal } from './schedule.js';
 const r=w=>w.extensions['teacher-hell/world'];
 const need=(ok,message)=>{if(!ok)throw new RangeError(`CAMPUS: ${message}`);};
-export function schoolEnabled(w){return r(w).history.some(h=>h.type==='academic');}
-export function pendingSchoolEvent(w){const state=r(w),stories=new Map(state.history.filter(h=>h.type==='story').map(h=>[h.eventId,h.data.state])),admitted=new Set(w.events.map(e=>e.id));return state.history.some(h=>h.type==='event-selection'&&h.data.selected.some(s=>s.date===w.position.date&&s.slotId===w.position.slotId&&!retiredAftercareReservation(w,s.eventId)&&!rejectedIssueReservation(w,s.eventId)&&!admitted.has(s.eventId)))||w.events.some(e=>{const story=stories.get(e.id);return e.choice&&e.choice.confirmedOptionId===null||story&&story.mode!=='ended'&&(story.mode!=='waiting'||story.dueDate<=w.position.date&&permitsStoryFollowup(w,e)&&issueFollowupAllowed(w,e.id));});}
-export function readSchoolTodos(w){return w.events.filter(e=>e.type==='cumulative').map(e=>{const state=r(w).history.findLast(h=>h.type==='story'&&h.eventId===e.id)?.data.state,life=r(w).history.findLast(h=>h.type==='event-lifecycle'&&h.eventId===e.id)?.data.status;return {eventId:e.id,state:state?.mode==='ended'||life==='ended'?'completed':state?.mode==='waiting'&&state.dueDate>w.position.date?'deferred':'pending',eligible:!!state&&state.mode==='waiting'&&state.dueDate<=w.position.date&&issueFollowupAllowed(w,e.id)&&!formalSlot(w).slot.protected,dueDate:state?.dueDate??null};});}
-export function schoolEventOccupied(w){return r(w).history.some(h=>h.cursor===r(w).plan.cursor&&h.eventId&&w.events.some(e=>e.id===h.eventId&&!/^(procedure:|activity:)/.test(e.definitionId)));}
+export function schoolEnabled(w){return !!firstJournalRow(w,'academic');}
+export function pendingSchoolEvent(w){
+ const stories=new Map(journalRows(w,'story').map(h=>[h.eventId,h.data.state]));
+ if(firstJournalRow(w,w.position.date,h=>h.type==='event-selection'&&h.data.selected.some(s=>s.date===w.position.date&&
+  s.slotId===w.position.slotId&&!retiredAftercareReservation(w,s.eventId)&&!rejectedIssueReservation(w,s.eventId)&&
+  !indexedReference(w,'events',s.eventId)),'date'))return true;
+ const unended=[...stories].filter(([,state])=>state?.mode!=='ended').map(([id])=>id);
+ const candidates=pendingReferenceEvents(w,unended)??w.events;
+ return candidates.some(e=>{const story=stories.get(e.id);return e.choice&&e.choice.confirmedOptionId===null||
+  story&&story.mode!=='ended'&&(story.mode!=='waiting'||story.dueDate<=w.position.date&&permitsStoryFollowup(w,e)&&issueFollowupAllowed(w,e.id));});
+}
+export function readSchoolTodos(w){return w.events.filter(e=>e.type==='cumulative').map(e=>{const state=lastJournalRow(w,e.id,h=>h.type==='story','event')?.data.state,life=lastJournalRow(w,e.id,h=>h.type==='event-lifecycle','event')?.data.status;return {eventId:e.id,state:state?.mode==='ended'||life==='ended'?'completed':state?.mode==='waiting'&&state.dueDate>w.position.date?'deferred':'pending',eligible:!!state&&state.mode==='waiting'&&state.dueDate<=w.position.date&&issueFollowupAllowed(w,e.id)&&!formalSlot(w).slot.protected,dueDate:state?.dueDate??null};});}
+export function schoolEventOccupied(w){return !!firstJournalRow(w,r(w).plan.cursor,h=>h.eventId&&w.events.some(e=>e.id===h.eventId&&!/^(procedure:|activity:)/.test(e.definitionId)),'cursor');}
 export function schoolActions(w){
  need(isFormal(r(w).plan),'formal calendar required');const {day,slot}=formalSlot(w),id=w.position.slotId;
  if(aftercareActive(w))return pendingSchoolEvent(w)?[]:['aftercare-admin','rest','private-life','todo'];
- if(!slot.protected&&(pendingSchoolEvent(w)||schoolEventOccupied(w)))return [];
+ const pending=!slot.protected&&pendingSchoolEvent(w);
+ if(!slot.protected&&(pending||schoolEventOccupied(w)))return [];
  if(slot.protected||['exam','assembly','class-meeting'].includes(slot.kind)||['lunch','noon','dinner'].includes(id))return ['automatic'];
- if(pendingSchoolEvent(w))return [];
+ if(pending)return [];
  if(id==='early')return ['routine','classwork','class-talk'];
  if(slot.kind==='period')return ['automatic'];
  if(id.startsWith('study')||day.kind==='grade3-saturday'&&id!=='private')return ['supervise','todo'];
@@ -31,7 +42,7 @@ export function schoolActions(w){
  return ['rest','private-life','todo'];
 }
 export function compileCampus(w,activity){
- const {day,slot}=formalSlot(w),state=r(w);need(slot.kind!=='period','ordinary calendar period does not generate a campus result');need(!state.history.some(h=>h.type==='campus'&&h.cursor===state.plan.cursor),'slot already has a school outcome');
+ const {day,slot}=formalSlot(w),state=r(w);need(slot.kind!=='period','ordinary calendar period does not generate a campus result');need(!firstJournalRow(w,state.plan.cursor,h=>h.type==='campus','cursor'),'slot already has a school outcome');
  need(schoolActions(w).includes(activity)&&activity!=='todo','choose a legal free action; real todos use their story continuation');
  // Fixed activity still occurs when a formal event occupies this slot; no free benefit.
  if(pendingSchoolEvent(w))need(activity==='automatic','formal event has priority');

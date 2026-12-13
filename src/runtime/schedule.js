@@ -1,3 +1,4 @@
+import {firstJournalRow,pendingReferenceEvents} from './history-query.js';
 import { SCHOOL_SUBJECTS } from '../world/school-subjects.js';
 import {rejectedIssueReservation} from './issue-candidates.js';
 import {currentPCareerStory,pAllowsTG,pCareerAction} from './p-career-state.js';
@@ -64,7 +65,7 @@ export function guardCalendarOperation(world,command,op){
  assertShape(context,context.kind==='activity'?['kind','activityId']:['kind']);
  need(['formal-event','activity','procedure','routine'].includes(context.kind),'CALENDAR_CONTEXT','Unknown calendar result channel');
  if(aftercareActive(world)&&op.type==='open-event'&&context.kind==='formal-event')need(world.extensions['teacher-hell/world'].history.some(h=>h.type==='event-selection'&&h.data.selected.some(s=>s.eventId===op.event.id))&&!retiredAftercareReservation(world,op.event.id),'AFTERCARE','Aftercare formal events require a qualified registered reservation');
- need(op.type==='transition-school-year'||op.type==='settle-school-year'||op.type==='read-semester-review'||op.type==='advance-time'||op.type==='aftercare-week'||!world.extensions['teacher-hell/world'].history.some(h=>h.type==='slot-complete'&&h.cursor===plan.cursor),'TIME_BARRIER','Completed slot is closed to further work; advance before starting another action');
+ need(op.type==='transition-school-year'||op.type==='settle-school-year'||op.type==='read-semester-review'||op.type==='advance-time'||op.type==='aftercare-week'||!firstJournalRow(world,plan.cursor,h=>h.type==='slot-complete','cursor'),'TIME_BARRIER','Completed slot is closed to further work; advance before starting another action');
  if(['academic','campus','school-action','institution'].includes(op.type))need(context.kind==='routine'||context.kind==='procedure','CALENDAR_CONTEXT','School operations require routine/procedure context');
  if(['advance-time','finish-slot','plan-vacation'].includes(op.type))return;
  const domain=['story','draw-events','admit-event','event-lifecycle','event-exposure','school','open-event','fact','link-fact','claim','learn','belief','reveal','result','confirm-choice','stage','enrollment-reference','role'].includes(op.type);
@@ -86,14 +87,14 @@ export function guardCalendarOperation(world,command,op){
 export function finishCalendarSlot(world,op){
  assertShape(op,['type','completedActivityIds']);const r=world.extensions['teacher-hell/world'];need(isFormal(r.plan),'CALENDAR','Formal slot completion requires calendar');
  const {slot}=formalSlot(world);need(Array.isArray(op.completedActivityIds)&&new Set(op.completedActivityIds).size===op.completedActivityIds.length&&JSON.stringify([...op.completedActivityIds].sort())===JSON.stringify([...slot.activityIds].sort()),'TIME_BARRIER','Must acknowledge exactly the occupied activities');
- need(!r.history.some(h=>h.type==='event-selection'&&h.data.selected.some(s=>s.date===world.position.date&&s.slotId===world.position.slotId&&!retiredAftercareReservation(world,s.eventId)&&!rejectedIssueReservation(world,s.eventId)&&!world.events.some(e=>e.id===s.eventId))),'TIME_BARRIER','Admit the locked event before leaving its slot');
- need(!world.events.some(e=>e.choice&&e.choice.confirmedOptionId===null),'TIME_BARRIER','Unresolved player decision blocks time');
- need(!r.history.some(h=>h.type==='slot-complete'&&h.cursor===r.plan.cursor),'DUPLICATE','Slot already completed');
+ need(!firstJournalRow(world,'event-selection',h=>h.data.selected.some(s=>s.date===world.position.date&&s.slotId===world.position.slotId&&!retiredAftercareReservation(world,s.eventId)&&!rejectedIssueReservation(world,s.eventId)&&!world.events.some(e=>e.id===s.eventId))),'TIME_BARRIER','Admit the locked event before leaving its slot');
+ need(!(pendingReferenceEvents(world)??world.events).some(e=>e.choice&&e.choice.confirmedOptionId===null),'TIME_BARRIER','Unresolved player decision blocks time');
+ need(!firstJournalRow(world,r.plan.cursor,h=>h.type==='slot-complete','cursor'),'DUPLICATE','Slot already completed');
 }
 export function advanceFormalSlot(world,op){
  const r=world.extensions['teacher-hell/world'];need(op.steps===1,'TIME_BARRIER','Formal time advances exactly one legal slot; vacation drivers must stop at each required operation');
- need(r.history.some(h=>h.type==='slot-complete'&&h.cursor===r.plan.cursor),'TIME_BARRIER','Complete current slot before advancing');
- need(!world.events.some(e=>e.choice&&e.choice.confirmedOptionId===null),'TIME_BARRIER','Unresolved player decision blocks time');
+ need(firstJournalRow(world,r.plan.cursor,h=>h.type==='slot-complete','cursor'),'TIME_BARRIER','Complete current slot before advancing');
+ need(!(pendingReferenceEvents(world)??world.events).some(e=>e.choice&&e.choice.confirmedOptionId===null),'TIME_BARRIER','Unresolved player decision blocks time');
  const next=nextPosition(world.position,r.plan.startYear,planMode(r.plan),r.plan.calendarVersion);
  world.position=next;r.plan.cursor=cursorFor(next.date,next.slotId,r.plan.startYear,r.plan.calendarVersion);
 }
@@ -166,7 +167,7 @@ export function nextVacationOperation(world){
 /** Milestones are permissions for the later annual controller, never a pass/fail verdict. */
 export function calendarMilestones(world){
  const plan=world.extensions['teacher-hell/world'].plan;need(isFormal(plan),'CALENDAR','Formal calendar required');
- const {day}=formalSlot(world),complete=world.extensions['teacher-hell/world'].history.some(h=>h.type==='slot-complete'&&h.cursor===plan.cursor),lastSlot=day.slots.at(-1).id===world.position.slotId;
+ const {day}=formalSlot(world),complete=firstJournalRow(world,plan.cursor,h=>h.type==='slot-complete','cursor'),lastSlot=day.slots.at(-1).id===world.position.slotId;
  const ready=complete&&lastSlot&&!world.events.some(e=>e.choice&&e.choice.confirmedOptionId===null),y=Number(world.position.date.slice(0,4)),meta=yearData(y);
  return {semesterReviewReady:ready&&day.finalReview,annualSettlementReady:ready&&day.annualBoundary,postAnnualSummer:y>plan.startYear&&world.position.date>meta.springFinal&&world.position.date<meta.autumnStart,backgroundProceduresContinue:true};
 }

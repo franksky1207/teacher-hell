@@ -1,3 +1,4 @@
+import {journalRows,firstJournalRow,lastJournalRow} from './history-query.js';
 import { aftercareOwnsSlot } from './aftercare-calendar.js';
 /** Saved semester reports. History is the authority; viewing never samples or settles. */
 import { ABILITY_NAMES, assertShape } from '../player/panel.js';
@@ -11,8 +12,8 @@ const runtime=w=>w.extensions['teacher-hell/world'];
 const need=(ok,message)=>{if(!ok)throw new RangeError(message);};
 const equal=(a,b)=>canonicalData(a)===canonicalData(b);
 const abilities=w=>{const p=deriveWorldPanel(w.numeric.evolution.world);return Object.fromEntries(ABILITY_NAMES.map(n=>[n,p[n]]));};
-const reports=w=>runtime(w).history.filter(h=>h.type==='semester-review');
-const reads=w=>runtime(w).history.filter(h=>h.type==='semester-review-read');
+const reports=w=>journalRows(w,'semester-review');
+const reads=w=>journalRows(w,'semester-review-read');
 
 /** Opt-in initialization only at the untouched, real first summer opening. Existing
  * engineering date baselines must not be presented as completed semester play. */
@@ -69,11 +70,11 @@ export function representativeEvents(world,fromOrder,untilOrder){
 export function semesterReviewData(world){
  const baseline=world.extensions[REVIEW_KEY];if(!baseline)return null;
  const r=runtime(world),day=calendarDay(world.position.date,gradeAt(world.position.date,r.plan.startYear),r.plan.calendarVersion);
- if(!day.finalReview||day.slots.at(-1).id!==world.position.slotId||!r.history.some(h=>h.type==='slot-complete'&&h.cursor===r.plan.cursor))return null;
+ if(!day.finalReview||day.slots.at(-1).id!==world.position.slotId||!firstJournalRow(world,r.plan.cursor,h=>h.type==='slot-complete','cursor'))return null;
  const previous=reports(world).at(-1),periodId=world.position.statisticsPeriodId;
  if(reports(world).some(h=>h.data.periodId===periodId))return null;
  need(!pendingSemesterReview(world),'Read the previous semester report first');
- need(!world.events.some(e=>{const story=r.history.findLast(h=>h.type==='story'&&h.eventId===e.id)?.data.state;return e.choice&&e.choice.confirmedOptionId===null||story&&story.mode!=='ended'&&(story.mode!=='waiting'||story.dueDate<=world.position.date); }),'Finish pending story presentation/decisions before the semester report');
+ need(!world.events.some(e=>{const story=lastJournalRow(world,e.id,h=>h.type==='story','event')?.data.state;return e.choice&&e.choice.confirmedOptionId===null||story&&story.mode!=='ended'&&(story.mode!=='waiting'||story.dueDate<=world.position.date); }),'Finish pending story presentation/decisions before the semester report');
  const start=previous?.data.end??baseline.abilities,end=abilities(world),fromOrder=previous?.order??1,untilOrder=r.history.length;
  return {version:1,periodId,from:previous?.at??baseline.at,fromOrder,untilOrder,start,end,delta:Object.fromEntries(ABILITY_NAMES.map(n=>[n,end[n]-start[n]])),events:representativeEvents(world,fromOrder,untilOrder),summary:'本期紀錄已保存；假期與尚未結束的事項依原時間繼續。'};
 }

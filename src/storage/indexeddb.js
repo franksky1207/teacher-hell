@@ -6,6 +6,13 @@ import { linkedSlotSummary, readLinkedSlotSummary, slotSummary, slotSummaryDiges
 import { ensure, WorldError } from '../runtime/model.js';
 import {largeSave,portableSaveChunks} from './save-json-chunks.js';
 const validatedWorlds=new WeakSet();
+import {createMaterializedStorage} from './materialized.js';
+export function createIndexedDBStorage(opts){
+ // The V5 adapter uses the same per-slot DB and V3 exchange format. Legacy
+ // packing remains available to exercises that explicitly test the old physical codec.
+ return opts.legacyPages===true?createWholeIndexedDBStorage(opts):createMaterializedStorage({
+   ...opts,unpackLegacy:unpackStoredText,registerWorld:w=>validatedWorlds.add(w)});
+}
 export function requireDurablyValidatedWorld(world){
   ensure(validatedWorlds.has(world),'UNVERIFIED_VIEW','Load and validate the authoritative stored world before reading its projections');
 }
@@ -103,7 +110,7 @@ export async function unpackStoredText(head,pages){
   finally{await reader.cancel().catch(()=>{});reader.releaseLock();}
   ensure(total===head.rawBytes,'CORRUPT','Expanded save size differs');return parts.join('');
 }
-export function createIndexedDBStorage({factory,namespace,testId, faults={},onCommit,maxRetainedRawBytes=MAX_RETAINED_RAW_BYTES}) {
+function createWholeIndexedDBStorage({factory,namespace,testId, faults={},onCommit,maxRetainedRawBytes=MAX_RETAINED_RAW_BYTES}) {
   ensure(factory&&typeof factory.open==='function','STORAGE','IndexedDB unavailable');
   ensure(['player','development','test'].includes(namespace),'NAMESPACE','Explicit storage namespace required');
   ensure(namespace!=='test'||(typeof testId==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.test(testId)),'NAMESPACE','Unique test namespace required');

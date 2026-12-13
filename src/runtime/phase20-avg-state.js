@@ -1,3 +1,4 @@
+import {lastJournalRow} from './history-query.js';
 import {isIntegratedDirectCareer} from './phase20-rules.js';
 import {assertShape} from '../player/panel.js';
 
@@ -10,7 +11,9 @@ export const isPhase20AvgOperation=o=>['phase20-avg-page','phase20-avg-finish'].
 export function pendingPhase20Avg(w){
  if(!isIntegratedDirectCareer(w))return null;
  const history=runtime(w).history;
- const source=history.findLast(h=>sourceKind(h));
+ const transfer=lastJournalRow(w,'school-movement-check',h=>sourceKind(h));
+ const failure=lastJournalRow(w,'annual-failure',h=>sourceKind(h));
+ const source=(transfer?.order??-1)>(failure?.order??-1)?transfer:failure;
  if(!source)return null;
  const last=history.findLast(h=>h.data?.sourceId===source.id&&h.type.startsWith('phase20-avg-'));
  return last?.type==='phase20-avg-finish'?null:{id:source.id,kind:sourceKind(source),page:last?.data.page??0,source};

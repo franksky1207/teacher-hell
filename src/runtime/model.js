@@ -1,3 +1,4 @@
+import {indexedReference} from './history-query.js';
 import {BALANCE_21D,BALANCE_21D_KEY,hasBalance21D} from '../player/phase21d-balance.js';
 import {validatePhase20Avg} from './phase20-avg-state.js';
 import {validateAcademicMovements} from './academic-movement.js';
@@ -108,22 +109,22 @@ function knowledgeIndex(world,draft){
 }
 export function findEvent(world,id) {
   const validation=validationReferences.get(world),draft=draftReferences.get(world);
-  const value=validation?validation.events.get(id):draft?appendIndex(draft.events,world.events,e=>e.id).get(id):world.events.find(event=>event.id===id);
+  const value=validation?validation.events.get(id):draft?appendIndex(draft.events,world.events,e=>e.id).get(id):indexedReference(world,'events',id);
   ensure(value,'REFERENCE',`Unknown event ${id}`);return value;
 }
 export function findFact(world,id) {
   const r=runtimeOf(world),validation=validationReferences.get(world),draft=draftReferences.get(world);
-  const value=validation?validation.facts.get(id):draft?appendIndex(draft.facts,r.facts,f=>f.id).get(id):r.facts.find(fact=>fact.id===id);
+  const value=validation?validation.facts.get(id):draft?appendIndex(draft.facts,r.facts,f=>f.id).get(id):indexedReference(world,'facts',id);
   ensure(value,'REFERENCE',`Unknown fact ${id}`);return value;
 }
 export function findClaim(world,id,version) {
   const r=runtimeOf(world),draft=!validationReferences.has(world)&&draftReferences.get(world);
-  const value=draft?appendIndex(draft.claims,r.claims,c=>key(c.id,c.versionId)).get(key(id,version)):r.claims.find(c=>c.id===id&&c.versionId===version);
+  const value=draft?appendIndex(draft.claims,r.claims,c=>key(c.id,c.versionId)).get(key(id,version)):indexedReference(world,'claims',id,version);
   ensure(value,'REFERENCE',`Unknown claim/version ${id}/${version}`);return value;
 }
 export function findKnowledge(world,actor,id,version) {
   const draft=!validationReferences.has(world)&&draftReferences.get(world);
-  return draft?knowledgeIndex(world,draft).get(key(actor,id,version)):runtimeOf(world).knowledge.find(k=>k.actorId===actor&&k.claimId===id&&k.versionId===version);
+  return draft?knowledgeIndex(world,draft).get(key(actor,id,version)):indexedReference(world,'knowledge',actor,id,version);
 }
 export function validatePosition(p) {
   assertShape(p,['date','slotId','schoolYearId','openingId','serviceYear','statisticsPeriodId']);
@@ -216,9 +217,20 @@ export function syncWorldKnowledgeReferences(world){
 }
 // Only fresh JSON parsed here can enter the validation hand-off. No caller
 // object, metadata, flag or previously cached world can assert this proof.
+import {beginDraft,finishDraft} from './tracked-cow.js';
 const immutableInputs=new WeakSet(),checkedInputs=new WeakSet(),ledgerOrigins=new WeakMap();
+const experimentalCowBase=new WeakMap();
+export function commitCompilerCow(world){
+ const base=experimentalCowBase.get(world);
+ if(!base)return world;
+ experimentalCowBase.delete(world);
+ const started=performance.now(),clean=finishDraft(world),r=runtimeOf(base);
+ ledgerOrigins.set(clean,{history:r.history,commits:r.commits,identity:base.identity,versions:base.versions,revision:r.revision});
+ globalThis.phase26gPerf?.('cow-materialize',started,{revision:runtimeOf(clean).revision});
+ return clean;
+}
 function sealTransactionData(node,shared=null){
-  if(node===null||typeof node!=='object')return;
+  if(node===null||typeof node!=='object'||Object.isFrozen(node))return;
   const prefix=shared?.get(node),values=Object.values(node);
   for(let i=0;i<values.length;i++){
     if(!prefix||i>=prefix.length||values[i]!==prefix[i])sealTransactionData(values[i],shared);
@@ -247,12 +259,7 @@ export function cloneCheckedTransactionSource(world,{shareLedger=false}={}){
   // Under the retained transaction contract the formal compiler may append,
   // but never change an existing ledger row. Share only these frozen rows;
   // other systems still own detached mutable data in the draft.
-  const r=runtimeOf(world);
-  const draft=structuredClone({...world,extensions:{...world.extensions,[WORLD_KEY]:{...r,history:[],commits:[]}}});
-  const next=runtimeOf(draft);
-  next.history=r.history.slice();next.commits=r.commits.slice();
-  ledgerOrigins.set(draft,{history:r.history,commits:r.commits,identity:world.identity,versions:world.versions,revision:r.revision});
-  return draft;
+  const output=beginDraft(world);experimentalCowBase.set(output,world);return output;
 }
 function checkedLedgerPrefix(world,prior){
   if(!prior)return null;
@@ -262,6 +269,30 @@ function checkedLedgerPrefix(world,prior){
     r.commits.length===prior.commits.length+1&&r.history.length>=prior.history.length,
     'LEDGER','A verified ledger successor must append to the same career and attempt');
   return prior;
+}
+// TEST-002: accept exactly this frozen successor of the native claimed world.
+ // Ownership was established at the strict read or prior successful IDB write.
+export function certifyExperimentalTransition(world,prior) {
+  const origin=ledgerOrigins.get(world),before=runtimeOf(prior);
+  if(!origin||origin.history!==before.history||origin.commits!==before.commits)return false;
+  const started=performance.now(),after=runtimeOf(world),checkpoint=checkedLedgerPrefix(world,origin);
+  ensure(checkpoint&&immutableInputs.delete(world),'LEDGER','Expected a frozen compiler successor');
+  ledgerOrigins.delete(world);
+  const receipt=after.commits.at(-1),offset=before.history.length;
+  ensure(receipt.revision===after.revision&&receipt.attemptId===world.identity.attemptId&&
+    receipt.historyIds.length===after.history.length-offset&&
+    (offset===0||after.history[offset-1]===before.history[offset-1])&&
+    (before.commits.length===0||after.commits[before.commits.length-1]===before.commits.at(-1)),
+    'LEDGER','Compiler receipt does not match the committed ledger boundary');
+  for(let i=offset;i<after.history.length;i++){
+    const h=after.history[i];
+    ensure(h.operationId===receipt.id&&h.attemptId===receipt.attemptId&&h.id===receipt.historyIds[i-offset],
+      'LEDGER','Appended history does not belong to the compiler receipt');
+  }
+  checkedInputs.add(world);
+  globalThis.phase26gPerf?.('experimental-delta-validation',started,{revision:after.revision,
+    newHistory:after.history.length-offset,oldHistoryValidated:0});
+  return true;
 }
 export function validateWorldState(world,onVerified=null) {
   const owned=immutableInputs.delete(world),origin=ledgerOrigins.get(world);

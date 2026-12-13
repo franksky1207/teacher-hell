@@ -1,3 +1,4 @@
+import {firstJournalRow} from './history-query.js';
 /** H4 is an opt-in runtime phase, not a new calendar version or cursor layout.
  * Historical slots remain addressable for coverage/replay; their classroom use ends. */
 import { calendarDay,gradeAt,assessmentCalendar,teachingTerm,SENIOR_CALENDAR_VERSION,THREE_YEAR,planMode } from '../calendar/calendar.js';
@@ -9,7 +10,7 @@ export function aftercareWindow(w,date=w.position.date){
  const policy=assessmentCalendar(t.id,3,p.calendarVersion);
  return {termId:t.id,ceremonyDate:policy.ceremonyDate,startDate:addDays(policy.ceremonyDate,1),endDate:policy.teacherTermEnd};
 }
-export function aftercareAdoption(w){if(runtime(w).plan.calendarVersion!==SENIOR_CALENDAR_VERSION)return null;return runtime(w).history.find(h=>h.type==='aftercare-adoption')??null;}
+export function aftercareAdoption(w){if(runtime(w).plan.calendarVersion!==SENIOR_CALENDAR_VERSION)return null;return firstJournalRow(w,'aftercare-adoption')??null;}
 export function aftercareActive(w,date=w.position.date){const a=aftercareAdoption(w);return !!a&&date>=a.data.startDate&&date<=a.data.endDate;}
 export function runtimeCalendarDay(w,date=w.position.date,cursor=null,order=null){
  const p=runtime(w).plan,day=calendarDay(date,gradeAt(date,p.startYear),p.calendarVersion);if(!aftercareActive(w,date)||order!==null&&order<aftercareAdoption(w).order||cursor!==null&&cursor<aftercareAdoption(w).data.startCursor)return day;

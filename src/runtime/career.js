@@ -1,3 +1,4 @@
+import {firstJournalRow} from './history-query.js';
 import {postCareerContinuation,postCareerPlacements} from '../academics/admissions.js';
 import {STABLE_ANONYMOUS_COHORT} from '../academics/learning.js';
 import {isDirectCareer} from './phase20-rules.js';
@@ -21,7 +22,7 @@ import { ABILITY_NAMES } from '../player/panel.js';
 const runtime=w=>w.extensions['teacher-hell/world'];
 const need=(ok,message)=>{if(!ok)throw new RangeError(`CAREER: ${message}`);};
 const equal=(a,b)=>canonicalData(a)===canonicalData(b);
-export const careerResult=w=>runtime(w).history.find(h=>h.type==='career-completion')??null;
+export const careerResult=w=>firstJournalRow(w,'career-completion')??null;
 
 /** Only reports already checked by validateAnnualObservations enter this adapter.
  * Shared records are referenced; just cohort headers and remapped rows are small projections. */

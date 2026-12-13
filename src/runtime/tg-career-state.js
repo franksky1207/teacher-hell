@@ -1,3 +1,4 @@
+import {compilerJournalProjection,forkJournalMap,forkJournalSet,firstJournalRow} from './history-query.js';
 import {BALANCE_21D,hasBalance21D} from '../player/phase21d-balance.js';
 import {storyAbilityAverage} from '../player/p-state.js';
 import {isDirectCareer} from './phase20-rules.js';
@@ -38,16 +39,22 @@ const emptyIndex=rows=>({rows,cursor:0,dates:new Map(),used:new Set(),latest:nul
 export function enableTgCareerHistoryIndex(w){
  ownedIndexes.set(w,null);
 }
+function acceptDraw(index,h){
+ index.dates.set(h.at.date,h.data);index.latest=h;
+ for(const s of h.data.selected)index.used.add(s.storyId);
+ if(h.data.zero!==null)index.zeroIndex=(index.zeroIndex+1)%zeroPool.lineCount;
+}
+const drawReducer=Object.freeze({create:()=>emptyIndex(null),accept:h=>h.type===entryType,apply:acceptDraw,
+ fork:s=>({...s,dates:forkJournalMap(s.dates),used:forkJournalSet(s.used)})});
 function journal(w,fresh=false){
+ if(!fresh&&!ownedIndexes.has(w)){const projection=compilerJournalProjection(w,drawReducer);if(projection)return projection;}
  const rows=get(w).history,owned=!fresh&&ownedIndexes.has(w);
  let index=owned?ownedIndexes.get(w):null;
  if(index?.rows!==rows||index.cursor>rows.length)index=emptyIndex(rows);
  for(;index.cursor<rows.length;index.cursor++){
   const h=rows[index.cursor];
   if(h.type===entryType){
-   index.dates.set(h.at.date,h.data);index.latest=h;
-   for(const s of h.data.selected)index.used.add(s.storyId);
-   if(h.data.zero!==null)index.zeroIndex=(index.zeroIndex+1)%zeroPool.lineCount;
+   acceptDraw(index,h);
   }else if(owned&&lifecycleTypes.has(h.type)){
    let entries=index.lifecycle.get(h.eventId);
    if(!entries)index.lifecycle.set(h.eventId,entries=new Map());
@@ -94,7 +101,7 @@ export function tgCareerProgress(w,enabled){
   zeroLine:lock.zero!==null&&day.slots.at(-1)?.id===w.position.slotId?zeroPool.lines[lock.zero]:null};
 }
 export function guardTgCareerTime(w){
- if(!(ownedIndexes.has(w)?journal(w).latest:get(w).history.some(h=>h.type===entryType)))return;
+ if(!(ownedIndexes.has(w)?journal(w).latest:firstJournalRow(w,entryType)))return;
  const p=tgCareerProgress(w,true);
  need(!p.action,'須先透過交易鎖定今日正式事件');
  need(!p.blocked,'此時段有已保存但未完成的正式事件，不得略過或代結算','TG_PRESENTATION_PENDING');
@@ -166,9 +173,8 @@ export function tgCareerEventIdentity(w,reservation){
 export function tgCareerStatus(w,reservation){
  if(!reservation)return null;
  const {eventId,stageId}=tgCareerEventIdentity(w,reservation);
- const rows=get(w).history;
  const owned=ownedIndexes.has(w),entries=owned?journal(w).lifecycle.get(eventId):null;
- const find=owned?type=>entries?.get(type):type=>rows.find(h=>h.type===type&&h.eventId===eventId);
+ const find=owned?type=>entries?.get(type):type=>firstJournalRow(w,eventId,h=>h.type===type,'event');
  const started=find('tg-career-start'),confirmed=find('tg-career-confirm'),finished=find('tg-career-finish');
  return {eventId,stageId,started:!!started,finished:!!finished,confirmed:confirmed?.data??null};
 }

@@ -1,3 +1,4 @@
+import {beginDraft,finishDraft} from './transaction-cow.js';
 import {BALANCE_21D,FLOOR_21D} from '../player/phase21d-balance.js';
 import {hasDirectTeacher,withDirectAbilities} from '../player/direct-abilities.js';
 import {cStoryAbilityTransition} from '../player/c-story-abilities.js';
@@ -214,7 +215,7 @@ function resolveOperation(world,operation,rng) {
   throw new RangeError('Unknown numerical operation');
 }
 /** Shared numerical transaction path. Only caller-owned validated state enters here. */
-function prepareConfirmed(saved,request,lookup) {
+function prepareConfirmed(saved,request,lookup,compilerOwned=false) {
   requestShape(request);
   if(request.attemptId!==saved.attemptId) throw new RangeError('Wrong school-year attempt');
   const encoded=canonicalData(request),prior=lookup(request.id);
@@ -224,14 +225,21 @@ function prepareConfirmed(saved,request,lookup) {
   }
   if(request.sequence!==saved.receipts.length+1||request.date!==saved.evolution.clock.date||(saved.evolution.clock.lastNaturalDate!==request.date&&!(request.operation.type==='teacher-state-policy'&&request.operation.kind==='adopt'))) throw new RangeError('Result confirmation must match next sequence and current date');
   if(request.operation.type==='recovery')throw new RangeError('Random recovery is retired; old receipts are read-only');
-  const evolution=clone(saved.evolution),rng=restoreRandom(saved.random),world=evolution.world;
+  // Only the formal in-memory compiler can share its sealed source.
+  // Standalone and untrusted settlement still take the original route.
+  const before=performance.now();
+  const cow=compilerOwned&&Object.isFrozen(saved.evolution);
+  const draft=cow?beginDraft(saved.evolution):clone(saved.evolution),rng=restoreRandom(saved.random),world=draft.world;
+  globalThis.phase26gPerf?.('numeric-draft',before,{cow});
   // Detach effect targets too: later caller edits must never change locked receipts.
   const {changes,recovery,pTeacherState,tgTeacherState,tgTeacherAbilities,teacherStatePolicy,rescueCardState}=resolveOperation(world,clone(request.operation),rng);
   for(const change of changes) {
     const record=validateChange(world,change);finite(change.delta);
     record[change.code]=applyDelta(record[change.code],change.delta);
   }
+  const validateStart=performance.now(),evolution=cow?finishDraft(draft):draft;
   validateEvolution(evolution);
+  globalThis.phase26gPerf?.('numeric-finalize-validate',validateStart,{cow});
   const receipt={id:request.id,sequence:request.sequence,date:request.date,request:encoded,changes,recovery,...(pTeacherState?{pTeacherState}:{}),...(tgTeacherState?{tgTeacherState}:{}),...(tgTeacherAbilities?{tgTeacherAbilities}:{}),...(teacherStatePolicy?{teacherStatePolicy}:{}),...(rescueCardState?{rescueCardState}:{})};
   return {evolution,random:rng.snapshot(),receipt};
 }
@@ -255,10 +263,19 @@ export function restoreSettlementCheckpoint(checkpoint,receipts) {
  * Never accepts a trusted flag or exposes internal state. snapshot() is the save boundary.
  * No receipt is dropped; snapshots retain the original version-1 JSON contract.
  */
-export function createSettlementSession(saved) {
-  let state=restoreSettlement(saved);
-  const ids=new Map(state.receipts.map(r=>[r.id,r]));let generation=0;
-  return Object.freeze({
+const nativeSettlementViews=new WeakMap();
+// The native session is private to the formal stored compiler. Public
+// settlement readers retain their independent checks and detached copies.
+export const compilerDirectPanel=session=>nativeSettlementViews.has(session)?session.directPanel():null;
+export const compilerSettlementSnapshot=session=>nativeSettlementViews.get(session)?.()??session.snapshot();
+export function createCompilerSettlementSession(saved){
+  if(!Object.isFrozen(saved)||!Object.isFrozen(saved.receipts))throw new TypeError('Numeric source is not immutable');
+  return acquireSettlementSession(saved,true);
+}
+export function createSettlementSession(saved){return acquireSettlementSession(restoreSettlement(saved),false);}
+function acquireSettlementSession(state,native){
+  let ids=null,generation=0;
+  const result=Object.freeze({
     cursor:()=>({attemptId:state.attemptId,date:state.evolution.clock.date,year:state.evolution.world.player.year,nextSequence:state.receipts.length+1}),
     snapshot:()=>clone(state),
     projectionGeneration:()=>generation,
@@ -266,23 +283,43 @@ export function createSettlementSession(saved) {
     hasDueTransfer:date=>state.evolution.world.registry?.transfers.some(t=>t.status==='scheduled'&&t.dueDate<=date)??false,
     directPanel:()=>state.evolution.world.player.abilities&&state.evolution.world.teacherStates&&!state.evolution.world.pTeacherState
       ?{...state.evolution.world.player.abilities,...state.evolution.world.teacherStates}:null,
-    checkpoint:()=>clone({version:state.version,attemptId:state.attemptId,evolution:state.evolution,random:state.random,receiptCount:state.receipts.length}),
+    checkpoint:()=>{const t=performance.now(),out=clone({version:state.version,attemptId:state.attemptId,evolution:state.evolution,random:state.random,receiptCount:state.receipts.length});
+      globalThis.phase26gPerf?.('v4-numeric-checkpoint-clone',t);return out;},
     world:()=>clone(state.evolution.world),
     teacherStates:()=>clone(state.evolution.world.teacherStates),
     advanceDay(input) {
+      const t=performance.now();
+      const {clock,world}=state.evolution, keys=Object.keys(input);
+      const exactInput=keys.length===5&&['date','schoolYearId','openingId','serviceYear','teacherTenure'].every(k=>Object.hasOwn(input,k));
+      // The existing same-day branch is an exact no-op on an already audited
+      // snapshot. A date, attempt, identifier, or tenure mismatch always takes
+      // advanceDay, including the original error checks.
+      if(native&&Object.isFrozen(state.evolution)&&exactInput&&clock.lastNaturalDate===input.date&&
+         input.date===clock.date&&input.schoolYearId===clock.schoolYearId&&input.openingId===clock.openingId&&
+         input.serviceYear===world.player.year&&Number.isSafeInteger(input.teacherTenure)&&
+         input.teacherTenure>=input.serviceYear&&(world.player.version!==2||
+          input.teacherTenure===(world.player.origin.count===4?10:20)+input.serviceYear-1)){
+       globalThis.phase26gPerf?.('v4-numeric-day',t,{sameDay:true,reused:true});
+       return clone(clock);
+      }
       const evolution=advanceDay(state.evolution,input);
+      globalThis.phase26gPerf?.('v4-numeric-day',t,{sameDay:state.evolution.clock.lastNaturalDate===input.date});
       state={...state,evolution};generation++;
       return clone(evolution.clock);
     },
     settle(request) {
-      const prepared=prepareConfirmed(state,request,id=>ids.get(id));
+      ids??=new Map(state.receipts.map(r=>[r.id,r]));
+      const prepared=prepareConfirmed(state,request,id=>ids.get(id),native);
       if(!prepared)return clone(ids.get(request.id));
       // All potentially rejecting numeric/structural checks completed before publication.
       state={...state,evolution:prepared.evolution,random:prepared.random};generation++;
-      state.receipts.push(prepared.receipt);ids.set(prepared.receipt.id,prepared.receipt);
+      if(native)state={...state,receipts:[...state.receipts,prepared.receipt]};else state.receipts.push(prepared.receipt);
+      ids.set(prepared.receipt.id,prepared.receipt);
       return clone(prepared.receipt);
     },
   });
+  if(native)nativeSettlementViews.set(result,()=>state);
+  return result;
 }
 export function settleResults(saved,requests) {
   if(!Array.isArray(requests)) throw new TypeError('Ordered requests required');

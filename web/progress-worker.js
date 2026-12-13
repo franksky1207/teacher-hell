@@ -108,8 +108,16 @@ self.onmessage=async({data})=>{
     if(!sameToken(data.token,record.token))throw Object.assign(Error('存檔已在其他頁面更新，請重新讀取'),{code:'STALE'});
     const projections={teacher:()=>projectNotebookTeacher(w),academics:()=>projectNotebookAcademics(w,data.studentId??null,data.termId??null,{player:true,summer:summerOf(owner)}),classSummary:()=>projectNotebookAcademics(w,null,null,{summary:true,summer:summerOf(owner)}),people:()=>projectPhase20People(w),events:()=>projectPhase20Journal(w),reviews:()=>projectNotebookReviews(w),career:()=>projectPhase20CareerView(w,{summer:summerOf(owner)}),ending:()=>readFormalEndingSequence(w)};
     if(!Object.hasOwn(projections,data.view))throw Error('Unknown notebook projection');
-    self.postMessage({ok:true,projection:projections[data.view]()});
-   }else self.postMessage({ok:true,record:playerRecord(record,summerOf(owner))});
+    const projection=projections[data.view]();
+    // The lifetime is measured from the last completed use, never from
+    // the start of a projection that itself can take longer than the lease.
+    keepResident(data.slot,record);
+    self.postMessage({ok:true,projection});
+   }else{
+    const visible=playerRecord(record,summerOf(owner));
+    keepResident(data.slot,record);
+    self.postMessage({ok:true,record:visible});
+   }
    return;
   }
   dropResident();clearReview();

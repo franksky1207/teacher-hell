@@ -3,6 +3,7 @@ import {directedKey} from '../world/relationships.js';
 import {castingDirections} from './tg-cast-directions.generated.js';
 import {tgCareerStory} from './tg-career-catalog.js';
 import {TG_ACTIVE_QUALIFICATIONS} from './tg-eligibility.js';
+import {indexedExposureFacts,indexedReference,lastJournalRow} from './history-query.js';
 import {TG_INTERACTION_FACT,tgExposureFromFact} from './student-exposure.js';
 import {tgDirectionScore,tgExposureFactor,tgStudentCastWeight,tgZeroExposureChance} from './tg-exposure-selection.js';
 
@@ -16,14 +17,22 @@ const polarity=new Map([
 ]);
 const runtime=w=>w.extensions['teacher-hell/world'];
 export function tgFormalExposureCounts(world){
- const counts=new Map(),seen=new Set(),rt=runtime(world),journal=new Map();
- for(const h of rt.history)if(h.type==='tg-career-draw')journal.set(h.at.date,h);
- for(const fact of rt.facts){
+ const started=performance.now(),counts=new Map(),seen=new Set(),rt=runtime(world),journal=new Map();
+ const relevant=indexedExposureFacts(world);
+ const events=relevant===null?new Map():null;
+ if(events){
+  for(const h of rt.history)if(h.type==='tg-career-draw')journal.set(h.at.date,h);
+  for(const event of world.events)if(!events.has(event.id))events.set(event.id,event);
+ }
+ for(const fact of relevant??rt.facts){
   if(fact.data?.type!==TG_INTERACTION_FACT)continue;
-  const lock=journal.get(fact.occurredAt.date);
+  const date=fact.occurredAt.date;
+  if(relevant!==null&&!journal.has(date))journal.set(date,lastJournalRow(world,date,h=>h.type==='tg-career-draw','date'));
+  const lock=journal.get(date);
   if(!lock||lock.order>=fact.order)throw new RangeError('Substantive interaction precedes formal draw');
   const slots=TG_ACTIVE_QUALIFICATIONS[fact.data.storyId]?.roles.filter(r=>r.kind==='student').map(r=>r.key)??[];
-  const data=tgExposureFromFact(world,fact,lock.data,slots);
+  const event=events?events.get(fact.eventId):indexedReference(world,'events',fact.eventId);
+  const data=tgExposureFromFact(world,fact,lock.data,slots,{event});
   for(const id of data.students){
    const key=JSON.stringify([data.occurrence,id]);
    if(seen.has(key))continue;
@@ -31,6 +40,7 @@ export function tgFormalExposureCounts(world){
    counts.set(id,(counts.get(id)??0)+1);
   }
  }
+ globalThis.phase26gPerf?.('refine-tg-exposure',started,{indexed:relevant!==null,rows:(relevant??rt.facts).length});
  return counts;
 }
 

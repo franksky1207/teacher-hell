@@ -1,4 +1,4 @@
-import {firstJournalRow,pendingReferenceEvents} from './history-query.js';
+import {firstJournalRow,journalRows,indexedReference,pendingReferenceEvents} from './history-query.js';
 import { SCHOOL_SUBJECTS } from '../world/school-subjects.js';
 import {rejectedIssueReservation} from './issue-candidates.js';
 import {currentPCareerStory,pAllowsTG,pCareerAction} from './p-career-state.js';
@@ -80,7 +80,7 @@ export function guardCalendarOperation(world,command,op){
  }
  if(context.kind==='procedure')need(!['result','confirm-choice','stage'].includes(op.type),'ACTIVITY_PROTECTED','Background deadlines can progress; formal event consequences cannot run under a procedure label');
  if(context.kind==='procedure'){
-  const r=world.extensions['teacher-hell/world'],factId=op.factId??r.claims.find(c=>c.id===op.claimId&&c.versionId===op.versionId)?.factId,eventId=op.eventId??r.facts.find(f=>f.id===factId)?.eventId;
+  const factId=op.factId??indexedReference(world,'claims',op.claimId,op.versionId)?.factId,eventId=op.eventId??indexedReference(world,'facts',factId)?.eventId;
   const event=op.event??world.events.find(e=>e.id===eventId);if(event)need(event.definitionId.startsWith('procedure:'),'CALENDAR_CONTEXT','Procedure facts need a separate identified cause');
  }
 }
@@ -104,7 +104,7 @@ export function validateOpeningSnapshot(world){
  need((date===range.start||date===y.autumnStart&&world.position.serviceYear>1)&&world.position.slotId==='early','SNAPSHOT','Formal retry snapshots belong only to initial summer opening or a subsequent actual autumn opening');
  const r=world.extensions['teacher-hell/world'];
  if(date===range.start){const initialized=r.revision===1&&r.history.length===1&&r.history[0].type==='school'&&r.history[0].data.change.type==='school-initialize'&&r.commits.length===1&&!r.commits[0].draws.length&&!world.events.length;need(r.revision===0||initialized,'SNAPSHOT','Initial opening snapshot precedes the first world action');return;}
- const entries=r.history.filter(h=>h.cursor===plan.cursor),entry=entries.find(h=>h.type==='time'),last=r.commits.at(-1);
+ const entries=journalRows(world,plan.cursor,'cursor'),entry=entries.find(h=>h.type==='time'),last=r.commits.at(-1);
  const annual=world.extensions['teacher-hell/annual-observations'],owned=entry?.type==='time'&&last?.id===entry.operationId;
  const legal=annual?owned&&entries.some(h=>h.type==='academic-opening')&&entries.every(h=>h.operationId===last.id)&&JSON.parse(last.request).operations?.some(op=>['advance-time','school-action'].includes(op.type)):owned&&entries.length===1&&JSON.parse(last.request).operations?.at(-1)?.type==='advance-time';
  need(legal,'SNAPSHOT','Capture an autumn opening immediately on entry, before any work in its first slot');
@@ -146,11 +146,11 @@ export function nextVacationOperation(world){
   if(reserved)return {status:'admission-required',eventId:reserved.eventId};
   if(!state.history.some(h=>h.type==='event-selection'&&h.at.date===world.position.date))return {status:'event-draw-required',catalogueId:state.history.findLast(h=>h.type==='event-catalogue')?.data.catalogueId??null,direction:task.direction,endDate:task.endDate};
  }
- const story=world.extensions['teacher-hell/world'].history.filter(h=>h.type==='story');
- const attention=world.events.map(e=>({event:e,state:story.findLast(h=>h.eventId===e.id)?.data.state})).find(x=>x.state&&x.state.mode!=='ended'&&(x.state.mode!=='waiting'||x.state.dueDate<=world.position.date&&permitsStoryFollowup(world,x.event)&&!formalSlot(world).slot.protected));
+ const story=legacy?journalRows(world,'story'):null;
+ const attention=legacy&&world.events.map(e=>({event:e,state:story.findLast(h=>h.eventId===e.id)?.data.state})).find(x=>x.state&&x.state.mode!=='ended'&&(x.state.mode!=='waiting'||x.state.dueDate<=world.position.date&&permitsStoryFollowup(world,x.event)&&!formalSlot(world).slot.protected));
  if(legacy&&attention)return {status:attention.state.mode==='waiting'?'follow-up-required':'decision-required',eventId:attention.event.id,direction:task.direction,endDate:task.endDate};
  if(world.events.some(e=>e.choice&&e.choice.confirmedOptionId===null))return {status:'decision-required',direction:task.direction,endDate:task.endDate};
- const complete=state.history.some(h=>h.type==='slot-complete'&&h.cursor===plan.cursor);
+ const complete=!!firstJournalRow(world,plan.cursor,h=>h.type==='slot-complete','cursor');
  // The last vacation slot and the grade change must commit separately before
  // the summer checkpoint. finish-slot already honors the saved direction.
  const transition=world.extensions['teacher-hell/annual-observations']&&

@@ -46,11 +46,11 @@ export function studentCandidateCoverage(world,definitions,{engineering=false}={
 /** 19-C formal interaction evidence. The AVG transaction owns creation of the
  * fact; planning, rendering, and input callers cannot award an exposure. */
 export const TG_INTERACTION_FACT='tg-substantive-interaction';
-export function tgExposureFromFact(world,fact,lock,studentSlots){
+export function tgExposureFromFact(world,fact,lock,studentSlots,lookup){
  if(fact.data?.type!==TG_INTERACTION_FACT)return null;
  const {storyId,sourceSha256,students}=fact.data;
  const reservation=lock?.selected.find(r=>r.storyId===storyId&&r.slotId===fact.occurredAt.slotId);
- const event=world.events.find(e=>e.id===fact.eventId);
+ const event=lookup?lookup.event:world.events.find(e=>e.id===fact.eventId);
  const people=world.numeric.evolution.world;
  if(reservation?.sourceSha256!==sourceSha256||lock?.date!==fact.occurredAt.date||
   event?.definitionId!==`formal-tg:${storyId}`||!fact.witnessIds.includes(world.identity.playerId)||

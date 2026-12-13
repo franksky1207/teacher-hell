@@ -1,4 +1,4 @@
-import {firstJournalRow} from './history-query.js';
+import {firstJournalRow,lastJournalRow,journalRows} from './history-query.js';
 import {pendingPhase20Avg} from './phase20-avg-state.js';
 import {isIntegratedDirectCareer} from './phase20-rules.js';
 import {gradeAt} from '../calendar/calendar.js';
@@ -23,11 +23,11 @@ export function initializeHomeroom(w){
  const assignment=n.registry.assignments.find(a=>a.personId===w.identity.playerId&&a.roleId===9&&a.classId===n.registry.homeClassId&&a.until===null);need(assignment,'original homeroom assignment required');
  w.extensions[HOMEROOM_KEY]={version:1,playerId:w.identity.playerId,classId:assignment.classId,assignmentId:assignment.id,schoolYearId:w.position.schoolYearId,openingId:w.position.openingId};return w;
 }
-const hasPriorResultForCurrentPeriod=w=>r(w).history.some(h=>h.type==='annual-success'&&h.data.year===w.position.serviceYear)&&
+const hasPriorResultForCurrentPeriod=w=>firstJournalRow(w,'annual-success',h=>h.data.year===w.position.serviceYear)&&
  !(isIntegratedDirectCareer(w)&&gradeAt(w.position.date,r(w).plan.startYear)>w.position.serviceYear);
 export const failureResult=w=>firstJournalRow(w,'annual-failure',h=>h.data.year===w.position.serviceYear)??null;
 export function crisisObservation(w){
- const date=w.position.date,last=r(w).history.findLast(h=>h.type==='crisis-observation'),states=worldCrisisStates(w.numeric.evolution.world),risk=crisisFromStates(states);
+ const date=w.position.date,last=lastJournalRow(w,'crisis-observation'),states=worldCrisisStates(w.numeric.evolution.world),risk=crisisFromStates(states);
  const elapsed=last?Math.max(0,dayNumber(date)-dayNumber(last.at.date)):0;
  // Two-week half life; recovery reduces current risk immediately, retained exposure gradually.
  const memory=(last?.data.memory??0)*2**(-elapsed/14)+(risk.compositeDepth+Object.values(risk.single).reduce((a,x)=>Math.max(a,x.depth),0))*Math.max(1,elapsed);
@@ -54,7 +54,7 @@ export function homeroomOperation(w,eventId,basisFactId,kind){
 export const zeroTeacherStates=panel=>STATE_NAMES.filter(name=>panel[name]===0);
 export function compileFailure(w,{directHeadless=false}={}){
  const b=w.extensions[HOMEROOM_KEY];if(!b||failureResult(w)||hasPriorResultForCurrentPeriod(w))return null;
- const sources=r(w).history.filter(h=>h.type==='homeroom-result'&&ending.has(h.data.kind)&&h.attemptId===w.identity.attemptId&&h.data.schoolYearId===w.position.schoolYearId);
+ const sources=journalRows(w,'homeroom-result').filter(h=>ending.has(h.data.kind)&&h.attemptId===w.identity.attemptId&&h.data.schoolYearId===w.position.schoolYearId);
  const n=w.numeric.evolution.world;
  // An already checked direct numeric session keeps raw states authoritative.
  // If anything can end the career, keep the full existing evidence path.

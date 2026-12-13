@@ -3,6 +3,7 @@
 import {visiblePanelChanges} from '../player/panel-display.js';
 import {ABILITY_NAMES,STATE_NAMES,assertShape} from '../player/panel.js';
 import {canonicalData} from '../changes/settlement.js';
+import {compilerJournalProjection,forkJournalSet} from './history-query.js';
 import {createId} from '../contracts/foundation.js';
 
 const rt=w=>w.extensions['teacher-hell/world'];
@@ -86,6 +87,22 @@ function indexedPendingPanelSettlement(w,index){
  while(index.head<index.queue.length&&index.read.has(index.queue[index.head][1].receiptId))index.head++;
  return index.queue[index.head]?.[1]??null;
 }
+// Durable history orders displays; numeric evidence may arrive after P's
+// journal row. Resolve it against live receipts, never cache a missing receipt.
+const panelCandidates={
+ create:()=>({read:new Set(),pending:new Map()}),
+ fork:state=>({read:forkJournalSet(state.read),pending:new Map(state.pending)}),
+ accept:e=>[readType,recordType,'tg-career-finish','p-career-complete'].includes(e.type),
+ apply(state,h){
+  const id=h.data?.receiptId;
+  if(!id)return;
+  if(h.type===readType){state.read.add(id);state.pending.delete(id);}
+  else if(!state.read.has(id)){
+   const prior=state.pending.get(id);
+   state.pending.set(id,prior?[...prior,h]:[h]);
+  }
+ },
+};
 function scanPendingPanelSettlement(w){
  const runtime=rt(w);
  const read=new Set(runtime.history.filter(h=>h.type===readType).map(h=>h.data.receiptId));
@@ -98,6 +115,17 @@ function scanPendingPanelSettlement(w){
  return null;
 }
 export function pendingPanelSettlement(w){
+ const t=performance.now(),projected=compilerJournalProjection(w,panelCandidates);
+ if(projected){
+  const pending=[...projected.pending.values()].flat().sort((a,b)=>a.order-b.order);
+  const find=(_,id)=>w.numeric.receipts.findLast(r=>r.id===id);
+  for(const h of pending){
+   if(h.attemptId!==w.identity.attemptId)continue;
+   const record=visibleRecord(h,find);
+   if(record?.changes.length){globalThis.phase26gPerf?.('refine-panel',t,{indexed:true,rows:pending.length});return record;}
+  }
+  globalThis.phase26gPerf?.('refine-panel',t,{indexed:true,rows:pending.length});return null;
+ }
  const index=draftPanelIndexes.get(w);
  if(!index)return scanPendingPanelSettlement(w);
  const pending=indexedPendingPanelSettlement(w,index);

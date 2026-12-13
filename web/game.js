@@ -738,7 +738,17 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)void check
 window.addEventListener('focus',()=>void checkOpenView());
 // Also catches older tabs without notifications and a writer interrupted
 // immediately after commit. A hidden tab checks before displaying on return.
-setInterval(()=>void checkOpenView(),5000);
+setInterval(()=>{
+ void checkOpenView();
+ // Sustained foreground reading counts as a session even without clicks.
+ // Renew only an existing compact lease; never fetch a world to renew it.
+ if(projectionWorker&&current&&screen==='game'&&!document.hidden&&!localSaveWrites&&
+    performance.now()-projectionWorker.lastUse>=180_000&&
+    app.querySelector('.phase20-notebook-desk,[data-phase22-ending]')){
+  const {token,authority}=current.snapshot();
+  if(authority)void projectionRead({slot,checkViewToken:true,maintainReading:true,token,authority}).catch(()=>{});
+ }
+},5000);
 window.addEventListener('pagehide',()=>dropProjectionWorker());
 function dropProjectionWorker(){
  const old=projectionWorker;projectionWorker=null;
@@ -746,7 +756,7 @@ function dropProjectionWorker(){
 }
 async function projectionRead(data){
  if(projectionWorker&&projectionWorker.slot!==data.slot)dropProjectionWorker();
- const owner=projectionWorker??={slot:data.slot,worker:makeSaveWorker(),controller:new AbortController(),tail:Promise.resolve(),timer:null};
+ const owner=projectionWorker??={slot:data.slot,worker:makeSaveWorker(),controller:new AbortController(),tail:Promise.resolve(),timer:null,lastUse:performance.now()};
  clearTimeout(owner.timer);
  const result=owner.tail.then(async()=>{
   if(projectionWorker!==owner)throw Object.assign(Error('查閱已關閉。'),{code:'READ_CLOSED'});
@@ -755,10 +765,12 @@ async function projectionRead(data){
    // have a bounded lifetime; no timeout can repeat an uncertain write.
    const signal=typeof AbortSignal.any==='function'&&typeof AbortSignal.timeout==='function'?
     AbortSignal.any([owner.controller.signal,AbortSignal.timeout(90_000)]):owner.controller.signal;
-   return await workerRead(data,{worker:owner.worker,retain:true,signal});
+   const reply=await workerRead(data,{worker:owner.worker,retain:true,signal});
+   owner.lastUse=performance.now();
+   return reply;
   }catch(error){
    if(projectionWorker===owner)dropProjectionWorker();
-   if(error.code==='STALE'&&data.view&&current&&slot===data.slot&&sameToken(displayedToken,data.token))discardStaleView();
+   if(error.code==='STALE'&&(data.view||data.maintainReading)&&current&&slot===data.slot&&sameToken(displayedToken,data.token))discardStaleView();
    throw error;
   }
  });

@@ -26,6 +26,11 @@ let resident=null,review=null,reviewTimer,busy=false;
 const channel=typeof BroadcastChannel==='function'?new BroadcastChannel('teacher-hell:save-commit'):null;
 const stale=()=>Object.assign(Error('存檔已在其他頁面更新，請重新讀取'),{code:'STALE'});
 const fixedViews=['academic-context','teacher','events','people','classSummary','career','reviews','ending'];
+// The journal has a plain, disclosure-filtered presentation contract.
+// Pack its repeated text/entry keys as well as academic input, rather than
+// enlarge the cache at the expense of the formal ending.
+const rememberProjection=(owner,key,value)=>owner.views.put(key,key==='events'?JSON.stringify(value):value);
+const cachedProjection=(owner,key)=>key==='events'?JSON.parse(owner.views.get(key)):owner.views.get(key);
 function releaseWorld(owner){clearTimeout(owner.primeTimer);clearTimeout(owner.worldTimer);owner.record=null;delete owner.summer;}
 function dropResident(){if(resident){clearTimeout(resident.idleTimer);releaseWorld(resident);resident=null;}}
 function clearReview(){clearTimeout(reviewTimer);review=null;}
@@ -58,7 +63,7 @@ function prime(owner){
  const next=fixedViews[owner.primed++];
  if(next===undefined){releaseWorld(owner);return;}
  try{
-  if(!owner.views.has(next)&&!owner.views.put(next,buildProjection(owner,next)))owner.omitted.push(next);
+  if(!owner.views.has(next)&&!rememberProjection(owner,next,buildProjection(owner,next)))owner.omitted.push(next);
  }catch{owner.omitted.push(next);/* Strict fallback; do not publish a partial value. */}
  owner.primeTimer=setTimeout(()=>prime(owner),0);
 }
@@ -155,7 +160,14 @@ self.onmessage=async({data})=>{
   }
   if(data.checkViewToken){
    const owner=resident?.slot===data.slot?resident:null;
-   if(!await fence(storage,data,owner)&&!sameToken((await storage.read(data.slot)).token,data.token))throw stale();
+   if(data.maintainReading){
+    const live=await storage.inspect(data.slot,{readView:true});
+    if(!live.token||!sameToken(data.token,live.token)||
+       !storageAuthorityMatches(data.authority,live.authority)){dropResident();throw stale();}
+    if(owner&&sameToken(owner.token,live.token)&&storageAuthorityMatches(owner.authority,live.authority)&&owner.views.count)
+     touchReading(owner);
+    // No strict I/O on a quiet foreground heartbeat, even after eviction.
+   }else if(!await fence(storage,data,owner)&&!sameToken((await storage.read(data.slot)).token,data.token))throw stale();
    self.postMessage({ok:true,viewTokenCurrent:true,reading:readingStats(owner,'fence',true)});return;
   }
   if(data.view||data.cacheRead){
@@ -182,9 +194,9 @@ self.onmessage=async({data})=>{
    if(data.view){
     const {view}=data;
     const started=performance.now();
-    const projection=view!=='academics'&&owner.views.has(view)?owner.views.get(view):buildProjection(owner,view,data);
+    const projection=view!=='academics'&&owner.views.has(view)?cachedProjection(owner,view):buildProjection(owner,view,data);
     if(resident===owner){
-     if(view!=='academics'&&!owner.views.has(view))owner.views.put(view,projection);
+     if(view!=='academics'&&!owner.views.has(view))rememberProjection(owner,view,projection);
      touchReading(owner);
     }
     if(performance.now()-started>100||mode==='strict'){

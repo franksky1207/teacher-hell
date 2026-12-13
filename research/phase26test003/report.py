@@ -78,4 +78,24 @@ out+="""
 
 [三方明細](../research/phase26test003/comparison.json)・[20 組](../research/phase26test003/groups.jsonl)・[逐筆交易](../research/phase26test003/transactions.jsonl.gz)・[UI 採樣](../research/phase26test003/ui-interactions.jsonl.gz)・[原生安全](../research/phase26test003/native-gate.json)・[版本／短程](../research/phase26test003/verified-builds.json)・[舊 V3 相容](../research/phase26test003/v3-compatibility.json)・[正式暫停點](../research/phase26test003/checkpoint.json)・[新程序重開](../research/phase26test003/reopen.json)。
 """
+native_path=a.evidence/'journal-attribution.json'
+if native_path.exists():
+ q=load('journal-attribution.json');picks=q['largestFields'][:4];top=sum(i['bytes'] for i in picks)
+ firstRead=sum(x['ms'] for x in re['coldRestore'] if x['stage']=='journal-native-read')
+ out+=f'''
+## 冷讀與資料放大：正式採用前的阻擋
+
+關閉後新 Chromium 程序重開同一份第 100 事件存檔，**沒有任何寫入**。原生日誌實讀 **{q['bodyBytes']:,} bytes**，約為完整可攜 V3（{ck['bytes']:,} bytes）的 **{q['bodyBytes']/ck['bytes']:.1f} 倍**；這是未壓縮的日誌內容，不是磁碟實佔。此次整體冷讀到正式世界可用為 **{re['coldInputReadMs']/1000:.2f} 秒**（其中 IDB 取回 {firstRead/1000:.2f} 秒）。正常操作較快並不代表已解決冷載入。
+
+以同一份日誌只讀拆算，以下四條「整個陣列重設」路徑共 {top:,} bytes，占差異 body 約 **{100*top/q['deltaBytes']:.1f}%**：
+
+| 已量測路徑 | 次數 | 累積 bytes |
+|---|---:|---:|
+'''
+ for row in picks:out+=f"| {row['path']} | {row['count']} | {row['bytes']:,} |\n"
+ out+='''
+因此不是歷史或 commits 逐筆追加本身占主要容量，而是現在的差異編碼遇到事件、facts、effects、stages 陣列長度改變時，仍重送舊陣列。候選**不應正式整合**：先以實體 ID／順序索引只寫新增或變更列，再設可回復的有界基礎點壓實，驗證冷讀與配額。這批只提交定位證據，不自行實作下一階段。
+
+[只讀歸因收據](../research/phase26test003/journal-attribution.json)及[重現工具](../research/phase26test003/inspect-journal.py)不包含玩家資料。
+'''
 a.out.write_text(out)

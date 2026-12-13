@@ -1,9 +1,14 @@
 /** Platform adapter. Each slot has its own DB, so large transactions cannot lock other slots.
  * A permanent generation record survives deletion to prevent stale-token ABA writes. */
-import { restoreSave, saveToken, sameToken } from './format.js';
+import { restoreSave, restoreOwnedText, saveToken, sameToken } from './format.js';
 import { consumeVerifiedImport } from './verified-import.js';
 import { linkedSlotSummary, readLinkedSlotSummary, slotSummary, slotSummaryDigest } from './slot-summary.js';
 import { ensure, WorldError } from '../runtime/model.js';
+import {largeSave,portableSaveChunks} from './save-json-chunks.js';
+const validatedWorlds=new WeakSet();
+export function requireDurablyValidatedWorld(world){
+  ensure(validatedWorlds.has(world),'UNVERIFIED_VIEW','Load and validate the authoritative stored world before reading its projections');
+}
 // Physical storage v2 wraps a complete logical v3 save. Compression and
 // verification run outside IDB transactions. Export/import remain portable JSON.
 const PAGE_BYTES=262144;
@@ -14,20 +19,35 @@ async function pageDigest(pages){
   let cursor=0;for(const page of pages){bytes.set(page,cursor);cursor+=page.byteLength;}
   return Array.from(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
 }
+const codecAvailable=()=>typeof globalThis.CompressionStream==='function'&&typeof globalThis.DecompressionStream==='function'&&!!globalThis.crypto?.subtle;
 export async function packStoredText(text){
   // Older engines retain the original format; never write a codec they cannot read.
-  if(typeof globalThis.CompressionStream!=='function'||typeof globalThis.DecompressionStream!=='function'||!globalThis.crypto?.subtle){
+  if(!codecAvailable()){
     const pages=[];for(let i=0;i<text.length;i+=PAGE_BYTES)pages.push(text.slice(i,i+PAGE_BYTES));
     return {pages,metadata:{chunkCount:pages.length}};
   }
-  let offset=0,rawBytes=0;
+  function* chunks(){
+    for(let i=0;i<text.length;){
+      let end=Math.min(i+PAGE_BYTES,text.length);
+      const last=text.charCodeAt(end-1);
+      if(end<text.length&&last>=0xd800&&last<=0xdbff)end--;
+      yield text.slice(i,end);i=end;
+    }
+  }
+  return packGzipChunks(chunks());
+}
+// Physical encoding only; callers must still use the strictly validated write path.
+export function packStoredPayload(payload){
+  return largeSave(payload)&&codecAvailable()?
+    packGzipChunks(portableSaveChunks(payload)):packStoredText(JSON.stringify(payload));
+}
+async function packGzipChunks(chunks){
+  let rawBytes=0;
   const encoder=new TextEncoder(),source=new ReadableStream({pull(controller){
-    if(offset===text.length){controller.close();return;}
-    let end=Math.min(offset+PAGE_BYTES,text.length);
-    // A split surrogate pair must not become two replacement characters.
-    if(end<text.length&&text.charCodeAt(end-1)>=0xd800&&text.charCodeAt(end-1)<=0xdbff)end--;
-    const bytes=encoder.encode(text.slice(offset,end));offset=end;rawBytes+=bytes.length;controller.enqueue(bytes);
-  }}),pages=[];
+    const {value,done}=chunks.next();
+    if(done){controller.close();return;}
+    const bytes=encoder.encode(value);rawBytes+=bytes.length;controller.enqueue(bytes);
+  },cancel(){chunks.return?.();}}),pages=[];
   let pending=new Uint8Array(PAGE_BYTES),used=0;
   const reader=source.pipeThrough(new globalThis.CompressionStream('gzip')).getReader();
   try{for(;;){const {done,value:bytes}=await reader.read();if(done)break;
@@ -78,7 +98,7 @@ export function createIndexedDBStorage({factory,namespace,testId, faults={}}) {
     }));
     return connections.get(slot);
   }
-  async function read(slot){
+  async function read(slot,{readView=false}={}){
     const db=await open(slot);
     const record=await new Promise((resolve,reject)=>{
       const tx=db.transaction(['state','pages'],'readonly'),state=tx.objectStore('state'),head=state.get('save'),counter=state.get('generation'),pages=tx.objectStore('pages').getAll();
@@ -87,10 +107,15 @@ export function createIndexedDBStorage({factory,namespace,testId, faults={}}) {
     ensure(record.counter===undefined||Number.isSafeInteger(record.counter)&&record.counter>=0,'CORRUPT','Unreadable slot generation');
     if(!record.head){ensure(record.pages.length===0,'CORRUPT','Orphan save pages');return {payload:null,token:null};}
     ensure(record.counter===undefined||record.counter===record.head.token?.generation,'CORRUPT','Slot generation disagrees with save metadata');
-    const text=await unpackStoredText(record.head,record.pages);
-    const payload=restoreSave(text),token=saveToken({generation:record.head.token?.generation,payload});
+    let projectSummer;
+    const payload=await restoreOwnedText(async()=>{
+      const unpacking=unpackStoredText(record.head,record.pages);
+      record.pages=null;
+      return unpacking;
+    },readView?{onVerifiedSummer:view=>{projectSummer=view;}}:undefined),token=saveToken({generation:record.head.token?.generation,payload});
     ensure(sameToken(token,record.head.token),'CORRUPT','Save metadata disagrees with world');
-    const result={payload,token};
+    const result={payload,token,...(projectSummer?{projectSummer}:{})};
+    validatedWorlds.add(payload.world);
     const metadata=readLinkedSlotSummary(token,record.head.slotSummary),physical=physicalLink(record.head);
     if(record.counter===token.generation&&record.head.format===2&&(!metadata||await slotSummaryDigest(metadata,physical)!==record.head.slotSummary.digest))
       verifiedReads.set(result,{slot,token:structuredClone(token),summary:slotSummary(payload),physical});
@@ -153,7 +178,7 @@ export function createIndexedDBStorage({factory,namespace,testId, faults={}}) {
     return writeOwned(slot,consumeVerifiedImport(capsule),expectedToken,expectedGeneration);
   }
   async function writeOwned(slot,checked,expectedToken,expectedGeneration){
-    const packed=checked?await packStoredText(JSON.stringify(checked)):null;
+    const packed=checked?await packStoredPayload(checked):null;
     const summary=packed?.metadata.format===2?slotSummary(checked):null;
     const digest=await slotSummaryDigest(summary,physicalLink(packed?.metadata));
     const db=await open(slot);

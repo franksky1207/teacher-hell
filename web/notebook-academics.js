@@ -7,8 +7,9 @@ import {projectPublishedAssessments} from '../src/runtime/notebook-assessment.js
 import {renderAcademicIndividual} from './phase20-academics.js';
 import {readAssessmentWeights} from '../src/runtime/academics.js';
 /** Phase 14-D: display-only projection of official homeroom transcripts and qualification. */
-import {notebookRoster} from './notebook-roster.js';
-import {academicState,readGrades,readAcademicQualification,readAdmissions} from '../src/runtime/academics.js';
+import {notebookRoster,notebookRosterFromStoredWorld} from './notebook-roster.js';
+import {requireDurablyValidatedWorld} from '../src/storage/indexeddb.js';
+import {academicState,readGradesFromProjection,readAcademicQualification,readAdmissions} from '../src/runtime/academics.js';
 import {semester,assessmentCalendar,examSchedule} from '../src/calendar/calendar.js';
 import {addDays} from '../src/calendar/civil.js';
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -26,8 +27,20 @@ export function isExamScorePublished(termId,grade,round,viewDate,version){
 export function isSemesterResultPublished(termId,viewDate,grade=1,version){
  return viewDate>=addDays(assessmentCalendar(termId,grade,version).ordinaryAssessmentDates.at(-1),1);
 }
-export function projectNotebookAcademics(world,studentId=null,termId=null,{player=false,summer=null,summary=false}={}){
- const roster=notebookRoster(world),academic=academicState(world),completion=careerResult(world)?.data;
+export function projectNotebookAcademics(world,studentId=null,termId=null,options={}){
+ return projectAcademics(world,notebookRoster(world),academicState(world),studentId,termId,options);
+}
+// The Worker holds only one read owner and drops it on slot/token change or idle
+// expiry. A weak key ties this detached, lazy replay to the exact owner lifetime.
+const academicsByOwner=new WeakMap();
+export function projectNotebookAcademicsFromStoredWorld(world,studentId=null,termId=null,options={}){
+ requireDurablyValidatedWorld(world);
+ let academic=academicsByOwner.get(world);
+ if(!academic){academic=academicState(world);academicsByOwner.set(world,academic);}
+ return structuredClone(projectAcademics(world,notebookRosterFromStoredWorld(world),academic,studentId,termId,options));
+}
+function projectAcademics(world,roster,academic,studentId,termId,{player=false,summer=null,summary=false}={}){
+ const completion=careerResult(world)?.data;
  const destinationFor=(state,id)=>readStudentCareerDestination(completion,state,id);
  const students=(roster?.students??[]).map(({id,name,seatNo})=>({id,name,seatNo:seatNo??null})).sort((a,b)=>(a.seatNo??Infinity)-(b.seatNo??Infinity));
  const calendarVersion=world.extensions['teacher-hell/world'].plan.calendarVersion;
@@ -51,7 +64,7 @@ export function projectNotebookAcademics(world,studentId=null,termId=null,{playe
  const chosen=selected?(termId===null?terms.at(-1)?.id??null:termId):null;
  if(selected&&termId!==null&&!terms.some(t=>t.id===termId))throw new RangeError('Unknown student term');
  const term=terms.find(t=>t.id===chosen)??null;
- const transcript=selected&&term?readGrades(world,selected.id,term.id):null;
+ const transcript=selected&&term?readGradesFromProjection(world,selected.id,term.id,academic):null;
  const actual=term&&academic.terms[term.id],finalReleased=!actual||released(actual);
  const pendingAny=Object.values(academic.terms).some(t=>t.rows.some(r=>r.id===studentId)&&!released(t));
  const visibleRound=round=>round===0?finalReleased:isExamScorePublished(term.id,academic.terms[term.id].grade,round,world.position.date,calendarVersion);

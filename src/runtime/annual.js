@@ -10,7 +10,7 @@ import { development,mean } from '../assessment/grading.js';
 import { canonicalData } from '../changes/settlement.js';
 import { assertShape,ABILITY_NAMES,STATE_NAMES } from '../player/panel.js';
 import { planMode,careerRange,positionFor,nextPosition,calendarDay,gradeAt,cursorFor,yearData } from '../calendar/calendar.js';
-import { academicTermClosed,academicState,readAcademicQualification } from './academics.js';
+import { academicTermClosed,academicState,checkedAcademicProjection,readAcademicQualification } from './academics.js';
 import { pendingSemesterReview,REVIEW_KEY } from './reviews.js';
 
 export const ANNUAL_KEY='teacher-hell/annual-observations';
@@ -123,14 +123,14 @@ export function annualEvidence(w,{end=snapshot(w,'end'),endRelations=relations(w
  const basisId=`${prefix}:completion-basis`,completionRef=`${prefix}:completion`,summaryRef=`${prefix}:summary`;
  // Before the legal boundary there is no confirmed completion fact to resolve.
  // N7 therefore keeps its genuine insufficient result; no provisional success.
- let qualified=false;try{eligibility(atWorld);qualified=true;}catch(error){if(!(error instanceof RangeError)||!error.message.startsWith('ANNUAL:'))throw error;}
+ let qualified=false;try{eligibility(atWorld,a.terms);qualified=true;}catch(error){if(!(error instanceof RangeError)||!error.message.startsWith('ANNUAL:'))throw error;}
  if(qualified)records.push({id:basisId,kind:'fact',...header,confirmed:true,subjectIds:[header.playerId]},{id:completionRef,kind:'completion',...header,outcome:'success',basisIds:[basisId]});
  records.push({id:summaryRef,kind:'year-summary',...header,cohortId,startRef:start.id,endRef:finish.id,completionRef,evidenceRefs});
  const byId=new Map(records.map(row=>[row.id,row]));
  return {version:1,records,sources,summaryRef,rating:rateAnnual(summaryRef,{provenance:'formal',resolve:id=>byId.get(id)})};
 }
 
-function eligibility(w){
+function eligibility(w,academicTerms){
  need(!failureResult(w),'failed year cannot receive success');
  need(w.extensions[ANNUAL_KEY]&&w.position.serviceYear===w.extensions[ANNUAL_KEY].start.year,'current academic year opening required');
  need(!pendingSemesterReview(w),'read the semester review first');
@@ -139,7 +139,7 @@ function eligibility(w){
  need(r(w).history.some(h=>h.type==='slot-complete'&&h.cursor===r(w).plan.cursor),'complete final slot first');
  const reviews=r(w).history.filter(h=>h.type==='semester-review'&&positionFor(h.at.date,h.at.slotId,r(w).plan.startYear,planMode(r(w).plan),r(w).plan.calendarVersion).serviceYear===w.position.serviceYear);need(reviews.length===2&&reviews.every(h=>r(w).history.some(a=>a.type==='semester-review-read'&&a.data.reviewId===h.id)),'both semester reports must be read');
  const coverage=annualCoverage(w);need(!coverage.missing.length&&(isDirectCareer(w)||!coverage.undrawnDates.length),'incomplete legal slots or daily event draws');
- const academics=academicState(w),y=r(w).plan.startYear+w.position.serviceYear-1;need([`${y}:autumn`,`${y+1}:spring`].every(id=>academicTermClosed(w,academics.terms[id])),'both academic semesters must be formally closed');
+ const terms=academicTerms??academicState(w).terms,y=r(w).plan.startYear+w.position.serviceYear-1;need([`${y}:autumn`,`${y+1}:spring`].every(id=>academicTermClosed(w,terms[id])),'both academic semesters must be formally closed');
  return {coverage,reviews};
 }
 // Completing the year and having enough evidence to grade it are separate facts.
@@ -153,7 +153,7 @@ export function compileAnnualSuccess(w){
  return {version:1,year:w.position.serviceYear,attemptId:w.identity.attemptId,status:'success',at:structuredClone(w.position),untilOrder:r(w).history.length,coverage,reviewIds:reviews.map(h=>h.id),end,endRelations,evidence,
   comparison:Object.fromEntries(names.map(name=>[name,{start:w.extensions[ANNUAL_KEY].start.abilities[name]??w.extensions[ANNUAL_KEY].start.states[name],end:end.abilities[name]??end.states[name],delta:(end.abilities[name]??end.states[name])-(w.extensions[ANNUAL_KEY].start.abilities[name]??w.extensions[ANNUAL_KEY].start.states[name])}])),summary:'本學年依正式校曆及已保存的世界證據完成結算；未結事項及人物歷史保留。'};
 }
-export function validateAnnualObservations(w){
+export function validateAnnualObservations(w,academicProof){
  const baseline=w.extensions[ANNUAL_KEY],reports=r(w).history.filter(h=>h.type==='annual-success');
  const settlements=r(w).commits.filter(c=>JSON.parse(c.request).operations?.some(op=>op.type==='settle-school-year'));
  if(!baseline){need(!reports.length&&!settlements.length,'annual opening is missing');return;}
@@ -192,7 +192,7 @@ export function validateAnnualObservations(w){
  for(const h of reports){const baseline=annualBaseline(w,h.data.year);const before={...w,identity:{...w.identity,attemptId:h.attemptId},position:h.data.at,extensions:{...w.extensions,[ANNUAL_KEY]:baseline,'teacher-hell/world':{...r(w),plan:{...r(w).plan,cursor:h.cursor},history:r(w).history.slice(0,h.order-1)}}};
   assertShape(h.data,['version','year','attemptId','status','at','untilOrder','coverage','reviewIds','end','endRelations','evidence','comparison','summary']);assertShape(h.data.comparison,names);need(h.data.version===1,'unsupported annual report version');
   need(h.data.untilOrder===h.order-1&&h.attemptId===h.data.attemptId&&same(h.data.at,positionFor(h.at.date,h.at.slotId,r(w).plan.startYear,planMode(r(w).plan),r(w).plan.calendarVersion)),'annual result ownership differs');
-  const qualified=eligibility(before);need(same(qualified.reviews.map(h=>h.id),h.data.reviewIds),'annual semester links differ');
+  const qualified=eligibility(before,checkedAcademicProjection(before,academicProof,'terms'));need(same(qualified.reviews.map(h=>h.id),h.data.reviewIds),'annual semester links differ');
   const owner=r(w).commits.find(c=>c.id===h.operationId&&c.attemptId===h.attemptId);need(JSON.parse(owner.request).operations.length===1&&JSON.parse(owner.request).operations[0].type==='settle-school-year','annual result requires an isolated settlement request');
   // Rebuild every source and every N7 component on restore; saved scores are not authority.
   const direct=isDirectCareer(w),evidence=direct?null:annualEvidence(before,{end:h.data.end,endRelations:h.data.endRelations,untilOrder:h.data.untilOrder});need(same(evidence,h.data.evidence),'annual evidence or N7 rating changed');

@@ -8,7 +8,7 @@ import {POST_GRADUATION_MILESTONES,AUGUST_RESULT_DAY,VACANCY_MILESTONES,FINAL_SC
 import {PROGRAMMES} from '../academics/admissions.js';
 import {DISTRIBUTION_PROGRAMMES} from '../academics/distribution-programmes.generated.js';
 import {chooseAugustPreferences} from '../academics/summer-student-choice.js';
-import {academicState} from './academics.js';
+import {academicState,checkedAcademicProjection} from './academics.js';
 import {summerIntakeOfValidatedWorld} from './summer-intake.js';
 import {finalScoreProjection,canRecordNoAdmission,finalScoreOneSeat} from './final-score-round.js';
 import {summerAdmissionsPolicy,recordedVacancySeats,vacancyParticipants,verifiedSummerSeasonComplete} from './summer-admissions.js';
@@ -103,11 +103,11 @@ export function officialSummerAuthority(anchor,candidates,seats,{unresolved=[],c
   return common;
  };
 }
-export function officialSummerOfValidatedWorld(world,anchor){
- const intake=summerIntakeOfValidatedWorld(world,anchor);
- const profiles=Object.values(academicState(world).entrance.students);
+export function officialSummerOfValidatedWorld(world,anchor,academicProof){
+ const academic=checkedAcademicProjection(world,academicProof)??academicState(world);
+ const intake=summerIntakeOfValidatedWorld(world,anchor,academic);
  const seats=intake.campusPolicy===CAMPUS_ADMISSION_POLICY?campusSeats('distribution'):Object.fromEntries(ids.map(id=>[id,Math.max(0,PROGRAMMES.find(p=>p.id===id).capacity-
-  profiles.filter(p=>p.confirmed?.programmeId===id).length)]));
+  Object.values(academic.entrance.students).filter(p=>p.confirmed?.programmeId===id).length)]));
  const seed=hash(JSON.stringify([anchor.careerId,anchor.completionId]));
  const authority=officialSummerAuthority(anchor,intake.candidates,seats,{unresolved:intake.unresolved,campusPolicy:intake.campusPolicy,
   finalApplicants:intake.finalApplicants,seed,campusPreferenceSeed:intake.campusPreferenceSeed,ordinaryFinalPolicy:intake.ordinaryFinalPolicy,campusTierFitPolicy:intake.campusTierFitPolicy,campusCompetitionPolicy:intake.campusCompetitionPolicy});

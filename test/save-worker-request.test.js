@@ -106,3 +106,14 @@ test('leased worker review remains available exactly until confirmation or trans
  const waiting=requestSaveWorker(()=>broken,{reviewedImport:{id:'x'}},{retainOnSuccess:true});
  broken.emit('error',{});await assert.rejects(waiting,checkError('unknown',true));assertClosed(broken);
 });
+
+test('a memoized projection requires affirmative same-token metadata and refuses an unrelated acknowledgement',async()=>{
+ const w=new FakeWorker();
+ const pending=requestSaveWorker(()=>w,{slot:1,checkViewToken:true,token:{generation:3}});
+ w.emit('message',{data:{ok:true,viewTokenCurrent:true}});
+ assert.equal((await pending).viewTokenCurrent,true);
+ const bad=new FakeWorker(),invalid=requestSaveWorker(()=>bad,{slot:1,checkViewToken:true,token:{generation:3}});
+ bad.emit('message',{data:{ok:true}});
+ await assert.rejects(invalid,checkError('unknown',false));
+ assertClosed(w);assertClosed(bad);
+});

@@ -120,7 +120,7 @@ test('group 5: v3 roundtrip, gzip, three slots, CAS/failed-write atomicity and s
  assert.throws(()=>restoreSave({...JSON.parse(text),version:1}),{code:'VERSION'});
  const adapter=createIndexedDBStorage({factory:{open(){throw Error('unexpected');}},namespace:'test',testId:'semester'});await assert.rejects(adapter.read(4),{code:'SLOT'});
  const workerSource=readFileSync(new URL('../web/progress-worker.js',import.meta.url),'utf8');
- assert.match(workerSource,/const \{payload,token\}=await storage.read\(slot\)/);
+ assert.match(workerSource,/const \{payload,token,projectSummer\}=await storage.read\(slot,\{readView:true\}\)/);
  assert.match(workerSource,/retryStreams:Object.keys\(payload\?\.opening\?\.random/);
  assert.match(readFileSync(new URL('../src/storage/session.js',import.meta.url),'utf8'),/retryStreams:Object.keys\(p\?\.opening\?\.random/);
  assert.match(readFileSync(new URL('../web/game.js',import.meta.url),'utf8'),/current.snapshot\(\).retryStreams.map/);

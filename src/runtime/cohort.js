@@ -3,7 +3,7 @@
 import { assertShape } from '../player/panel.js';
 import { createId } from '../contracts/foundation.js';
 import { canonicalData } from '../changes/settlement.js';
-import { academicState,readAcademicQualification,qualificationDisposition } from './academics.js';
+import { academicState,checkedAcademicProjection,readAcademicQualification,qualificationDisposition } from './academics.js';
 const r=w=>w.extensions['teacher-hell/world'];
 const need=(v,m)=>{if(!v)throw new RangeError(`COHORT: ${m}`);};
 const same=(a,b)=>canonicalData(a)===canonicalData(b);
@@ -72,7 +72,7 @@ function rosterFromReceipts(w,h){
 
 /** Every archive must prove a one-to-one qualified active-roster -> causal leave.
  * Called during full restore, after the journal's facts/receipts have been checked. */
-export function validateCohortCompletions(w){
+export function validateCohortCompletions(w,academicProof){
  const history=r(w).history,seen=new Set();
  for(const h of history.filter(h=>h.type==='cohort-completion')){
   need(!seen.has(h.data.classId),'duplicate class completion');seen.add(h.data.classId);
@@ -83,13 +83,13 @@ export function validateCohortCompletions(w){
   need(terminal.data.years===3&&terminal.data.annualIds.includes(success?.id)&&success.order<r(w).facts.find(f=>f.id===h.factIds[0])?.order,'three-year completion lacks its ordered annual/terminal sources');
   const owner=r(w).commits.find(c=>c.id===h.operationId&&c.attemptId===h.attemptId),operations=owner&&JSON.parse(owner.request).operations;
   need(w.extensions['teacher-hell/annual-observations']&&success&&operations?.length===1&&operations[0].type==='settle-school-year','completion lacks its verified annual source/transaction');
-  validateCohortArchive(w,h);
+  validateCohortArchive(w,h,academicProof);
  }
 }
 
 /** Lower-domain archive audit, also usable on T4's not-yet-published draft.
  * This does not certify an annual result or authorize publishing a terminal. */
-export function validateCohortArchive(w,h){
+export function validateCohortArchive(w,h,academicProof){
  const history=r(w).history;
  assertShape(h.data,['classId','outcomes']);
   const before=beforeCohortCompletion(w,h),registry=before.numeric.evolution.world.registry;
@@ -100,7 +100,7 @@ export function validateCohortArchive(w,h){
   const active=registry.enrollments.filter(e=>e.until===null&&e.from<=h.at.date&&e.classId===h.data.classId);
   need(same(active.map(e=>e.personId),h.data.outcomes.map(o=>o.personId)),'completion does not cover the actual active cohort');
   need(same(rosterFromReceipts(w,h),active.map(e=>e.personId)),'completion roster differs from original roster and affiliation receipts');
-  const prefix={...before,position:{...w.position,date:h.at.date},extensions:{...w.extensions,'teacher-hell/world':{...r(w),history:history.slice(0,h.order-1)}}},academics=academicState(prefix);
+  const prefix={...before,position:{...w.position,date:h.at.date},extensions:{...w.extensions,'teacher-hell/world':{...r(w),history:history.slice(0,h.order-1)}}},academics=checkedAcademicProjection(prefix,academicProof)??academicState(prefix);
   const fact=r(w).facts.find(f=>f.id===h.factIds[0]);
   need(h.factIds.length===1&&fact?.eventId===h.eventId&&fact.stageId===h.stageId&&history[fact.order-1]?.operationId===h.operationId&&fact.order<h.order&&same(fact.data,{type:'cohort-completion',outcomes:h.data.outcomes})&&same(fact.subjectIds,[w.identity.playerId,...active.map(e=>e.personId)]),'completion fact differs from qualification archive');
   const rows=history.filter(s=>s.type==='school'&&s.operationId===h.operationId&&s.attemptId===h.attemptId&&s.data.change.type==='school-leave');

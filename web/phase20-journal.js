@@ -4,7 +4,8 @@ import {yearData} from '../src/calendar/calendar.js';
 import {TG_INTERACTION_FACT} from '../src/runtime/student-exposure.js';
 import {tgCareerStory} from '../src/runtime/tg-career-catalog.js';
 import {pCareerHistory} from '../src/runtime/p-career-state.js';
-import {readPlayerView} from '../src/runtime/views.js';
+import {readPlayerView,readPlayerViewFromStoredWorld} from '../src/runtime/views.js';
+import {requireDurablyValidatedWorld} from '../src/storage/indexeddb.js';
 import {renderStoryText,storySubject} from '../src/runtime/story-text.js';
 import {addDays,weekday} from '../src/calendar/civil.js';
 import {playerPanelChanges} from './phase20-panel-format.js';
@@ -20,10 +21,15 @@ const term=(date,version)=>{
  }catch{return '學期未標示';}
 };
 
-export function projectPhase20Journal(world){
+export function projectPhase20Journal(world){return projectJournal(world,readPlayerView(world));}
+export function projectPhase20JournalFromStoredWorld(world){
+ requireDurablyValidatedWorld(world);
+ return projectJournal(world,readPlayerViewFromStoredWorld(world));
+}
+function projectJournal(world,known){
  const runtime=world.extensions[key],n=world.numeric.evolution.world,now=world.position.date;
  const profiles=n.registry?.profiles??{};
- const known=readPlayerView(world),subject=storySubject(world),entries=[];
+ const subject=storySubject(world),entries=[];
  const names=ids=>[...new Set(ids)].flatMap(id=>
   id===world.identity.playerId||!profiles[id]?.displayName?[]:[{name:profiles[id].displayName,id}]);
  const text=s=>renderStoryText(s??'',subject);
@@ -40,7 +46,11 @@ export function projectPhase20Journal(world){
  const choices=new Map(known.choices.map(x=>[x.eventId,x]));
  const receipts=new Map([...runtime.numericArchives.flatMap(a=>a.receipts),...world.numeric.receipts].map(r=>[r.id,r]));
  const finishes=new Map(runtime.history.filter(h=>h.type==='p-career-complete'&&h.data.receiptId).map(h=>[h.data.occurrenceKey,h]));
- const bySource=new Map(runtime.history.map(h=>[h.id,h]));
+ const bySource=new Map(),enrollmentCause=new Map();
+ for(const h of runtime.history){
+  if(h.type==='school-movement-check')bySource.set(h.id,h);
+  if(h.type==='school'&&h.data.change?.type==='school-enroll'&&!enrollmentCause.has(h.operationId))enrollmentCause.set(h.operationId,h.data.basisFactId);
+ }
  const consumed=new Set();
  const append=(title,date,extra={})=>{if(safeDate(date,now))entries.push({title:text(title),date,term:term(date,runtime.plan.calendarVersion),people:[],choice:null,result:null,changes:[],...extra});};
  for(const h of runtime.history){
@@ -57,7 +67,7 @@ export function projectPhase20Journal(world){
    if(source?.type!=='school-movement-check')continue;
    const movement=source.data.direction;
    const id=movement==='out'?source.data.personId:
-    n.registry?.enrollments.find(e=>e.from===source.at.date&&e.reason===runtime.history.find(x=>x.type==='school'&&x.operationId===source.operationId&&x.data.change?.type==='school-enroll')?.data.basisFactId)?.personId;
+    n.registry?.enrollments.find(e=>e.from===source.at.date&&e.reason===enrollmentCause.get(source.operationId))?.personId;
    append(movement==='out'?'學生轉出':'學生轉入',h.at.date,{people:names(id?[id]:[])});
   }
  }

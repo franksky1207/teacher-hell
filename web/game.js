@@ -725,7 +725,7 @@ async function workerRead(data,{worker=null,retain=false,isolated=false}={}){
  const writing=writesSave(data);
  if(writing&&!gameDevice.allowed())throw Object.assign(Error('請先轉回可遊玩的方向。'),{code:'DIRECTION'});
  if(writing)dropProjectionWorker();
- if(!worker&&!isolated&&(data.view||data.cacheRead))return projectionRead(data);
+ if(!worker&&!isolated&&(data.view||data.cacheRead||data.checkViewToken))return projectionRead(data);
  const controller=new AbortController();
  let notice=null;
  try{return await requestSaveWorker(worker?()=>worker:makeSaveWorker,
@@ -763,12 +763,27 @@ async function importInSaveWorker(target,incoming){
  }finally{worker.terminate();}
 }
 let notebookOwner=null,notebookCache=new Map();
+const NOTEBOOK_IDLE_MS=20_000,NOTEBOOK_MAX_VIEWS=12;
 async function notebookData(kind,studentId=null,termId=null){
- const owner=JSON.stringify(displayedToken);if(notebookOwner!==owner){notebookOwner=owner;notebookCache=new Map();}
- const key=JSON.stringify([kind,studentId,termId]);if(notebookCache.has(key))return notebookCache.get(key);
+ const target=slot,token=displayedToken,owner=JSON.stringify([target,token]);
+ if(notebookOwner!==owner){notebookOwner=owner;notebookCache=new Map();}
+ const cache=notebookCache,key=JSON.stringify([kind,studentId,termId]),prior=cache.get(key);
+ if(prior&&!prior.ready)return prior.reading;
  const note=document.createElement('p');note.className='operation-status';note.setAttribute('role','status');note.textContent='正在查閱保存紀錄…';document.querySelector('.game')?.append(note);storyBusy=true;const unlock=lockControls();
- const reading=workerRead({slot,view:kind,studentId,termId,token:displayedToken}).then(r=>r.projection);notebookCache.set(key,reading);
- try{return await reading;}catch(error){notebookCache.delete(key);throw error;}finally{note.remove();unlock();storyBusy=false;}
+ try{
+  if(prior&&performance.now()<prior.expiresAt){
+   await workerRead({slot:target,checkViewToken:true,token});
+   prior.expiresAt=performance.now()+NOTEBOOK_IDLE_MS;
+   cache.delete(key);cache.set(key,prior);
+   return prior.reading;
+  }
+  const entry={ready:false,expiresAt:0,reading:workerRead({slot:target,view:kind,studentId,termId,token}).then(r=>r.projection)};
+  cache.set(key,entry);
+  const result=await entry.reading;entry.ready=true;entry.expiresAt=performance.now()+NOTEBOOK_IDLE_MS;
+  while(cache.size>NOTEBOOK_MAX_VIEWS)cache.delete(cache.keys().next().value);
+  return result;
+ }catch(error){if(error.code==='STALE')cache.clear();else cache.delete(key);throw error;}
+ finally{note.remove();unlock();storyBusy=false;}
 }
 let teacherMetric=ABILITY_NAMES[0],teacherRange='semester';
 function resetNotebook(){

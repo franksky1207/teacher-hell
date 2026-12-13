@@ -8,22 +8,37 @@ import { readAnnualResults } from './annual.js';
 import { deriveWorldPanel } from '../social/reputation.js';
 import { restoreWorldState, runtimeOf, knownActor } from './model.js';
 
-export function readActorView(saved,actorId) {
-  const world=restoreWorldState(saved),r=runtimeOf(world);knownActor(world,actorId);
+function actorView(world,actorId) {
+  const r=runtimeOf(world);knownActor(world,actorId);
+  // Preserve the prior first-match semantics and the saved disclosure order.
+  // These indexes are local to one projection, never serialized or shared across slots.
+  const facts=new Map(),claims=new Map();
+  for(const f of r.facts)if(!facts.has(f.id))facts.set(f.id,f);
+  for(const c of r.claims){
+    let versions=claims.get(c.id);if(!versions)claims.set(c.id,versions=new Map());
+    if(!versions.has(c.versionId))versions.set(c.versionId,c);
+  }
   return {
     actorId,revision:r.revision,position:world.position,calendarValidation:r.plan.validation,
     panel:actorId===world.identity.playerId?deriveWorldPanel(world.numeric.evolution.world):null,
     claims:r.knowledge.filter(k=>k.actorId===actorId).map(k=>{
-      const c=r.claims.find(c=>c.id===k.claimId&&c.versionId===k.versionId);
+      const c=claims.get(k.claimId)?.get(k.versionId);
       return {claimId:c.id,versionId:c.versionId,statement:c.statement,sourceId:k.source.actorId,acquiredAt:k.acquiredAt,belief:k.belief,confidence:k.confidence};
     }),
     facts:r.disclosures.filter(d=>d.actorId===actorId).map(d=>{
-      const f=r.facts.find(f=>f.id===d.factId);return {id:f.id,description:f.description,subjectIds:f.subjectIds,occurredAt:f.occurredAt,learnedAt:d.at};
+      const f=facts.get(d.factId);return {id:f.id,description:f.description,subjectIds:f.subjectIds,occurredAt:f.occurredAt,learnedAt:d.at};
     }),
     choices:r.history.filter(h=>h.type==='choice'&&h.data.actorId===actorId).map(h=>({eventId:h.eventId,stageId:h.stageId,at:h.at,...h.data})),
   };
 }
+export function readActorView(saved,actorId) {return actorView(restoreWorldState(saved),actorId);}
 export function readPlayerView(world) { return readActorView(world,world.identity.playerId); }
+
+/** Projection kernel for the Worker’s already-verified durable owner only; its
+ * web entry checks the owner's capability. No retained output aliases the save. */
+export function readPlayerViewFromStoredWorld(world){
+  return structuredClone(actorView(world,world.identity.playerId));
+}
 
 /** Explicit retrospective notebook layer: not a current-knowledge feed. No raw NPC values. */
 export function readHistoricalReview(saved) {
@@ -36,8 +51,10 @@ export function readHistoricalReview(saved) {
 }
 
 /** Official current homeroom data only; no backstage traits or school-wide directory. */
-export function readSchoolRoster(saved){
- const w=restoreWorldState(saved),numeric=w.numeric.evolution.world,r=numeric.registry;
+export function readSchoolRoster(saved){return readSchoolRosterFromStoredWorld(restoreWorldState(saved));}
+/** Roster projection only; caller owns and verifies the input. */
+export function readSchoolRosterFromStoredWorld(w){
+ const numeric=w.numeric.evolution.world,r=numeric.registry;
  if(!r)return null;
  const seats=seatNumbers(r,r.homeClassId);
  return {classId:r.homeClassId,className:r.classes[r.homeClassId].name,grade:r.academicYear-r.cohortStart+1,

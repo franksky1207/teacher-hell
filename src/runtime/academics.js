@@ -245,7 +245,24 @@ export function applyAcademic(s,input,rng,version=versionOf(s)){
  throw new RangeError('Unknown academic action');
 }
 export function compileAcademic(w,op){const input=academicInput(w,op),state=academicState(w),randomBefore=structuredClone(w.random.academics??w.random.events),rng=restoreRandom(randomBefore),result=applyAcademic(state,input,rng);return {version:academicVersion(w),operation:structuredClone(op),input,result,randomBefore,randomAfter:rng.snapshot()};}
-export function validateAcademicHistory(w){
+// Only this synchronous owner can reuse replayed evidence. A proof cannot be
+// retained past its formal validation, forged, or substituted for a different
+// journal/prefix. Non-matching callers must use the ordinary full projection.
+const checkedAcademics=new WeakMap();
+export function withCheckedAcademicHistory(w,verify){
+ const proof=Object.freeze({});
+ checkedAcademics.set(proof,validateAcademicHistory(w,true));
+ try{return verify(proof);}finally{checkedAcademics.delete(proof);}
+}
+export function checkedAcademicProjection(w,proof,kind='complete'){
+ const checked=checkedAcademics.get(proof),history=runtime(w).history;
+ if(!checked||history.length>checked.history.length||
+    history!==checked.history&&!history.every((row,i)=>row===checked.history[i]))return undefined;
+ if(kind==='complete')return history.length>checked.lastAcademic&&academicVersion(w)===checked.version?structuredClone(checked.state):undefined;
+ const boundary=checked.boundaries.get(history.length);
+ return boundary&&Object.hasOwn(boundary,kind)?structuredClone(boundary[kind]):undefined;
+}
+export function validateAcademicHistory(w,capture=false){
  const version=academicVersion(w),s=emptyAcademics(version);let random=null,previousAttempt=null;const r=runtime(w);
  // These local indexes preserve Array.find's first-match semantics and never
  // outlive validation. The full ledger remains independently validated.
@@ -256,7 +273,21 @@ export function validateAcademicHistory(w){
  need(!Object.hasOwn(w.extensions,COMPLETE_RECORDS_KEY)||completeRecords===COMPLETE_RECORDS&&s.version===2&&isIntegratedDirectCareer(w),'invalid complete exam policy');
  need(!Object.hasOwn(w.extensions,INITIAL_ACADEMIC_KEY)||initialLevel===INITIAL_ACADEMIC_LEVEL&&s.version===2&&isIntegratedDirectCareer(w),'invalid career academic initial level');
  for(const h of r.history.filter(h=>h.type==='retry'&&h.data.academicPolicy!==undefined)){const owner=owners.get(receiptKey(h.attemptId,h.operationId));need([1,2].includes(h.data.academicPolicy)&&h.data.academicPolicy===version&&JSON.parse(owner.request).academicPolicy===h.data.academicPolicy,'retry academic policy differs from its receipt');}
- for(const h of r.history)if(h.type==='academic'){
+ const boundaries=new Map();let lastAcademic=-1;
+ for(const [index,h] of r.history.entries()){
+  if(h.type!=='academic'){
+   if(capture){
+    const ceremony=h.type==='campus'&&Array.isArray(h.data?.operations)&&h.data.operations.some(o=>o.type==='fact'&&o.data?.graduationSummary);
+    if(h.type==='annual-success')boundaries.set(index,{terms:Object.fromEntries(Object.entries(s.terms).map(([id,t])=>[id,{
+     closed:t.closed,termId:t.termId,grade:t.grade,assessmentPolicy:t.assessmentPolicy,assessments:t.assessments.map(a=>({round:a.round})),review:!!t.review
+    }]))});
+    if(ceremony||h.type==='aftercare-week-summary')boundaries.set(index,{senior:structuredClone({
+     review:s.terms[`${r.plan.startYear+3}:spring`]?.review??null,entrance:s.entrance??null
+    })});
+   }
+   continue;
+  }
+  lastAcademic=index;
   const d=h.data;assertShape(d,['version','operation','input','result','randomBefore','randomAfter']);need(Object.entries(d.operation).filter(([k])=>k!=='type').every(([k,v])=>equal(d.input[k],v)),'academic operation/input differs');need([1,2].includes(d.version)&&d.version===version&&d.input.action===d.operation.action&&d.input.date===h.at.date,'academic version/action/date');
   if(d.input.action==='entrance'){const past={...w,position:{...w.position,...h.at},extensions:{...w.extensions,'teacher-hell/world':{...r,history:r.history.slice(0,h.order-1)}}};need(equal(entranceInput(past,d.operation,s,{historicalInit:d.input.node==='init'&&!Object.hasOwn(d.input,'studentFlowPolicy'),useFictionalCatalogue:Object.hasOwn(d.input,'fictionalProgrammePolicy'),useNamedCampus:Object.hasOwn(d.input,'campusAdmissionPolicy'),useIndividualCampusPreferences:Object.hasOwn(d.input,'campusPreferencePolicy'),useOrdinaryFinal:Object.hasOwn(d.input,'ordinaryFinalPolicy'),useCampusTierFit:Object.hasOwn(d.input,'campusTierFitPolicy'),useEightCampus:Object.hasOwn(d.input,'campusCompetitionPolicy'),useFormalGsatRoster:Object.hasOwn(d.input,'gsatRosterPolicy')}),d.input),'entrance source/calendar changed');}
   if(d.input.action==='recognize'&&Object.hasOwn(d.input,'transferReceiptId')){
@@ -304,6 +335,7 @@ export function validateAcademicHistory(w){
   if(d.input.roster)for(const e of d.input.roster)need(w.numeric.evolution.world.registry.enrollments.some(x=>x.id===e.id&&x.personId===e.personId&&x.classId===e.classId&&x.from<=h.at.date&&(x.until===null||x.until>=h.at.date)),'academic enrollment identity');
  }
  if(random&&previousAttempt===w.identity.attemptId)need(equal(random,w.random.academics),'academic random head');
+ if(capture)return {history:r.history,version,lastAcademic,state:s,boundaries};
 }
 function semesterMarksVisible(w,t){
  const policy=assessmentCalendar(t.termId,t.grade,runtime(w).plan.calendarVersion),now=w.position.date;
@@ -313,8 +345,11 @@ function semesterMarksVisible(w,t){
  }
  return !policy.publicationDate||now>=policy.publicationDate;
 }
-export function readGrades(w,personId,termId){
- const t=academicState(w).terms[termId];if(!t)return null;
+export function readGrades(w,personId,termId){return readGradesFromProjection(w,personId,termId,academicState(w));}
+/** Notebook can reuse its detached projection of this same world. Visibility
+ * remains calendar- and publication-led, exactly as in the ordinary API. */
+export function readGradesFromProjection(w,personId,termId,academic){
+ const t=academic.terms[termId];if(!t)return null;
  const row=t.rows.find(r=>r.id===personId);need(row,'only full homeroom transcript available');
  const version=runtime(w).plan.calendarVersion,policy=assessmentCalendar(termId,t.grade,version),now=w.position.date;
  const visible=round=>round===0&&t.completeRecords?semesterMarksVisible(w,t):version!==SENIOR_CALENDAR_VERSION||

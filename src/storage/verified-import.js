@@ -1,7 +1,7 @@
 /** Private-ownership handoff from immutable backup review to the IDB writer.
  * A caller can only mint a capsule by doing the normal strict v3 validation.
  * The parsed world is never returned to the UI or exposed before consumption. */
-import {restoreSave,createSave} from './format.js';
+import {restoreOwnedText,createSave} from './format.js';
 import {ensure} from '../runtime/model.js';
 
 const verified=new WeakMap();
@@ -10,12 +10,19 @@ function capsuleFor(payload){const capsule=Object.freeze({});verified.set(capsul
 export const prepareVerifiedCommit=(world,opening)=>capsuleFor(createSave(world,opening));
 export async function prepareVerifiedImport(input){
  ensure(typeof input==='string'||input instanceof Blob,'IMPORT','Expected a JSON string or immutable file');
- const bytes=typeof input==='string'?new TextEncoder().encode(input):await input.arrayBuffer();
- const hash=Array.from(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
- return parseVerified(input,hash);
-}
-async function parseVerified(input,sourceSha256){
- const save=restoreSave(typeof input==='string'?input:await input.text());
+ const digest=async data=>Array.from(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',data)),v=>v.toString(16).padStart(2,'0')).join('');
+ let sourceSha256;
+ const save=await restoreOwnedText(async()=>{
+  if(typeof input==='string'){
+   sourceSha256=await digest(new TextEncoder().encode(input));
+   const text=input;input=null;return text;
+  }
+  // Bind the exact bytes used to decode to the portable review, rather than
+  // asking Blob to materialize another copy of the same bytes via text().
+  const bytes=await input.arrayBuffer();input=null;
+  sourceSha256=await digest(bytes);
+  return new TextDecoder().decode(bytes);
+ });
  const capsule=capsuleFor(save);
  return {capsule,sourceSha256,incoming:{identity:structuredClone(save.world.identity),position:structuredClone(save.world.position)}};
 }

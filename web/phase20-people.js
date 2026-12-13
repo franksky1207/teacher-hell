@@ -1,11 +1,12 @@
 import {seatNameMarkup} from './seat-label.js';
 import {NOTEBOOK_RELATION_CODES as TOWARD_TEACHER_CODES,projectDisclosedRelationships} from '../src/runtime/notebook-relationships.js';
 import {seasonForDate} from '../src/calendar/season.js';
-import {readPlayerView} from '../src/runtime/views.js';
+import {readPlayerView,readPlayerViewFromStoredWorld} from '../src/runtime/views.js';
+import {requireDurablyValidatedWorld} from '../src/storage/indexeddb.js';
 /** The only numeric projection here is student/caregiver → player teacher. */
 import {seatNumbers} from '../src/runtime/seats.js';
 import {studentArtForActor} from './story-scene.js';
-import {notebookRoster} from './notebook-roster.js';
+import {notebookRoster,notebookRosterFromStoredWorld} from './notebook-roster.js';
 import {lineChart} from './phase20-charts.js';
 import {renderStoryText,storySubject} from '../src/runtime/story-text.js';
 
@@ -16,8 +17,13 @@ const role=id=>({father:'父親',mother:'母親',guardian:'照顧者'})[id]??'�
 const fmt=v=>Number.isFinite(v)?v.toFixed(1):'—';
 const approvedArt=id=>/^student-(?:00[1-9]|0[1-3][0-9]|04[0-4])$/.test(id??'');
 
-export function projectPhase20People(world){
- const roster=notebookRoster(world),n=world.numeric.evolution.world,r=n.registry;
+export function projectPhase20People(world){return projectPeople(world,notebookRoster(world),readPlayerView);}
+export function projectPhase20PeopleFromStoredWorld(world){
+ requireDurablyValidatedWorld(world);
+ return projectPeople(world,notebookRosterFromStoredWorld(world),readPlayerViewFromStoredWorld);
+}
+function projectPeople(world,roster,readKnown){
+ const n=world.numeric.evolution.world,r=n.registry;
  if(!roster||!r)return {people:[],vacancies:[],className:'導師班'};
  const active=new Set(roster.students.map(p=>p.id));
  const seats=seatNumbers(r,roster.classId);
@@ -44,7 +50,7 @@ export function projectPhase20People(world){
   if(student.joined&&(!caregiver.joined||student.joined<caregiver.joined))caregiver.joined=student.joined;
   student.family.push(caregiverId);caregiver.family.push(studentId);
  }
- const known=readPlayerView(world),subject=storySubject(world);
+ const known=readKnown(world),subject=storySubject(world);
  // Only already disclosed facts feed the identity overview; raw history and
  // private character state must not become a synthetic personality summary.
  const recent=new Map();

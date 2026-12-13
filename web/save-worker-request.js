@@ -17,6 +17,7 @@ function validSuccess(reply,request){
  if(owns(request,'writeCheck')&&!['committed','not-committed','unknown'].includes(reply.writeOutcome))return false;
  if(request.export)return typeof Blob!=='undefined'&&reply.blob instanceof Blob;
  if(owns(request,'reviewImport'))return record(reply.review);
+ if(request.checkViewToken)return reply.viewTokenCurrent===true;
  if(request.view)return owns(reply,'projection'); // null is a legitimate locked projection.
  if(request.summary)return owns(reply,'token')&&owns(reply,'summary')&&(reply.summary===null||record(reply.summary));
  return record(reply.record)&&owns(reply.record,'payload')&&owns(reply.record,'token');

@@ -1,5 +1,5 @@
-import {readFormalEndingSequence} from './phase22-ending-sequence.js';
-import {projectPhase20People} from './phase20-people.js';
+import {readFormalEndingSequenceFromStoredWorld} from './phase22-ending-sequence.js';
+import {projectPhase20PeopleFromStoredWorld} from './phase20-people.js';
 import {projectNotebookTeacher} from './notebook-teacher.js';
 import {tgCurrentCareerReservation} from '../src/runtime/tg-career-state.js';
 import {loadTgCareerResultSource} from '../src/runtime/tg-career-result.js';
@@ -11,8 +11,8 @@ import {createStoredSession} from '../src/storage/session.js';
 import {reviewDamagedSlotBackup,restoreDamagedSlotBackup} from './save-recovery-worker.js';
 import {assessSaveWrite} from './save-write-reconcile.js';
 import {sameToken,createSave,encodeSave} from '../src/storage/format.js';
-import {projectNotebookAcademics} from './notebook-academics.js';
-import {projectPhase20Journal} from './phase20-journal.js';
+import {projectNotebookAcademicsFromStoredWorld} from './notebook-academics.js';
+import {projectPhase20JournalFromStoredWorld} from './phase20-journal.js';
 import {projectNotebookReviews} from './notebook-reviews.js';
 import {projectPhase20CareerView} from './phase20-career-view.js';
 import {slotSummary} from '../src/storage/slot-summary.js';
@@ -39,15 +39,19 @@ async function withRead(storage,data){
   if(resident===owner&&token?.generation===generation&&sameToken(owner.record.token,token))return keepResident(slot,owner.record);
  }
  dropResident();
- const {payload,token}=await storage.read(slot);
+ const {payload,token,projectSummer}=await storage.read(slot,{readView:true});
  // The independent opening archive was checked by the full reader. Only
  // its stream IDs are needed on the read-only worker path; don't retain it.
- const record={token,retryStreams:Object.keys(payload?.opening?.random??{}),
+ const record={token,projectSummer,retryStreams:Object.keys(payload?.opening?.random??{}),
   payload:payload?{world:payload.world,postGraduation:payload.postGraduation}:null};
  return keepResident(slot,record);
 }
 function summerOf(owner){
- if(!Object.hasOwn(owner,'summer'))owner.summer=owner.record.payload?.postGraduation?summerState(owner.record.payload):null;
+ if(!Object.hasOwn(owner,'summer')){
+  const {record}=owner,project=record.projectSummer;
+  record.projectSummer=null;
+  owner.summer=project?project():record.payload?.postGraduation?summerState(record.payload):null;
+ }
  return owner.summer;
 }
 const playerRecord=(record,summer)=>({payload:record.payload?{world:record.payload.world,
@@ -60,7 +64,7 @@ self.onmessage=async({data})=>{
   // Separate clean preview saves do not overwrite older development careers.
   storage=createIndexedDBStorage({factory:indexedDB,namespace:'test',testId:'preview-no-events'});
   const operations=['request','initialize','restart','replaceOpening','import','reviewedImport','delete','retry','summerAdvance','recoveryReview','recoveryImport','writeCheck'].filter(k=>Object.hasOwn(data,k));
-  if(operations.length>1||operations.length&&(data.view||data.cacheRead||data.export||Object.hasOwn(data,'reviewImport')))
+  if(operations.length>1||operations.length&&(data.view||data.cacheRead||data.checkViewToken||data.export||Object.hasOwn(data,'reviewImport')))
    throw Error('One stored operation per worker request');
   async function replySlotSummary(){
    const {token,summary}=await storage.inspect(data.slot,{verifyPages:true});
@@ -102,11 +106,23 @@ self.onmessage=async({data})=>{
    if(!record.payload)throw Object.assign(Error('Slot is empty'),{code:'EMPTY'});
    self.postMessage({ok:true,blob:blobFromRestoredSave(record.payload)});return;
   }
+  if(data.checkViewToken){
+   const {token,generation}=await storage.inspect(data.slot);
+   const stale=()=>Object.assign(Error('存檔已在其他頁面更新，請重新讀取'),{code:'STALE'});
+   if(!token||!sameToken(token,data.token)){dropResident();throw stale();}
+   // An older occupied header can predate the permanent counter. Revalidate
+   // (and discard) instead of calling it stale or blessing corrupt metadata.
+   if(token.generation!==generation){
+    dropResident();
+    if(!sameToken((await storage.read(data.slot)).token,data.token))throw stale();
+   }
+   self.postMessage({ok:true,viewTokenCurrent:true});return;
+  }
   if(data.view||data.cacheRead){
    const owner=await withRead(storage,data),{record}=owner,w=record.payload?.world;
    if(data.view){
     if(!sameToken(data.token,record.token))throw Object.assign(Error('存檔已在其他頁面更新，請重新讀取'),{code:'STALE'});
-    const projections={teacher:()=>projectNotebookTeacher(w),academics:()=>projectNotebookAcademics(w,data.studentId??null,data.termId??null,{player:true,summer:summerOf(owner)}),classSummary:()=>projectNotebookAcademics(w,null,null,{summary:true,summer:summerOf(owner)}),people:()=>projectPhase20People(w),events:()=>projectPhase20Journal(w),reviews:()=>projectNotebookReviews(w),career:()=>projectPhase20CareerView(w,{summer:summerOf(owner)}),ending:()=>readFormalEndingSequence(w)};
+    const projections={teacher:()=>projectNotebookTeacher(w),academics:()=>projectNotebookAcademicsFromStoredWorld(w,data.studentId??null,data.termId??null,{player:true,summer:summerOf(owner)}),classSummary:()=>projectNotebookAcademicsFromStoredWorld(w,null,null,{summary:true,summer:summerOf(owner)}),people:()=>projectPhase20PeopleFromStoredWorld(w),events:()=>projectPhase20JournalFromStoredWorld(w),reviews:()=>projectNotebookReviews(w),career:()=>projectPhase20CareerView(w,{summer:summerOf(owner)}),ending:()=>readFormalEndingSequenceFromStoredWorld(w)};
     if(!Object.hasOwn(projections,data.view))throw Error('Unknown notebook projection');
     const projection=projections[data.view]();
     // The lifetime is measured from the last completed use, never from

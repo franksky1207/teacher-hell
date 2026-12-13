@@ -86,10 +86,9 @@ export function projectSummerIntake({anchor,completion,academic,eligibilityRecei
  return copy({candidates,unresolved,excluded,...(e.completeRecords?{completeRecords:e.completeRecords}:{}),...(campus?{campusPolicy:CAMPUS_ADMISSION_POLICY,finalApplicants,...(e.campusCompetitionPolicy?{campusCompetitionPolicy:e.campusCompetitionPolicy}:{}),...(e.campusTierFitPolicy?{campusTierFitPolicy:e.campusTierFitPolicy}:{}),...(e.ordinaryFinalPolicy?{ordinaryFinalPolicy:e.ordinaryFinalPolicy}:{}),...(e.campusPreferencePolicy===CAMPUS_PREFERENCE_POLICY?{campusPreferenceSeed:e.flowSeed}:{} )}:{})});
 }
 export function readVerifiedSummerIntake(world){return summerIntakeOfValidatedWorld(world,readFrozenTeacherArchive(world));}
-export function summerIntakeOfValidatedWorld(world,anchor=frozenTeacherArchiveOfValidatedWorld(world)){
+export function summerIntakeOfValidatedWorld(world,anchor=frozenTeacherArchiveOfValidatedWorld(world),academic=academicState(world)){
  const completion=careerResult(world),rt=runtimeOf(world);
  const archives=rt.history.filter(h=>h.type==='cohort-completion'&&h.operationId===completion.operationId&&h.attemptId===completion.attemptId&&h.order<completion.order);
  need(archives.length===1,'unique verified original cohort archive required');
- const academic=academicState(world);
  return {anchor,...projectSummerIntake({anchor,completion,academic,eligibilityReceiptId:archives[0].id})};
 }

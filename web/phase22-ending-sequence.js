@@ -1,6 +1,7 @@
 /** Read-only 22-E sequence. This module never writes a save or advances time.
  * Afterword and rating presentation belong to the admissions/sealing flow. */
 import {runtimeOf,validateWorldState} from '../src/runtime/model.js';
+import {requireDurablyValidatedWorld} from '../src/storage/indexeddb.js';
 import {careerResult} from '../src/runtime/career.js';
 import {isIntegratedDirectCareer} from '../src/runtime/phase20-rules.js';
 import {seatNumbers} from '../src/runtime/seats.js';
@@ -41,6 +42,13 @@ export function endingStudents(registry,classId,cutoff){
  * three-year completion. It does not mean July/August admissions are sealed. */
 export function readFormalEndingSequence(world){
  validateWorldState(world);
+ return projectEnding(world);
+}
+export function readFormalEndingSequenceFromStoredWorld(world){
+ requireDurablyValidatedWorld(world);
+ return projectEnding(world);
+}
+function projectEnding(world){
  const completion=careerResult(world);
  if(!isIntegratedDirectCareer(world)||!completion||completion.at.date!==END||completion.data.years!==3||world.position.date!==END)return null;
  const archives=runtimeOf(world).history.filter(h=>h.type==='cohort-completion'&&h.operationId===completion.operationId&&h.attemptId===completion.attemptId&&h.order<completion.order);

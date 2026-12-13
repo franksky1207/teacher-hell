@@ -10,7 +10,7 @@ import { yearData } from '../calendar/calendar.js';
 import { sourceReader } from '../assessment/evidence.js';
 import { loadYear } from '../assessment/annual.js';
 import { relationshipMetric } from './annual.js';
-import { academicState,readAcademicQualification } from './academics.js';
+import { academicState,checkedAcademicProjection,readAcademicQualification } from './academics.js';
 /** Read-only N7 bridge. The validated world journal remains the sole authority.
  * No saved parallel world, fabricated annual successes, or implicit host clock. */
 import { rateThreeYearCareer } from '../assessment/career.js';
@@ -138,7 +138,7 @@ export function composeCareerEnding({rating,start,end,events=[],opinions=[],rela
 export const compileThreeYearCareerCompletion=w=>isDirectCareer(w)?completeDirect(w):compileCompletion(w);
 const ARCHIVED_DIRECT_ENDING='已完成三年導師任期，六學期與結屆紀錄已封存；尚未計算三年總評。';
 const PROJECTED_DIRECT_ENDING='已完成三年導師任期，六學期與結屆紀錄已封存。';
-function completeDirect(w){
+function completeDirect(w,academicProof){
  const h=runtime(w).history,registry=w.numeric.evolution.world.registry;
  const reports=h.filter(x=>x.type==='annual-success'),reviews=h.filter(x=>x.type==='semester-review');
  const archive=h.find(x=>x.type==='cohort-completion'),terminal=w.extensions[PHASE20_RATING_KEY]?.terminal;
@@ -150,7 +150,7 @@ function completeDirect(w){
    h.filter(x=>x.type==='p-career-complete'&&x.data.storyId?.startsWith('P6-')).length===4,'direct completion requires four completed P6 weeks');
  need(archive&&terminal?.classId===archive.data.classId&&registry.homeClassId===archive.data.classId&&
    w.numeric.evolution.world.classroom.studentIds.length===0,'direct completion lacks the original class archive');
- const academic=academicState(w),seniorSpring=academic.terms[`${academic.entrance?.cohort+3}:spring`];
+ const academic=checkedAcademicProjection(w,academicProof)??academicState(w),seniorSpring=academic.terms[`${academic.entrance?.cohort+3}:spring`];
  // The enrolled academic contract is journaled at term opening. Preserve
  // old terminal receipts on replay; new careers use the revised eligibility.
  const continuation=seniorSpring?.anonymousPolicy===STABLE_ANONYMOUS_COHORT?
@@ -218,7 +218,7 @@ function compileCompletion(w){
   abilities:Object.fromEntries(ABILITY_NAMES.map(n=>[n,{start:first.abilities[n],end:end.abilities[n],delta:end.abilities[n]-first.abilities[n]}])),states:structuredClone(end.states),
   people:selected.map(({quality,...p})=>p),events,opinions,unresolved,ending};
 }
-export function validateCareerCompletion(w){
+export function validateCareerCompletion(w,academicProof){
  const r=runtime(w),entries=r.history.filter(h=>h.type==='career-completion'),requests=r.commits.filter(c=>JSON.parse(c.request).operations?.some(o=>o.type==='settle-school-year'&&r.history.some(h=>h.type==='annual-success'&&h.data.year===3&&h.operationId===c.id)));
  need(entries.length<=1&&entries.length===requests.length,'missing or repeated completion');
  if(!entries.length)return;
@@ -232,7 +232,7 @@ export function validateCareerCompletion(w){
  }
 
  const before={...w,extensions:{...w.extensions,'teacher-hell/world':{...r,history:r.history.slice(0,h.order-1)}}};
- need(equal(compileThreeYearCareerCompletion(before),h.data),'saved N7 completion or ending changed');
+ need(equal(isDirectCareer(before)?completeDirect(before,academicProof):compileCompletion(before),h.data),'saved N7 completion or ending changed');
  need(!r.history.some(e=>e.order>h.order),'completed career is frozen');
 }
 export function readCareerCompletion(w){

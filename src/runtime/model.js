@@ -17,7 +17,7 @@ import { validateHomeroom } from './homeroom.js';
 import { validateSemesterReviews } from './reviews.js';
 import { validateAnnualObservations } from './annual.js';
 import { validateInstitutionHistory,mayReadProcedureFact } from './procedures.js';
-import { validateAcademicHistory } from './academics.js';
+import { withCheckedAcademicHistory } from './academics.js';
 import { validateCampusHistory } from './campus.js';
 import { validateNpcHistory } from './autonomy.js';
 import { validateStoryHistory } from './story.js';
@@ -153,7 +153,13 @@ export function stamp(world,at,cursor) {
   validateMoment(at);
   const plan=runtimeOf(world).plan;
   ensure(Number.isInteger(cursor)&&cursor>=0&&cursor<=plan.cursor,'TIME','Invalid recorded cursor');
-  ensure(same(at,{date:planPosition(plan,cursor).date,slotId:planPosition(plan,cursor).slotId}),'TIME','Recorded moment differs from supplied order');
+  const moments=validationReferences.get(world)?.moments;
+  let expected=moments?.get(cursor);
+  if(!expected){
+    const {date,slotId}=planPosition(plan,cursor);expected={date,slotId};
+    if(moments){if(moments.size===64)moments.delete(moments.keys().next().value);moments.set(cursor,expected);}
+  }
+  ensure(same(at,expected),'TIME','Recorded moment differs from supplied order');
 }
 /** All historical sources must precede acquisition, including within one slot. */
 export function validateSource(world,actor,factId,claimId,versionId,source,at,cursor,order) {
@@ -208,9 +214,11 @@ export function syncWorldKnowledgeReferences(world){
   }
   for(const event of world.events)event.knowledge=knowledgeReferences(world,event);
 }
-export function validateWorldState(world) {
+export function validateWorldState(world,onVerified=null) {
   validateFoundationEnvelope(world);
-  validateInstitutionHistory(world);validateAcademicHistory(world);validateCampusHistory(world);validateAftercareHistory(world);
+  validateInstitutionHistory(world);
+  return withCheckedAcademicHistory(world,academicProof=>{
+  validateCampusHistory(world,academicProof);validateAftercareHistory(world,academicProof);
   const r=runtimeOf(world),school=world.numeric.evolution.world.registry;
   if(school){
     for(const record of [...school.enrollments,...school.assignments])ensure(record.from<=world.position.date&&(record.until===null||record.until<=world.position.date),'TIME','School history extends into the future');
@@ -259,7 +267,7 @@ export function validateWorldState(world) {
   // This synchronous validation owns immutable input references. Keep every row
   // audit, while avoiding repeated linear searches through a three-year journal.
   const firstIds=rows=>{const map=new Map();for(const row of rows)if(!map.has(row.id))map.set(row.id,row);return map;},priorReferences=validationReferences.get(world);
-  validationReferences.set(world,{events:firstIds(world.events),facts:firstIds(r.facts)});
+  validationReferences.set(world,{events:firstIds(world.events),facts:firstIds(r.facts),moments:new Map()});
   try {
   const history=new Map(r.history.map(h=>[h.id,h]));
   // Temporary first-match indexes only: every source row is still audited below.
@@ -371,16 +379,17 @@ export function validateWorldState(world) {
   validatePanelSettlementReads(world,commits,receipts);
   for(const commit of r.commits)for(const id of commit.numericReceiptIds)ensure(effectReceipts.has(key(commit.attemptId,id))||pReceipts.has(key(commit.attemptId,id))||stateReceipts.has(key(commit.attemptId,id)),'LEDGER','Commit references missing effect');
   validateSemesterReviews(world);
-  validateAnnualObservations(world);validateCohortCompletions(world);
-  validateCareerCompletion(world);
+  validateAnnualObservations(world,academicProof);validateCohortCompletions(world,academicProof);
+  validateCareerCompletion(world,academicProof);
   validateAttemptLineage(world);
   validateEventSelectionHistory(world);
   validateStoryHistory(world);
   validateNpcHistory(world);
   validateHomeroom(world);
   validateAcademicMovements(world);validatePhase20Avg(world,commits);
-  return world;
+  return onVerified?onVerified(academicProof):world;
   }finally{if(priorReferences)validationReferences.set(world,priorReferences);else validationReferences.delete(world);}
+  });
 }
 export function restoreWorldState(saved) {
   const world=typeof saved==='string'?JSON.parse(saved):saved;

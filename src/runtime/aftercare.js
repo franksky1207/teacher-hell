@@ -1,7 +1,8 @@
 /** Graduation/weekly aftercare contracts over the existing transaction journal. */
 import { aftercareWindow,aftercareAdoption,aftercareActive,runtimeCalendarDay,aftercareDefinition } from './aftercare-calendar.js';
-import { readSeniorAcademicReview,readAdmissions,withAcademicProjection } from './academics.js';
+import { academicState,checkedAcademicProjection,readAdmissions,withAcademicProjection } from './academics.js';
 import { createId } from '../contracts/foundation.js';
+import { publicEntrance } from '../academics/admissions.js';
 import { canonicalData } from '../changes/settlement.js';
 import { pendingSchoolEvent } from './campus.js';
 const r=w=>w.extensions['teacher-hell/world'];
@@ -33,8 +34,10 @@ export function weekStartData(w){
  need(!r(w).history.some(h=>h.type==='aftercare-week-summary'&&h.data.weekId===weekId),'week already summarized');
  return {version:1,weekId,startDate:w.position.date,endDate:day.segment.end,startCursor:r(w).plan.cursor,fromOrder:r(w).history.length};
 }
-export function weekSummary(w,task){
- const history=r(w).history.filter(h=>h.order>task.fromOrder),admissions=readAdmissions(w),review=readSeniorAcademicReview(w,aftercareWindow(w).termId);
+export function weekSummary(w,task,academicProof){
+ const verified=checkedAcademicProjection(w,academicProof,'senior'),academic=verified?null:academicState(w);
+ const history=r(w).history.filter(h=>h.order>task.fromOrder),admissions=verified?publicEntrance(verified.entrance):readAdmissions(w,null,academic),
+  review=verified?verified.review:academic.terms[aftercareWindow(w).termId]?.review;
  return {...task,sourceOrders:history.filter(h=>['slot-complete','academic','story','institution','campus'].includes(h.type)).map(h=>h.order),academicReviewDate:review?.date??null,admissionsNodes:admissions?.completed??[],pending:admissions?Object.values(admissions.students).flatMap(p=>p.pending??[]):[],pendingRemedies:review?.outcomes.filter(p=>p.pendingRemedies.length).map(p=>({personId:p.personId,remedies:p.pendingRemedies}))??[],summary:history.some(h=>h.type==='slot-complete')?`${['整理班級資料與行政交接','核對個別學生補救及升學待辦','整理必要的學生、家長與行政聯繫','彙整任期末交接資料'][r(w).history.filter(h=>h.type==='aftercare-week-summary').length%4]}。本週完成${history.filter(h=>h.type==='academic'&&h.data.input.action==='entrance').length}項到期招生程序，保留五月資格與未完事項；教師安排休息及私人生活。三年任期仍待六月原結算。`:'接續時目前區間的合法時段已完成，沿用既有紀錄；不補造善後工作或學業成果，仍等待六月原結算。'};
 }
 /** Call again after resolving the named event. The saved cursor/week are authoritative. */
@@ -49,7 +52,7 @@ export function nextAftercareOperation(w,{enableP6=false}={}){
 }
 export function readAftercare(w){return {version:1,adoption:structuredClone(aftercareAdoption(w)?.data??null),activeWeek:structuredClone(activeAftercareWeek(w)?.data??null),weeks:r(w).history.filter(h=>h.type==='aftercare-week-summary').map(h=>structuredClone(h.data)),next:nextAftercareOperation(w)};}
 /** Verify the additive protocol without retroactively interpreting pre-H4 history. */
-export function validateAftercareHistory(w){
+export function validateAftercareHistory(w,academicProof){
  const state=r(w),adoptions=state.history.filter(h=>h.type==='aftercare-adoption');need(adoptions.length<=1,'duplicate adoption');if(!adoptions.length){need(!state.history.some(h=>h.type.startsWith('aftercare-')),'missing adoption');return;}
  const a=adoptions[0],prefix={...w,position:{...w.position,...a.at},extensions:{...w.extensions,'teacher-hell/world':{...state,plan:{...state.plan,cursor:a.cursor},history:state.history.slice(0,a.order-1)}}};
  need(canonicalData(a.data)===canonicalData(adoptionData(prefix)),'adoption differs from source');
@@ -72,7 +75,7 @@ export function validateAftercareHistory(w){
    const before={...w,position:{...w.position,...h.at},extensions:{...w.extensions,'teacher-hell/world':{...state,history:state.history.slice(0,h.order-1)}}};
    need(r(before).history.length>=r(projected).history.length,'summary prefixes must advance');
    projected.position=before.position;projected.extensions=before.extensions;
-   need(canonicalData(h.data)===canonicalData(weekSummary(projected,task)),'summary differs from journal');weeks.add(task.weekId);task=null;
+   need(canonicalData(h.data)===canonicalData(weekSummary(projected,task,academicProof)),'summary differs from journal');weeks.add(task.weekId);task=null;
   }
  }
  });

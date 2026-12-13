@@ -1,7 +1,8 @@
 /** Current class, or the T3 class archive after completion; never a new roster. */
 import {seatNumbers,schoolGender} from '../src/runtime/seats.js';
 import {careerResult} from '../src/runtime/career.js';
-import {readSchoolRoster} from '../src/runtime/views.js';
+import {readSchoolRoster,readSchoolRosterFromStoredWorld} from '../src/runtime/views.js';
+import {requireDurablyValidatedWorld} from '../src/storage/indexeddb.js';
 export function readHomeCompletionArchive(world){
  const result=careerResult(world),classId=world.numeric.evolution.world.registry?.homeClassId;
  if(!result||!classId)return null;
@@ -10,8 +11,13 @@ export function readHomeCompletionArchive(world){
   h.type==='cohort-completion'&&h.data.classId===classId&&h.order<result.order&&
   (ref?h.id===ref:h.operationId===result.operationId&&h.attemptId===result.attemptId))??null;
 }
-export function notebookRoster(world){
- const roster=readSchoolRoster(world);if(!roster)return roster;
+export function notebookRoster(world){return archivedRoster(world,readSchoolRoster(world));}
+export function notebookRosterFromStoredWorld(world){
+ requireDurablyValidatedWorld(world);
+ return archivedRoster(world,readSchoolRosterFromStoredWorld(world));
+}
+function archivedRoster(world,roster){
+ if(!roster)return roster;
  const archive=readHomeCompletionArchive(world);
  if(!archive)return roster;
  const n=world.numeric.evolution.world,name=id=>n.registry.profiles[id].displayName,seats=seatNumbers(n.registry,roster.classId);

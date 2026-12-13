@@ -43,7 +43,22 @@ export function validateRetryCheckpoint(w){
    JSON.parse(last.request).operations[0].type===(departure?'phase20-avg-finish':'read-semester-review'),
    'Capture winter only after the final review and any locked departure');
 }
-export function validateRetryPair(checkpoint,world){
+// Canonical JSON equality for subtrees already covered by the complete
+// Foundation data check. Never used for untrusted validation/draft callers.
+// Keep the canonical rejection on missing prefix entries.
+export function sameCheckedJson(a,b){
+ if(a===undefined||b===undefined)return canonicalData(a)===canonicalData(b);
+ if(a===b)return true;
+ if(!a||!b||typeof a!=='object'||typeof b!=='object')return false;
+ if(Array.isArray(a))return Array.isArray(b)&&a.length===b.length&&a.every((v,i)=>sameCheckedJson(v,b[i]));
+ if(Array.isArray(b))return false;
+ const keys=Object.keys(a);
+ return keys.length===Object.keys(b).length&&keys.every(k=>Object.hasOwn(b,k)&&sameCheckedJson(a[k],b[k]));
+}
+export function validateRetryPair(checkpoint,world){return verifyRetryPair(checkpoint,world,(a,b)=>canonicalData(a)===canonicalData(b));}
+// Both worlds must have independently passed the full validateWorldState().
+export function validateCheckedRetryPair(checkpoint,world){return verifyRetryPair(checkpoint,world,sameCheckedJson);}
+function verifyRetryPair(checkpoint,world,equalPrefix){
  validateRetryCheckpoint(checkpoint);
  need(checkpoint.extensions[COMPLETE_RECORDS_KEY]===world.extensions[COMPLETE_RECORDS_KEY],'Opening and current world disagree on exam completeness policy');
  need(checkpoint.extensions[INITIAL_ACADEMIC_KEY]===world.extensions[INITIAL_ACADEMIC_KEY],'Opening and current world disagree on initial academic level');
@@ -60,7 +75,7 @@ export function validateRetryPair(checkpoint,world){
  }
  // World validators own the autumn baseline chain; prefix equality proves that
  // retained annual evidence is the same actual history, even across autumn.
- for(const field of ['commits','history'])need(runtime(checkpoint)[field].every((h,i)=>canonicalData(h)===canonicalData(runtime(world)[field][i])),'Checkpoint history is not a prefix of this world');
+ for(const field of ['commits','history'])need(runtime(checkpoint)[field].every((h,i)=>equalPrefix(h,runtime(world)[field][i])),'Checkpoint history is not a prefix of this world');
 }
 export function captureRetryCheckpoint(previous,next,checkpoint){
  if(!semesterRetry(next))return next.position.openingId!==previous.position.openingId;

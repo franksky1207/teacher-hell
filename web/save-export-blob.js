@@ -1,7 +1,14 @@
+import {largeSave,portableSaveChunks} from '../src/storage/save-json-chunks.js';
 /** Arguments are owned, strictly restored IDB records. Restore already
  * canonicalizes the outer v3 envelope, including the summer section. The
  * order of the world/opening objects is retained by the normal reader. */
 export function blobFromRestoredSave(payload){
+ if(largeSave(payload)){
+  // Each string can die once its part becomes native Blob storage.
+  const slices=[];
+  for(const text of portableSaveChunks(payload))slices.push(new Blob([text]));
+  return new Blob(slices,{type:'application/json'});
+ }
  const pieces=['{'];let first=true;
  for(const [key,value] of Object.entries(payload)){
   pieces.push(first?'':',',JSON.stringify(key),':');first=false;

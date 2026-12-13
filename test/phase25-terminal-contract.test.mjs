@@ -51,7 +51,7 @@ test('25-E B-tier: formal summer/freeze/readonly/reopen contract with explicit i
   ...realAcademics.academicState(w),entrance:{students:Object.fromEntries(intake.candidates.map(p=>[p.personId,p]))}
  }:realAcademics.academicState(w)});
  const {createStoredSession,importRecoveryBackup,reviewRecoveryImport}=await import('../src/storage/session.js');
- const {createSave,restoreSave,encodeSave,sameToken,saveToken}=await import('../src/storage/format.js');
+ const {createSave,restoreSave,restoreOwnedText,encodeSave,sameToken,saveToken}=await import('../src/storage/format.js');
  const {packStoredText,unpackStoredText}=await import('../src/storage/indexeddb.js');
  const {assessSaveWrite}=await import('../web/save-write-reconcile.js');
  // Storage substitute is an in-process CAS store; the platform page codec and the product validators are real.
@@ -108,6 +108,15 @@ test('25-E B-tier: formal summer/freeze/readonly/reopen contract with explicit i
  await command(stale,'ast-sitting-2');
  await command(stale,'ast-score-release');
  const midSlot=await stale.export();
+ // A durable read may reuse the validated summer replay solely to build a
+ // projection. The ordinary independent projection remains an oracle.
+ const {summerState}=await import('../src/storage/summer.js');
+ let projectSummer;
+ const owned=await restoreOwnedText(()=>midSlot,{onVerifiedSummer:project=>{projectSummer=project;}});
+ assert.equal(typeof projectSummer,'function');
+ assert.deepEqual(projectSummer(),summerState(owned));
+ assert.equal(encodeSave(owned),midSlot);
+
  const published=stale.summerState().publication[fixture.candidates[0].personId];
  assert.ok(published);
  assertFrozen(stale.snapshot().payload,'admissions-pending');

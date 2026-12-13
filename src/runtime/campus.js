@@ -67,7 +67,7 @@ export function compileCampus(w,activity){
  operations.push({type:'result',id:make('result'),eventId,stageId,factId,subjectId:w.identity.playerId,facet:'campus-slot',effects:[{id:make('effect'),operation}]});
  return {version:1,inputs,activity,day:day.date,slot:structuredClone(slot),randomBefore,randomAfter:rng.snapshot(),operations};
 }
-export function validateCampusHistory(w){
+export function validateCampusHistory(w,academicProof){
  const state=r(w),seen=new Set(),commits=new Map(state.commits.map(c=>[JSON.stringify([c.attemptId,c.id]),c])),facts=new Map(state.facts.map(f=>[f.id,f])),effects=new Set(state.effects.map(e=>e.id)),receipts=new Map(),results=new Map();
  // Ephemeral indexes preserve the original first-match receipt and any-match
  // result semantics. Full histories remain stored and independently checked.
@@ -86,7 +86,7 @@ export function validateCampusHistory(w){
   for(const op of d.operations){
    if(op.type==='fact'){const f=facts.get(op.id);if(op.data.type==='campus-outcome'){const summary=mockPhaseSummary(h.at.date,gradeAt(h.at.date,state.plan.startYear),h.at.slotId,state.plan.calendarVersion);need(canonicalData(op.data.mockSummary??null)===canonicalData(summary),'mock summary differs from frozen calendar phase');if(op.data.graduationSummary){
        const before={...w,position:{...w.position,...h.at},extensions:{...w.extensions,'teacher-hell/world':{...state,plan:{...state.plan,cursor:h.cursor},history:state.history.slice(0,h.order-1),facts:state.facts.filter(f=>f.order<h.order)}}};
-       const expected=graduationSummary(before),saved=op.data.graduationSummary;
+       const expected=graduationSummary(before,academicProof),saved=op.data.graduationSummary;
        need(expected,'graduation outside ceremony');
        for(const key of ['version','termId','reviewDate','sourceOrders','admissionsNodes','count','students','description'])need(canonicalData(saved[key])===canonicalData(expected[key]),'graduation differs from known H2/H3 sources');
        need(saved.representatives.length<=3&&new Set(saved.representatives.map(p=>p.personId)).size===saved.representatives.length,'graduation representative count');

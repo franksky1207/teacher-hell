@@ -1,0 +1,9 @@
+{
+  "nativeRevision": 155,
+  "nativeGeneration": 155,
+  "strictReopenOriginal": {"date":"2026-07-26","slotId":"morning","history":449,"commits":155},
+  "isolatedIdenticalStateProbe": {"automaticP":true,"screen":"game","current":true,"storyBusy":false,"vacationRunning":false,"foregroundOverlay":true,"sameWorld":true},
+  "cause": "The official UI intentionally defers automatic story progression when a foreground overlay is present. The test tool checked the background loading marker before dispatching the foreground overlay's legal controls, so the tool never dismissed or acknowledged the overlay.",
+  "scope": "Selector ordering in the external UI harness only. No change to game, storage, rules, RNG, or official transaction frequency.",
+  "recovery": "Original profile, exact revision/generation 155, one career. No action replayed or skipped."
+}

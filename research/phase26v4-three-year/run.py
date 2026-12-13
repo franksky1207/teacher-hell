@@ -102,8 +102,11 @@ SELECT=r"""()=>{
  const first=(scope,ss)=>{for(const s of ss){const e=[...scope.querySelectorAll(s)].find(visible);if(e)return {e,s};}return null};
  const frame=document.querySelector('.career-animation-layer iframe');
  if(frame?.getClientRects().length)return {frame:true};
- if(document.querySelector('[data-p-career-auto],[data-p-career-loading],[data-tg-career-loading],.operation-status--waiting'))return null;
+ // A foreground modal may be the reason the normal automatic draw is
+ // waiting. Its legitimate controls must be available before this background
+ // indicator can make the harness wait.
  const ov=[...document.querySelectorAll('.overlay')].filter(x=>x.getClientRects().length).at(-1);
+ if(!ov&&document.querySelector('[data-p-career-auto],[data-p-career-loading],[data-tg-career-loading],.operation-status--waiting'))return null;
  const inOverlay=['[data-action^="review-ack:"]','[data-action^="rescue-use:"]','[data-action="rescue-reveal"]','[data-action="rescue-next"]',
   '[data-action="rescue-supply-ack"]','[data-action="rescue-card-ack"]','[data-action="rescue-select"]','[data-action="panel-settlement-close"]',
   '[data-action^="p-vacation-start:rest"]','[data-action="year-retry"]','[data-action="rescue-dismiss"]','[data-action="close"]'];
@@ -184,7 +187,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',a.port),functools.partial(Hand
      # The UI can leave an automatic story label without an in-flight
      # request after a paint boundary. Check both before a one-time normal
      # reload at the same persisted generation; never issue the story action.
-     if not info['pending'] and time.monotonic()-idle>7 and gen not in refreshed and pg.locator('[data-p-career-auto]').count():
+     if not info['pending'] and time.monotonic()-idle>7 and gen not in refreshed and pg.locator('[data-p-career-auto]').count() and not pg.locator('.overlay').count():
       refreshed.add(gen)
       append('segments.jsonl',{'officialReloadForIdleStory':m,'time':time.time()},True)
       break

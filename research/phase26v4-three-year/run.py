@@ -8,7 +8,7 @@ q=argparse.ArgumentParser(description=__doc__)
 for x in ('dist','chrome','work'):q.add_argument('--'+x,type=Path,required=True)
 q.add_argument('--port',type=int,default=42626);q.add_argument('--restore',type=Path)
 q.add_argument('--rotate',type=int,default=224);q.add_argument('--checkpoint',type=int,default=96)
-q.add_argument('--cold',action='store_true');q.add_argument('--stop-after-generation',type=int);a=q.parse_args()
+q.add_argument('--cold',action='store_true');q.add_argument('--expected-generation',type=int);q.add_argument('--stop-after-generation',type=int);a=q.parse_args()
 a.dist=a.dist.resolve();root=a.work.resolve();root.mkdir(parents=True,exist_ok=True)
 run_lock=(root/'runner.lock').open('a');fcntl.flock(run_lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
 statepath=root/'career.json'; profile=root/'profile'; cp=root/'checkpoints';cp.mkdir(exist_ok=True)
@@ -126,6 +126,7 @@ flags=['--no-sandbox','--enable-logging=stderr','--disk-cache-size=8388608','--m
 with http.server.ThreadingHTTPServer(('127.0.0.1',a.port),functools.partial(Handler,directory=a.dist)) as server:
  threading.Thread(target=server.serve_forever,daemon=True).start()
  with sync_playwright() as pw:
+  refreshed=set()
   while True:
    if (root/'pause').exists():break
    ctx=pw.chromium.launch_persistent_context(str(profile),executable_path=str(a.chrome),ignore_default_args=['--disable-dev-shm-usage'],
@@ -141,6 +142,9 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',a.port),functools.partial(Hand
     pg.goto(origin,wait_until='domcontentloaded');m=bootstrap(pg)
     append('segments.jsonl',{'loaded':m,'fromChromiumNavigationMs':(time.monotonic()-began)*1000,'time':time.time()},True)
     baseline=m['token']['generation'];lastSnap=-1;phase=stage(m);idle=time.monotonic(); action=None
+    if a.expected_generation is not None:
+     if baseline!=a.expected_generation:raise RuntimeError('Native generation differs from the expected recovery checkpoint')
+     a.expected_generation=None
     while True:
      info=pg.evaluate("""()=>{const y=window.yy;return {last:y.last,pending:y.pending,rows:y.done.splice(0),now:performance.now()};}""")
      m=info['last'] or m;gen=m['token']['generation']; ph=stage(m)
@@ -177,6 +181,13 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',a.port),functools.partial(Hand
         if skip.is_visible():skip.click(timeout=12000)
        else:action=clicked
        idle=time.monotonic()
+     # The UI can leave an automatic story label without an in-flight
+     # request after a paint boundary. Check both before a one-time normal
+     # reload at the same persisted generation; never issue the story action.
+     if not info['pending'] and time.monotonic()-idle>7 and gen not in refreshed and pg.locator('[data-p-career-auto]').count():
+      refreshed.add(gen)
+      append('segments.jsonl',{'officialReloadForIdleStory':m,'time':time.time()},True)
+      break
      if time.monotonic()-idle>240:
       raise RuntimeError('Unsupported official state: '+pg.locator('main').inner_text(timeout=1500)[-1200:])
      time.sleep(.034)

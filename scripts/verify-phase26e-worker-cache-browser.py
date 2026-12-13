@@ -116,6 +116,9 @@ def main():
               return (await storage.write(slot,encoded,token)).token;
             }""", {'slot': slot, 'token': token})
 
+        def same_view(reply):
+            return {k: v for k, v in reply.items() if k in ('ok','projection')}
+
         raw = tab_a.evaluate(r"""async()=>Array.from(new Uint8Array(
           await crypto.subtle.digest('SHA-256',await (await fetch('/web/progress-worker.js')).arrayBuffer())
         ),x=>x.toString(16).padStart(2,'0')).join('')""")
@@ -130,26 +133,26 @@ def main():
         check(teacher1['ok'] and teacher1['projection'], 'formal teacher view succeeds')
         checked = ask(slot=1, checkViewToken=True, token=token1)
         check(checked['ok'] and checked['viewTokenCurrent'], 'unchanged live token accepts memoized projection')
-        check(ask(slot=1, view='teacher', token=token1) == teacher1, 'same-token repeated projection equals first')
+        check(same_view(ask(slot=1, view='teacher', token=token1)) == same_view(teacher1), 'same-token repeated projection equals first')
         check(counters()['pageReads'] == 1, 'unchanged repeat uses resident pages, not a second full read')
         check(counters()['stateGets'] >= 8, 'unchanged reads still inspect live metadata')
         slot2 = ask(slot=2, cacheRead=True)
         check(slot2['ok'] and slot2['record']['token'] == token1, 'slot 2 returns its own formal v3 despite equal token')
         check(counters()['pageReads'] == 2, 'equal token cannot reuse resident data across slots')
-        check(ask(slot=2, view='teacher', token=token1) == teacher1, 'same v3 in slot 2 yields same projection')
+        check(same_view(ask(slot=2, view='teacher', token=token1)) == same_view(teacher1), 'same v3 in slot 2 yields same projection')
         changed2 = replace(2, token1)
         check(changed2['generation'] == token1['generation'] + 1, 'independent second tab advances generation')
         check(ask(slot=2, view='teacher', token=token1)['code'] == 'STALE', 'view rejects old token with resident slot 2')
-        check(counters()['pageReads'] == 3, 'stale slot 2 refreshes from durable pages')
-        check(ask(slot=2, view='teacher', token=changed2) == teacher1, 'new generation permits unchanged logical v3')
-        check(ask(slot=1, checkViewToken=True, token=token1)['viewTokenCurrent'], 'slot 2 write leaves slot 1 token current')
-        check(ask(slot=1, view='teacher', token=token1) == teacher1, 'switch back reads slot 1')
+        check(counters()['pageReads'] == 2, 'stale token is denied by metadata without reading replacement world')
+        check(same_view(ask(slot=2, view='teacher', token=changed2)) == same_view(teacher1), 'new generation permits unchanged logical v3')
+        check(ask(slot=1, checkViewToken=True, token=token1,authority=first['record']['authority'])['viewTokenCurrent'], 'slot 2 write leaves slot 1 token current')
+        check(same_view(ask(slot=1, view='teacher', token=token1)) == same_view(teacher1), 'switch back reads slot 1')
         check(counters()['pageReads'] == 4, 'switch back fetches authoritative slot 1 pages')
         changed1 = replace(1, token1)
         out = ask(slot=1, checkViewToken=True, token=token1)
         check(not out['ok'] and out['code'] == 'STALE', 'checkViewToken rejects memoized projection after another tab writes')
         check(counters()['pageReads'] == 4, 'stale metadata check does not load saved pages')
-        check(ask(slot=1, view='teacher', token=changed1) == teacher1, 'fresh token reads post-invalidation view')
+        check(same_view(ask(slot=1, view='teacher', token=changed1)) == same_view(teacher1), 'fresh token reads post-invalidation view')
         check(counters()['pageReads'] == 5, 'invalidated resident must be rebuilt from storage')
         # Use a purposely counterless header in this isolated fixture only.
         # Old v3 data remains eligible via strict read; it cannot use the shortcut.

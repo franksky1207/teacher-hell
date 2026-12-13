@@ -1,3 +1,4 @@
+import {READ_PROJECTION_IDLE_MS,storageAuthorityMatches} from './save-reading-session.js';
 import {careerProgrammeLabel,renderSummerAdmissions} from './summer-admissions-view.js';
 import {renderCompletionSummary} from './phase20-career-view.js';
 import {admissionProgrammeLabel} from '../src/runtime/academics.js';
@@ -498,10 +499,10 @@ function selectRecoveryBackup(target){
  };
  input.click();
 }
-async function load(i){dropProjectionWorker();clearPresentationBuffers();resetNotebook();slot=i;set('<main class="screen"><p role="status">正在讀取並驗證存檔…</p></main>');try{const {record}=await workerRead({slot:i,cacheRead:true});if(!record.payload)throw Error('存檔是空的');current={snapshot:()=>record};openingPage=0;ceremonyPage=0;showGame();}catch(error){showHome();throw error;}}
+async function load(i){screen='loading';dropProjectionWorker();clearPresentationBuffers();resetNotebook();slot=i;set('<main class="screen"><p role="status">正在讀取並驗證存檔…</p></main>');try{const {record}=await workerRead({slot:i,cacheRead:true});if(!record.payload)throw Error('存檔是空的');current={snapshot:()=>record};openingPage=0;ceremonyPage=0;showGame();}catch(error){showHome();throw error;}}
 // Widgets share one detached read-only snapshot; every transaction replaces current.
 let displayedSession=null,displayedWorld=null,displayedToken=null;
-function gameData(){if(displayedSession!==current){displayedSession=current;const snap=current.snapshot();displayedWorld=snap.payload.world;displayedToken=snap.token;notebookCache.clear();notebookOwner=null;}return displayedWorld;}
+function gameData(){if(displayedSession!==current){displayedSession=current;const snap=current.snapshot();displayedWorld=snap.payload.world;displayedToken=snap.token;}return displayedWorld;}
 function careerPanelForDisplay(world){
  const reservation=tgCurrentCareerReservation(world),confirmed=tgCareerStatus(world,reservation)?.confirmed;
  return confirmed?.panelBefore??deriveWorldPanel(world.numeric.evolution.world);
@@ -701,35 +702,84 @@ function progressionControls(w){
  if(choices.length)return '<div class="row">'+choices.map(([id,label])=>
   button(label,id===next.request.operations[0].activity?'progress':'routine:'+id)).join('')+'</div>';
  return next.status==='action'?`<p>${button(next.label,'progress')}</p>`+vacationControls(w):`<p role="status">${esc(next.label??({ 'review-required':'請先閱讀學期報告','attention-required':'請先處理事件','failed':'本次任期已結束',boundary:'已到結算邊界' }[next.status]??''))}</p>`;}
-function forgetCurrentView(){dropProjectionWorker();clearPresentationBuffers();directionDeferred.clear();endingPlayback=null;resetNotebook();current=null;displayedSession=null;displayedWorld=null;displayedToken=null;notebookCache.clear();notebookOwner=null;}
+function forgetCurrentView(){dropProjectionWorker();clearPresentationBuffers();directionDeferred.clear();endingPlayback=null;resetNotebook();current=null;displayedSession=null;displayedWorld=null;displayedToken=null;}
 const writesSave=data=>['request','initialize','restart','replaceOpening','import','reviewedImport','delete','retry','summerAdvance','recoveryImport'].some(k=>Object.hasOwn(data,k));
 const makeSaveWorker=()=>new Worker(new URL('./progress-worker.js',import.meta.url),{type:'module'});
 let projectionWorker=null;
+const changeClient=globalThis.crypto?.randomUUID?.();
+const saveChanges=typeof BroadcastChannel==='function'?new BroadcastChannel('teacher-hell:save-commit'):null;
+let checkingView=false,recheckView=false,localSaveWrites=0;
+function discardStaleView(){
+ showHome();
+ const notice=document.createElement('p');notice.className='operation-status';notice.setAttribute('role','alert');
+ notice.textContent='此存檔已在其他分頁更新，請重新選擇存檔。';app.append(notice);
+}
+async function checkOpenView(){
+ if(!current||screen!=='game'||document.hidden)return;
+ if(localSaveWrites){recheckView=true;return;}
+ if(checkingView){recheckView=true;return;}
+ const opened=current,target=slot,{token,authority}=opened.snapshot();
+ checkingView=true;
+ try{
+  const live=await storage.inspect(target,{readView:true});
+  if(localSaveWrites){recheckView=true;return;}
+  if(opened===current&&target===slot&&(!sameToken(token,live.token)||
+      authority&&!storageAuthorityMatches(authority,live.authority)))discardStaleView();
+ }catch{
+  if(opened===current&&target===slot)discardStaleView();
+ }finally{
+  checkingView=false;if(recheckView){recheckView=false;void checkOpenView();}
+ }
+}
+if(saveChanges)saveChanges.onmessage=({data})=>{
+ if(data?.namespace===storage.namespace&&data.slot===slot&&(!changeClient||data.client!==changeClient))void checkOpenView();
+};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)void checkOpenView();});
+window.addEventListener('focus',()=>void checkOpenView());
+// Also catches older tabs without notifications and a writer interrupted
+// immediately after commit. A hidden tab checks before displaying on return.
+setInterval(()=>void checkOpenView(),5000);
+window.addEventListener('pagehide',()=>dropProjectionWorker());
 function dropProjectionWorker(){
  const old=projectionWorker;projectionWorker=null;
- if(old){clearTimeout(old.timer);old.worker.terminate();}
+ if(old){clearTimeout(old.timer);old.controller.abort();old.worker.terminate();}
 }
 async function projectionRead(data){
- if(projectionWorker?.slot!==data.slot)dropProjectionWorker();
- const owner=projectionWorker??={slot:data.slot,worker:makeSaveWorker(),busy:false,timer:null};
- if(owner.busy)return workerRead(data,{isolated:true});
- clearTimeout(owner.timer);owner.busy=true;
- try{
-  const result=await workerRead(data,{worker:owner.worker,retain:true});
-  if(projectionWorker===owner)owner.timer=setTimeout(dropProjectionWorker,20_000);
-  return result;
- }catch(error){if(projectionWorker===owner)dropProjectionWorker();throw error;}
- finally{owner.busy=false;}
+ if(projectionWorker&&projectionWorker.slot!==data.slot)dropProjectionWorker();
+ const owner=projectionWorker??={slot:data.slot,worker:makeSaveWorker(),controller:new AbortController(),tail:Promise.resolve(),timer:null};
+ clearTimeout(owner.timer);
+ const result=owner.tail.then(async()=>{
+  if(projectionWorker!==owner)throw Object.assign(Error('查閱已關閉。'),{code:'READ_CLOSED'});
+  try{
+   // A single Worker serializes read/inspect requests. Only read-only calls
+   // have a bounded lifetime; no timeout can repeat an uncertain write.
+   const signal=typeof AbortSignal.any==='function'&&typeof AbortSignal.timeout==='function'?
+    AbortSignal.any([owner.controller.signal,AbortSignal.timeout(90_000)]):owner.controller.signal;
+   return await workerRead(data,{worker:owner.worker,retain:true,signal});
+  }catch(error){
+   if(projectionWorker===owner)dropProjectionWorker();
+   if(error.code==='STALE'&&data.view&&current&&slot===data.slot&&sameToken(displayedToken,data.token))discardStaleView();
+   throw error;
+  }
+ });
+ owner.tail=result.catch(()=>{});
+ try{return await result;}
+ finally{
+  if(projectionWorker===owner){
+   clearTimeout(owner.timer);owner.timer=setTimeout(()=>{if(projectionWorker===owner)dropProjectionWorker();},READ_PROJECTION_IDLE_MS);
+  }
+ }
 }
-async function workerRead(data,{worker=null,retain=false,isolated=false}={}){
+async function workerRead(data,{worker=null,retain=false,isolated=false,signal=null}={}){
  const writing=writesSave(data);
  if(writing&&!gameDevice.allowed())throw Object.assign(Error('請先轉回可遊玩的方向。'),{code:'DIRECTION'});
- if(writing)dropProjectionWorker();
+ if(writing){dropProjectionWorker();localSaveWrites++;}
  if(!worker&&!isolated&&(data.view||data.cacheRead||data.checkViewToken))return projectionRead(data);
  const controller=new AbortController();
- let notice=null;
+ let notice=null;const cancel=()=>controller.abort(signal?.reason);
+ signal?.addEventListener('abort',cancel,{once:true});if(signal?.aborted)cancel();
  try{return await requestSaveWorker(worker?()=>worker:makeSaveWorker,
-  {...data,storySourceBase:document.baseURI},{retainOnSuccess:retain,signal:controller.signal,onWait(){
+  {...data,storySourceBase:document.baseURI,changeClient},{retainOnSuccess:retain,signal:controller.signal,onWait(){
    notice=document.createElement('aside');notice.className='operation-status operation-status--waiting';
    notice.innerHTML='<p role="status">存檔工具仍在處理，尚未收到確認。</p>';
    const stop=document.createElement('button');stop.type='button';
@@ -740,7 +790,13 @@ async function workerRead(data,{worker=null,retain=false,isolated=false}={}){
    });
    notice.append(stop);app.append(notice);
   }});}
- finally{notice?.remove();}
+ finally{
+  if(writing&&!--localSaveWrites&&recheckView){
+   // Let the caller install its newly committed snapshot first.
+   recheckView=false;setTimeout(()=>void checkOpenView(),0);
+  }
+  signal?.removeEventListener('abort',cancel);notice?.remove();
+ }
 }
 async function importInSaveWorker(target,incoming){
  dropProjectionWorker();
@@ -762,28 +818,19 @@ async function importInSaveWorker(target,incoming){
   await showSlots();
  }finally{worker.terminate();}
 }
-let notebookOwner=null,notebookCache=new Map();
-const NOTEBOOK_IDLE_MS=20_000,NOTEBOOK_MAX_VIEWS=12;
+const notebookPending=new Map();
 async function notebookData(kind,studentId=null,termId=null){
- const target=slot,token=displayedToken,owner=JSON.stringify([target,token]);
- if(notebookOwner!==owner){notebookOwner=owner;notebookCache=new Map();}
- const cache=notebookCache,key=JSON.stringify([kind,studentId,termId]),prior=cache.get(key);
- if(prior&&!prior.ready)return prior.reading;
+ const opened=current,target=slot,token=displayedToken,authority=opened.snapshot().authority;
+ const key=JSON.stringify([target,token,kind,studentId,termId]),prior=notebookPending.get(key);
+ if(prior?.opened===opened)return prior.reading;
  const note=document.createElement('p');note.className='operation-status';note.setAttribute('role','status');note.textContent='正在查閱保存紀錄…';document.querySelector('.game')?.append(note);storyBusy=true;const unlock=lockControls();
- try{
-  if(prior&&performance.now()<prior.expiresAt){
-   await workerRead({slot:target,checkViewToken:true,token});
-   prior.expiresAt=performance.now()+NOTEBOOK_IDLE_MS;
-   cache.delete(key);cache.set(key,prior);
-   return prior.reading;
-  }
-  const entry={ready:false,expiresAt:0,reading:workerRead({slot:target,view:kind,studentId,termId,token}).then(r=>r.projection)};
-  cache.set(key,entry);
-  const result=await entry.reading;entry.ready=true;entry.expiresAt=performance.now()+NOTEBOOK_IDLE_MS;
-  while(cache.size>NOTEBOOK_MAX_VIEWS)cache.delete(cache.keys().next().value);
-  return result;
- }catch(error){if(error.code==='STALE')cache.clear();else cache.delete(key);throw error;}
- finally{note.remove();unlock();storyBusy=false;}
+ const entry={opened,reading:workerRead({slot:target,view:kind,studentId,termId,token,authority}).then(({projection})=>{
+  if(current!==opened)throw Object.assign(Error('查閱已關閉。'),{code:'READ_CLOSED'});
+  return projection;
+ })};
+ notebookPending.set(key,entry);
+ try{return await entry.reading;}
+ finally{if(notebookPending.get(key)===entry)notebookPending.delete(key);note.remove();unlock();storyBusy=false;}
 }
 let teacherMetric=ABILITY_NAMES[0],teacherRange='semester';
 function resetNotebook(){
@@ -1434,5 +1481,5 @@ app.addEventListener('click',async event=>{
   }
  }
  if(storyBusy||pVacationRunning)return;
- const el=event.target.closest('[data-action]');if(!el)return;const action=el.dataset.action;if(action==='outside'&&event.target!==el)return;try{el.disabled=true;await act(action,el);}catch(error){console.error(error);alert(`操作失敗：${error.message}`);if(screen==='slots')await showSlots();}finally{el.disabled=false;}});
+ const el=event.target.closest('[data-action]');if(!el)return;const action=el.dataset.action;if(action==='outside'&&event.target!==el)return;try{el.disabled=true;await act(action,el);}catch(error){if(!['STALE','READ_CLOSED'].includes(error.code)){console.error(error);alert(`操作失敗：${error.message}`);}if(screen==='slots')await showSlots();}finally{el.disabled=false;}});
 showHome();

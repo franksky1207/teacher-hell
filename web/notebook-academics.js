@@ -39,8 +39,41 @@ export function projectNotebookAcademicsFromStoredWorld(world,studentId=null,ter
  if(!academic){academic=academicState(world);academicsByOwner.set(world,academic);}
  return structuredClone(projectAcademics(world,notebookRosterFromStoredWorld(world),academic,studentId,termId,options));
 }
-function projectAcademics(world,roster,academic,studentId,termId,{player=false,summer=null,summary=false}={}){
- const completion=careerResult(world)?.data;
+// Build an isolated read context from the strict storage reader, not a
+// reduced world that could ever enter the validator or transaction engine.
+// See projectAcademics and its published ranking/qualification helpers.
+export function storedAcademicReadingContext(world,summer){
+ requireDurablyValidatedWorld(world);
+ let academic=academicsByOwner.get(world);
+ if(!academic){academic=academicState(world);academicsByOwner.set(world,academic);}
+ const registry=world.numeric.evolution.world.registry;
+ const plan=world.extensions['teacher-hell/world'].plan;
+ const terms=Object.fromEntries(Object.entries(academic.terms).map(([id,t])=>[id,{
+  termId:t.termId,year:t.year,grade:t.grade,closed:t.closed,assessmentPolicy:t.assessmentPolicy,
+  completeRecords:t.completeRecords,publishedAt:t.publishedAt,studyCompletedAt:t.studyCompletedAt,
+  assessments:t.assessments,results:t.results,review:t.review?{outcomes:t.review.outcomes}:t.review,
+  rows:t.rows.map(({id,classId,courses})=>({id,classId,courses}))
+ }]));
+ return JSON.stringify({
+  // Narrow registry/date input for the existing qualification, rankings and
+  // roster helpers. No journal, opening, RNG, operation or mutable play state.
+  context:{position:{date:world.position.date},extensions:{'teacher-hell/world':{plan:{startYear:plan.startYear,calendarVersion:plan.calendarVersion}}},
+   numeric:{evolution:{world:{registry}}}},
+  roster:notebookRosterFromStoredWorld(world),
+  academic:{terms,version:academic.version,entrance:academic.entrance,admissions:academic.admissions,
+   recognized:academic.recognized,supplements:academic.supplements,conduct:academic.conduct},
+  completion:careerResult(world)?.data?.postCareerPlacements?{postCareerPlacements:careerResult(world).data.postCareerPlacements}:null,
+  summer
+ });
+}
+export function projectStoredAcademicReading(encoded,studentId=null,termId=null,summary=false){
+ // Thousands of anonymous assessment rows inflate the retained object graph.
+ // Decode this bounded, in-process projection only, never the v3 envelope.
+ const context=JSON.parse(encoded);
+ return projectAcademics(context.context,context.roster,context.academic,studentId,termId,
+  {player:!summary,summary,summer:context.summer},context.completion);
+}
+function projectAcademics(world,roster,academic,studentId,termId,{player=false,summer=null,summary=false}={},completion=careerResult(world)?.data){
  const destinationFor=(state,id)=>readStudentCareerDestination(completion,state,id);
  const students=(roster?.students??[]).map(({id,name,seatNo})=>({id,name,seatNo:seatNo??null})).sort((a,b)=>(a.seatNo??Infinity)-(b.seatNo??Infinity));
  const calendarVersion=world.extensions['teacher-hell/world'].plan.calendarVersion;

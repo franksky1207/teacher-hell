@@ -11,7 +11,7 @@ import {createStoredSession} from '../src/storage/session.js';
 import {reviewDamagedSlotBackup,restoreDamagedSlotBackup} from './save-recovery-worker.js';
 import {assessSaveWrite} from './save-write-reconcile.js';
 import {sameToken,createSave,encodeSave} from '../src/storage/format.js';
-import {projectNotebookAcademicsFromStoredWorld} from './notebook-academics.js';
+import {projectStoredAcademicReading,storedAcademicReadingContext,projectNotebookAcademicsFromStoredWorld} from './notebook-academics.js';
 import {projectPhase20JournalFromStoredWorld} from './phase20-journal.js';
 import {projectNotebookReviews} from './notebook-reviews.js';
 import {projectPhase20CareerView} from './phase20-career-view.js';
@@ -20,32 +20,78 @@ import {summerState} from '../src/storage/summer.js';
 import {prepareVerifiedImport} from '../src/storage/verified-import.js';
 import {blobFromRestoredSave} from './save-export-blob.js';
 
-let resident=null,residentTimer,review=null,reviewTimer,busy=false;
-function dropResident(){clearTimeout(residentTimer);resident=null;}
+import {displayProjectionCache,READ_PRIME_DELAY_MS,READ_WORLD_LIMIT_MS,READ_PROJECTION_IDLE_MS,storageAuthorityMatches} from './save-reading-session.js';
+
+let resident=null,review=null,reviewTimer,busy=false;
+const channel=typeof BroadcastChannel==='function'?new BroadcastChannel('teacher-hell:save-commit'):null;
+const stale=()=>Object.assign(Error('存檔已在其他頁面更新，請重新讀取'),{code:'STALE'});
+const fixedViews=['academic-context','teacher','events','people','classSummary','career','reviews','ending'];
+function releaseWorld(owner){clearTimeout(owner.primeTimer);clearTimeout(owner.worldTimer);owner.record=null;delete owner.summer;}
+function dropResident(){if(resident){clearTimeout(resident.idleTimer);releaseWorld(resident);resident=null;}}
 function clearReview(){clearTimeout(reviewTimer);review=null;}
-function keepResident(slot,record){
- // One slot only; never reused for writes. A hit still inspects the live
- // generation. The main thread owns only a structured-cloned display copy.
- if(resident?.record!==record){dropResident();resident={slot,record};}
- clearTimeout(residentTimer);residentTimer=setTimeout(dropResident,20_000);
- return resident;
+function touchReading(owner){
+ clearTimeout(owner.idleTimer);owner.idleTimer=setTimeout(()=>{if(resident===owner)dropResident();},READ_PROJECTION_IDLE_MS);
 }
-async function withRead(storage,data){
- const {slot}=data;
- if(resident?.slot===slot){
-  const owner=resident;
-  // Capture the owner before yielding: its timer can expire during inspect.
-  const {token,generation}=await storage.inspect(slot);
-  if(resident===owner&&token?.generation===generation&&sameToken(owner.record.token,token))return keepResident(slot,owner.record);
+function buildProjection(owner,view,data={}){
+ const w=owner.record?.payload?.world;
+ if(view==='academic-context')return storedAcademicReadingContext(w,summerOf(owner));
+ if(view==='academics'||view==='classSummary'){
+  const context=owner.views.get('academic-context');
+  if(context)return projectStoredAcademicReading(context,data.studentId??null,data.termId??null,view==='classSummary');
+  if(!w)throw Error('The verified academic read context has been released');
+  return projectNotebookAcademicsFromStoredWorld(w,data.studentId??null,data.termId??null,{player:view==='academics',summary:view==='classSummary',summer:summerOf(owner)});
  }
- dropResident();
- const {payload,token,projectSummer}=await storage.read(slot,{readView:true});
- // The independent opening archive was checked by the full reader. Only
- // its stream IDs are needed on the read-only worker path; don't retain it.
+ if(!w)throw Error('The verified projection input has been released');
+ switch(view){
+  case 'teacher':return projectNotebookTeacher(w);
+  case 'people':return projectPhase20PeopleFromStoredWorld(w);
+  case 'events':return projectPhase20JournalFromStoredWorld(w);
+  case 'reviews':return projectNotebookReviews(w);
+  case 'career':return projectPhase20CareerView(w,{summer:summerOf(owner)});
+  case 'ending':return readFormalEndingSequenceFromStoredWorld(w);
+  default:throw Error('Unknown notebook projection');
+ }
+}
+function prime(owner){
+ if(resident!==owner||!owner.record)return;
+ if(busy){owner.primeTimer=setTimeout(()=>prime(owner),100);return;}
+ const next=fixedViews[owner.primed++];
+ if(next===undefined){releaseWorld(owner);return;}
+ try{
+  if(!owner.views.has(next)&&!owner.views.put(next,buildProjection(owner,next)))owner.omitted.push(next);
+ }catch{owner.omitted.push(next);/* Strict fallback; do not publish a partial value. */}
+ owner.primeTimer=setTimeout(()=>prime(owner),0);
+}
+async function strictView(storage,data){
+ const {payload,token,projectSummer,authority}=await storage.read(data.slot,{readView:true});
  const record={token,projectSummer,retryStreams:Object.keys(payload?.opening?.random??{}),
   payload:payload?{world:payload.world,postGraduation:payload.postGraduation}:null};
- return keepResident(slot,record);
+ const owner={slot:data.slot,token,authority,record,views:displayProjectionCache(),primed:0,omitted:[]};
+ if(authority){
+  dropResident();resident=owner;touchReading(owner);
+  owner.worldTimer=setTimeout(()=>releaseWorld(owner),READ_WORLD_LIMIT_MS);
+  if(payload)owner.primeTimer=setTimeout(()=>prime(owner),READ_PRIME_DELAY_MS);
+ }
+ return owner;
 }
+async function fence(storage,data,owner){
+ const live=await storage.inspect(data.slot,{readView:true});
+ if(!live.token||!sameToken(data.token,live.token)){dropResident();throw stale();}
+ if(owner&&live.authority&&(!sameToken(owner.token,live.token)||!storageAuthorityMatches(owner.authority,live.authority))){
+  dropResident();
+  // If the same token points at a different physical image, strict-read first
+  // (corruption must still be rejected) and require a UI reload even if legal.
+  await storage.read(data.slot);
+  throw stale();
+ }
+ if(live.authority&&live.generation===live.token.generation&&
+    (owner||storageAuthorityMatches(data.authority,live.authority)))return true;
+ if(data.authority){dropResident();await storage.read(data.slot);throw stale();}
+ if(owner&&!live.authority)dropResident();
+ return false; // counterless / legacy: do not bless unverified data
+}
+const readingStats=(owner,mode,checked)=>({mode,authorityChecked:checked,bytes:owner?.views.bytes??0,
+ entries:owner?.views.count??0,omitted:owner?.omitted??[],workerHoldsWorld:!!owner?.record});
 function summerOf(owner){
  if(!Object.hasOwn(owner,'summer')){
   const {record}=owner,project=record.projectSummer;
@@ -62,7 +108,8 @@ self.onmessage=async({data})=>{
  busy=true;let storage;
  try{
   // Separate clean preview saves do not overwrite older development careers.
-  storage=createIndexedDBStorage({factory:indexedDB,namespace:'test',testId:'preview-no-events'});
+  storage=createIndexedDBStorage({factory:indexedDB,namespace:'test',testId:'preview-no-events',
+    onCommit:change=>channel?.postMessage({...change,client:data.changeClient})});
   const operations=['request','initialize','restart','replaceOpening','import','reviewedImport','delete','retry','summerAdvance','recoveryReview','recoveryImport','writeCheck'].filter(k=>Object.hasOwn(data,k));
   if(operations.length>1||operations.length&&(data.view||data.cacheRead||data.checkViewToken||data.export||Object.hasOwn(data,'reviewImport')))
    throw Error('One stored operation per worker request');
@@ -107,32 +154,47 @@ self.onmessage=async({data})=>{
    self.postMessage({ok:true,blob:blobFromRestoredSave(record.payload)});return;
   }
   if(data.checkViewToken){
-   const {token,generation}=await storage.inspect(data.slot);
-   const stale=()=>Object.assign(Error('存檔已在其他頁面更新，請重新讀取'),{code:'STALE'});
-   if(!token||!sameToken(token,data.token)){dropResident();throw stale();}
-   // An older occupied header can predate the permanent counter. Revalidate
-   // (and discard) instead of calling it stale or blessing corrupt metadata.
-   if(token.generation!==generation){
-    dropResident();
-    if(!sameToken((await storage.read(data.slot)).token,data.token))throw stale();
-   }
-   self.postMessage({ok:true,viewTokenCurrent:true});return;
+   const owner=resident?.slot===data.slot?resident:null;
+   if(!await fence(storage,data,owner)&&!sameToken((await storage.read(data.slot)).token,data.token))throw stale();
+   self.postMessage({ok:true,viewTokenCurrent:true,reading:readingStats(owner,'fence',true)});return;
   }
   if(data.view||data.cacheRead){
-   const owner=await withRead(storage,data),{record}=owner,w=record.payload?.world;
+   let owner=resident?.slot===data.slot?resident:null,mode='strict',checked=false;
+   if(data.cacheRead){
+    dropResident();owner=await strictView(storage,data);
+    if(owner.token){
+     if(owner.authority)await fence(storage,{...data,token:owner.token,authority:owner.authority},owner);
+     else if(!sameToken((await storage.inspect(data.slot)).token,owner.token))throw stale();
+    }
+   }
+   else{
+    if((!fixedViews.includes(data.view)&&data.view!=='academics')||data.view==='academic-context')throw Error('Unknown notebook projection');
+    if(data.view==='classSummary'&&(data.studentId!=null||data.termId!=null))throw Error('Invalid class summary selection');
+    checked=await fence(storage,data,owner);
+    const compact=key=>owner?.views.has(key)===true;
+    const key=data.view==='academics'?'academic-context':data.view;
+    if(owner===resident&&checked&&compact(key))mode='compact';
+    else if(owner===resident&&checked&&owner?.record)mode='resident';
+    else {dropResident();owner=await strictView(storage,data);}
+    if(!sameToken(data.token,owner.token)){dropResident();throw stale();}
+    if(data.authority&&!storageAuthorityMatches(data.authority,owner.authority)){dropResident();throw stale();}
+   }
    if(data.view){
-    if(!sameToken(data.token,record.token))throw Object.assign(Error('存檔已在其他頁面更新，請重新讀取'),{code:'STALE'});
-    const projections={teacher:()=>projectNotebookTeacher(w),academics:()=>projectNotebookAcademicsFromStoredWorld(w,data.studentId??null,data.termId??null,{player:true,summer:summerOf(owner)}),classSummary:()=>projectNotebookAcademicsFromStoredWorld(w,null,null,{summary:true,summer:summerOf(owner)}),people:()=>projectPhase20PeopleFromStoredWorld(w),events:()=>projectPhase20JournalFromStoredWorld(w),reviews:()=>projectNotebookReviews(w),career:()=>projectPhase20CareerView(w,{summer:summerOf(owner)}),ending:()=>readFormalEndingSequenceFromStoredWorld(w)};
-    if(!Object.hasOwn(projections,data.view))throw Error('Unknown notebook projection');
-    const projection=projections[data.view]();
-    // The lifetime is measured from the last completed use, never from
-    // the start of a projection that itself can take longer than the lease.
-    keepResident(data.slot,record);
-    self.postMessage({ok:true,projection});
+    const {view}=data;
+    const started=performance.now();
+    const projection=view!=='academics'&&owner.views.has(view)?owner.views.get(view):buildProjection(owner,view,data);
+    if(resident===owner){
+     if(view!=='academics'&&!owner.views.has(view))owner.views.put(view,projection);
+     touchReading(owner);
+    }
+    if(performance.now()-started>100||mode==='strict'){
+     if(owner.authority)await fence(storage,{...data,authority:owner.authority},owner);
+     else {const live=await storage.inspect(data.slot);if(!sameToken(live.token,owner.token)){dropResident();throw stale();}}
+    }
+    self.postMessage({ok:true,projection,reading:readingStats(owner,mode,checked)});
    }else{
-    const visible=playerRecord(record,summerOf(owner));
-    keepResident(data.slot,record);
-    self.postMessage({ok:true,record:visible});
+    self.postMessage({ok:true,record:{...playerRecord(owner.record,summerOf(owner)),authority:owner.authority},
+     reading:readingStats(owner,mode,false)});
    }
    return;
   }

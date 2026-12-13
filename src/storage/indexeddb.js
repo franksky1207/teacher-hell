@@ -13,6 +13,14 @@ export function requireDurablyValidatedWorld(world){
 // verification run outside IDB transactions. Export/import remain portable JSON.
 const PAGE_BYTES=262144;
 const physicalLink=head=>[head?.format??null,head?.codec??null,head?.rawBytes??null,head?.sha256??null,head?.chunkCount??null];
+// A view lease is never a save, a CAS credential, or a replacement for the
+// first strict read. Only current physical headers can support a lease.
+function viewAuthority(head,counter,count){
+  if(counter!==head?.token?.generation||head?.format!==2||head.codec!=='gzip'||
+     !Number.isSafeInteger(head.rawBytes)||head.rawBytes<=0||!(/^[0-9a-f]{64}$/).test(head.sha256??'')||
+     !Number.isSafeInteger(count)||count<=0||count!==head.chunkCount)return null;
+  return physicalLink(head);
+}
 async function pageDigest(pages){
   // SubtleCrypto needs a contiguous buffer, but a Blob then arrayBuffer would also retain a full Blob copy.
   const bytes=new Uint8Array(pages.reduce((size,page)=>size+page.byteLength,0));
@@ -81,7 +89,7 @@ export async function unpackStoredText(head,pages){
   finally{await reader.cancel().catch(()=>{});reader.releaseLock();}
   ensure(total===head.rawBytes,'CORRUPT','Expanded save size differs');return parts.join('');
 }
-export function createIndexedDBStorage({factory,namespace,testId, faults={}}) {
+export function createIndexedDBStorage({factory,namespace,testId, faults={},onCommit}) {
   ensure(factory&&typeof factory.open==='function','STORAGE','IndexedDB unavailable');
   ensure(['player','development','test'].includes(namespace),'NAMESPACE','Explicit storage namespace required');
   ensure(namespace!=='test'||(typeof testId==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.test(testId)),'NAMESPACE','Unique test namespace required');
@@ -107,6 +115,7 @@ export function createIndexedDBStorage({factory,namespace,testId, faults={}}) {
     ensure(record.counter===undefined||Number.isSafeInteger(record.counter)&&record.counter>=0,'CORRUPT','Unreadable slot generation');
     if(!record.head){ensure(record.pages.length===0,'CORRUPT','Orphan save pages');return {payload:null,token:null};}
     ensure(record.counter===undefined||record.counter===record.head.token?.generation,'CORRUPT','Slot generation disagrees with save metadata');
+    const authority=readView?viewAuthority(record.head,record.counter,record.pages.length):null;
     let projectSummer;
     const payload=await restoreOwnedText(async()=>{
       const unpacking=unpackStoredText(record.head,record.pages);
@@ -114,7 +123,7 @@ export function createIndexedDBStorage({factory,namespace,testId, faults={}}) {
       return unpacking;
     },readView?{onVerifiedSummer:view=>{projectSummer=view;}}:undefined),token=saveToken({generation:record.head.token?.generation,payload});
     ensure(sameToken(token,record.head.token),'CORRUPT','Save metadata disagrees with world');
-    const result={payload,token,...(projectSummer?{projectSummer}:{})};
+    const result={payload,token,...(readView?{authority}:{}),...(projectSummer?{projectSummer}:{})};
     validatedWorlds.add(payload.world);
     const metadata=readLinkedSlotSummary(token,record.head.slotSummary),physical=physicalLink(record.head);
     if(record.counter===token.generation&&record.head.format===2&&(!metadata||await slotSummaryDigest(metadata,physical)!==record.head.slotSummary.digest))
@@ -124,7 +133,7 @@ export function createIndexedDBStorage({factory,namespace,testId, faults={}}) {
 
   // Metadata-only inspection lets a confirmed backup replace an unreadable payload.
   // This does not return or install an unvalidated world.
-  async function inspect(slot,{verifyPages=false}={}){
+  async function inspect(slot,{verifyPages=false,readView=false}={}){
     const db=await open(slot),record=await new Promise((resolve,reject)=>{
       const tx=db.transaction(['state','pages'],'readonly'),states=tx.objectStore('state'),store=tx.objectStore('pages');
       const r=states.get('save'),generation=states.get('generation'),count=store.count();let pages;
@@ -147,7 +156,7 @@ export function createIndexedDBStorage({factory,namespace,testId, faults={}}) {
       if(head.format!==2||!pages)summary=undefined;
       else try{await verifyStoredPages(head,pages);}catch{summary=undefined;}
     }
-    return {token:structuredClone(token),generation,summary};
+    return {token:structuredClone(token),generation,summary,...(readView?{authority:viewAuthority(head,counter,count)}:{})};
   }
   async function backfillSummary(slot,record){
     const verified=verifiedReads.get(record);
@@ -185,7 +194,7 @@ export function createIndexedDBStorage({factory,namespace,testId, faults={}}) {
     return new Promise((resolve,reject)=>{
       const tx=db.transaction(['state','pages'],'readwrite'),store=tx.objectStore('state'),pages=tx.objectStore('pages');let failure,result;
       const abort=error=>{failure=error;tx.abort();};
-      tx.oncomplete=()=>resolve(result);tx.onabort=()=>reject(failure??tx.error??new WorldError('ABORT','Write aborted'));tx.onerror=()=>{};
+      tx.oncomplete=()=>{try{onCommit?.({slot,namespace:prefix});}catch{/* Notification cannot affect a committed write. */}resolve(result);};tx.onabort=()=>reject(failure??tx.error??new WorldError('ABORT','Write aborted'));tx.onerror=()=>{};
       const r=store.get('save');r.onsuccess=()=>{
         try{
           ensure(sameToken(r.result?.token??null,expectedToken),'STALE','Slot changed in another tab; reload before writing');
@@ -207,5 +216,5 @@ export function createIndexedDBStorage({factory,namespace,testId, faults={}}) {
       };
     });
   }
-  return Object.freeze({read,write,writeVerified,inspect,backfillSummary,async close(){closed=true;for(const connection of connections.values())try{(await connection).close();}catch{}connections.clear();}});
+  return Object.freeze({namespace:prefix,read,write,writeVerified,inspect,backfillSummary,async close(){closed=true;for(const connection of connections.values())try{(await connection).close();}catch{}connections.clear();}});
 }

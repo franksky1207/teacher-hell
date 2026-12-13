@@ -9,10 +9,24 @@ import {beginValidation,publishDelta} from '../runtime/recorded-delta.js';
 
 const zero=0n, same=(a,b)=>JSON.stringify(a)===JSON.stringify(b), valid=n=>Number.isSafeInteger(n)&&n>=0;
 const encoder=new TextEncoder(), mark=(k,t,x={})=>globalThis.phase26gPerf?.(k,t,x);
-async function digest(key,body){
- const hashed=await crypto.subtle.digest('SHA-256',encoder.encode(key+'\0'+body));
- const bytes=new Uint8Array(hashed);return BigInt('0x'+(bytes.toHex?.()??Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('')));
+// The digest includes the same UTF-8 key, NUL separator and body as V5.
+ // Keep the verified byte count from the same encoding instead of encoding
+ // each JSON string twice, and bound the number of in-flight WebCrypto jobs.
+async function digest(key,body,expectedBytes){
+ const prefix=encoder.encode(key+'\0');
+ let data,n;
+ if(expectedBytes!==undefined){
+  data=new Uint8Array(prefix.length+expectedBytes);
+  data.set(prefix);const part=encoder.encodeInto(body,data.subarray(prefix.length));
+  ensure(part.read===body.length&&part.written===expectedBytes,'CORRUPT','Bad fragment payload');
+  n=part.written;
+ }else{
+  data=encoder.encode(key+'\0'+body);n=data.length-prefix.length;
+ }
+ const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',data));
+ return {hash:BigInt('0x'+(bytes.toHex?.()??Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join(''))),n};
 }
+const HASH_BATCH=256;
 const print=x=>x.toString(16).padStart(64,'0');
 // IndexedDB owns these four canonical fields; compare exact strings and
 // scalar metadata without constructing two large temporary JSON documents.
@@ -103,18 +117,23 @@ export function createMaterializedStorage({factory,namespace,testId,faults={},on
   ensure(data.length===head.count&&keys.every((k,i)=>k===data[i]?.key)&&keys.includes(head.witness)&&
    data.reduce((sum,row)=>sum+(row?.bytes??NaN),0)===head.bytes,'CORRUPT','Current records do not agree with head');
   const t=performance.now();
-  const checks=await Promise.all(data.map(async r=>{
-   ensure(typeof r.key==='string'&&typeof r.body==='string'&&valid(r.bytes)&&encoder.encode(r.body).length===r.bytes,'CORRUPT','Bad fragment payload');
-   const value=await digest(r.key,r.body);
-   ensure(print(value)===r.hash,'CORRUPT','Materialized fragment differs');return value;
-  }));
-  ensure(print(checks.reduce((a,b)=>a^b,zero))===head.digest,'CORRUPT','Materialized set differs from head');
+  let checkedDigest=zero;
+  for(let at=0;at<data.length;at+=HASH_BATCH){
+   const checks=await Promise.all(data.slice(at,at+HASH_BATCH).map(async r=>{
+    ensure(typeof r.key==='string'&&typeof r.body==='string'&&valid(r.bytes)&&r.bytes<=r.body.length*3,'CORRUPT','Bad fragment payload');
+    const {hash}=await digest(r.key,r.body,r.bytes);
+    ensure(print(hash)===r.hash,'CORRUPT','Materialized fragment differs');
+    return hash;
+   }));
+   for(const hash of checks)checkedDigest^=hash;
+  }
+  ensure(print(checkedDigest)===head.digest,'CORRUPT','Materialized set differs from head');
   mark('current-integrity',t,{records:data.length});
   const dec=performance.now();
   let values;
   try{values=assemble(data);}catch(e){throw new WorldError('CORRUPT','Invalid current fragment order: '+e.message);}
   mark('current-decode',dec,{records:data.length,journalReplayed:0});
-  const indexStart=performance.now(),map=new Map(data.map(x=>[x.key,x]));
+  const indexStart=performance.now(),map=transactionSource&&!readView?new Map(data.map(x=>[x.key,x])):null;
   mark('current-fragment-index',indexStart,{records:data.length});
   let projectSummer;const chk=performance.now();
   const payload=restoreMaterializedV3(values,{transactionSource:transactionSource&&!readView,
@@ -151,7 +170,7 @@ export function createMaterializedStorage({factory,namespace,testId,faults={},on
   const n=Math.max(observed.generation,observed.head?.token?.generation??0)+1;
   ensure(valid(n),'VERSION','Current generation exhausted');
   ensure(reviewGeneration===undefined||reviewGeneration===observed.generation,'STALE','Reviewed generation changed');
-  let head=null,delta=null,updates=new Map(),removes=new Set(),writes=0;
+  let head=null,delta=null,fullFence=false,updates=new Map(),removes=new Set(),writes=0;
   if(payload){
    const t=performance.now();
    const witness=o&&!o.legacy&&payload.opening===o.payload.opening?beginValidation(payload.world,o.payload.world):null;
@@ -167,10 +186,19 @@ export function createMaterializedStorage({factory,namespace,testId,faults={},on
    let total=delta?BigInt('0x'+o.head.digest):zero,count=delta?o.head.count:0,bytes=delta?o.head.bytes:0;
    for(const key of removes){const existing=o.map.get(key);
     ensure(existing,'CORRUPT','A removal lacks its sealed fragment');total^=BigInt('0x'+existing.hash);count--;bytes-=existing.bytes;}
-   const rows=await Promise.all([...updates].map(async([key,v])=>{
-    const body=JSON.stringify(v);ensure(typeof body==='string','CORRUPT','Cannot serialize current fragment');
-    const hash=print(await digest(key,body));return {key,body,hash,bytes:encoder.encode(body).length};
-   }));
+   const rows=[],entries=[...updates];
+   for(let at=0;at<entries.length;at+=HASH_BATCH){
+    const batch=await Promise.all(entries.slice(at,at+HASH_BATCH).map(async([key,v])=>{
+     const body=JSON.stringify(v);ensure(typeof body==='string','CORRUPT','Cannot serialize current fragment');
+     // Identical bytes from the still-bound validated source need no rehash.
+     // On full rewrite they are still re-written; the native CAS is unchanged.
+     const old=o?.map?.get(key);
+     if(old?.body===body)return old;
+     const {hash,n}=await digest(key,body);
+     return {key,body,hash:print(hash),bytes:n};
+    }));
+    for(const row of batch)rows.push(row);
+   }
    updates=new Map(rows.map(r=>[r.key,r]));
    for(const row of rows){
     const old=delta?o.map.get(row.key):null;
@@ -183,7 +211,17 @@ export function createMaterializedStorage({factory,namespace,testId,faults={},on
    head={layout:V5_LAYOUT,last:n,token,nonce:crypto.randomUUID(),digest:print(total),count,bytes,witness:witnessKey};
    const summaryHash=await slotSummaryDigest(summary,auth(head,n));
    if(summaryHash)head.summary=linkedSlotSummary(token,summary,summaryHash);
-   mark(delta?'current-serialize-delta':'current-serialize-base',t,{bytes:writes,records:updates.size,rows:delta?.rows??null});
+   if(!delta&&o?.map){
+    // Strict opening changes still validate and materialize the whole
+    // proposal. Keep equal fragments only after an exact ALL-row preimage
+    // check in the same native write transaction (not a head-only shortcut).
+    fullFence=true;writes=0;
+    for(const key of o.map.keys())if(!updates.has(key))removes.add(key);
+    const changed=new Map();
+    for(const [key,row] of updates)if(!sameRecord(row,o.map.get(key))){changed.set(key,row);writes+=row.bytes;}
+    updates=changed;
+   }
+   mark(delta?'current-serialize-delta':fullFence?'current-serialize-limited-write':'current-serialize-base',t,{bytes:writes,records:updates.size,rows:delta?.rows??null});
   }
   return new Promise((resolve,reject)=>{
    const tx=db.transaction(['state','pages'],'readwrite'),st=tx.objectStore('state'),rs=tx.objectStore('pages');
@@ -191,7 +229,7 @@ export function createMaterializedStorage({factory,namespace,testId,faults={},on
    const abort=e=>{why=e;tx.abort();};
    function queue(){
     try{
-     if(!head||!delta)rs.clear();
+     if(!head||!delta&&!fullFence)rs.clear();
      for(const key of removes)rs.delete(key);
      for(const [key,r] of updates)rs.put(r,key);
      if(head)st.put(head,'save');else st.delete('save');
@@ -212,6 +250,14 @@ export function createMaterializedStorage({factory,namespace,testId,faults={},on
        queue();
       }catch(e){abort(e);}};return;
      }
+     if(fullFence){
+      const t=performance.now(),old=rs.getAll(),keys=rs.getAllKeys();
+      keys.onsuccess=()=>{try{
+       ensure(keys.result.length===o.map.size&&old.result.length===o.map.size&&keys.result.every((key,i)=>
+        sameRecord(old.result[i],o.map.get(key))),'STALE','Materialized preimage changed before opening update');
+       mark('current-full-write-fence',t,{records:keys.result.length});queue();
+      }catch(e){abort(e);}};return;
+     }
      const keys=new Set([o.head.witness,...(delta?[...updates.keys(),...removes]:[])]);
      let left=keys.size;
      for(const key of keys){
@@ -230,12 +276,14 @@ export function createMaterializedStorage({factory,namespace,testId,faults={},on
     if(payload)registerWorld(payload.world);
     if(delta){
      publishDelta(payload.world,o.payload.world,delta);promoteCommittedIndex(o.payload.world,payload.world);
+    }
+    if(delta||fullFence){
      for(const key of removes)o.map.delete(key);for(const [k,v] of updates)o.map.set(k,v);
     }
     if(resident&&o&&payload&&Object.isFrozen(payload)&&head.bytes<=maxRetainedRawBytes)
-     owned.set(record,{slot,head,map:delta?o.map:updates,payload,generation:n});
+     owned.set(record,{slot,head,map:delta||fullFence?o.map:updates,payload,generation:n});
     try{onCommit?.({slot,namespace:prefix});}catch{}
-    mark('current-persisted',start,{revision:head?.token.revision,generation:n,delta:!!delta,bytes:writes,fragments:updates.size,logicalBytes:head?.bytes??0});
+    mark('current-persisted',start,{revision:head?.token.revision,generation:n,delta:!!delta,fullFence,bytes:writes,fragments:updates.size,logicalBytes:head?.bytes??0});
     mark('writeOwned',start);resolve(record);
    };
   });

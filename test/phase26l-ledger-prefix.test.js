@@ -43,8 +43,13 @@ test('the retained ledger rejects prefix replacement, reordering and modificatio
   r=>{r.history[0]={...r.history[0],id:'history:wrong'};}
  ]){
   const source=await read(base,opening),draft=prepareWorldDraftForStoredCommit(source.world,requestOf(base),{shareLedger:true}).world;
-  change(runtimeOf(draft));
-  assert.throws(()=>finish(draft,source));
+  // V5 seals the native compiler result before this call. A direct write
+  // must fail there; an externally detached copy must not inherit its proof.
+  assert.throws(()=>change(runtimeOf(draft)),TypeError);
+  const detached=structuredClone(draft);
+  change(runtimeOf(detached));
+  assert.throws(()=>prepareWorldDraftForStoredCommit(detached,requestOf(base),{shareLedger:true}),{code:'UNVERIFIED_TRANSACTION'});
+  assert.equal(encodeSave(finish(draft,source)),encodeSave(createSave(prepareWorldOperation(base,requestOf(base)).world,opening)));
  }
  const plain={...base,trusted:true};
  assert.throws(()=>prepareWorldDraftForStoredCommit(plain,requestOf(base),{shareLedger:true}),{code:'UNVERIFIED_TRANSACTION'});
@@ -55,7 +60,8 @@ test('a warmed prefix is single-use and does not bypass checking changed dynamic
  const next=prepareWorldDraftForStoredCommit(source.world,requestOf(opening),{shareLedger:true});
  assert.throws(()=>prepareWorldDraftForStoredCommit(source.world,requestOf(opening),{shareLedger:true}),{code:'UNVERIFIED_TRANSACTION'});
  assert.throws(()=>{runtimeOf(next.world).commits[0].request='{}';},TypeError);
- next.world.position.slotId='invalid';
- assert.throws(()=>finish(next.world,source));
- assert.throws(()=>validateWorldState(structuredClone(next.world)));
+ assert.throws(()=>{next.world.position.slotId='invalid';},TypeError);
+ const forged=structuredClone(next.world);forged.position.slotId='invalid';
+ assert.throws(()=>finish(forged,source));
+ assert.throws(()=>validateWorldState(forged));
 });

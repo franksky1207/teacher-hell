@@ -1,0 +1,54 @@
+{
+  "scope": "26-B4 directed Node runtime and save validation; short/isolated fixtures only",
+  "node": "v24.24.0",
+  "candidateSourceCommit": "9c86d33cdd12b30a4c6401c7a884c8db6344ad37",
+  "runs": [
+    {
+      "id": "academic-aftercare-retry",
+      "command": "node --test test/academic-roster.test.js test/academics.test.js test/aftercare.test.js test/phase25-transfer-academics.test.js test/phase25-transfer-admissions.test.js test/semester-retry.test.js test/save-index-performance.test.js",
+      "counts": {"total": 91, "pass": 88, "fail": 1, "skip": 2},
+      "countBasis": "89 registered top-level tests and two nested skipped tests",
+      "failures": [
+        {"file": "test/semester-retry.test.js", "name": "group 5: v3 roundtrip, gzip, three slots, CAS/failed-write atomicity and single save capacity", "cause": "The source assertion required the old session snapshot spelling for retry stream IDs. The new Worker obtains IDs from the payload returned by the existing strict storage reader. The assertions before the stale pattern completed."}
+      ],
+      "skips": [
+        {"name": "A: grade 2 2027-07-19 -> 2027-08-23", "reason": "Fixture gate: missing complete legal summer checkpoint with prior annual success."},
+        {"name": "B: grade 3 2028-07-24 -> 2028-08-28", "reason": "Fixture gate: missing complete legal summer checkpoint with prior annual success."}
+      ]
+    },
+    {
+      "id": "retry-regression-corrected",
+      "command": "node --test --test-name-pattern='group 5:' test/semester-retry.test.js",
+      "counts": {"total": 1, "pass": 1, "fail": 0, "skip": 0},
+      "reason": "Source assertion now verifies strict reader ownership and retry stream projection by the new Worker path.",
+      "representativeV3": {"jsonBytes": 763168, "gzipBytes": 184710},
+      "countPolicy": "Replaces failed case from academic-aftercare-retry; do not add this to the distinct test count."
+    },
+    {
+      "id": "annual-cohort-career",
+      "command": "node --test test/annual.test.js test/cohort.test.js test/phase20-g-career.test.js",
+      "counts": {"total": 25, "pass": 23, "fail": 2, "skip": 0},
+      "failures": [
+        {"file": "test/annual.test.js", "line": 98, "name": "annual: real choices in the same admitted story create different official snapshot evidence", "cause": "AssertionError: expected unequal formal snapshots; fixture gives equal snapshots.", "reproducedOnBaseline": true},
+        {"file": "test/cohort.test.js", "line": 92, "name": "T3 archive contract: ordered fact/qualification/leave replay rejects missing students, altered credits, duplicate and forged archives", "cause": "RangeError: COHORT: grade three terminal required.", "reproducedOnBaseline": true}
+      ]
+    }
+  ],
+  "baselineReproduction": {
+    "remoteMain": "61f6cda73df948e6b4e8c5c0d18a7abecb83ec40",
+    "testedSourceTree": "51cb623178feade214954d7457d8ad3bd8efbaf6",
+    "command": "node --test --test-name-pattern='real choices in the same admitted story|archive contract: ordered fact' test/annual.test.js test/cohort.test.js",
+    "counts": {"total": 2, "pass": 0, "fail": 2, "skip": 0},
+    "countPolicy": "Baseline confirmation only; excluded from candidate tally."
+  },
+  "latestDistinctCandidateResults": {"total": 116, "pass": 112, "fail": 2, "skip": 2, "baselineConfirmedFailures": 2},
+  "largeCandidateNodeAttempt": {
+    "exitCode": 137,
+    "completedSamples": 0,
+    "officialValidationResult": null,
+    "elapsedMilliseconds": null,
+    "peakRSSBytes": null,
+    "classification": "Process terminated without timing receipt. Exact cause not established; does not demonstrate reader failure or successful validation. No immediate repeat while Chromium holds the large-sample test slot."
+  },
+  "exclusions": ["No full three-year run", "No original v3 modifications", "No Node measured performance improvement from terminated large trial", "Chromium and other suites are reported separately"]
+}

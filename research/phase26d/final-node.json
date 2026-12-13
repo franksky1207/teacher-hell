@@ -1,0 +1,18 @@
+{
+  "sourceTree": "60ff8c0bee26ef41cc6fea303e0ba19b33e1c922",
+  "node": "24.24.0",
+  "curated": {
+    "command": "node --test --test-concurrency=1 test/{phase26-verified-storage,storage,save-worker-request,save-recovery-worker,save-write-reconcile,phase22-ending,academic-roster,academics,aftercare,phase25-transfer-academics,phase25-transfer-admissions,semester-retry,save-index-performance,phase20-g-career,phase20-g-notebook,phase20-g-journal,phase20-g-academics,phase20-g-people,phase20-g-menu}.test.js test/{phase25-terminal-contract,phase25-terminal-receipts,player-resource-store,player-resources}.test.mjs",
+    "initialCounts":{"total":172,"pass":168,"fail":2,"skip":2},
+    "initialFailedReason":"t.mock.module unavailable without the Node option; both cases fail the same way at the original baseline if the option is omitted.",
+    "skipped":"Two H5 supplemental summer handoff cases lack the required protected fixture with retained prior annual success."
+  },
+  "correctedTerminalRerun":{
+    "command":"node --experimental-test-module-mocks --test --test-concurrency=1 test/phase25-terminal-contract.test.mjs test/phase25-terminal-receipts.test.mjs",
+    "counts":{"total":3,"pass":3,"fail":0,"skip":0}
+  },
+  "curatedDistinctWithRerun":{"total":172,"pass":170,"fail":0,"skip":2},
+  "separateHistoricalBaselineFailures":"See runtime-directed.json; not counted in the 172-case final curated suite.",
+  "build":{"checkedJavaScriptFiles":559,"runtimeModules":273,"formalBuildFilesExcludingManifest":3826,"manifestSha256":"e497ecade124ba25525183c8810080f604072ee93fa4a5bfd39f2a6a0e7b9dc8"},
+  "scope":"static, directed short fixtures only; no physical devices, natural run or deployment"
+}

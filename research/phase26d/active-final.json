@@ -1,0 +1,720 @@
+{
+  "mode": "active-create",
+  "baselineTree": "60ff8c0bee26ef41cc6fea303e0ba19b33e1c922",
+  "bytes": 209665175,
+  "sha256": "60618d26a00eadc28626a1e978cacc27366a9a90aaed9578a74a011df05deb37",
+  "sealed": false,
+  "revision": 16944,
+  "node": "v24.24.0",
+  "platform": "linux",
+  "kernel": "6.18.64",
+  "arch": "x64",
+  "totalRAM": 10451398656,
+  "execArgv": [
+    "--expose-gc",
+    "--max-old-space-size=2800"
+  ],
+  "samples": [
+    {
+      "name": "read raw JSON",
+      "ms": 2786.176552,
+      "before": {
+        "rss": 99393536,
+        "peakRss": 99393536,
+        "heapUsed": 40624440
+      },
+      "after": {
+        "rss": 511623168,
+        "peakRss": 721199104,
+        "heapUsed": 452699096
+      }
+    },
+    {
+      "name": "isolated parse only",
+      "ms": 1131.9432960000004,
+      "before": {
+        "rss": 512692224,
+        "peakRss": 721207296,
+        "heapUsed": 439211792
+      },
+      "after": {
+        "rss": 810881024,
+        "peakRss": 810881024,
+        "heapUsed": 691374760
+      }
+    },
+    {
+      "name": "world.validateFoundationEnvelope",
+      "ms": 1280.3414839999996,
+      "before": {
+        "rss": 400240640,
+        "peakRss": 812191744,
+        "heapUsed": 279330136
+      },
+      "after": {
+        "rss": 484302848,
+        "peakRss": 812191744,
+        "heapUsed": 327323496
+      }
+    },
+    {
+      "name": "world.validateInstitutionHistory",
+      "ms": 3.3450029999994513,
+      "before": {
+        "rss": 484302848,
+        "peakRss": 812191744,
+        "heapUsed": 327325152
+      },
+      "after": {
+        "rss": 484302848,
+        "peakRss": 812191744,
+        "heapUsed": 330715256
+      }
+    },
+    {
+      "name": "world.validateAcademicHistory",
+      "ms": 4645.631192000001,
+      "before": {
+        "rss": 484302848,
+        "peakRss": 812191744,
+        "heapUsed": 330716864
+      },
+      "after": {
+        "rss": 536076288,
+        "peakRss": 812191744,
+        "heapUsed": 352277848
+      }
+    },
+    {
+      "name": "world.validateCampusHistory",
+      "ms": 237.0878309999989,
+      "before": {
+        "rss": 536076288,
+        "peakRss": 812191744,
+        "heapUsed": 352278968
+      },
+      "after": {
+        "rss": 542793728,
+        "peakRss": 812191744,
+        "heapUsed": 404101312
+      }
+    },
+    {
+      "name": "world.validateAftercareHistory",
+      "ms": 4.873429999999644,
+      "before": {
+        "rss": 542793728,
+        "peakRss": 812191744,
+        "heapUsed": 404102432
+      },
+      "after": {
+        "rss": 542793728,
+        "peakRss": 812191744,
+        "heapUsed": 404110432
+      }
+    },
+    {
+      "name": "world.validateTgCareerHistory",
+      "ms": 658.7590379999983,
+      "before": {
+        "rss": 559722496,
+        "peakRss": 812191744,
+        "heapUsed": 409972848
+      },
+      "after": {
+        "rss": 563232768,
+        "peakRss": 812191744,
+        "heapUsed": 417072184
+      }
+    },
+    {
+      "name": "world.validatePCareerHistory",
+      "ms": 161.66897000000063,
+      "before": {
+        "rss": 563232768,
+        "peakRss": 812191744,
+        "heapUsed": 417073304
+      },
+      "after": {
+        "rss": 564838400,
+        "peakRss": 812191744,
+        "heapUsed": 381442944
+      }
+    },
+    {
+      "name": "world.validateTeacherStateHistory",
+      "ms": 558.964519000001,
+      "before": {
+        "rss": 564838400,
+        "peakRss": 812191744,
+        "heapUsed": 381444320
+      },
+      "after": {
+        "rss": 573251584,
+        "peakRss": 812191744,
+        "heapUsed": 416935040
+      }
+    },
+    {
+      "name": "world.validatePanelSettlementReads",
+      "ms": 41.20181499999853,
+      "before": {
+        "rss": 573251584,
+        "peakRss": 812191744,
+        "heapUsed": 416936160
+      },
+      "after": {
+        "rss": 570765312,
+        "peakRss": 812191744,
+        "heapUsed": 373815232
+      }
+    },
+    {
+      "name": "world.validateSemesterReviews",
+      "ms": 84.85383399999955,
+      "before": {
+        "rss": 570765312,
+        "peakRss": 812191744,
+        "heapUsed": 378505032
+      },
+      "after": {
+        "rss": 572608512,
+        "peakRss": 812191744,
+        "heapUsed": 373215832
+      }
+    },
+    {
+      "name": "world.validateAnnualObservations",
+      "ms": 1772.731165000001,
+      "before": {
+        "rss": 572608512,
+        "peakRss": 812191744,
+        "heapUsed": 373216952
+      },
+      "after": {
+        "rss": 605085696,
+        "peakRss": 812191744,
+        "heapUsed": 416059248
+      }
+    },
+    {
+      "name": "world.validateCohortCompletions",
+      "ms": 2.194653999998991,
+      "before": {
+        "rss": 605085696,
+        "peakRss": 812191744,
+        "heapUsed": 416060368
+      },
+      "after": {
+        "rss": 605085696,
+        "peakRss": 812191744,
+        "heapUsed": 416067496
+      }
+    },
+    {
+      "name": "world.validateCareerCompletion",
+      "ms": 32.99333800000022,
+      "before": {
+        "rss": 605085696,
+        "peakRss": 812191744,
+        "heapUsed": 416068616
+      },
+      "after": {
+        "rss": 605216768,
+        "peakRss": 812191744,
+        "heapUsed": 426149536
+      }
+    },
+    {
+      "name": "world.validateAttemptLineage",
+      "ms": 25.091002000001026,
+      "before": {
+        "rss": 605216768,
+        "peakRss": 812191744,
+        "heapUsed": 426150656
+      },
+      "after": {
+        "rss": 605216768,
+        "peakRss": 812191744,
+        "heapUsed": 434592272
+      }
+    },
+    {
+      "name": "world.validateEventSelectionHistory",
+      "ms": 4.707213000001502,
+      "before": {
+        "rss": 605216768,
+        "peakRss": 812191744,
+        "heapUsed": 434593392
+      },
+      "after": {
+        "rss": 605216768,
+        "peakRss": 812191744,
+        "heapUsed": 438967560
+      }
+    },
+    {
+      "name": "world.validateStoryHistory",
+      "ms": 2.549556999998458,
+      "before": {
+        "rss": 605216768,
+        "peakRss": 812191744,
+        "heapUsed": 438968680
+      },
+      "after": {
+        "rss": 605216768,
+        "peakRss": 812191744,
+        "heapUsed": 439001808
+      }
+    },
+    {
+      "name": "world.validateNpcHistory",
+      "ms": 4.934875999999349,
+      "before": {
+        "rss": 605216768,
+        "peakRss": 812191744,
+        "heapUsed": 439003288
+      },
+      "after": {
+        "rss": 605216768,
+        "peakRss": 812191744,
+        "heapUsed": 439027312
+      }
+    },
+    {
+      "name": "world.validateHomeroom",
+      "ms": 6.005664000000252,
+      "before": {
+        "rss": 605216768,
+        "peakRss": 812191744,
+        "heapUsed": 439028432
+      },
+      "after": {
+        "rss": 605347840,
+        "peakRss": 812191744,
+        "heapUsed": 439061488
+      }
+    },
+    {
+      "name": "world.validateAcademicMovements",
+      "ms": 30.52710500000103,
+      "before": {
+        "rss": 605347840,
+        "peakRss": 812191744,
+        "heapUsed": 439062608
+      },
+      "after": {
+        "rss": 605347840,
+        "peakRss": 812191744,
+        "heapUsed": 443979392
+      }
+    },
+    {
+      "name": "world.validatePhase20Avg",
+      "ms": 6.477042999998957,
+      "before": {
+        "rss": 605347840,
+        "peakRss": 812191744,
+        "heapUsed": 443980512
+      },
+      "after": {
+        "rss": 605347840,
+        "peakRss": 812191744,
+        "heapUsed": 446188488
+      }
+    },
+    {
+      "name": "validateWorldState",
+      "ms": 11712.777804,
+      "before": {
+        "rss": 400240640,
+        "peakRss": 812191744,
+        "heapUsed": 279288928
+      },
+      "after": {
+        "rss": 605347840,
+        "peakRss": 812191744,
+        "heapUsed": 446189760
+      }
+    },
+    {
+      "name": "world.validateFoundationEnvelope",
+      "ms": 1191.2743870000013,
+      "before": {
+        "rss": 605347840,
+        "peakRss": 812191744,
+        "heapUsed": 446192400
+      },
+      "after": {
+        "rss": 609120256,
+        "peakRss": 812191744,
+        "heapUsed": 408758904
+      }
+    },
+    {
+      "name": "world.validateInstitutionHistory",
+      "ms": 3.6572379999997793,
+      "before": {
+        "rss": 609120256,
+        "peakRss": 812191744,
+        "heapUsed": 408760024
+      },
+      "after": {
+        "rss": 609120256,
+        "peakRss": 812191744,
+        "heapUsed": 410839408
+      }
+    },
+    {
+      "name": "world.validateAcademicHistory",
+      "ms": 3303.1359300000004,
+      "before": {
+        "rss": 609120256,
+        "peakRss": 812191744,
+        "heapUsed": 410840528
+      },
+      "after": {
+        "rss": 638971904,
+        "peakRss": 812191744,
+        "heapUsed": 489784952
+      }
+    },
+    {
+      "name": "world.validateCampusHistory",
+      "ms": 168.3161579999978,
+      "before": {
+        "rss": 638971904,
+        "peakRss": 812191744,
+        "heapUsed": 489786072
+      },
+      "after": {
+        "rss": 645894144,
+        "peakRss": 812191744,
+        "heapUsed": 454410848
+      }
+    },
+    {
+      "name": "world.validateAftercareHistory",
+      "ms": 8.757699999998295,
+      "before": {
+        "rss": 645894144,
+        "peakRss": 812191744,
+        "heapUsed": 454411968
+      },
+      "after": {
+        "rss": 645894144,
+        "peakRss": 812191744,
+        "heapUsed": 454419000
+      }
+    },
+    {
+      "name": "world.validateTgCareerHistory",
+      "ms": 802.7671609999998,
+      "before": {
+        "rss": 664121344,
+        "peakRss": 812191744,
+        "heapUsed": 461515024
+      },
+      "after": {
+        "rss": 665272320,
+        "peakRss": 812191744,
+        "heapUsed": 454814096
+      }
+    },
+    {
+      "name": "world.validatePCareerHistory",
+      "ms": 123.44286800000191,
+      "before": {
+        "rss": 665272320,
+        "peakRss": 812191744,
+        "heapUsed": 454815216
+      },
+      "after": {
+        "rss": 663838720,
+        "peakRss": 812191744,
+        "heapUsed": 475286552
+      }
+    },
+    {
+      "name": "world.validateTeacherStateHistory",
+      "ms": 782.0277669999996,
+      "before": {
+        "rss": 663838720,
+        "peakRss": 812191744,
+        "heapUsed": 475287672
+      },
+      "after": {
+        "rss": 676483072,
+        "peakRss": 812191744,
+        "heapUsed": 509288768
+      }
+    },
+    {
+      "name": "world.validatePanelSettlementReads",
+      "ms": 31.041275999999925,
+      "before": {
+        "rss": 676483072,
+        "peakRss": 812191744,
+        "heapUsed": 509289888
+      },
+      "after": {
+        "rss": 671510528,
+        "peakRss": 812191744,
+        "heapUsed": 462603024
+      }
+    },
+    {
+      "name": "world.validateSemesterReviews",
+      "ms": 69.57480399999986,
+      "before": {
+        "rss": 671510528,
+        "peakRss": 812191744,
+        "heapUsed": 467101408
+      },
+      "after": {
+        "rss": 672579584,
+        "peakRss": 812191744,
+        "heapUsed": 456416672
+      }
+    },
+    {
+      "name": "world.validateAnnualObservations",
+      "ms": 1825.721372,
+      "before": {
+        "rss": 672579584,
+        "peakRss": 812191744,
+        "heapUsed": 456417792
+      },
+      "after": {
+        "rss": 697036800,
+        "peakRss": 812191744,
+        "heapUsed": 485857776
+      }
+    },
+    {
+      "name": "world.validateCohortCompletions",
+      "ms": 3.0804649999990943,
+      "before": {
+        "rss": 697036800,
+        "peakRss": 812191744,
+        "heapUsed": 485858896
+      },
+      "after": {
+        "rss": 697036800,
+        "peakRss": 812191744,
+        "heapUsed": 485861472
+      }
+    },
+    {
+      "name": "world.validateCareerCompletion",
+      "ms": 30.87325200000123,
+      "before": {
+        "rss": 697036800,
+        "peakRss": 812191744,
+        "heapUsed": 485862592
+      },
+      "after": {
+        "rss": 697036800,
+        "peakRss": 812191744,
+        "heapUsed": 495594624
+      }
+    },
+    {
+      "name": "world.validateAttemptLineage",
+      "ms": 26.717541000001802,
+      "before": {
+        "rss": 697036800,
+        "peakRss": 812191744,
+        "heapUsed": 495595744
+      },
+      "after": {
+        "rss": 697036800,
+        "peakRss": 812191744,
+        "heapUsed": 503750256
+      }
+    },
+    {
+      "name": "world.validateEventSelectionHistory",
+      "ms": 3.0879119999990507,
+      "before": {
+        "rss": 697036800,
+        "peakRss": 812191744,
+        "heapUsed": 503751376
+      },
+      "after": {
+        "rss": 697036800,
+        "peakRss": 812191744,
+        "heapUsed": 505838584
+      }
+    },
+    {
+      "name": "world.validateStoryHistory",
+      "ms": 1.3541650000006484,
+      "before": {
+        "rss": 697036800,
+        "peakRss": 812191744,
+        "heapUsed": 505839704
+      },
+      "after": {
+        "rss": 697036800,
+        "peakRss": 812191744,
+        "heapUsed": 505842440
+      }
+    },
+    {
+      "name": "world.validateNpcHistory",
+      "ms": 3.7512840000017604,
+      "before": {
+        "rss": 697036800,
+        "peakRss": 812191744,
+        "heapUsed": 505843560
+      },
+      "after": {
+        "rss": 697036800,
+        "peakRss": 812191744,
+        "heapUsed": 505849456
+      }
+    },
+    {
+      "name": "world.validateHomeroom",
+      "ms": 5.905099999999948,
+      "before": {
+        "rss": 697036800,
+        "peakRss": 812191744,
+        "heapUsed": 505850576
+      },
+      "after": {
+        "rss": 697167872,
+        "peakRss": 812191744,
+        "heapUsed": 505867000
+      }
+    },
+    {
+      "name": "world.validateAcademicMovements",
+      "ms": 26.99779800000033,
+      "before": {
+        "rss": 697167872,
+        "peakRss": 812191744,
+        "heapUsed": 505868120
+      },
+      "after": {
+        "rss": 697167872,
+        "peakRss": 812191744,
+        "heapUsed": 510100600
+      }
+    },
+    {
+      "name": "world.validatePhase20Avg",
+      "ms": 2.3460229999982403,
+      "before": {
+        "rss": 697167872,
+        "peakRss": 812191744,
+        "heapUsed": 510101720
+      },
+      "after": {
+        "rss": 697167872,
+        "peakRss": 812191744,
+        "heapUsed": 512197456
+      }
+    },
+    {
+      "name": "validateWorldState",
+      "ms": 10481.320216,
+      "before": {
+        "rss": 605347840,
+        "peakRss": 812191744,
+        "heapUsed": 446190880
+      },
+      "after": {
+        "rss": 697167872,
+        "peakRss": 812191744,
+        "heapUsed": 512198712
+      }
+    },
+    {
+      "name": "numericPrefix",
+      "ms": 165.80059600000095,
+      "before": {
+        "rss": 697167872,
+        "peakRss": 812191744,
+        "heapUsed": 513273336
+      },
+      "after": {
+        "rss": 698183680,
+        "peakRss": 812191744,
+        "heapUsed": 506785384
+      }
+    },
+    {
+      "name": "validateRetryPair",
+      "ms": 2332.3950589999986,
+      "before": {
+        "rss": 698183680,
+        "peakRss": 812191744,
+        "heapUsed": 506797016
+      },
+      "after": {
+        "rss": 699088896,
+        "peakRss": 812191744,
+        "heapUsed": 487734800
+      }
+    },
+    {
+      "name": "structuredClone",
+      "ms": 1167.0718009999982,
+      "before": {
+        "rss": 699088896,
+        "peakRss": 812191744,
+        "heapUsed": 487746968
+      },
+      "after": {
+        "rss": 819650560,
+        "peakRss": 910376960,
+        "heapUsed": 630732304
+      }
+    },
+    {
+      "name": "structuredClone",
+      "ms": 837.1877019999993,
+      "before": {
+        "rss": 819650560,
+        "peakRss": 910376960,
+        "heapUsed": 630733424
+      },
+      "after": {
+        "rss": 969449472,
+        "peakRss": 1057316864,
+        "heapUsed": 777632760
+      }
+    },
+    {
+      "name": "official createSave (active authenticated March checkpoint)",
+      "ms": 26701.526832999996,
+      "before": {
+        "rss": 400240640,
+        "peakRss": 812191744,
+        "heapUsed": 279272872
+      },
+      "after": {
+        "rss": 969449472,
+        "peakRss": 1057316864,
+        "heapUsed": 777634056
+      }
+    },
+    {
+      "name": "isolated JSON.stringify (active created envelope)",
+      "ms": 3955.367061000001,
+      "before": {
+        "rss": 969449472,
+        "peakRss": 1057316864,
+        "heapUsed": 777635176
+      },
+      "after": {
+        "rss": 1381724160,
+        "peakRss": 1793708032,
+        "heapUsed": 1189710600
+      }
+    }
+  ],
+  "projectionShapes": []
+}

@@ -1,0 +1,39 @@
+{
+  "careerContinuity": true,
+  "reopened": {
+    "date": "2026-12-09",
+    "revision": 2716,
+    "generation": 2716,
+    "history": 8403,
+    "commits": 2716,
+    "navigationMs": 5321.633339997788
+  },
+  "checkpointPayloadSha256": "ec2b9a2342e5ae1cc2247d85826c5d255e8970ba008a2d2ab01cab71e9c6028b",
+  "baselineHarness": "bc626f41a28e2c0a3d20c5272df45bcc6f7a0677",
+  "unobservedOperationTiming": [
+    2716
+  ],
+  "afterRecovery": [
+    [
+      "rescue-supply-ack",
+      2717
+    ],
+    [
+      "advance-time",
+      2718
+    ],
+    [
+      "tg-career-draw",
+      2719
+    ],
+    [
+      "tg-career-start",
+      2720
+    ],
+    [
+      "tg-career-confirm",
+      2721
+    ]
+  ],
+  "notes": "原生正式讀取接受 r2716，確認未回退。r2716 已持久，但自動交易的個別時間在快照中止時未完整收集；不以估計補值、不列入計時樣本。完整快照另存，不進 Git。"
+}

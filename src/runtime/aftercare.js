@@ -7,11 +7,16 @@ import { pendingSchoolEvent } from './campus.js';
 const r=w=>w.extensions['teacher-hell/world'];
 const need=(x,m)=>{if(!x)throw new RangeError(`AFTERCARE: ${m}`);};
 function retiredReservations(w){
- const state=r(w),retired=[];
- for(const h of state.history.filter(h=>h.type==='event-selection')){
-  const catalogue=h.data.catalogueId?state.history.find(c=>c.type==='event-catalogue'&&c.data.catalogueId===h.data.catalogueId)?.data:JSON.parse(state.commits.find(c=>c.id===h.operationId&&c.attemptId===h.attemptId).request).operations.find(o=>o.type==='draw-events');
+ const state=r(w),retired=[],catalogues=new Map(),opened=new Set(),owners=new Map(),key=(attempt,id)=>JSON.stringify([attempt,id]);
+ for(const h of state.history){
+  if(h.type==='event-catalogue'&&!catalogues.has(h.data.catalogueId))catalogues.set(h.data.catalogueId,h.data);
+  if(h.type==='stage'&&h.data.definitionId)opened.add(h.eventId);
+ }
+ for(const c of state.commits){const id=key(c.attemptId,c.id);if(!owners.has(id))owners.set(id,c);}
+ for(const h of state.history)if(h.type==='event-selection'){
+  const catalogue=h.data.catalogueId?catalogues.get(h.data.catalogueId):JSON.parse(owners.get(key(h.attemptId,h.operationId)).request).operations.find(o=>o.type==='draw-events');
   for(const s of h.data.selected){const d=catalogue?.definitions.find(d=>d.id===s.definitionId),e=d?.eligibility;
-   if(s.date>=w.position.date&&!state.history.some(open=>open.type==='stage'&&open.eventId===s.eventId&&open.data.definitionId)&&d&&!aftercareDefinition(d)&&!e.entrance&&!e.academic&&!e.procedure)retired.push(s.eventId);
+   if(s.date>=w.position.date&&!opened.has(s.eventId)&&d&&!aftercareDefinition(d)&&!e.entrance&&!e.academic&&!e.procedure)retired.push(s.eventId);
   }
  }
  return retired;

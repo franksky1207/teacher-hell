@@ -1,3 +1,4 @@
+import {prepareVerifiedCommit} from './verified-import.js';
 import {summerState,advanceSummer} from './summer.js';
 import {isDirectCareer,isIntegratedDirectCareer} from '../runtime/phase20-rules.js';
 import { semesterRetry,captureRetryCheckpoint,validateRetryCheckpoint } from '../runtime/retry-checkpoint.js';
@@ -30,13 +31,15 @@ export async function createStoredSession(storage,slot,{afterPersist,loadTgSourc
   let current=await storage.read(slot),recoveryRequired=false,tail=Promise.resolve();
   const serial=fn=>{const result=tail.then(fn);tail=result.catch(()=>{});return result;};
   const ready=()=>ensure(!recoveryRequired,'RECOVERY_REQUIRED','Disk committed; recover before continuing');
-  async function publish(payload,expectedToken,receipt=null,duplicate=false){
-    const writing=storage.write(slot,payload,expectedToken);payload=null;
+  async function publish(payload,expectedToken,receipt=null,duplicate=false,verified=false){
+    const writing=verified?storage.writeVerified(slot,payload,expectedToken):storage.write(slot,payload,expectedToken);payload=null;
     const saved=await writing; // The adapter's detached result owns the proposal.
     try{afterPersist?.();current=saved;}
     catch{recoveryRequired=true;return {committed:true,recoveryRequired:true,receipt:structuredClone(receipt),duplicate,token:saved.token};}
     return {committed:true,recoveryRequired:false,receipt:structuredClone(receipt),duplicate,token:structuredClone(saved.token)};
   }
+  const publishWorld=(world,opening,token,receipt=null)=>storage.writeVerified?
+    publish(prepareVerifiedCommit(world,opening),token,receipt,false,true):publish(createSave(world,opening),token,receipt);
   return Object.freeze({
     restart:(world,{expectedToken,confirmed=false}={})=>serial(async()=>{
       ready();ensure(confirmed===true,'CONFIRM','Review and confirm replacement of the completed career');
@@ -47,6 +50,11 @@ export async function createStoredSession(storage,slot,{afterPersist,loadTgSourc
       return publish(fresh,expectedToken);
     }),
     snapshot(){ready();return copyStored(current);},
+    token(){ready();return structuredClone(current.token);},
+    playerSnapshot(){ready();const p=current.payload;
+      return {payload:p?{world:structuredClone(p.world),graduationStage:p.postGraduation?.stage??null,
+        summer:summerState(p)}:null,token:structuredClone(current.token),retryStreams:Object.keys(p?.opening?.random??{})};},
+    inspectWrite(check,assess){ready();return assess({token:structuredClone(current.token),payload:current.payload?{world:{identity:structuredClone(current.payload.world.identity)},opening:current.payload.opening?{identity:structuredClone(current.payload.opening.identity)}:null,postGraduation:structuredClone(current.payload.postGraduation)}:null},check);},
     summerState(){ready();return summerState(current.payload);},
     advanceSummer:({nodeId,expectedToken})=>serial(async()=>{
       ready();ensure(current.payload?.postGraduation,'POST_GRADUATION','Complete teacher career before summer admissions');
@@ -62,7 +70,7 @@ export async function createStoredSession(storage,slot,{afterPersist,loadTgSourc
     // merely to detect newly generated people for the independent LRU ledger.
     savedGivenNames(){ready();return generatedGivenNames(current.payload?.world);},
     recover:()=>serial(async()=>{current=await storage.read(slot);recoveryRequired=false;return copyStored(current);}),
-    initialize:(world)=>serial(async()=>{ready();ensure(current.payload===null,'OVERWRITE','Slot occupied; use reviewed import');return publish(createSave(world,world),null);}),
+    initialize:(world)=>serial(async()=>{ready();ensure(current.payload===null,'OVERWRITE','Slot occupied; use reviewed import');return publishWorld(world,world,null);}),
     execute:(request,{captureOpening=false,expectedToken}={})=>serial(async()=>{
       ready();ensure(current.payload,'EMPTY','Slot is empty');
       ensure(!isDirectCareer(current.payload.world)||isIntegratedDirectCareer(current.payload.world)&&request.operations?.length&&request.operations.every(allowedDirectOp),'PHASE20_NOT_ACTIVE','This prepared profile or operation is not part of the formal direct career');
@@ -86,7 +94,7 @@ export async function createStoredSession(storage,slot,{afterPersist,loadTgSourc
       const tgSource=needsTg&&loadTgSource?await loadTgSource(current.payload.world):null;
       const next=prepareWorldOperation(current.payload.world,request,{tgSource});
       if(next.duplicate)return {committed:true,recoveryRequired:false,receipt:next.receipt,duplicate:true,token:structuredClone(current.token)};
-      return publish(createSave(next.world,(semesterRetry(next.world)?captureRetryCheckpoint(current.payload.world,next.world,current.payload.opening):captureOpening||captureRetryCheckpoint(current.payload.world,next.world,current.payload.opening))?next.world:current.payload.opening),current.token,next.receipt);
+      return publishWorld(next.world,(semesterRetry(next.world)?captureRetryCheckpoint(current.payload.world,next.world,current.payload.opening):captureOpening||captureRetryCheckpoint(current.payload.world,next.world,current.payload.opening))?next.world:current.payload.opening,current.token,next.receipt);
     }),
     captureOpening:()=>serial(async()=>{ready();ensure(current.payload,'EMPTY','Slot is empty');ensure(!careerResult(current.payload.world),'CAREER_COMPLETE','Completed teacher archive cannot replace its opening checkpoint');validateRetryCheckpoint(current.payload.world);if(semesterRetry(current.payload.world))return {committed:true,duplicate:true,token:structuredClone(current.token)};return publish(createSave(current.payload.world,current.payload.world),current.token);}),
     retry:options=>serial(async()=>{ready();ensure(current.payload?.opening,'SNAPSHOT','No opening snapshot');

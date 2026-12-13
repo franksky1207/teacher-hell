@@ -24,6 +24,11 @@ export function validateSummerSection(payload,anchor){
   throw new RangeError('POST_GRADUATION: invalid summer save envelope');
  return correct;
 }
+/** Read the next displayed milestone without building the full admissions view. */
+export function summerNextId(payload){
+ if(payload?.postGraduation?.stage!=='admissions-pending')return null;
+ const p=project(payload);return p.policy.next(p.state)?.id??null;
+}
 export function summerState(payload){
  if(!payload?.postGraduation)return null;
  const p=project(payload),next=p.status==='sealed'?null:p.policy.next(p.state)??null;

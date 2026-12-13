@@ -1,12 +1,17 @@
 /** Platform adapter. Each slot has its own DB, so large transactions cannot lock other slots.
  * A permanent generation record survives deletion to prevent stale-token ABA writes. */
 import { restoreSave, saveToken, sameToken } from './format.js';
+import { consumeVerifiedImport } from './verified-import.js';
+import { linkedSlotSummary, readLinkedSlotSummary, slotSummary, slotSummaryDigest } from './slot-summary.js';
 import { ensure, WorldError } from '../runtime/model.js';
-// Physical storage v2 wraps the complete logical v2 save. Compression and
+// Physical storage v2 wraps a complete logical v3 save. Compression and
 // verification run outside IDB transactions. Export/import remain portable JSON.
 const PAGE_BYTES=262144;
+const physicalLink=head=>[head?.format??null,head?.codec??null,head?.rawBytes??null,head?.sha256??null,head?.chunkCount??null];
 async function pageDigest(pages){
-  const bytes=await new Blob(pages).arrayBuffer();
+  // SubtleCrypto needs a contiguous buffer, but a Blob then arrayBuffer would also retain a full Blob copy.
+  const bytes=new Uint8Array(pages.reduce((size,page)=>size+page.byteLength,0));
+  let cursor=0;for(const page of pages){bytes.set(page,cursor);cursor+=page.byteLength;}
   return Array.from(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
 }
 export async function packStoredText(text){
@@ -33,13 +38,17 @@ export async function packStoredText(text){
   if(used)pages.push(pending.slice(0,used));
   return {pages,metadata:{format:2,codec:'gzip',rawBytes,sha256:await pageDigest(pages),chunkCount:pages.length}};
 }
-export async function unpackStoredText(head,pages){
+async function verifyStoredPages(head,pages){
   ensure(Number.isSafeInteger(head.chunkCount)&&head.chunkCount>0&&head.chunkCount===pages.length,'CORRUPT','Missing save pages');
-  if(head.format===undefined){ensure(pages.every(p=>typeof p==='string'),'CORRUPT','Invalid legacy pages');return pages.join('');}
+  if(head.format===undefined){ensure(pages.every(p=>typeof p==='string'),'CORRUPT','Invalid legacy pages');return;}
   ensure(head.format===2&&head.codec==='gzip','VERSION','Unsupported physical save format/codec');
   ensure(Number.isSafeInteger(head.rawBytes)&&head.rawBytes>0&&typeof head.sha256==='string'&&/^[0-9a-f]{64}$/.test(head.sha256)&&pages.every(p=>p instanceof Uint8Array&&p.length>0&&p.length<=PAGE_BYTES),'CORRUPT','Invalid compressed metadata/pages');
   ensure(typeof globalThis.DecompressionStream==='function'&&globalThis.crypto?.subtle,'CODEC','This browser cannot decompress this save; use a supported browser');
   ensure(await pageDigest(pages)===head.sha256,'CORRUPT','Compressed save checksum differs');
+}
+export async function unpackStoredText(head,pages){
+  await verifyStoredPages(head,pages);
+  if(head.format===undefined)return pages.join('');
   let index=0,total=0;const decoder=new TextDecoder('utf-8',{fatal:true}),parts=[];
   const source=new ReadableStream({pull(controller){if(index===pages.length)controller.close();else controller.enqueue(pages[index++]);}});
   const reader=source.pipeThrough(new globalThis.DecompressionStream('gzip')).getReader();
@@ -57,7 +66,7 @@ export function createIndexedDBStorage({factory,namespace,testId, faults={}}) {
   ensure(['player','development','test'].includes(namespace),'NAMESPACE','Explicit storage namespace required');
   ensure(namespace!=='test'||(typeof testId==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.test(testId)),'NAMESPACE','Unique test namespace required');
   const prefix=`teacher-hell:${namespace}${namespace==='test'?':'+testId:''}:v1`;
-  const connections=new Map();let closed=false;
+  const connections=new Map(),verifiedReads=new WeakMap();let closed=false;
   function open(slot){
     ensure([1,2,3].includes(slot),'SLOT','Only slots 1, 2, 3 exist');ensure(!closed,'STORAGE','Storage closed');
     if(!connections.has(slot))connections.set(slot,new Promise((resolve,reject)=>{
@@ -78,25 +87,73 @@ export function createIndexedDBStorage({factory,namespace,testId, faults={}}) {
     if(!record.head){ensure(record.pages.length===0,'CORRUPT','Orphan save pages');return {payload:null,token:null};}
     const text=await unpackStoredText(record.head,record.pages);
     const payload=restoreSave(text),token=saveToken({generation:record.head.token?.generation,payload});
-    ensure(sameToken(token,record.head.token),'CORRUPT','Save metadata disagrees with world');return {payload,token};
+    ensure(sameToken(token,record.head.token),'CORRUPT','Save metadata disagrees with world');
+    const result={payload,token};
+    const metadata=readLinkedSlotSummary(token,record.head.slotSummary),physical=physicalLink(record.head);
+    if(record.head.format===2&&(!metadata||await slotSummaryDigest(metadata,physical)!==record.head.slotSummary.digest))
+      verifiedReads.set(result,{slot,token:structuredClone(token),summary:slotSummary(payload),physical});
+    return result;
   }
 
   // Metadata-only inspection lets a confirmed backup replace an unreadable payload.
   // This does not return or install an unvalidated world.
-  async function inspect(slot){
-    const db=await open(slot),head=await new Promise((resolve,reject)=>{
-      const tx=db.transaction('state','readonly'),r=tx.objectStore('state').get('save');
-      tx.oncomplete=()=>resolve(r.result);tx.onabort=()=>reject(tx.error??new WorldError('ABORT','Inspection aborted'));tx.onerror=()=>{};
+  async function inspect(slot,{verifyPages=false}={}){
+    const db=await open(slot),record=await new Promise((resolve,reject)=>{
+      const tx=db.transaction(['state','pages'],'readonly'),states=tx.objectStore('state'),store=tx.objectStore('pages');
+      const r=states.get('save'),generation=states.get('generation'),count=store.count();let pages;
+      r.onsuccess=()=>{
+        const head=r.result;
+        if(verifyPages&&head?.format===2&&readLinkedSlotSummary(head.token,head.slotSummary))pages=store.getAll();
+      };
+      tx.oncomplete=()=>resolve({head:r.result,generation:generation.result??0,count:count.result,pages:pages?.result});tx.onabort=()=>reject(tx.error??new WorldError('ABORT','Inspection aborted'));tx.onerror=()=>{};
     });
-    if(!head)return {token:null};
+    const {head,count,generation,pages}=record;
+    ensure(Number.isSafeInteger(generation)&&generation>=0,'CORRUPT','Unreadable slot generation');
+    if(!head){ensure(count===0,'CORRUPT','Orphan save pages');return {token:null,generation,summary:null};}
     const token=head.token;
     ensure(token&&Number.isSafeInteger(token.generation)&&token.generation>0&&Number.isSafeInteger(token.revision)&&token.revision>=0&&typeof token.careerId==='string'&&typeof token.attemptId==='string','CORRUPT','Unreadable slot metadata; refusing blind overwrite');
-    return {token:structuredClone(token)};
+    let summary=count>0&&count===head.chunkCount?readLinkedSlotSummary(token,head.slotSummary):undefined;
+    if(summary&&await slotSummaryDigest(summary,physicalLink(head))!==head.slotSummary.digest)summary=undefined;
+    // Verify the compressed pages without inflating or validating the large world.
+    // Plain legacy pages cannot be authenticated at this boundary; use the full read.
+    if(summary&&verifyPages){
+      if(head.format!==2||!pages)summary=undefined;
+      else try{await verifyStoredPages(head,pages);}catch{summary=undefined;}
+    }
+    return {token:structuredClone(token),generation,summary};
+  }
+  async function backfillSummary(slot,record){
+    const verified=verifiedReads.get(record);
+    if(verified?.slot!==slot||!verified.summary)return false;
+    verifiedReads.delete(record);
+    const digest=await slotSummaryDigest(verified.summary,verified.physical);if(!digest)return false;
+    const db=await open(slot);
+    return new Promise((resolve,reject)=>{
+      const tx=db.transaction('state','readwrite'),store=tx.objectStore('state'),r=store.get('save');let updated=false;
+      r.onsuccess=()=>{
+        const head=r.result;
+        if(head&&sameToken(head.token,verified.token)&&physicalLink(head).every((value,index)=>value===verified.physical[index])){
+          const existing=readLinkedSlotSummary(head.token,head.slotSummary);
+          if(!existing||head.slotSummary.digest!==digest||JSON.stringify(existing)!==JSON.stringify(verified.summary)){
+            store.put({...head,slotSummary:linkedSlotSummary(verified.token,verified.summary,digest)},'save');updated=true;
+          }
+        }
+      };
+      tx.oncomplete=()=>resolve(updated);tx.onabort=()=>reject(tx.error??new WorldError('ABORT','Summary backfill aborted'));tx.onerror=()=>{};
+    });
   }
   async function write(slot,payload,expectedToken){
-    // Expensive validation happens before opening the write transaction, with no async gap inside it.
-    const checked=payload===null?null:restoreSave(payload);
+    // The untrusted input path still checks the entire formal logical save.
+    return writeOwned(slot,payload===null?null:restoreSave(payload),expectedToken);
+  }
+  function writeVerified(slot,capsule,expectedToken,{expectedGeneration}={}){
+    // Unforgeable, one-use proof of validation on an isolated immutable import input.
+    return writeOwned(slot,consumeVerifiedImport(capsule),expectedToken,expectedGeneration);
+  }
+  async function writeOwned(slot,checked,expectedToken,expectedGeneration){
     const packed=checked?await packStoredText(JSON.stringify(checked)):null;
+    const summary=packed?.metadata.format===2?slotSummary(checked):null;
+    const digest=await slotSummaryDigest(summary,physicalLink(packed?.metadata));
     const db=await open(slot);
     return new Promise((resolve,reject)=>{
       const tx=db.transaction(['state','pages'],'readwrite'),store=tx.objectStore('state'),pages=tx.objectStore('pages');let failure,result;
@@ -107,9 +164,11 @@ export function createIndexedDBStorage({factory,namespace,testId, faults={}}) {
           ensure(sameToken(r.result?.token??null,expectedToken),'STALE','Slot changed in another tab; reload before writing');
           const counter=store.get('generation');counter.onsuccess=()=>{
             try{
-              const generation=(counter.result??0)+1;ensure(Number.isSafeInteger(generation),'VERSION','Generation exhausted');
+              const previous=counter.result??0;
+              ensure(expectedGeneration===undefined||previous===expectedGeneration,'STALE','Slot generation changed since review; review again');
+              const generation=previous+1;ensure(Number.isSafeInteger(generation)&&generation>0,'VERSION','Generation exhausted');
               pages.clear();
-              if(checked){const token=saveToken({generation,payload:checked});packed.pages.forEach((chunk,index)=>pages.put(chunk,index));store.put({token,...packed.metadata},'save');result={payload:checked,token};}
+              if(checked){const token=saveToken({generation,payload:checked});packed.pages.forEach((chunk,index)=>pages.put(chunk,index));store.put({token,...packed.metadata,...(digest?{slotSummary:linkedSlotSummary(token,summary,digest)}:{})},'save');result={payload:checked,token};}
               else {store.delete('save');result={payload:null,token:null};}
               store.put(generation,'generation');
               // Test-only synchronous fault point, after requests are queued but before commit.
@@ -120,5 +179,5 @@ export function createIndexedDBStorage({factory,namespace,testId, faults={}}) {
       };
     });
   }
-  return Object.freeze({read,write,inspect,async close(){closed=true;for(const connection of connections.values())try{(await connection).close();}catch{}connections.clear();}});
+  return Object.freeze({read,write,writeVerified,inspect,backfillSummary,async close(){closed=true;for(const connection of connections.values())try{(await connection).close();}catch{}connections.clear();}});
 }

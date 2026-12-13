@@ -9,9 +9,9 @@ export class SaveWorkerRequestError extends Error {
 }
 const record=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
 const owns=(value,key)=>Object.hasOwn(value,key);
-const mutationKeys=['request','initialize','restart','replaceOpening','import','delete','retry','summerAdvance','recoveryImport'];
+const mutationKeys=['request','initialize','restart','replaceOpening','import','reviewedImport','delete','retry','summerAdvance','recoveryImport'];
 function validSuccess(reply,request){
- if(owns(request,'import')||request.delete)return true; // These are acknowledgement-only.
+ if(owns(request,'reviewedImport')||owns(request,'import')||request.delete)return true; // These are acknowledgement-only.
  if(owns(request,'recoveryImport'))return record(reply.token);
  if(owns(request,'recoveryReview'))return record(reply.review);
  if(owns(request,'writeCheck')&&!['committed','not-committed','unknown'].includes(reply.writeOutcome))return false;
@@ -22,7 +22,7 @@ function validSuccess(reply,request){
  return record(reply.record)&&owns(reply.record,'payload')&&owns(reply.record,'token');
 }
 
-export function requestSaveWorker(makeWorker,data,{signal,onWait,waitMs=20_000}={}){
+export function requestSaveWorker(makeWorker,data,{signal,onWait,waitMs=20_000,retainOnSuccess=false}={}){
  return new Promise((resolve,reject)=>{
   let worker,timer,done=false,potentialCommit=false;
   const observers={message:receive,error:transportError,messageerror:decodeError};
@@ -35,7 +35,7 @@ export function requestSaveWorker(makeWorker,data,{signal,onWait,waitMs=20_000}=
     for(const [type,handle] of Object.entries(observers)){
      try{worker.removeEventListener(type,handle);}catch{/* Allow cleanup after partial setup. */}
     }
-    try{worker.terminate();}catch{/* Transport cleanup must not override settlement. */}
+    try{if(error||!retainOnSuccess)worker.terminate();}catch{/* Transport cleanup must not override settlement. */}
    }
    if(error)reject(error);else resolve(reply);
   }

@@ -78,7 +78,11 @@ export function validateCampusHistory(w){
   const d=h.data;assertShape(d,['version','inputs','activity','day','slot','randomBefore','randomAfter','operations']);need(d.version===1&&d.day===h.at.date&&!seen.has(h.cursor),'campus version/date/duplicate');seen.add(h.cursor);
   if(random&&previousAttempt===h.attemptId)need(canonicalData(random)===canonicalData(d.randomBefore),'campus random chain');const rng=restoreRandom(d.randomBefore);rng.next();
   if(canonicalData(rng.snapshot())!==canonicalData(d.randomAfter))rng.next();need(canonicalData(rng.snapshot())===canonicalData(d.randomAfter),'campus random witness');random=d.randomAfter;previousAttempt=h.attemptId;
-  const commit=commits.get(JSON.stringify([h.attemptId,h.operationId]));need(aftercareOwnsSlot(w,h)||JSON.parse(commit.request).operations.some(op=>['campus','school-action','finish-slot'].includes(op.type)),'campus transaction ownership');
+  const commit=commits.get(JSON.stringify([h.attemptId,h.operationId])),operations=JSON.parse(commit.request).operations;
+  // Only a weekly command can own an automatic aftercare child. Avoid the
+  // whole-ledger search for every ordinary campus receipt.
+  const weekly=operations.length===1&&operations[0].type==='aftercare-week';
+  need((weekly&&aftercareOwnsSlot(w,h))||operations.some(op=>['campus','school-action','finish-slot'].includes(op.type)),'campus transaction ownership');
   for(const op of d.operations){
    if(op.type==='fact'){const f=facts.get(op.id);if(op.data.type==='campus-outcome'){const summary=mockPhaseSummary(h.at.date,gradeAt(h.at.date,state.plan.startYear),h.at.slotId,state.plan.calendarVersion);need(canonicalData(op.data.mockSummary??null)===canonicalData(summary),'mock summary differs from frozen calendar phase');if(op.data.graduationSummary){
        const before={...w,position:{...w.position,...h.at},extensions:{...w.extensions,'teacher-hell/world':{...state,plan:{...state.plan,cursor:h.cursor},history:state.history.slice(0,h.order-1),facts:state.facts.filter(f=>f.order<h.order)}}};

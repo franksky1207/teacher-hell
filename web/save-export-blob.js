@@ -1,0 +1,17 @@
+/** Arguments are owned, strictly restored IDB records. Restore already
+ * canonicalizes the outer v3 envelope, including the summer section. The
+ * order of the world/opening objects is retained by the normal reader. */
+export function blobFromRestoredSave(payload){
+ const pieces=['{'];let first=true;
+ for(const [key,value] of Object.entries(payload)){
+  pieces.push(first?'':',',JSON.stringify(key),':');first=false;
+  const text=JSON.stringify(value);
+  for(let i=0;i<text.length;){
+   let end=Math.min(i+262144,text.length);
+   if(end<text.length&&text.charCodeAt(end-1)>=0xd800&&text.charCodeAt(end-1)<=0xdbff)end--;
+   pieces.push(text.slice(i,end));i=end;
+  }
+ }
+ pieces.push('}');
+ return new Blob(pieces,{type:'application/json'});
+}

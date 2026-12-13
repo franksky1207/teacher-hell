@@ -94,3 +94,15 @@ test('transport loss on a read does not imply a missed storage mutation',async()
  await assert.rejects(p,checkError('unknown',false));
  assertClosed(w);
 });
+
+test('leased worker review remains available exactly until confirmation or transport failure',async()=>{
+ const worker=new FakeWorker();
+ const review=requestSaveWorker(()=>worker,{reviewImport:new Blob(['{}'])},{retainOnSuccess:true});
+ worker.emit('message',{data:{ok:true,review:{reviewId:'single'}}});await review;
+ assert.equal(worker.handlers.size,0);assert.equal(worker.terminated,0);
+ const commit=requestSaveWorker(()=>worker,{reviewedImport:{id:'single'}});
+ worker.emit('message',{data:{ok:true}});await commit;assertClosed(worker);
+ const broken=new FakeWorker();
+ const waiting=requestSaveWorker(()=>broken,{reviewedImport:{id:'x'}},{retainOnSuccess:true});
+ broken.emit('error',{});await assert.rejects(waiting,checkError('unknown',true));assertClosed(broken);
+});

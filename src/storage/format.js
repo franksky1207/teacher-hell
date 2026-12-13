@@ -38,12 +38,13 @@ function checkedSave(input,detach,fromLiveCommit=false) {
       const before=receipts.slice(prefix.length).find(r=>r.tgTeacherAbilities)?.tgTeacherAbilities.before??world.numeric.evolution.world.player.abilities;
       ensure(same(before,opening.numeric.evolution.world.player.abilities),'SNAPSHOT','Direct abilities differ from their opening checkpoint');
     }
+    // Semester retry already compares these same complete canonical prefixes.
     validateRetryPair(opening,world);
     const wp=runtimeOf(world).plan,op=runtimeOf(opening).plan;
     ensure(isFormal(wp)===isFormal(op)&&(!isFormal(wp)||(wp.validation===op.validation&&wp.id===op.id&&same(wp.career??null,op.career??null)&&wp.calendarVersion===op.calendarVersion&&wp.startYear===op.startYear&&wp.subject===op.subject)),'SNAPSHOT','Snapshot calendar differs from current world');
     ensure(['careerId','playerId','schoolId'].every(k=>opening.identity[k]===world.identity[k]),'SNAPSHOT','Opening belongs to another career/person/school');
     ensure(runtimeOf(opening).revision<=runtimeOf(world).revision,'SNAPSHOT','Opening is newer than world');
-    for(const field of ['commits','history'])ensure(runtimeOf(opening)[field].every((entry,index)=>same(entry,runtimeOf(world)[field][index])),'SNAPSHOT','Opening history is not a prefix of this world');
+    if(!semesterRetry(world))for(const field of ['commits','history'])ensure(runtimeOf(opening)[field].every((entry,index)=>same(entry,runtimeOf(world)[field][index])),'SNAPSHOT','Opening history is not a prefix of this world');
   }
   const frozen=isIntegratedDirectCareer(world)&&Boolean(careerResult(world));
   if(frozen)ensure(!careerResult(opening),'SNAPSHOT','June completion must preserve the earlier opening checkpoint');

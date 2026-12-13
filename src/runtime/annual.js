@@ -96,13 +96,26 @@ export function annualEvidence(w,{end=snapshot(w,'end'),endRelations=relations(w
   const learner=a.students[id],attendance=mean([...new Set(courses.map(c=>c.subject))].map(s=>learner.subjects[s].attendance));
   observe('student',id,id,mean(rows.map(row=>row.average)),100*courses.reduce((s,c)=>s+c.earned,0)/courses.reduce((s,c)=>s+c.credits,0),attendance,{criterion:'recorded-academic-marks-credits-attendance',historyIds:history.filter(h=>h.type==='academic'&&(!h.data.input.personId||h.data.input.personId===id)).map(h=>h.id),eventIds:[],factIds:[]});
  }
- const before=new Map(baseline.relations.map(e=>[e.id,e]));
+ // Build indexes only over this year's exact evidence prefix. Keep the
+ // journal's order and count an effect once per relationship, never once per
+ // change; witness and disclosure boundaries remain unchanged.
+ const before=new Map(baseline.relations.map(e=>[e.id,e])),state=r(w),observedByEdge=new Map(),interactionsByEdge=new Map();
+ const visibleFacts=new Set(state.facts.filter(f=>f.witnessIds.includes(header.playerId)).map(f=>f.id));
+ for(const d of state.disclosures)if(d.actorId===header.playerId&&d.order<=untilOrder)visibleFacts.add(d.factId);
+ const append=(index,key,value)=>{if(!index.has(key))index.set(key,[]);index.get(key).push(value);};
+ const effects=history.filter(h=>h.type==='effect'),newEdges=new Set(endRelations.filter(e=>!before.has(e.id)).map(e=>e.id));
+ if(newEdges.size)for(const change of effects.flatMap(h=>h.data.observed??[]))
+  if(change.target.kind==='relationship'&&newEdges.has(change.target.id))append(observedByEdge,change.target.id,change);
+ for(const h of effects){
+  if(!h.factIds.some(id=>visibleFacts.has(id)))continue;
+  for(const edgeId of new Set(h.data.changes.filter(c=>c.target.kind==='relationship').map(c=>c.target.id)))append(interactionsByEdge,edgeId,h);
+ }
  for(const edge of endRelations){let old=before.get(edge.id);
   // A new contact can be reconstructed exactly from N6's observed clamps. N4
   // never changes directed relationships. This is a recorded perception, not a
   // claim that another person's opinion establishes objective wrongdoing.
-  if(!old){const values=structuredClone(edge.values);for(const change of history.filter(h=>h.type==='effect').flatMap(h=>h.data.observed??[]).filter(c=>c.target.kind==='relationship'&&c.target.id===edge.id).reverse()){need(values[change.code]===change.after,'relationship effect chain differs');values[change.code]=change.before;}old={values};}
-  const interactions=history.filter(h=>h.type==='effect'&&h.data.changes.some(c=>c.target.kind==='relationship'&&c.target.id===edge.id)&&h.factIds.some(id=>r(w).facts.some(f=>f.id===id&&f.witnessIds.includes(w.identity.playerId))||r(w).disclosures.some(d=>d.factId===id&&d.actorId===w.identity.playerId&&d.order<=untilOrder)));
+  if(!old){const values=structuredClone(edge.values),changes=observedByEdge.get(edge.id)??[];for(let i=changes.length-1;i>=0;i--){const change=changes[i];need(values[change.code]===change.after,'relationship effect chain differs');values[change.code]=change.before;}old={values};}
+  const interactions=interactionsByEdge.get(edge.id)??[];
   if(!interactions.length)continue;
   const quality=relationshipMetric(old.values,edge.values);
   observe('relationship',edge.id,edge.fromId===header.playerId?edge.toId:edge.fromId,quality,100,100,{criterion:'observed-directed-relationship',direction:{fromId:edge.fromId,toId:edge.toId},historyIds:interactions.map(h=>h.id),eventIds:[...new Set(interactions.map(h=>h.eventId))],factIds:[...new Set(interactions.flatMap(h=>h.factIds))]});

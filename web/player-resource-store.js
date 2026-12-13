@@ -1,5 +1,7 @@
 import {compareResources, resourcesFor, validateManifest} from './player-resource-contract.js';
 
+import {packMime} from './player-resource-packs.js';
+
 export const CACHE = 'teacher-hell-player-files-v1';
 export const sha256 = async bytes => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))]
   .map(value => value.toString(16).padStart(2, '0')).join('');
@@ -51,18 +53,33 @@ export function createResourceStore({root, cache, device, fetcher = fetch}) {
     const bytes = await response.arrayBuffer();
     return bytes.byteLength === row.size && await sha256(bytes) === row.sha256;
   };
-  const status = async (manifest, {deep = false, signal} = {}) => {
+  const keysForRoot = async () => {
+    const prefix=markerKey(root,'sha256/');
+    return new Set((await cache.keys()).map(key=>key.url??key)
+      .filter(key=>key.startsWith(prefix)).map(key=>key.slice(prefix.length)));
+  };
+  const status = async (manifest, {deep = false, signal, metric} = {}) => {
+    const started=performance.now();
     const selected = resourcesFor(manifest, device);
     if (selected.missing.length) throw Error('資源清單缺少相依檔案');
-    const observed = new Map();
+    const observed = new Map(), groups = new Map();
+    const known=await keysForRoot();let checked=0;
+    for(const row of selected.files){
+      if(!known.has(row.sha256))continue;
+      const key=keyFor(row),group=groups.get(key);
+      if(group)group.push(row);else groups.set(key,[row]);
+    }
+    const local=[...groups.values()];
     let cursor = 0;
-    await Promise.all(Array.from({length: 8}, async () => {
-      for (let i; (i = cursor++) < selected.files.length;) {
+    await Promise.all(Array.from({length: Math.min(8,local.length)}, async () => {
+      for (let i; (i = cursor++) < local.length;) {
         stopped(signal);
-        const row = selected.files[i];
-        if (await verified(row, {deep})) observed.set(row.path, row);
+        const aliases=local[i],row=aliases[0];checked++;
+        if (await verified(row, {deep})) for(const equivalent of aliases) observed.set(equivalent.path, equivalent);
       }
     }));
+    stopped(signal);
+    metric?.('inventory',performance.now()-started,{scanned:known.size,checked});
     const previous = await active();
     const diff = compareResources(previous?.manifest ?? null, manifest, {device, observed});
     const missing = new Set([...diff.download, ...diff.repair]);
@@ -81,51 +98,109 @@ export function createResourceStore({root, cache, device, fetcher = fetch}) {
       return record;
     } catch { return null; }
   }
-  async function install(manifest, {signal, progress = () => {}, parallel = 5, retries = 2, deep = true, beforeActivate = async () => {}} = {}) {
-    const state = await status(manifest, {deep, signal});
-    const distinct = new Map();
+  async function install(manifest, {signal, progress = () => {}, parallel = 8, retries = 2, deep = true, beforeActivate = async () => {}, metric} = {}) {
+    const state = await status(manifest, {deep, signal,metric});
+    const distinct = new Map(),byPath=new Map(state.files.map(row=>[row.path,row]));
     for (const row of state.pending) {
       const key = keyFor(row);
       if (!distinct.has(key)) distinct.set(key, []);
       distinct.get(key).push(row);
     }
-    const queue = [...distinct.values()];
+    const packed=new Map();
+    for(const pack of manifest.packs??[]){
+      const members=pack.files.map(path=>byPath.get(path));
+      // Only fetch whole packs when every member is missing locally. A
+      // resumed partial pack only requests the still missing individual URLs.
+      if(!members.every(row=>row&&distinct.has(keyFor(row))))continue;
+      const job={pack,members};
+      for(const row of members)packed.set(keyFor(row),job);
+    }
+    const emitted=new Set(),queue=[];
+    for(const [key,aliases] of distinct){
+      const group=packed.get(key);
+      if(group){if(!emitted.has(group)){emitted.add(group);queue.push(group);}}
+      else queue.push({aliases});
+    }
     let {done, storedBytes} = state;
-    const emit = () => progress({done, total: state.files.length, bytes: storedBytes, totalBytes: state.bytes});
+    const emit = () => {
+      const now=performance.now();
+      progress({done,total:state.files.length,bytes:storedBytes,totalBytes:state.bytes});
+      metric?.('progress',performance.now()-now);
+    };
     emit();
-    let cursor = 0, failure;
-    await Promise.all(Array.from({length: Math.max(1, Math.min(8, parallel, queue.length))}, async () => {
-      while (!failure && !signal?.aborted && cursor < queue.length) {
-        const aliases = queue[cursor++];
-        const row = aliases[0];
-        try {
-          if (!await verified(row, {deep})) {
-            for (let attempt = 0;; attempt++) {
-              try {
-                const response = await fetcher(new URL(row.path, root), {signal, cache: 'no-store', redirect: 'error'});
-                if (!response.ok) throw Error('HTTP ' + response.status + '：' + row.path);
-                const bytes = await response.arrayBuffer();
-                stopped(signal);
-                if (bytes.byteLength !== row.size || await sha256(bytes) !== row.sha256) {
-                  throw Error('檔案校驗失敗：' + row.path);
-                }
-                // Resuming counts only completed, measured and persisted whole files.
-                stopped(signal);
-                await cache.put(resourceKey(root, row.sha256), new Response(bytes, {headers: {
-                  'content-type': response.headers.get('content-type') ?? 'application/octet-stream',
-                  'x-player-bytes': String(row.size),
-                }}));
-                break;
-              } catch (error) {
-                if (signal?.aborted || error?.name === 'QuotaExceededError' || attempt >= retries) throw error;
-                await pauseFor(300 * 2 ** attempt, signal);
-              }
-            }
-          }
-          done += aliases.length;
-          storedBytes += row.size * aliases.length;
-          emit();
-        } catch (error) { failure ??= error; }
+    let cursor = 0, failure, inFlight=0;
+    const digest=async (bytes,expected,expectedSize)=>{
+      const now=performance.now();
+      const valid=bytes.byteLength===expectedSize&&await sha256(bytes)===expected;
+      metric?.('sha256',performance.now()-now,{bytes:bytes.byteLength});
+      return valid;
+    };
+    async function pull(path){
+      const started=performance.now(), concurrency=++inFlight;
+      try{
+        const response=await fetcher(new URL(path,root),{signal,cache:'no-store',redirect:'error'});
+        metric?.('headers',performance.now()-started,{concurrency,path});
+        if(!response.ok)throw Error('HTTP '+response.status+'：'+path);
+        const bodyStart=performance.now(),bytes=await response.arrayBuffer();
+        stopped(signal);
+        metric?.('body',performance.now()-bodyStart,{concurrency,path,bytes:bytes.byteLength});
+        return {bytes,type:response.headers.get('content-type')};
+      }finally{inFlight--;}
+    }
+    async function save(row,bytes,type){
+      stopped(signal);
+      const now=performance.now();
+      await cache.put(resourceKey(root,row.sha256),new Response(bytes,{headers:{
+        'content-type':type??'application/octet-stream','x-player-bytes':String(row.size),
+      }}));
+      metric?.('cache-write',performance.now()-now,{bytes:row.size});
+      const aliases=distinct.get(keyFor(row));
+      done+=aliases.length;storedBytes+=row.size*aliases.length;emit();
+    }
+    async function individual(row){
+      for(let attempt=0;;attempt++){
+        try{
+          const {bytes,type}=await pull(row.path);
+          if(!await digest(bytes,row.sha256,row.size))throw Error('檔案校驗失敗：'+row.path);
+          await save(row,bytes,type);return;
+        }catch(error){
+          if(signal?.aborted||error?.name==='QuotaExceededError'||attempt>=retries)throw error;
+          const now=performance.now();
+          await pauseFor(300*2**attempt,signal);
+          metric?.('retry',performance.now()-now,{path:row.path});
+        }
+      }
+    }
+    async function fetchPack(job){
+      const {pack,members}=job;
+      let bytes;
+      try{
+        ({bytes}=await pull(pack.path));
+        const expected=pack.path.slice(-68,-4);
+        if(!await digest(bytes,expected,pack.size))throw Error('封裝校驗失敗：'+pack.path);
+      }catch(error){
+        if(signal?.aborted)throw error;
+        metric?.('pack-fallback',0,{path:pack.path});
+        for(const row of members)await individual(row);
+        return;
+      }
+      let offset=0;
+      for(const row of members){
+        const part=new Uint8Array(bytes,offset,row.size);
+        offset+=row.size;
+        if(!await digest(part,row.sha256,row.size)){
+          metric?.('pack-member-fallback',0,{path:row.path});
+          await individual(row);
+        }else await save(row,part,packMime(row.path));
+      }
+    }
+    const lanes=Math.max(1,Math.min(8,parallel,queue.length));
+    metric?.('queue',0,{jobs:queue.length,lanes,packs:emitted.size,files:distinct.size});
+    await Promise.all(Array.from({length:lanes},async()=>{
+      while(!failure&&!signal?.aborted&&cursor<queue.length){
+        const job=queue[cursor++];
+        try{if(job.pack)await fetchPack(job);else await individual(job.aliases[0]);}
+        catch(error){failure??=error;}
       }
     }));
     stopped(signal);
@@ -134,7 +209,9 @@ export function createResourceStore({root, cache, device, fetcher = fetch}) {
     const paths = Object.fromEntries(state.files.map(row => [row.path, row.sha256]));
     const record = {manifest, paths};
     await beforeActivate();
+    const available=await keysForRoot();
     stopped(signal);
+    if(state.files.some(row=>!available.has(row.sha256)))throw Error('資源尚未下載齊全');
     const previous = await active();
     await cache.put(markerKey(root, 'release/' + manifest.releaseId), Response.json(record));
     if(previous && previous.manifest.releaseId!==manifest.releaseId)

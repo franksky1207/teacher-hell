@@ -1,6 +1,21 @@
 import {CACHE, createResourceStore, verifiedCatalog, withResourceMutation, sameResourceSelection, markerKey} from './player-resource-store.js';
 
-const mib = bytes => new Intl.NumberFormat('zh-TW', {maximumFractionDigits: 1}).format(bytes / (1024 ** 2)) + ' MiB';
+const number = new Intl.NumberFormat('zh-TW', {maximumFractionDigits: 1});
+const mib = bytes => number.format(bytes / (1024 ** 2)) + ' MiB';
+export function downloadProgress(render) {
+  let timer, latest, closed=false;
+  return {
+    update(counts) {
+      if(closed)return;
+      latest=counts;
+      if(timer===undefined)timer=setTimeout(()=>{
+        timer=undefined;
+        if(!closed)render(latest);
+      },125);
+    },
+    stop() {closed=true;clearTimeout(timer);},
+  };
+}
 function control() {
   return new Promise((resolve, reject) => {
     const sw = navigator.serviceWorker;
@@ -179,14 +194,18 @@ export async function preparePlayerResources(release, integrity, {mount = docume
       action = null;
       start.hidden = true;
       pause.hidden = cancel.hidden = false;
+      const paint=downloadProgress(counts=>{
+        progress.hidden=false;
+        progress.max=counts.totalBytes||1;
+        progress.value=counts.bytes;
+        status.textContent=counts.done+'／'+counts.total+' 個檔案，'+mib(counts.bytes)+'／'+mib(counts.totalBytes);
+      });
       try {
         navigator.storage?.persist?.().catch(() => {});
-        await withResourceMutation(root, () => store.install(catalog, {signal: current.signal, beforeActivate:latest, progress: counts => {
-          progress.hidden = false;
-          progress.max = counts.totalBytes || 1;
-          progress.value = counts.bytes;
-          status.textContent = counts.done + '／' + counts.total + ' 個檔案，' + mib(counts.bytes) + '／' + mib(counts.totalBytes);
-        }}));
+        await withResourceMutation(root, () => store.install(catalog, {
+          signal:current.signal,beforeActivate:latest,progress:counts=>paint.update(counts),
+        }));
+        paint.stop();
         await workerRequest(worker,{type:'pin-player-release',releaseId:catalog.releaseId});
         screen.remove();
         resolve();
@@ -199,6 +218,7 @@ export async function preparePlayerResources(release, integrity, {mount = docume
           error.name === 'QuotaExceededError' ? '可用空間不足，已驗證的檔案會保留。' :
             '下載未完成：' + error.message + '。已驗證的檔案會保留。';
       } finally {
+        paint.stop();
         controller = null;
         pause.hidden = cancel.hidden = true;
       }

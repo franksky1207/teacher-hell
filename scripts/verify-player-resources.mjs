@@ -30,6 +30,16 @@ for(const f of m.files){
  assert.equal(digest(bytes),f.sha256,f.path);
  counts[f.category]=(counts[f.category]??0)+1;
 }
+const rows=new Map(m.files.map(row=>[row.path,row]));
+for(const pack of m.packs??[]){
+ const b=read(pack.path);assert.equal(b.length,pack.size,pack.path);
+ assert.equal(pack.path,'preview/player-packs/'+digest(b)+'.bin');
+ let offset=0;
+ for(const member of pack.files){const row=rows.get(member);
+  assert.equal(digest(b.subarray(offset,offset+=row.size)),row.sha256,member);
+ }
+ assert.equal(offset,b.length);
+}
 const shared=m.files.filter(f=>f.background==='all');
 console.log(digest(data),m.files.length,counts,'shared',shared.length,shared.reduce((s,f)=>s+f.size,0));
 for(const userAgent of ['iPhone','iPad','Desktop']){

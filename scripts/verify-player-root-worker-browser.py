@@ -33,7 +33,7 @@ with TemporaryDirectory(prefix='p25-root-scope-') as tmp:
     # Use the actual launcher function and its static module dependencies.
     launcher=site/'preview/web'
     launcher.mkdir()
-    for name in ('player-download-ui.js','player-resource-store.js','player-resource-contract.js','device-profile.js'):
+    for name in ('player-download-ui.js','player-resource-store.js','player-resource-contract.js','player-resource-packs.js','device-profile.js'):
         (launcher/name).write_bytes((repo/'web'/name).read_bytes())
     sealed={
       'player-resource-sw.js':hashlib.sha256((site/'player-resource-sw.js').read_bytes()).hexdigest(),
@@ -119,6 +119,14 @@ with TemporaryDirectory(prefix='p25-root-scope-') as tmp:
         page.evaluate(install,old)
         assert page.evaluate(ask,{'type':'pin-player-release','releaseId':old})['ok']
         page.evaluate(install,latest)
+        body=b'transport bytes'
+        transport='preview/player-packs/'+hashlib.sha256(body).hexdigest()+'.bin'
+        (site/transport).parent.mkdir()
+        (site/transport).write_bytes(body)
+        (site/transport).with_name('not-a-pack.bin').write_bytes(body)
+        assert page.evaluate("async p=>(await fetch(p)).text()",root+transport)==body.decode()
+        assert page.evaluate("async p=>(await fetch(p)).status",root+'preview/player-packs/not-a-pack.bin')==503
+        assert page.evaluate(ask,{'type':'describe-player-pin'})['releaseId']==old
         grant = page.evaluate(ask,{'type':'grant-career-animation-frame'})['token']
         frame_source = root+f'preview/releases/{old}/animation-player/program.js?career-frame='+grant
         Handler.online=False
@@ -166,7 +174,7 @@ with TemporaryDirectory(prefix='p25-root-scope-') as tmp:
             assert probe.locator('body').inner_text()=='sample'
             probe.close()
         print(json.dumps({'scope':root,'browser':browser.version,'rootOffline':True,'legacyGuardRetainedCache':legacy_guard,
-          'previewOffline':True,'toolRoutesPassedThrough':True,
+          'previewOffline':True,'toolRoutesPassedThrough':True,'sealedPackPassthroughWithoutChangingPin':True,
           'olderAnimationSubclientKeptItsPin':True,'wrongReleaseGrantRejected':True,'activeReleaseUnchanged':True}))
         browser.close()
     server.shutdown()

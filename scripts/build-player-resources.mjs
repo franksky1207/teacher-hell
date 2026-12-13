@@ -1,11 +1,13 @@
 // Read final versioned bytes from staging, immutable data from the verified candidate.
 import assert from 'node:assert/strict';
-import {existsSync,readFileSync,readdirSync,writeFileSync} from 'node:fs';
+import {existsSync,mkdirSync,readFileSync,readdirSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {join,relative,sep} from 'node:path';
+import {dirname,join,relative,sep} from 'node:path';
 import {registerMedia,registerStories} from './player-catalogs.mjs';
 import {playerAssets,verifyClosure} from './player-dependencies.mjs';
 import {resourcesFor,compareResources} from './player-resources.mjs';
+
+import {buildPlayerPacks} from './player-download-packs.mjs';
 
 const [stage,candidate,legacy]=process.argv.slice(2);
 const {paths,edges,previous,animation}=JSON.parse(readFileSync(0));
@@ -115,7 +117,13 @@ for(const file of readdirSync(join(candidate,'preview/web/assets'),{recursive:tr
 }
 const files=[...rows.keys()].sort().map(p=>rows.get(p));
 for(const row of files) row.dependencies=[...new Set(row.dependencies)].sort();
-const manifest={schema:'player-resources/1',releaseId,sourceCommit,files};
+const packs=buildPlayerPacks(files,path=>{
+ const staged=join(stage,path);
+ return readFileSync(existsSync(staged)?staged:path===old?legacy:join(candidate,path));
+},(path,bytes)=>{
+ const target=join(stage,path);mkdirSync(dirname(target),{recursive:true});writeFileSync(target,bytes);
+});
+const manifest={schema:'player-resources/1',releaseId,sourceCommit,files,...(packs.length?{packs}:{})};
 const changes={};
 for(const userAgent of ['iPhone','iPad','Desktop']){
  const device={userAgent};

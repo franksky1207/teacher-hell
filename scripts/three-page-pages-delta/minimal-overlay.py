@@ -288,6 +288,11 @@ with tempfile.TemporaryDirectory(dir=candidate.parent) as directory:
     staged[player_path] = subprocess.check_output(
         ['node', str(Path(__file__).resolve().parents[1]/'build-player-resources.mjs'),
          directory, candidate, legacy, diff_path], input=json.dumps(graph).encode())
+    for pack in json.loads(staged[player_path]).get('packs',[]):
+        path = pack['path']
+        b = (Path(directory)/path).read_bytes()
+        assert path == 'preview/player-packs/'+sha(b)+'.bin' and len(b) == pack['size']
+        staged[path] = b
     player_diff = json.loads(diff_path.read_bytes())
 staged.update(worker_scripts)
 if root_player:
@@ -308,6 +313,7 @@ for p,b in sorted(staged.items()):
         continue
     is_versioned = p in {release_path(x) for x in versioned} or p in (manifest_path, player_path, player_path + '.sha256') or p in {f'{page}/release-entry-{rid[:16]}.js' for page in pages}
     is_versioned |= p in player_animation_pack or bool(root_player and p.startswith(f'studio/animations-r-{rid[:16]}/'))
+    is_versioned |= bool(re.fullmatch(r'preview/player-packs/[0-9a-f]{64}\.bin',p))
     assert p in replaceable or (is_versioned and prev is None), ('unapproved path or immutable collision',p)
     assert prev is None or prev['mode'] == '100644'
     after[p] = {'path':p,'size':len(b),'sha':h,'mode':'100644','type':'blob'}

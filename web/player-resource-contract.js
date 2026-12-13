@@ -1,4 +1,5 @@
 // Pure, browser-compatible contract. No slot, storage or network access.
+import {validatePlayerPacks} from './player-resource-packs.js';
 import {classifyGameDevice} from './device-profile.js';
 
 const hash = /^[a-f0-9]{64}$/;
@@ -24,6 +25,7 @@ export function validateManifest(m) {
    typeof f.sha256==='string' && hash.test(f.sha256) && Array.isArray(f.dependencies) &&
    f.dependencies.every(p=>safe(p)&&p!==f.path) && new Set(f.dependencies).size===f.dependencies.length,f.path);
  }
+ validatePlayerPacks(m.packs,m.files);
  return m;
 }
 

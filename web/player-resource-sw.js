@@ -213,6 +213,9 @@ self.addEventListener('fetch', event => {
       event.respondWith(navigate(event));
     return;
   }
+  // Optional write-time transport: never pin or retain transport containers.
+  // A tab updating from an older pin still downloads immutable public packs.
+  if (/^preview\/player-packs\/[a-f0-9]{64}\.bin$/.test(url.pathname.slice(root.pathname.length))) return;
   if(!event.clientId)return;
   event.respondWith((async () => {
     // Bookkeeping/immutable response rewriting is for player clients and their

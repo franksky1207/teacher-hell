@@ -161,3 +161,65 @@ test('aliases, rename and changed dependencies reuse one verified blob across re
  await make().install(next);
  assert.deepEqual(calls,[a.path]);
 });
+
+async function packageOf(cache, initializer='b'){
+ const {available,make,calls}=harness(cache);
+ const a=await row('a.js','hello'),b=await row('b.json','{"ok":true}'),alias={...a,path:'alias.js'};
+ const data='hello{"ok":true}',path='preview/player-packs/'+await sha256(enc.encode(data))+'.bin';
+ const m={...manifest(initializer,a,b,alias),packs:[{path,size:a.size+b.size,files:[a.path,b.path]}]};
+ for(const [p,v] of [[a.path,'hello'],[b.path,'{"ok":true}'],[alias.path,'hello'],[path,data]])available.set(p,v);
+ return {available,make,calls,a,b,alias,data,path,m};
+}
+test('verified transport writes individual digest entries once and never caches the container',async()=>{
+ const cache=storage(),{make,m,a,b,alias,path,calls}=await packageOf(cache);
+ const installed=await make().install(m);
+ assert.deepEqual(calls,[path]);
+ assert.equal(installed.paths[alias.path],a.sha256);
+ assert.equal(await (await cache.match(resourceKey(root,a.sha256))).text(),'hello');
+ assert.equal((await cache.match(resourceKey(root,b.sha256))).headers.get('content-type'),'application/json; charset=utf-8');
+ assert.equal((await cache.keys()).filter(k=>k.includes('/sha256/')).length,2);
+ assert.equal((await make().status(m,{deep:true})).done,3);
+});
+test('missing or damaged pack falls back without accepting bytes under the wrong digest',async()=>{
+ for(const value of [null,'evil!{"ok":true}']){
+  const {make,m,calls,path,available,a,b}=await packageOf(storage());
+  if(value===null)available.delete(path);else available.set(path,value);
+  await make().install(m,{retries:0});
+  assert.deepEqual(calls,[path,a.path,b.path]);
+ }
+});
+test('pause within a pack persists only its verified members; resume fetches only the missing member',async()=>{
+ const cache=storage(),{make,m,calls,a,b,path}=await packageOf(cache);
+ const ctrl=new AbortController();
+ await assert.rejects(make().install(m,{signal:ctrl.signal,progress:({done})=>{
+  if(done===2)ctrl.abort(Error('pause mid-pack'));
+ }}),/pause mid-pack/);
+ assert.equal(await make().active(),null);
+ assert.equal(await (await cache.match(resourceKey(root,a.sha256))).text(),'hello');
+ assert.deepEqual(calls,[path]);
+ const pending=await make().status(m,{deep:true});
+ assert.deepEqual(pending.pending.map(r=>r.path),[b.path]);
+ await make().install(m);
+ assert.deepEqual(calls,[path,b.path]);
+});
+test('pack validation rejects duplicate, non-content-addressed and malformed members',async()=>{
+ const {make,m,a}=await packageOf(storage());
+ for(const pack of [
+  {...m.packs[0],path:'https://cdn.invalid/archive.bin'},
+  {...m.packs[0],files:[a.path,a.path],size:2*a.size},
+  {...m.packs[0],size:m.packs[0].size+1},
+ ]) await assert.rejects(make().status({...m,packs:[pack]}),/Invalid player manifest: pack/);
+});
+test('record disappearing before activation is not falsely marked complete',async()=>{
+ const cache=storage(),{make,m,a}=await packageOf(cache);
+ await assert.rejects(make().install(m,{beforeActivate:()=>cache.delete(resourceKey(root,a.sha256))}),/資源尚未下載齊全/);
+ assert.equal(await make().active(),null);
+});
+test('hash-valid container with a wrong member still falls back to verified individual bytes',async()=>{
+ const {make,m,a,b,data,calls,available}=await packageOf(storage());
+ const wrong='evil!'+data.slice(5),path='preview/player-packs/'+await sha256(enc.encode(wrong))+'.bin';
+ available.set(path,wrong);
+ await make().install({...m,packs:[{...m.packs[0],path}]});
+ assert.deepEqual(calls,[path,a.path]);
+ assert.equal((await make().status(m,{deep:true})).done,3);
+});

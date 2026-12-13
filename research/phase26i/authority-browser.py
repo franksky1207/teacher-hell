@@ -1,0 +1,108 @@
+"""Small native Chromium/IndexedDB tests. Fresh loopback origin; no player files."""
+import argparse, functools, json, threading
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+parser=argparse.ArgumentParser()
+parser.add_argument('--chrome',required=True)
+parser.add_argument('--output',required=True,type=Path)
+a=parser.parse_args()
+root=Path(__file__).resolve().parents[2]
+class Handler(SimpleHTTPRequestHandler):
+ def log_message(self,*_):pass
+with ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=root)) as server:
+ threading.Thread(target=server.serve_forever,daemon=True).start()
+ with sync_playwright() as pw:
+  browser=pw.chromium.launch(executable_path=a.chrome,args=['--no-sandbox','--disable-dev-shm-usage'])
+  page=browser.new_page()
+  page.goto(f'http://127.0.0.1:{server.server_port}/package.json')
+  result=page.evaluate(r"""async()=>{
+   const [{createIndexedDBStorage},{createStoredSession},{createSave,encodeSave},
+     {prepareWorldOperation,prepareWorldDraftForStoredCommit},{runtimeScenario,request}]=await Promise.all([
+     import('/src/storage/indexeddb.js'),import('/src/storage/session.js'),import('/src/storage/format.js'),
+     import('/src/runtime/transactions.js'),import('/test/support/runtime.js')]);
+   const rows=[], suite=async(name,test)=>{try{await test();rows.push({name,ok:true});}
+     catch(error){rows.push({name,ok:false,code:error.code??error.name,message:error.message});}};
+   const ok=(x,label)=>{if(!x)throw Error(label);};
+   const rejected=async(code,f)=>{try{await f();}catch(error){ok(error.code===code,`expected ${code}, got ${error.code??error.message}`);return;}
+     throw Error('unexpected acceptance '+code);};
+   const w=runtimeScenario(),old=createSave(w,w),q=(tag='26i')=>request(w,tag,[{type:'sample',stream:'events',id:tag,weights:[1,2,3]}]);
+   const fixture=async()=>{
+     const testId=crypto.randomUUID();const make=faults=>createIndexedDBStorage({factory:indexedDB,namespace:'test',testId,faults});
+     const db=make();const result=await db.write(1,old,null);return {db,make,token:result.token};};
+   const open=db=>createStoredSession(db,1,{transactionSource:true});
+   await suite('same exact valid command / portable V3 / full receipt / no proof on serialized results',async()=>{
+     const {db,token}=await fixture();let handed=0;
+     const adapter={...db,claimTransactionSource(...args){const result=db.claimTransactionSource(...args);if(result)handed++;return result;}};
+     const s=await open(adapter),operation=q(),actual=await s.execute(operation,{expectedToken:token});
+     const baseline=prepareWorldOperation(w,operation);ok(handed===1,'trusted path not used');
+     ok(JSON.stringify(actual.receipt)===JSON.stringify(baseline.receipt),'receipt changed');
+     ok(await s.export()===encodeSave(createSave(baseline.world,w)),'portable bytes differ');
+     ok(s.playerSnapshot().retryStreams.join(',')===Object.keys(w.random).join(','),'retry streams dropped');
+     ok((await s.execute(operation,{expectedToken:token})).duplicate&&handed===1,'repeat did not fall back');
+     await db.close();
+   });
+   await suite('identical-token slots are isolated and context cannot cross adapters',async()=>{
+     const {db,make}=await fixture();const peer=make();await db.write(2,old,null);
+     const original=await db.read(1,{transactionSource:true}),target=await db.inspect(2,{readView:true});
+     ok(JSON.stringify(original.token)===JSON.stringify(target.token),'test does not have identical token');
+     ok(peer.claimTransactionSource(1,original,target)===null,'new adapter accepted old context');
+     await rejected('STALE',()=>db.claimTransactionSource(2,original,target));
+     ok(db.claimTransactionSource(1,original,target)===null,'failed claim remained usable');
+     await db.close();await peer.close();
+   });
+   await suite('cross-connection CAS rejects generation change immediately before publishing',async()=>{
+     const {db,make,token}=await fixture(),peer=make();
+     const adapter={...db,async writeVerified(...args){await peer.write(1,old,token);return db.writeVerified(...args);}};
+     const s=await open(adapter);await rejected('STALE',()=>s.execute(q(),{expectedToken:token}));
+     const head=await peer.read(1);ok(head.token.generation===token.generation+1,'stale writer changed generation');
+     ok(encodeSave(head.payload)===encodeSave(old),'stale draft changed store');
+     await db.close();await peer.close();
+   });
+   await suite('physical page count change under unchanged token fences commit and fails strict read',async()=>{
+     const {db,token}=await fixture();
+     async function removePage(){
+       const native=await new Promise((resolve,reject)=>{
+         const opener=indexedDB.open(db.namespace+':slot1');opener.onsuccess=()=>resolve(opener.result);opener.onerror=()=>reject(opener.error);
+       });
+       try{await new Promise((resolve,reject)=>{
+         const tx=native.transaction('pages','readwrite');tx.objectStore('pages').delete(0);
+         tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);
+       });}finally{native.close();}
+     }
+     const adapter={...db,async writeVerified(...args){await removePage();return db.writeVerified(...args);}};
+     const session=await open(adapter);
+     await rejected('STALE',()=>session.execute(q(),{expectedToken:token}));
+     ok((await db.inspect(1)).token.generation===token.generation,'corrupt image was overwritten');
+     await rejected('CORRUPT',()=>db.read(1));await db.close();
+   });
+   await suite('native transaction abort does not mutate old slot; reload and lost-reply retry advance once',async()=>{
+     const {db,make,token}=await fixture();const operation=q();
+     const fault=make({beforeCommit(){throw Object.assign(Error('test abort'),{code:'TEST_ABORT'});}});
+     const broken=await open(fault);await rejected('TEST_ABORT',()=>broken.execute(operation,{expectedToken:token}));
+     ok(encodeSave((await db.read(1)).payload)===encodeSave(old),'aborted operation leaked');
+     await fault.close();const fresh=await open(db);await fresh.execute(operation,{expectedToken:token});
+     const peer=make(),restarted=await open(peer);
+     ok((await restarted.execute(operation,{expectedToken:token})).duplicate,'lost reply retry wrote again');
+     await rejected('CONFLICT',()=>restarted.execute({...operation,operations:[{...operation.operations[0],weights:[2,1,3]}]},{expectedToken:token}));
+     ok((await db.read(1)).token.generation===token.generation+1,'retry changed generation');
+     await db.close();await peer.close();
+   });
+   await suite('reopen/overwrite/delete invalidates adapter context; strict path never trusts unverified object',async()=>{
+     const {db,make,token}=await fixture();const oldRead=await db.read(1,{transactionSource:true});const peer=make();
+     const live=await db.inspect(1,{readView:true});await db.close();
+     const opposite=await peer.read(1);
+     ok(peer.claimTransactionSource(1,oldRead,live)===null,'recreated adapter inherited context');
+     await rejected('STALE',()=>db.claimTransactionSource(1,oldRead,live));
+     await rejected('UNVERIFIED_TRANSACTION',()=>prepareWorldDraftForStoredCommit(opposite.payload.world,q()));
+     await peer.write(1,null,token);const again=await peer.write(1,old,null);
+     ok(again.token.generation===token.generation+2,'delete/recreate reused generation');
+     await rejected('STALE',()=>peer.write(1,old,token));await peer.close();
+   });
+   return rows;
+  }""")
+  result={'chromium':browser.version,'passed':sum(row['ok'] for row in result),'failed':sum(not row['ok'] for row in result),'tests':result}
+  browser.close()
+a.output.write_text(json.dumps(result,indent=2)+'\n')
+if result['failed']:raise SystemExit(1)

@@ -149,6 +149,7 @@ self.addEventListener('fetch', event => {
       event.respondWith(navigate(event));
     return;
   }
+  if (/^preview\/player-packs\/[a-f0-9]{64}\.bin$/.test(url.pathname.slice(root.pathname.length))) return;
   if(!event.clientId)return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);

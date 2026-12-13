@@ -2348,8 +2348,190 @@
   "status": {
     "CORE-18": "兩次正式跨年已由先前真實檢查點核對",
     "CAREER-44": "正式自然學期及 6/29 凍結、七八月與同槽封存通過；跨原與修正版，非單版本",
-    "CAREER-68": "自然完成槽往返尚未通過",
-    "G3": "8/22 已自然封存：12 筆正式暑期收據、總評 85.78（S）。正式結屆紀念冊 42 人，其中 40 人已確認升學，2 人因升學資格未成立而正式記為未入學（非自主就業）；本場沒有合資格的實際分科考生，暑期日程仍有正式收據。正式讀檔及 SHA 已驗，第一次 Chromium 匯入在顯示讀取存檔時達到測試等待上限，另用同一封存檔續驗，不重跑生涯。 G3 不能引用舊候選 seal 作新 runtime 放行；尚未部署。"
+    "CAREER-68": "CAREER-68：跨槽唯讀／重播與再匯出已驗，檔案逐位元相同。瀏覽器正式 Worker 重送封存未改 token。",
+    "G3": "新 runtime 的發布候選仍須重封、同版對帳；未改 gh-pages、未發布。"
   },
-  "noDeployment": true
+  "noDeployment": true,
+  "browserFinal": {
+    "receipt": {
+      "inputSHA256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41",
+      "bytes": 223196151,
+      "source": "494e5c4586bf5a69464fad9d3b2554bb24925ab2",
+      "stage": "roundtrip-byte-identical",
+      "checks": {
+        "slot1Token": {
+          "generation": 1,
+          "careerId": "career:[\"phase25-natural-once-25025\",\"1\"]",
+          "attemptId": "attempt:[\"phase25-natural-once-25025\",\"1\"]",
+          "revision": 18701
+        },
+        "slot1ExportSHA256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41",
+        "initialImportExportOtherEmptySlot": {
+          "slot1": {
+            "generation": 1,
+            "careerId": "career:[\"phase25-natural-once-25025\",\"1\"]",
+            "attemptId": "attempt:[\"phase25-natural-once-25025\",\"1\"]",
+            "revision": 18701
+          },
+          "slot2": {
+            "generation": 1,
+            "careerId": "career:[\"phase25-natural-once-25025\",\"1\"]",
+            "attemptId": "attempt:[\"phase25-natural-once-25025\",\"1\"]",
+            "revision": 18701
+          },
+          "sameSHA256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41"
+        },
+        "validatedWorkerViewKeys": [
+          "career",
+          "classSummary",
+          "ending"
+        ],
+        "reopenedImmutableProjections": {
+          "sixReviewedTerms": [
+            "2027-01-22",
+            "2027-06-25",
+            "2028-01-21",
+            "2028-06-30",
+            "2029-01-19",
+            "2029-06-29"
+          ],
+          "sixPublishedTermIDs": [
+            "2026:autumn",
+            "2027:spring",
+            "2027:autumn",
+            "2028:spring",
+            "2028:autumn",
+            "2029:spring"
+          ],
+          "albumCount": 42,
+          "frozenRating": {
+            "date": "2029-06-29",
+            "status": "rated",
+            "score": 85.78146433540451,
+            "grade": "S",
+            "breakdown": [
+              {
+                "label": "教師專業能力",
+                "score": 90.57499999999987,
+                "weight": 35
+              },
+              {
+                "label": "教師身心狀態",
+                "score": 57.27631602344439,
+                "weight": 10
+              },
+              {
+                "label": "班級經營成果",
+                "score": 86.49635770771977,
+                "weight": 30
+              },
+              {
+                "label": "師生與親師關係",
+                "score": 89.61470168297672,
+                "weight": 25
+              }
+            ],
+            "ending": "已完成三年導師任期，六學期與結屆紀錄已封存。"
+          },
+          "summerReceiptCount": 12,
+          "viewsSHA256": {
+            "career": "b49aa9d3e79687984abdcd5a7ed4eb2b36a58312fab06a2584be855a56b61c22",
+            "classSummary": "ca23bdc1d23710b7e036bad430f135ac07fc3c73ed90904080aaf2a250a9ee1d",
+            "ending": "5cbe97c9258dc48f7bbd23c54cc11bd5f4153518d527aa60c8a7d6b4e7e1210f"
+          }
+        },
+        "priorReviewScreens": [
+          "completed-readonly",
+          "six-semesters",
+          "album",
+          "four-score-rating",
+          "farewell-replay"
+        ],
+        "focusedDuplicateSeal": {
+          "ok": true,
+          "token": {
+            "generation": 1,
+            "careerId": "career:[\"phase25-natural-once-25025\",\"1\"]",
+            "attemptId": "attempt:[\"phase25-natural-once-25025\",\"1\"]",
+            "revision": 18701
+          },
+          "summary": {
+            "prepared": false,
+            "completed": true,
+            "graduationStage": "sealed",
+            "summerNextId": null,
+            "maxYears": 3,
+            "subject": "數學",
+            "date": "2029-06-29",
+            "slotId": "vacation-day",
+            "statisticsPeriodId": "2029:spring",
+            "grade": 3,
+            "serviceYear": 3,
+            "tenure": 12,
+            "teacherName": "許知禾"
+          }
+        },
+        "afterReadOnlyReplay": {
+          "sha256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41",
+          "sameToken": {
+            "generation": 1,
+            "careerId": "career:[\"phase25-natural-once-25025\",\"1\"]",
+            "attemptId": "attempt:[\"phase25-natural-once-25025\",\"1\"]",
+            "revision": 18701
+          },
+          "duplicateSealNoWrite": true
+        }
+      },
+      "pageErrors": [],
+      "chromium": "151.0.7922.34",
+      "previousPartialRuns": [
+        {
+          "stage": "slot2-imported",
+          "error": "Locator expected to contain text '三年完成・唯讀'\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect \"to_contain_text\" with timeout 5000ms\n  - waiting for locator(\".phase20-completion\")\n\nAria snapshot:\n- main:\n  - status: 正在讀取並驗證存檔…\n- complementary \"音樂快速控制\":\n  - button \"關閉背景音樂\" [pressed]: ♫\n  - button \"展開背景音量\": ⌄"
+        },
+        {
+          "stage": "slot2-imported",
+          "error": ""
+        },
+        {
+          "stage": "reopened-and-checked",
+          "error": ""
+        }
+      ]
+    },
+    "roundtripByteIdentical": true,
+    "browserDuplicateVerified": true,
+    "engineGuards": {
+      "scope": "unmodified production stored-session logic on authentic sealed v3 with isolated in-memory storage",
+      "sha256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41",
+      "duplicateSeal": true,
+      "nonexistentSummerRejected": true,
+      "retryRejected": true,
+      "staleRejected": true,
+      "advanceRejected": true,
+      "writes": 0,
+      "token": {
+        "generation": 1,
+        "careerId": "career:[\"phase25-natural-once-25025\",\"1\"]",
+        "attemptId": "attempt:[\"phase25-natural-once-25025\",\"1\"]",
+        "revision": 18701
+      }
+    },
+    "priorBrowser240SecondAttempt": {
+      "inputSHA256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41",
+      "bytes": 223196151,
+      "source": "494e5c4586bf5a69464fad9d3b2554bb24925ab2",
+      "stage": "startup",
+      "checks": {},
+      "pageErrors": [],
+      "chromium": "151.0.7922.34",
+      "error": "Locator expected to contain text '唯讀查閱'\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect \"to_contain_text\" with timeout 240000ms\n  - waiting for locator(\".ui4-slot-card\").first\n    387 × locator resolved to <article class=\"panel slot ui4-slot-card ui4-slot-card--empty\">…</article>\n        - unexpected value \"SLOT 1尚未使用空存檔從這裡開始三年導師生涯。建立新生涯其他管理操作匯入存檔\"\n\nAria snapshot:\n- main:\n  - paragraph: 正在讀取存檔…\n- complementary:\n  - status: 存檔工具仍在處理，尚未收到確認。\n  - button \"停止等待\"\n- complementary \"音樂快速控制\":\n  - button \"關閉背景音樂\" [pressed]: ♫\n  - button \"展開背景音量\": ⌄"
+    },
+    "artifacts": [
+      "completion.jpg",
+      "album.jpg",
+      "farewell.jpg"
+    ],
+    "note": "Native IndexedDB, actual same origin; second import is the verified same v3. No constructed player history."
+  }
 }

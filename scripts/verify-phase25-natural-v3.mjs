@@ -93,7 +93,7 @@ if(mode==='resume'){
  await writeFile(resolve(dir,'resume.lock'),JSON.stringify({source,seed,difficulty,started:new Date().toISOString(),
   priorStarted:run.priorStarted??run.started,sha256:attested.sha256,revision:runtimeOf(payload.world).revision,
   steps:attested.steps??run.steps??0,retries:run.retries??0}),{flag:'wx',mode:0o600});
- resume={payload,attested,run};
+ resume={payload,attested,run,sourceBackup:resolve(prior,'last-verified.v3.json')};
 }else{
  w0=createIntegratedDirectOpening({seed,difficulty,subject:'數學',taipeiDate:'2026-12-13',
  careerKey:'phase25-natural-once-25025',teacherName:{surname:'許',givenName:'知禾'},abilityDraft:createDirectAbilityDraft(seed,difficulty)});
@@ -127,8 +127,10 @@ let validationStage='opening';
 try{
  if(resume){
   await trace('resume',{source,pinned,seed,difficulty,mode,priorValidatedCheckpoint:resume.attested.sha256,previousSource:resume.run.source,runtimeTree:git(['rev-parse',source+':src']),versionChange:resume.run.source!==source,...getBoundary(world)});
-  checkpoint=await save('last-verified.v3.json',resume.payload);
-  assert.equal(checkpoint.sha256,resume.attested.sha256);
+  const verified=await readFile(resume.sourceBackup);
+  assert.equal(sha(verified),resume.attested.sha256);
+  await write('last-verified.v3.json',verified);
+  checkpoint={name:'last-verified.v3.json',bytes:verified.length,sha256:resume.attested.sha256,verifiedBy:'unmodified restoreSave'};
   await trace('checkpoint',{reason:'same-career-resume',steps,...getBoundary(world),...checkpoint});
   savedMonth=world.position.date.slice(0,7);
   if(!careerResult(world))resume.payload=null;
@@ -239,20 +241,29 @@ try{
  if(careerResult(world)){
    assert.equal(world.position.date,'2029-06-29');
    validationStage='June/summer';
-   let payload=resume?.payload.postGraduation?resume.payload:createSave(world,opening);
+   let payload=resume?.payload?.postGraduation?resume.payload:createSave(world,opening);
    const worldHash=hash(payload.world),frozenHash=hash(payload.postGraduation.anchor);
    await trace('june-freeze',{worldHash,frozenHash,june:readCareerCompletion(world).ratingBreakdown,
     frozen:payload.postGraduation.anchor,...getBoundary(world)});
    const summerReceipts=payload.postGraduation.admissions?.receipts?.slice()??[];
    for(let i=0;i<24&&payload.postGraduation.stage!=='sealed';i++){
-     checkTime();const node=summerState(payload).next;assert.ok(node,'No lawful next summer milestone');
+     checkTime();const state=summerState(payload),node=state.next;
+     if(!node){
+       checkpoint=await save('last-verified.v3.json',payload);
+       await trace('summer-waiting-evidence',{at:state.date,stage:state.stage,unresolved:state.unresolved,
+        dispositions:state.finalScore?.dispositions,...getBoundary(world),...checkpoint});
+       throw Object.assign(Error('No lawful next summer milestone; formal outcomes remain unresolved'),{code:'SUMMER_OUTCOME_PENDING'});
+     }
      const version=advanceSummer(payload,node.id);assert.equal(version.duplicate,false);payload=version.payload;
      assert.equal(hash(payload.world),worldHash);assert.equal(hash(payload.postGraduation.anchor),frozenHash);
      const receipt=payload.postGraduation.admissions.receipts.at(-1);
      assert.equal(receipt.previousId,summerReceipts.at(-1)?.id??payload.postGraduation.anchor.completionId);
      summerReceipts.push(receipt);
-     checkpoint=await save('last-verified.v3.json',payload);
-     await trace('summer-receipt',{node:node.id,at:node.date,id:receipt.id,previousId:receipt.previousId,sha256:hash(receipt),...checkpoint});
+     await trace('summer-receipt',{node:node.id,at:node.date,id:receipt.id,previousId:receipt.previousId,receiptSha256:hash(receipt)});
+     if(['ast-score-release','distribution-confirmation','vacancy-confirmation','ordinary-final-confirmation','seal'].includes(node.id)||aborted||ms()>cap){
+       checkpoint=await save('last-verified.v3.json',payload);
+       await trace('checkpoint',{reason:node.id,steps,...getBoundary(world),...checkpoint});
+     }
    }
    const final=summerState(payload);assert.equal(final.stage,'sealed');assert.equal(final.next,null);
    assert.equal(advanceSummer(payload,'seal').duplicate,true);

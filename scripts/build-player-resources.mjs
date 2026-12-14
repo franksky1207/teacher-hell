@@ -4,7 +4,7 @@ import {existsSync,mkdirSync,readFileSync,readdirSync,writeFileSync} from 'node:
 import {createHash} from 'node:crypto';
 import {dirname,join,relative,sep} from 'node:path';
 import {registerMedia,registerStories} from './player-catalogs.mjs';
-import {playerAssets,verifyClosure} from './player-dependencies.mjs';
+import {playerAssets,verifyClosure,playerDeltaBaseline} from './player-dependencies.mjs';
 import {resourcesFor,compareResources} from './player-resources.mjs';
 
 import {buildPlayerPacks} from './player-download-packs.mjs';
@@ -124,12 +124,12 @@ const packs=buildPlayerPacks(files,path=>{
  const target=join(stage,path);mkdirSync(dirname(target),{recursive:true});writeFileSync(target,bytes);
 });
 const manifest={schema:'player-resources/1',releaseId,sourceCommit,files,...(packs.length?{packs}:{})};
-const changes={};
+const changes={},baseline=playerDeltaBaseline(previous);
 for(const userAgent of ['iPhone','iPad','Desktop']){
  const device={userAgent};
  verifyClosure(resourcesFor(manifest,device));
- if(previous) verifyClosure(resourcesFor(previous,device));
- const {added,changed,metadata,removed,unchanged}=compareResources(previous,manifest,{device});
+ if(baseline) verifyClosure(resourcesFor(baseline,device));
+ const {added,changed,metadata,removed,unchanged}=compareResources(baseline,manifest,{device});
  changes[userAgent]={added,changed,metadata,removed,unchanged:unchanged.length};
 }
 if(process.argv[5])writeFileSync(process.argv[5],JSON.stringify(changes));

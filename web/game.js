@@ -930,6 +930,8 @@ async function importInSaveWorker(target,incoming){
    throw error;
   }
   await showSlots();
+  deskDialog('存檔匯入成功',`<p role="status">存檔 ${target} 已成功匯入並保存。現在可以從存檔列表開啟。</p>`,
+   'phase20-save-import-dialog',app.querySelector(`[data-action="load:${target}"]`));
  }finally{worker.terminate();}
 }
 const notebookPending=new Map();

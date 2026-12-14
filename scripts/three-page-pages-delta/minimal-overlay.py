@@ -115,12 +115,23 @@ if 'three-page-release.json' in before:
         assert re.fullmatch(r'preview/manifest-[a-f0-9]{16}\.json', old_manifest_path)
         old_manifest = pinned_blob(old_manifest_path)
         assert sha(old_manifest) == old_seal['moduleManifestSHA256']
+        # A layered Pages release may retain both the original and its
+        # refinement under the same logical module name. Check every listed
+        # file against the Git inventory; reuse only one unambiguous mapping.
+        prior_aliases = {}
         for path in json.loads(old_manifest):
+            assert path in before, ('previous manifest path missing from pinned Pages tree',path)
             logical = re.sub(r'\.r-[a-f0-9]{16}(?=\.(?:js|css)$)', '',path)
-            if logical not in code:
-                continue
-            assert path in before and logical not in prior_paths
-            prior_paths[logical] = path
+            if logical in code:
+                prior_aliases.setdefault(logical, []).append(path)
+        for logical, paths in prior_aliases.items():
+            if len(paths) == 1:
+                prior_paths[logical] = paths[0]
+            else:
+                release_aliases = [p for p in paths if '.r-'+old_seal['releaseId'][:16]+'.' in p]
+                assert len(release_aliases) == 1, ('ambiguous prior aliases', logical, paths)
+                prior_paths[logical] = release_aliases[0]
+                print('prior alias refinement:', logical, '->', release_aliases[0], file=sys.stderr)
 
 def prior_path(p):
     return prior_paths.get(p,p)
@@ -296,6 +307,17 @@ with tempfile.TemporaryDirectory(dir=candidate.parent) as directory:
     staged[player_path] = subprocess.check_output(
         ['node', str(Path(__file__).resolve().parents[1]/'build-player-resources.mjs'),
          directory, candidate, legacy, diff_path], input=json.dumps(graph).encode())
+    # The catalog generator writes transport containers in its temp stage.
+    # Carry only the catalog's verified content-addressed packs to the plan.
+    generated_pack_paths = set()
+    for pack in json.loads(staged[player_path]).get('packs', []):
+        path = pack['path']
+        assert re.fullmatch(r'preview/player-packs/[a-f0-9]{64}\.bin', path)
+        assert path not in generated_pack_paths and path not in staged
+        data = (Path(directory)/path).read_bytes()
+        assert len(data) == pack['size'] and path == 'preview/player-packs/'+sha(data)+'.bin'
+        generated_pack_paths.add(path)
+        staged[path] = data
     player_diff = json.loads(diff_path.read_bytes())
 staged.update(worker_scripts)
 if root_player:
@@ -315,6 +337,7 @@ for p,b in sorted(staged.items()):
         reused.append(p)
         continue
     is_versioned = p in {release_path(x) for x in versioned} or p in (manifest_path, player_path, player_path + '.sha256') or p in {f'{page}/release-entry-{rid[:16]}.js' for page in pages}
+    is_versioned |= p in generated_pack_paths
     is_versioned |= p in player_animation_pack or bool(root_player and p.startswith(f'studio/animations-r-{rid[:16]}/'))
     assert p in replaceable or (is_versioned and prev is None), ('unapproved path or immutable collision',p)
     assert prev is None or prev['mode'] == '100644'

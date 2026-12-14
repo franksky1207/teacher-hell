@@ -79,6 +79,11 @@ export function playerAssets(owner,source){
    const target=src?n.right:attr?n.arguments[1]:arg;
    const index=target?registered.indexOf(text(target)):-1;
    if(index!==-1) registered.splice(index,1);
+   else if(owner==='preview/web/player-resource-store.js'&&isURL(n)&&
+     (text(n)==='new URL(path,root)'||text(n)==='new URL(input)')){
+    // Manifest member/pack request or a Studio cache-only lookup. The former
+    // uses catalog-owned paths, the latter checks its base before matching.
+   }
    else if(target&&!isURL(target)){
     const ref=literal(target);
     if(typeof ref!=='string') fail(text(target));
@@ -99,6 +104,14 @@ export function playerAssets(owner,source){
 // Shared by engineering copy, isolated candidate and final player graph.
 export const pNarrationPaths=['P1','P4'].map(k=>'content/events-v1/P/'+k+'/零事件旁白.json');
 
+const retainedLegacyPaths=Object.freeze([
+ 'preview/manifest-6808d906964b912f.json',
+ 'preview/release-entry-6808d906964b912f.js',
+ 'preview/web/player-download-ui.r-7d1563d9b090e183.js'
+]);
+
+export const retainedLegacyRelease='663cc8d9281e8544b887db6918e849c0b6437457828fe4402d1cf09ac8c45082';
+
 export function verifyClosure({files,missing}){
  assert.deepEqual(missing,[]);
  const byPath=new Map(files.map(f=>[f.path,f]));
@@ -108,4 +121,18 @@ export function verifyClosure({files,missing}){
   for(const p of byPath.get(path).dependencies) reachable.add(p);
  }
  for(const f of files)assert(reachable.has(f.path),'Unreachable player resource '+f.path);
+}
+
+// For the already-published pinned predecessor only. Keep legacy files on
+// Pages and in any existing cache; exclude these retained, unreachable
+// rows from the release-to-release comparison, not from the old catalog.
+export function playerDeltaBaseline(previous){
+ if(previous?.releaseId!==retainedLegacyRelease)return previous;
+ const retired=new Set(retainedLegacyPaths), retained=previous.files.filter(f=>retired.has(f.path));
+ assert.equal(retained.length,retired.size,'Unexpected prior release inventory');
+ for(const f of previous.files){
+  if(!retired.has(f.path))assert(f.dependencies.every(path=>!retired.has(path)),'Legacy resource is still reachable: '+f.path);
+ }
+ for(const pack of previous.packs??[])assert(pack.files.every(path=>!retired.has(path)),'Legacy resource is still packed');
+ return {...previous,files:previous.files.filter(f=>!retired.has(f.path))};
 }

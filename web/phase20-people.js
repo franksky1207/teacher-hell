@@ -76,23 +76,13 @@ function projectPeople(world,roster,readKnown){
  return {people:[...people.values()],vacancies,className:roster.className,season:seasonForDate(world.position.date)};
 }
 
-export function renderPhase20People(data,{selectedId=null,search='',category='student',mode='cards',metric='5-1',portrait=null,sort=false}={}){
- if(!data)return '<p>正在讀取班級名冊。</p>';
+export function renderPhase20PersonDetails(data,{selectedId=null,portrait=null,metric='5-1'}={}){
+ if(!data)return '';
  if(!Object.hasOwn(RELATION_LABELS,metric))metric='5-1';
  const button=(label,action,pressed)=>'<button type="button" data-action="'+esc(action)+'"'+(pressed===undefined?'':' aria-pressed="'+String(pressed)+'"')+'>'+esc(label)+'</button>';
  const link=(p,stacked=false)=>'<button type="button"'+(stacked?' class="roster-card-person"':'')+' data-action="notebook-person:'+esc(p.id)+'" aria-pressed="'+String(p.id===selectedId)+'">'+seatNameMarkup(p.seat,p.name,{stacked})+'</button>';
- const selected=data.people.find(p=>p.id===selectedId);
- const filtered=data.people.filter(p=>p.kind===category&&(p.name.includes(search)||p.status.includes(search)||String(p.seat??'').includes(search)&&search)).sort((a,b)=>(a.seat??Infinity)-(b.seat??Infinity));
- const current=filtered.filter(p=>p.status==='已結屆'||!p.ended);
- const former=filtered.filter(p=>p.ended&&p.status!=='已結屆');
  const selectedValue=p=>p.values?.[metric]?.current;
- const order=sort?[...current].sort((a,b)=>(selectedValue(b)??-1)-(selectedValue(a)??-1)):current;
- const rows=rows=>rows.map(p=>{
-  const portrait=mode==='cards'&&approvedArt(p.art)?
-   '<canvas data-phase20-lazy-portrait data-story-portrait="'+esc(p.art)+'" data-expression="calm" data-story-wear="'+(portraitWear(data.season))+'" width="240" height="240" aria-hidden="true"></canvas>':'';
-  const label=link(p,mode==='cards');
-  return '<li class="roster-identity-card"'+(selected?.id===p.id?' data-selected="true"':'')+'>'+portrait+label+'<small>'+esc(p.status)+(p.primary?'・主要聯絡人':'')+'</small></li>';
- }).join('');
+ const selected=data.people.find(p=>p.id===selectedId);
  let profile='<div class="notebook-person-empty"><h3>每一個名字，都是班上的一段故事。</h3><p>選擇一位學生或照顧者，查看正式人物與已揭露紀錄。</p></div>';
  if(selected){
   const f=selected.family.flatMap(id=>data.people.find(p=>p.id===id)??[]);
@@ -123,6 +113,27 @@ export function renderPhase20People(data,{selectedId=null,search='',category='st
    }).join('')+'</dl>').join('')+
    (selected.values?lineChart({title:RELATION_LABELS[metric]+'｜公開關係歷程',points:plots,precision:1}):'')+compare+'</details></div>';
  }
+ return profile;
+}
+
+export function renderPhase20People(data,{selectedId=null,search='',category='student',mode='cards',metric='5-1',portrait=null,sort=false}={}){
+ if(!data)return '<p>正在讀取班級名冊。</p>';
+ if(!Object.hasOwn(RELATION_LABELS,metric))metric='5-1';
+ const button=(label,action,pressed)=>'<button type="button" data-action="'+esc(action)+'"'+(pressed===undefined?'':' aria-pressed="'+String(pressed)+'"')+'>'+esc(label)+'</button>';
+ const link=(p,stacked=false)=>'<button type="button"'+(stacked?' class="roster-card-person"':'')+' data-action="notebook-person:'+esc(p.id)+'" aria-pressed="'+String(p.id===selectedId)+'">'+seatNameMarkup(p.seat,p.name,{stacked})+'</button>';
+ const selected=data.people.find(p=>p.id===selectedId);
+ const filtered=data.people.filter(p=>p.kind===category&&(p.name.includes(search)||p.status.includes(search)||String(p.seat??'').includes(search)&&search)).sort((a,b)=>(a.seat??Infinity)-(b.seat??Infinity));
+ const current=filtered.filter(p=>p.status==='已結屆'||!p.ended);
+ const former=filtered.filter(p=>p.ended&&p.status!=='已結屆');
+ const selectedValue=p=>p.values?.[metric]?.current;
+ const order=sort?[...current].sort((a,b)=>(selectedValue(b)??-1)-(selectedValue(a)??-1)):current;
+ const rows=rows=>rows.map(p=>{
+  const portrait=mode==='cards'&&approvedArt(p.art)?
+   '<canvas data-phase20-lazy-portrait data-story-portrait="'+esc(p.art)+'" data-expression="calm" data-story-wear="'+(portraitWear(data.season))+'" width="240" height="240" aria-hidden="true"></canvas>':'';
+  const label=link(p,mode==='cards');
+  return '<li class="roster-identity-card"'+(selected?.id===p.id?' data-selected="true"':'')+'>'+portrait+label+'<small>'+esc(p.status)+(p.primary?'・主要聯絡人':'')+'</small></li>';
+ }).join('');
+ const profile=renderPhase20PersonDetails(data,{selectedId,portrait,metric});
  const matrix=category!=='other'?'<details class="roster-heat"><summary>班級關係熱力圖與數值表</summary><p>選擇關係項目；數字與底色一起呈現。— 代表無資料。</p><div class="roster-controls">'+TOWARD_TEACHER_CODES.map(code=>button(RELATION_LABELS[code],'notebook-relation-metric:'+code,metric===code)).join('')+'</div><div class="roster-heat__cells">'+current.map(p=>{
   const v=selectedValue(p);
   return '<div class="roster-heat__cell" style="--relation-intensity:'+(Number.isFinite(v)?Math.min(68,Math.max(0,v*.68)):0)+'%">'+link(p,true)+'<strong>'+fmt(v)+'</strong></div>';

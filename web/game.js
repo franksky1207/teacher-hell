@@ -25,7 +25,7 @@ import {mountPlayerResourceSettings} from './player-resource-settings.js';
 import {sameToken} from '../src/storage/format.js';
 import {BACKUP_ACCEPT,stagedJSONDownload} from '../src/storage/backup-compression.js';
 import {requestSaveWorker} from './save-worker-request.js';
-import {RELATION_LABELS} from './phase20-people.js';
+import {RELATION_LABELS,renderPhase20PersonDetails} from './phase20-people.js';
 import {displayPlayerValue,playerPanelChanges} from './phase20-panel-format.js';
 import {TEACHER_RANGES} from './notebook-teacher.js';
 import {projectPhase20Avg,requestPhase20Avg,renderPhase20AvgHeading} from './phase20-avg-view.js';
@@ -623,8 +623,9 @@ function showGame(){screen='game';const archived=currentArchive();if(archived){s
    return;
   }
  }
- const narration=!pendingPanelSettlement(w)&&!pendingSemesterReview(w)&&!rescueCardInventory(w)?.pendingUse&&
-  !rescueCardInventory(w)?.supply.pending?pendingPhase21dNarration(w):null;
+ const inv=rescueCardInventory(w);
+ const narration=!pendingPanelSettlement(w)&&!pendingSemesterReview(w)&&!inv?.pendingUse&&
+  !inv?.supply.pending?pendingPhase21dNarration(w):null;
  if(narration){
   const {page,pages,kind}=narration,last=page===pages.length-1;
   const title=kind==='opening'?'開場':kind.startsWith('semester')?'新學期開始':kind.startsWith('year2')?'高二暑輔':'高三暑輔';
@@ -644,7 +645,7 @@ function showGame(){screen='game';const archived=currentArchive();if(archived){s
   }
   return;
  }
- const failed=!!failureResult(w),activeStory=currentStory(w),plan=w.extensions['teacher-hell/world'].plan,n=w.numeric.evolution.world,day=runtimeCalendarDay(w),panel=careerPanelForDisplay(w),done=!!careerResult(w),grade=gradeAt(w.position.date,plan.startYear),period=periodLabel(w.position.date,day),aftercarePhase=!!aftercareWindow(w)&&w.position.date>=aftercareWindow(w).startDate,slotText=slotDisplayName(w.position.slotId);
+ const failed=!!failureResult(w),activeStory=currentStory(w),plan=w.extensions['teacher-hell/world'].plan,n=w.numeric.evolution.world,day=runtimeCalendarDay(w),panel=careerPanelForDisplay(w),completion=careerResult(w),done=!!completion,grade=gradeAt(w.position.date,plan.startYear),period=periodLabel(w.position.date,day),aftercare=aftercareWindow(w),aftercarePhase=!!aftercare&&w.position.date>=aftercare.startDate,slotText=slotDisplayName(w.position.slotId);
 const sceneContext=systemSceneContext(day,w.position.slotId,{opening:openingPage>0,completed:done,failed,aftercare:aftercarePhase,grade});
 const visibleStory=!done&&!failed&&!openingPage?activeStory:null;
 const mayShowP=!visibleStory&&!done&&!failed&&!openingPage;
@@ -664,15 +665,15 @@ const pAftermath=pOccurrence?.status==='zero'&&pOccurrence.zeroLine?
 if(!pView&&!tgView)previewQueue.clear();
 const visualScene=tgView?tgView.entry:pView?pView.entry:selectScene({...sceneContext,sceneTag:visibleStory?.page?.scene??null,presentation:visibleStory?.page?.presentation??null});
 app.dataset.sceneName=visualScene?.filename??'neutral';
-const lowRescueStates=rescueCardInventory(w)?rescueCardEligibleStates(n.teacherStates):[];
-set(`<main class="game game--story ${done?'phase20-completion':''} ${visibleStory||pView||tgView||done?'game--active-dialogue':''}" data-revision="${w.extensions['teacher-hell/world'].revision}"${visibleStory||!!pView?.entry||!!tgView?.entry?' data-phase20-story':''}><div class="top">${labelParts(w.position.date,'星期'+'一二三四五六日'[weekday(w.position.date)-1],'任教第 '+teacherTenure(w)+' 年','導師 '+teacherDisplayName(w),'高'+'一二三'[grade-1])}${labelParts('遊玩第 '+w.position.serviceYear+' 學年',aftercarePhase?'六月教師善後':period,aftercarePhase?'週進度':pView&&pRecord?.interlude?'午餐':slotText)}</div><nav class="game-nav">${button('月曆','calendar')}${button('筆記本','notebook')}${button('選單','menu')}</nav><section class="states" aria-label="教師當前狀態">${STATE_NAMES.map(k=>`<div class="state-meter"><span class="state-meter__head"><span class="state-meter__name">${esc(k)}${lowRescueStates.includes(k)?'<span class="rescue-state-low" title="真實值低於 10">偏低</span>':''}</span><span class="state-meter__value">${value(panel[k],k)}</span></span><progress max="100" value="${Math.max(0,Math.min(100,Number(panel[k])||0))}" aria-label="${esc(k)}"></progress></div>`).join('')}<div class="rescue-state-actions">${!done?rescueCardButton(rescueCardInventory(w)): ''}${button('<span aria-hidden="true">▤</span> 教師能力與狀態 <span aria-hidden="true">›</span>','panel','class="state-detail-button" aria-label="查看教師六項長期能力與四項當前狀態"')}</div></section>${tgView?tgView.html:pView?pView.html:visibleStory?renderStoryView(visibleStory):`<div class="story ${!done&&!failed?'story--idle':''}">${done?completionCard(w):failed?failureCard(w):openingPage===1?'【開場 1／2】暑輔的第一天，你站在校門前。新的三年，從這裡開始。':openingPage===2?'【開場 2／2】走進校園，準備迎接你的導師班。接下來依校曆與班級近況展開。':routineNotice(aftercarePhase?'aftercare':w.position.date===aftercareWindow(w)?.ceremonyDate?'graduation':null)}${!done&&!failed&&!openingPage?renderScheduledNotice(day,w.position.slotId)+pAftermath+(tgZero?'<p data-tg-career-zero>'+esc(tgZero)+'</p>':'')+h4Controls(w)+progressionControls(w):''}${openingPage?`<p>${button(openingPage===1?'下一頁':'結束開場','opening-next')}</p>`:''}</div>`}</main>`,tgView?.music??gameMusic(w,visibleStory,sceneContext));mountGameScene(visualScene);
+const lowRescueStates=inv?rescueCardEligibleStates(n.teacherStates):[];
+set(`<main class="game game--story ${done?'phase20-completion':''} ${visibleStory||pView||tgView||done?'game--active-dialogue':''}" data-revision="${w.extensions['teacher-hell/world'].revision}"${visibleStory||!!pView?.entry||!!tgView?.entry?' data-phase20-story':''}><div class="top">${labelParts(w.position.date,'星期'+'一二三四五六日'[weekday(w.position.date)-1],'任教第 '+teacherTenure(w)+' 年','導師 '+teacherDisplayName(w),'高'+'一二三'[grade-1])}${labelParts('遊玩第 '+w.position.serviceYear+' 學年',aftercarePhase?'六月教師善後':period,aftercarePhase?'週進度':pView&&pRecord?.interlude?'午餐':slotText)}</div><nav class="game-nav">${button('月曆','calendar')}${button('筆記本','notebook')}${button('選單','menu')}</nav><section class="states" aria-label="教師當前狀態">${STATE_NAMES.map(k=>`<div class="state-meter"><span class="state-meter__head"><span class="state-meter__name">${esc(k)}${lowRescueStates.includes(k)?'<span class="rescue-state-low" title="真實值低於 10">偏低</span>':''}</span><span class="state-meter__value">${value(panel[k],k)}</span></span><progress max="100" value="${Math.max(0,Math.min(100,Number(panel[k])||0))}" aria-label="${esc(k)}"></progress></div>`).join('')}<div class="rescue-state-actions">${!done?rescueCardButton(inv):''}${button('<span aria-hidden="true">▤</span> 教師能力與狀態 <span aria-hidden="true">›</span>','panel','class="state-detail-button" aria-label="查看教師六項長期能力與四項當前狀態"')}</div></section>${tgView?tgView.html:pView?pView.html:visibleStory?renderStoryView(visibleStory):`<div class="story ${!done&&!failed?'story--idle':''}">${done?completionCard(w):failed?failureCard(w):openingPage===1?'【開場 1／2】暑輔的第一天，你站在校門前。新的三年，從這裡開始。':openingPage===2?'【開場 2／2】走進校園，準備迎接你的導師班。接下來依校曆與班級近況展開。':routineNotice(aftercarePhase?'aftercare':w.position.date===aftercare?.ceremonyDate?'graduation':null)}${!done&&!failed&&!openingPage?renderScheduledNotice(day,w.position.slotId)+pAftermath+(tgZero?'<p data-tg-career-zero>'+esc(tgZero)+'</p>':'')+h4Controls(w)+progressionControls(w):''}${openingPage?`<p>${button(openingPage===1?'下一頁':'結束開場','opening-next')}</p>`:''}</div>`}</main>`,tgView?.music??gameMusic(w,visibleStory,sceneContext));mountGameScene(visualScene);
 if(tgView?.evidence&&!careerTGState.seen.has(tgView.evidence.id)&&app.querySelector('[data-tg-career] .story-view'))
  careerTGState.seen.set(tgView.evidence.id,tgView.evidence);
 if(visibleStory||pView||tgView)void mountStoryPortraits(app);if(!done&&!openingPage)showPanelSettlement(w);showPendingReview();if(!openingPage&&!visibleStory&&!pView&&!tgView&&!done&&!failed)syncRescueDialogs(w);
 if(!openingPage&&!failed&&!done&&!visibleStory&&!pView&&!tgView&&!rescueCardSupplyOpportunity(w)&&!app.querySelector('.overlay,.rescue-layer'))
  showCareerMilestone(w,{allowDaily:dailyAnimationEnabled()});
 if(done&&current.snapshot().payload.graduationStage==='sealed'){
- const id=careerResult(w).id;
+ const id=completion.id;
  if(animationJournal.state(w.identity.careerId,`C17/${id}`)==='pending')
   delayForCareerAnimation(w,careerUiAnimation(w,'C17',id,{important:true}),()=>{});
 }}
@@ -967,14 +968,19 @@ function deskDialog(title,body,name,trigger){
  section.classList.add('phase20-sheet',name);
  returnDeskFocus=focusDeskDialog(section,{onClose:close,trigger});
 }
-async function paintNotebook({initial=false,trigger}={}){
+async function paintNotebook({initial=false,trigger,prefetched=null}={}){
  const w=viewData(),keep=w;
- const teacher=notebookTab==='teacher'?await notebookData('teacher'):null;
- const career=notebookTab==='career'?await notebookData('career'):null;
- const academics=notebookTab==='academics'?await notebookData('academics',notebookAcademicStudent,notebookAcademicTerm):null;
- const classSummary=notebookTab==='classSummary'?await notebookData('classSummary'):null;
- const people=notebookTab==='people'?await notebookData('people'):null;
- const events=notebookTab==='events'?await notebookData('events'):null;
+ const read=(kind,studentId=null,termId=null)=>{
+  const key=JSON.stringify([kind,studentId,termId]);
+  if(prefetched?.has(key))return Promise.resolve(prefetched.get(key));
+  return notebookData(kind,studentId,termId);
+ };
+ const teacher=notebookTab==='teacher'?await read('teacher'):null;
+ const career=notebookTab==='career'?await read('career'):null;
+ const academics=notebookTab==='academics'?await read('academics',notebookAcademicStudent,notebookAcademicTerm):null;
+ const classSummary=notebookTab==='classSummary'?await read('classSummary'):null;
+ const people=notebookTab==='people'?await read('people'):null;
+ const events=notebookTab==='events'?await read('events'):null;
  if(!current||viewData()!==keep)return;
  const {graduationStage,summer}=current.snapshot().payload;
  const state=careerSlotStage({completed:atCompletion(),graduationStage,summerNextId:summer?.next?.id});
@@ -1362,19 +1368,25 @@ if(['notebook-career-mode','notebook-career-stage','notebook-album-person','note
  const existingOverlay=app.querySelector('.overlay .notebook');
  const resume=()=>act(action,el);
  const period=w.position.statisticsPeriodId;
+ const prefetched=new Map();
+ const fetchNotebook=(kind,studentId=null,termId=null)=>{
+  const key=JSON.stringify([kind,studentId,termId]);
+  if(prefetched.has(key))return Promise.resolve(prefetched.get(key));
+  return notebookData(kind,studentId,termId).then(data=>{prefetched.set(key,data);return data;});
+ };
  let postAnimation=null;
- if(cmd==='notebook-tab'&&arg==='events'&&notebookTab!==arg&&(await notebookData('events')).entries.length){
+ if(cmd==='notebook-tab'&&arg==='events'&&notebookTab!==arg&&(await fetchNotebook('events')).entries.length){
   if(current&&viewData()===w&&existingOverlay.isConnected&&
    delayForCareerAnimation(w,careerUiAnimation(w,'C13',period),resume))return;
  }
  if(cmd==='notebook-tab'&&arg==='academics'&&notebookTab!==arg){
-  const data=await notebookData('academics',notebookAcademicStudent,notebookAcademicTerm);
+  const data=await fetchNotebook('academics',notebookAcademicStudent,notebookAcademicTerm);
   if(data?.published?.exams?.length&&current&&viewData()===w&&existingOverlay.isConnected&&
    delayForCareerAnimation(w,careerUiAnimation(w,'C12',period),resume))return;
  }
  if((cmd==='notebook-career-mode'&&['album','timeline','rating'].includes(arg)&&careerOptions.mode!==arg)||
    (cmd==='notebook-tab'&&arg==='career'&&notebookTab!==arg&&careerOptions.mode==='timeline')){
-  const data=await notebookData('career');
+  const data=await fetchNotebook('career');
   if(current&&viewData()===w&&existingOverlay.isConnected){
    if(arg==='album'&&data?.album?.length)postAnimation=careerUiAnimation(w,'C15','archived-album',{important:true});
    if((arg==='timeline'||arg==='career')&&data?.stage?.readOnly&&data.stages.some(row=>row.status==='已完成'))
@@ -1384,7 +1396,7 @@ if(['notebook-career-mode','notebook-career-stage','notebook-album-person','note
   }
  }
  if(cmd==='notebook-career-stage'&&/^[0-5]$/.test(arg)){
-  const data=await notebookData('career');
+  const data=await fetchNotebook('career');
   const stage=data?.stages[Number(arg)];
   if(stage?.status==='已完成'&&current&&viewData()===w&&existingOverlay.isConnected&&
    delayForCareerAnimation(w,careerUiAnimation(w,'C14','review-'+arg),resume))return;
@@ -1396,7 +1408,7 @@ if(['notebook-career-mode','notebook-career-stage','notebook-album-person','note
  if(cmd==='notebook-career-mode'&&['timeline','rating','album'].includes(arg))careerOptions={...careerOptions,mode:arg};
  if(cmd==='notebook-career-stage'&&/^[0-5]$/.test(arg))careerOptions={...careerOptions,stageIndex:Number(arg)};
  if(cmd==='notebook-album-person'){
-  const career=await notebookData('career');
+  const career=await fetchNotebook('career');
   if(!career.album?.some(row=>row.id===arg))return;
   careerOptions={...careerOptions,albumId:careerOptions.albumId===arg?null:arg};
  }
@@ -1405,7 +1417,7 @@ if(['notebook-career-mode','notebook-career-stage','notebook-album-person','note
  if(cmd==='notebook-log-month')journalOptions={...journalOptions,date:'',month:arg,page:1};
  if(cmd==='notebook-log-page')journalOptions={...journalOptions,page:Number(arg)};
  if(cmd==='notebook-known-person'){
-  const target=(await notebookData('people')).people.find(p=>p.id===arg);
+  const target=(await fetchNotebook('people')).people.find(p=>p.id===arg);
   if(!target)return;
   notebookTab='people';notebookPersonId=arg;notebookPersonCategory=target.kind;notebookPersonSearch='';
  }
@@ -1419,7 +1431,7 @@ if(['notebook-career-mode','notebook-career-stage','notebook-album-person','note
   notebookTab='academics';notebookAcademicStudent=arg;notebookAcademicTerm=null;
  }
  if(cmd==='notebook-events-from-person'){
-  const person=(await notebookData('people')).people.find(p=>p.id===arg);
+  const person=(await fetchNotebook('people')).people.find(p=>p.id===arg);
   if(!person)return;
   notebookTab='events';journalOptions={...freshJournal(),person:person.name};
  }
@@ -1427,15 +1439,30 @@ if(['notebook-career-mode','notebook-career-stage','notebook-album-person','note
    if(notebookTab!=='people'||!['student','caregiver','other'].includes(arg))return;
    notebookPersonCategory=arg;notebookPersonId=null;
   }
+ let personInPlace=false;
   if(cmd==='notebook-person'){
   if(notebookTab!=='people')return;
-  const available=await notebookData('people');
+  const available=await fetchNotebook('people');
   const target=available.people.find(p=>p.id===arg);
   if(!target)throw new RangeError('Unknown notebook person');
+  const sameRoster=target.kind===notebookPersonCategory&&notebookPersonSearch==='';
   // A relation link may point outside the current category or search results.
   notebookPersonCategory=target.kind;
   notebookPersonSearch='';
   notebookPersonId=arg;
+  const rosterRoot=app.querySelector('.overlay .notebook .notebook-people');
+  const details=sameRoster?rosterRoot?.querySelector('.notebook-person-details'):null;
+  if(details&&current&&viewData()===w){
+   const targetAction='notebook-person:'+arg;
+   for(const btn of rosterRoot.querySelectorAll('[data-action^="notebook-person:"]'))
+    btn.setAttribute('aria-pressed',String(btn.dataset.action===targetAction));
+   for(const card of rosterRoot.querySelectorAll('.roster-identity-card'))
+    card.toggleAttribute('data-selected',card.querySelector('[data-action]')?.dataset.action===targetAction);
+   details.innerHTML=renderPhase20PersonDetails(available,{selectedId:notebookPersonId,portrait:notebookStudentPortrait(w,available),metric:relationMetric});
+   const figure=details.querySelector('.notebook-student-portrait:not([hidden])');
+   if(figure)void mountStoryPortraits(figure);
+   personInPlace=true;
+  }
  }
  if(cmd==='notebook-summary-kind'&&['exams','semester','gsat','ast','admissions'].includes(arg))classSummaryOptions={...classSummaryOptions,kind:arg};
  if(cmd==='notebook-summary-term')classSummaryOptions={...classSummaryOptions,termId:arg,examKey:null};
@@ -1443,16 +1470,16 @@ if(['notebook-career-mode','notebook-career-stage','notebook-album-person','note
  if(cmd==='notebook-academic-student'||cmd==='notebook-academic-term'){
   if(!['academics','classSummary'].includes(notebookTab))return;
   if(cmd==='notebook-academic-student'){
-   const available=await notebookData(notebookTab==='classSummary'?'classSummary':'academics',notebookTab==='academics'?notebookAcademicStudent:null);
+   const available=await fetchNotebook(notebookTab==='classSummary'?'classSummary':'academics',notebookTab==='academics'?notebookAcademicStudent:null);
    if(!available.students.some(s=>s.id===arg))throw new RangeError('Unknown academic student');
    notebookTab='academics';notebookAcademicStudent=arg;notebookAcademicTerm=null;
   }else{
-   const available=await notebookData('academics',notebookAcademicStudent);
+   const available=await fetchNotebook('academics',notebookAcademicStudent);
    if(!available.terms.some(t=>t.id===arg))throw new RangeError('Unknown academic term');
    notebookAcademicTerm=arg;
   }
  }
- await paintNotebook();
+ if(!personInPlace)await paintNotebook({prefetched});
  if(cmd==='notebook-tab')app.querySelector('[data-action="notebook-tab:'+notebookTab+'"]')?.focus({preventScroll:true});
  if(['notebook-person','notebook-known-person'].includes(cmd)){
   const panel=app.querySelector('.overlay .phase20-notebook__content'),hero=panel?.querySelector('.notebook-person-hero');

@@ -14,7 +14,7 @@
   "blockers": [
     {
       "id": "REL-18",
-      "reason": "完整舊版拒絕降版已證實；小型正式下載器可復線只補缺檔，但 150 秒未就緒的完整情境尚未釐清，本次完整基底還原於舊版下載就緒前 renderer 崩潰，復線後真實玩家槽和工具站未測。"
+      "reason": "本次正式舊版全量下載與舊槽匯出成功；候選清單及 sidecar 回 HTTP 200 後 renderer 崩潰，未到注入 503／復線。歷史 150 秒未就緒根因仍未知，更新後三槽與兩工具站未對帳。"
     }
   ],
   "evidenceIndex": {
@@ -329,6 +329,14 @@
       "coveredIds": [
         "CORE-18",
         "CAREER-38",
+        "REL-18"
+      ]
+    },
+    "B-REL18-final": {
+      "group": "R",
+      "case": "舊版全量下載通過；候選清單載入後 renderer 崩潰，未進復線。",
+      "receipt": "rel18-final-timing.json",
+      "coveredIds": [
         "REL-18"
       ]
     }
@@ -5810,10 +5818,11 @@
       },
       "proof": [
         "B-supplement",
-        "B-final-review"
+        "B-final-review",
+        "B-REL18-final"
       ],
       "result": "unverified",
-      "limit": "完整舊版拒絕降版已證實；小型正式下載器可復線只補缺檔，但 150 秒未就緒的完整情境尚未釐清，本次完整基底還原於舊版下載就緒前 renderer 崩潰，復線後真實玩家槽和工具站未測。",
+      "limit": "本次正式舊版全量下載與舊槽匯出成功；候選清單及 sidecar 回 HTTP 200 後 renderer 崩潰，未到注入 503／復線。歷史 150 秒未就緒根因仍未知，更新後三槽與兩工具站未對帳。",
       "blocksG3": true,
       "supplement": {
         "classification": "明確 G3 放行阻擋",
@@ -5823,8 +5832,8 @@
       "finalReview": {
         "decision": "B",
         "status": "尚需補驗，保留 G3 阻擋",
-        "reason": "完整舊版拒絕降版已證實；小型正式下載器可復線只補缺檔，但 150 秒未就緒的完整情境尚未釐清，本次完整基底還原於舊版下載就緒前 renderer 崩潰，復線後真實玩家槽和工具站未測。",
-        "receipt": "rel18-recovery-diagnostics.json",
+        "reason": "本次正式舊版全量下載與舊槽匯出成功；候選清單及 sidecar 回 HTTP 200 後 renderer 崩潰，未到注入 503／復線。歷史 150 秒未就緒根因仍未知，更新後三槽與兩工具站未對帳。",
+        "receipt": "rel18-final-timing.json",
         "blocksG3": true
       }
     },

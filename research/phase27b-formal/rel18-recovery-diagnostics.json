@@ -345,8 +345,52 @@
     "profiles": "上次以 TemporaryDirectory 存放，離開流程自動清除，沒有可沿用同一份 profile。一次完整基底重建於舊版下載／就緒前 Target crashed，沒有 OOM 證據；隨後只做小型定向重試。"
   },
   "notVerified": [
-    "完整舊 profile 復線後是哪個階段耗時（本機深度校驗、鎖、網路、Worker pin 或工具判定），是否可在限時恢復並重新比對真實三槽、舊快取與兩工具站。小試驗未重現故障，不能排除完整資源規模問題。"
+    "復線補件、新版啟用、候選本機 reads／SHA-256、鎖等待及 Worker pin",
+    "更新後三槽、V3 SHA-256 及兩工具站",
+    "本次未達注入 503；斷線拒絕降版只沿用上一輪實證。"
   ],
-  "nextMinimum": "下一次用可持久保留的隔離舊 profile／上次完成的已驗證快取，斷線後只開同一更新分頁；把 inventory（本機 reads／SHA-256）、缺檔 GET、Web Locks、active/pending／Worker pin 分段計時。完成才驗真實槽備份 SHA 及兩工具站；不需再次三年或上線測。保留一個資料缺口而不把測試錯誤假定為產品缺陷。",
-  "confirmedProductDefect": false
+  "nextMinimum": "先取得具足夠持久空間、可留 renderer 退出診斷的隔離環境。若基準仍在，沿用同一 localhost origin，只補候選清單後的崩潰定位與正式復線、版本切換、三槽和兩工具站對帳。不要反覆從零下載。",
+  "confirmedProductDefect": false,
+  "latest": {
+    "previousVerdict": {
+      "decision": "B",
+      "decisionLabel": "尚需補驗，保留 G3 阻擋",
+      "notVerified": [
+        "完整舊 profile 復線後是哪個階段耗時（本機深度校驗、鎖、網路、Worker pin 或工具判定），是否可在限時恢復並重新比對真實三槽、舊快取與兩工具站。小試驗未重現故障，不能排除完整資源規模問題。"
+      ],
+      "nextMinimum": "下一次用可持久保留的隔離舊 profile／上次完成的已驗證快取，斷線後只開同一更新分頁；把 inventory（本機 reads／SHA-256）、缺檔 GET、Web Locks、active/pending／Worker pin 分段計時。完成才驗真實槽備份 SHA 及兩工具站；不需再次三年或上線測。保留一個資料缺口而不把測試錯誤假定為產品缺陷。"
+    },
+    "receipt": "rel18-final-timing.json",
+    "tests": {
+      "oldReadySeconds": 15.086,
+      "oldDigestCount": 3637,
+      "oldUniqueBytes": 692655344,
+      "baselineBytes": 700373587,
+      "baselineClonedAfterCleanShutdown": true,
+      "baselinePortableAcrossHostRestart": false,
+      "baselineRetention": "工作階段隔離檔案系統；持久工作磁碟僅約 5 MiB，未存為可跨主機重啟的副本。無 Git 備份。",
+      "fixtureOrigin": {
+        "scheme": "http",
+        "host": "127.0.0.1",
+        "port": 41241,
+        "path": "/teacher-hell/",
+        "mustReuse": true
+      },
+      "slotsShown": 3,
+      "slot2BeforeSHA256": "f02a751ad3f80d9466059b3a380f804da104a551cc094c8cd088b07a5828c77e",
+      "afterSHA256": null,
+      "newRequestsBeforeCrash": 27,
+      "newNetworkBytesBeforeCrash": 5135872,
+      "injected503": 0,
+      "peakBrowserGroupRssKiB": 1024068,
+      "nodeDiagnosticSyntaxPass": true,
+      "pythonDiagnosticCompilePass": true
+    },
+    "limits": [
+      "復線補件、新版啟用、候選本機 reads／SHA-256、鎖等待及 Worker pin",
+      "更新後三槽、V3 SHA-256 及兩工具站",
+      "本次未達注入 503；斷線拒絕降版只沿用上一輪實證。"
+    ],
+    "causeOfPrevious150Seconds": "未知。本次是較早階段 renderer 崩潰，不能解釋先前 150 秒逾時；沒有 OOM 或鎖死證據。"
+  }
 }

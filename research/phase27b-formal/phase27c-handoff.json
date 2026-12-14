@@ -13,12 +13,12 @@
   "blockers": [
     {
       "id": "REL-18",
-      "reason": "完整舊版拒絕降版已證實；小型正式下載器可復線只補缺檔，但 150 秒未就緒的完整情境尚未釐清，本次完整基底還原於舊版下載就緒前 renderer 崩潰，復線後真實玩家槽和工具站未測。"
+      "reason": "本次正式舊版全量下載與舊槽匯出成功；候選清單及 sidecar 回 HTTP 200 後 renderer 崩潰，未到注入 503／復線。歷史 150 秒未就緒根因仍未知，更新後三槽與兩工具站未對帳。"
     }
   ],
   "readyFor27C": false,
   "remainingMinimum": [
-    "下一次用可持久保留的隔離舊 profile／上次完成的已驗證快取，斷線後只開同一更新分頁；把 inventory（本機 reads／SHA-256）、缺檔 GET、Web Locks、active/pending／Worker pin 分段計時。完成才驗真實槽備份 SHA 及兩工具站；不需再次三年或上線測。保留一個資料缺口而不把測試錯誤假定為產品缺陷。"
+    "先取得具足夠持久空間、可留 renderer 退出診斷的隔離環境。若基準仍在，沿用同一 localhost origin，只補候選清單後的崩潰定位與正式復線、版本切換、三槽和兩工具站對帳。不要反覆從零下載。"
   ],
   "knownPerformance": "沿用 27-A；P95 441.3 ms、選槽 14.736 s 等非本輪性能重測，未因此停用 V5。",
   "browserReleaseHash": "e0432d62802891497837e90694618e9117ae2666140fe1ce4e2a262f1cd65476",
@@ -34,5 +34,6 @@
     ],
     "engineChanges": false
   },
-  "finalReview": "final-blocker-review.json"
+  "finalReview": "final-blocker-review.json",
+  "rel18FinalReceipt": "rel18-final-timing.json"
 }

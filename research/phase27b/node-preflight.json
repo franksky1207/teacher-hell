@@ -1,0 +1,21 @@
+{
+  "scope": "27-B independent targeted preflight, not 26-F or final G3",
+  "baseline": "a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+  "tree": "0866753e5a602bab6676c4057a0e1d0887d374b2",
+  "execution": "git archive local exact-tree equivalent 07bde397433ceb083c70e6b0a44e71807c040d6f into isolated directory",
+  "node": "v24.24.0",
+  "initial": {
+    "command": "timeout 35s node --test --test-concurrency=1 test/{senior-calendar,phase22-campus-eight,phase22-student-flow,phase25-transfer-academics,phase25-transfer-admissions,procedure-clock,retake-reachability}.test.js",
+    "test_runner_totals": {"total":43,"pass":42,"fail":1,"skip":0},
+    "exit_code": 1,
+    "failure": "retake-reachability module did not load; isolated git archive did not have fixed devDependency acorn installed. No individual retake test ran."
+  },
+  "dependency_retry": {
+    "command": "node --test test/retake-reachability.test.js",
+    "precondition": "Read-only symlink to preinstalled project node_modules; acorn 8.15.0",
+    "total":3,"pass":3,"fail":0,"skip":0,"exit_code":0
+  },
+  "distinct_executed_tests": {"total":45,"pass":45,"fail":0,"skip":0},
+  "whole_three_year_career_run": false,
+  "browser_or_real_device_execution_by_27b": false
+}

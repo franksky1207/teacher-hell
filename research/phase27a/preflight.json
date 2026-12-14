@@ -1,0 +1,204 @@
+{
+  "status": "G3 preflight only; non-final, never deploy",
+  "sourceCommit": "a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+  "sourceTree": "0866753e5a602bab6676c4057a0e1d0887d374b2",
+  "workspaceArchiveTreeEquivalentLocalCommit": "07bde397433ceb083c70e6b0a44e71807c040d6f",
+  "phase26ESourceCommit": "838b5cd0b9fcd71667b7385c892a2f9cd007e1f6",
+  "pagesRemoteInventory": {
+    "commit": "83a05b462d52ee881137e5351fc615e684b52df2",
+    "tree": "af3deb5babaedd9a30ed000e2ae396e5b15107b5",
+    "complete": true,
+    "blobFiles": 4447,
+    "bytes": 763087942,
+    "publishedReleaseId": "6808d906964b912f9c77751ad0ba8e44ad64f23c40946908d9d03c219708e34a",
+    "publishedSourceCommit": "8f404e5e1719d0ae87e31b5ee34748278704ca8d",
+    "publishedCommonSealSha256": "f869ed761328d1b323fcec23ed6bf25fe7f1c6e514a145302309066c39f83eb0",
+    "legacyIndexBlob": "de7b9d2a3bd12265701dd4f3f6aa6e015266046d",
+    "legacyIndexSHA256": "15d7b848da3627a1b8c75b01caf3584d6a6827181894bf1a5e9fcac2a7b2c6ba",
+    "rootPlayerEntryPresent": false,
+    "rootWorkerPresent": false
+  },
+  "build": {
+    "node": "v24.24.0",
+    "startUtc": "2026-12-13T06:17:32Z",
+    "endUtc": "2026-12-13T06:18:03Z",
+    "checks": [
+      "PASS syntax: 563 JavaScript files; architecture: 274 runtime modules; no cycles/boundary violations.",
+      "PASS build: 3827 files + deterministic manifest; engineering preview only, no deployment."
+    ],
+    "engineeringBuildFilesIncludingManifest": 3828,
+    "engineeringBuildManifestSha256": "96a9fa880f4fe5219f44318b19163148722a2746b511dacf4ff0b1753606d0e9",
+    "allBuildBytesReproducible": true,
+    "moduleManifestEntriesRehashed": 298,
+    "commonFingerprintsMatchPinnedPublishedRelease": true,
+    "sameVersionHtmlEntrypoints": 4,
+    "canonicalPageMetadataMatches": 3,
+    "navigationWorkersRehashed": [
+      "player-resource-sw.js",
+      "preview/player-resource-sw.js"
+    ]
+  },
+  "staticTests": {
+    "node": {
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "files": [
+        "test/three-page-release.test.mjs",
+        "test/player-resources.test.mjs",
+        "test/player-resource-store.test.mjs"
+      ],
+      "checks": [
+        "✔ partial download persists; closed tab or network loss resumes whole files without re-fetch (21.773598ms)",
+        "✔ pause and cancel do not discard validated files or publish incomplete pointers (5.212234ms)",
+        "✔ changed and added files fetched; bad hash prevents activation; old release and removals stay available (6.98305ms)",
+        "✔ deep validation catches damage despite the expected local header and repairs only that file (3.698545ms)",
+        "✔ catalog hash and release index commitments must both match (3.515123ms)",
+        "✔ resource management counts each stored byte once and removes only its own regenerable files (1.832403ms)",
+        "✔ download and clear share a root-specific mutation lock (0.43702ms)",
+        "✔ before activation freshness failure keeps prior release and the verified staged file (2.925128ms)",
+        "✔ quota failure preserves the previously active release and does not loop retries (2.518705ms)",
+        "✔ aliases, rename and changed dependencies reuse one verified blob across releases (2.746382ms)",
+        "✔ identical, first run, additions and deferred removals (2.436164ms)",
+        "✔ same size changed content, damaged local bytes and absent files (0.48133ms)",
+        "✔ dependency changes are independent from bytes, incomplete targets are reported (0.269587ms)",
+        "✔ reject malformed headers, paths, duplicate files, dependencies and invalid metadata (0.579279ms)",
+        "✔ same device contract for all slots and directions, diff across profiles (0.670009ms)",
+        "✔ source identity is deterministic and one changed story changes its family and release digest (36.021833ms)",
+        "✔ source identity refuses missing, duplicated, relocated or substituted stories (31.410533ms)",
+        "✔ three consumers refuse equal release labels with different bytes, missing or duplicate pages (25.441072ms)",
+        "✔ isolated bootstrap requires the common release and both actual reader index hashes before import (19.107773ms)",
+        "✔ rollout inventory rejects protected files, partial inventories, deletion and size overflow (24.345452ms)",
+        "✔ Pages skips engineering pages and asset notes without excluding school artwork (0.739523ms)",
+        "ℹ tests 21",
+        "ℹ suites 0",
+        "ℹ pass 21",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 918.72925"
+      ]
+    }
+  },
+  "pinnedSources": {
+    "status": "candidate-data-only",
+    "releaseId": "89ef72442a64e341f22373ab8233b97e68b7ccd1b92982d3e7e5fa1500c87d7e",
+    "sourceCommit": "a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+    "counts": {
+      "T": 648,
+      "G": 1752,
+      "P1": 243,
+      "P2": 63,
+      "P3": 87,
+      "P4": 111,
+      "P5": 102,
+      "P6": 12
+    },
+    "gOutcomes": 7008,
+    "gStateTotals": [
+      -3504,
+      -3504,
+      -3504,
+      -3504
+    ],
+    "gatesPending": [
+      "preview runtime and save boundary",
+      "P reader-release composition",
+      "studio/reader measured compatibility",
+      "Pages overlay asset and size check",
+      "browser/runtime integration and publication"
+    ]
+  },
+  "additiveLocalDryRun": {
+    "startedUtc": "2026-12-13T06:18:21Z",
+    "planVerifiedUtc": "2026-12-13T06:19:22Z",
+    "hardlinksInVerifiedPagesMaterialization": 4349,
+    "changedPathManifestRows": 136,
+    "verifiedFilePaths": 4420,
+    "reuse": 4281,
+    "remainingBytesToStrictDecimalLimit": 234029881,
+    "status": "isolated-nonpublishing-plan-verified",
+    "sourceCommit": "a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+    "pagesBaseCommit": "83a05b462d52ee881137e5351fc615e684b52df2",
+    "baseTree": "af3deb5babaedd9a30ed000e2ae396e5b15107b5",
+    "projectedTree": "6111278d886d67fbaadbdfe866767bd4344bd95a",
+    "rootEntriesBackoutTreeRetainingNewResources": "d86003ed9a45d268c6643a87a8c14def2242a876",
+    "exactInverseTree": "af3deb5babaedd9a30ed000e2ae396e5b15107b5",
+    "releaseId": "89ef72442a64e341f22373ab8233b97e68b7ccd1b92982d3e7e5fa1500c87d7e",
+    "previousReleaseId": "6808d906964b912f9c77751ad0ba8e44ad64f23c40946908d9d03c219708e34a",
+    "commonSealSHA256": "b30f31645462b1f40c24f3d177ab0d5e4ea1a74b15c8e3907fc45d8c73127abc",
+    "moduleManifest": "preview/manifest-89ef72442a64e341.json",
+    "moduleManifestSHA256": "796f7abdc5590f6b2d61b865a5c85c85afd73e7789ba3b8e1d1d94edc60a3177",
+    "playerManifest": "preview/player-resources-89ef72442a64e341.json",
+    "playerManifestSHA256": "c1463817c0916af54d02f97fee6d625bd20a86e8fd184f164472f9142f7c1563",
+    "beforeBytes": 763087942,
+    "afterBytes": 765970119,
+    "growthBytes": 2882177,
+    "add": 125,
+    "replace": 11,
+    "delete": 0,
+    "assetReuse": 462,
+    "changedByArea": {
+      "index.html": 1,
+      "player-resource-sw.js": 1,
+      "preview": 115,
+      "stories": 5,
+      "studio": 13,
+      "three-page-release.json": 1
+    }
+  },
+  "assets": {
+    "rows": 4374,
+    "bytes": 759756976,
+    "categories": {
+      "entry": 3,
+      "G": 1752,
+      "P": 618,
+      "narration": 3,
+      "T": 648,
+      "release": 3,
+      "module": 251,
+      "style": 10,
+      "background": 216,
+      "npc": 18,
+      "student": 220,
+      "music": 7,
+      "guide": 2,
+      "calibration": 1,
+      "worker": 1,
+      "index": 3,
+      "P-detail": 618
+    },
+    "navigationWorkers": {
+      "preview/player-resource-sw.js": "4c3c57fb2f5b91f653a624d99960a6fdf3bfcb5cb156b97cf770488c8aef896b",
+      "player-resource-sw.js": "fa0e28120f4bb5c7ebae58630aef9f9635936de8044be6e2f61b707dff179580"
+    },
+    "deviceClosure": {
+      "iPhone": {
+        "files": 4266,
+        "bytes": 694417426
+      },
+      "iPad": {
+        "files": 4266,
+        "bytes": 694225428
+      },
+      "Desktop": {
+        "files": 4266,
+        "bytes": 694225428
+      }
+    },
+    "scope": "all resources in the player manifest opened by filesystem and checked against their recorded exact SHA-256 and byte lengths"
+  },
+  "notRun": [
+    "Chromium end-to-end on post-26-F candidate",
+    "actual Pages public browser verification or rollout",
+    "physical device testing",
+    "another three-year life simulation"
+  ],
+  "remoteHeadsAfter": {
+    "main": "a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+    "gh-pages": "83a05b462d52ee881137e5351fc615e684b52df2"
+  },
+  "published": false
+}

@@ -1,0 +1,14 @@
+Roundtrip: original JSON/gzip export and reimport, strict reload and bit-identical re-export both completed.
+New Chromium process, same isolated native test profile, slot 2, revision 18701.
+Formal UI control: load:2 (completed archive, indicated read-only in the slot menu).
+UI visible: 正在讀取並驗證存檔…
+UI visible: 存檔工具仍在處理，尚未收到確認。
+Locator expected to contain text '三年完成・唯讀'
+Call log: Expect "to_contain_text" with timeout 145000ms
+Call log: waiting for locator(".phase20-completion")
+Call log: Page crashed
+Elapsed until observed crash: 24357.3 ms, not an operation timeout.
+Last probes: all-current-records → current-integrity → current-decode → current-fragment-index (retained=true).
+No current-strict-readback completion or UI writable outcome was observed for this entry.
+Scope: after all backup verification stages; not a failed backup download, reimport, or strict re-export.
+Exact records and RSS/PSS samples: chromium-roundtrip.json.

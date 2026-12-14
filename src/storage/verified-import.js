@@ -2,6 +2,7 @@
  * A caller can only mint a capsule by doing the normal strict v3 validation.
  * The parsed world is never returned to the UI or exposed before consumption. */
 import {restoreOwnedText,createSave,createSaveForStoredTransaction} from './format.js';
+import {readBackupBytes} from './backup-compression.js';
 import {ensure} from '../runtime/model.js';
 
 const verified=new WeakMap();
@@ -22,9 +23,13 @@ export async function prepareVerifiedImport(input){
   }
   // Bind the exact bytes used to decode to the portable review, rather than
   // asking Blob to materialize another copy of the same bytes via text().
-  const bytes=await input.arrayBuffer();input=null;
+  const t=performance.now();
+  let bytes=await readBackupBytes(input);input=null;
+  globalThis.phase26gPerf?.('backup-input-bytes',t,{bytes:bytes.byteLength});
   sourceSha256=await digest(bytes);
-  return new TextDecoder().decode(bytes);
+  globalThis.phase26gPerf?.('backup-input-hashed',t,{bytes:bytes.byteLength});
+  const text=new TextDecoder().decode(bytes);bytes=null;
+  return text;
  });
  const capsule=capsuleFor(save);
  return {capsule,sourceSha256,incoming:{identity:structuredClone(save.world.identity),position:structuredClone(save.world.position)}};

@@ -18,7 +18,9 @@ import {projectPhase20CareerView} from './phase20-career-view.js';
 import {slotSummary} from '../src/storage/slot-summary.js';
 import {summerState} from '../src/storage/summer.js';
 import {prepareVerifiedImport} from '../src/storage/verified-import.js';
-import {blobFromRestoredSave} from './save-export-blob.js';
+import {canStageJSONBackup} from '../src/storage/backup-compression.js';
+import {largeSave} from '../src/storage/save-json-chunks.js';
+import {blobFromRestoredSave,gzipBlobFromRestoredSave} from './save-export-blob.js';
 
 import {displayProjectionCache,READ_PRIME_DELAY_MS,READ_WORLD_LIMIT_MS,READ_PROJECTION_IDLE_MS,storageAuthorityMatches} from './save-reading-session.js';
 
@@ -147,7 +149,9 @@ self.onmessage=async({data})=>{
    // Drop the previous world's full fallback read before decoding the new file.
    if(summary===undefined&&!sameToken((await storage.read(data.slot)).token,token))
     throw Object.assign(Error('存檔已更新，請重新檢查匯入目標'),{code:'STALE'});
+   const reviewAt=performance.now();
    const checked=await prepareVerifiedImport(data.reviewImport);
+   globalThis.phase26gPerf?.('backup-v3-review-ready',reviewAt);
    const reviewId=crypto.randomUUID(),deadline=Date.now()+120_000;
    review={...checked,slot:data.slot,token,generation,reviewId,deadline};
    reviewTimer=setTimeout(clearReview,120_000);
@@ -168,9 +172,26 @@ self.onmessage=async({data})=>{
   if(data.export){
    // The disk reader already checks every formal rule, page checksum and
    // generation. Do not run the same logical validator again to serialize.
-   dropResident();const record=await storage.read(data.slot);
+   const format=data.export===true?'json':data.export;
+   if(format!=='gzip'&&format!=='json')throw Error('不支援的備份格式。');
+   dropResident();clearReview();
+   const readAt=performance.now();
+   let record=await storage.read(data.slot,{exportRead:true});
+   globalThis.phase26gPerf?.('export-verified-input',readAt,{format});
    if(!record.payload)throw Object.assign(Error('Slot is empty'),{code:'EMPTY'});
-   self.postMessage({ok:true,blob:blobFromRestoredSave(record.payload)});return;
+   // Large raw JSON and the validated world must not occupy the renderer
+   // together. Stage only for the UI protocol; legacy direct consumers of
+   // export:true still receive application/json. No on-disk changes.
+   const stagedJSON=data.export==='json'&&largeSave(record.payload)&&canStageJSONBackup();
+   const blobAt=performance.now(),detail={format,stagedJSON};
+   globalThis.phase26gPerf?.('export-encode-start',blobAt,detail);
+   const blob=stagedJSON?await gzipBlobFromRestoredSave(record.payload,{maxBytes:Infinity}):
+    format==='gzip'?await gzipBlobFromRestoredSave(record.payload):blobFromRestoredSave(record.payload);
+   record=null;
+   globalThis.phase26gPerf?.('export-blob-ready',blobAt,{...detail,bytes:blob.size});
+   const replyAt=performance.now();
+   self.postMessage({ok:true,blob,...(stagedJSON?{stagedJSON:true}:{})});
+   globalThis.phase26gPerf?.('export-blob-posted',replyAt,{...detail,bytes:blob.size});return;
   }
   if(data.checkViewToken){
    const owner=resident?.slot===data.slot?resident:null;

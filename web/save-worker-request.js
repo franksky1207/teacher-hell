@@ -15,7 +15,8 @@ function validSuccess(reply,request){
  if(owns(request,'recoveryImport'))return record(reply.token);
  if(owns(request,'recoveryReview'))return record(reply.review);
  if(owns(request,'writeCheck')&&!['committed','not-committed','unknown'].includes(reply.writeOutcome))return false;
- if(request.export)return typeof Blob!=='undefined'&&reply.blob instanceof Blob;
+ if(request.export)return typeof Blob!=='undefined'&&reply.blob instanceof Blob&&
+  (!owns(reply,'stagedJSON')||request.export==='json'&&reply.stagedJSON===true&&reply.blob.type==='application/gzip');
  if(owns(request,'reviewImport'))return record(reply.review);
  if(request.checkViewToken)return reply.viewTokenCurrent===true;
  if(request.view)return owns(reply,'projection'); // null is a legitimate locked projection.

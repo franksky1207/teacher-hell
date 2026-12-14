@@ -4,7 +4,7 @@ import {consumeVerifiedImport} from './verified-import.js';
 import {slotSummary,linkedSlotSummary,readLinkedSlotSummary,slotSummaryDigest} from './slot-summary.js';
 import {ensure,WorldError} from '../runtime/model.js';
 import {promoteCommittedIndex,primeCommitIndex} from '../runtime/commit-index.js';
-import {split,recordChanges,assemble} from '../runtime/columns.js';
+import {split,recordChanges,assemble,createPartitionAssembly} from '../runtime/columns.js';
 import {beginValidation,publishDelta} from '../runtime/recorded-delta.js';
 
 const zero=0n, same=(a,b)=>JSON.stringify(a)===JSON.stringify(b), valid=n=>Number.isSafeInteger(n)&&n>=0;
@@ -51,6 +51,13 @@ function checkHead(h,n){
  else ensure(h.layout===undefined&&valid(h.chunkCount)&&h.chunkCount>0&&(n===0||t.generation===n),
   'CORRUPT','Invalid legacy pages or unknown physical layout');
 }
+async function verifyFragment(r){
+ ensure(typeof r.key==='string'&&typeof r.body==='string'&&valid(r.bytes)&&r.bytes<=r.body.length*3,'CORRUPT','Bad fragment payload');
+ const {hash}=await digest(r.key,r.body,r.bytes);
+ ensure(print(hash)===r.hash,'CORRUPT','Materialized fragment differs');
+ return hash;
+}
+const EXPORT_READ_BATCH=1024;
 export function createMaterializedStorage({factory,namespace,testId,faults={},onCommit,registerWorld,unpackLegacy,maxRetainedRawBytes=224*1024*1024}){
  ensure(factory&&typeof factory.open==='function','STORAGE','IndexedDB unavailable');
  ensure(['player','development','test'].includes(namespace),'NAMESPACE','Explicit storage namespace required');
@@ -87,6 +94,78 @@ export function createMaterializedStorage({factory,namespace,testId,faults={},on
     bytes:Array.isArray(out.data)?out.data.reduce((a,b)=>a+(b?.bytes??b?.byteLength??(typeof b==='string'?b.length*2:0)),0):out.data?.bytes??0,records:Array.isArray(out.data)?out.data.length:null});
   return out;
  }
+ // Export reads batches from ONE read-only transaction. The tiny state
+ // request chain keeps the IDB snapshot alive while WebCrypto yields. It
+ // stops as soon as each batch verifies; no second head or revision is read
+ // outside this transaction. No physical rows survive into V3 validation.
+ async function readExportSnapshot(slot){
+  const db=await open(slot),start=performance.now();
+  const snapshot=await new Promise((yes,no)=>{
+   const tx=db.transaction(['state','pages'],'readonly'),state=tx.objectStore('state'),pages=tx.objectStore('pages');
+   const h=state.get('save'),g=state.get('generation');
+   let head,generation,snapshot,failure;
+   const fail=error=>{failure=error;tx.abort();};
+   tx.oncomplete=()=>yes(snapshot);
+   tx.onabort=()=>no(failure??tx.error??new WorldError('ABORT','Export snapshot read aborted'));
+   g.onsuccess=()=>{
+    try{
+     head=h.result;generation=g.result??0;checkHead(head,generation);
+     if(!owns(head)){
+      const legacy=pages.getAll();legacy.onsuccess=()=>{snapshot={head,generation,data:legacy.result};};
+      return;
+     }
+     const assembly=createPartitionAssembly();
+     let last,count=0,bytes=0,total=zero,witness=false;
+     function batch(){
+      const range=last===undefined?null:IDBKeyRange.lowerBound(last,true);
+      const keys=pages.getAllKeys(range,EXPORT_READ_BATCH),rows=pages.getAll(range,EXPORT_READ_BATCH);
+      rows.onsuccess=()=>{
+       const entries=rows.result,ids=keys.result;
+       if(entries.length!==ids.length){fail(new WorldError('CORRUPT','Export keys differ from rows'));return;}
+       if(!entries.length){
+        try{
+         ensure(count===head.count&&bytes===head.bytes&&witness&&print(total)===head.digest,
+          'CORRUPT','Export snapshot differs from head');
+         try{snapshot={head,generation,values:assembly.finish()};}
+         catch(e){throw new WorldError('CORRUPT','Invalid export layout: '+e.message);}
+        }catch(error){fail(error);}
+        return;
+       }
+       let done=false,error;
+       (async()=>{
+        for(let at=0;at<entries.length;at+=HASH_BATCH){
+         const end=Math.min(at+HASH_BATCH,entries.length);
+         const checks=await Promise.all(entries.slice(at,end).map((r,i)=>{
+          ensure(r&&ids[at+i]===r.key,'CORRUPT','Export fragment key differs');
+          return verifyFragment(r);
+         }));
+         for(let i=at;i<end;i++){
+          const r=entries[i];bytes+=r.bytes;count++;total^=checks[i-at];
+          ensure(bytes<=head.bytes&&count<=head.count,'CORRUPT','Export snapshot exceeds head');
+          witness||=r.key===head.witness;
+          try{assembly.append(r);}catch(e){throw new WorldError('CORRUPT','Invalid export fragment: '+e.message);}
+          entries[i]=null;
+         }
+        }
+        last=ids.at(-1);
+       })().then(()=>{done=true;},e=>{done=true;error=e;});
+       function keepSnapshot(){
+        const ping=state.get('generation');
+        ping.onsuccess=()=>{
+         try{if(!done)keepSnapshot();else if(error)fail(error);else batch();}
+         catch(e){fail(e);}
+        };
+       }
+       keepSnapshot();
+      };
+     }
+     batch();
+    }catch(error){fail(error);}
+   };
+  });
+  mark('current-export-snapshot',start,{records:snapshot.head?.count??null,bytes:snapshot.head?.bytes??null});
+  return snapshot;
+ }
  async function inspect(slot,{verifyPages=false,readView=false}={}){
   const start=performance.now(),{head,generation}=await readPhysicalHead(slot);
   // Slot menu previews are linked to the current token; don't full-read for
@@ -99,8 +178,10 @@ export function createMaterializedStorage({factory,namespace,testId,faults={},on
   }
   return {token:recordToken(head),generation,summary,...(readView?{authority:auth(head,generation)}:{})};
  }
- async function read(slot,{readView=false,transactionSource=false}={}){
-  const start=performance.now(),{head,generation,data,keys}=await readPhysicalHead(slot,{all:true});
+ async function read(slot,{readView=false,transactionSource=false,exportRead=false}={}){
+  const start=performance.now();
+  const bounded=exportRead&&!readView&&!transactionSource;
+  let {head,generation,data,keys,values}=bounded?await readExportSnapshot(slot):await readPhysicalHead(slot,{all:true});
   if(!head){ensure(data.length===0,'CORRUPT','Orphan current records');mark('input-read',start);return {payload:null,token:null};}
   if(!owns(head)){
    let projectSummer;
@@ -114,32 +195,32 @@ export function createMaterializedStorage({factory,namespace,testId,faults={},on
    if(transactionSource&&!readView){primeCommitIndex(payload.world);owned.set(record,{slot,head,generation,legacy:{data,keys},payload});}
    mark('input-read',start,{legacyPages:true});return record;
   }
-  ensure(data.length===head.count&&keys.every((k,i)=>k===data[i]?.key)&&keys.includes(head.witness)&&
-   data.reduce((sum,row)=>sum+(row?.bytes??NaN),0)===head.bytes,'CORRUPT','Current records do not agree with head');
-  const t=performance.now();
-  let checkedDigest=zero;
-  for(let at=0;at<data.length;at+=HASH_BATCH){
-   const checks=await Promise.all(data.slice(at,at+HASH_BATCH).map(async r=>{
-    ensure(typeof r.key==='string'&&typeof r.body==='string'&&valid(r.bytes)&&r.bytes<=r.body.length*3,'CORRUPT','Bad fragment payload');
-    const {hash}=await digest(r.key,r.body,r.bytes);
-    ensure(print(hash)===r.hash,'CORRUPT','Materialized fragment differs');
-    return hash;
-   }));
-   for(const hash of checks)checkedDigest^=hash;
+  const count=head.count,retainPhysical=transactionSource&&!readView;
+  let map=null;
+  if(!bounded){
+   ensure(data.length===count&&keys.every((k,i)=>k===data[i]?.key)&&keys.includes(head.witness)&&
+    data.reduce((sum,row)=>sum+(row?.bytes??NaN),0)===head.bytes,'CORRUPT','Current records do not agree with head');
+   keys=null;
+   const t=performance.now();
+   let checkedDigest=zero;
+   for(let at=0;at<data.length;at+=HASH_BATCH){
+    const checks=await Promise.all(data.slice(at,at+HASH_BATCH).map(verifyFragment));
+    for(const hash of checks)checkedDigest^=hash;
+   }
+   ensure(print(checkedDigest)===head.digest,'CORRUPT','Materialized set differs from head');
+   mark('current-integrity',t,{records:count});
+   const dec=performance.now();
+   try{values=assemble(data,{consume:!retainPhysical});}catch(e){throw new WorldError('CORRUPT','Invalid current fragment order: '+e.message);}
+   mark('current-decode',dec,{records:count,journalReplayed:0});
+   const indexStart=performance.now();map=retainPhysical?new Map(data.map(x=>[x.key,x])):null;
+   data=null;
+   mark('current-fragment-index',indexStart,{records:count,retained:retainPhysical});
   }
-  ensure(print(checkedDigest)===head.digest,'CORRUPT','Materialized set differs from head');
-  mark('current-integrity',t,{records:data.length});
-  const dec=performance.now();
-  let values;
-  try{values=assemble(data);}catch(e){throw new WorldError('CORRUPT','Invalid current fragment order: '+e.message);}
-  mark('current-decode',dec,{records:data.length,journalReplayed:0});
-  const indexStart=performance.now(),map=transactionSource&&!readView?new Map(data.map(x=>[x.key,x])):null;
-  mark('current-fragment-index',indexStart,{records:data.length});
   let projectSummer;const chk=performance.now();
   const payload=restoreMaterializedV3(values,{transactionSource:transactionSource&&!readView,
    ...(readView?{onVerifiedSummer:x=>{projectSummer=x;}}:{})});
   values=null;
-  mark('current-strict-readback',chk,{records:data.length,journalReplayed:0});
+  mark('current-strict-readback',chk,{records:count,journalReplayed:0});
   const token=saveToken({generation,payload});ensure(sameToken(token,head.token),'CORRUPT','Identity differs from native head');
   registerWorld(payload.world);
   const record={payload,token,...(readView?{authority:auth(head,generation)}:{}),...(projectSummer?{projectSummer}:{})};

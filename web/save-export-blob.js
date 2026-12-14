@@ -1,3 +1,4 @@
+import {gzipBackupChunks} from '../src/storage/backup-compression.js';
 import {largeSave,portableSaveChunks} from '../src/storage/save-json-chunks.js';
 /** Arguments are owned, strictly restored IDB records. Restore already
  * canonicalizes the outer v3 envelope, including the summer section. The
@@ -21,4 +22,10 @@ export function blobFromRestoredSave(payload){
  }
  pieces.push('}');
  return new Blob(pieces,{type:'application/json'});
+}
+
+export function gzipBlobFromRestoredSave(payload,options){
+ // The per-record encoder is used for both formats, with matching native JSON
+ // ordering. Compress each chunk before generating the next one.
+ return gzipBackupChunks(portableSaveChunks(payload),options);
 }

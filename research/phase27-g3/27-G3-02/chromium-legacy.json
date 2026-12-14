@@ -1,0 +1,209 @@
+{
+  "input": {
+    "bytes": 223196151,
+    "sha256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41",
+    "revision": 18701
+  },
+  "mode": "legacy",
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "playwright": "1.62.0",
+  "cases": [
+    {
+      "name": "legacy test fixture persisted",
+      "status": "ok",
+      "rssSamples": 74,
+      "peakRssBytes": 1839853568,
+      "pssSamples": 18,
+      "peakPssBytes": 1428029440,
+      "result": {
+        "revision": 18701,
+        "generation": 1
+      },
+      "elapsedMs": 22853.7
+    },
+    {
+      "name": "JSON UI download from slot 1",
+      "status": "ok",
+      "rssSamples": 94,
+      "peakRssBytes": 2740109312,
+      "pssSamples": 24,
+      "peakPssBytes": 2294071296,
+      "result": {
+        "bytes": 223196151,
+        "unwrappedBytes": 223196151,
+        "sha256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41",
+        "format": "json"
+      },
+      "elapsedMs": 29132.4
+    },
+    {
+      "name": "gzip UI download from slot 1",
+      "status": "ok",
+      "rssSamples": 85,
+      "peakRssBytes": 1913892864,
+      "pssSamples": 21,
+      "peakPssBytes": 1535693824,
+      "result": {
+        "bytes": 11257639,
+        "unwrappedBytes": 223196151,
+        "sha256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41",
+        "format": "gzip"
+      },
+      "elapsedMs": 26301.3
+    }
+  ],
+  "stages": [
+    {
+      "kind": "current-idb-read",
+      "ms": 16.900000005960464,
+      "mode": "head",
+      "bytes": 0,
+      "records": null
+    },
+    {
+      "kind": "current-idb-read",
+      "ms": 1.2999999970197678,
+      "mode": "head",
+      "bytes": 0,
+      "records": null
+    },
+    {
+      "kind": "current-idb-read",
+      "ms": 1.2000000029802322,
+      "mode": "head",
+      "bytes": 0,
+      "records": null
+    },
+    {
+      "kind": "current-idb-read",
+      "ms": 22.299999997019768,
+      "mode": "head",
+      "bytes": 0,
+      "records": null
+    },
+    {
+      "kind": "current-idb-read",
+      "ms": 36,
+      "mode": "all-current-records",
+      "bytes": 11257639,
+      "records": 43
+    },
+    {
+      "kind": "input-read",
+      "ms": 18951.5,
+      "legacyPages": true
+    },
+    {
+      "kind": "current-idb-read",
+      "ms": 1,
+      "mode": "head",
+      "bytes": 0,
+      "records": null
+    },
+    {
+      "kind": "current-idb-read",
+      "ms": 1.1000000089406967,
+      "mode": "head",
+      "bytes": 0,
+      "records": null
+    },
+    {
+      "kind": "current-export-snapshot",
+      "ms": 103.8999999910593,
+      "records": null,
+      "bytes": null,
+      "case": "JSON UI download from slot 1"
+    },
+    {
+      "kind": "input-read",
+      "ms": 22546.59999999404,
+      "legacyPages": true,
+      "case": "JSON UI download from slot 1"
+    },
+    {
+      "kind": "export-verified-input",
+      "ms": 22547.29999999702,
+      "format": "json",
+      "case": "JSON UI download from slot 1"
+    },
+    {
+      "kind": "export-encode-start",
+      "ms": 0,
+      "format": "json",
+      "stagedJSON": true,
+      "case": "JSON UI download from slot 1"
+    },
+    {
+      "kind": "export-blob-ready",
+      "ms": 3797.2999999970198,
+      "format": "json",
+      "stagedJSON": true,
+      "bytes": 11257639,
+      "case": "JSON UI download from slot 1"
+    },
+    {
+      "kind": "export-blob-posted",
+      "ms": 0,
+      "format": "json",
+      "stagedJSON": true,
+      "bytes": 11257639,
+      "case": "JSON UI download from slot 1"
+    },
+    {
+      "kind": "current-export-snapshot",
+      "ms": 44.5,
+      "records": null,
+      "bytes": null,
+      "case": "gzip UI download from slot 1"
+    },
+    {
+      "kind": "input-read",
+      "ms": 21201.19999998808,
+      "legacyPages": true,
+      "case": "gzip UI download from slot 1"
+    },
+    {
+      "kind": "export-verified-input",
+      "ms": 21202,
+      "format": "gzip",
+      "case": "gzip UI download from slot 1"
+    },
+    {
+      "kind": "export-encode-start",
+      "ms": 0,
+      "format": "gzip",
+      "stagedJSON": false,
+      "case": "gzip UI download from slot 1"
+    },
+    {
+      "kind": "export-blob-ready",
+      "ms": 3762.5,
+      "format": "gzip",
+      "stagedJSON": false,
+      "bytes": 11257639,
+      "case": "gzip UI download from slot 1"
+    },
+    {
+      "kind": "export-blob-posted",
+      "ms": 0.09999999403953552,
+      "format": "gzip",
+      "stagedJSON": false,
+      "bytes": 11257639,
+      "case": "gzip UI download from slot 1"
+    }
+  ],
+  "crashes": 0,
+  "pageErrors": 0,
+  "memorySamplingMs": 300,
+  "pssEverySamples": 4,
+  "downloadBacking": "Single file retained via hard link, not a second 223 MB tmpfs copy",
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+  "sourceNativeSlot": {
+    "generation": 1,
+    "revision": 18701,
+    "layout": "legacy-pages",
+    "fragments": null
+  },
+  "complete": true,
+  "sourceAfterSha256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41"
+}

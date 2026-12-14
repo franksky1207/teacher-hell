@@ -95,9 +95,9 @@ export function recordChanges(previous,next,patch){
  }
  return {replace,drop,releasedRows};
 }
-export function assemble(records){
+export function createPartitionAssembly(){
  const map=new Map(),data=new Map();
- for(const rec of records){
+ function append(rec){
   assert(typeof rec.key==='string'&&!map.has(rec.key),'Duplicate stored partition');
   const [type,p,id]=JSON.parse(rec.key);const value=JSON.parse(rec.body);
   map.set(rec.key,value);
@@ -108,24 +108,36 @@ export function assemble(records){
    assert(!rows.has(idx),'Duplicate saved row position');rows.set(idx,value.value);data.set(sk,rows);
   }
  }
- const used=new Set();
- const take=key=>{assert(map.has(key),'Missing saved partition '+key);used.add(key);return map.get(key);};
- function restore(p){
-  const code=name(p),series=streams.get(code);
-  if(series){
-   const len=take(lengthKey(p)),found=data.get(code)??new Map();
-   assert(Number.isSafeInteger(len)&&len>=0&&len===found.size,'Saved row count invalid');
-   return Array.from({length:len},(_,i)=>{
-    assert(found.has(i),'Discontinuous saved row positions');const value=found.get(i);
-    used.add(rowKey(p,series,value));return value;
-   });
+ function finish(){
+  const used=new Set();
+  const take=key=>{assert(map.has(key),'Missing saved partition '+key);used.add(key);return map.get(key);};
+  function restore(p){
+   const code=name(p),series=streams.get(code);
+   if(series){
+    const len=take(lengthKey(p)),found=data.get(code)??new Map();
+    assert(Number.isSafeInteger(len)&&len>=0&&len===found.size,'Saved row count invalid');
+    return Array.from({length:len},(_,i)=>{
+     assert(found.has(i),'Discontinuous saved row positions');const value=found.get(i);
+     used.add(rowKey(p,series,value));return value;
+    });
+   }
+   if(!map.has(layoutKey(p)))return take(vKey(p));
+   const keys=take(layoutKey(p));
+   assert(Array.isArray(keys)&&new Set(keys).size===keys.length&&keys.every(k=>typeof k==='string'&&!['__proto__','constructor','prototype'].includes(k)),'Invalid partition layout');
+   return Object.fromEntries(keys.map(k=>[k,restore([...p,k])]));
   }
-  if(!map.has(layoutKey(p)))return take(vKey(p));
-  const keys=take(layoutKey(p));
-  assert(Array.isArray(keys)&&new Set(keys).size===keys.length&&keys.every(k=>typeof k==='string'&&!['__proto__','constructor','prototype'].includes(k)),'Invalid partition layout');
-  return Object.fromEntries(keys.map(k=>[k,restore([...p,k])]));
+  const out=restore([]);
+  assert(used.size===map.size,'Unreferenced saved fragments');
+  return out;
  }
- const out=restore([]);
- assert(used.size===map.size,'Unreferenced saved fragments');
- return out;
+ return {append,finish};
+}
+export function assemble(records,{consume=false}={}){
+ const assembly=createPartitionAssembly();
+ for(let at=0;at<records.length;at++){
+  const rec=records[at];
+  if(consume)records[at]=null;
+  assembly.append(rec);
+ }
+ return assembly.finish();
 }

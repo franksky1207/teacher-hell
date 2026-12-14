@@ -22,6 +22,7 @@ import {renderPhase20Menu,careerSlotStage} from './phase20-menu.js';
 import {readAvgTextSize,setAvgTextSize,renderPlayerSettings} from './player-preferences.js';
 import {mountPlayerResourceSettings} from './player-resource-settings.js';
 import {sameToken} from '../src/storage/format.js';
+import {BACKUP_ACCEPT,stagedJSONDownload} from '../src/storage/backup-compression.js';
 import {requestSaveWorker} from './save-worker-request.js';
 import {RELATION_LABELS} from './phase20-people.js';
 import {displayPlayerValue,playerPanelChanges} from './phase20-panel-format.js';
@@ -404,7 +405,7 @@ async function showSlots(){
    }
    const {readOnly:finished,status,action}=careerSlotStage(w),grade=w.grade,validGrade=[1,2,3].includes(grade)?'高'+'一二三'[grade-1]:'年級未確認';
    const totalYears='三年';
-   rows.push(`<article class="panel slot ui4-slot-card"><header class="ui4-slot-card__top"><span class="ui4-slot-card__number">SLOT ${i}</span><span class="ui4-slot-card__status ${finished?'ui4-slot-card__status--done':''}">${status}</span></header><div class="ui4-slot-card__identity"><h2>${esc(w.teacherName)}</h2><p>${esc(w.subject)}教師 <span aria-hidden="true">・</span> 任教第 ${w.tenure} 年</p>${metadataOnly?'<small>摘要 · 開啟時驗證完整存檔</small>':''}</div><div class="ui4-slot-card__meta"><div><span>遊戲日期</span><strong>${esc(w.date)}</strong></div><div><span>班級年級</span><strong>${validGrade}</strong></div><div><span>生涯進度</span><strong>第 ${w.serviceYear} 年／${totalYears}</strong></div></div><div class="ui4-slot-card__actions">${button(action,`load:${i}`,'class="ui4-slot-card__primary"')}<details class="ui4-slot-card__more"><summary>存檔管理</summary><div class="ui4-slot-card__more-actions">${button('匯出備份',`export:${i}`)}${button('覆蓋建立新生涯',`new:${i}`)}${button('匯入覆蓋',`import:${i}`)}${button('刪除存檔',`delete:${i}`,'class="ui4-slot-card__danger"')}</div></details></div></article>`);
+   rows.push(`<article class="panel slot ui4-slot-card"><header class="ui4-slot-card__top"><span class="ui4-slot-card__number">SLOT ${i}</span><span class="ui4-slot-card__status ${finished?'ui4-slot-card__status--done':''}">${status}</span></header><div class="ui4-slot-card__identity"><h2>${esc(w.teacherName)}</h2><p>${esc(w.subject)}教師 <span aria-hidden="true">・</span> 任教第 ${w.tenure} 年</p>${metadataOnly?'<small>摘要 · 開啟時驗證完整存檔</small>':''}</div><div class="ui4-slot-card__meta"><div><span>遊戲日期</span><strong>${esc(w.date)}</strong></div><div><span>班級年級</span><strong>${validGrade}</strong></div><div><span>生涯進度</span><strong>第 ${w.serviceYear} 年／${totalYears}</strong></div></div><div class="ui4-slot-card__actions">${button(action,`load:${i}`,'class="ui4-slot-card__primary"')}<details class="ui4-slot-card__more"><summary>存檔管理</summary><div class="ui4-slot-card__more-actions">${button('匯出壓縮備份（gzip）',`export-gzip:${i}`)}${button('匯出原始備份（JSON）',`export:${i}`)}${button('覆蓋建立新生涯',`new:${i}`)}${button('匯入覆蓋',`import:${i}`)}${button('刪除存檔',`delete:${i}`,'class="ui4-slot-card__danger"')}</div></details></div></article>`);
   }catch(e){dropSlotMenuWorker();rows.push(`<article class="panel slot ui4-slot-card"><header class="ui4-slot-card__top"><span class="ui4-slot-card__number">SLOT ${i}</span></header><p class="error">無法讀取：${esc(e.code==='VERSION'?'此槽保留舊版存檔，新版使用 v3，不會自動覆蓋。':e.message)}</p><div class="ui4-slot-card__actions">${button('從備份復原',`recover-import:${i}`)}<p>必須有可驗證的 v3 備份及原槽識別資料。系統不會先清空原槽。</p></div></article>`);}
  }
  set(`<main class="screen ui4-slots-screen"><header class="ui4-slots-screen__header"><p class="ui4-setup__eyebrow">LOCAL SAVE DATA</p><h1>選擇存檔</h1><p>三個存檔保存在此瀏覽器。重要進度建議定期匯出備份。</p></header><div class="slots">${rows.join('')}</div><footer class="ui4-slots-screen__footer">${button('返回首頁','home')}</footer></main>`);
@@ -1448,8 +1449,20 @@ if(cmd==='menu-choose-slot'||cmd==='menu-return-title'){
  if(cmd==='menu-choose-slot')await showSlots();else showHome();
  return;
 }if(cmd==='delete'){await storageAction('正在檢查存檔…',async()=>{const {summary,token}=await workerRead({slot:Number(arg),summary:true});if(!summary)return;if(confirm('確定刪除此存檔？建議先匯出備份。')&&confirm('再次確認：刪除後無法復原。')){await workerRead({slot:Number(arg),delete:true,expectedToken:token,confirmed:true});await showSlots();}});return;}
-if(cmd==='export'){await storageAction('正在驗證並匯出完整存檔…',async()=>{const {blob}=await workerRead({slot:Number(arg),export:true}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`teacher-hell-slot-${arg}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});return;}
-if(cmd==='import'){const input=document.createElement('input');input.type='file';input.accept='.json,application/json';input.onchange=async()=>{try{if(!input.files.length)return;await storageAction('正在驗證匯入存檔…',()=>importInSaveWorker(Number(arg),input.files[0]));}catch(e){alert(`匯入失敗：${e.message}`);}};input.click();}}
+if(cmd==='export'||cmd==='export-gzip'){
+ const gzip=cmd==='export-gzip';
+ await storageAction('正在驗證並匯出完整存檔…',async()=>{
+  const reply=await workerRead({slot:Number(arg),export:gzip?'gzip':'json'});
+  // workerRead terminates the dedicated export worker before resolving.
+  // An intermediate gzip Blob is never downloaded under a JSON filename.
+  const blob=reply.stagedJSON?await stagedJSONDownload(reply.blob):reply.blob;
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=`teacher-hell-slot-${arg}.json${gzip?'.gz':''}`;a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+ });
+ return;
+}
+if(cmd==='import'){const input=document.createElement('input');input.type='file';input.accept=BACKUP_ACCEPT;input.onchange=async()=>{try{if(!input.files.length)return;await storageAction('正在驗證匯入存檔…',()=>importInSaveWorker(Number(arg),input.files[0]));}catch(e){alert(`匯入失敗：${e.message}`);}};input.click();}}
 
 app.addEventListener('keydown',event=>{
  if(!gameDevice.allowed())return;

@@ -1,7 +1,7 @@
 import {projectArchivedSlot} from './archived-slot-view.js';
 import {projectionCost,READ_PROJECTION_LIMIT} from './save-reading-session.js';
 import {readFormalEndingSequenceFromStoredWorld} from './phase22-ending-sequence.js';
-import {projectPhase20PeopleFromStoredWorld} from './phase20-people.js';
+import {packPeopleHistories,projectPhase20PeopleFromStoredWorld} from './phase20-people.js';
 import {projectNotebookTeacher} from './notebook-teacher.js';
 import {tgCurrentCareerReservation} from '../src/runtime/tg-career-state.js';
 import {loadTgCareerResultSource} from '../src/runtime/tg-career-result.js';
@@ -256,7 +256,8 @@ self.onmessage=async({data})=>{
      if(owner.authority)await fence(storage,{...data,authority:owner.authority},owner);
      else {const live=await storage.inspect(data.slot);if(!sameToken(live.token,owner.token)){dropResident();throw stale();}}
     }
-    self.postMessage({ok:true,projection,reading:readingStats(owner,mode,checked)});
+    const display=view==='people'&&data.packHistories===true?packPeopleHistories(projection):projection;
+    self.postMessage({ok:true,projection:display,reading:readingStats(owner,mode,checked)});
    }else{
     self.postMessage({ok:true,record:{...playerRecord(owner.record,summerOf(owner)),authority:owner.authority},
      reading:readingStats(owner,mode,false)});

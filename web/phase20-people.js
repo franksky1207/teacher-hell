@@ -22,6 +22,15 @@ export function projectPhase20PeopleFromStoredWorld(world){
  requireDurablyValidatedWorld(world);
  return projectPeople(world,notebookRosterFromStoredWorld(world),readPlayerViewFromStoredWorld);
 }
+// Transport only. Keep roster fields directly accessible, but defer materializing
+// the 18 relationship timelines until that person is selected.
+export function packPeopleHistories(projection){
+ return {...projection,people:projection.people.map(person=>{
+  if(!person.history)return person;
+  const {history,...fields}=person;
+  return {...fields,historyJSON:JSON.stringify(history)};
+ })};
+}
 function projectPeople(world,roster,readKnown){
  const n=world.numeric.evolution.world,r=n.registry;
  if(!roster||!r)return {people:[],vacancies:[],className:'導師班'};
@@ -102,7 +111,8 @@ export function renderPhase20PersonDetails(data,{selectedId=null,portrait=null,m
    const a=selectedValue(selected),b=selectedValue(p);
    return '<p>'+esc(selected.name)+'：'+fmt(a)+'；'+esc(p.name)+'：'+fmt(b)+'</p>';
   }).join('')+'</details>':'';
-  const plots=(selected.history?.[metric]??[]).map(x=>({label:x.date,value:x.value}));
+  const history=selected.historyJSON?JSON.parse(selected.historyJSON):selected.history;
+  const plots=(history?.[metric]??[]).map(x=>({label:x.date,value:x.value}));
   const groups=[TOWARD_TEACHER_CODES.slice(0,6),TOWARD_TEACHER_CODES.slice(6,12),TOWARD_TEACHER_CODES.slice(12)];
   profile='<div class="notebook-person-hero">'+art+identity+'</div><div class="notebook-person-data">'+
    '<h4>家庭與實際照顧者</h4><div class="roster-family">'+(f.length?f.map(p=>link(p)).join(''):'尚無可查閱的家庭資料。')+'</div>'+

@@ -941,12 +941,18 @@ async function notebookData(kind,studentId=null,termId=null){
  const cacheCtx={owner:opened,slot:target,token,authority};
  const key=JSON.stringify([target,token,kind,studentId,termId]);
  const cached=notebookDisplayCache.get(cacheCtx,key);
- if(cached!==undefined)return cached;
+ const archivePeople=kind==='people'&&!!snap?.archive&&!!authority;
+ if(cached!==undefined&&!archivePeople)return cached;
  const prior=notebookPending.get(key);
  if(prior?.opened===opened)return prior.reading;
  const note=document.createElement('p');note.className='operation-status';note.setAttribute('role','status');note.textContent='正在查閱保存紀錄…';document.querySelector('.game')?.append(note);storyBusy=true;const unlock=lockControls();
- const entry={opened,reading:workerRead({slot:target,view:kind,studentId,termId,token,authority,archiveView:!!snap?.archive}).then(({projection})=>{
+ // Even a compact archive cache hit must still check the live slot before display.
+ const request=cached!==undefined
+  ?{slot:target,checkViewToken:true,maintainReading:true,token,authority}
+  :{slot:target,view:kind,studentId,termId,token,authority,archiveView:!!snap?.archive,packHistories:archivePeople};
+ const entry={opened,reading:workerRead(request).then(({projection})=>{
   if(current!==opened)throw Object.assign(Error('查閱已關閉。'),{code:'READ_CLOSED'});
+  if(cached!==undefined)return cached;
   notebookDisplayCache.set(cacheCtx,key,projection);
   return projection;
  })};

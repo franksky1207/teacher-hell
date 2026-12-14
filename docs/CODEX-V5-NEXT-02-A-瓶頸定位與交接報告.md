@@ -1,6 +1,6 @@
 # CV5-NEXT-02-A｜高二下校務 → T/G 串接瓶頸定位與交接
 
-**進度 2**　已核對來源、檢查點、呼叫鏈及高一短程探針。高二下未驗收，候選排序與交接待補。
+**2-A 靜態定位、搜尋、短程診斷及交接完成。高二下實測基準未完成／未驗收。** 未授權 2-B～D，第二專項尚未結案。
 
 唯一工作分支 `work/v5-performance-optimization`。開工遠端及獨立 detached 工作樹均為 `bd0ef5bff1d7b610f75eba495510615756eba5fc`。已確認 CV5-NEXT-03 的 packPeopleHistories、權威核對及前輪 T/G 共用角色列仍在。未修改正式程式。
 
@@ -66,3 +66,28 @@ python -B research/codex-v5-next-02/late.py /isolated/r010197-g010197.native.jso
 ```
 
 只接受雙雜湊及版號匹配，沿用第三輪 bounded-ui.py 的 restore，在空 test profile 轉實體 layout 和摘要連結，保留原始列，經正式讀槽驗證。用原 SELECT、15 ms 輪詢、1366×820，最多跑至 g10206 驗證下一按鈕。核對 matched、日期、early、命令和權威，失配另存查因。舊瀏覽器、輪詢及版本不同，不與第三輪算改善率。尚未證明新版能讀此舊原件或走到相同事件。
+
+## 候選排序及停止條件
+
+下列時間只是可觀察範圍，沒有已證明可省的毫秒數。優先順序按跨來源支持程度及安全性排列。
+
+|方向與證據|下一步、風險及驗證|回退|
+|---|---|---|
+|A 校務草稿，優先。歷史 394.5，短程也占整段過半。transactions.js 的 prepareDraft、execute、finish-slot|先分開 COW、校務子操作、學業投影、支援、驗證。只在同一未變來源確實重算時考慮交易內共用純查詢。已有草稿投影與歷史索引，不把兩次驗證當重算。逐筆比對數值、學業、歷史及 RNG|移除局部共用，恢復逐次計算|
+|B 寫入與訊息，舊波動強，現版高二證據缺。materialized.js 的 writeOwned、session.execute、workerRead|對齊 inspect、serialize、readwrite complete、delta、handler 及主線收到，按分片數比對。先找重複序列化，若只慢在原生等待則不施工。不能略過重讀權威、舊頁、摘要或提前報成功。注入競寫和中止|回原驗證與序列化路徑|
+|C 前景，歷史 322 ms 但短程約 20 ms。showGame、progressionControls、schedulePCareerAction|先查合併、長工作和 RAF 佇列，若證明純展示重建才局部更新。保留 world、遮罩、request.id 重判與鎖，測切槽、過期回覆、連點。拒絕直接重套舊試作|恢復完整渲染與排程|
+|D 抽選，短程資格約 40 ms，有局部證據。tgDrawRecord、buildTgCareerEligibility、planTgDraw|現有共用 casts 已在正式鏈。先看資格掃描與曝光索引命中，僅考慮同一快照不變條件。主線和 Worker 多次呼叫可能已跨狀態，禁止跨權威快取。對比候選順序、權重、曝光、選中角色與 randomBefore/After|保留開工版 tg-draw.js|
+
+## Antigravity 接手指引
+
+- 先讀[四階段規劃](./CV5-NEXT-02-校務T-G串接效能優化四階段施工與跨Agent交接.md)。盤點 7ee1846d5d0e596d160fdb405304dbc64d5547f9，保留並核對並行文件至 fa219f090851e0e273fa2863ba5ad4dc4242be1c，短程收據 11e853aef94aa22dc3314e42f7c856b6ce515393。**本階段研究工具交付及本頁定稿前已核對的 GitHub HEAD 為 6c16cce6502fe43e9de080415e0dfbba80015d6a**。定稿提交以以下 Git 記錄解析，避免把前次 SHA 當成本頁自身 SHA。
+```sh
+git fetch origin work/v5-performance-optimization
+git rev-parse FETCH_HEAD
+git log -1 --format=%H --grep='finalize 2-A handoff' FETCH_HEAD -- docs/CODEX-V5-NEXT-02-A-瓶頸定位與交接報告.md
+git diff --name-status bd0ef5bff1d7b610f75eba495510615756eba5fc FETCH_HEAD
+```
+- 唯一優先動作是尋回原驗收方的 r10197 隔離副本，按上節先驗來源再重播。無檔就停止高二配對。可沿用 short.py 與已實測短程 JSON，late.py 僅預檢。原始事件收據不能替代原件。正式 src、web 和既有收據均未動，本階段沒有優化候選需回退。
+- 另獲 2-B 授權後先看 src/runtime/transactions.js 的 prepareDraft → execute(school-action)，先證明相同輸入、相同版本的純查詢重複，再試最小範圍重用。禁止合併或平行執行相依交易。
+- 2-C 另獲授權後，固定控制與候選 SHA、同機同 Chromium、資料、測試命名空間、視窗及探針，分離首次讀槽與暖命令，以新隔離副本交錯 AB/BA。保留全部逐筆時間與異常。g10206.click.t 減 g10204.click.t 為整段代理值，另核對 g10205 與前筆同 click、g10206 成功。普通操作分組，報樣本數、中位、最大，充足後才對完整樣本排序取 P95/P99，不加分段分位。另用無函式探針控制測量干擾。
+- 配對還須逐筆比較世界、V3 bytes、歷史、學業、RNG、曝光及事件結果，測三槽隔離、唯讀、owner/token/authority、revision/generation、CAS/ABA、STALE、ABORT、重送、原子失敗與重開。這些是後續計畫，本輪沒有跑高二安全回歸。實測無整段收益、退步或語意不符即撤候選，保留失敗收據。不得跳時、重造三年或共用別人 profile。僅原工作分支，推送前再核對，不得強推、發布或自行接續其他階段。

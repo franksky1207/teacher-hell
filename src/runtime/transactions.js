@@ -830,7 +830,7 @@ export function consumeExperimentalSuccessor(world,prior) {
 }
 const ledgerAppendOperations=new Set(['school-action','advance-time','academic','tg-career-draw','tg-career-start',
   'tg-career-confirm','tg-career-finish','p-adopt','p-draw','p-page','p-complete','phase21d-narration-page',
-  'phase20-avg-page','phase20-avg-finish','panel-settlement-read','finish-slot','plan-vacation']);
+  'phase20-avg-page','phase20-avg-finish','panel-settlement-read','read-semester-review','finish-slot','plan-vacation']);
 export function prepareWorldDraftForStoredCommit(saved,request,{tgSource=null,shareLedger=false}={}){
   const ops=request.operations;
   const append=shareLedger&&Array.isArray(ops)&&(
@@ -842,10 +842,19 @@ export function prepareWorldDraftForStoredCommit(saved,request,{tgSource=null,sh
    return append?withCompilerHistory(draft,saved,()=>withStoredDraftAcademicProjection(draft,saved,prepare)):{result:prepare(false)};};
   const {result,stage,stageHistory}=append?runCompilerWithDraftClones(run):run();
   const {receipt,duplicate}=result;
-  const world=append&&!duplicate?commitCompilerCow(result.world):result.world;
+  const strictReview=ops[0]?.type==='read-semester-review';
+  const world=append&&!duplicate?commitCompilerCow(result.world,{retainLedgerProof:!strictReview}):result.world;
   // The capability never comes from the request or the Worker message. Freeze
   // while the compiler still owns every mutable part of the proposal.
-  if(append&&!duplicate){sealStoredTransactionDraft(world);stage?.(world);stageHistory?.(world);emitCompilerDelta(world,saved);formalSuccessors.set(world,saved);}
+  if(append&&!duplicate){
+   sealStoredTransactionDraft(world);
+   // Review capture uses COW only for preparing an isolated proposal.
+   // It must take the original full validator and all-row physical fence,
+   // including review variants where the opening itself does not change.
+   if(!strictReview){
+    stage?.(world);stageHistory?.(world);emitCompilerDelta(world,saved);formalSuccessors.set(world,saved);
+   }
+  }
   return {world,receipt,duplicate};
 }
 

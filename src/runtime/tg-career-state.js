@@ -1,4 +1,4 @@
-import {compilerJournalProjection,forkJournalMap,forkJournalSet,firstJournalRow} from './history-query.js';
+import {compilerJournalProjection,forkJournalMap,forkJournalSet,firstJournalRow,lastJournalRow} from './history-query.js';
 import {BALANCE_21D,hasBalance21D} from '../player/phase21d-balance.js';
 import {storyAbilityAverage} from '../player/p-state.js';
 import {isDirectCareer} from './phase20-rules.js';
@@ -76,8 +76,14 @@ export function tgDrawRecord(w){
   selected:plan.selected.map(s=>({...s,sourceSha256:tgCareerStory(s.storyId).sha256})),
   zero:plan.selected.length===0?state.zeroIndex:null};
 }
+// UI and other read-only clients need only the newest lock on this day.
+// The draw compiler still builds the career-wide used-ID/RNG projection.
+function currentDraw(w){
+ if(ownedIndexes.has(w))return journal(w).dates.get(w.position.date);
+ return lastJournalRow(w,w.position.date,h=>h.type===entryType,'date')?.data;
+}
 /** 19-C can read a pinned, still-eligible current reservation; never a trial or result. */
-export function tgCurrentCareerReservation(w,lock=journal(w).dates.get(w.position.date)){
+export function tgCurrentCareerReservation(w,lock=currentDraw(w)){
  const row=lock?.selected.find(s=>s.slotId===w.position.slotId);
  if(!row)return null;
  const {storyId,sourceSha256,slotId,bindings,type}=row,story=tgCareerStory(storyId);
@@ -92,7 +98,7 @@ export function tgCareerProgress(w,enabled){
  if(!enabled)return {action:null,blocked:false,zeroLine:null};
  const day=tgCareerDay(w);
  if(!day.eligible)return {action:null,blocked:false,zeroLine:null};
- const lock=journal(w).dates.get(w.position.date);
+ const lock=currentDraw(w);
  if(!lock)return {action:{type:'tg-career-draw'},blocked:false,zeroLine:null};
  const current=lock.selected.find(s=>s.slotId===w.position.slotId);
  const finished=current?tgCareerStatus(w,{...current,date:lock.date}).finished:false;

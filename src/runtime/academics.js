@@ -603,7 +603,14 @@ export function academicSupportDue(s,date,activeIds=null){
  * courses. No calendar jumps, no instant final-day credits, no new world engine. */
 export function academicSupport(s,input,rng){
  need(s.version===2&&academicSupportDue(s,input.date,input.activeIds??null),'no due academic support or duplicate date');
- const active=id=>!input.activeIds||input.activeIds.includes(id),courses=()=>fullCourses(s).filter(item=>active(item.row.id));
+ const ids=Array.isArray(input.activeIds)?new Set(input.activeIds):null,active=id=>ids?ids.has(id):!input.activeIds||input.activeIds.includes(id);
+ // The selected course rows depend on identity, order and earned credit.
+ // Plan/mode/date edits in this operation never change those keys. A real
+ // makeup/annual award may change the winner, so invalidate before the next
+ // pass. Keep the current loop's snapshot exactly as on the original path.
+ let memo;
+ const courses=()=>memo??=fullCourses(s).filter(item=>active(item.row.id));
+ const award=input=>{const result=applyAcademic(s,input,rng);memo=null;return result;};
  s.supportDates??=[];s.supportDates.push(input.date);const out={prepared:[],makeups:[],plans:[],study:[],retakes:[],supplements:[],annual:[],expired:[]};
  const plan=({t,row,course:c})=>{
   if(!retakeRequestDue(s,c))return;
@@ -616,15 +623,15 @@ export function academicSupport(s,input,rng){
  };
  for(const t of Object.values(s.terms))if(t.closed&&!t.supportPrepared&&(!isSeniorTerm(t)||t.publishedAt&&input.date>=t.assessmentWindow.publicationDate)){
   t.supportPrepared=true;out.prepared.push(t.termId);
-  if(t.termId.endsWith('spring')&&(!isSeniorTerm(t)||t.studyCompletedAt))for(const row of t.results.filter(r=>s.students[r.id]&&active(r.id)))for(const c of row.courses){const a=s.terms[`${t.year}:autumn`]?.results?.find(r=>r.id===row.id)?.courses.find(a=>a.subject===c.subject);if(a&&!c.annual)out.annual.push({personId:row.id,subject:c.subject,...applyAcademic(s,{action:'annual-credit',termId:t.termId,personId:row.id,subject:c.subject,date:input.date},rng)});}
+  if(t.termId.endsWith('spring')&&(!isSeniorTerm(t)||t.studyCompletedAt))for(const row of t.results.filter(r=>s.students[r.id]&&active(r.id)))for(const c of row.courses){const a=s.terms[`${t.year}:autumn`]?.results?.find(r=>r.id===row.id)?.courses.find(a=>a.subject===c.subject);if(a&&!c.annual)out.annual.push({personId:row.id,subject:c.subject,...award({action:'annual-credit',termId:t.termId,personId:row.id,subject:c.subject,date:input.date})});}
   for(const item of courses().filter(item=>item.t===t)){const c=item.course;if(!c.earned&&c.makeupEligible)c.makeupDue=addDays(t.closedAt,2);else if(!c.earned)plan(item);}
  }
  for(const item of courses()){const {t,row,course:c}=item;if(!c.earned&&c.makeupDue&&input.date>=c.makeupDue&&!c.makeup&&input.studyAllowed!==false&&(!isSeniorTerm(t)||input.studyAllowed&&input.date<=t.assessmentWindow.makeupUntil)){
   if(input.date>addDays(t.closedAt,30)){c.makeupExpired=true;delete c.makeupDue;plan(item);out.expired.push({personId:row.id,subject:c.subject});continue;}
-  out.makeups.push({personId:row.id,termId:t.termId,subject:c.subject,...applyAcademic(s,{action:'makeup',termId:t.termId,personId:row.id,subject:c.subject,date:input.date},rng)});if(!c.earned)plan(item);
+  out.makeups.push({personId:row.id,termId:t.termId,subject:c.subject,...award({action:'makeup',termId:t.termId,personId:row.id,subject:c.subject,date:input.date})});if(!c.earned)plan(item);
  }}
  // A later spring makeup may improve the annual average even if it still fails.
- for(const {t,row,c} of annualReviews(s,active))out.annual.push({personId:row.id,subject:c.subject,...applyAcademic(s,{action:'annual-credit',termId:t.termId,personId:row.id,subject:c.subject,date:input.date},rng)});
+ for(const {t,row,c} of annualReviews(s,active))out.annual.push({personId:row.id,subject:c.subject,...award({action:'annual-credit',termId:t.termId,personId:row.id,subject:c.subject,date:input.date})});
  for(const item of courses())if(retakeRequestDue(s,item.course))plan(item);
  // Rebuild after makeup/annual decisions: earned credits may change deduplication.
  // From here, grouping changes only modes; a student's study cannot change another

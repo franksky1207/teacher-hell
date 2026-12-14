@@ -26,8 +26,14 @@ export function validateData(value){
     }
     return;
   }
-  assertShape(value,Object.keys(value??{}));
-  for(const key of Object.keys(value))validateData(Object.getOwnPropertyDescriptor(value,key).value);
+  // In an unconstrained JSON object the schema is its own enumerable data
+  // keys. One descriptor walk proves the same shape and validates every child.
+  if(!value||typeof value!=='object'||Object.getPrototypeOf(value)!==Object.prototype)throw new TypeError('Invalid player object shape');
+  for(const key of Reflect.ownKeys(value)){
+    const d=Object.getOwnPropertyDescriptor(value,key);
+    if(typeof key!=='string'||!d?.enumerable||!Object.hasOwn(d,'value'))throw new TypeError('Invalid player object shape');
+    validateData(d.value);
+  }
 }
 // Canonical JSON data only: rejects getters, symbols, undefined and non-finite numbers.
 export function canonicalData(value) {

@@ -33,7 +33,7 @@ function ref(value, kind, path) {
  */
 export function createId(kind, parts) {
   if (!kinds.has(kind)) fail('id.kind', 'unknown namespace');
-  canonicalData(parts);
+  validateData(parts);
   list(parts, 'id.parts', text, { empty: false });
   return `${kind}:${JSON.stringify(parts)}`;
 }
@@ -41,7 +41,11 @@ export function validateId(value, kind) {
   if (!kinds.has(kind) || typeof value !== 'string' || !value.startsWith(`${kind}:`)) fail('id', 'wrong namespace');
   let parts;
   try { parts = JSON.parse(value.slice(kind.length + 1)); } catch { fail('id', 'invalid tuple'); }
-  if (createId(kind, parts) !== value) fail('id', 'noncanonical encoding');
+  // JSON.parse already produced dense local data. Keep tuple shape,
+  // identifier and exact canonical spelling checks without walking it as
+  // a caller-supplied array a second time.
+  list(parts, 'id.parts', text, { empty: false });
+  if (`${kind}:${JSON.stringify(parts)}` !== value) fail('id', 'noncanonical encoding');
   return value;
 }
 

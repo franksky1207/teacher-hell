@@ -221,12 +221,12 @@ export function syncWorldKnowledgeReferences(world){
 import {beginDraft,finishDraft} from './tracked-cow.js';
 const immutableInputs=new WeakSet(),checkedInputs=new WeakSet(),ledgerOrigins=new WeakMap();
 const experimentalCowBase=new WeakMap();
-export function commitCompilerCow(world){
+export function commitCompilerCow(world,{retainLedgerProof=true}={}){
  const base=experimentalCowBase.get(world);
  if(!base)return world;
  experimentalCowBase.delete(world);
  const started=performance.now(),clean=finishDraft(world),r=runtimeOf(base);
- ledgerOrigins.set(clean,{history:r.history,commits:r.commits,identity:base.identity,versions:base.versions,revision:r.revision});
+ if(retainLedgerProof)ledgerOrigins.set(clean,{history:r.history,commits:r.commits,identity:base.identity,versions:base.versions,revision:r.revision});
  globalThis.phase26gPerf?.('cow-materialize',started,{revision:runtimeOf(clean).revision});
  return clean;
 }

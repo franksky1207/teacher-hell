@@ -1,0 +1,73 @@
+{
+  "source": "0501beb5cdc34bc0c1ad95b2b50c0497af6f3f3c",
+  "productionRuntimeIntegrated": true,
+  "soleFormalG3EngineCandidate": "V5",
+  "candidateDecisionNotPublication": true,
+  "runtimeAnchors": {
+    "src/changes/transaction-cow.js": "d43df093193d302c279cfca68f07d10e73c64a00",
+    "src/runtime/commit-index.js": "34d587522ae1595787589df45213b7a126d0630d",
+    "src/runtime/recorded-delta.js": "ccb1ddbd87e09c85d8d9d970af441e875d7d5067",
+    "src/runtime/transactions.js": "51b337156997695b4162d3c389bd1d208437f764",
+    "src/storage/format.js": "486acb38ebaa05df8a8bf6e94e33492b26085060",
+    "src/storage/indexeddb.js": "b56d8cc76d3f96724ead5822db450bdf20066e17",
+    "src/storage/materialized.js": "3317bc1c54d0a607a9efcdb5220ddbe64f593565",
+    "src/storage/session.js": "0ac84b0daef18d893cd84aa2e46dfcca4fc0e835",
+    "web/archived-slot-view.js": "f94dece0fc620d8b409a5645c12de287d103773f",
+    "web/game.js": "2481ccdb1843abaf8caf068f682c52ff20b1a0a7",
+    "web/player-download-ui.js": "c4bb41d3fd3907c85e1d4b5f2e88ff604be64f69",
+    "web/player-resource-sw.js": "f31ed53b72f72b3dc5a71bd0e0d9fb325275b570",
+    "web/progress-worker.js": "e983ecdefe82f22dd0fbd5845873601beaee2437",
+    "web/save-reading-session.js": "933d0f2a78ee825075e709c5a84f40f7556a84e9"
+  },
+  "portableSave": "V3, manual JSON and gzip; no automatic cloud or scheduled backup",
+  "publicPlayerDatabase": {
+    "adapterNamespace": "test",
+    "testId": "preview-no-events",
+    "prefix": "teacher-hell:test:preview-no-events:v1",
+    "slots": [
+      1,
+      2,
+      3
+    ],
+    "isolatedAssemblyTestId": "three-page-formal-candidate-v1"
+  },
+  "nativeLayout": "materialized-v5; previous legacy gzip/plain reader supported; first successful eligible write migrates. Old runtime cannot read or overwrite a migrated slot; maintain native layout and restore portable backup elsewhere.",
+  "protections": [
+    "Official V3 strict decode and complete opening/ending checks",
+    "Per-slot IndexedDB state and pages in one readwrite transaction",
+    "revision, enduring generation, physical authority, CAS/ABA",
+    "Completed archive receives a projected view only; pending summer progression remains guarded",
+    "RNG, gameplay and admission rules unchanged by 27-A; historical legal pair tests are scoped, not complete end to end"
+  ],
+  "playerRecovery": [
+    "Keep a working compatible V5 runtime",
+    "Manually export JSON or gzip, retain the original separately and record V3 SHA-256 and revision",
+    "If the older version does not support gzip, decompress a copy offline before handing it to old V3 importer",
+    "Import to a verified empty other slot, or use an isolated browser profile when all three are occupied",
+    "Restart, validate contents/revision and re-export to verify SHA-256; never overwrite/delete the V5 native slot, IndexedDB or old cache"
+  ],
+  "historicalPerformance": {
+    "source": "docs/26-V5-第三輪效能精修.md",
+    "ordinaryOperationP95Ms": 441.3,
+    "lateNavigationToReadyS": 16.69,
+    "lateSlotSelectToReadyS": 14.736,
+    "termReviewConfirmationS": 3.101,
+    "slowestSchoolAndTGChainS": 1.585,
+    "remeasuredThisPhase": false
+  },
+  "classification": {
+    "confirmedNewPerformanceProductDefect": false,
+    "previouslyConfirmedFixed": [
+      "V5 native large archive export and direct read-only opening failed in former versions; use 27-G3-02/03 receipts"
+    ],
+    "usableNonTargets": [
+      "ordinary latency, cold launch, selected-slot readiness, term review, worst chained operation remain above ideal; performance can be optimized after formalization"
+    ],
+    "unvalidated": [
+      "V5 high-three and full admissions end to end",
+      "low-memory devices and large multi-operation stability",
+      "historical RAM-backed renderer crash exact cause and transaction outcome"
+    ]
+  },
+  "policy": "功能正確、資料安全／相容、正常可用、可重建與回復優先；未達理想效能不是永久阻擋，嚴重阻礙操作的真實問題仍由 27-B 裁決。G3 放行需 27-B 與 27-C；V5 未發布。"
+}

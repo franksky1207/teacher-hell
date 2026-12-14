@@ -1,0 +1,91 @@
+{
+  "candidate": "0501beb5cdc34bc0c1ad95b2b50c0497af6f3f3c",
+  "kind": "existing-receipt-index-not-new-browser-results",
+  "naturalCompletedSample": {
+    "revision": 18701,
+    "bytes": 223196151,
+    "sha256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41",
+    "historyRows": 59040
+  },
+  "observations": [
+    {
+      "source": "26-F",
+      "scope": "舊可攜 V3 及舊實體布局上的 30／120 秒實等閱讀、快取生命週期、Worker 停止後恢復、CAS／ABA、跨槽大檔往返。現候選新實體 layout 與唯讀入口不同，必須同版代表確認。"
+    },
+    {
+      "source": "V5 三輪與主線整合",
+      "scope": "合法短流程可攜 V3 逐位元、正式輸入輸出及推進、原生移轉與中止、競爭、跨槽及開局前像。不是高三與全升學組合的新版端到端。"
+    },
+    {
+      "source": "27-G3-01",
+      "scope": "舊 gzip 槽與 V5 原生布局的 renderer 異常對照；不代表此版仍有同一匯出失敗，也未確認 OOM。"
+    },
+    {
+      "source": "27-G3-02",
+      "scope": "正式 Chromium JSON／gzip、跨空槽、冷重啟與原 SHA-256，含舊布局相容；原完成槽正常開啟問題後於 G3-03 處理。"
+    },
+    {
+      "source": "27-G3-03",
+      "scope": "r18701 選單正常唯讀 27.348 秒、重啟 26.731 秒、損毀拒讀與開局／總評／去向；原驗證及安全回歸。同次一筆 RAM 磁碟 JSON 進入 renderer crash。"
+    },
+    {
+      "source": "27-G3-04",
+      "scope": "兩輪成功對照與原檔前後 SHA；崩潰後目標槽落盤未知，未證實資料損害、UI 誤報或一般玩家環境可重現。純證據回顧，未重跑。"
+    }
+  ],
+  "linkedReceipts": [
+    {
+      "path": "research/phase26f/safety-test-index.json",
+      "gitBlob": "ebc7f4a320a5e751bcf06b2c466d6c3980bd3991"
+    },
+    {
+      "path": "research/phase26f/reading-browser.json",
+      "gitBlob": "cd25d1885d6276a79c12f0440254f3010800603a"
+    },
+    {
+      "path": "research/phase26f/roundtrip-browser.json",
+      "gitBlob": "a77cbc47dff3da36d91ab9c4c88576eb2c28960a"
+    },
+    {
+      "path": "research/phase26v5-refinement-3/native-idb.json",
+      "gitBlob": "96b77a735be0f155dd814c229d5d905c5c224548"
+    },
+    {
+      "path": "research/phase27-g3/27-G3-01/paired-v5.json",
+      "gitBlob": "9122438e907c31ad1361bb3e841b64f67aeffd23"
+    },
+    {
+      "path": "research/phase27-g3/27-G3-02/chromium-roundtrip.json",
+      "gitBlob": "5c107ae5ff8a25514653ae6f4858ce4102200809"
+    },
+    {
+      "path": "research/phase27-g3/27-G3-03/chromium-archive-and-exports.json",
+      "gitBlob": "443caed3eb4a8053e425cff5a4bca78028065f18"
+    },
+    {
+      "path": "research/phase27-g3/27-G3-03/chromium-safety.json",
+      "gitBlob": "ab72704c471805d02dbe4d706faf8228d2b84bb8"
+    },
+    {
+      "path": "research/phase27-g3/27-G3-03/frozen-guards.json",
+      "gitBlob": "842d00660d38d56a6c4fd0981577dc0fb3dd334b"
+    },
+    {
+      "path": "research/phase27-g3/27-G3-04/evidence-index.json",
+      "gitBlob": "a87cd0ecf59f331ff27dd00ca7413de445715728"
+    }
+  ],
+  "linkedReports": [
+    "docs/27-V5整合後驗收差異與接續說明.md",
+    "docs/26-V5-第五代全面增量驗證器.md",
+    "docs/26-V5-第二輪效能精修.md",
+    "docs/26-V5-第三輪效能精修.md",
+    "docs/26-27-全分支正式整合與退役交接報告.md",
+    "docs/27-G3-01-223MB完成存檔Chromium匯出異常調查.md",
+    "docs/27-G3-02-大型存檔匯出修復與gzip壓縮備份.md",
+    "docs/27-G3-03-大型完成槽唯讀開啟修復.md",
+    "docs/27-G3-04-大型JSON匯入最後確認與風險收束.md",
+    "docs/26-F-大型存檔查閱快取生命週期補修與驗收-20261213.md"
+  ],
+  "reuse": "只憑確切覆蓋範圍引用，非全候選 Chromium 重跑。不得重建自然生涯或為同一風險再做大型匯入壓測。"
+}

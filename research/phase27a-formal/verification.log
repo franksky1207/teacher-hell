@@ -1,0 +1,135 @@
+
+### check.log
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> check
+> node scripts/project.js check
+
+PASS syntax: 583 JavaScript files; architecture: 286 runtime modules; no cycles/boundary violations.
+
+### build1.log
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> build
+> node scripts/project.js build
+
+PASS syntax: 583 JavaScript files; architecture: 286 runtime modules; no cycles/boundary violations.
+PASS build: 3839 files + deterministic manifest; engineering preview only, no deployment.
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+### build2.log
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> build
+> node scripts/project.js build
+
+PASS syntax: 583 JavaScript files; architecture: 286 runtime modules; no cycles/boundary violations.
+PASS build: 3839 files + deterministic manifest; engineering preview only, no deployment.
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+### node.log
+✔ partial download persists; closed tab or network loss resumes whole files without re-fetch (21.317265ms)
+✔ pause and cancel do not discard validated files or publish incomplete pointers (6.920128ms)
+✔ changed and added files fetched; bad hash prevents activation; old release and removals stay available (8.28543ms)
+✔ deep validation catches damage despite the expected local header and repairs only that file (3.311177ms)
+✔ catalog hash and release index commitments must both match (2.36212ms)
+✔ resource management counts each stored byte once and removes only its own regenerable files (1.772676ms)
+✔ download and clear share a root-specific mutation lock (0.379086ms)
+✔ before activation freshness failure keeps prior release and the verified staged file (3.018553ms)
+✔ quota failure preserves the previously active release and does not loop retries (3.800915ms)
+✔ aliases, rename and changed dependencies reuse one verified blob across releases (3.349644ms)
+✔ verified transport writes individual digest entries once and never caches the container (3.462475ms)
+✔ missing or damaged pack falls back without accepting bytes under the wrong digest (2.835081ms)
+✔ pause within a pack persists only its verified members; resume fetches only the missing member (2.701219ms)
+✔ pack validation rejects duplicate, non-content-addressed and malformed members (1.303823ms)
+✔ record disappearing before activation is not falsely marked complete (2.767939ms)
+✔ hash-valid container with a wrong member still falls back to verified individual bytes (4.63862ms)
+✔ identical, first run, additions and deferred removals (2.327411ms)
+✔ same size changed content, damaged local bytes and absent files (0.457909ms)
+✔ dependency changes are independent from bytes, incomplete targets are reported (0.357403ms)
+✔ reject malformed headers, paths, duplicate files, dependencies and invalid metadata (0.59637ms)
+✔ same device contract for all slots and directions, diff across profiles (0.669123ms)
+✔ source identity is deterministic and one changed story changes its family and release digest (31.139287ms)
+✔ source identity refuses missing, duplicated, relocated or substituted stories (27.411121ms)
+✔ three consumers refuse equal release labels with different bytes, missing or duplicate pages (7.374283ms)
+✔ isolated bootstrap requires the common release and both actual reader index hashes before import (6.304845ms)
+✔ rollout inventory rejects protected files, partial inventories, deletion and size overflow (7.123868ms)
+✔ Pages skips engineering pages and asset notes without excluding school artwork (0.241527ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 849.98657
+
+### overlay-reconciled.log
+changed index entries G0904 T6-015 T6-144 delta bytes 4418
+prior alias refinement: preview/web/player-download-ui.js -> preview/web/player-download-ui.r-663cc8d9281e8544.js
+prior alias refinement: preview/web/player-resource-contract.js -> preview/web/player-resource-contract.r-663cc8d9281e8544.js
+prior alias refinement: preview/web/player-resource-store.js -> preview/web/player-resource-store.r-663cc8d9281e8544.js
+iPhone: prior closure rejected: Unreachable player resource preview/manifest-6808d906964b912f.json
+iPad: prior closure rejected: Unreachable player resource preview/manifest-6808d906964b912f.json
+Desktop: prior closure rejected: Unreachable player resource preview/manifest-6808d906964b912f.json
+{
+  "playerManifest": "preview/player-resources-e3a30f8ebb620d91.json",
+  "playerManifestSHA256": "900e7b3f25ed9869e94c96c73dee8d7bbf4a2d0df94bcefaf4a24a66a0855859",
+  "playerBaseline": "663cc8d9281e8544b887db6918e849c0b6437457828fe4402d1cf09ac8c45082",
+  "base": "3d62c9355e4aec03128377f69752bb9007c39d25",
+  "sourceCommit": "0501beb5cdc34bc0c1ad95b2b50c0497af6f3f3c",
+  "releaseId": "e3a30f8ebb620d917310b73d7b840c84b2098da56ff40a1b2d6f4d4f033db219",
+  "beforeBytes": 788315023,
+  "afterBytes": 793066447,
+  "growthBytes": 4751424,
+  "playerEntries": [
+    "/",
+    "/preview/"
+  ],
+  "add": 152,
+  "replace": 11,
+  "delete": 0,
+  "reuse": 4316,
+  "assetReuse": 462,
+  "changedByArea": {
+    "index.html": 1,
+    "player-resource-sw.js": 1,
+    "preview": 142,
+    "stories": 5,
+    "studio": 13,
+    "three-page-release.json": 1
+  }
+}
+
+
+### closure.log
+900e7b3f25ed9869e94c96c73dee8d7bbf4a2d0df94bcefaf4a24a66a0855859 4386 {
+  entry: 3,
+  G: 1752,
+  P: 618,
+  narration: 3,
+  T: 648,
+  release: 3,
+  module: 263,
+  style: 10,
+  background: 216,
+  npc: 18,
+  student: 220,
+  music: 7,
+  guide: 2,
+  calibration: 1,
+  worker: 1,
+  index: 3,
+  'P-detail': 618
+} shared 4170 629030859
+iPhone 4278 694562407
+iPad 4278 694370409
+Desktop 4278 694370409

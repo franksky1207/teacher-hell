@@ -19,5 +19,32 @@
     "Verify /, /preview/, /stories/, /studio/ share release and manifest, validate runtime/worker scopes, read one representative story and open studio.",
     "Use isolated profile for short V3 export/import and hash, offline and resource-download representative. No operations on existing players’ IDB."
   ],
-  "rollbackTrigger": "Verified availability/resource integrity regression or save-safety breach; stop, use approved forward rollback with immutable dependencies retained; revalidate every entry and storage protection."
+  "rollbackTrigger": "Verified availability/resource integrity regression or save-safety breach; stop, use approved forward rollback with immutable dependencies retained; revalidate every entry and storage protection.",
+  "nextStageDecision20261214": {
+    "status": "planning-only; 27-D not authorized",
+    "decision": "Exactly three user-facing sites: root game /, story library /stories/, studio /studio/. Retire /preview/ as an independent playable game entry, without deleting its still-required shared files.",
+    "userFacingEntries": [
+      "/",
+      "/stories/",
+      "/studio/"
+    ],
+    "legacyPreview": "Do not expose /preview/ as a separate playable game; decide safe redirect, retirement or compatibility entry based on audited SW navigation behavior and legacy bookmarked/open tabs.",
+    "sharedSourceAndRelease": "All three public sites must use same pinned source commit and compatible shared release ID; separate entry programs are legitimate, and shared content is not equivalent to shared IndexedDB or shared runtime state.",
+    "preImplementationChecks": [
+      "Audit actual source for root and preview slot namespace, IndexedDB name and version, storage keys, save slots, URL-origin/scope assumptions, and actual behavior before claiming old saves automatically appear at root.",
+      "Audit /preview/ dependency graph for module manifests, resource packs, assets, release/version files, player navigation workers and their scopes. Do not delete the directory or an immutable resource that any live or old client needs.",
+      "Review legacy preview bookmarks, open tabs, offline clients, in-progress downloads and update/retry paths including REL-18; do not redirect a client into an unsafe version/slot interpretation.",
+      "Choose explicit non-destructive continuation or migration for legacy preview saves only after verifying actual namespace; when migrating require backup/readback, atomic transaction or reversible copy, idempotency, slot conflict handling, no overwriting of newer saves, and isolated profile tests. If namespace already shared, document evidence and do not invent migration.",
+      "Root /, stories/, studio/ must remain release-consistent; /preview/ resources may continue to exist internally even though its public game entry is retired.",
+      "Retirement and any product/build input change invalidate 27-C's previously pinned manifest, release ID, Pages delta, projected tree and rollback proof; recalculate and revalidate before any authorized deployment.",
+      "Update REL-34 disposition with observed behavior and evidence; never silently erase historical exception. Review the 27-C G3 seal delta and only retest impacted portions; preserve historic acceptance evidence."
+    ],
+    "acceptanceCriteria": [
+      "Only three distinct user-facing website entrances; /preview/ does not provide a second standalone game, with safe behavior for bookmarks and legacy clients.",
+      "No loss, unwanted merge or overwrite of any player slot from preview/root transition; do not clear IndexedDB or Cache Storage.",
+      "Shared source/release, root download/offline, SW scopes, REL-18 interrupted update and two tools' access remain correct.",
+      "Fresh final release manifest, hashes, delta dry-run and rollback proof match the exact release after changes; confirm all three main entries via isolated browser."
+    ],
+    "authorizationBoundary": "Record this as an approved future requirement only. Do not start 27-D, edit production code or gh-pages, release, deploy, or change the G3 seal under this documentation update."
+  }
 }

@@ -53,30 +53,55 @@ import {sameToken} from '../src/storage/format.js';
 export const storageAuthorityMatches=(saved,live)=>Array.isArray(saved)&&Array.isArray(live)&&
  saved.length===live.length&&saved.every((field,index)=>field===live[index]);
 
-export function createSessionProjectionCache({maxEntries=12}={}){
+export const SESSION_PROJECTION_LIMIT=6*1024*1024;
+
+export function createSessionProjectionCache({maxEntries=12,maxBytes=SESSION_PROJECTION_LIMIT}={}){
  const entries=new Map();
- let owner=null,slot=null,token=null,authority=null;
- const clear=()=>{entries.clear();owner=null;slot=null;token=null;authority=null;};
+ let bytes=0,owner=null,slot=null,token=null,authority=null;
+ const clear=()=>{entries.clear();bytes=0;owner=null;slot=null;token=null;authority=null;};
  const matches=ctx=>!!ctx&&ctx.owner!=null&&owner===ctx.owner&&slot===ctx.slot&&
   sameToken(token,ctx.token)&&(ctx.authority?storageAuthorityMatches(authority,ctx.authority):authority===null);
+ const evictOldest=()=>{
+  const oldest=entries.entries().next();
+  if(oldest.done)return false;
+  const [oldKey,oldEntry]=oldest.value;
+  entries.delete(oldKey);
+  bytes-=oldEntry.charged;
+  return true;
+ };
  return {
   clear,
   get size(){return entries.size;},
+  get bytes(){return bytes;},
   get(ctx,key){
    if(!matches(ctx)){clear();return undefined;}
-   return entries.get(key);
+   if(!entries.has(key))return undefined;
+   const entry=entries.get(key);
+   entries.delete(key);
+   entries.set(key,entry);
+   return entry.value;
   },
   set(ctx,key,value){
-   if(!ctx||ctx.owner==null)return;
+   if(!ctx||ctx.owner==null||maxEntries<=0||maxBytes<=0)return false;
    if(!matches(ctx)){
     clear();
     owner=ctx.owner;slot=ctx.slot;
     token=ctx.token?structuredClone(ctx.token):null;
     authority=ctx.authority?[...ctx.authority]:null;
    }
-   if(entries.has(key))entries.delete(key);
-   else if(entries.size>=maxEntries)entries.delete(entries.keys().next().value);
-   entries.set(key,value);
+   const charged=projectionCost(value,maxBytes);
+   if(charged===null)return false;
+   if(entries.has(key)){
+    const prev=entries.get(key);
+    entries.delete(key);
+    bytes-=prev.charged;
+   }
+   while(entries.size>=maxEntries||bytes+charged>maxBytes){
+    if(!evictOldest())break;
+   }
+   entries.set(key,{value,charged});
+   bytes+=charged;
+   return true;
   }
  };
 }

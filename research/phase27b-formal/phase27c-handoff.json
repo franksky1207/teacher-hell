@@ -4,21 +4,15 @@
   "pagesBase": "a717b518a719916b0be8cad138861a30002d12b2",
   "adjudicatedTotal": 313,
   "stats": {
-    "same-candidate-pass": 174,
+    "same-candidate-pass": 194,
     "historical-carried": 77,
-    "failed-or-pending": 2,
-    "unverified": 53,
+    "unverified": 35,
     "formal-scope-exception": 7
   },
-  "blockers": [
-    {
-      "id": "REL-18",
-      "reason": "本次正式舊版全量下載與舊槽匯出成功；候選清單及 sidecar 回 HTTP 200 後 renderer 崩潰，未到注入 503／復線。歷史 150 秒未就緒根因仍未知，更新後三槽與兩工具站未對帳。"
-    }
-  ],
-  "readyFor27C": false,
+  "blockers": [],
+  "readyFor27C": true,
   "remainingMinimum": [
-    "先取得具足夠持久空間、可留 renderer 退出診斷的隔離環境。若基準仍在，沿用同一 localhost origin，只補候選清單後的崩潰定位與正式復線、版本切換、三槽和兩工具站對帳。不要反覆從零下載。"
+    "27-C 須以最新 main SHA 重新計算並封版最終 releaseId、three-page-release.json、preview/release.json、preview/player-resources-*.json 與 manifest-*.json（因 web/player-download-ui.js 已修補）。"
   ],
   "knownPerformance": "沿用 27-A；P95 441.3 ms、選槽 14.736 s 等非本輪性能重測，未因此停用 V5。",
   "browserReleaseHash": "e0432d62802891497837e90694618e9117ae2666140fe1ce4e2a262f1cd65476",
@@ -32,7 +26,10 @@
     "testOnlyFiles": [
       "test/cohort.test.js"
     ],
-    "engineChanges": false
+    "engineChanges": true,
+    "patchedRuntimeFile": "web/player-download-ui.js",
+    "patchedIsolatedReleaseId": "58bf37dbab8923a4273802ed202341d1fca3e0c7eec26decd6882fe1c66d9d28",
+    "antigravityReview": "antigravity-cross-environment-review.json"
   },
   "finalReview": "final-blocker-review.json",
   "rel18FinalReceipt": "rel18-final-timing.json",

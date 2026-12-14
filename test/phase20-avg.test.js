@@ -28,11 +28,14 @@ test('Special AVG pure view binds departing student, reachable pages and the act
  const w=createIntegratedDirectOpening({abilityDraft:createDirectAbilityDraft(75,'normal'),seed:75,difficulty:'normal',subject:'數學',taipeiDate:'2026-12-09',careerKey:'phase20-avg-projection'});
  const n=w.numeric.evolution.world,personId=n.classroom.studentIds[0],gender=n.registry.profiles[personId].gender;
  const h=w.extensions['teacher-hell/world'].history;
- h.push({type:'school-movement-check',id:'sample-out',data:{direction:'out',personId,gender},at:w.position});
+ h.push({type:'school-movement-check',id:'sample-no-order',data:{direction:'out',personId,gender},at:w.position});
+ assert.equal(pendingPhase20Avg(w),null);
+ h.pop();
+ h.push({type:'school-movement-check',id:'sample-out',order:h.length+1,data:{direction:'out',personId,gender},at:w.position});
  assert.equal(pendingPhase20Avg(w).page,0);
  assert.throws(()=>planPhase20Avg(w,{type:'phase20-avg-finish',sourceId:'sample-out'}),{code:'PHASE20_AVG_PENDING'});
  assert.throws(()=>planPhase20Avg(w,{type:'phase20-avg-page',sourceId:'sample-out',direction:'previous'}),{code:'PHASE20_AVG_PENDING'});
- h.push({type:'phase20-avg-page',data:{sourceId:'sample-out',page:3}});
+ h.push({type:'phase20-avg-page',order:h.length+1,data:{sourceId:'sample-out',page:3}});
  const view=projectPhase20Avg(w);
  assert.equal(view.personName,n.registry.profiles[personId].displayName);
  assert.ok(view.seat>=1&&view.seat<=20);

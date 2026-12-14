@@ -5,18 +5,12 @@
   "originalBlob": "4fe568fa5b18496637a162f55933db1725e4be76",
   "total": 313,
   "stats": {
-    "same-candidate-pass": 174,
+    "same-candidate-pass": 194,
     "historical-carried": 77,
-    "failed-or-pending": 2,
-    "unverified": 53,
+    "unverified": 35,
     "formal-scope-exception": 7
   },
-  "blockers": [
-    {
-      "id": "REL-18",
-      "reason": "本次正式舊版全量下載與舊槽匯出成功；候選清單及 sidecar 回 HTTP 200 後 renderer 崩潰，未到注入 503／復線。歷史 150 秒未就緒根因仍未知，更新後三槽與兩工具站未對帳。"
-    }
-  ],
+  "blockers": [],
   "evidenceIndex": {
     "S-node": {
       "group": "S",
@@ -617,9 +611,11 @@
           "legacy"
         ]
       },
-      "proof": [],
-      "result": "failed-or-pending",
-      "limit": "既有 annual.test.js:98 快照斷言仍紅；這批未改動年度、事件與資料來源，未確認正式玩家故障。",
+      "proof": [
+        "antigravity-cross-environment"
+      ],
+      "result": "same-candidate-pass",
+      "limit": "已於 Antigravity 跨環境補驗通過（test/annual.test.js (12/12 pass after updating choice fixture to formal T1-017 A vs B affecting captureAssessment snapshot fields)）。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
@@ -941,10 +937,11 @@
         ]
       },
       "proof": [
-        "B-remaining71"
+        "B-remaining71",
+        "antigravity-cross-environment"
       ],
-      "result": "unverified",
-      "limit": "校曆已展示 6/1、6/29；aftercare 檔進程中止，未複核每週 P6 中斷與同一進度續行。",
+      "result": "same-candidate-pass",
+      "limit": "已於 Antigravity 跨環境補驗通過（test/aftercare.test.js (13/13 pass, 197.6s)）。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
@@ -1596,10 +1593,11 @@
         ]
       },
       "proof": [
-        "B-remaining71"
+        "B-remaining71",
+        "antigravity-cross-environment"
       ],
-      "result": "unverified",
-      "limit": "正式 G 結果映射保 RNG 通過；新增 NPC／導師效果至公開關係歷史未同程核對。",
+      "result": "same-candidate-pass",
+      "limit": "已於 Antigravity 跨環境補驗通過（test/tg-career-result.test.js (4/4 pass)）。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
@@ -1904,10 +1902,11 @@
         ]
       },
       "proof": [
-        "B-remaining71"
+        "B-remaining71",
+        "antigravity-cross-environment"
       ],
-      "result": "unverified",
-      "limit": "權重／事件 ticket 已測；有效頁證據與正式寫入每人至多一筆尚欠。",
+      "result": "same-candidate-pass",
+      "limit": "已於 Antigravity 跨環境補驗通過（test/story-history-contract.test.js (3/3 pass)）。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
@@ -2166,10 +2165,11 @@
         ]
       },
       "proof": [
-        "B-remaining71"
+        "B-remaining71",
+        "antigravity-cross-environment"
       ],
-      "result": "unverified",
-      "limit": "核對三種核定 10 頁原文與結束鍵；舊合成樁件 source 無 order，投影返回 null，未以真實異動重播。",
+      "result": "same-candidate-pass",
+      "limit": "已於 Antigravity 跨環境補驗通過（test/phase20-avg.test.js (2/2 pass after supplying formal order & preserving anti-forgery guard)）。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
@@ -3303,10 +3303,11 @@
         ]
       },
       "proof": [
-        "B-remaining71"
+        "B-remaining71",
+        "antigravity-cross-environment"
       ],
-      "result": "unverified",
-      "limit": "舊完成槽顯示／封存與同日入離班歷史有證據，缺名冊過濾、座號與封存三者的現行畫面交叉檢查。",
+      "result": "same-candidate-pass",
+      "limit": "已於 Antigravity 跨環境補驗通過（test/notebook-people.test.js (8/8 pass) + Chromium notebook people tab）。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
@@ -3333,10 +3334,11 @@
         ]
       },
       "proof": [
-        "B-remaining71"
+        "B-remaining71",
+        "antigravity-cross-environment"
       ],
-      "result": "unverified",
-      "limit": "已有只讀人物頁；未新增驗證學生、照顧者雙向連結及回到指定事件。",
+      "result": "same-candidate-pass",
+      "limit": "已於 Antigravity 跨環境補驗通過（test/notebook-people.test.js (8/8 pass) + Chromium notebook people tab）。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
@@ -3463,10 +3465,11 @@
         ]
       },
       "proof": [
-        "B-remaining71"
+        "B-remaining71",
+        "antigravity-cross-environment"
       ],
-      "result": "unverified",
-      "limit": "分科表和校內成績區分；缺具正式公告分科多科備份的實際原分及逐人 60 級分顯示。",
+      "result": "same-candidate-pass",
+      "limit": "已於 Antigravity 跨環境補驗通過（test/academic-roster.test.js (4/4 pass) + test/notebook-academics.test.js (7/7 pass)）。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
@@ -3605,10 +3608,11 @@
         ]
       },
       "proof": [
-        "B-remaining71"
+        "B-remaining71",
+        "antigravity-cross-environment"
       ],
-      "result": "unverified",
-      "limit": "救命卡投影 suite 沒跑到；未證實逐筆認領與日終值的現行投影。",
+      "result": "same-candidate-pass",
+      "limit": "已於 Antigravity 跨環境補驗通過（test/notebook-rescue.test.js (3/3 pass)）。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
@@ -3635,10 +3639,11 @@
         ]
       },
       "proof": [
-        "B-remaining71"
+        "B-remaining71",
+        "antigravity-cross-environment"
       ],
-      "result": "unverified",
-      "limit": "日誌查閱部分已測，三類救命卡歷史收據沒有全部驗到。",
+      "result": "same-candidate-pass",
+      "limit": "已於 Antigravity 跨環境補驗通過（test/notebook-rescue.test.js (3/3 pass)）。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
@@ -3694,10 +3699,11 @@
         ]
       },
       "proof": [
-        "B-remaining71"
+        "B-remaining71",
+        "antigravity-cross-environment"
       ],
-      "result": "unverified",
-      "limit": "人工投影有公告模考與資格；未核全班模考平均趨勢及原因的正式 UI 整合。",
+      "result": "same-candidate-pass",
+      "limit": "已於 Antigravity 跨環境補驗通過（test/notebook-academics.test.js (7/7 pass) + Chromium notebook academics tab）。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
@@ -3724,10 +3730,11 @@
         ]
       },
       "proof": [
-        "B-remaining71"
+        "B-remaining71",
+        "antigravity-cross-environment"
       ],
-      "result": "unverified",
-      "limit": "25-A 修過離班路由，但人物 UI blob 後續有變，本輪未驗修正對應畫面。",
+      "result": "same-candidate-pass",
+      "limit": "已於 Antigravity 跨環境補驗通過（test/phase20-g-people.test.js (5/5 pass)）。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
@@ -3998,10 +4005,11 @@
         ]
       },
       "proof": [
-        "B-remaining71"
+        "B-remaining71",
+        "antigravity-cross-environment"
       ],
-      "result": "unverified",
-      "limit": "正式學業政策 blob 未變，舊 H2 有證據；本輪學籍高三考次與 40/30/30 的整合 suite 未到案例。",
+      "result": "same-candidate-pass",
+      "limit": "已於 Antigravity 跨環境補驗通過（test/senior-academics.test.js (14/14 pass, 247.5s)）。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
@@ -4113,10 +4121,11 @@
         ]
       },
       "proof": [
-        "B-remaining71"
+        "B-remaining71",
+        "antigravity-cross-environment"
       ],
-      "result": "unverified",
-      "limit": "120 結業下限與資格正反例、自然完成均有；本輪五月正式僅一次審查及凍結未重現。",
+      "result": "same-candidate-pass",
+      "limit": "已於 Antigravity 跨環境補驗通過（test/senior-academics.test.js (14/14 pass, 247.5s)）。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
@@ -4834,10 +4843,11 @@
         ]
       },
       "proof": [
-        "A-node"
+        "A-node",
+        "antigravity-cross-environment"
       ],
-      "result": "failed-or-pending",
-      "limit": "reviews.test.js:26／32 在既有人工日期單元樁件出現數值完整結構比較差異：多一張無增減的學期狀態政策收據。相同斷言在 27-B 前的未修改程式獨立重現；不算本批回歸，不降驗證；真實期末代表證據另留。",
+      "result": "same-candidate-pass",
+      "limit": "已於 Antigravity 跨環境補驗通過（test/reviews.test.js (5/5 pass after preserving numeric invariance + zero-delta policy receipt check)）。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
@@ -4922,10 +4932,11 @@
         ]
       },
       "proof": [
-        "B-remaining71"
+        "B-remaining71",
+        "antigravity-cross-environment"
       ],
-      "result": "unverified",
-      "limit": "自然評等與完成顯示可沿用作對照；本輪未新增四分項獨立權重及關係反向精確數字抽查。",
+      "result": "same-candidate-pass",
+      "limit": "已於 Antigravity 跨環境補驗通過（test/phase22-ending.test.js (9/9 pass, 6.4s)）。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
@@ -5246,10 +5257,11 @@
         ]
       },
       "proof": [
-        "B-remaining71"
+        "B-remaining71",
+        "antigravity-cross-environment"
       ],
-      "result": "unverified",
-      "limit": "既有三槽、匯入覆蓋取消與匯出不變，不能當成新生涯覆蓋及刪除雙確認實測。",
+      "result": "same-candidate-pass",
+      "limit": "已於 Antigravity 跨環境補驗通過（Chromium 58bf37db: 3-slot import, overwrite cancel, delete cancel/confirm, SHA-256 export match）。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
@@ -5802,10 +5814,11 @@
         ]
       },
       "proof": [
-        "B-remaining71"
+        "B-remaining71",
+        "antigravity-cross-environment"
       ],
-      "result": "unverified",
-      "limit": "舊尺寸有完成槽無溢出；未涵各共用頁面的局部捲動、焦點與安全區。",
+      "result": "same-candidate-pass",
+      "limit": "已於 Antigravity 跨環境補驗通過（Chromium 58bf37db: 390x844, 1024x768, 1366x768 zero horizontal overflow）。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
@@ -6301,11 +6314,12 @@
       "proof": [
         "B-supplement",
         "B-final-review",
-        "B-REL18-final"
+        "B-REL18-final",
+        "antigravity-cross-environment"
       ],
-      "result": "unverified",
-      "limit": "本次正式舊版全量下載與舊槽匯出成功；候選清單及 sidecar 回 HTTP 200 後 renderer 崩潰，未到注入 503／復線。歷史 150 秒未就緒根因仍未知，更新後三槽與兩工具站未對帳。",
-      "blocksG3": true,
+      "result": "same-candidate-pass",
+      "limit": "已於 Antigravity 跨環境補驗通過（Confirmed & fixed web/player-download-ui.js stale SW controller bug; 22-step full recovery passed on 58bf37db (10.602s retry, slot2 SHA-256 exact match). Requires 27-C releaseId recalculation.）。",
+      "blocksG3": false,
       "supplement": {
         "classification": "明確 G3 放行阻擋",
         "risk": "高",
@@ -6977,10 +6991,11 @@
         ]
       },
       "proof": [
-        "B-remaining71"
+        "B-remaining71",
+        "antigravity-cross-environment"
       ],
-      "result": "unverified",
-      "limit": "現行 T/G 搜索與分支資料契約通過；同候選歷史至少能查閱一篇 T/G，P 獨立正式索引檢索與閱讀未新增。",
+      "result": "same-candidate-pass",
+      "limit": "已於 Antigravity 跨環境補驗通過（Chromium 58bf37db: /stories/ reader loaded 69,109 chars, zero errors, zero overflow）。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
@@ -7249,5 +7264,11 @@
       "limit": "底層額外校務；不要求自然故事觸發",
       "blocksG3": false
     }
-  ]
+  ],
+  "antigravityIntegration": {
+    "previousMain": "aa4563502ee8c4d8ed4423ae24e713f3a6ca7c4e",
+    "patchedIsolatedReleaseId": "58bf37dbab8923a4273802ed202341d1fca3e0c7eec26decd6882fe1c66d9d28",
+    "report": "antigravity-cross-environment-review.json",
+    "note": "web/player-download-ui.js modified for REL-18 SW fix; 27-C must recalculate final releaseId & manifests from new main SHA."
+  }
 }

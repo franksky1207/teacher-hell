@@ -29,7 +29,12 @@ test('reviews: final slot saves six comparisons including zero; read blocks time
  assert.throws(()=>advance(next),/REVIEW_PENDING/);assert.deepEqual(readSemesterReviews(restoreSave(encodeSave(createSave(next))).world),saved);
  const badActor={...request(next,'npc-cannot-read',[{type:'read-semester-review',reviewId:saved[0].id}]),actorId:next.numeric.evolution.world.classroom.studentIds[0]};assert.throws(()=>prepareWorldOperation(next,badActor),/ACTOR/);
  const before=structuredClone(next),q=request(next,'read',[{type:'read-semester-review',reviewId:saved[0].id}]),ack=prepareWorldOperation(next,q).world;
- assert.equal(readSemesterReviews(ack)[0].status,'read');assert.deepEqual(ack.position,before.position);assert.deepEqual(ack.numeric,before.numeric);assert.deepEqual(ack.random,before.random);
+ assert.equal(readSemesterReviews(ack)[0].status,'read');assert.deepEqual(ack.position,before.position);assert.deepEqual(ack.random,before.random);
+ assert.deepEqual({...ack.numeric,receipts:before.numeric.receipts},before.numeric);
+ assert.equal(ack.numeric.receipts.length,before.numeric.receipts.length+1);
+ const policyReceipt=ack.numeric.receipts.at(-1);
+ assert.deepEqual(policyReceipt.changes,[]);assert.equal(policyReceipt.recovery,null);
+ assert.deepEqual(policyReceipt.teacherStatePolicy.after,policyReceipt.teacherStatePolicy.before);
  assert.equal(prepareWorldOperation(ack,q).duplicate,true);assert.throws(()=>apply(ack,'read-again',[{type:'read-semester-review',reviewId:saved[0].id}]),/already read/);
  assert.deepEqual(advance(ack).position,nextPosition(ack.position,2026));
 });

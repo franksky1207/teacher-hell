@@ -21,7 +21,7 @@ function control() {
     const sw = navigator.serviceWorker;
     let timer;
     const ready = () => {
-      if (!sw.controller) return;
+      if (!sw.controller || sw.controller.state === 'redundant') return;
       clearTimeout(timer);
       sw.removeEventListener('controllerchange', ready);
       resolve(sw.controller);
@@ -105,7 +105,9 @@ export async function installPlayerNavigationWorker(release,root,isRootPage) {
       if(mode!=='preview') throw Error('未能確認舊預覽分頁已安全更新，請重新整理');
     }
   }
-  await sw.register(workerUrl,{scope:(isRootPage?root:previewScope).href,updateViaCache:'none'});
+  const registration = await sw.register(workerUrl,{scope:(isRootPage?root:previewScope).href,updateViaCache:'none'});
+  await registration.update();
+  await waitForActivation(registration);
 }
 
 export async function preparePlayerResources(release, integrity, {mount = document.querySelector('#app'), root = new URL('../../', import.meta.url)} = {}) {
@@ -129,7 +131,7 @@ export async function preparePlayerResources(release, integrity, {mount = docume
     return;
   }
   await installPlayerNavigationWorker(release,root,isRootPage);
-  const worker = await control();
+  await control();
   const latest = async () => {
     const response = await fetch(new URL('preview/release.json',root),{cache:'no-store',redirect:'error'});
     if (!response.ok) throw Error('無法確認最新發布，請連線重試');
@@ -161,7 +163,7 @@ export async function preparePlayerResources(release, integrity, {mount = docume
       const current=await store.active();
       if(current?.manifest.releaseId===release.releaseId)await cache.delete(markerKey(root,'pending'));
     });
-    await workerRequest(worker, {type:'pin-player-release',releaseId:catalog.releaseId});
+    await workerRequest(await control(), {type:'pin-player-release',releaseId:catalog.releaseId});
     return;
   }
 
@@ -206,11 +208,11 @@ export async function preparePlayerResources(release, integrity, {mount = docume
           signal:current.signal,beforeActivate:latest,progress:counts=>paint.update(counts),
         }));
         paint.stop();
-        await workerRequest(worker,{type:'pin-player-release',releaseId:catalog.releaseId});
+        await workerRequest(await control(),{type:'pin-player-release',releaseId:catalog.releaseId});
         screen.remove();
         resolve();
         // Do not let maintenance failures delay entering the verified release.
-        void workerRequest(worker,{type:'reclaim-player-releases'}).catch(()=>{});
+        void control().then(w=>workerRequest(w,{type:'reclaim-player-releases'})).catch(()=>{});
       } catch (error) {
         start.hidden = false;
         start.textContent = action === '暫停' ? '繼續下載' : '重新檢查並下載';

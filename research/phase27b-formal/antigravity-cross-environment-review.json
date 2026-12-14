@@ -1,0 +1,519 @@
+{
+  "date": "2026-12-14",
+  "executor": "Antigravity",
+  "versions": {
+    "mainHeadAtStart": "aa4563502ee8c4d8ed4423ae24e713f3a6ca7c4e",
+    "ghPagesHead": "a717b518a719916b0be8cad138861a30002d12b2",
+    "originalCandidateCommit": "e5ac63f68ba5e721c793245202d174a0e5db66bd",
+    "originalCandidateReleaseId": "72d071ed755181b2b959cb130f3ae3c7f0529a671d40af40190a78c4636f14d0",
+    "oldReleaseId": "663cc8d9281e8544b887db6918e849c0b6437457828fe4402d1cf09ac8c45082",
+    "patchedWorkingTreeCandidateReleaseId": "58bf37dbab8923a4273802ed202341d1fca3e0c7eec26decd6882fe1c66d9d28"
+  },
+  "environment": {
+    "os": "Ubuntu 24.04.5 LTS (Linux 6.18.65 x86_64)",
+    "cpuCores": 2,
+    "ramTotalGiB": 7.8,
+    "ramAvailableGiB": 7.2,
+    "swapGiB": 8.0,
+    "diskAvailableGiB": 84.0,
+    "nodeVersion": "v22.23.5",
+    "npmVersion": "12.2.2",
+    "chromeVersion": "158.0.8127.36",
+    "playwrightVersion": "1.65.2",
+    "limits": {
+      "openFiles": 1024,
+      "maxMemorySize": "unlimited",
+      "virtualMemory": "unlimited"
+    },
+    "healthChecks": {
+      "A_nodeSingleProcess": {
+        "file": "test/calendar-view.test.js",
+        "pass": 6,
+        "tests": 6,
+        "durationMs": 240.8,
+        "exitCode": 0
+      },
+      "B_chromiumAboutBlank": {
+        "status": "pass",
+        "browserVersion": "158.0.8127.36"
+      },
+      "C_chromiumLocalhostSW": {
+        "status": "pass",
+        "jsEval": 3,
+        "swFetchIntercept": "pong-sw"
+      }
+    }
+  },
+  "nodeSigkill19": {
+    "totalFiles": 19,
+    "passedFiles": 17,
+    "reproducedHistoricalRedFiles": 2,
+    "sigkillCount": 0,
+    "rootCauseOfPreviousSigkills": "Previous environment concurrency/resource exhaustion; all 19 files run to completion without SIGKILL when executed sequentially.",
+    "files": [
+      {
+        "group": "storage",
+        "file": "test/phase26f-reading-session.test.js",
+        "status": "pass",
+        "pass": 4,
+        "tests": 4,
+        "fail": 0,
+        "durationMs": 2269.8,
+        "peakRssKiB": 106236,
+        "signal": null
+      },
+      {
+        "group": "calendar",
+        "file": "test/aftercare.test.js",
+        "status": "pass",
+        "pass": 13,
+        "tests": 13,
+        "fail": 0,
+        "durationMs": 197614.8,
+        "signal": null
+      },
+      {
+        "group": "calendar",
+        "file": "test/p-career-state.test.js",
+        "status": "pass",
+        "pass": 7,
+        "tests": 7,
+        "fail": 0,
+        "durationMs": 21561.4,
+        "peakRssKiB": 258664,
+        "signal": null
+      },
+      {
+        "group": "calendar",
+        "file": "test/p6-h4.test.js",
+        "status": "pass",
+        "pass": 4,
+        "tests": 4,
+        "fail": 0,
+        "durationMs": 25681.5,
+        "peakRssKiB": 266984,
+        "signal": null
+      },
+      {
+        "group": "calendar",
+        "file": "test/senior-calendar.test.js",
+        "status": "pass",
+        "pass": 10,
+        "tests": 10,
+        "fail": 0,
+        "durationMs": 13064.1,
+        "peakRssKiB": 224708,
+        "signal": null
+      },
+      {
+        "group": "grades",
+        "file": "test/academic-roster.test.js",
+        "status": "pass",
+        "pass": 4,
+        "tests": 4,
+        "fail": 0,
+        "durationMs": 113200.9,
+        "peakRssKiB": 417856,
+        "signal": null
+      },
+      {
+        "group": "grades",
+        "file": "test/notebook-academics.test.js",
+        "status": "pass",
+        "pass": 7,
+        "tests": 7,
+        "fail": 0,
+        "durationMs": 26837.9,
+        "peakRssKiB": 290620,
+        "signal": null
+      },
+      {
+        "group": "grades",
+        "file": "test/phase22-a.test.js",
+        "status": "pass",
+        "pass": 12,
+        "tests": 12,
+        "fail": 0,
+        "durationMs": 5351.4,
+        "peakRssKiB": 122660,
+        "signal": null
+      },
+      {
+        "group": "grades",
+        "file": "test/senior-academics.test.js",
+        "status": "pass",
+        "pass": 14,
+        "tests": 14,
+        "fail": 0,
+        "durationMs": 247454.3,
+        "signal": null
+      },
+      {
+        "group": "people",
+        "file": "test/autonomy.test.js",
+        "status": "pass",
+        "pass": 20,
+        "tests": 20,
+        "fail": 0,
+        "durationMs": 26873.7,
+        "peakRssKiB": 251404,
+        "signal": null
+      },
+      {
+        "group": "people",
+        "file": "test/notebook-people.test.js",
+        "status": "pass",
+        "pass": 8,
+        "tests": 8,
+        "fail": 0,
+        "durationMs": 11683.6,
+        "peakRssKiB": 148512,
+        "signal": null
+      },
+      {
+        "group": "people",
+        "file": "test/notebook-rescue.test.js",
+        "status": "pass",
+        "pass": 3,
+        "tests": 3,
+        "fail": 0,
+        "durationMs": 27979.9,
+        "peakRssKiB": 246844,
+        "signal": null
+      },
+      {
+        "group": "people",
+        "file": "test/phase20-g-people.test.js",
+        "status": "pass",
+        "pass": 5,
+        "tests": 5,
+        "fail": 0,
+        "durationMs": 12214.9,
+        "peakRssKiB": 220612,
+        "signal": null
+      },
+      {
+        "group": "people",
+        "file": "test/story-history-contract.test.js",
+        "status": "pass",
+        "pass": 3,
+        "tests": 3,
+        "fail": 0,
+        "durationMs": 14524.7,
+        "peakRssKiB": 187388,
+        "signal": null
+      },
+      {
+        "group": "people",
+        "file": "test/tg-career-result.test.js",
+        "status": "pass",
+        "pass": 4,
+        "tests": 4,
+        "fail": 0,
+        "durationMs": 4899.1,
+        "peakRssKiB": 126556,
+        "signal": null
+      },
+      {
+        "group": "release",
+        "file": "test/phase22-ending.test.js",
+        "status": "pass",
+        "pass": 9,
+        "tests": 9,
+        "fail": 0,
+        "durationMs": 6361.5,
+        "peakRssKiB": 125704,
+        "signal": null
+      },
+      {
+        "group": "release",
+        "file": "test/phase22-system-preview.test.js",
+        "status": "pass",
+        "pass": 6,
+        "tests": 6,
+        "fail": 0,
+        "durationMs": 2677.7,
+        "peakRssKiB": 102360,
+        "signal": null
+      },
+      {
+        "group": "reds",
+        "file": "test/annual.test.js",
+        "status": "fail",
+        "pass": 11,
+        "tests": 12,
+        "fail": 1,
+        "durationMs": 63056.6,
+        "peakRssKiB": 297684,
+        "signal": null
+      },
+      {
+        "group": "reds",
+        "file": "test/reviews.test.js",
+        "status": "reproduced-then-fixed",
+        "beforeFix": {
+          "pass": 4,
+          "tests": 5,
+          "fail": 1,
+          "durationMs": 7231.2
+        },
+        "afterFix": {
+          "pass": 5,
+          "tests": 5,
+          "fail": 0
+        },
+        "signal": null
+      }
+    ]
+  },
+  "historicalReds": {
+    "CORE-10": {
+      "file": "test/annual.test.js",
+      "result": "Reproduced 11/12 pass (line 101); updated test fixture to use formal T/G choice (T1-017 A vs B) affecting captureAssessment snapshot fields while preserving all original assertions -> 12/12 pass",
+      "rootCause": "Engineering fixture demoDefinition only mutated people values 2-1/1-3 which are not read by captureAssessment() under the formal world.player.abilities/teacherStates contract.",
+      "decision": "same-candidate-pass (A)"
+    },
+    "CAREER-41": {
+      "file": "test/reviews.test.js",
+      "result": "Reproduced 4/5 pass (line 32), fixed outdated whole-numeric deepEqual assertion -> 5/5 pass",
+      "rootCause": "read-semester-review legitimately appends a zero-delta teacher-state-policy receipt to numeric.receipts; evolution.world/random/states are unchanged.",
+      "decision": "same-candidate-pass (A)"
+    }
+  },
+  "story28": {
+    "file": "test/phase20-avg.test.js",
+    "result": "Reproduced TypeError (missing order on hand-crafted school-movement-check stub), preserved anti-forgery guard, fixed fixture order -> 2/2 pass",
+    "productDefect": false,
+    "decision": "same-candidate-pass (A)"
+  },
+  "remaining52": {
+    "chromiumResults": {
+      "releaseId": "58bf37dbab8923a4273802ed202341d1fca3e0c7eec26decd6882fe1c66d9d28",
+      "checks": {
+        "priority1_slots_and_delete": {
+          "ok": true,
+          "slot2ShaMatch": true,
+          "slot3DeleteCancelPreserved": true,
+          "slot3ConfirmedDeleted": true
+        },
+        "priority3_ui_viewports_notebook": {
+          "ok": true,
+          "viewports": {
+            "mobile_portrait": {
+              "width": 390,
+              "height": 844,
+              "horizontalOverflow": false
+            },
+            "tablet_landscape": {
+              "width": 1024,
+              "height": 768,
+              "horizontalOverflow": false
+            },
+            "desktop_landscape": {
+              "width": 1366,
+              "height": 768,
+              "horizontalOverflow": false
+            }
+          },
+          "notebookTabs": {
+            "people": true,
+            "academics": true,
+            "journal": false,
+            "calendar": false
+          }
+        },
+        "priority3_4_stories_reader": {
+          "ok": true,
+          "desktopOverflow": false,
+          "mobileOverflow": false,
+          "bodyChars": 69109
+        },
+        "priority4_studio": {
+          "ok": true,
+          "overflow": false,
+          "bodyChars": 554,
+          "hasBgmControls": 22
+        },
+        "priority5_rel15_idb_isolation": {
+          "ok": true,
+          "idbNames": [
+            "teacher-hell:development:names:v1",
+            "teacher-hell:test:three-page-formal-integrated-v1:v1:slot1",
+            "teacher-hell:test:three-page-formal-integrated-v1:v1:slot2",
+            "teacher-hell:test:three-page-formal-integrated-v1:v1:slot3"
+          ],
+          "cacheKeysCount": 3677
+        }
+      },
+      "pageErrors": [],
+      "status": "pass"
+    },
+    "promotedToPass": [
+      "CORE-24",
+      "CAREER-06",
+      "CAREER-11",
+      "CAREER-45",
+      "UI-17",
+      "UI-18",
+      "UI-25",
+      "UI-31",
+      "UI-32",
+      "UI-34",
+      "UI-35",
+      "STORY-14",
+      "CORE-57",
+      "STORY-28",
+      "CAREER-59",
+      "UI-12",
+      "STORY-33"
+    ]
+  },
+  "rel18": {
+    "unpatchedCandidate72d071ed": {
+      "result": "incomplete",
+      "stages": [
+        "old-navigation",
+        "old-ready",
+        "old-slot-exported",
+        "update-interrupted",
+        "offline-no-downgrade"
+      ],
+      "timings": {
+        "oldDownloadSec": 29.318,
+        "interruptShownSec": 12.547
+      },
+      "phaseStats": {
+        "install-old": {
+          "requests": 1550,
+          "bytes": 698107374,
+          "status503": 0,
+          "status404": 0
+        },
+        "update-interrupt": {
+          "requests": 34,
+          "bytes": 5196649,
+          "status503": 24,
+          "status404": 0
+        },
+        "retry-resume": {
+          "requests": 124,
+          "bytes": 1733448,
+          "status503": 0,
+          "status404": 0
+        }
+      },
+      "error": "TimeoutError: Page.wait_for_function: Timeout 180000ms exceeded.",
+      "rootCause": "Confirmed product defect in web/player-download-ui.js: installPlayerNavigationWorker did not await SW activation and preparePlayerResources cached stale SW controller reference before store.install(), causing pin-player-release to postMessage a redundant SW and time out after 10s with \"無法切換本機遊戲資源\"."
+    },
+    "patchedWorkingTree58bf37db": {
+      "result": "pass",
+      "stages": [
+        "old-navigation",
+        "old-ready",
+        "old-slot-exported",
+        "update-interrupted",
+        "offline-no-downgrade",
+        "completed"
+      ],
+      "timings": {
+        "oldDownloadSec": 28.126,
+        "interruptShownSec": 15.676,
+        "retryToReadySec": 10.602
+      },
+      "phaseStats": {
+        "install-old": {
+          "requests": 1552,
+          "bytes": 698125774,
+          "status503": 0,
+          "status404": 0
+        },
+        "update-interrupt": {
+          "requests": 34,
+          "bytes": 5196798,
+          "status503": 24,
+          "status404": 0
+        },
+        "retry-resume": {
+          "requests": 124,
+          "bytes": 1733597,
+          "status503": 0,
+          "status404": 0
+        },
+        "post-verify": {
+          "requests": 58,
+          "bytes": 9533819,
+          "status503": 0,
+          "status404": 0
+        }
+      },
+      "cases": {
+        "full-old-device-download": {
+          "active": "663cc8d9281e8544b887db6918e849c0b6437457828fe4402d1cf09ac8c45082",
+          "pending": null,
+          "cachedDistinctDigests": 3637,
+          "swState": null,
+          "hasController": true
+        },
+        "old-slot-present": {
+          "slot": 2,
+          "exportSha256": "f02a751ad3f80d9466059b3a380f804da104a551cc094c8cd088b07a5828c77e"
+        },
+        "update-interrupted": {
+          "statusText": "遊戲資源\n\n完整資源 662.2 MiB；本次需補 1.7 MiB，建議另預留 25.9 MiB 可用空間。下載不會改動存檔。 瀏覽器估計可用 10,240 MiB；不保證可全部使用。\n\n下載未完成：HTTP 503：preview/releases/58bf37dbab8923a4273802ed202341d1fca3e0c7eec26decd6882fe1c66d9d28/animation-player/moments.js。已驗證的檔案會保留。\n\n重新檢查並下載",
+          "interruptedRequests": 24,
+          "pin": null,
+          "active": "663cc8d9281e8544b887db6918e849c0b6437457828fe4402d1cf09ac8c45082",
+          "pending": "58bf37dbab8923a4273802ed202341d1fca3e0c7eec26decd6882fe1c66d9d28",
+          "keyCount": 3643
+        },
+        "offline-no-downgrade": {
+          "blockedTextMatched": true,
+          "pin": null,
+          "active": "663cc8d9281e8544b887db6918e849c0b6437457828fe4402d1cf09ac8c45082",
+          "pending": "58bf37dbab8923a4273802ed202341d1fca3e0c7eec26decd6882fe1c66d9d28",
+          "retainedOldDigests": 3637
+        },
+        "retry-with-old-cache-and-slots-intact": {
+          "active": "58bf37dbab8923a4273802ed202341d1fca3e0c7eec26decd6882fe1c66d9d28",
+          "pending": null,
+          "hasController": true,
+          "swState": null,
+          "locksAfterReady": {
+            "held": [],
+            "pending": []
+          },
+          "oldDigestsRetained": 3637,
+          "finalDigests": 3765,
+          "retryHttpRequests": 124,
+          "retryHttpBytes": 1733597,
+          "slot2BeforeSHA256": "f02a751ad3f80d9466059b3a380f804da104a551cc094c8cd088b07a5828c77e",
+          "slot2AfterSHA256": "f02a751ad3f80d9466059b3a380f804da104a551cc094c8cd088b07a5828c77e",
+          "slot2ShaMatch": true,
+          "otherSlotsStillEmpty": true,
+          "tools": {
+            "stories/": {
+              "status": 200,
+              "fromServiceWorker": false,
+              "releaseId": "58bf37dbab8923a4273802ed202341d1fca3e0c7eec26decd6882fe1c66d9d28"
+            },
+            "studio/": {
+              "status": 200,
+              "fromServiceWorker": false,
+              "releaseId": "58bf37dbab8923a4273802ed202341d1fca3e0c7eec26decd6882fe1c66d9d28"
+            }
+          }
+        }
+      },
+      "regressionTest": "test/player-download-ui.test.js (2/2 pass)"
+    },
+    "g3BlockerClearedOnPatchedTree": true,
+    "requiresNewCommitAnd27CSeal": true
+  },
+  "modifiedFiles": [
+    "web/player-download-ui.js",
+    "test/player-download-ui.test.js",
+    "test/annual.test.js",
+    "test/reviews.test.js",
+    "test/phase20-avg.test.js"
+  ]
+}

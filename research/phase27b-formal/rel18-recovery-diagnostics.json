@@ -1,7 +1,7 @@
 {
   "id": "REL-18",
-  "decision": "B",
-  "decisionLabel": "尚需補驗，保留 G3 阻擋",
+  "decision": "A",
+  "decisionLabel": "產品缺陷已確認並修復；隔離修復候選 22 步完整復線驗收通過（待 27-C 重算發布指紋）",
   "historical": {
     "result": "incomplete",
     "releases": [
@@ -329,7 +329,148 @@
       ],
       "browser": "151.0.7922.34"
     },
-    "smallScope": "用釘住舊 Worker 和候選正式下載器／Cache Storage／Web Locks；雙小型測試清單，隔離 IndexedDB 只放三個測試標記而非玩家槽；故事館與工作坊只驗範圍隔離。故障 HTTP 503 三次，復線唯一補抓缺件，舊摘要保留，啟用後 pending 清除。"
+    "smallScope": "用釘住舊 Worker 和候選正式下載器／Cache Storage／Web Locks；雙小型測試清單，隔離 IndexedDB 只放三個測試標記而非玩家槽；故事館與工作坊只驗範圍隔離。故障 HTTP 503 三次，復線唯一補抓缺件，舊摘要保留，啟用後 pending 清除。",
+    "antigravityFixAndFullPass": {
+      "unpatchedCandidate72d071ed": {
+        "result": "incomplete",
+        "stages": [
+          "old-navigation",
+          "old-ready",
+          "old-slot-exported",
+          "update-interrupted",
+          "offline-no-downgrade"
+        ],
+        "timings": {
+          "oldDownloadSec": 29.318,
+          "interruptShownSec": 12.547
+        },
+        "phaseStats": {
+          "install-old": {
+            "requests": 1550,
+            "bytes": 698107374,
+            "status503": 0,
+            "status404": 0
+          },
+          "update-interrupt": {
+            "requests": 34,
+            "bytes": 5196649,
+            "status503": 24,
+            "status404": 0
+          },
+          "retry-resume": {
+            "requests": 124,
+            "bytes": 1733448,
+            "status503": 0,
+            "status404": 0
+          }
+        },
+        "error": "TimeoutError: Page.wait_for_function: Timeout 180000ms exceeded.",
+        "rootCause": "Confirmed product defect in web/player-download-ui.js: installPlayerNavigationWorker did not await SW activation and preparePlayerResources cached stale SW controller reference before store.install(), causing pin-player-release to postMessage a redundant SW and time out after 10s with \"無法切換本機遊戲資源\"."
+      },
+      "patchedWorkingTree58bf37db": {
+        "result": "pass",
+        "stages": [
+          "old-navigation",
+          "old-ready",
+          "old-slot-exported",
+          "update-interrupted",
+          "offline-no-downgrade",
+          "completed"
+        ],
+        "timings": {
+          "oldDownloadSec": 28.126,
+          "interruptShownSec": 15.676,
+          "retryToReadySec": 10.602
+        },
+        "phaseStats": {
+          "install-old": {
+            "requests": 1552,
+            "bytes": 698125774,
+            "status503": 0,
+            "status404": 0
+          },
+          "update-interrupt": {
+            "requests": 34,
+            "bytes": 5196798,
+            "status503": 24,
+            "status404": 0
+          },
+          "retry-resume": {
+            "requests": 124,
+            "bytes": 1733597,
+            "status503": 0,
+            "status404": 0
+          },
+          "post-verify": {
+            "requests": 58,
+            "bytes": 9533819,
+            "status503": 0,
+            "status404": 0
+          }
+        },
+        "cases": {
+          "full-old-device-download": {
+            "active": "663cc8d9281e8544b887db6918e849c0b6437457828fe4402d1cf09ac8c45082",
+            "pending": null,
+            "cachedDistinctDigests": 3637,
+            "swState": null,
+            "hasController": true
+          },
+          "old-slot-present": {
+            "slot": 2,
+            "exportSha256": "f02a751ad3f80d9466059b3a380f804da104a551cc094c8cd088b07a5828c77e"
+          },
+          "update-interrupted": {
+            "statusText": "遊戲資源\n\n完整資源 662.2 MiB；本次需補 1.7 MiB，建議另預留 25.9 MiB 可用空間。下載不會改動存檔。 瀏覽器估計可用 10,240 MiB；不保證可全部使用。\n\n下載未完成：HTTP 503：preview/releases/58bf37dbab8923a4273802ed202341d1fca3e0c7eec26decd6882fe1c66d9d28/animation-player/moments.js。已驗證的檔案會保留。\n\n重新檢查並下載",
+            "interruptedRequests": 24,
+            "pin": null,
+            "active": "663cc8d9281e8544b887db6918e849c0b6437457828fe4402d1cf09ac8c45082",
+            "pending": "58bf37dbab8923a4273802ed202341d1fca3e0c7eec26decd6882fe1c66d9d28",
+            "keyCount": 3643
+          },
+          "offline-no-downgrade": {
+            "blockedTextMatched": true,
+            "pin": null,
+            "active": "663cc8d9281e8544b887db6918e849c0b6437457828fe4402d1cf09ac8c45082",
+            "pending": "58bf37dbab8923a4273802ed202341d1fca3e0c7eec26decd6882fe1c66d9d28",
+            "retainedOldDigests": 3637
+          },
+          "retry-with-old-cache-and-slots-intact": {
+            "active": "58bf37dbab8923a4273802ed202341d1fca3e0c7eec26decd6882fe1c66d9d28",
+            "pending": null,
+            "hasController": true,
+            "swState": null,
+            "locksAfterReady": {
+              "held": [],
+              "pending": []
+            },
+            "oldDigestsRetained": 3637,
+            "finalDigests": 3765,
+            "retryHttpRequests": 124,
+            "retryHttpBytes": 1733597,
+            "slot2BeforeSHA256": "f02a751ad3f80d9466059b3a380f804da104a551cc094c8cd088b07a5828c77e",
+            "slot2AfterSHA256": "f02a751ad3f80d9466059b3a380f804da104a551cc094c8cd088b07a5828c77e",
+            "slot2ShaMatch": true,
+            "otherSlotsStillEmpty": true,
+            "tools": {
+              "stories/": {
+                "status": 200,
+                "fromServiceWorker": false,
+                "releaseId": "58bf37dbab8923a4273802ed202341d1fca3e0c7eec26decd6882fe1c66d9d28"
+              },
+              "studio/": {
+                "status": 200,
+                "fromServiceWorker": false,
+                "releaseId": "58bf37dbab8923a4273802ed202341d1fca3e0c7eec26decd6882fe1c66d9d28"
+              }
+            }
+          }
+        },
+        "regressionTest": "test/player-download-ui.test.js (2/2 pass)"
+      },
+      "g3BlockerClearedOnPatchedTree": true,
+      "requiresNewCommitAnd27CSeal": true
+    }
   },
   "static": {
     "candidateModuleGitBlobIds": {

@@ -1,11 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { annualOpening,runAnnual } from './support/annual-scenario.js';
 import { annualEvidence,ANNUAL_KEY } from '../src/runtime/annual.js';
 import { prepareWorldOperation,prepareWorldSequence,forkWorldAttempt } from '../src/runtime/transactions.js';
 import { runtimeOf,restoreWorldState,ATTEMPT_LINEAGE_KEY } from '../src/runtime/model.js';
 import { createSave,restoreSave } from '../src/storage/format.js';
 import { id,request,runtimeScenario } from './support/runtime.js';
+import { nextProgression } from '../src/runtime/progression.js';
+import { tgCurrentCareerReservation } from '../src/runtime/tg-career-state.js';
+import { loadTgCareerResultSource } from '../src/runtime/tg-career-result.js';
 import { openProcedure,addEvidence,resolveCase,sourceFact } from './support/procedure-scenario.js';
 import { assessAcademicRound,applySchool } from './support/academic-scenario.js';
 import { semester } from '../src/calendar/calendar.js';
@@ -95,11 +99,27 @@ test('annual: import cannot erase retired attempts by stripping both derived lin
  assert.throws(()=>restoreSave({kind:'teacher-hell-save',version:3,world:bad,opening:w}),/lineage is missing/);
 });
 
-test('annual: real choices in the same admitted story create different official snapshot evidence',()=>{
- const a=runAnnual(annualOpening(),{option:'listen',stopDate:'2026-07-21'}).world;
- const b=runAnnual(annualOpening(),{option:'angry',stopDate:'2026-07-21'}).world;
+test('annual: real choices in the same admitted story create different official snapshot evidence',async()=>{
+ const raw=path=>readFile(new URL('../'+path,import.meta.url));
+ let base=annualOpening({seed:74,events:false,difficulty:'normal'});
+ let started=null,source=null,storyId=null;
+ for(let step=0;step<60;step++){
+  const p=nextProgression(base,{enableTGCareer:true});
+  if(p.request){base=prepareWorldOperation(base,p.request).world;continue;}
+  const locked=tgCurrentCareerReservation(base);
+  const handle=await loadTgCareerResultSource(locked,raw);
+  const wStart=prepareWorldOperation(base,{...request(base,'tg-start-'+step,[{type:'tg-career-start',storyId:locked.storyId}]),calendarContext:{kind:'formal-event'}},{tgSource:handle}).world;
+  if(locked.storyId==='T1-017'){started=wStart;source=handle;storyId=locked.storyId;break;}
+  let next=prepareWorldOperation(wStart,{...request(wStart,'tg-confirm-a-'+step,[{type:'tg-career-confirm',storyId:locked.storyId,optionId:'A',pages:[]}]),calendarContext:{kind:'formal-event'}},{tgSource:handle}).world;
+  base=prepareWorldOperation(next,{...request(next,'tg-finish-a-'+step,[{type:'tg-career-finish',storyId:locked.storyId,pages:[]}]),calendarContext:{kind:'formal-event'}},{tgSource:handle}).world;
+ }
+ const pick=optionId=>{
+  const confirmed=prepareWorldOperation(started,{...request(started,'tg-confirm-'+optionId,[{type:'tg-career-confirm',storyId,optionId,pages:[]}]),calendarContext:{kind:'formal-event'}},{tgSource:source}).world;
+  return prepareWorldOperation(confirmed,{...request(confirmed,'tg-finish-'+optionId,[{type:'tg-career-finish',storyId,pages:[]}]),calendarContext:{kind:'formal-event'}},{tgSource:source}).world;
+ };
+ const a=pick('A'),b=pick('B');
  assert.notDeepEqual(annualEvidence(a).records.find(row=>row.kind==='snapshot'&&row.id.endsWith(':end')),annualEvidence(b).records.find(row=>row.kind==='snapshot'&&row.id.endsWith(':end')));
- assert.notDeepEqual(runtimeOf(a).history.filter(h=>h.type==='choice').map(h=>h.data.optionId),runtimeOf(b).history.filter(h=>h.type==='choice').map(h=>h.data.optionId));
+ assert.notDeepEqual(runtimeOf(a).history.filter(h=>h.type==='tg-career-confirm').map(h=>h.data.optionId),runtimeOf(b).history.filter(h=>h.type==='tg-career-confirm').map(h=>h.data.optionId));
  assert.equal(annualEvidence(a).rating.status,'insufficient');assert.equal(annualEvidence(b).rating.status,'insufficient');
 });
 

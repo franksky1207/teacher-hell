@@ -1,0 +1,41 @@
+{
+  "source": "e5ac63f68ba5e721c793245202d174a0e5db66bd",
+  "releaseId": "72d071ed755181b2b959cb130f3ae3c7f0529a671d40af40190a78c4636f14d0",
+  "pagesBase": "a717b518a719916b0be8cad138861a30002d12b2",
+  "adjudicatedTotal": 313,
+  "stats": {
+    "same-candidate-pass": 163,
+    "unverified": 75,
+    "historical-carried": 65,
+    "failed-or-pending": 3,
+    "formal-scope-exception": 7
+  },
+  "blockers": [
+    {
+      "id": "CORE-18",
+      "reason": "兩個跨年暑輔正式進入／重試缺合法前學年結算憑據，這輪略過；自然舊歷史不是 V5 同版短流程。"
+    },
+    {
+      "id": "CAREER-38",
+      "reason": "既有受控升學與封存收據有保護證據，未補足 V5 以合法待升學樣本實跑短程確認／封存掉回覆的完整串接。"
+    },
+    {
+      "id": "CAREER-43",
+      "reason": "既有 cohort.test.js:92 archive contract 測試紅；原 H5 前置有相同限制。不以合成終局冒稱正常封班故障或通過。"
+    },
+    {
+      "id": "REL-18",
+      "reason": "確切舊 Worker 的短快取共存及版本拒絕通過；完整舊下載 profile 進入待更新時斷線的實際 UI→禁止降版路徑未實測。"
+    }
+  ],
+  "readyFor27C": false,
+  "remainingMinimum": [
+    "以既有合法、未封存的 V5 相容來源或同口徑合法檢查點覆核兩個跨年開局／回溯及高三結屆→暑期首次正式確認／封存的必要邊界；不跑完整三年。",
+    "用隔離舊下載 profile 補一次正式更新已知、暫時離線的拒絕降版，並核對三槽不變；不用再測大檔。",
+    "判讀 annual、cohort、reviews 三個舊／前版即有的測試差異；只修證實的產品問題，不改斷言來取得全綠。"
+  ],
+  "knownPerformance": "沿用 27-A；P95 441.3 ms、選槽 14.736 s 等非本輪性能重測，未因此停用 V5。",
+  "browserReleaseHash": "e0432d62802891497837e90694618e9117ae2666140fe1ce4e2a262f1cd65476",
+  "actualReleased": false,
+  "g3Sealed": false
+}

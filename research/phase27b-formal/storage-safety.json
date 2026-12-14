@@ -1,0 +1,121 @@
+{
+  "source": "e5ac63f68ba5e721c793245202d174a0e5db66bd",
+  "shortV3": {
+    "inputBytes": 396156,
+    "sha256": "f02a751ad3f80d9466059b3a380f804da104a551cc094c8cd088b07a5828c77e",
+    "cases": {
+      "ack-success-after-slot-refresh": {
+        "ok": true,
+        "slots": [
+          {
+            "token": null,
+            "generation": 0
+          },
+          {
+            "token": {
+              "generation": 1,
+              "careerId": "career:[\"synthetic\",\"1\"]",
+              "attemptId": "attempt:[\"synthetic\",\"1\"]",
+              "revision": 1
+            },
+            "generation": 1
+          },
+          {
+            "token": null,
+            "generation": 0
+          }
+        ]
+      },
+      "second-overwrite-confirmation-cancel": {
+        "ok": true
+      },
+      "import-confirmation-cancel": {
+        "ok": true
+      },
+      "invalid-json-no-notice": {
+        "ok": true
+      },
+      "worker-transport-precommit-fault-no-notice": {
+        "ok": true
+      },
+      "json-export-same-v3-after-restart": {
+        "ok": true
+      },
+      "gzip-export-same-v3-after-restart": {
+        "ok": true
+      },
+      "playable-slot-teacher-notebook-open": {
+        "ok": true
+      },
+      "30s-academics": {
+        "ok": true,
+        "waitSeconds": 30.025,
+        "clickToVisibleSeconds": 0.166
+      },
+      "120s-people": {
+        "ok": true,
+        "waitSeconds": 120.013,
+        "clickToVisibleSeconds": 0.12
+      }
+    },
+    "browser": "151.0.7922.34",
+    "sourceUnchanged": true,
+    "status": "passed"
+  },
+  "nativeShortCases": {
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+    "results": {
+      "boundedSnapshotExact": true,
+      "unfinishedRejectedByArchiveOpen": "STALE",
+      "workerInterrupted": "STALE",
+      "staleReview": "STALE",
+      "replay": "STALE",
+      "emptySlotABA": "STALE",
+      "idbAbort": "ABORT",
+      "originalBytesAndOtherSlotsPreserved": true,
+      "modifiedRowRefused": "CORRUPT"
+    },
+    "viewports": [
+      {
+        "viewport": "desktop",
+        "gzipDefault": true,
+        "jsonOption": true,
+        "gzipDownload": true,
+        "cancelUnchanged": true
+      },
+      {
+        "viewport": "phone-portrait",
+        "gzipDefault": true,
+        "jsonOption": true,
+        "gzipDownload": true,
+        "cancelUnchanged": true
+      },
+      {
+        "viewport": "tablet-landscape",
+        "gzipDefault": true,
+        "jsonOption": true,
+        "gzipDownload": true,
+        "cancelUnchanged": true
+      }
+    ]
+  },
+  "actualCandidateRootPreviewTokenProof": {
+    "sameVersion": 3,
+    "sameWorldAndOpening": true,
+    "rootSha256": "23c4ba74898505016d6687d413602284e834a1f48593317b5cc9c5336caa40e3",
+    "previewSha256": "23c4ba74898505016d6687d413602284e834a1f48593317b5cc9c5336caa40e3"
+  },
+  "oldLargeEvidence": {
+    "records": "research/phase27a-formal/g3-evidence-index.json",
+    "unchangedRuntimeAreas": [
+      "src/storage/",
+      "web/progress-worker.js",
+      "web/save-worker-request.js",
+      "web/archived-slot-view.js"
+    ],
+    "retestedLarge": false,
+    "historicalRendererLoss": "Durability of the former interrupted target slot remains unknown; no confirmed corruption, rollback or widespread reproducible player issue."
+  },
+  "playerBackup": "manual JSON/gzip; original remains intact; use isolated profile/empty slot for old V3 importer; never force old engine to write native V5 layout",
+  "releaseNoPersistenceChanges": true
+}

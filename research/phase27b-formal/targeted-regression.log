@@ -1,0 +1,157 @@
+
+### check-final.log
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> check
+> node scripts/project.js check
+
+PASS syntax: 583 JavaScript files; architecture: 286 runtime modules; no cycles/boundary violations.
+
+### node-planner.log
+✔ planner recognizes exactly the existing manifest transport and Studio cache URL forms (10.75523ms)
+✔ only the pinned older release omits its retained unreachable rows from delta comparison (1.730816ms)
+✔ version graph rewrites lazy imports and module Workers with UTF-8 byte offsets (117.969911ms)
+✔ reachable CSS, audio, system narration and data paths use their runtime bases (1.62694ms)
+✔ unsupported requests identify their owner and cannot silently escape the player tree (3.864089ms)
+✔ new character, music key and paired scenes follow the runtime catalogs (1.060256ms)
+✔ new indexed manuscripts and P detail use source pins, unmatched rows fail (2.153636ms)
+✔ unreachable extras and missing references fail before the overlay receipt (1.173856ms)
+✔ HTML entry keeps local icons and styles, ignores commented examples (0.524491ms)
+✔ missing phone variant stops catalog generation and names the required path (0.515171ms)
+✔ sharing metadata leaves the player dependency set unchanged (1.004947ms)
+✔ formal root uses exactly the same preview resource graph without moving shared files (0.506115ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 290.681405
+
+### review-baseline.log
+✖ reviews: final slot saves six comparisons including zero; read blocks time and survives restore (677.397157ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1291.927766
+
+✖ failing tests:
+
+test at test/reviews.test.js:26:1
+✖ reviews: final slot saves six comparisons including zero; read blocks time and survives restore (677.397157ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      attemptId: 'attempt:["synthetic","1"]',
+      evolution: {
+        clock: {
+          date: '2027-01-22',
+  ...
+      },
+  +   receipts: [
+  +     {
+  +       changes: [],
+  +       date: '2027-01-22',
+  +       id: 'effect:["attempt:[\\"synthetic\\",\\"1\\"]","operation:[\\"runtime-test\\",\\"read\\"]","teacher-state-policy","semester","2027-01-22"]',
+  +       recovery: null,
+  +       request: '{"attemptId":"attempt:[\\"synthetic\\",\\"1\\"]","date":"2027-01-22","id":"effect:[\\"attempt:[\\\\\\"synthetic\\\\\\",\\\\\\"1\\\\\\"]\\",\\"operation:[\\\\\\"runtime-test\\\\\\",\\\\\\"read\\\\\\"]\\",\\"teacher-state-policy\\",\\"semester\\",\\"2027-01-22\\"]","operation":{"kind":"semester","type":"teacher-state-policy"},"sequence":1}',
+  +       sequence: 1,
+  +       teacherStatePolicy: {
+  +         after: {
+  +           '情緒': 100,
+  +           '掌控': 100,
+  +           '熱忱': 100,
+  +           '精神': 100
+  +         },
+  +         before: {
+  +           '情緒': 100,
+  +           '掌控': 100,
+  +           '熱忱': 100,
+  +           '精神': 100
+  +         },
+  +         version: 2
+  +       }
+  +     }
+  +   ],
+  -   receipts: [],
+      version: 1
+    }
+  
+      at TestContext.<anonymous> (file:///baseline/test/reviews.test.js:32:112)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { version: 1, attemptId: 'attempt:["synthetic","1"]', evolution: { version: 1, world: [Object], clock: [Object], random: [Object] }, random: { algorithm: 'mulberry32', version: 1, state: 74 }, receipts: [ [Object] ] },
+    expected: { version: 1, attemptId: 'attempt:["synthetic","1"]', evolution: { version: 1, world: [Object], clock: [Object], random: [Object] }, random: { algorithm: 'mulberry32', version: 1, state: 74 }, receipts: [] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+### previous-delta-baseline.json
+{
+  "oldRelease": "663cc8d9281e8544b887db6918e849c0b6437457828fe4402d1cf09ac8c45082",
+  "sha": "1b9c29d224b4651ccafd2e976ce37bc50589f8fdfdd79ca746cc2f05f66f3a61",
+  "oldRecords": 4363,
+  "projectedRecords": 4360,
+  "skippedFromDeltaOnly": [
+    "preview/manifest-6808d906964b912f.json",
+    "preview/release-entry-6808d906964b912f.js",
+    "preview/web/player-download-ui.r-7d1563d9b090e183.js"
+  ],
+  "diagnostics": {
+    "iPhone": {
+      "beforeError": "Unreachable player resource preview/manifest-6808d906964b912f.json",
+      "comparisonFiles": 4252,
+      "comparisonBytes": 694256747
+    },
+    "iPad": {
+      "beforeError": "Unreachable player resource preview/manifest-6808d906964b912f.json",
+      "comparisonFiles": 4252,
+      "comparisonBytes": 694064749
+    },
+    "Desktop": {
+      "beforeError": "Unreachable player resource preview/manifest-6808d906964b912f.json",
+      "comparisonFiles": 4252,
+      "comparisonBytes": 694064749
+    }
+  },
+  "cachesOrPublicFilesDeleted": false
+}
+
+### closure.log
+16f371eed0e316c88e2315a731087a430617a8d63edc540497192262d7a83456 4386 {
+  entry: 3,
+  G: 1752,
+  P: 618,
+  narration: 3,
+  T: 648,
+  release: 3,
+  module: 263,
+  style: 10,
+  background: 216,
+  npc: 18,
+  student: 220,
+  music: 7,
+  guide: 2,
+  calibration: 1,
+  worker: 1,
+  index: 3,
+  'P-detail': 618
+} shared 4170 629031084
+iPhone 4278 694562632
+iPad 4278 694370634
+Desktop 4278 694370634
+
+### guide-browser.log
+PASS 151.0.7922.34 {'width': 1366, 'height': 768, 'device': None, 'home': True}
+PASS 151.0.7922.34 {'width': 390, 'height': 844, 'device': 'iPhone', 'home': True}

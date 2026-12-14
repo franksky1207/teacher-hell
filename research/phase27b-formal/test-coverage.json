@@ -1,0 +1,334 @@
+{
+  "source": "e5ac63f68ba5e721c793245202d174a0e5db66bd",
+  "actualScope": {
+    "nodeCompletedSuites": [
+      "S",
+      "A",
+      "planner"
+    ],
+    "nodeT": "partial, stopped after prolonged lack of new output",
+    "chromium": [
+      "one production-layout desktop release flow",
+      "one ordinary-size import→restart→view profile",
+      "one disposable native safety flow",
+      "three renderer viewport variations",
+      "two home-guide viewport variations",
+      "one actual old-worker/bounded cache-scope harness on the frozen candidate"
+    ],
+    "fullThreeYearRuns": 0,
+    "largeReplays": 0
+  },
+  "uniqueSameCandidateIdCount": 163,
+  "cases": {
+    "S-node": {
+      "group": "S",
+      "case": "Node：三槽、舊版 V3、開局證明、重試、持久化、傳輸重送與戳記",
+      "receipt": "node-results.json#s",
+      "coveredIds": [
+        "CORE-01",
+        "CORE-07",
+        "CORE-08",
+        "CORE-09",
+        "CAREER-53",
+        "CAREER-54",
+        "CAREER-55",
+        "CAREER-56",
+        "CAREER-57",
+        "CAREER-58",
+        "CAREER-61",
+        "CAREER-62",
+        "CAREER-63",
+        "CAREER-64",
+        "CAREER-65",
+        "CAREER-71"
+      ]
+    },
+    "S-native": {
+      "group": "S",
+      "case": "Chromium：短檔真正 IndexedDB、CAS／ABA、跨槽與損毀／中止",
+      "receipt": "storage-safety.json#nativeShortCases",
+      "coveredIds": [
+        "CAREER-53",
+        "CAREER-55",
+        "CAREER-56",
+        "CAREER-60",
+        "CAREER-65"
+      ]
+    },
+    "S-UX": {
+      "group": "UX",
+      "case": "Chromium：正式匯入回覆後提示；取消、損毀及失聯不出成功",
+      "receipt": "chromium-results.json#ux",
+      "coveredIds": [
+        "CAREER-60"
+      ]
+    },
+    "A-renderer": {
+      "group": "A",
+      "case": "Chromium 三種 viewport：唯讀結局／年表／紀念冊投影測試，不另建立存檔",
+      "receipt": "chromium-results.json#completionRenderer",
+      "coveredIds": [
+        "UI-29",
+        "UI-30",
+        "CAREER-35",
+        "CAREER-46",
+        "CAREER-47",
+        "CAREER-48",
+        "CAREER-50",
+        "CAREER-51"
+      ]
+    },
+    "A-node": {
+      "group": "A",
+      "case": "Node：查閱、公布遮蔽、圖表、內容與回顧投影",
+      "receipt": "node-results.json#a",
+      "coveredIds": [
+        "CORE-31",
+        "STORY-16",
+        "STORY-17",
+        "STORY-19",
+        "STORY-25",
+        "UI-14",
+        "UI-15",
+        "UI-16",
+        "UI-20",
+        "UI-21",
+        "UI-22",
+        "UI-23",
+        "UI-24",
+        "UI-26",
+        "UI-27",
+        "UI-29",
+        "UI-30",
+        "UI-40",
+        "UI-41",
+        "UI-43",
+        "UI-44",
+        "UI-45",
+        "UI-46",
+        "CAREER-07",
+        "CAREER-14",
+        "CAREER-40",
+        "CAREER-39",
+        "CAREER-41",
+        "CAREER-42",
+        "CAREER-46"
+      ]
+    },
+    "A-anim": {
+      "group": "A",
+      "case": "Node：正式動畫映射、版本、授權條件；未把全版本重新播放列為實測",
+      "receipt": "node-results.json#a",
+      "coveredIds": [
+        "ANIM-A02",
+        "ANIM-A05",
+        "ANIM-A06",
+        "ANIM-A09",
+        "ANIM-B11",
+        "ANIM-B17",
+        "ANIM-C01",
+        "ANIM-C02",
+        "ANIM-C03",
+        "ANIM-C04",
+        "ANIM-C05",
+        "ANIM-C18",
+        "ANIM-C19",
+        "ANIM-CAST"
+      ]
+    },
+    "A-guide": {
+      "group": "A",
+      "case": "Chromium 兩個 viewport：首頁指南讀取 12 章與回焦",
+      "receipt": "chromium-results.json#guide",
+      "coveredIds": [
+        "UI-52",
+        "UI-53",
+        "UI-54",
+        "UI-55",
+        "UI-56",
+        "UI-57",
+        "UI-58",
+        "UI-59",
+        "UI-60",
+        "UI-61",
+        "UI-62",
+        "UI-63"
+      ]
+    },
+    "T-calendar": {
+      "group": "T",
+      "case": "已出結果的校曆、正式制度與日程定向斷言；未驗排程例外仍保留",
+      "receipt": "node-results.json#t",
+      "coveredIds": [
+        "CORE-06",
+        "CORE-11",
+        "CORE-13",
+        "CORE-14",
+        "CORE-15",
+        "CORE-19",
+        "CORE-20",
+        "CORE-21",
+        "CORE-23",
+        "CORE-29"
+      ]
+    },
+    "T-academics": {
+      "group": "T",
+      "case": "已出結果的正式學業／資格／升學及合法轉學生受控程序；非完整生涯或正式高三所有分支",
+      "receipt": "node-results.json#t",
+      "coveredIds": [
+        "CAREER-01",
+        "CAREER-02",
+        "CAREER-03",
+        "CAREER-04",
+        "CAREER-05",
+        "CAREER-07",
+        "CAREER-08",
+        "CAREER-09",
+        "CAREER-13",
+        "CAREER-16",
+        "CAREER-17",
+        "CAREER-18",
+        "CAREER-19",
+        "CAREER-22",
+        "CAREER-24",
+        "CAREER-25",
+        "CAREER-26",
+        "CAREER-27",
+        "CAREER-28",
+        "CAREER-31",
+        "CAREER-32",
+        "CAREER-33",
+        "CAREER-34"
+      ]
+    },
+    "T-transfers": {
+      "group": "T",
+      "case": "校務名冊、轉入學分、轉出、進度與身分定向",
+      "receipt": "node-results.json#t",
+      "coveredIds": [
+        "CORE-45",
+        "CORE-46",
+        "CORE-47",
+        "CORE-48"
+      ]
+    },
+    "T-story": {
+      "group": "T",
+      "case": "已出結果的前綴／正式 T/G/P 交易、封包與人物證據",
+      "receipt": "node-results.json",
+      "coveredIds": [
+        "CORE-28",
+        "CORE-52",
+        "CORE-53",
+        "CORE-55",
+        "CORE-56",
+        "STORY-09"
+      ]
+    },
+    "R-node": {
+      "group": "R",
+      "case": "真實舊標記、hash 封包與新版裝置差量；不把靜態重用量冒稱完整瀏覽器升級",
+      "receipt": "release-compatibility.json#priorProjection",
+      "coveredIds": [
+        "REL-07"
+      ]
+    },
+    "R-worker": {
+      "group": "R",
+      "case": "Chromium：正式兩代 Worker 短快取模型的範圍、舊子播放器 pin 與工具站免攔截",
+      "receipt": "chromium-results.json#workerScope",
+      "coveredIds": [
+        "REL-16",
+        "REL-17",
+        "REL-19",
+        "REL-23"
+      ]
+    },
+    "R-layout": {
+      "group": "R",
+      "case": "Chromium：最終根入口與預覽共用槽、兩工具同版、離線開局、C06／A01、零一般網路回應",
+      "receipt": "chromium-results.json#pages",
+      "coveredIds": [
+        "CORE-03",
+        "CORE-05",
+        "CORE-37",
+        "STORY-29",
+        "STORY-32",
+        "ANIM-A01",
+        "ANIM-C06",
+        "CAREER-53",
+        "UI-01",
+        "UI-02",
+        "UI-03",
+        "UI-06",
+        "UI-07",
+        "REL-01",
+        "REL-06",
+        "REL-16",
+        "REL-17",
+        "REL-24",
+        "UI-50",
+        "REL-25",
+        "REL-28",
+        "REL-31",
+        "REL-33",
+        "EXTRA-01"
+      ]
+    },
+    "R-static": {
+      "group": "R",
+      "case": "最終來源、Pages overlay、三裝置、版本雜湊與完整閉包",
+      "receipt": "release-compatibility.json#candidate",
+      "coveredIds": [
+        "REL-01",
+        "REL-02",
+        "REL-03",
+        "REL-04",
+        "REL-05",
+        "REL-25",
+        "REL-26",
+        "REL-27",
+        "REL-29",
+        "REL-30",
+        "REL-31",
+        "REL-32",
+        "REL-33"
+      ]
+    },
+    "C-node": {
+      "group": "C",
+      "case": "最終源據 3,018 個正式 pin、資格與索引；只做來源機械檢查",
+      "receipt": "release-compatibility.json#candidate",
+      "coveredIds": [
+        "STORY-01",
+        "STORY-02",
+        "STORY-03",
+        "STORY-04",
+        "STORY-05",
+        "STORY-06",
+        "STORY-07",
+        "STORY-08",
+        "STORY-11"
+      ]
+    }
+  },
+  "blockers": [
+    {
+      "id": "CORE-18",
+      "reason": "兩個跨年暑輔正式進入／重試缺合法前學年結算憑據，這輪略過；自然舊歷史不是 V5 同版短流程。"
+    },
+    {
+      "id": "CAREER-38",
+      "reason": "既有受控升學與封存收據有保護證據，未補足 V5 以合法待升學樣本實跑短程確認／封存掉回覆的完整串接。"
+    },
+    {
+      "id": "CAREER-43",
+      "reason": "既有 cohort.test.js:92 archive contract 測試紅；原 H5 前置有相同限制。不以合成終局冒稱正常封班故障或通過。"
+    },
+    {
+      "id": "REL-18",
+      "reason": "確切舊 Worker 的短快取共存及版本拒絕通過；完整舊下載 profile 進入待更新時斷線的實際 UI→禁止降版路徑未實測。"
+    }
+  ]
+}

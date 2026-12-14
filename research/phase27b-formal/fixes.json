@@ -1,0 +1,61 @@
+{
+  "source": "e5ac63f68ba5e721c793245202d174a0e5db66bd",
+  "base": "66eef1a849b82b3346e965b1ced95bae0700deae",
+  "files": [
+    {
+      "filename": "scripts/build-player-resources.mjs",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 4,
+      "changes": 8,
+      "previous_filename": null
+    },
+    {
+      "filename": "scripts/player-dependencies.mjs",
+      "status": "modified",
+      "additions": 27,
+      "deletions": 0,
+      "changes": 27,
+      "previous_filename": null
+    },
+    {
+      "filename": "scripts/three-page-pages-delta/minimal-overlay.py",
+      "status": "modified",
+      "additions": 27,
+      "deletions": 4,
+      "changes": 31,
+      "previous_filename": null
+    },
+    {
+      "filename": "test/phase27b-release-planning.test.mjs",
+      "status": "added",
+      "additions": 29,
+      "deletions": 0,
+      "changes": 29,
+      "previous_filename": null
+    },
+    {
+      "filename": "web/game.js",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "previous_filename": null
+    }
+  ],
+  "fixes": [
+    {
+      "id": "CAREER-60",
+      "scope": "正式寫入確認與列表更新後，以預設對話框通知；取消、無效、未知結果不得顯示成功。",
+      "test": "chromium-results.json#ux"
+    },
+    {
+      "id": "REL-07/27/30",
+      "scope": "保留原 Pages 多代模組別名；只選目前 release 的唯一可追溯版本保證；新包依內容位址寫入候選；資源收集比對現行兩支已知 URL 提供者；舊失聯三列只排除於固定舊版比較圖，不刪資源。",
+      "test": "node-results.json#planner; release-compatibility.json"
+    }
+  ],
+  "productRulesChanged": false,
+  "storageApiChanged": false,
+  "storyMediaChanged": false
+}

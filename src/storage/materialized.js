@@ -187,6 +187,7 @@ export function createMaterializedStorage({factory,namespace,testId,faults={},on
    let projectSummer;
    const payload=await restoreOwnedText(()=>unpackLegacy(head,data),{
     transactionSource:transactionSource&&!readView,
+    retainAcademic:readView&&!transactionSource?'readOnly':(transactionSource&&!readView),
     ...(readView?{onVerifiedSummer:x=>{projectSummer=x;}}:{})});
    const token=saveToken({generation:head.token.generation,payload});
    ensure(sameToken(token,head.token),'CORRUPT','Legacy metadata differs from strict V3 world');
@@ -218,6 +219,7 @@ export function createMaterializedStorage({factory,namespace,testId,faults={},on
   }
   let projectSummer;const chk=performance.now();
   const payload=restoreMaterializedV3(values,{transactionSource:transactionSource&&!readView,
+   retainAcademic:readView&&!transactionSource?'readOnly':(transactionSource&&!readView),
    ...(readView?{onVerifiedSummer:x=>{projectSummer=x;}}:{})});
   values=null;
   mark('current-strict-readback',chk,{records:count,journalReplayed:0});

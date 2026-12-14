@@ -1,0 +1,1413 @@
+{
+  "task": "V5-08",
+  "timestamp": "2026-12-14T14:47:07.898Z",
+  "baseSha": "16dcb663399a6709095f468f71f0864a1ffda983",
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "linux",
+    "profileDir": "/tmp/v5-05-3yr-profile",
+    "profileReused": true,
+    "reimported": false,
+    "fixture": "test/fixtures/teacher-hell-natural-complete-seed25025-r18701.v3.json.gz",
+    "fixtureCommit": "90a5a1f0519530ba4bde738bf73ad0f0afdb0353",
+    "fixtureJsonSha256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41"
+  },
+  "notes": {
+    "academicContextPrimeDelayMs": 7000,
+    "academicContextWorldLimitMs": 20000,
+    "mainThreadCacheLimitBytes": 6291456,
+    "workerCacheLimitBytes": 25165824,
+    "academicContextParseObservedInImmediateFlows": 0,
+    "peopleProjectionObjectGraphEstimateBytes": "~7.86 MB (from V5-03/V5-05; > 6 MiB main-thread limit)"
+  },
+  "baseline": {
+    "mode": "baseline",
+    "timestamp": "2026-12-14T14:34:22.016Z",
+    "leg1OpenMs": 40232.6,
+    "leg1": [
+      {
+        "name": "academicsFirstOpen",
+        "endToEndMs": 4129.6,
+        "workerCallCount": 2,
+        "workerEvents": [
+          {
+            "kind": "view:academics",
+            "totalRoundtripMs": 3554.6,
+            "mainToWorkerMs": 0.5,
+            "workerFenceAndSetupMs": 2.3,
+            "workerProjectionMs": 3538.3,
+            "workerPostToMainMs": 9.6,
+            "workerCacheHit": false,
+            "hadAcademicContext": false,
+            "events": [
+              {
+                "key": "current-idb-read",
+                "durationMs": 2.3,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 2.3,
+                "detail": {}
+              },
+              {
+                "key": "academic-replay",
+                "durationMs": 3310.9,
+                "detail": {
+                  "rows": 364,
+                  "historyRows": 59040
+                }
+              },
+              {
+                "key": "current-idb-read",
+                "durationMs": 3.8,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 3.8,
+                "detail": {}
+              }
+            ],
+            "jsonChars": 1305019,
+            "utf8Bytes": 1395485,
+            "reading": {
+              "mode": "resident",
+              "authorityChecked": true,
+              "bytes": 1200766,
+              "entries": 1,
+              "omitted": [],
+              "workerHoldsWorld": true
+            }
+          },
+          {
+            "kind": "view:academics",
+            "totalRoundtripMs": 330.5,
+            "mainToWorkerMs": 0.4,
+            "workerFenceAndSetupMs": 1.9,
+            "workerProjectionMs": 310.2,
+            "workerPostToMainMs": 16.5,
+            "workerCacheHit": false,
+            "hadAcademicContext": false,
+            "events": [
+              {
+                "key": "current-idb-read",
+                "durationMs": 1.6,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 1.6,
+                "detail": {}
+              },
+              {
+                "key": "current-idb-read",
+                "durationMs": 1.2,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 1.2,
+                "detail": {}
+              }
+            ],
+            "jsonChars": 1305019,
+            "utf8Bytes": 1395485,
+            "reading": {
+              "mode": "resident",
+              "authorityChecked": true,
+              "bytes": 1200766,
+              "entries": 1,
+              "omitted": [],
+              "workerHoldsWorld": true
+            }
+          }
+        ],
+        "longTaskCount": 2,
+        "maxLongTaskMs": 79,
+        "selectedName": null,
+        "studentCount": 42
+      },
+      {
+        "name": "academicsSwitchStudent",
+        "endToEndMs": 567.9,
+        "workerCallCount": 2,
+        "workerEvents": [
+          {
+            "kind": "view:academics",
+            "totalRoundtripMs": 238.8,
+            "mainToWorkerMs": 0.5,
+            "workerFenceAndSetupMs": 1.5,
+            "workerProjectionMs": 225.1,
+            "workerPostToMainMs": 10.3,
+            "workerCacheHit": false,
+            "hadAcademicContext": false,
+            "events": [
+              {
+                "key": "current-idb-read",
+                "durationMs": 1.4,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 1.4,
+                "detail": {}
+              },
+              {
+                "key": "current-idb-read",
+                "durationMs": 1.3,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 1.3,
+                "detail": {}
+              }
+            ],
+            "jsonChars": 1305019,
+            "utf8Bytes": 1395485,
+            "reading": {
+              "mode": "resident",
+              "authorityChecked": true,
+              "bytes": 1200766,
+              "entries": 1,
+              "omitted": [],
+              "workerHoldsWorld": true
+            }
+          },
+          {
+            "kind": "view:academics",
+            "totalRoundtripMs": 219.2,
+            "mainToWorkerMs": 0.2,
+            "workerFenceAndSetupMs": 17.6,
+            "workerProjectionMs": 199.2,
+            "workerPostToMainMs": 0.9,
+            "workerCacheHit": false,
+            "hadAcademicContext": false,
+            "events": [
+              {
+                "key": "current-idb-read",
+                "durationMs": 17.5,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 17.5,
+                "detail": {}
+              },
+              {
+                "key": "current-idb-read",
+                "durationMs": 1.2,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 1.2,
+                "detail": {}
+              }
+            ],
+            "jsonChars": 74567,
+            "utf8Bytes": 80323,
+            "reading": {
+              "mode": "resident",
+              "authorityChecked": true,
+              "bytes": 1200766,
+              "entries": 1,
+              "omitted": [],
+              "workerHoldsWorld": true
+            }
+          }
+        ],
+        "longTaskCount": 0,
+        "maxLongTaskMs": 0,
+        "selectedName": "1號王宏新"
+      },
+      {
+        "name": "classSummaryAfterAcademics",
+        "endToEndMs": 251.7,
+        "workerCallCount": 1,
+        "workerEvents": [
+          {
+            "kind": "view:classSummary",
+            "totalRoundtripMs": 154.6,
+            "mainToWorkerMs": 3.5,
+            "workerFenceAndSetupMs": 8.6,
+            "workerProjectionMs": 126,
+            "workerPostToMainMs": 4.1,
+            "workerCacheHit": false,
+            "hadAcademicContext": false,
+            "events": [
+              {
+                "key": "current-idb-read",
+                "durationMs": 8.5,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 8.5,
+                "detail": {}
+              },
+              {
+                "key": "current-idb-read",
+                "durationMs": 1.4,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 1.4,
+                "detail": {}
+              }
+            ],
+            "jsonChars": 309324,
+            "utf8Bytes": 401224,
+            "reading": {
+              "mode": "resident",
+              "authorityChecked": true,
+              "bytes": 3315538,
+              "entries": 2,
+              "omitted": [],
+              "workerHoldsWorld": true
+            }
+          }
+        ],
+        "longTaskCount": 1,
+        "maxLongTaskMs": 72
+      },
+      {
+        "name": "careerAfterAcademics",
+        "endToEndMs": 241.7,
+        "workerCallCount": 1,
+        "workerEvents": [
+          {
+            "kind": "view:career",
+            "totalRoundtripMs": 192.9,
+            "mainToWorkerMs": 0.3,
+            "workerFenceAndSetupMs": 1.5,
+            "workerProjectionMs": 189.1,
+            "workerPostToMainMs": 0.3,
+            "workerCacheHit": false,
+            "hadAcademicContext": false,
+            "events": [
+              {
+                "key": "current-idb-read",
+                "durationMs": 1.3,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 1.3,
+                "detail": {}
+              },
+              {
+                "key": "current-idb-read",
+                "durationMs": 1.2,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 1.2,
+                "detail": {}
+              }
+            ],
+            "jsonChars": 16661,
+            "utf8Bytes": 28641,
+            "reading": {
+              "mode": "resident",
+              "authorityChecked": true,
+              "bytes": 3400338,
+              "entries": 3,
+              "omitted": [],
+              "workerHoldsWorld": true
+            }
+          }
+        ],
+        "longTaskCount": 0,
+        "maxLongTaskMs": 0,
+        "stageTitle": "高三下學期"
+      },
+      {
+        "name": "peopleFirstOpen",
+        "endToEndMs": 222.9,
+        "workerCallCount": 1,
+        "workerEvents": [
+          {
+            "kind": "view:people",
+            "totalRoundtripMs": 130,
+            "mainToWorkerMs": 0.2,
+            "workerFenceAndSetupMs": 8.7,
+            "workerProjectionMs": 69.4,
+            "workerPostToMainMs": 7.2,
+            "workerCacheHit": false,
+            "hadAcademicContext": false,
+            "events": [
+              {
+                "key": "current-idb-read",
+                "durationMs": 8.5,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 8.5,
+                "detail": {}
+              },
+              {
+                "key": "current-idb-read",
+                "durationMs": 7.5,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 7.6,
+                "detail": {}
+              }
+            ],
+            "jsonChars": 1138142,
+            "utf8Bytes": 1244810,
+            "reading": {
+              "mode": "resident",
+              "authorityChecked": true,
+              "bytes": 11260524,
+              "entries": 4,
+              "omitted": [],
+              "workerHoldsWorld": true
+            }
+          }
+        ],
+        "longTaskCount": 1,
+        "maxLongTaskMs": 63,
+        "peopleCount": 126
+      },
+      {
+        "name": "peopleSwitchAtoBtoA",
+        "endToEndMs": 242.3,
+        "workerCallCount": 2,
+        "workerEvents": [
+          {
+            "kind": "view:people",
+            "totalRoundtripMs": 15.5,
+            "mainToWorkerMs": 0.1,
+            "workerFenceAndSetupMs": 2.2,
+            "workerProjectionMs": 0.3,
+            "workerPostToMainMs": 12.9,
+            "workerCacheHit": true,
+            "hadAcademicContext": false,
+            "events": [
+              {
+                "key": "current-idb-read",
+                "durationMs": 2,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 2,
+                "detail": {}
+              }
+            ],
+            "jsonChars": 1138142,
+            "utf8Bytes": 1244810,
+            "reading": {
+              "mode": "compact",
+              "authorityChecked": true,
+              "bytes": 11260524,
+              "entries": 4,
+              "omitted": [],
+              "workerHoldsWorld": true
+            }
+          },
+          {
+            "kind": "view:people",
+            "totalRoundtripMs": 42.1,
+            "mainToWorkerMs": 0.5,
+            "workerFenceAndSetupMs": 4.1,
+            "workerProjectionMs": 0.1,
+            "workerPostToMainMs": 37.4,
+            "workerCacheHit": true,
+            "hadAcademicContext": false,
+            "events": [
+              {
+                "key": "current-idb-read",
+                "durationMs": 4,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 4,
+                "detail": {}
+              }
+            ],
+            "jsonChars": 1138142,
+            "utf8Bytes": 1244810,
+            "reading": {
+              "mode": "compact",
+              "authorityChecked": true,
+              "bytes": 11260524,
+              "entries": 4,
+              "omitted": [],
+              "workerHoldsWorld": true
+            }
+          }
+        ],
+        "longTaskCount": 3,
+        "maxLongTaskMs": 74,
+        "actions": [
+          "notebook-person:world:school:cohort:1:student:3",
+          "notebook-person:world:school:cohort:1:student:19"
+        ]
+      },
+      {
+        "name": "peopleRepeatOpen",
+        "endToEndMs": 106.8,
+        "workerCallCount": 1,
+        "workerEvents": [
+          {
+            "kind": "view:people",
+            "totalRoundtripMs": 20.8,
+            "mainToWorkerMs": 0.5,
+            "workerFenceAndSetupMs": 2.5,
+            "workerProjectionMs": 0,
+            "workerPostToMainMs": 17.8,
+            "workerCacheHit": true,
+            "hadAcademicContext": false,
+            "events": [
+              {
+                "key": "current-idb-read",
+                "durationMs": 2.3,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 2.3,
+                "detail": {}
+              }
+            ],
+            "jsonChars": 1138142,
+            "utf8Bytes": 1244810,
+            "reading": {
+              "mode": "compact",
+              "authorityChecked": true,
+              "bytes": 11260524,
+              "entries": 4,
+              "omitted": [],
+              "workerHoldsWorld": true
+            }
+          }
+        ],
+        "longTaskCount": 1,
+        "maxLongTaskMs": 60
+      }
+    ],
+    "leg2OpenMs": 41804.8,
+    "leg2": [
+      {
+        "name": "careerFirstOpen",
+        "endToEndMs": 3528.2,
+        "workerCallCount": 1,
+        "workerEvents": [
+          {
+            "kind": "view:career",
+            "totalRoundtripMs": 3494.3,
+            "mainToWorkerMs": 1.6,
+            "workerFenceAndSetupMs": 7,
+            "workerProjectionMs": 3483.1,
+            "workerPostToMainMs": 0.7,
+            "workerCacheHit": false,
+            "hadAcademicContext": false,
+            "events": [
+              {
+                "key": "current-idb-read",
+                "durationMs": 6.8,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 6.9,
+                "detail": {}
+              },
+              {
+                "key": "academic-replay",
+                "durationMs": 3276.1,
+                "detail": {
+                  "rows": 364,
+                  "historyRows": 59040
+                }
+              },
+              {
+                "key": "current-idb-read",
+                "durationMs": 1.3,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 1.3,
+                "detail": {}
+              }
+            ],
+            "jsonChars": 16661,
+            "utf8Bytes": 28641,
+            "reading": {
+              "mode": "resident",
+              "authorityChecked": true,
+              "bytes": 1285566,
+              "entries": 2,
+              "omitted": [],
+              "workerHoldsWorld": true
+            }
+          }
+        ],
+        "longTaskCount": 0,
+        "maxLongTaskMs": 0,
+        "stageTitle": "高三下學期"
+      },
+      {
+        "name": "academicsAfterCareer",
+        "endToEndMs": 510.6,
+        "workerCallCount": 1,
+        "workerEvents": [
+          {
+            "kind": "view:academics",
+            "totalRoundtripMs": 303.3,
+            "mainToWorkerMs": 0.1,
+            "workerFenceAndSetupMs": 5.8,
+            "workerProjectionMs": 268.8,
+            "workerPostToMainMs": 27.5,
+            "workerCacheHit": false,
+            "hadAcademicContext": false,
+            "events": [
+              {
+                "key": "current-idb-read",
+                "durationMs": 5.5,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 5.5,
+                "detail": {}
+              },
+              {
+                "key": "current-idb-read",
+                "durationMs": 0.9,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 0.9,
+                "detail": {}
+              }
+            ],
+            "jsonChars": 1305019,
+            "utf8Bytes": 1395485,
+            "reading": {
+              "mode": "resident",
+              "authorityChecked": true,
+              "bytes": 1285566,
+              "entries": 2,
+              "omitted": [],
+              "workerHoldsWorld": true
+            }
+          }
+        ],
+        "longTaskCount": 1,
+        "maxLongTaskMs": 184,
+        "selectedName": null
+      },
+      {
+        "name": "academicsRepeatOpen",
+        "endToEndMs": 409.8,
+        "workerCallCount": 1,
+        "workerEvents": [
+          {
+            "kind": "view:academics",
+            "totalRoundtripMs": 312.1,
+            "mainToWorkerMs": 4,
+            "workerFenceAndSetupMs": 6,
+            "workerProjectionMs": 275.8,
+            "workerPostToMainMs": 18.7,
+            "workerCacheHit": false,
+            "hadAcademicContext": false,
+            "events": [
+              {
+                "key": "current-idb-read",
+                "durationMs": 5.7,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 5.8,
+                "detail": {}
+              },
+              {
+                "key": "current-idb-read",
+                "durationMs": 7.2,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 7.3,
+                "detail": {}
+              }
+            ],
+            "jsonChars": 1305019,
+            "utf8Bytes": 1395485,
+            "reading": {
+              "mode": "resident",
+              "authorityChecked": true,
+              "bytes": 1285566,
+              "entries": 2,
+              "omitted": [],
+              "workerHoldsWorld": true
+            }
+          }
+        ],
+        "longTaskCount": 1,
+        "maxLongTaskMs": 80
+      }
+    ]
+  },
+  "after": {
+    "mode": "after",
+    "timestamp": "2026-12-14T14:46:19.549Z",
+    "leg1OpenMs": 40296.4,
+    "leg1": [
+      {
+        "name": "academicsFirstOpen",
+        "endToEndMs": 502.4,
+        "workerCallCount": 1,
+        "workerEvents": [
+          {
+            "kind": "view:academics",
+            "totalRoundtripMs": 358.1,
+            "mainToWorkerMs": 1.3,
+            "workerFenceAndSetupMs": 5.6,
+            "workerProjectionMs": 334.3,
+            "workerPostToMainMs": 11.3,
+            "workerCacheHit": false,
+            "hadAcademicContext": false,
+            "events": [
+              {
+                "key": "current-idb-read",
+                "durationMs": 5.4,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 5.4,
+                "detail": {}
+              },
+              {
+                "key": "current-idb-read",
+                "durationMs": 5.3,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 5.4,
+                "detail": {}
+              }
+            ],
+            "jsonChars": 1305019,
+            "utf8Bytes": 1395485,
+            "reading": {
+              "mode": "resident",
+              "authorityChecked": true,
+              "bytes": 1200766,
+              "entries": 1,
+              "omitted": [],
+              "workerHoldsWorld": true
+            }
+          }
+        ],
+        "longTaskCount": 1,
+        "maxLongTaskMs": 105,
+        "selectedName": null,
+        "studentCount": 42
+      },
+      {
+        "name": "academicsSwitchStudent",
+        "endToEndMs": 677.7,
+        "workerCallCount": 2,
+        "workerEvents": [
+          {
+            "kind": "view:academics",
+            "totalRoundtripMs": 307.8,
+            "mainToWorkerMs": 0.8,
+            "workerFenceAndSetupMs": 1.8,
+            "workerProjectionMs": 285.4,
+            "workerPostToMainMs": 15,
+            "workerCacheHit": false,
+            "hadAcademicContext": false,
+            "events": [
+              {
+                "key": "current-idb-read",
+                "durationMs": 1.6,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 1.6,
+                "detail": {}
+              },
+              {
+                "key": "current-idb-read",
+                "durationMs": 4.5,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 4.5,
+                "detail": {}
+              }
+            ],
+            "jsonChars": 1305019,
+            "utf8Bytes": 1395485,
+            "reading": {
+              "mode": "resident",
+              "authorityChecked": true,
+              "bytes": 1200766,
+              "entries": 1,
+              "omitted": [],
+              "workerHoldsWorld": true
+            }
+          },
+          {
+            "kind": "view:academics",
+            "totalRoundtripMs": 259.8,
+            "mainToWorkerMs": 1.1,
+            "workerFenceAndSetupMs": 3.5,
+            "workerProjectionMs": 252.8,
+            "workerPostToMainMs": 1.3,
+            "workerCacheHit": false,
+            "hadAcademicContext": false,
+            "events": [
+              {
+                "key": "current-idb-read",
+                "durationMs": 3.4,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 3.5,
+                "detail": {}
+              },
+              {
+                "key": "current-idb-read",
+                "durationMs": 0.8,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 0.9,
+                "detail": {}
+              }
+            ],
+            "jsonChars": 74567,
+            "utf8Bytes": 80323,
+            "reading": {
+              "mode": "resident",
+              "authorityChecked": true,
+              "bytes": 1200766,
+              "entries": 1,
+              "omitted": [],
+              "workerHoldsWorld": true
+            }
+          }
+        ],
+        "longTaskCount": 1,
+        "maxLongTaskMs": 54,
+        "selectedName": "1號王宏新"
+      },
+      {
+        "name": "classSummaryAfterAcademics",
+        "endToEndMs": 205.6,
+        "workerCallCount": 1,
+        "workerEvents": [
+          {
+            "kind": "view:classSummary",
+            "totalRoundtripMs": 108.3,
+            "mainToWorkerMs": 0.2,
+            "workerFenceAndSetupMs": 5.8,
+            "workerProjectionMs": 91.1,
+            "workerPostToMainMs": 2.4,
+            "workerCacheHit": false,
+            "hadAcademicContext": false,
+            "events": [
+              {
+                "key": "current-idb-read",
+                "durationMs": 5.7,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 5.8,
+                "detail": {}
+              }
+            ],
+            "jsonChars": 309324,
+            "utf8Bytes": 401224,
+            "reading": {
+              "mode": "resident",
+              "authorityChecked": true,
+              "bytes": 3315538,
+              "entries": 2,
+              "omitted": [],
+              "workerHoldsWorld": true
+            }
+          }
+        ],
+        "longTaskCount": 1,
+        "maxLongTaskMs": 68
+      },
+      {
+        "name": "careerAfterAcademics",
+        "endToEndMs": 245.8,
+        "workerCallCount": 1,
+        "workerEvents": [
+          {
+            "kind": "view:career",
+            "totalRoundtripMs": 198.7,
+            "mainToWorkerMs": 0.2,
+            "workerFenceAndSetupMs": 5.6,
+            "workerProjectionMs": 191,
+            "workerPostToMainMs": 0.3,
+            "workerCacheHit": false,
+            "hadAcademicContext": false,
+            "events": [
+              {
+                "key": "current-idb-read",
+                "durationMs": 5.5,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 5.5,
+                "detail": {}
+              },
+              {
+                "key": "current-idb-read",
+                "durationMs": 1.1,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 1.1,
+                "detail": {}
+              }
+            ],
+            "jsonChars": 16661,
+            "utf8Bytes": 28641,
+            "reading": {
+              "mode": "resident",
+              "authorityChecked": true,
+              "bytes": 3400338,
+              "entries": 3,
+              "omitted": [],
+              "workerHoldsWorld": true
+            }
+          }
+        ],
+        "longTaskCount": 0,
+        "maxLongTaskMs": 0,
+        "stageTitle": "高三下學期"
+      },
+      {
+        "name": "peopleFirstOpen",
+        "endToEndMs": 221.2,
+        "workerCallCount": 1,
+        "workerEvents": [
+          {
+            "kind": "view:people",
+            "totalRoundtripMs": 121.4,
+            "mainToWorkerMs": 0.6,
+            "workerFenceAndSetupMs": 2.1,
+            "workerProjectionMs": 74.8,
+            "workerPostToMainMs": 7.4,
+            "workerCacheHit": false,
+            "hadAcademicContext": false,
+            "events": [
+              {
+                "key": "current-idb-read",
+                "durationMs": 2,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 2,
+                "detail": {}
+              },
+              {
+                "key": "current-idb-read",
+                "durationMs": 0.9,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 0.9,
+                "detail": {}
+              }
+            ],
+            "jsonChars": 1138142,
+            "utf8Bytes": 1244810,
+            "reading": {
+              "mode": "resident",
+              "authorityChecked": true,
+              "bytes": 11260524,
+              "entries": 4,
+              "omitted": [],
+              "workerHoldsWorld": true
+            }
+          }
+        ],
+        "longTaskCount": 1,
+        "maxLongTaskMs": 70,
+        "peopleCount": 126
+      },
+      {
+        "name": "peopleSwitchAtoBtoA",
+        "endToEndMs": 431.1,
+        "workerCallCount": 2,
+        "workerEvents": [
+          {
+            "kind": "view:people",
+            "totalRoundtripMs": 23,
+            "mainToWorkerMs": 0.2,
+            "workerFenceAndSetupMs": 2,
+            "workerProjectionMs": 0.1,
+            "workerPostToMainMs": 20.7,
+            "workerCacheHit": true,
+            "hadAcademicContext": false,
+            "events": [
+              {
+                "key": "current-idb-read",
+                "durationMs": 1.9,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 1.9,
+                "detail": {}
+              }
+            ],
+            "jsonChars": 1138142,
+            "utf8Bytes": 1244810,
+            "reading": {
+              "mode": "compact",
+              "authorityChecked": true,
+              "bytes": 11260524,
+              "entries": 4,
+              "omitted": [],
+              "workerHoldsWorld": true
+            }
+          },
+          {
+            "kind": "view:people",
+            "totalRoundtripMs": 161.5,
+            "mainToWorkerMs": 0.9,
+            "workerFenceAndSetupMs": 2.2,
+            "workerProjectionMs": 0,
+            "workerPostToMainMs": 158.4,
+            "workerCacheHit": true,
+            "hadAcademicContext": false,
+            "events": [
+              {
+                "key": "current-idb-read",
+                "durationMs": 2.1,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 2.1,
+                "detail": {}
+              }
+            ],
+            "jsonChars": 1138142,
+            "utf8Bytes": 1244810,
+            "reading": {
+              "mode": "compact",
+              "authorityChecked": true,
+              "bytes": 11260524,
+              "entries": 4,
+              "omitted": [],
+              "workerHoldsWorld": true
+            }
+          }
+        ],
+        "longTaskCount": 3,
+        "maxLongTaskMs": 59,
+        "actions": [
+          "notebook-person:world:school:cohort:1:student:3",
+          "notebook-person:world:school:cohort:1:student:19"
+        ]
+      },
+      {
+        "name": "peopleRepeatOpen",
+        "endToEndMs": 108.6,
+        "workerCallCount": 1,
+        "workerEvents": [
+          {
+            "kind": "view:people",
+            "totalRoundtripMs": 14.2,
+            "mainToWorkerMs": 0.4,
+            "workerFenceAndSetupMs": 2.2,
+            "workerProjectionMs": 0,
+            "workerPostToMainMs": 11.6,
+            "workerCacheHit": true,
+            "hadAcademicContext": false,
+            "events": [
+              {
+                "key": "current-idb-read",
+                "durationMs": 1.9,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 2,
+                "detail": {}
+              }
+            ],
+            "jsonChars": 1138142,
+            "utf8Bytes": 1244810,
+            "reading": {
+              "mode": "compact",
+              "authorityChecked": true,
+              "bytes": 11260524,
+              "entries": 4,
+              "omitted": [],
+              "workerHoldsWorld": true
+            }
+          }
+        ],
+        "longTaskCount": 1,
+        "maxLongTaskMs": 69
+      }
+    ],
+    "leg2OpenMs": 39944.5,
+    "leg2": [
+      {
+        "name": "careerFirstOpen",
+        "endToEndMs": 253.3,
+        "workerCallCount": 1,
+        "workerEvents": [
+          {
+            "kind": "view:career",
+            "totalRoundtripMs": 230.5,
+            "mainToWorkerMs": 0.2,
+            "workerFenceAndSetupMs": 6,
+            "workerProjectionMs": 222.6,
+            "workerPostToMainMs": 0.3,
+            "workerCacheHit": false,
+            "hadAcademicContext": false,
+            "events": [
+              {
+                "key": "current-idb-read",
+                "durationMs": 5.7,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 5.7,
+                "detail": {}
+              },
+              {
+                "key": "current-idb-read",
+                "durationMs": 0.9,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 0.9,
+                "detail": {}
+              }
+            ],
+            "jsonChars": 16661,
+            "utf8Bytes": 28641,
+            "reading": {
+              "mode": "resident",
+              "authorityChecked": true,
+              "bytes": 1285566,
+              "entries": 2,
+              "omitted": [],
+              "workerHoldsWorld": true
+            }
+          }
+        ],
+        "longTaskCount": 0,
+        "maxLongTaskMs": 0,
+        "stageTitle": "高三下學期"
+      },
+      {
+        "name": "academicsAfterCareer",
+        "endToEndMs": 461.1,
+        "workerCallCount": 1,
+        "workerEvents": [
+          {
+            "kind": "view:academics",
+            "totalRoundtripMs": 323.8,
+            "mainToWorkerMs": 1.6,
+            "workerFenceAndSetupMs": 2.2,
+            "workerProjectionMs": 303.5,
+            "workerPostToMainMs": 12.3,
+            "workerCacheHit": false,
+            "hadAcademicContext": false,
+            "events": [
+              {
+                "key": "current-idb-read",
+                "durationMs": 1.9,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 1.9,
+                "detail": {}
+              },
+              {
+                "key": "current-idb-read",
+                "durationMs": 4.1,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 4.1,
+                "detail": {}
+              }
+            ],
+            "jsonChars": 1305019,
+            "utf8Bytes": 1395485,
+            "reading": {
+              "mode": "resident",
+              "authorityChecked": true,
+              "bytes": 1285566,
+              "entries": 2,
+              "omitted": [],
+              "workerHoldsWorld": true
+            }
+          }
+        ],
+        "longTaskCount": 1,
+        "maxLongTaskMs": 116,
+        "selectedName": null
+      },
+      {
+        "name": "academicsRepeatOpen",
+        "endToEndMs": 376,
+        "workerCallCount": 1,
+        "workerEvents": [
+          {
+            "kind": "view:academics",
+            "totalRoundtripMs": 293.9,
+            "mainToWorkerMs": 0.5,
+            "workerFenceAndSetupMs": 1.8,
+            "workerProjectionMs": 279.5,
+            "workerPostToMainMs": 10.8,
+            "workerCacheHit": false,
+            "hadAcademicContext": false,
+            "events": [
+              {
+                "key": "current-idb-read",
+                "durationMs": 1.7,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 1.7,
+                "detail": {}
+              },
+              {
+                "key": "current-idb-read",
+                "durationMs": 1.1,
+                "detail": {
+                  "mode": "head",
+                  "bytes": 0,
+                  "records": null
+                }
+              },
+              {
+                "key": "input-inspect",
+                "durationMs": 1.1,
+                "detail": {}
+              }
+            ],
+            "jsonChars": 1305019,
+            "utf8Bytes": 1395485,
+            "reading": {
+              "mode": "resident",
+              "authorityChecked": true,
+              "bytes": 1285566,
+              "entries": 2,
+              "omitted": [],
+              "workerHoldsWorld": true
+            }
+          }
+        ],
+        "longTaskCount": 1,
+        "maxLongTaskMs": 70
+      }
+    ]
+  }
+}

@@ -66,8 +66,9 @@ function checkedSave(input,detach,fromLiveCommit=false,onVerifiedSummer,knownOpe
   if(!fromLiveCommit||Object.hasOwn(value,'postGraduation'))
     ensure(finalSection?same(value.postGraduation??null,finalSection):!Object.hasOwn(value,'postGraduation'),
       'POST_GRADUATION','Save has no valid frozen June section or has invalid admission receipts');
-  if(retainAcademic){const proposal=retainAcademic==='proposal';
-   retainCheckedAcademicProjection(world,academicProof,{proposal});initializeCompilerHistory(world,{proposal});}
+  if(retainAcademic){const proposal=retainAcademic==='proposal',readOnly=retainAcademic==='readOnly';
+   retainCheckedAcademicProjection(world,academicProof,{proposal,readOnly});
+   if(!readOnly)initializeCompilerHistory(world,{proposal});}
   return {kind:SAVE_KIND,version:SAVE_VERSION,world:detach?structuredClone(world):world,opening:opening===null?null:detach?structuredClone(opening):opening,
     ...(finalSection?{postGraduation:finalSection}:{})};
   });
@@ -78,18 +79,18 @@ export const restoreSave=input=>checkedSave(input,typeof input!=='string');
  // A new object built from the complete, hash-verified materialized records
  // still goes through all existing V3 rule validation. Avoid duplicating it
  // solely to route it through the old JSON-string reader.
- export function restoreMaterializedV3(fresh,{transactionSource=false,onVerifiedSummer}={}){
+ export function restoreMaterializedV3(fresh,{transactionSource=false,retainAcademic=transactionSource,onVerifiedSummer}={}){
    if(transactionSource){sealStoredTransactionDraft(fresh.world);if(fresh.opening)sealStoredTransactionDraft(fresh.opening,{world:false});}
-   const saved=checkedSave(fresh,false,false,onVerifiedSummer,null,transactionSource);
+   const saved=checkedSave(fresh,false,false,onVerifiedSummer,null,retainAcademic);
    if(transactionSource&&saved.opening){Object.freeze(saved);checkedTransactionReads.add(saved);}
    return saved;
  }
 // Slow validation does not need to keep the full decoded envelope string.
-export async function restoreOwnedText(loadText,{onVerifiedSummer,transactionSource=false}={}){
+export async function restoreOwnedText(loadText,{onVerifiedSummer,transactionSource=false,retainAcademic=transactionSource}={}){
   let text=await loadText();
   ensure(typeof text==='string','FORMAT','Expected save JSON text');
   const parsed=transactionSource?parseStoredTransactionSource(text):JSON.parse(text);text=null;
-  const saved=checkedSave(parsed,false,false,onVerifiedSummer,null,transactionSource);
+  const saved=checkedSave(parsed,false,false,onVerifiedSummer,null,retainAcademic);
   if(transactionSource&&saved.opening){
     // The transaction parser freezes nested data. Seal the new wrapper too,
     // so checked references cannot be replaced after validation.

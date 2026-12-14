@@ -145,6 +145,7 @@ function createWholeIndexedDBStorage({factory,namespace,testId, faults={},onComm
       record.pages=null;
       return unpacking;
     },{transactionSource:transactionSource&&!readView&&!!authority,
+      retainAcademic:!transactionSource&&readView&&!!authority?'readOnly':(transactionSource&&!readView&&!!authority),
       ...(readView?{onVerifiedSummer:view=>{projectSummer=view;}}:{})}),token=saveToken({generation:record.head.token?.generation,payload});
     ensure(sameToken(token,record.head.token),'CORRUPT','Save metadata disagrees with world');
     const result={payload,token,...(readView?{authority}:{}),...(projectSummer?{projectSummer}:{})};

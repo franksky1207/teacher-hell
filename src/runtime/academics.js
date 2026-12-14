@@ -40,7 +40,7 @@ function termForInput(s,input){
 }
 // Only an exclusive, unpublished transaction/ordered-command draft may follow its journal.
 // Import validation still independently replays every academic row below.
-const projections=new WeakMap(), committedProjections=new WeakMap(), pendingProjections=new WeakMap();
+const projections=new WeakMap(), committedProjections=new WeakMap(), pendingProjections=new WeakMap(), readOnlyProjections=new WeakMap();
 const academicHead=w=>JSON.stringify(w.random.academics??w.random.events);
 const binding=w=>JSON.stringify([w.identity.careerId,w.identity.attemptId,w.versions.rules,runtime(w).plan.calendarVersion]);
 function freezeOwnedProjection(x){
@@ -63,9 +63,14 @@ function validStoredPrefix(w,f){
 }
 // The only cold seed comes from the existing strict validator's private,
 // synchronous proof for this exact, already immutable restored world.
-export function retainCheckedAcademicProjection(w,proof,{proposal=false}={}){
+export function retainCheckedAcademicProjection(w,proof,{proposal=false,readOnly=false}={}){
  const checked=checkedAcademics.get(proof);
- if(!checked||checked.history!==runtime(w).history||!Object.isFrozen(w)||!Object.isFrozen(checked.history))return;
+ if(!checked||checked.history!==runtime(w).history)return;
+ if(readOnly&&!proposal){
+  readOnlyProjections.set(w,snapshot(w,checked.state,checked.version,checked.lastAcademic>=0));
+  return;
+ }
+ if(!Object.isFrozen(w)||!Object.isFrozen(checked.history))return;
  const target=proposal?pendingProjections:committedProjections;
  target.set(w,snapshot(w,checked.state,checked.version,checked.lastAcademic>=0));
 }
@@ -77,6 +82,15 @@ export function promoteStoredAcademicProjection(w){
  pendingProjections.delete(w);
  if(next&&Object.isFrozen(w)&&next.history===runtime(w).history)committedProjections.set(w,next);
  globalThis.phase26gPerf?.('academic-resident-publish',performance.now(),{retained:committedProjections.has(w)});
+}
+export function retainedCheckedAcademicProjection(w){
+ const r=runtime(w),committed=committedProjections.get(w);
+ if(committed&&committed.history===r.history&&committed.revision===r.revision&&committed.identity===binding(w)&&
+    committed.head===academicHead(w)&&Object.isFrozen(w)&&Object.isFrozen(r.history))return committed.state;
+ const readOnly=readOnlyProjections.get(w);
+ if(readOnly&&readOnly.history===r.history&&readOnly.revision===r.revision&&readOnly.identity===binding(w)&&
+    readOnly.head===academicHead(w))return readOnly.state;
+ return null;
 }
 export function withStoredDraftAcademicProjection(w,prior,work){
  const before=committedProjections.get(prior),r=runtime(prior);

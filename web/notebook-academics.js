@@ -9,7 +9,7 @@ import {readAssessmentWeights} from '../src/runtime/academics.js';
 /** Phase 14-D: display-only projection of official homeroom transcripts and qualification. */
 import {notebookRoster,notebookRosterFromStoredWorld} from './notebook-roster.js';
 import {requireDurablyValidatedWorld} from '../src/storage/indexeddb.js';
-import {academicState,readGradesFromProjection,readAcademicQualification,readAdmissions} from '../src/runtime/academics.js';
+import {academicState,readGradesFromProjection,readAcademicQualification,readAdmissions,retainedCheckedAcademicProjection} from '../src/runtime/academics.js';
 import {semester,assessmentCalendar,examSchedule} from '../src/calendar/calendar.js';
 import {addDays} from '../src/calendar/civil.js';
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -39,7 +39,7 @@ const academicsByOwner=new WeakMap();
 export function academicReplayForStoredNotebook(world){
  requireDurablyValidatedWorld(world);
  let academic=academicsByOwner.get(world);
- if(!academic){academic=academicState(world);academicsByOwner.set(world,academic);}
+ if(!academic){academic=retainedCheckedAcademicProjection(world)??academicState(world);academicsByOwner.set(world,academic);}
  return academic;
 }
 export function projectNotebookAcademicsFromStoredWorld(world,studentId=null,termId=null,options={}){

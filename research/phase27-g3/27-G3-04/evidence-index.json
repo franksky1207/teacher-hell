@@ -1,0 +1,208 @@
+{
+  "kind": "evidence-review-index-not-a-new-browser-run",
+  "commitReviewed": "877e5e66e99a8c82a912412d244eb711a7d13606",
+  "historicalSources": [
+    {
+      "path": "research/phase27-g3/27-G3-02/chromium-roundtrip.json",
+      "blob": "5c107ae5ff8a25514653ae6f4858ce4102200809"
+    },
+    {
+      "path": "research/phase27-g3/27-G3-03/chromium-archive-and-exports.json",
+      "blob": "443caed3eb4a8053e425cff5a4bca78028065f18"
+    },
+    {
+      "path": "research/phase27-g3/27-G3-03/chromium-disk-backed-proof.json",
+      "blob": "029ee08b75f92bea9be2c397cc8c561f2c8b6ff3"
+    },
+    {
+      "path": "research/phase27-g3/27-G3-03/chromium-safety.json",
+      "blob": "ab72704c471805d02dbe4d706faf8228d2b84bb8"
+    }
+  ],
+  "reviewedSourceBlobs": {
+    "web/game.js": "2481ccdb1843abaf8caf068f682c52ff20b1a0a7",
+    "web/progress-worker.js": "e983ecdefe82f22dd0fbd5845873601beaee2437",
+    "web/save-worker-request.js": "30f93ef80fd03a0ab3db0d1af0dfe23492bb5dc2",
+    "src/storage/materialized.js": "3317bc1c54d0a607a9efcdb5220ddbe64f593565",
+    "src/storage/verified-import.js": "9423a071d049dfd114d7f54a3ff28babb8ed2cc8"
+  },
+  "input": {
+    "bytes": 223196151,
+    "sha256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41",
+    "revision": 18701
+  },
+  "previousRuns": {
+    "g302": {
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+      "sourceAfterSha256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41",
+      "afterImports": [
+        {
+          "generation": 1,
+          "revision": 18701,
+          "layout": 5,
+          "fragments": 111460
+        },
+        {
+          "generation": 1,
+          "revision": 18701,
+          "layout": 5,
+          "fragments": 111460
+        },
+        {
+          "generation": 1,
+          "revision": 18701,
+          "layout": 5,
+          "fragments": 111460
+        }
+      ],
+      "cases": [
+        {
+          "name": "JSON UI import into empty slot 3",
+          "status": "ok",
+          "elapsedMs": 44364,
+          "result": {
+            "alerts": 0,
+            "confirmations": 1
+          }
+        },
+        {
+          "name": "slot 3 cold strict read and re-export",
+          "status": "ok",
+          "elapsedMs": 30176.2,
+          "result": {
+            "bytes": 223196151,
+            "unwrappedBytes": 223196151,
+            "sha256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41",
+            "format": "json"
+          }
+        },
+        {
+          "name": "gzip UI import into empty slot 2",
+          "status": "ok",
+          "elapsedMs": 41418.5,
+          "result": {
+            "alerts": 0,
+            "confirmations": 1
+          }
+        },
+        {
+          "name": "slot 2 cold strict read and re-export",
+          "status": "ok",
+          "elapsedMs": 30788.6,
+          "result": {
+            "bytes": 11257639,
+            "unwrappedBytes": 223196151,
+            "sha256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41",
+            "format": "gzip"
+          }
+        },
+        {
+          "name": "bad gzip does not overwrite slot 1",
+          "status": "ok",
+          "elapsedMs": 1194.6,
+          "result": {
+            "alerts": 1,
+            "confirmations": 0
+          }
+        }
+      ]
+    },
+    "g303DiskBacked": {
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+      "cases": [
+        {
+          "name": "original JSON imports into empty native slot 2",
+          "status": "ok",
+          "elapsedMs": 42419.3,
+          "result": {
+            "alerts": 0,
+            "confirmations": 1
+          }
+        },
+        {
+          "name": "disk-backed JSON input re-exports exact after restart",
+          "status": "ok",
+          "elapsedMs": 30760.7,
+          "result": {
+            "bytes": 223196151,
+            "unwrappedBytes": 223196151,
+            "sha256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41",
+            "format": "json"
+          }
+        },
+        {
+          "name": "corrupt copy cannot enter archive with unchanged head",
+          "status": "ok",
+          "elapsedMs": 1606.4,
+          "result": {
+            "corruptCopyRefused": true,
+            "sourceUnchanged": true
+          }
+        }
+      ],
+      "persistenceMarker": {
+        "kind": "current-persisted",
+        "ms": 19383.70000000298,
+        "revision": 18701,
+        "generation": 1,
+        "delta": false,
+        "fullFence": false,
+        "bytes": 225246802,
+        "fragments": 111460,
+        "logicalBytes": 225246802,
+        "case": "original JSON imports into empty native slot 2"
+      },
+      "rendererCrashes": 0,
+      "sourceAfterSha256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41"
+    },
+    "g303Interrupted": {
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+      "case": {
+        "name": "JSON backup import to slot 3",
+        "status": "failed",
+        "elapsedMs": 29502.2,
+        "error": "AssertionError"
+      },
+      "sourceAfterSha256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41",
+      "observedMarkers": [
+        "current-idb-read",
+        "backup-input-bytes",
+        "backup-input-hashed",
+        "backup-v3-review-ready",
+        "current-idb-read",
+        "current-serialize-base"
+      ],
+      "targetOutcome": "unknown: no completion acknowledgement or post-crash readback",
+      "otherSlotsOutcome": "not audited after this crash",
+      "inputDownloadOutcome": "pre-import SHA verified; no separate post-crash hash of the downloaded copy"
+    },
+    "g303Safety": {
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+      "results": {
+        "boundedSnapshotExact": true,
+        "unfinishedRejectedByArchiveOpen": "STALE",
+        "workerInterrupted": "STALE",
+        "staleReview": "STALE",
+        "replay": "STALE",
+        "emptySlotABA": "STALE",
+        "idbAbort": "ABORT",
+        "originalBytesAndOtherSlotsPreserved": true,
+        "modifiedRowRefused": "CORRUPT"
+      }
+    }
+  },
+  "currentRun": {
+    "reviewedHistoricalReceipts": true,
+    "reviewedProductionCode": true,
+    "newBrowserRuns": 0,
+    "newLargeImports": 0,
+    "newNodeRuns": 0,
+    "newCheckOrBuildRuns": 0,
+    "productionCodeChanged": false
+  },
+  "verdict": {
+    "confirmedPlayerDataSafetyBlocker": false,
+    "recommendResume313OnSeparateAuthorization": true,
+    "g3ReleaseApproved": false
+  }
+}

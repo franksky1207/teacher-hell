@@ -1,0 +1,115 @@
+{
+  "task": "V5-10",
+  "timestamp": "2026-12-14T16:06:05.000Z",
+  "baseSha": "924ad884bcadb07b7164a15dce937173e5d8f853",
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "linux",
+    "reusedProfileDir": "/tmp/v5-05-3yr-profile",
+    "importTestProfileDir": "/tmp/v5-10-import-profile",
+    "origin": "http://127.0.0.1:41739/teacher-hell/",
+    "fixture": "test/fixtures/teacher-hell-natural-complete-seed25025-r18701.v3.json.gz",
+    "fixtureGzipBytes": 11357687,
+    "fixtureUncompressedBytes": 223196151
+  },
+  "h10_1_strictReadback": {
+    "nodeBaselinePreOpt": {
+      "validateWorldStateMs": 21489.0,
+      "validateFoundationEnvelopeMs": 1715.2,
+      "validateDataMs": 773.9,
+      "validateSettlementMs": 639.5,
+      "withCheckedAcademicHistoryMs": 6635.1,
+      "applyAcademicSupportMs": 2920.6,
+      "runtimeCalendarDay9683Ms": 26318.3,
+      "aftercareAdoption1000Ms": 3671.0
+    },
+    "nodePostOpt": {
+      "validateWorldStateMs": 12825.0,
+      "withCheckedAcademicHistoryMs": 5219.2,
+      "applyAcademicSupportMs": 1626.9,
+      "runtimeCalendarDay9683Ms": 199.5,
+      "validateStoryHistoryMs": 1251.2
+    },
+    "chromiumThreeYearSingleRun": {
+      "v509Baseline": {
+        "currentExportSnapshotMs": 9445.5,
+        "currentStrictReadbackMs": 26814.1,
+        "readOnlyOpenMs": 37307.8
+      },
+      "v510PostOpt": {
+        "slotsMenuMs": 3480.0,
+        "currentExportSnapshotMs": 9540.7,
+        "currentStrictReadbackMs": 19255.7,
+        "inputReadMs": 28800.7,
+        "archiveVerifiedProjectionMs": 28877.3,
+        "archiveProjectionBytes": 947902,
+        "readOnlyOpenMs": 30731.4,
+        "readOnlyVerified": true
+      }
+    }
+  },
+  "h10_2_import": {
+    "nodeSubPhasesPostOpt": {
+      "readBackupBytesMs": 1345.2,
+      "sha256Ms": 892.9,
+      "textDecodeMs": 986.4,
+      "restoreOwnedTextMs": 23927.0,
+      "splitFragmentsMs": 333.9,
+      "fragmentCount": 111460,
+      "fragmentBytes": 251493980,
+      "fragmentStringifyAndSha256Ms": 7143.8
+    },
+    "chromiumControlledImport": {
+      "backupInputBytesMs": 1267.4,
+      "backupInputHashedMs": 2272.8,
+      "backupV3ReviewReadyMs": 25023.0,
+      "currentSerializeBaseMs": 10113.2,
+      "currentPersistedMs": 41850.8,
+      "writeOwnedMs": 41851.7,
+      "importTotalMs": 70419.9,
+      "historicalReferenceV505Ms": 86206.3,
+      "historicalReferenceV504Ms": 97016.4
+    }
+  },
+  "h10_3_export": {
+    "nodeGzipCompression": {
+      "gzipBackupChunksMs": 5134.5,
+      "outputGzipBytes": 11257639
+    },
+    "chromiumGzipExport": {
+      "currentExportSnapshotMs": 10109.6,
+      "currentStrictReadbackMs": 19696.8,
+      "exportVerifiedInputMs": 29809.5,
+      "exportBlobReadyMs": 4551.5,
+      "exportBlobBytes": 11257639,
+      "exportGzipTotalMs": 35874.2,
+      "exportGzipMagicOk": true,
+      "exportGzipUncompressedBytes": 223196151
+    },
+    "chromiumJsonStagedExport": {
+      "currentExportSnapshotMs": 9936.0,
+      "currentStrictReadbackMs": 19933.1,
+      "exportVerifiedInputMs": 30095.9,
+      "exportBlobReadyMs": 4817.4,
+      "stagedJSON": true,
+      "stagedBlobBytes": 11257639,
+      "exportJsonTotalMs": 41923.6,
+      "exportJsonBytes": 223196151,
+      "exportJsonStartsWithBrace": true
+    }
+  },
+  "h10_4_integration": {
+    "slotsMenuMs": 3480.0,
+    "readOnlyOpenMs": 30731.4,
+    "readOnlyVerified": true,
+    "academicsFirstOpenMs": 3965.7,
+    "careerFirstOpenMs": 726.0,
+    "classSummaryOpenMs": 160.8,
+    "peopleFirstOpenMs": 202.0,
+    "peopleSwitchABAMs": 1577.7
+  },
+  "notes": [
+    "All three-year timings are single isolated Chromium/Node observations, not statistical P95 benchmarks.",
+    "V5-09 backpressure (EXPORT_MAX_PENDING_BATCHES=2) and V5-08 readOnlyProjections academic reuse are preserved."
+  ]
+}

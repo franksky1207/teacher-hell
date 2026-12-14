@@ -241,12 +241,14 @@ export function validateStoryHistory(w){
     r(atWorld).history=r(w).history.filter(x=>x.order<h.data.beforeOrder);
     r(atWorld).stages=r(w).stages.filter(x=>x.order<h.data.beforeOrder);
     r(atWorld).effects=r(w).effects.filter(x=>x.order<h.data.beforeOrder);
-    r(atWorld).commits=r(w).commits.filter(x=>x.historyIds.every(id=>r(atWorld).history.some(h=>h.id===id)));
+    const atHistoryIds=new Set(r(atWorld).history.map(h=>h.id));
+    r(atWorld).commits=r(w).commits.filter(x=>x.historyIds.every(id=>atHistoryIds.has(id)));
     r(atWorld).numericArchives=[];
     // Event carriers are projections too: do not expose later facts/results or actors.
+    const atResultIds=new Set(r(atWorld).history.filter(x=>x.type==='result').map(x=>x.data.resultId));
     atWorld.events=atWorld.events.filter(event=>event.id===e.id&&r(atWorld).stages.some(s=>s.eventId===event.id&&s.order<h.data.beforeOrder)).map(event=>{
      const value=structuredClone(event),facts=new Set(r(atWorld).facts.map(f=>f.id));
-     value.facts=value.facts.filter(f=>facts.has(f.id));value.results=value.results.filter(result=>r(atWorld).history.some(x=>x.type==='result'&&x.data.resultId===result.id));
+     value.facts=value.facts.filter(f=>facts.has(f.id));value.results=value.results.filter(result=>atResultIds.has(result.id));
      value.knowledge=r(atWorld).knowledge.filter(k=>facts.has(k.factId)&&value.participantIds.includes(k.actorId)).map(k=>({actorId:k.actorId,factId:k.factId,claimId:k.claimId,versionId:k.versionId,sourceId:k.source.actorId,acquiredAt:k.acquiredAt,believed:k.belief==='believed'}));
      const selection=r(atWorld).history.filter(x=>x.type==='event-selection').flatMap(x=>x.data.selected).find(x=>x.eventId===event.id);
      if(selection)value.participantIds=[...new Set([...selection.participantIds,...r(atWorld).facts.filter(f=>f.eventId===event.id).flatMap(f=>[...f.subjectIds,...f.witnessIds])])];

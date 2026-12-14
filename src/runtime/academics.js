@@ -587,7 +587,8 @@ const fullCourses=s=>{
  const frozen=new Set(Object.values(s.terms).flatMap(t=>t.review?.outcomes.map(o=>o.personId)??[])),unique=new Map();
  const add=(t,row,course,half)=>{
   if(frozen.has(row.id))return;
-  const key=row.id+'/'+creditIdentity({level:t.grade,half,required:course.required,subject:course.subject}),old=unique.get(key);
+  const subject=course.required&&(course.subject==='數學A'||course.subject==='數學B')?'數學':course.subject;
+  const key=`${row.id}\0${t.grade}\0${half}\0${subject}`,old=unique.get(key);
   // Map replaces the value without moving the first insertion position.
   if(!old||course.earned>old.course.earned)unique.set(key,{t,row,course});
  };
@@ -601,7 +602,26 @@ const fullCourses=s=>{
  }
  return [...unique.values()];
 };
-function annualReviews(s,active){const pending=[];for(const t of Object.values(s.terms).filter(t=>t.closed&&t.termId.endsWith('spring')&&(!isSeniorTerm(t)||t.publishedAt&&t.studyCompletedAt&&!t.review)))for(const row of t.results.filter(r=>active(r.id)&&s.students[r.id]))for(const c of row.courses){const autumn=s.terms[`${t.year}:autumn`]?.results?.find(r=>r.id===row.id)?.courses.find(a=>a.subject===c.subject),pass=standard(rulesFor(t.year,2),s.students[row.id].status,t.grade).pass;if(autumn&&(!c.annual||annualAverage(autumn,c,pass,2)>c.annual.average))pending.push({t,row,c});}return pending;}
+function annualReviews(s,active){
+ const pending=[];
+ for(const t of Object.values(s.terms)){
+  if(!(t.closed&&t.termId.endsWith('spring')&&(!isSeniorTerm(t)||t.publishedAt&&t.studyCompletedAt&&!t.review)))continue;
+  const autumnResults=s.terms[`${t.year}:autumn`]?.results;
+  const autumnById=autumnResults?new Map(autumnResults.map(r=>[r.id,r])):null;
+  const rules=rulesFor(t.year,2);
+  for(const row of t.results){
+   if(!active(row.id)||!s.students[row.id])continue;
+   const autumnRow=autumnById?.get(row.id);
+   if(!autumnRow)continue;
+   const pass=standard(rules,s.students[row.id].status,t.grade).pass;
+   for(const c of row.courses){
+    const autumn=autumnRow.courses.find(a=>a.subject===c.subject);
+    if(autumn&&(!c.annual||annualAverage(autumn,c,pass,2)>c.annual.average))pending.push({t,row,c});
+   }
+  }
+ }
+ return pending;
+}
 // Return a boolean only: callers cannot retain internal projection rows.
 export function academicSupportDueForWorld(w){
  const state=academicProjection(w);
@@ -616,13 +636,16 @@ export function academicSupportDue(s,date,activeIds=null){
  * Two face-to-face study periods per student/day, shared across all pending
  * courses. No calendar jumps, no instant final-day credits, no new world engine. */
 export function academicSupport(s,input,rng){
- need(s.version===2&&academicSupportDue(s,input.date,input.activeIds??null),'no due academic support or duplicate date');
+ need(s.version===2&&!s.supportDates?.includes(input.date),'no due academic support or duplicate date');
  const ids=Array.isArray(input.activeIds)?new Set(input.activeIds):null,active=id=>ids?ids.has(id):!input.activeIds||input.activeIds.includes(id);
  // The selected course rows depend on identity, order and earned credit.
  // Plan/mode/date edits in this operation never change those keys. A real
  // makeup/annual award may change the winner, so invalidate before the next
  // pass. Keep the current loop's snapshot exactly as on the original path.
- let memo;
+ let memo=fullCourses(s).filter(item=>active(item.row.id));
+ const pendingAnnual=annualReviews(s,active);
+ const due=pendingAnnual.length>0||Object.values(s.terms).some(t=>t.closed&&!t.supportPrepared&&(!isSeniorTerm(t)||t.publishedAt&&input.date>=t.assessmentWindow.publicationDate))||memo.some(({course:c})=>c.earned===0&&(retakeRequestDue(s,c)||c.makeupDue&&input.date>=c.makeupDue&&!c.makeup||c.retakePlan&&!c.retakePlan.completed&&input.date>c.retakePlan.from))||(s.supplements??[]).some(c=>active(c.personId)&&!c.completed&&input.date>c.plan.from);
+ need(due,'no due academic support or duplicate date');
  const courses=()=>memo??=fullCourses(s).filter(item=>active(item.row.id));
  const award=input=>{const result=applyAcademic(s,input,rng);memo=null;return result;};
  s.supportDates??=[];s.supportDates.push(input.date);const out={prepared:[],makeups:[],plans:[],study:[],retakes:[],supplements:[],annual:[],expired:[]};

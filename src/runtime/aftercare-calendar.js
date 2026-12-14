@@ -10,11 +10,41 @@ export function aftercareWindow(w,date=w.position.date){
  const policy=assessmentCalendar(t.id,3,p.calendarVersion);
  return {termId:t.id,ceremonyDate:policy.ceremonyDate,startDate:addDays(policy.ceremonyDate,1),endDate:policy.teacherTermEnd};
 }
-export function aftercareAdoption(w){if(runtime(w).plan.calendarVersion!==SENIOR_CALENDAR_VERSION)return null;return firstJournalRow(w,'aftercare-adoption')??null;}
+const adoptionCache=new WeakMap();
+export function aftercareAdoption(w){
+ const state=runtime(w);
+ if(state.plan.calendarVersion!==SENIOR_CALENDAR_VERSION)return null;
+ const history=state.history,cached=adoptionCache.get(history);
+ if(cached){
+  if(cached.row!==null&&history[cached.index]===cached.row&&cached.length<=history.length){
+   cached.length=history.length;
+   return cached.row;
+  }
+  if(cached.row===null&&cached.length===history.length)return null;
+  if(cached.row===null&&cached.length<history.length){
+   for(let i=cached.length;i<history.length;i++){
+    if(history[i].type==='aftercare-adoption'){
+     adoptionCache.set(history,{length:history.length,row:history[i],index:i});
+     return history[i];
+    }
+   }
+   cached.length=history.length;
+   return null;
+  }
+ }
+ let row=null,index=-1;
+ for(let i=0;i<history.length;i++){
+  if(history[i].type==='aftercare-adoption'){row=history[i];index=i;break;}
+ }
+ adoptionCache.set(history,{length:history.length,row,index});
+ return row;
+}
 export function aftercareActive(w,date=w.position.date){const a=aftercareAdoption(w);return !!a&&date>=a.data.startDate&&date<=a.data.endDate;}
 export function runtimeCalendarDay(w,date=w.position.date,cursor=null,order=null){
- const p=runtime(w).plan,day=calendarDay(date,gradeAt(date,p.startYear),p.calendarVersion);if(!aftercareActive(w,date)||order!==null&&order<aftercareAdoption(w).order||cursor!==null&&cursor<aftercareAdoption(w).data.startCursor)return day;
- const a=aftercareAdoption(w).data,bucket=Math.floor((dayNumber(date)-dayNumber(a.startDate))/7),start=addDays(a.startDate,bucket*7),end=[addDays(start,6),a.endDate].sort()[0];
+ const p=runtime(w).plan,day=calendarDay(date,gradeAt(date,p.startYear),p.calendarVersion);
+ const adoption=aftercareAdoption(w);
+ if(!adoption||date<adoption.data.startDate||date>adoption.data.endDate||order!==null&&order<adoption.order||cursor!==null&&cursor<adoption.data.startCursor)return day;
+ const a=adoption.data,bucket=Math.floor((dayNumber(date)-dayNumber(a.startDate))/7),start=addDays(a.startDate,bucket*7),end=[addDays(start,6),a.endDate].sort()[0];
  return {...day,kind:'aftercare',activities:[],exam:false,quota:{kind:'aftercare',min:0,max:1},segment:{id:`aftercare:${a.startDate}:${bucket}`,start,end,quota:1},slots:day.slots.map(s=>({...s,period:null,kind:'aftercare',activityIds:[],protected:false}))};
 }
 /** Explicitly qualified remote/administrative interactions only. */

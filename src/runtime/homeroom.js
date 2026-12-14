@@ -12,7 +12,6 @@ import { deriveWorldPanel } from '../social/reputation.js';
 import { createId } from '../contracts/foundation.js';
 import { planMode,positionFor } from '../calendar/calendar.js';
 import { dayNumber } from '../calendar/civil.js';
-import { clamp } from '../numeric/math.js';
 export const HOMEROOM_KEY='teacher-hell/homeroom-continuity';
 const r=w=>w.extensions['teacher-hell/world'],same=(a,b)=>canonicalData(a)===canonicalData(b);
 const need=(v,m)=>{if(!v){const e=new RangeError(`HOMEROOM: ${m}`);e.code='RETRY_UNAUTHORIZED';throw e;}};
@@ -59,10 +58,8 @@ export function compileFailure(w,{directHeadless=false,panel:precomputedPanel=nu
  const n=w.numeric.evolution.world;
  // An already checked direct numeric session keeps raw states authoritative.
  // If anything can end the career, keep the full existing evidence path.
- if(directHeadless&&!sources.length&&n.player.abilities&&n.teacherStates){
-  const states=n.pTeacherState?Object.fromEntries(STATE_NAMES.map(name=>[name,clamp(n.teacherStates[name]+n.pTeacherState.offset[name])])):n.teacherStates;
-  if(!zeroTeacherStates(states).length)return null;
- }
+ if(directHeadless&&!sources.length&&n.player.abilities&&n.teacherStates&&!n.pTeacherState&&
+   !zeroTeacherStates(n.teacherStates).length)return null;
  const panel=precomputedPanel??deriveWorldPanel(n),base=w.extensions['teacher-hell/annual-observations'].start;
  const zero=n.formalStoryValues?zeroTeacherStates(panel):[];
  if(!sources.length&&!zero.length)return null;

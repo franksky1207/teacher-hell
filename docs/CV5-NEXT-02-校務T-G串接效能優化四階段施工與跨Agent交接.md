@@ -2,7 +2,7 @@
 
 > **文件性質：規劃與交接標準，不是已施工、已測試或已驗收成果。** 2026-12-15 建立。可由 Codex、Antigravity 依各階段明確授權接續執行。原 V5-01～10 已結案；CV5-NEXT-03 人物資料改善已結案，CV5-NEXT-01 仍待授權。
 >
-> **目前狀態：2-A 已有使用者提供給 Codex 的執行指令；本文件建立不代表 Codex 已完成 2-A。2-B／2-C／2-D 尚未授權施工。** 實際狀態以後續有 SHA、收據和結果的階段報告為準。
+> **目前狀態：2-A、2-B、2-C 已完成；2-C 已回退不安全的 `CAND-A1`、正式保留 `CAND-A2`（高一短程 10 對 AB/BA 驗證通過；高二下 `r10197` 仍缺件）。2-D 尚未授權。** 實際狀態以各階段報告與 JSON 收據為準。
 
 ## 一、目的與歷史證據
 
@@ -88,6 +88,6 @@
 |---|---|---|---|---|---|---|
 | 2026-12-15／建立四階段規劃 | ChatGPT | 待填（依提交當下遠端 HEAD） | 由 GitHub 提交紀錄核對 | **只建立規劃；無正式程式變更／新效能測量** | 本文件 | 規劃完成，2-A 執行待核對 |
 | 2-A | Codex | `bd0ef5bff1d7b610f75eba495510615756eba5fc` | `6c16cce6502fe43e9de080415e0dfbba80015d6a` | 靜態定位、短程基準與交接完成；缺少高二下 `r10197` 檢查點 | [2-A 報告](./CODEX-V5-NEXT-02-A-瓶頸定位與交接報告.md)、`test/performance/codex-v5-next-02-a-baseline.json` | 2-A 完成，待 2-B |
-| 2-B | Antigravity | `89ad5fe2a5af1cba668378326d4ae914bb2a35db` | 見遠端 HEAD（本次提交） | 實作保留 `CAND-A1`＋`CAND-A2`（撤回退步的 `CAND-D1`）；高一短程 V3 雜湊一致；`r10197` 仍缺件 | [2-B 報告](./CODEX-V5-NEXT-02-B-候選優化實作與交接報告.md)、`test/performance/codex-v5-next-02-b-results.json` | 2-B 候選完成，待 2-C 正式驗收 |
-| 2-C | 待填 | 待填 | 待填 | 待填 | 同條件配對與安全收據 | 待授權 |
+| 2-B | Antigravity | `89ad5fe2a5af1cba668378326d4ae914bb2a35db` | `de17ea6398123d200b0f6db568fc460ee6a6301e` | 實作保留 `CAND-A1`＋`CAND-A2`（撤回退步的 `CAND-D1`）；高一短程 V3 雜湊一致；`r10197` 仍缺件 | [2-B 報告](./CODEX-V5-NEXT-02-B-候選優化實作與交接報告.md)、`test/performance/codex-v5-next-02-b-results.json` | 2-B 候選完成，已交接 2-C |
+| 2-C | Antigravity | `89ad5fe2a5af1cba668378326d4ae914bb2a35db` | 本次提交 HEAD（見遠端） | 回退不安全的 `CAND-A1`、正式保留 `CAND-A2`；10 對 AB/BA 短程驗證通過、61/61 回歸測試通過；`r10197` 仍缺件 | [2-C 報告](./CODEX-V5-NEXT-02-C-效能與安全正式驗收報告.md)、`test/performance/codex-v5-next-02-c-results.json` | 2-C 完成，待 2-D 授權 |
 | 2-D | 待填 | 待填 | 待填 | 待填 | 最終報告及總規劃更新 | 未授權 |

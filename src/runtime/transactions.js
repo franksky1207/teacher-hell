@@ -51,7 +51,7 @@ import { canonicalData, createSettlementSession, createCompilerSettlementSession
 import { targetRecord } from '../changes/targets.js';
 import { createRandom, restoreRandom } from '../numeric/random.js';
 import { assertShape, identifier } from '../player/panel.js';
-import { probability, clamp } from '../numeric/math.js';
+import { probability } from '../numeric/math.js';
 import { validateRoles } from '../world/roles.js';
 import { WORLD_KEY, ATTEMPT_LINEAGE_KEY, worldAttemptIds, WorldError, ensure, same, runtimeOf, key, momentOf, knownActor, findEvent, findFact, findClaim, findKnowledge, syncWorldKnowledgeReferences, commitCompilerCow, sealStoredTransactionDraft, certifyExperimentalTransition, withDraftReferenceIndexes, validatePlan, validateSource, restoreWorldState,validateWorldState,cloneCheckedTransactionSource } from './model.js';
 
@@ -63,11 +63,8 @@ function sessionPanelV4(world,session){
 }
 function checkedPanel(world,n){const t=performance.now();try{return checkedPanelV4(world,n);}finally{globalThis.phase26gPerf?.('v4-panel-after',t);}}
 function checkedPanelV4(world,n){
- if((isolatedHeadless.has(world)||trustedDrafts.has(world))&&n.player.abilities&&n.teacherStates){
-  const panel={...n.player.abilities,...n.teacherStates};
-  if(n.pTeacherState)for(const name of STATE_NAMES)panel[name]=clamp(panel[name]+n.pTeacherState.offset[name]);
-  return panel;
- }
+ if((isolatedHeadless.has(world)||trustedDrafts.has(world))&&n.player.abilities&&n.teacherStates&&!n.pTeacherState)
+  return {...n.player.abilities,...n.teacherStates};
  return deriveWorldPanel(n);
 }
 function history(world,command,type,eventId,stageId,factIds,data) {

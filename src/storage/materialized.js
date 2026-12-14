@@ -12,19 +12,33 @@ const encoder=new TextEncoder(), mark=(k,t,x={})=>globalThis.phase26gPerf?.(k,t,
 // The digest includes the same UTF-8 key, NUL separator and body as V5.
  // Keep the verified byte count from the same encoding instead of encoding
  // each JSON string twice, and bound the number of in-flight WebCrypto jobs.
-async function digest(key,body,expectedBytes){
- const prefix=encoder.encode(key+'\0');
+const HEX=Array.from({length:256},(_,i)=>i.toString(16).padStart(2,'0'));
+const bytesToHex=bytes=>{
+ if(bytes.toHex)return bytes.toHex();
+ let s='';for(let i=0;i<bytes.length;i++)s+=HEX[bytes[i]];return s;
+};
+const xorDigest=(acc,ab)=>{const dv=new DataView(ab);for(let i=0;i<8;i++)acc[i]^=dv.getUint32(i*4,false);};
+const formatDigest=acc=>{let s='';for(let i=0;i<8;i++)s+=acc[i].toString(16).padStart(8,'0');return s;};
+async function digestBuffer(key,body,expectedBytes){
  let data,n;
  if(expectedBytes!==undefined){
-  data=new Uint8Array(prefix.length+expectedBytes);
-  data.set(prefix);const part=encoder.encodeInto(body,data.subarray(prefix.length));
+  data=new Uint8Array(key.length*3+1+expectedBytes);
+  const k=encoder.encodeInto(key,data);
+  ensure(k.read===key.length,'CORRUPT','Bad fragment key');
+  data[k.written]=0;
+  const part=encoder.encodeInto(body,data.subarray(k.written+1));
   ensure(part.read===body.length&&part.written===expectedBytes,'CORRUPT','Bad fragment payload');
   n=part.written;
+  data=data.subarray(0,k.written+1+expectedBytes);
  }else{
-  data=encoder.encode(key+'\0'+body);n=data.length-prefix.length;
+  const prefixLen=encoder.encode(key+'\0').length;
+  data=encoder.encode(key+'\0'+body);n=data.length-prefixLen;
  }
- const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',data));
- return {hash:BigInt('0x'+(bytes.toHex?.()??Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join(''))),n};
+ return {ab:await crypto.subtle.digest('SHA-256',data),n};
+}
+async function digest(key,body,expectedBytes){
+ const {ab,n}=await digestBuffer(key,body,expectedBytes);
+ return {hash:BigInt('0x'+bytesToHex(new Uint8Array(ab))),n};
 }
 const HASH_BATCH=256;
 const print=x=>x.toString(16).padStart(64,'0');
@@ -53,11 +67,11 @@ function checkHead(h,n){
 }
 async function verifyFragment(r){
  ensure(typeof r.key==='string'&&typeof r.body==='string'&&valid(r.bytes)&&r.bytes<=r.body.length*3,'CORRUPT','Bad fragment payload');
- const {hash}=await digest(r.key,r.body,r.bytes);
- ensure(print(hash)===r.hash,'CORRUPT','Materialized fragment differs');
- return hash;
+ const {ab}=await digestBuffer(r.key,r.body,r.bytes);
+ ensure(bytesToHex(new Uint8Array(ab))===r.hash,'CORRUPT','Materialized fragment differs');
+ return ab;
 }
-const EXPORT_READ_BATCH=1024;
+const EXPORT_READ_BATCH=2048;
 export function createMaterializedStorage({factory,namespace,testId,faults={},onCommit,registerWorld,unpackLegacy,maxRetainedRawBytes=224*1024*1024}){
  ensure(factory&&typeof factory.open==='function','STORAGE','IndexedDB unavailable');
  ensure(['player','development','test'].includes(namespace),'NAMESPACE','Explicit storage namespace required');
@@ -114,25 +128,38 @@ export function createMaterializedStorage({factory,namespace,testId,faults={},on
       const legacy=pages.getAll();legacy.onsuccess=()=>{snapshot={head,generation,data:legacy.result};};
       return;
      }
-     const assembly=createPartitionAssembly();
-     let last,count=0,bytes=0,total=zero,witness=false;
+     const assembly=createPartitionAssembly(),acc=new Uint32Array(8);
+     let last,count=0,bytes=0,witness=false,chain=Promise.resolve();
+     function keepSnapshot(untilDone){
+      let done=false,err;
+      untilDone.then(()=>{done=true;},e=>{done=true;err=e;});
+      function ping(){
+       if(failure)return;
+       if(done){if(err)fail(err);return;}
+       const req=state.get('generation');
+       req.onsuccess=()=>{if(!failure){if(done){if(err)fail(err);}else ping();}};
+      }
+      ping();
+     }
      function batch(){
+      if(failure)return;
       const range=last===undefined?null:IDBKeyRange.lowerBound(last,true);
       const keys=pages.getAllKeys(range,EXPORT_READ_BATCH),rows=pages.getAll(range,EXPORT_READ_BATCH);
       rows.onsuccess=()=>{
+       if(failure)return;
        const entries=rows.result,ids=keys.result;
        if(entries.length!==ids.length){fail(new WorldError('CORRUPT','Export keys differ from rows'));return;}
        if(!entries.length){
-        try{
-         ensure(count===head.count&&bytes===head.bytes&&witness&&print(total)===head.digest,
+        keepSnapshot(chain.then(()=>{
+         ensure(count===head.count&&bytes===head.bytes&&witness&&formatDigest(acc)===head.digest,
           'CORRUPT','Export snapshot differs from head');
          try{snapshot={head,generation,values:assembly.finish()};}
          catch(e){throw new WorldError('CORRUPT','Invalid export layout: '+e.message);}
-        }catch(error){fail(error);}
+        }));
         return;
        }
-       let done=false,error;
-       (async()=>{
+       last=ids.at(-1);
+       chain=chain.then(async()=>{
         for(let at=0;at<entries.length;at+=HASH_BATCH){
          const end=Math.min(at+HASH_BATCH,entries.length);
          const checks=await Promise.all(entries.slice(at,end).map((r,i)=>{
@@ -140,23 +167,16 @@ export function createMaterializedStorage({factory,namespace,testId,faults={},on
           return verifyFragment(r);
          }));
          for(let i=at;i<end;i++){
-          const r=entries[i];bytes+=r.bytes;count++;total^=checks[i-at];
+          const r=entries[i];bytes+=r.bytes;count++;xorDigest(acc,checks[i-at]);
           ensure(bytes<=head.bytes&&count<=head.count,'CORRUPT','Export snapshot exceeds head');
           witness||=r.key===head.witness;
           try{assembly.append(r);}catch(e){throw new WorldError('CORRUPT','Invalid export fragment: '+e.message);}
           entries[i]=null;
          }
         }
-        last=ids.at(-1);
-       })().then(()=>{done=true;},e=>{done=true;error=e;});
-       function keepSnapshot(){
-        const ping=state.get('generation');
-        ping.onsuccess=()=>{
-         try{if(!done)keepSnapshot();else if(error)fail(error);else batch();}
-         catch(e){fail(e);}
-        };
-       }
-       keepSnapshot();
+       });
+       chain.catch(e=>{if(!failure)fail(e);});
+       batch();
       };
      }
      batch();
@@ -202,13 +222,12 @@ export function createMaterializedStorage({factory,namespace,testId,faults={},on
    ensure(data.length===count&&keys.every((k,i)=>k===data[i]?.key)&&keys.includes(head.witness)&&
     data.reduce((sum,row)=>sum+(row?.bytes??NaN),0)===head.bytes,'CORRUPT','Current records do not agree with head');
    keys=null;
-   const t=performance.now();
-   let checkedDigest=zero;
+   const t=performance.now(),acc=new Uint32Array(8);
    for(let at=0;at<data.length;at+=HASH_BATCH){
     const checks=await Promise.all(data.slice(at,at+HASH_BATCH).map(verifyFragment));
-    for(const hash of checks)checkedDigest^=hash;
+    for(const ab of checks)xorDigest(acc,ab);
    }
-   ensure(print(checkedDigest)===head.digest,'CORRUPT','Materialized set differs from head');
+   ensure(formatDigest(acc)===head.digest,'CORRUPT','Materialized set differs from head');
    mark('current-integrity',t,{records:count});
    const dec=performance.now();
    try{values=assemble(data,{consume:!retainPhysical});}catch(e){throw new WorldError('CORRUPT','Invalid current fragment order: '+e.message);}
@@ -277,8 +296,8 @@ export function createMaterializedStorage({factory,namespace,testId,faults={},on
      // On full rewrite they are still re-written; the native CAS is unchanged.
      const old=o?.map?.get(key);
      if(old?.body===body)return old;
-     const {hash,n}=await digest(key,body);
-     return {key,body,hash:print(hash),bytes:n};
+     const {ab,n}=await digestBuffer(key,body);
+     return {key,body,hash:bytesToHex(new Uint8Array(ab)),bytes:n};
     }));
     for(const row of batch)rows.push(row);
    }

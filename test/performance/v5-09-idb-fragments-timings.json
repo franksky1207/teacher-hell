@@ -1,0 +1,68 @@
+{
+  "task": "V5-09",
+  "timestamp": "2026-12-14T15:15:40.000Z",
+  "baseSha": "d2b9443fb8a1aefc91f844d355b37b036cecd96a",
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "linux",
+    "profileDir": "/tmp/v5-05-3yr-profile",
+    "origin": "http://127.0.0.1:41739/teacher-hell/",
+    "profileReused": true,
+    "reimported": false,
+    "fixture": "test/fixtures/teacher-hell-natural-complete-seed25025-r18701.v3.json.gz",
+    "fixtureCommit": "90a5a1f0519530ba4bde738bf73ad0f0afdb0353",
+    "fixtureJsonSha256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41",
+    "fragmentCount": 111460,
+    "logicalBytes": 225246802
+  },
+  "baselineProfile": {
+    "sampleCount": 1,
+    "warmState": "reused-profile-single-run-with-instrumentation",
+    "readOnlyOpenMs": 45970.7,
+    "currentExportSnapshotMs": 13499.9,
+    "currentStrictReadbackMs": 31370.7,
+    "inputReadMs": 44892.7,
+    "archiveVerifiedProjectionMs": 44966.0,
+    "breakdown": {
+      "idbOpenMs": 21.8,
+      "idbHeadMs": 5.5,
+      "idbBatchReadMs": 6173.7,
+      "hashPlusAppendMs": 5678.6,
+      "appendMs": 1708.8,
+      "hashOnlyMs": 3969.8,
+      "finishMs": 305.4,
+      "batchCount": 110,
+      "keepSnapshotPings": 109
+    },
+    "v506HistoricalReference": {
+      "sha": "4244b693709ea326b441d6217838d210390ebd66",
+      "currentExportSnapshotMs": 15180.8,
+      "currentStrictReadbackMs": 27820.5,
+      "readOnlyOpenMs": 44034.9
+    }
+  },
+  "after": {
+    "sampleCount": 1,
+    "warmState": "reused-profile-single-run-uninstrumented-materialized",
+    "readOnlyOpenMs": 39087.9,
+    "currentExportSnapshotMs": 9559.4,
+    "currentStrictReadbackMs": 28495.0,
+    "inputReadMs": 38067.4,
+    "archiveVerifiedProjectionMs": 38139.1,
+    "diffVsBaselineProfile": {
+      "currentExportSnapshotMs": -3940.5,
+      "currentExportSnapshotPct": -29.2,
+      "readOnlyOpenMs": -6882.8,
+      "readOnlyOpenPct": -15.0
+    }
+  },
+  "writePathMicrobenchmark": {
+    "description": "10,000 synthetic fragments SHA-256 hashing in Node (HASH_BATCH=256)",
+    "oldBigIntDigestMs": 456.0,
+    "newDigestBufferBytesToHexMs": 345.9,
+    "diffMs": -110.1,
+    "diffPct": -24.1,
+    "full223MbImportWriteMeasured": false,
+    "reasonNotMeasured": "Re-importing 223 MB fixture prohibited in V5-09; full import breakdown assigned to V5-10 (H-10-2)."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "formalTree": "69967af69769bf943448f3102bef600e36bd1cfc",
+  "commands": [
+    {
+      "run": "node --test --test-name-pattern='group 3:|group 5:' test/semester-retry.test.js",
+      "passed": 1,
+      "failed": 1,
+      "selected": 2,
+      "failure": {
+        "test": "group 5: v3 roundtrip, gzip, three slots, CAS/failed-write atomicity and single save capacity",
+        "assertion": "test/semester-retry.test.js:123",
+        "classification": "pre-existing source-text assertion expects exactly payload/token/projectSummer and read(slot, ...); the existing 26-F production strictView also extracts authority and passes data.slot (web/progress-worker.js:71). Functional assertions above line 123 completed; subsequent assertions in that group not executed. Group is not counted as passed and no game bug is independently established by this failure."
+      }
+    },
+    {
+      "run": "node --test --test-concurrency=1 test/phase26-verified-storage.test.js test/phase26f-reading-session.test.js",
+      "passed": 7,
+      "failed": 0,
+      "selected": 7
+    }
+  ],
+  "totalSelected": 9,
+  "passed": 8,
+  "failed": 1,
+  "note": "Short directed existing tests only. Name pattern filters other semester scenarios; those were not rerun. No production source or existing test changed."
+}

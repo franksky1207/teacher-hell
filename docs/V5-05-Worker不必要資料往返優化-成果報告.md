@@ -130,3 +130,42 @@
 
 - **裁決**：**無必要修改**。
 - **說明**：系統在 Worker 層已具備 `worldDelta` 增量回傳、`projectArchivedSlot` 完成槽精簡投影與 `owner.views` 快取，加上 V5-03 主執行緒 6 MiB LRU 快取後，代表流程中已無多餘 Worker 訊息；剩餘毫秒／秒級等待主要來自首次 `strictView` 儲存讀取與交易寫入（留待 V5-06／V5-09 處理）。
+
+---
+
+## 15. 三年原件與 Worker 傳輸成本定向補測
+
+1. **測試存檔與隔離環境**：
+   - 使用 GitHub 固定原件 `test/fixtures/teacher-hell-natural-complete-seed25025-r18701.v3.json.gz`（`90a5a1f0519530ba4bde738bf73ad0f0afdb0353`、JSON 223,196,151 bytes、SHA-256 `2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41`）。
+   - 因既有 V5-04 暫存 profile 已清除，本次重新合法匯入一次至獨立隔離目錄 `/tmp/v5-05-3yr-profile`（耗時 `86,206.3 ms`，Slot 1 顯示「唯讀查閱」），並保留該隔離目錄供後續階段重用；量測僅於 `/tmp/v5-05-3yr-site` 暫存複本加入 `performance.timeOrigin + performance.now()` 計時點，正式倉庫程式碼完全未改。
+2. **是否沿用舊 profile**：否（重新合法匯入一次至 `/tmp/v5-05-3yr-profile` 並於同工作階段一次完成全部大型測量）。
+3. **Worker 計算與跨執行緒傳輸＋排程分段實測（單次三年完成槽觀察，單位：ms）**：
+
+   | 查詢類型 | `totalRoundtrip` | `mainToWorker` | `workerFence/Setup` | `workerProjection` | `workerPostToMain`（傳輸＋排程） | 端到端操作耗時 |
+   | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+   | `view:events`（首次） | 273.4 ms | 0.7 ms | 3.2 ms | **224.0 ms** | **10.0 ms** | 530.6 ms |
+   | `view:events`（再次切回） | —（0 次請求） | — | — | — | — | **58.0 ms**（命中 V5-03） |
+   | `view:people`（首次） | 187.7 ms | 0.1 ms | 2.7 ms | **113.8 ms** | **15.9 ms** | 406.0 ms |
+   | `view:people`（A→B→A 共 3 次） | 66.1 / 72.4 / 28.3 ms | 0.3–0.7 ms | 2.2–9.5 ms | 0.0–0.2 ms（`compact`） | **25.7–65.1 ms** | 868.0 ms |
+   | `view:academics`（首次，含 C12 動畫重入） | 3738.7 ms | 0.1 ms | 1.5 ms | **3724.6 ms** | **11.3 ms** | 4327.5 ms |
+   | `view:academics`（切換學生 `stu2`） | 208.4 ms | 0.3 ms | 4.3 ms | **200.2 ms** | **0.8 ms** | 646.4 ms |
+   | `view:career`（首次） | 259.6 ms | 0.4 ms | 5.1 ms | **251.9 ms** | **0.3 ms** | 408.0 ms |
+
+4. **Payload 規模與結構（區分 JSON 字元數、UTF-8 位元組數與 `projectionCost`）**：
+
+   | 投影類型 | `JSON.stringify` 字元數 | UTF-8 位元組數 | Worker `owner.views` `projectionCost` 增量 | 主要內容與欄位檢查 |
+   | --- | ---: | ---: | ---: | --- |
+   | `view:events` | 636,399 chars | **887,573 B** | ~2.47 MB（JSON 字串總計含 `academic-context`） | `entries(1405)`, `today` — 全數為日誌渲染所需 |
+   | `view:people` | 1,138,142 chars | **1,244,810 B** | **~7.86 MB**（10.33 - 2.47 MB） | `people(120)`, `vacancies`, `className`, `season` — 超過 V5-03 6 MiB 預算故安全跳過主執行緒快取，由 Worker `compact` 承接 |
+   | `view:academics`（總覽） | 1,305,019 chars | **1,395,485 B** | 未入 `owner.views` | `students(42)`, `terms(6)`, `published`, `transcript`, `qualification`, `ast`, `entrance`, `finalPath` |
+   | `view:academics`（單一學生） | 74,567 chars | **80,323 B** | 未入 `owner.views` | 含 `summerDestination` 等個別學生修業與升學資料 |
+   | `view:career` | 16,661 chars | **28,641 B** | **~84.8 KB**（10.42 - 10.33 MB） | `stages(6)`, `markers(23)`, `album(42)`, `stage`, `terminal` |
+
+5. **重複查詢與 V5-03 快取命中情況**：
+   - `view:events`（887 KB UTF-8）成功命中 V5-03 6 MiB 主執行緒快取，再次切回僅耗 `58.0 ms`（0 次 Worker 請求）。
+   - `view:people`（7.86 MB 物件圖）因超過 V5-03 的 6 MiB 安全上限而未在主執行緒快取（符合「容量安全優先於命中率」設計），改由 Worker `owner.views`（`mode: "compact"`）以 `0.0–0.2 ms` 計算＋`25.7–65.1 ms` 傳輸回傳。
+6. **有無發現不必要傳輸**：**否**。所有欄位皆為 UI 實際顯示所需；真正的跨執行緒傳輸＋排程僅占 `0.3–65.1 ms`（例如 `view:academics` 3,738.7 ms 中僅 **11.3 ms（0.3%）** 為傳輸＋排程，**3,724.6 ms（99.6%）** 為 Worker 端三年學業重播計算）。
+7. **有無修改程式與回歸結果**：**否**（未修改正式程式；沿用既有 `npm run check`、`npm run build` 與 18 項單元測試）。
+8. **尚未驗證的限制**：單次三年完成槽觀察，未測試進行中三年存檔之日常交易增量；亦未額外拆解 `workerPostToMainMs` 內部瀏覽器結構化複製與事件迴圈排程。
+9. **最終裁決**：**維持 V5-05「無必要修改」**（主要耗時確實在 Worker 計算與儲存驗證，留待 V5-06／V5-09／V5-10）。
+

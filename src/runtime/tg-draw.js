@@ -34,7 +34,10 @@ export function planTgDraw(rng,{hasTWindow,candidates,slots,casting,balanced=fal
     return casts?.length?[{slot,index,casts}]:[];
    });
    if(!carriers.length)continue;
-   const casts=[...new Set(carriers.map(c=>c.casts))].flat();
+   // Formal eligibility shares one frozen tuple list across slots. Keep the
+   // ordered union for callers supplying distinct lists per carrier.
+   const first=carriers[0].casts;
+   const casts=carriers.every(c=>c.casts===first)?first:[...new Set(carriers.map(c=>c.casts))].flat();
    pool.push({...candidate,carriers,casts});
   }
   if(!pool.length)continue;

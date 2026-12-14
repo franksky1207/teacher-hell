@@ -12,6 +12,7 @@ import { deriveWorldPanel } from '../social/reputation.js';
 import { createId } from '../contracts/foundation.js';
 import { planMode,positionFor } from '../calendar/calendar.js';
 import { dayNumber } from '../calendar/civil.js';
+import { clamp } from '../numeric/math.js';
 export const HOMEROOM_KEY='teacher-hell/homeroom-continuity';
 const r=w=>w.extensions['teacher-hell/world'],same=(a,b)=>canonicalData(a)===canonicalData(b);
 const need=(v,m)=>{if(!v){const e=new RangeError(`HOMEROOM: ${m}`);e.code='RETRY_UNAUTHORIZED';throw e;}};
@@ -52,15 +53,17 @@ export function homeroomOperation(w,eventId,basisFactId,kind){
  return {type:'homeroom-result',eventId,basisFactId,data};
 }
 export const zeroTeacherStates=panel=>STATE_NAMES.filter(name=>panel[name]===0);
-export function compileFailure(w,{directHeadless=false}={}){
+export function compileFailure(w,{directHeadless=false,panel:precomputedPanel=null}={}){
  const b=w.extensions[HOMEROOM_KEY];if(!b||failureResult(w)||hasPriorResultForCurrentPeriod(w))return null;
  const sources=journalRows(w,'homeroom-result').filter(h=>ending.has(h.data.kind)&&h.attemptId===w.identity.attemptId&&h.data.schoolYearId===w.position.schoolYearId);
  const n=w.numeric.evolution.world;
  // An already checked direct numeric session keeps raw states authoritative.
  // If anything can end the career, keep the full existing evidence path.
- if(directHeadless&&!sources.length&&n.player.abilities&&n.teacherStates&&!n.pTeacherState&&
-   !zeroTeacherStates(n.teacherStates).length)return null;
- const panel=deriveWorldPanel(n),base=w.extensions['teacher-hell/annual-observations'].start;
+ if(directHeadless&&!sources.length&&n.player.abilities&&n.teacherStates){
+  const states=n.pTeacherState?Object.fromEntries(STATE_NAMES.map(name=>[name,clamp(n.teacherStates[name]+n.pTeacherState.offset[name])])):n.teacherStates;
+  if(!zeroTeacherStates(states).length)return null;
+ }
+ const panel=precomputedPanel??deriveWorldPanel(n),base=w.extensions['teacher-hell/annual-observations'].start;
  const zero=n.formalStoryValues?zeroTeacherStates(panel):[];
  if(!sources.length&&!zero.length)return null;
  if(sources.length)need(!n.registry.assignments.some(a=>a.personId===b.playerId&&a.classId===b.classId&&a.roleId===9&&a.until===null),'original duty is still active');

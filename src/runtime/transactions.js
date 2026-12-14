@@ -51,7 +51,7 @@ import { canonicalData, createSettlementSession, createCompilerSettlementSession
 import { targetRecord } from '../changes/targets.js';
 import { createRandom, restoreRandom } from '../numeric/random.js';
 import { assertShape, identifier } from '../player/panel.js';
-import { probability } from '../numeric/math.js';
+import { probability, clamp } from '../numeric/math.js';
 import { validateRoles } from '../world/roles.js';
 import { WORLD_KEY, ATTEMPT_LINEAGE_KEY, worldAttemptIds, WorldError, ensure, same, runtimeOf, key, momentOf, knownActor, findEvent, findFact, findClaim, findKnowledge, syncWorldKnowledgeReferences, commitCompilerCow, sealStoredTransactionDraft, certifyExperimentalTransition, withDraftReferenceIndexes, validatePlan, validateSource, restoreWorldState,validateWorldState,cloneCheckedTransactionSource } from './model.js';
 
@@ -63,8 +63,11 @@ function sessionPanelV4(world,session){
 }
 function checkedPanel(world,n){const t=performance.now();try{return checkedPanelV4(world,n);}finally{globalThis.phase26gPerf?.('v4-panel-after',t);}}
 function checkedPanelV4(world,n){
- if((isolatedHeadless.has(world)||trustedDrafts.has(world))&&n.player.abilities&&n.teacherStates&&!n.pTeacherState)
-  return {...n.player.abilities,...n.teacherStates};
+ if((isolatedHeadless.has(world)||trustedDrafts.has(world))&&n.player.abilities&&n.teacherStates){
+  const panel={...n.player.abilities,...n.teacherStates};
+  if(n.pTeacherState)for(const name of STATE_NAMES)panel[name]=clamp(panel[name]+n.pTeacherState.offset[name]);
+  return panel;
+ }
  return deriveWorldPanel(n);
 }
 function history(world,command,type,eventId,stageId,factIds,data) {
@@ -790,11 +793,13 @@ function prepareDraft(world,request,ownedNumeric=null,tgSource=null,initializing
     }
     const pPresentation=isPhase20AvgOperation(command.operations[0])||['tg-career-start','tg-career-confirm','panel-settlement-read','tg-career-draw','p-adopt','p-draw','p-page'].includes(command.operations[0].type)||(command.operations[0].type==='p-complete'&&!receipt.numericReceiptIds.length);
     if(!pPresentation&&!isDirectCareer(world)&&world.extensions[HOMEROOM_KEY]&&!firstJournalRow(world,world.position.date,h=>h.type==='crisis-observation','date')&&!annualResult(world))history(world,command,'crisis-observation',null,null,[],crisisObservation(world));
+    let panelAfter=null;
     if(panelBefore&&command.actorId===world.identity.playerId){
-      const visible=schoolPanelRecord(world,command,panelBefore,checkedPanel(world,school));
+      panelAfter=checkedPanel(world,school);
+      const visible=schoolPanelRecord(world,command,panelBefore,panelAfter);
       if(visible)history(world,command,'panel-settlement-record',null,null,[],visible);
     }
-    const failure=pPresentation?null:compileFailure(world,{directHeadless:isolatedHeadless.has(world)||trustedDrafts.has(world)});if(failure)history(world,command,'annual-failure',null,null,failure.factIds,failure);
+    const failure=pPresentation?null:compileFailure(world,{directHeadless:isolatedHeadless.has(world)||trustedDrafts.has(world),panel:panelAfter});if(failure)history(world,command,'annual-failure',null,null,failure.factIds,failure);
     syncReferences(world);r.revision++;
     receipt.historyIds=r.history.slice(offset).map(h=>h.id);r.commits.push(receipt);
     globalThis.phase26gPerf?.('v4-prepare-tail',tFinish);

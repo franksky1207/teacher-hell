@@ -4,7 +4,7 @@ import {hasDirectTeacher,withDirectAbilities} from '../player/direct-abilities.j
 import {cStoryAbilityTransition} from '../player/c-story-abilities.js';
 import {P_STATE_VERSION,pTeacherTransition,validatePTeacherDelta,validateTgTeacherDelta,tgTeacherTransition,zeroPOffset,directTeacherTransition,teacherPolicyTransition,storyAbilityAverage,scaledStoryStateTransition,rescueCardTransition} from '../player/p-state.js';
 import { assertShape, identifier, STATE_NAMES } from '../player/panel.js';
-import { finite, applyDelta } from '../numeric/math.js';
+import { finite, applyDelta, clamp } from '../numeric/math.js';
 import { createRandom, restoreRandom } from '../numeric/random.js';
 import { validateEvolution, restoreEvolution, advanceDay, gameDate } from '../evolution/time.js';
 import { deriveWorldPanel } from '../social/reputation.js';
@@ -288,8 +288,7 @@ function acquireSettlementSession(state,native){
     projectionGeneration:()=>generation,
     classroomStudentIds:()=>state.evolution.world.classroom.studentIds.slice(),
     hasDueTransfer:date=>state.evolution.world.registry?.transfers.some(t=>t.status==='scheduled'&&t.dueDate<=date)??false,
-    directPanel:()=>state.evolution.world.player.abilities&&state.evolution.world.teacherStates&&!state.evolution.world.pTeacherState
-      ?{...state.evolution.world.player.abilities,...state.evolution.world.teacherStates}:null,
+    directPanel:()=>{const w=state.evolution.world;if(!w.player.abilities||!w.teacherStates)return null;const panel={...w.player.abilities,...w.teacherStates};if(w.pTeacherState)for(const name of STATE_NAMES)panel[name]=clamp(panel[name]+w.pTeacherState.offset[name]);return panel;},
     checkpoint:()=>{const t=performance.now(),out=clone({version:state.version,attemptId:state.attemptId,evolution:state.evolution,random:state.random,receiptCount:state.receipts.length});
       globalThis.phase26gPerf?.('v4-numeric-checkpoint-clone',t);return out;},
     world:()=>clone(state.evolution.world),

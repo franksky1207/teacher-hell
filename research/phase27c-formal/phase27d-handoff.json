@@ -1,0 +1,23 @@
+{
+  "sourceCommit": "78b58305bee2ee87e437a43ed2a9452d40209c4c",
+  "releaseId": "767c6bcfa311cca29e20d99e7886ce2dc5588ae4cba9e7e4f2e5e16279e27099",
+  "authorized": false,
+  "stage": "27-D only after explicit authorization",
+  "sourceTree": "fad860a88c3b25a533dbd7ff0f47e35d7d9615ce",
+  "pagesBaseHead": "a717b518a719916b0be8cad138861a30002d12b2",
+  "expectedPagesTree": "ce5c29b792f18d30100135dd6ffe65b3a25bfb43",
+  "releaseManifest": "release-manifest.json",
+  "overlayAndOldRetention": "pages-delta-dry-run.json",
+  "rollback": "rollback-proof.json",
+  "gateBeforePush": [
+    "Re-fetch main and gh-pages; rerun plans if actual baseline changed.",
+    "Rebuild using pinned sourceCommit and Node >=24; compare common, worker, manifests, overlay and projected tree.",
+    "No deletion of retained paths; no cache or save clearing; no forced push.",
+    "Warn that legacy engine must never overwrite V5 native slot; backup V3 JSON/gzip, decompress externally if old reader only supports JSON, restore only into safe empty slot or isolated profile."
+  ],
+  "afterDeploymentOnlyIfAuthorized": [
+    "Verify /, /preview/, /stories/, /studio/ share release and manifest, validate runtime/worker scopes, read one representative story and open studio.",
+    "Use isolated profile for short V3 export/import and hash, offline and resource-download representative. No operations on existing players’ IDB."
+  ],
+  "rollbackTrigger": "Verified availability/resource integrity regression or save-safety breach; stop, use approved forward rollback with immutable dependencies retained; revalidate every entry and storage protection."
+}

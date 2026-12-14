@@ -1,0 +1,27 @@
+{
+  "mainAtStart": "78b58305bee2ee87e437a43ed2a9452d40209c4c",
+  "sourceCommit": "78b58305bee2ee87e437a43ed2a9452d40209c4c",
+  "gitTree": "fad860a88c3b25a533dbd7ff0f47e35d7d9615ce",
+  "previousPagesHead": "a717b518a719916b0be8cad138861a30002d12b2",
+  "pagesTree": "3d62c9355e4aec03128377f69752bb9007c39d25",
+  "node": "v24.24.0",
+  "npm": "11.21.3",
+  "git": "git version 2.56.1",
+  "buildTools": [
+    "npm run check",
+    "npm run build",
+    "scripts/three-page-release.mjs",
+    "scripts/assemble-three-page-candidate.mjs --require-source-pin",
+    "scripts/three-page-pages-delta/prepare.sh --root-player",
+    "scripts/three-page-pages-delta/verify-root-plan.py",
+    "scripts/verify-player-resources.mjs"
+  ],
+  "lockfileSHA256": "d02efd09c1286f05dcae0df7942b24a71a40db588b934f87ca9cafa8c7d40158",
+  "sourceIsolation": "No working checkout in active directory. Clean isolation used pinned Git trees; fork working bytes and current build-relevant paths were verified against Git blob IDs before building. No user edits, saves or caches copied.",
+  "productionChangesSincePriorSeal": [
+    "web/player-download-ui.js"
+  ],
+  "runtimeTreeUnchanged": "a1cdca4e541661c13d36f2598c02769c2ed246e6",
+  "rel18SourceBlob": "968f54a855db3ee74b57dba7a6f3a9c05f7bdfcb",
+  "releaseId": "767c6bcfa311cca29e20d99e7886ce2dc5588ae4cba9e7e4f2e5e16279e27099"
+}

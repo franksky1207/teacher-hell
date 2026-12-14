@@ -1,0 +1,93 @@
+{
+  "sourceCommit": "78b58305bee2ee87e437a43ed2a9452d40209c4c",
+  "releaseId": "767c6bcfa311cca29e20d99e7886ce2dc5588ae4cba9e7e4f2e5e16279e27099",
+  "verdict": "B",
+  "label": "G3 有條件封版",
+  "remainingBlockers": [],
+  "acceptance313": {
+    "same-candidate-pass": 194,
+    "historical-carried": 77,
+    "unverified": 35,
+    "formal-scope-exception": 7
+  },
+  "explicitFailedOrPendingCount": 0,
+  "total": 313,
+  "motherTableIDsEqual": true,
+  "specialScopeIDs": [
+    "ANIM-C07",
+    "CAREER-36",
+    "CAREER-37",
+    "REL-34",
+    "DUTY-01",
+    "DUTY-02",
+    "DUTY-03"
+  ],
+  "unverifiedNonBlocking": {
+    "CORE-17": "前例是一般週快轉停續；缺同任務多篇 P2 完讀後自動續行及四狀態摘要逐一對帳。",
+    "CORE-22": "已有春節區間／抽選分池證據；缺六日完成收據與初五摘要逐筆核對。",
+    "CORE-33": "未複核同日延後後重開、逐張確認及四狀態安全結果；不以節次存檔替代完整用卡。",
+    "CORE-35": "缺重啟後同一抽定結果及實際 ack；notebook-rescue 檔未跑至案例。",
+    "CORE-43": "通過 LRU、開局跨局偏好及舊名不改；沒有原生 Worker 真正寫入成功／取消時的姓名資料庫前後對帳。",
+    "CORE-54": "自主接觸計算套件進程中止，未確認 12 筆上限、保護格、知情與不具動機的負例組合。",
+    "UI-19": "圖表未知與真零分開；沒有實際 18 項姓名冊歷史、排序熱力圖及細節揭露畫面。",
+    "STORY-34": "既有動畫轉向守門不能替代活躍 AVG 中段的頁碼、選項及 commit；本次沒到瀏覽器場景。",
+    "ANIM-CTRL": "舊版首日曾測控制、重播及重載；候選僅沿用離線 C06/A01 代表與觸發資料，這次未測兩版播放器變動後的活躍控制。",
+    "ANIM-SYNC": "舊 OGG 端到端有時間證據，但播放器 blob 已變；本輪只測音量偏好及共用入口，不能宣告同步實測通過。",
+    "UI-28": "測日期、線性事件與安全輸出；缺組合搜尋、人物／學期、分頁、返回及只讀 UI 全路徑。",
+    "UI-42": "既有讀取人物頁，缺同版立繪兩路、至多三筆已知事實及無立繪替代連續驗。",
+    "CAREER-12": "正式雙階段、獨立公布有歷史證據；本輪沒有 4+2 各考次收據鏈。",
+    "CAREER-70": "舊 H3 禁止封存分數入資格；本輪沒核完整 T/G 真實候選與到考缺席對帳。",
+    "CAREER-21": "舊 H3 證明仍可應考且不重覆錄取；缺整條特殊選才申請、公告、本人確認前後收據。",
+    "CAREER-29": "續驗有合法暑期節點；本輪未取得八科實際選考、零分保留及實際公告內容，未重建暑期樣本。",
+    "CAREER-30": "同版排序是受控計算；本輪沒確認公告後本人送件及無可選時完整收據。",
+    "CAREER-69": "藝術／體育須已公布術科及不能以容量放行有證據；缺正式完整報名、2/2 密封、公布與套入篩選。",
+    "CAREER-49": "代表完成槽可讀，舊工作室有謝幕；缺正式 40–44 人全部分組、空教室與畢典的活躍播放。",
+    "CAREER-66": "跨局記憶及 slot 切換的各別組件有證據；缺寫入失敗警示與真實姓名庫跨槽及刪槽獨立對照。",
+    "CAREER-67": "同 token 否則拒絕的單元、原生讀回 30/120 秒和 stale 匯入在不同案例；沒有舊 UI 查閱憑證直到過期後同槽／跨槽讀源隔離。",
+    "UI-05": "三項近期、日期去重、不漏私有資料已測；欠已知日期點到當日日誌的 handler 實測。",
+    "UI-09": "設定值邊界及正式畫面傳遞已過；此輪無 Chromium 確認手勢解鎖及偏好同步。",
+    "UI-10": "沒有活頁焦點圈、鍵盤退出及回到觸發元素的同版這輪實測。",
+    "UI-11": "裝置選擇與舊三尺寸渲染可參照；本次沒有方向錯誤下 inert 與恢復的運作畫面。",
+    "UI-13": "兩工具站候選能開的既有證據不等於設定標題連按三次的玩家入口。",
+    "REL-11": "正式 T/G 相鄰頁與各結果 ID 的候選順序及分支縮限已直接用原函式驗證，不觸發交易；正式遊戲 warmFrames 的接線未以瀏覽器補驗。",
+    "REL-12": "已測過期佇列放棄；沒覆核 P 真實腳本頁碼和換槽時保留原下載快取。",
+    "REL-15": "真正 handler 在受控 DOM 驗雙確認、其他頁拒絕、保留非本站快取、不碰 IDB；未在 Chromium 用實際三槽作清除前後對帳。",
+    "REL-21": "正式 SW 缺固定摘要回 503 與擁有者通知已實測；缺真實遊玩頁的停操作、再次校驗與不改槽前後對照。",
+    "UI-51": "舊版同候選首頁及離線暫停入口有證據；本輪未補章節與相關連結的手機收合、鍵盤焦點全流程。",
+    "EXTRA-02": "原十類已有設計與示例，未核對候選完整示範入口與不交易。",
+    "EXTRA-03": "實測七曲與音量邊界；本輪未試演工作室試聽、切曲及不污染遊戲偏好。",
+    "EXTRA-04": "沒補正式 T/G 選角／選項、P 演員與拒錯版的同一工具入口。",
+    "EXTRA-05": "缺現行抽屜防舞台輸入及同篇保頁／換篇重置的瀏覽器操作。"
+  },
+  "dispositionOfPriorRedsAndREL18": {
+    "CORE-10": {
+      "result": "same-candidate-pass",
+      "evidence": "已於 Antigravity 跨環境補驗通過（test/annual.test.js (12/12 pass after updating choice fixture to formal T1-017 A vs B affecting captureAssessment snapshot fields)）。"
+    },
+    "STORY-28": {
+      "result": "same-candidate-pass",
+      "evidence": "已於 Antigravity 跨環境補驗通過（test/phase20-avg.test.js (2/2 pass after supplying formal order & preserving anti-forgery guard)）。"
+    },
+    "CAREER-41": {
+      "result": "same-candidate-pass",
+      "evidence": "已於 Antigravity 跨環境補驗通過（test/reviews.test.js (5/5 pass after preserving numeric invariance + zero-delta policy receipt check)）。"
+    },
+    "REL-18": {
+      "result": "same-candidate-pass",
+      "evidence": "已於 Antigravity 跨環境補驗通過（Confirmed & fixed web/player-download-ui.js stale SW controller bug; 22-step full recovery passed on 58bf37db (10.602s retry, slot2 SHA-256 exact match). Requires 27-C releaseId recalculation.）。"
+    }
+  },
+  "historicalReceiptsPreserved": true,
+  "authoritative27BIndex": "research/phase27b-formal/antigravity-cross-environment-review.json",
+  "oldHandoffStillHistorical": "research/phase27b-formal/phase27c-handoff.json",
+  "knownPerformanceHistoricalNotMeasuredThisStage": {
+    "uiP95Ms": 441.3,
+    "saveSelectInteractiveSeconds": 14.736,
+    "semesterReviewSeconds": 3.101,
+    "freshDeviceDownloadVaries": true,
+    "largeSlotRiskReference": "docs/27-G3-04-大型JSON匯入最後確認與風險收束.md"
+  },
+  "candidateEligibleFor27DSubjectToUserAuthorization": true,
+  "publicReleaseAuthorized": false,
+  "newMajorDefects": []
+}

@@ -42,3 +42,27 @@
 |click 56 → click 57，g38 另確認成功|339.2|306.6|
 
 rows 的 click.t、t、arrived、parsed 為頁內點擊、送出、測試監聽收到及取得 data 的時間。Worker stages.startEpochMs 減 origin 對齊，handler 到回覆前，idb-transaction 到 complete，writeOwned 包含它。main 為函式起訖，frames 僅下一 RAF。15 ms 輪詢後程式點擊，含探針、排程與輪詢誤差，不測實體輸入、像素上屏或純 IPC。首筆抽選和暖串接狀態不同。兩筆全保留，不報分位數。
+
+## 歷史歸因，不作現版基準
+
+第三輪 Chromium 151，r10197 起 28 筆命令、44 個混合控制間隔（含無交易點擊）。[late-runtime-only](../research/phase26v5-refinement-3/late-runtime-only.json.gz) 的 refinement.uiClicks 中 before 10203、after 10205 是 1584.8 ms。當年對照 → 精修 P50 304 → 296、P95 488.1 → 441.3、最大 1373.4 → 1584.8。2028-02-22 early 的單次拆分如下，時間線末點和直接差值有 0.1 ms 捨入差。
+
+|相對點擊 ms|校務送出|收到|抽選送出|收到|下個控制|
+|---|---:|---:|---:|---:|---:|
+|精修|47.5|684.4|1006.4|1321.2|1584.7|
+|拒絕的 UI 試作|47|910.1|1381.3|1620.3|1896.1|
+
+- refinement.rows 中排除 r10204 後的另 14 筆 school-action，往返、草稿、writeOwned 各自中位 178.1、141.1、7.95 ms。任務量不同，僅供定位。r10204 歷史 32,103，往返 636.9、草稿 394.5（prepareDraft 352.5）、writeOwned 219.2（序列化 15.4），259 片 188,026 bytes。舊對照草稿 524.4、寫 56.5。寫入波動抵消了部分計算收益。
+- r10205 歷史 32,104，往返 314.8、草稿 129.3（曝光索引 420 列 28.5）、寫 8.5，5 片 2,567 bytes。餘 177 ms 包含未分解的工作及排程，無法指為純傳輸。中間 322 ms、末段 263.5 ms 也不能全歸渲染。
+- [另一組函式探針](../research/phase26v5-refinement-3/timeline-runtime-only.json.gz) 有 render 263.8（含下一步 90.8）、RAF 重判 44.4、合併 19.3、support 10 和 7.5、資格 74.7、曝光 31.1、整體 draw 122.1。不可與上列相加。[退回試作](../research/phase26v5-refinement-3/late-ui-rejected.json.gz) 同時省 RAF 重算和部分回顧投影，校務往返升至 863.1，間隔升至 471.2，寫入也達 301.2。無法把退步單獨歸因 RAF，無理由照搬。
+
+## 缺件時可做的預檢
+
+從根目錄執行 `python -B research/codex-v5-next-02/late.py --check`。已通過函式定位、舊 restore 載入及錯檔拒絕，沒有執行合法還原。取得指定原件後才執行下列命令，輸出必須是新路徑。
+
+```sh
+npm run build
+python -B research/codex-v5-next-02/late.py /isolated/r010197-g010197.native.jsonl.gz /tmp/cv02-late-001.json
+```
+
+只接受雙雜湊及版號匹配，沿用第三輪 bounded-ui.py 的 restore，在空 test profile 轉實體 layout 和摘要連結，保留原始列，經正式讀槽驗證。用原 SELECT、15 ms 輪詢、1366×820，最多跑至 g10206 驗證下一按鈕。核對 matched、日期、early、命令和權威，失配另存查因。舊瀏覽器、輪詢及版本不同，不與第三輪算改善率。尚未證明新版能讀此舊原件或走到相同事件。

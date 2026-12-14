@@ -4,8 +4,8 @@ import json,threading,functools,tempfile,sys,time
 from pathlib import Path
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
-output=Path(sys.argv[1])
-output.mkdir(parents=True,exist_ok=False)
+if __name__=="__main__":output=Path(sys.argv[1])
+if __name__=="__main__":output.mkdir(parents=True,exist_ok=False)
 R=Path('research/phase26v5-refinement-3')
 select=(R/'bounded-ui.py').read_text().split('SELECT=r"""')[1].split('"""')[0]
 import re
@@ -67,9 +67,10 @@ def run(v,num,limit):
   result.update(origin=p.evaluate("performance.timeOrigin"),main=p.evaluate("cv"),frames=p.evaluate("codexFrames"),actions=actions,chrome=c.browser.version);(output/('codex-'+v+str(num)+'.json')).write_text(json.dumps(result))
   assert len(actions)==limit and all(r['ok'] for r in result['rows'])
   c.close();srv.shutdown()
-with sync_playwright() as pw:
- for i in range(2):
-  run('short',i,76)
-  r=json.loads((output/f'codex-short{i}.json').read_text())
-  assert r['hash']=='b264a0d7b5e334a699f05e6e19deb913331154c0ddcadb67d6894e781b2ae5ef'
-  assert [x['g'] for x in r['rows'] if x['click']['id']==56]==[36,37]
+if __name__=="__main__":
+ with sync_playwright() as pw:
+  for i in range(2):
+   run('short',i,76)
+   r=json.loads((output/f'codex-short{i}.json').read_text())
+   assert r['hash']=='b264a0d7b5e334a699f05e6e19deb913331154c0ddcadb67d6894e781b2ae5ef'
+   assert [x['g'] for x in r['rows'] if x['click']['id']==56]==[36,37]

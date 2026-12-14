@@ -48,5 +48,35 @@ export function displayProjectionCache(limit=READ_PROJECTION_LIMIT){
  };
 }
 
+import {sameToken} from '../src/storage/format.js';
+
 export const storageAuthorityMatches=(saved,live)=>Array.isArray(saved)&&Array.isArray(live)&&
  saved.length===live.length&&saved.every((field,index)=>field===live[index]);
+
+export function createSessionProjectionCache({maxEntries=12}={}){
+ const entries=new Map();
+ let owner=null,slot=null,token=null,authority=null;
+ const clear=()=>{entries.clear();owner=null;slot=null;token=null;authority=null;};
+ const matches=ctx=>!!ctx&&ctx.owner!=null&&owner===ctx.owner&&slot===ctx.slot&&
+  sameToken(token,ctx.token)&&(ctx.authority?storageAuthorityMatches(authority,ctx.authority):authority===null);
+ return {
+  clear,
+  get size(){return entries.size;},
+  get(ctx,key){
+   if(!matches(ctx)){clear();return undefined;}
+   return entries.get(key);
+  },
+  set(ctx,key,value){
+   if(!ctx||ctx.owner==null)return;
+   if(!matches(ctx)){
+    clear();
+    owner=ctx.owner;slot=ctx.slot;
+    token=ctx.token?structuredClone(ctx.token):null;
+    authority=ctx.authority?[...ctx.authority]:null;
+   }
+   if(entries.has(key))entries.delete(key);
+   else if(entries.size>=maxEntries)entries.delete(entries.keys().next().value);
+   entries.set(key,value);
+  }
+ };
+}

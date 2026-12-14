@@ -1,7 +1,7 @@
 import {allowsArchivedSlotAction} from './archived-slot-view.js';
 import {applyRecorded} from '../src/runtime/recorded-delta.js';
 import {beginDraft,finishDraft} from '../src/runtime/tracked-cow.js';
-import {READ_PROJECTION_IDLE_MS,storageAuthorityMatches} from './save-reading-session.js';
+import {READ_PROJECTION_IDLE_MS,createSessionProjectionCache,storageAuthorityMatches} from './save-reading-session.js';
 import {careerProgrammeLabel,renderSummerAdmissions} from './summer-admissions-view.js';
 import {renderCompletionSummary} from './phase20-career-view.js';
 import {admissionProgrammeLabel} from '../src/runtime/academics.js';
@@ -748,7 +748,7 @@ function progressionControls(w){
  if(choices.length)return '<div class="row">'+choices.map(([id,label])=>
   button(label,id===next.request.operations[0].activity?'progress':'routine:'+id)).join('')+'</div>';
  return next.status==='action'?`<p>${button(next.label,'progress')}</p>`+vacationControls(w):`<p role="status">${esc(next.label??({ 'review-required':'請先閱讀學期報告','attention-required':'請先處理事件','failed':'本次任期已結束',boundary:'已到結算邊界' }[next.status]??''))}</p>`;}
-function forgetCurrentView(){dropSlotMenuWorker();dropTransactionWorker();dropProjectionWorker();clearPresentationBuffers();directionDeferred.clear();endingPlayback=null;resetNotebook();current=null;displayedSession=null;displayedWorld=null;displayedToken=null;}
+function forgetCurrentView(){notebookDisplayCache.clear();dropSlotMenuWorker();dropTransactionWorker();dropProjectionWorker();clearPresentationBuffers();directionDeferred.clear();endingPlayback=null;resetNotebook();current=null;displayedSession=null;displayedWorld=null;displayedToken=null;}
 const writesSave=data=>['request','initialize','restart','replaceOpening','import','reviewedImport','delete','retry','summerAdvance','recoveryImport'].some(k=>Object.hasOwn(data,k));
 const makeSaveWorker=()=>new Worker(new URL('./progress-worker.js',import.meta.url),{type:'module'});
 let projectionWorker=null,transactionWorker=null,slotMenuWorker=null,slotMenuTimer=null;
@@ -935,14 +935,19 @@ async function importInSaveWorker(target,incoming){
    'phase20-save-import-dialog',app.querySelector(`[data-action="load:${target}"]`));
  }finally{worker.terminate();}
 }
-const notebookPending=new Map();
+const notebookPending=new Map(),notebookDisplayCache=createSessionProjectionCache({maxEntries:12});
 async function notebookData(kind,studentId=null,termId=null){
- const opened=current,target=slot,token=displayedToken,authority=opened.snapshot().authority;
- const key=JSON.stringify([target,token,kind,studentId,termId]),prior=notebookPending.get(key);
+ const opened=current,target=slot,snap=opened?.snapshot(),token=displayedToken??snap?.token,authority=snap?.authority;
+ const cacheCtx={owner:opened,slot:target,token,authority};
+ const key=JSON.stringify([target,token,kind,studentId,termId]);
+ const cached=notebookDisplayCache.get(cacheCtx,key);
+ if(cached!==undefined)return cached;
+ const prior=notebookPending.get(key);
  if(prior?.opened===opened)return prior.reading;
  const note=document.createElement('p');note.className='operation-status';note.setAttribute('role','status');note.textContent='正在查閱保存紀錄…';document.querySelector('.game')?.append(note);storyBusy=true;const unlock=lockControls();
- const entry={opened,reading:workerRead({slot:target,view:kind,studentId,termId,token,authority,archiveView:!!opened.snapshot().archive}).then(({projection})=>{
+ const entry={opened,reading:workerRead({slot:target,view:kind,studentId,termId,token,authority,archiveView:!!snap?.archive}).then(({projection})=>{
   if(current!==opened)throw Object.assign(Error('查閱已關閉。'),{code:'READ_CLOSED'});
+  notebookDisplayCache.set(cacheCtx,key,projection);
   return projection;
  })};
  notebookPending.set(key,entry);
@@ -951,6 +956,7 @@ async function notebookData(kind,studentId=null,termId=null){
 }
 let teacherMetric=ABILITY_NAMES[0],teacherRange='semester';
 function resetNotebook(){
+ notebookDisplayCache.clear();
  notebookTab='teacher';notebookScroll.clear();teacherMetric=ABILITY_NAMES[0];teacherRange='semester';
  notebookPersonId=null;notebookPersonCategory='student';notebookPersonSearch='';rosterMode='cards';relationMetric='5-1';relationSort=false;
  classSummaryOptions={kind:'exams',termId:null,examKey:null};notebookAcademicStudent=null;notebookAcademicTerm=null;

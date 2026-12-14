@@ -1,0 +1,47 @@
+{
+  "task": "V5-10-final-verification",
+  "timestamp": "2026-12-14T21:46:28.000Z",
+  "baseSha": "75e5164a85e1dc7ae51808fde9460f9f5ec38b27",
+  "formalCodeModified": false,
+  "source": "Reused /tmp/v5-05-3yr-profile Slot 1 completed 3-year save via single-session dual export (gzip + stagedJSON)",
+  "reusedExistingExportFiles": false,
+  "reusedExportFilesNote": "V5-10 initial run removed downloaded files after checking size/magic/prefix; performed one single-session dual export on /tmp/v5-05-3yr-profile without re-importing.",
+  "reopenedCompletedSlot": true,
+  "reimportedOriginalFixture": false,
+  "backupIntegrity": {
+    "jsonBytes": 223196151,
+    "jsonSha256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41",
+    "gzipBytes": 11257639,
+    "gzipSha256": "2ca6e5dffa3bafd33a14058d51aba840018d6f538c29c4550b3760abd44738e7",
+    "gunzippedJsonBytes": 223196151,
+    "gunzippedJsonSha256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41",
+    "jsonAndGunzippedByteIdentical": true,
+    "matchesOriginalFixtureJsonByteIdentical": true,
+    "strictV3RestoreJson": true,
+    "strictV3RestoreGunzipped": true,
+    "retainedAcademicProjectionPresent": true,
+    "worldHistoryCount": 59040,
+    "worldRevision": 18701
+  },
+  "v508_v509_regression": {
+    "academicReplayZeroPreserved": true,
+    "readOnlyProjectionsRetained": true,
+    "backpressureBoundedPreserved": true,
+    "exportMaxPendingBatches": 2,
+    "peopleSwitchABAMs": 1577.7,
+    "peopleSwitchABAComparisonNote": "Single end-to-end observation including portrait rendering and different measurement boundaries from V5-08 (242.3->431.1 ms); cannot conclude regression or non-regression from this single sample."
+  },
+  "validatorSafety": {
+    "aftercareWeakMapSafe": true,
+    "academicSupportConsistent": true,
+    "academicSupportRngConsistent": true,
+    "storyHistorySetConsistent": true,
+    "invalidInputRejectionVerified": true,
+    "targetedTests": {
+      "command": "node --test test/v5-10-validator-safety.test.js test/v5-08-retained-academic-read.test.js test/v5-09-export-backpressure.test.js test/story-history-contract.test.js test/v5-03-projection-cache.test.js",
+      "passed": 19,
+      "failed": 0,
+      "threeYearSimulationExecutedInCorrection": false
+    }
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "task": "V5-08-late-context",
+  "timestamp": "2026-12-14T14:51:48.752Z",
+  "primeWaitMs": 9000,
+  "readOnlyOpenMs": 39404.5,
+  "steps": [
+    {
+      "name": "lateAcademicsOpen",
+      "endToEndMs": 429.5,
+      "workerCallCount": 1,
+      "workerEvents": [
+        {
+          "kind": "view:academics",
+          "totalRoundtripMs": 301.2,
+          "workerProjectionMs": 288.1,
+          "hadAcademicContext": true,
+          "events": [
+            {
+              "key": "academic-context-parse",
+              "durationMs": 27.5,
+              "detail": {
+                "chars": 4545032
+              }
+            },
+            {
+              "key": "current-idb-read",
+              "durationMs": 2,
+              "detail": {
+                "mode": "head",
+                "bytes": 0,
+                "records": null
+              }
+            },
+            {
+              "key": "input-inspect",
+              "durationMs": 2,
+              "detail": {}
+            },
+            {
+              "key": "academic-context-parse",
+              "durationMs": 37.1,
+              "detail": {
+                "chars": 4545032
+              }
+            },
+            {
+              "key": "current-idb-read",
+              "durationMs": 1.1,
+              "detail": {
+                "mode": "head",
+                "bytes": 0,
+                "records": null
+              }
+            },
+            {
+              "key": "input-inspect",
+              "durationMs": 1.1,
+              "detail": {}
+            }
+          ],
+          "reading": {
+            "mode": "compact",
+            "authorityChecked": true,
+            "bytes": 21777738,
+            "entries": 8,
+            "omitted": [],
+            "workerHoldsWorld": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "lateAcademicsSwitchStudent",
+      "endToEndMs": 669.9,
+      "workerCallCount": 2,
+      "workerEvents": [
+        {
+          "kind": "view:academics",
+          "totalRoundtripMs": 266.8,
+          "workerProjectionMs": 244.6,
+          "hadAcademicContext": true,
+          "events": [
+            {
+              "key": "current-idb-read",
+              "durationMs": 9.1,
+              "detail": {
+                "mode": "head",
+                "bytes": 0,
+                "records": null
+              }
+            },
+            {
+              "key": "input-inspect",
+              "durationMs": 9.1,
+              "detail": {}
+            },
+            {
+              "key": "academic-context-parse",
+              "durationMs": 65.8,
+              "detail": {
+                "chars": 4545032
+              }
+            },
+            {
+              "key": "current-idb-read",
+              "durationMs": 2.2,
+              "detail": {
+                "mode": "head",
+                "bytes": 0,
+                "records": null
+              }
+            },
+            {
+              "key": "input-inspect",
+              "durationMs": 2.2,
+              "detail": {}
+            }
+          ],
+          "reading": {
+            "mode": "compact",
+            "authorityChecked": true,
+            "bytes": 21777738,
+            "entries": 8,
+            "omitted": [],
+            "workerHoldsWorld": false
+          }
+        },
+        {
+          "kind": "view:academics",
+          "totalRoundtripMs": 320.1,
+          "workerProjectionMs": 300.8,
+          "hadAcademicContext": true,
+          "events": [
+            {
+              "key": "current-idb-read",
+              "durationMs": 14.5,
+              "detail": {
+                "mode": "head",
+                "bytes": 0,
+                "records": null
+              }
+            },
+            {
+              "key": "input-inspect",
+              "durationMs": 14.5,
+              "detail": {}
+            },
+            {
+              "key": "academic-context-parse",
+              "durationMs": 56.5,
+              "detail": {
+                "chars": 4545032
+              }
+            },
+            {
+              "key": "current-idb-read",
+              "durationMs": 1.8,
+              "detail": {
+                "mode": "head",
+                "bytes": 0,
+                "records": null
+              }
+            },
+            {
+              "key": "input-inspect",
+              "durationMs": 1.9,
+              "detail": {}
+            }
+          ],
+          "reading": {
+            "mode": "compact",
+            "authorityChecked": true,
+            "bytes": 21777738,
+            "entries": 8,
+            "omitted": [],
+            "workerHoldsWorld": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "lateClassSummaryOpen",
+      "endToEndMs": 86.7,
+      "workerCallCount": 1,
+      "workerEvents": [
+        {
+          "kind": "view:classSummary",
+          "totalRoundtripMs": 6.8,
+          "workerProjectionMs": 0.1,
+          "hadAcademicContext": true,
+          "events": [
+            {
+              "key": "current-idb-read",
+              "durationMs": 3.4,
+              "detail": {
+                "mode": "head",
+                "bytes": 0,
+                "records": null
+              }
+            },
+            {
+              "key": "input-inspect",
+              "durationMs": 3.5,
+              "detail": {}
+            }
+          ],
+          "reading": {
+            "mode": "compact",
+            "authorityChecked": true,
+            "bytes": 21777738,
+            "entries": 8,
+            "omitted": [],
+            "workerHoldsWorld": false
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "id": "CAREER-38",
+  "decision": "A",
+  "decisionLabel": "已解除阻擋",
+  "historical": {
+    "source": "494e5c4586bf5a69464fad9d3b2554bb24925ab2",
+    "receipt": "docs/25-C-E-學測修正後原生涯續驗收據.json",
+    "juneCheckpoint": {
+      "date": "2029-06-29",
+      "revision": 18701,
+      "bytes": 223104437,
+      "sha256": "dc70419afe76bc1b68f9f17f4b281ee095f027cc5288a402c54ed0cdc8a35aeb"
+    },
+    "finalCheckpoint": {
+      "date": "2029-08-22",
+      "revision": 18701,
+      "bytes": 223196151,
+      "sha256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41"
+    },
+    "worldHashEqualsAtBothEnds": "70241d4675ba3c99b74dead186f4324f4f4878dbb77896b1090f4e935c6acc34",
+    "frozenAnchorHashEqualsAtBothEnds": "101706f05d76e1997e626c0cf7521db1625b120b8294db20756af02fb47b0c6b",
+    "teacherAbilitiesEqual": {
+      "教學能力": 100,
+      "班級經營": 100,
+      "溝通協調": 81.79999999999986,
+      "行政應對": 100,
+      "危機處理": 100,
+      "情緒調適": 99.34999999999988
+    },
+    "teacherStatesEqual": {
+      "精神": 20.735200000000003,
+      "熱忱": 29.548045833333298,
+      "情緒": 32.67376249999994,
+      "掌控": 18.870520833333323
+    },
+    "linkedDistinctChronologicalNodes": [
+      {
+        "node": "ast-sitting-1",
+        "date": "2029-07-14",
+        "receiptSha256": "b29f4690ef48350913826e22f511df05b68a7d2cc1b3c1293d99264333231847"
+      },
+      {
+        "node": "ast-sitting-2",
+        "date": "2029-07-15",
+        "receiptSha256": "469f7dd7e37717635b453fc12f86fb5830dbbd53e5028d7e7d6f7bc003fe3e20"
+      },
+      {
+        "node": "ast-score-release",
+        "date": "2029-07-30",
+        "receiptSha256": "e6f176b1b0741e647836320bcacb6d8522a833aa013dc9c111f4337c41cd962f"
+      },
+      {
+        "node": "distribution-preferences-close",
+        "date": "2029-08-05",
+        "receiptSha256": "0bd3bf214c9ecd1f1bdeea60f196f1ca75ff5489cb707bed9ad2d69d7a98b85b"
+      },
+      {
+        "node": "distribution-result-release",
+        "date": "2029-08-13",
+        "receiptSha256": "aad689ea521d03979961e4acf4843cdbf6c9919ed08d6a8ab326021af8247c56"
+      },
+      {
+        "node": "distribution-confirmation",
+        "date": "2029-08-13",
+        "receiptSha256": "57f2edfffe42f03b384b5a62b94da930e4c1eeab7536bdf57b0b178b34ad6a1c"
+      },
+      {
+        "node": "vacancy-preferences-close",
+        "date": "2029-08-18",
+        "receiptSha256": "9b7016bc9578223ec72dcfed97a3dacec7abdc560e166b01d7e3ca02f09a89b3"
+      },
+      {
+        "node": "vacancy-result-release",
+        "date": "2029-08-20",
+        "receiptSha256": "0bbccc8c3a47b19af43f7b968a96efb7a3045ec331edabfb115ced05f96ccebe"
+      },
+      {
+        "node": "vacancy-confirmation",
+        "date": "2029-08-22",
+        "receiptSha256": "c841664eb617a9a117d5f4cf17b77d43a5161a2afaa95a35172c42d06e3b453b"
+      },
+      {
+        "node": "final-score-release",
+        "date": "2029-08-22",
+        "receiptSha256": "85934ad1204ed179921e29eb26c0b41ec46e61c54e542a74bf6b9cdff6af41d4"
+      },
+      {
+        "node": "final-score-confirmation",
+        "date": "2029-08-22",
+        "receiptSha256": "4dcbc64d646ca912c9da5b34d6d275ce0b5516b9cfd265ae5a1a3e3cbf4c7828"
+      },
+      {
+        "node": "seal",
+        "date": "2029-08-22",
+        "receiptSha256": "58d631d0523508a1fa21eb91e75ec663cda3796025ac577e3afd78fd6b2c9330"
+      }
+    ],
+    "sameEngineStrictSealedReload": {
+      "commit": "877e5e66e99a8c82a912412d244eb711a7d13606",
+      "srcTree": "a1cdca4e541661c13d36f2598c02769c2ed246e6",
+      "scope": "原生 V5 完成槽可唯讀回讀及重開；非待升學活寫"
+    }
+  },
+  "newTests": {
+    "nodeGuards": {
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0
+    },
+    "nodeControlledSingleSlot": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    },
+    "receipt": "final-blocker-node.log",
+    "scope": "未變更的控制式測試代入少量 proof reader 與記憶體 CAS；檢查停在未確認、拒絕提早封存、錯源、改 receipt、過期 token、掉回覆重新判斷、重送一次與新槽 V3；不是自然生涯或原生瀏覽器夏季交易。"
+  },
+  "static": {
+    "relevantGitBlobIds": {
+      "src/runtime/official-summer.js": {
+        "natural": "b1035e841e72641f3ca6fd2eb2daa28bb6dadb91",
+        "candidate": "7c5ee55e6b0adf15c085151bed4e476dd2b108ec"
+      },
+      "src/runtime/summer-admissions.js": {
+        "natural": "27f89e843bf933d2eef53094361187a623d59a48",
+        "candidate": "27f89e843bf933d2eef53094361187a623d59a48"
+      },
+      "src/runtime/post-graduation.js": {
+        "natural": "9e590e8736a66874709dd2aa61c618208df45c92",
+        "candidate": "9e590e8736a66874709dd2aa61c618208df45c92"
+      },
+      "src/storage/session.js": {
+        "natural": "62a77544d6c1f392657558d2ad67c16737f77a5c",
+        "candidate": "0ac84b0daef18d893cd84aa2e46dfcca4fc0e835"
+      },
+      "src/storage/summer.js": {
+        "natural": "d61da48f70416ed28a07ed8a1fd06958d5d6a46d",
+        "candidate": "ea1dc82f9657c3d20c71bb907dd67484d2ca4873"
+      },
+      "src/calendar/post-graduation.js": {
+        "natural": "7359a6751acf700352f24380ea154a81684e8349",
+        "candidate": "7359a6751acf700352f24380ea154a81684e8349"
+      }
+    },
+    "checks": [
+      "正式暑期 reducer、收據驗證 reducer 與正式暑期日期的 blob 與自然驗收版一致；session.advanceSummer 對應程式區塊逐字相同。",
+      "V5 正式讀取能傳入已核前綴與學業 version 的學業投影；不存在就使用原計算。寫入仍透過同槽 token compare、不可編造 deterministic operation ID、唯讀終點與原子儲存。儲存實體與讀取最佳化確有差異，不能說整個 V5 與舊版相同。"
+    ]
+  },
+  "notVerified": [
+    "未重新解析任一 223 MB V3；未在 V5 Chromium 逐筆持久化六月至八月，也未在這個大型檢查點實測掉 ACK／native ABA。"
+  ],
+  "rationale": "自然實際 12 節點、六月與結局世代的教師世界及凍結雜湊、同 src 原生嚴格封存回讀，加上候選守門與同槽控制試驗共同支持安全契約。未重跑的全程不是必要 G3 核心守門的唯一證據。",
+  "confirmedProductDefect": false
+}

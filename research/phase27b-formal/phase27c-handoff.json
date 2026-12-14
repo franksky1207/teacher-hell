@@ -5,30 +5,20 @@
   "adjudicatedTotal": 313,
   "stats": {
     "same-candidate-pass": 163,
-    "unverified": 74,
-    "historical-carried": 67,
+    "unverified": 72,
+    "historical-carried": 69,
     "failed-or-pending": 2,
     "formal-scope-exception": 7
   },
   "blockers": [
     {
-      "id": "CORE-18",
-      "reason": "自然舊版本確實兩次升年並下一日進入暑輔；沒有找到緊鄰邊界可直接用的兩份合法前像，沒有跨年 opening 捕捉、失敗重試和重送的 V5 同版整組收據。另場 V4 只有首年六月與第二年一月附近，不能用它補第二次邊界。"
-    },
-    {
-      "id": "CAREER-38",
-      "reason": "已找到六月 teacher-frozen 原檔及封存原檔。前者符合歷史 SHA，後者已有 12 筆正式節點收據與同 runtime 嚴格唯讀。這次未取得可採用的同版待升學到持久化確認／重送／封存串接。"
-    },
-    {
       "id": "REL-18",
-      "reason": "真實舊版完整桌機下載、合法槽、必要更新期間斷線確實拒絕降版；復線後點下正式重試，150 秒內未取得新版就緒訊號；三槽與兩工具站的更新後確認未執行。原因未定。"
+      "reason": "完整舊版拒絕降版已證實；小型正式下載器可復線只補缺檔，但 150 秒未就緒的完整情境尚未釐清，本次完整基底還原於舊版下載就緒前 renderer 崩潰，復線後真實玩家槽和工具站未測。"
     }
   ],
   "readyFor27C": false,
   "remainingMinimum": [
-    "尋回兩份邊界前像；從隔離副本確認一次正式升年、首格、學期 opening、重送和合法重試，不重跑整學年。",
-    "使用已找到的六月副本，在隔離資源足夠的環境定向補一次正式確認／封存／回覆遺失；若需縮短，先找緊鄰最後確認／seal 的既有暫存原件。",
-    "沿用相同真實舊版與同候選的隔離下載環境，僅補完整必要更新→離線拒絕→復線續傳；確定三槽、Cache Storage 與兩工具站不受影響。"
+    "下一次用可持久保留的隔離舊 profile／上次完成的已驗證快取，斷線後只開同一更新分頁；把 inventory（本機 reads／SHA-256）、缺檔 GET、Web Locks、active/pending／Worker pin 分段計時。完成才驗真實槽備份 SHA 及兩工具站；不需再次三年或上線測。保留一個資料缺口而不把測試錯誤假定為產品缺陷。"
   ],
   "knownPerformance": "沿用 27-A；P95 441.3 ms、選槽 14.736 s 等非本輪性能重測，未因此停用 V5。",
   "browserReleaseHash": "e0432d62802891497837e90694618e9117ae2666140fe1ce4e2a262f1cd65476",
@@ -43,5 +33,6 @@
       "test/cohort.test.js"
     ],
     "engineChanges": false
-  }
+  },
+  "finalReview": "final-blocker-review.json"
 }

@@ -1,0 +1,352 @@
+{
+  "id": "REL-18",
+  "decision": "B",
+  "decisionLabel": "尚需補驗，保留 G3 阻擋",
+  "historical": {
+    "result": "incomplete",
+    "releases": [
+      "663cc8d9281e8544b887db6918e849c0b6437457828fe4402d1cf09ac8c45082",
+      "72d071ed755181b2b959cb130f3ae3c7f0529a671d40af40190a78c4636f14d0"
+    ],
+    "cases": {
+      "full-old-device-download": {
+        "active": "663cc8d9281e8544b887db6918e849c0b6437457828fe4402d1cf09ac8c45082",
+        "cachedDistinctDigests": 3637
+      },
+      "old-slot-present": {
+        "slot": 2,
+        "exportSha256": "f02a751ad3f80d9466059b3a380f804da104a551cc094c8cd088b07a5828c77e"
+      },
+      "offline-no-downgrade": {
+        "interruptedRequests": 24,
+        "previousCacheStillActiveButNewTabBlocked": true
+      }
+    },
+    "oldFailures": [],
+    "browser": "151.0.7922.34",
+    "stages": [
+      "old-navigation"
+    ],
+    "interruptedAsset": "preview/src/academics/gsat-journal.r-72d071ed755181b2.js",
+    "update": {
+      "status": "遊戲資源\n\n完整資源 662.2 MiB；本次需補 1.7 MiB，建議另預留 25.9 MiB 可用空間。下載不會改動存檔。 瀏覽器估計可用 5,120 MiB；不保證可全部使用。\n\n下載未完成：HTTP 503：preview/releases/72d071ed755181b2b959cb130f3ae3c7f0529a671d40af40190a78c4636f14d0/animation-player/cues.js。已驗證的檔案會保留。\n\n重新檢查並下載",
+      "interruptedRequests": 24,
+      "pin": null
+    },
+    "error": "Page.wait_for_function: Timeout 150000ms exceeded.",
+    "missingRequests": []
+  },
+  "newTests": {
+    "fullCandidateAttempt": {
+      "result": "incomplete",
+      "releases": [
+        "663cc8d9281e8544b887db6918e849c0b6437457828fe4402d1cf09ac8c45082",
+        "72d071ed755181b2b959cb130f3ae3c7f0529a671d40af40190a78c4636f14d0"
+      ],
+      "cases": {},
+      "oldFailures": [],
+      "browser": "151.0.7922.34",
+      "stages": [
+        "old-navigation"
+      ],
+      "observations": [],
+      "network": [],
+      "oldPageText": null,
+      "error": "Page.wait_for_function: Target crashed ",
+      "missingRequests": []
+    },
+    "smallRestart": {
+      "status": "pass",
+      "candidateModuleSHA256": {
+        "player-download-ui.js": "ea48154debbeb77870cecac6343338ec858cb106474e21a1a9d5aaa0f367ae46",
+        "player-resource-store.js": "ef25fcda1382b922826033d4ee4289b8e374018b423cce73069f4235c5dd26f5",
+        "player-resource-contract.js": "31096a859a771e75f6d4eb0a915ef2e8789d7d9f0308895e9f170d4b0eda4a64",
+        "player-resource-packs.js": "d2aea1cac90c8f5c1b3a06b697a75d92299e93ae51f44eb7038c76a56edd3826",
+        "device-profile.js": "5bbb410da93b81e82f9229d03ece0e81df4de55926126c9ce78d177998a36dad",
+        "player-resource-sw.js": "2432515236e19af37191fb0db8a91bde287a3ec14d6475af2739f247cd6241e7"
+      },
+      "oldWorkerSHA256": "4160345a472e5057127a692eb1bf6a7d85a7e048d46cd2bae938c3731c31d479",
+      "cases": {
+        "old-active-and-verified-part-retained": true,
+        "pending-denies-offline-downgrade": true,
+        "retry-activates-without-refetching-kept-bytes": true,
+        "idb-sentinels-and-tool-scopes-intact": true
+      },
+      "snapshots": [
+        {
+          "step": "old-active",
+          "active": "1111111111111111111111111111111111111111111111111111111111111111",
+          "pending": null,
+          "keys": [
+            "200e00d75208e0df259b4df8e35cc9780d5556b293f9e660e1a9625224904d09",
+            "3f9c29677a6bfc39494631e14d85fe41be3a3c406a0bb0cc3eb1f73b77617269",
+            "58229a478bf12a578949f3dddfa1c1bb90fefabc905ce9aa909e0b267ffc10a8",
+            "7916eaa7c062d20c53da9f05d3d1341c4e862a55b81c2ead12aa5a2f3af5d135",
+            "7a9e8f6d6f2f3a8f7ce9d54d5ef5385272646297fdec49ae4b6484aa6fb56340",
+            "aec83f687b7070f4a2d42c56b6a7ec9ae9071e1183eb213739fd62b9ba42b01f",
+            "c0eab43aaa43e45aa4a4fd9a28531cc745926eda0540c2327097ef1a1e0c0b24"
+          ],
+          "controller": "activated",
+          "held": [],
+          "pendingLocks": []
+        },
+        {
+          "step": "interrupted",
+          "UI": "遊戲資源\n\n完整資源 1.7 MiB；本次需補 1 MiB，建議另預留 25.1 MiB 可用空間。下載不會改動存檔。 瀏覽器估計可用 5,120 MiB；不保證可全部使用。\n\n下載未完成：HTTP 503：preview/probe/reconnect.bin。已驗證的檔案會保留。\n\n重新檢查並下載",
+          "active": "1111111111111111111111111111111111111111111111111111111111111111",
+          "pending": "2222222222222222222222222222222222222222222222222222222222222222",
+          "keys": [
+            "200e00d75208e0df259b4df8e35cc9780d5556b293f9e660e1a9625224904d09",
+            "3f9c29677a6bfc39494631e14d85fe41be3a3c406a0bb0cc3eb1f73b77617269",
+            "58229a478bf12a578949f3dddfa1c1bb90fefabc905ce9aa909e0b267ffc10a8",
+            "68d399156fee7924115cab4ec4cd4edc36f1c7c353a8f2b8c6347e57ce4cf134",
+            "6e9bb0f653efb1cbb18cba4ee5fe03c7522e2bc2665b4a9ecc86d8ef25a19c2e",
+            "7916eaa7c062d20c53da9f05d3d1341c4e862a55b81c2ead12aa5a2f3af5d135",
+            "7a9e8f6d6f2f3a8f7ce9d54d5ef5385272646297fdec49ae4b6484aa6fb56340",
+            "aec83f687b7070f4a2d42c56b6a7ec9ae9071e1183eb213739fd62b9ba42b01f",
+            "bc14cac7c6eb9f503ef4e19b353f2e7e8e9b2209d77cc04b3a5e457f98ee96ec",
+            "c0eab43aaa43e45aa4a4fd9a28531cc745926eda0540c2327097ef1a1e0c0b24",
+            "efd3d357dc3e474e24034b18214f65665fa58abb7d1781856e3ef0eead4d1da9"
+          ],
+          "controller": "activated",
+          "held": [],
+          "pendingLocks": []
+        },
+        {
+          "step": "new-active",
+          "active": "2222222222222222222222222222222222222222222222222222222222222222",
+          "pending": null,
+          "keys": [
+            "200e00d75208e0df259b4df8e35cc9780d5556b293f9e660e1a9625224904d09",
+            "3f9c29677a6bfc39494631e14d85fe41be3a3c406a0bb0cc3eb1f73b77617269",
+            "58229a478bf12a578949f3dddfa1c1bb90fefabc905ce9aa909e0b267ffc10a8",
+            "68d399156fee7924115cab4ec4cd4edc36f1c7c353a8f2b8c6347e57ce4cf134",
+            "6e9bb0f653efb1cbb18cba4ee5fe03c7522e2bc2665b4a9ecc86d8ef25a19c2e",
+            "7916eaa7c062d20c53da9f05d3d1341c4e862a55b81c2ead12aa5a2f3af5d135",
+            "7a9e8f6d6f2f3a8f7ce9d54d5ef5385272646297fdec49ae4b6484aa6fb56340",
+            "aec83f687b7070f4a2d42c56b6a7ec9ae9071e1183eb213739fd62b9ba42b01f",
+            "bc14cac7c6eb9f503ef4e19b353f2e7e8e9b2209d77cc04b3a5e457f98ee96ec",
+            "c0eab43aaa43e45aa4a4fd9a28531cc745926eda0540c2327097ef1a1e0c0b24",
+            "efd3d357dc3e474e24034b18214f65665fa58abb7d1781856e3ef0eead4d1da9",
+            "f73366c2f29cf503110aec089b1bb710ba1513016046050a2c91e18c09b1a1d9"
+          ],
+          "controller": "activated",
+          "held": [],
+          "pendingLocks": []
+        }
+      ],
+      "requests": [
+        [
+          "first-install",
+          "preview/index.html",
+          200
+        ],
+        [
+          "first-install",
+          "preview/web/player-download-ui.js",
+          200
+        ],
+        [
+          "first-install",
+          "preview/web/player-resource-store.js",
+          200
+        ],
+        [
+          "first-install",
+          "preview/web/player-resource-contract.js",
+          200
+        ],
+        [
+          "first-install",
+          "preview/web/player-resource-packs.js",
+          200
+        ],
+        [
+          "first-install",
+          "preview/web/device-profile.js",
+          200
+        ],
+        [
+          "first-install",
+          "preview/player-resource-sw.js",
+          200
+        ],
+        [
+          "first-install",
+          "preview/player-resources-1111111111111111.json.sha256",
+          200
+        ],
+        [
+          "first-install",
+          "preview/player-resources-1111111111111111.json",
+          200
+        ],
+        [
+          "first-install",
+          "stories/data/index.json",
+          200
+        ],
+        [
+          "first-install",
+          "stories/formal-data/index.json",
+          200
+        ],
+        [
+          "first-install",
+          "stories/p-data/index.json",
+          200
+        ],
+        [
+          "first-install",
+          "preview/index.html",
+          200
+        ],
+        [
+          "first-install",
+          "preview/probe/common.bin",
+          200
+        ],
+        [
+          "first-install",
+          "three-page-release.json",
+          200
+        ],
+        [
+          "first-install",
+          "preview/modules-0.json",
+          200
+        ],
+        [
+          "first-install",
+          "preview/release.json",
+          200
+        ],
+        [
+          "interrupt",
+          "preview/index.html",
+          200
+        ],
+        [
+          "interrupt",
+          "preview/web/player-download-ui.js",
+          200
+        ],
+        [
+          "interrupt",
+          "preview/web/player-resource-store.js",
+          200
+        ],
+        [
+          "interrupt",
+          "preview/web/player-resource-contract.js",
+          200
+        ],
+        [
+          "interrupt",
+          "preview/web/player-resource-packs.js",
+          200
+        ],
+        [
+          "interrupt",
+          "preview/web/device-profile.js",
+          200
+        ],
+        [
+          "interrupt",
+          "preview/player-resource-sw.js",
+          200
+        ],
+        [
+          "interrupt",
+          "preview/release.json",
+          200
+        ],
+        [
+          "interrupt",
+          "preview/player-resources-2222222222222222.json.sha256",
+          200
+        ],
+        [
+          "interrupt",
+          "preview/player-resources-2222222222222222.json",
+          200
+        ],
+        [
+          "interrupt",
+          "three-page-release.json",
+          200
+        ],
+        [
+          "interrupt",
+          "preview/modules-1.json",
+          200
+        ],
+        [
+          "interrupt",
+          "preview/probe/keep-during-fault.bin",
+          200
+        ],
+        [
+          "interrupt",
+          "preview/probe/reconnect.bin",
+          503
+        ],
+        [
+          "interrupt",
+          "preview/index.html",
+          200
+        ],
+        [
+          "interrupt",
+          "preview/probe/reconnect.bin",
+          503
+        ],
+        [
+          "interrupt",
+          "preview/probe/reconnect.bin",
+          503
+        ],
+        [
+          "reconnect",
+          "preview/probe/reconnect.bin",
+          200
+        ],
+        [
+          "reconnect",
+          "preview/release.json",
+          200
+        ],
+        [
+          "reconnect",
+          "stories/index.html",
+          200
+        ],
+        [
+          "reconnect",
+          "studio/index.html",
+          200
+        ]
+      ],
+      "browser": "151.0.7922.34"
+    },
+    "smallScope": "用釘住舊 Worker 和候選正式下載器／Cache Storage／Web Locks；雙小型測試清單，隔離 IndexedDB 只放三個測試標記而非玩家槽；故事館與工作坊只驗範圍隔離。故障 HTTP 503 三次，復線唯一補抓缺件，舊摘要保留，啟用後 pending 清除。"
+  },
+  "static": {
+    "candidateModuleGitBlobIds": {
+      "player-download-ui.js": "c4bb41d3fd3907c85e1d4b5f2e88ff604be64f69",
+      "player-resource-store.js": "1e6b2fb2e1f45da88cfc2f3cad4774b9741290a4",
+      "player-resource-contract.js": "ec514011be7b40c483f6ec936c346a5cb2fcef14",
+      "player-resource-packs.js": "d08ea81cb21f5d9312cadd3d020168d2c65ea1cb",
+      "device-profile.js": "b339dd5277d145cf90448a3d2d645b8e0f7169d1",
+      "player-resource-sw.js": "f31ed53b72f72b3dc5a71bd0e0d9fb325275b570"
+    },
+    "oldWorkerGitBlobId": "d0a69894e4c311939a5a9700790db2e031bd51b6",
+    "recoveryCostCandidate": "install() 預設 deep=true：每次重試先 status()，對快取命中的唯一摘要讀 body 並重算 SHA-256 再排缺件網路；最多八個並行驗證。UI 1.7 MiB 是預計補傳而非本機重新讀取量。這是優先量測方向，不是確診 150 秒根因。不能為速度跳過 SHA-256。",
+    "profiles": "上次以 TemporaryDirectory 存放，離開流程自動清除，沒有可沿用同一份 profile。一次完整基底重建於舊版下載／就緒前 Target crashed，沒有 OOM 證據；隨後只做小型定向重試。"
+  },
+  "notVerified": [
+    "完整舊 profile 復線後是哪個階段耗時（本機深度校驗、鎖、網路、Worker pin 或工具判定），是否可在限時恢復並重新比對真實三槽、舊快取與兩工具站。小試驗未重現故障，不能排除完整資源規模問題。"
+  ],
+  "nextMinimum": "下一次用可持久保留的隔離舊 profile／上次完成的已驗證快取，斷線後只開同一更新分頁；把 inventory（本機 reads／SHA-256）、缺檔 GET、Web Locks、active/pending／Worker pin 分段計時。完成才驗真實槽備份 SHA 及兩工具站；不需再次三年或上線測。保留一個資料缺口而不把測試錯誤假定為產品缺陷。",
+  "confirmedProductDefect": false
+}

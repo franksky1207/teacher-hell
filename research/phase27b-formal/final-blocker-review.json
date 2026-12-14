@@ -1,0 +1,69 @@
+{
+  "remoteMainBefore": "7ebbfd64c101cf2ce83c3431a12f3c432b130024",
+  "remotePages": "a717b518a719916b0be8cad138861a30002d12b2",
+  "candidate": "e5ac63f68ba5e721c793245202d174a0e5db66bd",
+  "runtimeTree": "a1cdca4e541661c13d36f2598c02769c2ed246e6",
+  "releaseId": "72d071ed755181b2b959cb130f3ae3c7f0529a671d40af40190a78c4636f14d0",
+  "historySource": "494e5c4586bf5a69464fad9d3b2554bb24925ab2",
+  "priorEvidenceGitBlobIds": {
+    "docs/27-B-313項正式功能驗收與必要修復.md": "a2ba6041a0262e5024cda5527bd7ee12c38675a8",
+    "docs/25-C-E-學測修正後原生涯續驗收據.json": "ed981ef8ab2f60bbe7c7a8341bd263679c12cadc",
+    "research/phase27b-formal/checkpoint-inventory.json": "d91c1bec619dfe5ba68f2e48388331138c462665",
+    "research/phase27b-formal/blocker-closure.json": "0d50b1322a88f3a2dde8b96325bee762f49164c9",
+    "research/phase27b-formal/remaining-risk-review.json": "8ecfd5cc119064a64b5c60326bd1220697ca2b3f",
+    "research/phase27b-formal/acceptance-matrix.json": "d21875cb6519586538d3fab22615b63392201b63",
+    "research/phase27b-formal/phase27c-handoff.json": "944f9424fde3241eb0881fffc4a49ef976081c20",
+    "research/phase27b-formal/supplement-node.json": "d7d087674f9b2568df0a3397e6a7c7a8d5217f03",
+    "research/phase27b-formal/supplement-chromium.json": "566a48f2394289dfa9f4dc1ad1687b1e66f37435"
+  },
+  "planningGitBlob": "bab09b1afb0c73d6e4a38c51ed62087294bafb45",
+  "items": [
+    {
+      "id": "CORE-18",
+      "decision": "D",
+      "status": "已知限制，不阻擋 G3",
+      "reason": "兩次正式自然已完成，現行嚴格回讀會驗年度與開局來源，組件回歸與既有原生 ABORT／ABA 另證安全契約。缺的是以相同兩個前像重播，不是已觀察到功能失敗；列已知限制，不另加放行門檻。",
+      "receipt": "core18-evidence-review.json",
+      "blocksG3": false
+    },
+    {
+      "id": "CAREER-38",
+      "decision": "A",
+      "status": "已解除阻擋",
+      "reason": "自然實際 12 節點、六月與結局世代的教師世界及凍結雜湊、同 src 原生嚴格封存回讀，加上候選守門與同槽控制試驗共同支持安全契約。未重跑的全程不是必要 G3 核心守門的唯一證據。",
+      "receipt": "career38-evidence-review.json",
+      "blocksG3": false
+    },
+    {
+      "id": "REL-18",
+      "decision": "B",
+      "status": "尚需補驗，保留 G3 阻擋",
+      "reason": "完整舊版拒絕降版已證實；小型正式下載器可復線只補缺檔，但 150 秒未就緒的完整情境尚未釐清，本次完整基底還原於舊版下載就緒前 renderer 崩潰，復線後真實玩家槽和工具站未測。",
+      "receipt": "rel18-recovery-diagnostics.json",
+      "blocksG3": true
+    }
+  ],
+  "stats": {
+    "same-candidate-pass": 163,
+    "unverified": 72,
+    "historical-carried": 69,
+    "failed-or-pending": 2,
+    "formal-scope-exception": 7
+  },
+  "newCorrectnessTests": {
+    "node": {
+      "pass": 11,
+      "fail": 0,
+      "skip": 0
+    },
+    "Chromium": {
+      "smallFixture": "pass (4 categories)",
+      "completeHistoricalProfile": "attempt failed before old-ready; no new full recovery result"
+    }
+  },
+  "confirmedProductDefects": [],
+  "formalCodeChanged": false,
+  "gameRulesChanged": false,
+  "readyFor27C": false,
+  "phase27BReleaseCleared": false
+}

@@ -1,0 +1,100 @@
+{
+  "id": "CORE-18",
+  "decision": "D",
+  "decisionLabel": "已知限制，不阻擋 G3",
+  "historical": {
+    "careerSeed": 25025,
+    "runtimeUsedForEarlyTrace": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+    "traceSha256": "d9f51351986572ea2adb7fd3a804a5df99364114616d205fedc28b210ece2c08",
+    "candidateCompatibleStrictReopen": "27-G3-03 完成槽原生嚴格重開；src tree 一致；嚴格驗證會重核年度完成、升年來源與同屆保留，不等同重播兩次交易",
+    "earlierNativeControls": {
+      "emptySlotABA": "STALE",
+      "idbAbort": "ABORT",
+      "originalBytesAndOtherSlotsPreserved": true,
+      "staleReview": "STALE",
+      "workerInterrupted": "STALE"
+    },
+    "links": [
+      "checkpoint-inventory.json",
+      "storage-safety.json",
+      "research/phase27-g3/27-G3-03/chromium-disk-backed-proof.json"
+    ],
+    "transitions": [
+      {
+        "priorAnnualSuccess": {
+          "date": "2027-06-25",
+          "receiptDigest": "2f6140a373f21b5e340dc43b63d4080aa227cd284958bea8f6ce53341038c03a",
+          "idSha256": "ff71897a840aaeb963021464308c3cd5d346b5d25ce3ced5b3583654ea1b590b"
+        },
+        "transitionDate": "2027-07-18",
+        "transitionRevision": 6432,
+        "summerDate": "2027-07-19",
+        "summerRevision": 6433,
+        "formalOperations": [
+          "transition-school-year",
+          "advance-time"
+        ]
+      },
+      {
+        "priorAnnualSuccess": {
+          "date": "2028-06-30",
+          "receiptDigest": "86ed3a6a46922d4234df303dc3404b5f0e402efaaff57a2d196be022dda2959a",
+          "idSha256": "64ccd5c6f702d999512a161174a9ff48b4581613498a0fe329f9300ec260ea17"
+        },
+        "transitionDate": "2028-07-23",
+        "transitionRevision": 13071,
+        "summerDate": "2028-07-24",
+        "summerRevision": 13072,
+        "formalOperations": [
+          "transition-school-year",
+          "advance-time"
+        ]
+      }
+    ]
+  },
+  "newTests": {
+    "node": {
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0
+    },
+    "receipt": "final-blocker-node.log",
+    "scope": "既有隔離單元：冬季已讀後才擷取、合法失敗與回溯、錯學期／前像拒絕、同槽舊 token、寫入失敗原樣留存、重送不多提交；不把記憶體 CAS 當原生 ABA。"
+  },
+  "static": {
+    "checks": [
+      "秋季列表與六月年度成功是不同邊界；年度成功要求未失敗、原學年、兩學期皆結算且回顧已讀、六月末節與合法完成紀錄。",
+      "升年限定本人、前一年結算成功、當前時段完成、下一位置正好是暑輔首格，不得開第四年或換班。自然收據分兩次提交升年／前進。",
+      "V5 對 slot-complete 與年度成功改用同一歷史鍵的查詢；opening 候選仍須首格／入班演出終點、學籍升年、同學期同前綴。可信前綴比較與原子落盤實作已調整，並非整檔 byte-identical。",
+      "快速失敗分支只在無撤任來源、完整原始數值、無 P 偏移且無歸零時略過面板建立；有來源、歸零或 P 偏移仍行完整判斷。"
+    ],
+    "relevantGitBlobIds": {
+      "src/runtime/annual.js": {
+        "natural": "a70e0861bab748c602ec75532f76195f9f2c50c2",
+        "candidate": "5baecfb841896493288df3334e380ce17a8f3b84"
+      },
+      "src/runtime/transactions.js": {
+        "natural": "4d04f8e69673b301e10e6132bb66e73531c156c9",
+        "candidate": "51b337156997695b4162d3c389bd1d208437f764"
+      },
+      "src/runtime/retry-checkpoint.js": {
+        "natural": "620eafc91b644cffa4ace9a3a5a8df9ee72d3ae3",
+        "candidate": "f56f4127a9735f76fcb816443a9763207743d1b1"
+      },
+      "src/runtime/progression-core.js": {
+        "natural": "b597df10d24819d714b6a91c1876e38b1843c4fc",
+        "candidate": "b597df10d24819d714b6a91c1876e38b1843c4fc"
+      },
+      "src/calendar/calendar.js": {
+        "natural": "4840af954af0c87be1869b477070ce0df715e00f",
+        "candidate": "4840af954af0c87be1869b477070ce0df715e00f"
+      }
+    }
+  },
+  "notVerified": [
+    "無兩個緊鄰邊界的合法前像；沒同版逐格重播 r6432／6433 與 r13071／13072，也沒模擬這兩個暑輔首格瀏覽器中斷後的 opening 恢復。"
+  ],
+  "rationale": "兩次正式自然已完成，現行嚴格回讀會驗年度與開局來源，組件回歸與既有原生 ABORT／ABA 另證安全契約。缺的是以相同兩個前像重播，不是已觀察到功能失敗；列已知限制，不另加放行門檻。",
+  "confirmedProductDefect": false
+}

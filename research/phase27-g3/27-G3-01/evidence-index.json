@@ -1,0 +1,90 @@
+{
+  "schema": "27-G3-01-evidence-index/v1",
+  "investigationDate": "2026-12-14",
+  "archiveOnly": true,
+  "versions": {
+    "phase26D": "746672d1666d32c3ddc68cc846402afd4da20cd5",
+    "phase26E": "2742d5a223084c2d8256702788360de426769faf",
+    "phase26F": "c1b0e303904079a41d1a534013c3074f2a4a38c2",
+    "v5Preflight": "029c27563bab5781646aba1cb555b62da822fd6e",
+    "v5PairedAndLegacyControl": "ea4124103201b7bc4329d932ef36965d64f56796",
+    "pagesUnchanged": "a717b518a719916b0be8cad138861a30002d12b2"
+  },
+  "trees": {
+    "paired26E": "2a99f197cc8fb20e45c6a16767968a33c370676c",
+    "pairedV5": "723535c02f421d1d1906009fc4261da80d5250fc"
+  },
+  "sample": {
+    "revision": 18701,
+    "bytes": 223196151,
+    "sha256Before": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41",
+    "sha256After": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41"
+  },
+  "diagnosticEnvironment": {
+    "browser": "Headless Chromium 151.0.7922.34",
+    "playwright": "1.62.0",
+    "nodeOnDiagnosticHost": "24.24.0",
+    "psutil": "7.2.2",
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "reportedHostMemBytes": 10451398656,
+    "scope": "localhost, isolated profiles; no real device; not a deployed release"
+  },
+  "historicalEvidence": {
+    "phase26DFinal": "https://github.com/franksky1207/teacher-hell/blob/ea4124103201b7bc4329d932ef36965d64f56796/research/phase26d/browser-final-receipt.json",
+    "phase26DBuild": "https://github.com/franksky1207/teacher-hell/blob/ea4124103201b7bc4329d932ef36965d64f56796/research/phase26d/browser-final-build-provenance.json",
+    "phase26EInitial": "https://github.com/franksky1207/teacher-hell/blob/ea4124103201b7bc4329d932ef36965d64f56796/research/phase26e/browser-initial-receipt.json",
+    "phase26EFinalTail": "https://github.com/franksky1207/teacher-hell/blob/ea4124103201b7bc4329d932ef36965d64f56796/research/phase26e/browser-final-tail-receipt.json",
+    "phase26EBuild": "https://github.com/franksky1207/teacher-hell/blob/ea4124103201b7bc4329d932ef36965d64f56796/research/phase26e/browser-build-provenance.json",
+    "phase26FRoundTrip": "https://github.com/franksky1207/teacher-hell/blob/ea4124103201b7bc4329d932ef36965d64f56796/research/phase26f/roundtrip-browser.json",
+    "v5IntegrationPreflight": "https://github.com/franksky1207/teacher-hell/blob/ea4124103201b7bc4329d932ef36965d64f56796/research/phase26-27-integration/validation-receipt.json"
+  },
+  "runnerExitCodes": {
+    "paired26E": 0,
+    "pairedV5": 124,
+    "v5LegacyControl": 0
+  },
+  "evidenceGaps": [
+    "independent raw exception for earlier direct Worker attempt",
+    "renderer termination reason / OS OOM event",
+    "export memory peak at V5 renderer crash",
+    "historical exact Node and Playwright versions and browser quotas",
+    "single-variable matched layout control (restart conditions also changed)"
+  ],
+  "archives": {
+    "legacy-control-v5.json": {
+      "bytes": 1426,
+      "sha256": "6d07f657489d0603eda69e0013b8ac485b67423450e6054c9580a6ec27df67af",
+      "exactCopyOfReceipt": true
+    },
+    "paired-26e.json": {
+      "bytes": 15850,
+      "sha256": "9a86c96049d169d331b8778e5081d4b978cff75a547814a9ef809c453e4925e9",
+      "exactCopyOfReceipt": true
+    },
+    "paired-v5.json": {
+      "bytes": 16895,
+      "sha256": "7b131f8c5dcb05240cc67d0e51ffd144cadc28e4d87e54bb4ac0e8bec3d06a1d",
+      "exactCopyOfReceipt": true
+    },
+    "preflight-browser.json": {
+      "bytes": 947,
+      "sha256": "3f0a8786c18ad957bb98713005dcd5fc6c3399075d4d9579c5215e133565e647",
+      "exactCopyOfReceipt": true
+    },
+    "preflight-node-sealed.json": {
+      "bytes": 225,
+      "sha256": "6e06dc90d87d6e7452a5b82c596f14cfe737be1e87706321282d1c12abf425c2",
+      "exactCopyOfReceipt": true
+    },
+    "preflight-target-crashed.log": {
+      "bytes": 1179,
+      "sha256": "c4f32b3a78d41009b82f0fa397e1ecec84e1d499e2997a0404343601067fc5d9",
+      "exactCopyOfReceipt": false
+    },
+    "v5-renderer-error.log": {
+      "bytes": 3148,
+      "sha256": "105cfff13d517aea1dfa2275cd1d57d5d48237ef2fd1350861fe924848a586f8",
+      "exactCopyOfReceipt": false
+    }
+  }
+}

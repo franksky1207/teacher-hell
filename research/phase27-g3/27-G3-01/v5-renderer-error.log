@@ -1,0 +1,39 @@
+# Selected original stderr/output excerpt: from formal Export click to runner shutdown. Paths/port redacted.
+START player-export-first-large-slot
+2026-12-14T02:09:53.440Z pw:browser [pid=2055][err] [1214/100953.440405:INFO:CONSOLE:10] "G3-SENT {"keys":["export","changeClient"],"slot":1}", source:  (10)
+2026-12-14T02:09:58.545Z pw:browser [pid=2055][err] [1214/100958.544131:INFO:CONSOLE:54] "G3-STAGE {"key":"current-idb-read","ms":4432.5999999940395,"mode":"all-current-records","bytes":225246802,"records":111460}", source: http://127.0.0.1:<port>/web/progress-worker.js (54)
+2026-12-14T02:10:03.124Z pw:browser [pid=2055][err] [1214/101003.123306:INFO:CONSOLE:54] "G3-STAGE {"key":"current-integrity","ms":4538.600000008941,"records":111460}", source: http://127.0.0.1:<port>/web/progress-worker.js (54)
+2026-12-14T02:10:04.650Z pw:browser [pid=2055][err] [1214/101004.649996:INFO:CONSOLE:54] "G3-STAGE {"key":"current-decode","ms":1526.9000000059605,"records":111460,"journalReplayed":0}", source: http://127.0.0.1:<port>/web/progress-worker.js (54)
+2026-12-14T02:10:19.610Z pw:browser [pid=2055][err] [1214/101019.608275:INFO:CONSOLE:54] "G3-STAGE {"key":"current-strict-readback","ms":14956.699999988079,"records":111460,"journalReplayed":0}", source: http://127.0.0.1:<port>/web/progress-worker.js (54)
+2026-12-14T02:10:19.610Z pw:browser [pid=2055][err] [1214/101019.608326:INFO:CONSOLE:54] "G3-STAGE {"key":"input-read","ms":25496}", source: http://127.0.0.1:<port>/web/progress-worker.js (54)
+2026-12-14T02:10:21.956Z pw:browser [pid=2055][err] [1214/101021.952201:WARNING:services/audio/sync_reader.cc:154] ASR: No room in socket buffer.: Broken pipe (32)
+2026-12-14T02:14:24.721Z pw:browser [pid=2055] <gracefully close start>
+2026-12-14T02:14:24.742Z pw:browser [pid=2055] <kill>
+2026-12-14T02:14:24.742Z pw:browser [pid=2055] <will force kill>
+2026-12-14T02:14:24.742Z pw:browser [pid=2055] starting temporary directories cleanup
+2026-12-14T02:14:24.743Z pw:browser [pid=2055] finished temporary directories cleanup
+node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: write EPIPE
+    at afterWriteDispatched (node:internal/stream_base_commons:138:10)
+    at writeGeneric (node:internal/stream_base_commons:126:10)
+    at Socket._writeGeneric (node:net:1324:11)
+    at Socket._write (node:net:1336:8)
+    at writeOrBuffer (node:internal/streams/writable:574:12)
+    at _write (node:internal/streams/writable:503:10)
+    at Writable.write (node:internal/streams/writable:512:10)
+    at PipeTransport.send (<site-packages>/playwright/driver/package/lib/coreBundle.js:34569:25)
+    at dispatcherConnection.onmessage (<site-packages>/playwright/driver/package/lib/coreBundle.js:69266:59)
+    at DispatcherConnection.sendDispose (<site-packages>/playwright/driver/package/lib/coreBundle.js:18652:14)
+Emitted 'error' event on Socket instance at:
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  errno: -32,
+  code: 'EPIPE',
+  syscall: 'write'
+}
+
+Node.js v24.24.0

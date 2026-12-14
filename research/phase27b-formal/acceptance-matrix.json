@@ -5,10 +5,10 @@
   "originalBlob": "4fe568fa5b18496637a162f55933db1725e4be76",
   "total": 313,
   "stats": {
-    "same-candidate-pass": 163,
-    "unverified": 72,
-    "historical-carried": 69,
+    "same-candidate-pass": 174,
+    "historical-carried": 77,
     "failed-or-pending": 2,
+    "unverified": 53,
     "formal-scope-exception": 7
   },
   "blockers": [
@@ -339,6 +339,83 @@
       "coveredIds": [
         "REL-18"
       ]
+    },
+    "B-remaining71": {
+      "case": "71 項集中覆核；過關只計實有證據，REL-18 不列",
+      "coveredIds": [
+        "ANIM-CTRL",
+        "ANIM-SYNC",
+        "CAREER-06",
+        "CAREER-10",
+        "CAREER-11",
+        "CAREER-12",
+        "CAREER-15",
+        "CAREER-20",
+        "CAREER-21",
+        "CAREER-23",
+        "CAREER-29",
+        "CAREER-30",
+        "CAREER-45",
+        "CAREER-49",
+        "CAREER-59",
+        "CAREER-66",
+        "CAREER-67",
+        "CAREER-69",
+        "CAREER-70",
+        "CORE-02",
+        "CORE-12",
+        "CORE-16",
+        "CORE-17",
+        "CORE-22",
+        "CORE-24",
+        "CORE-33",
+        "CORE-35",
+        "CORE-43",
+        "CORE-54",
+        "CORE-57",
+        "EXTRA-02",
+        "EXTRA-03",
+        "EXTRA-04",
+        "EXTRA-05",
+        "EXTRA-06",
+        "EXTRA-07",
+        "REL-08",
+        "REL-09",
+        "REL-10",
+        "REL-11",
+        "REL-12",
+        "REL-13",
+        "REL-14",
+        "REL-15",
+        "REL-20",
+        "REL-21",
+        "REL-22",
+        "STORY-14",
+        "STORY-28",
+        "STORY-33",
+        "STORY-34",
+        "UI-04",
+        "UI-05",
+        "UI-08",
+        "UI-09",
+        "UI-10",
+        "UI-11",
+        "UI-12",
+        "UI-13",
+        "UI-17",
+        "UI-18",
+        "UI-19",
+        "UI-25",
+        "UI-28",
+        "UI-31",
+        "UI-32",
+        "UI-33",
+        "UI-34",
+        "UI-35",
+        "UI-42",
+        "UI-51"
+      ],
+      "receipt": "remaining71-final-review.json"
     }
   },
   "rows": [
@@ -375,14 +452,20 @@
           "legacy"
         ]
       },
-      "proof": [],
-      "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "proof": [
+        "B-remaining71"
+      ],
+      "result": "historical-carried",
+      "limit": "沿用全九科三難度真實開局快照與 V3 往返；未把本次未啟動的難度畫面測試計入。",
       "blocksG3": false,
       "supplement": {
-        "classification": "非阻擋型未驗證限制",
-        "risk": "較低",
-        "receipt": "remaining-risk-review.json"
+        "classification": "歷史證據有效沿用",
+        "receipt": "remaining71-final-review.json"
+      },
+      "remaining71Review": {
+        "class": "B",
+        "receipt": "remaining71-final-review.json",
+        "group": "T"
       }
     },
     {
@@ -575,14 +658,20 @@
           "legacy"
         ]
       },
-      "proof": [],
-      "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "proof": [
+        "B-remaining71"
+      ],
+      "result": "same-candidate-pass",
+      "limit": "日曆以受控已見時段及日誌鍵驗證，不洩漏未見細節，切換不改今天；實際日誌跳轉屬 UI-05。",
       "blocksG3": false,
       "supplement": {
-        "classification": "非阻擋型未驗證限制",
-        "risk": "較低",
-        "receipt": "remaining-risk-review.json"
+        "classification": "本次正式驗證通過",
+        "receipt": "remaining71-final-review.json"
+      },
+      "remaining71Review": {
+        "class": "A",
+        "receipt": "remaining71-final-review.json",
+        "group": "U"
       }
     },
     {
@@ -654,14 +743,20 @@
           "legacy"
         ]
       },
-      "proof": [],
-      "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "proof": [
+        "B-remaining71"
+      ],
+      "result": "historical-carried",
+      "limit": "既有正式 P2 週進度暫停、存方向續行且不重抽，新測六學期、寒暑輔分段；未涵跨年暑輔重播。",
       "blocksG3": false,
       "supplement": {
-        "classification": "非阻擋型未驗證限制",
-        "risk": "中",
-        "receipt": "remaining-risk-review.json"
+        "classification": "歷史證據有效沿用",
+        "receipt": "remaining71-final-review.json"
+      },
+      "remaining71Review": {
+        "class": "B",
+        "receipt": "remaining71-final-review.json",
+        "group": "T"
       }
     },
     {
@@ -676,14 +771,21 @@
           "legacy"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "前例是一般週快轉停續；缺同任務多篇 P2 完讀後自動續行及四狀態摘要逐一對帳。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "中",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "T"
       }
     },
     {
@@ -790,14 +892,21 @@
           "legacy"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "已有春節區間／抽選分池證據；缺六日完成收據與初五摘要逐筆核對。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "中",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "T"
       }
     },
     {
@@ -831,14 +940,21 @@
           "legacy"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "校曆已展示 6/1、6/29；aftercare 檔進程中止，未複核每週 P6 中斷與同一進度續行。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "中",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "T"
       }
     },
     {
@@ -995,14 +1111,21 @@
           "legacy"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "未複核同日延後後重開、逐張確認及四狀態安全結果；不以節次存檔替代完整用卡。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "中",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "T"
       }
     },
     {
@@ -1034,14 +1157,21 @@
           "legacy"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "缺重啟後同一抽定結果及實際 ack；notebook-rescue 檔未跑至案例。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "中",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "T"
       }
     },
     {
@@ -1186,14 +1316,21 @@
           "archiveSafety"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "通過 LRU、開局跨局偏好及舊名不改；沒有原生 Worker 真正寫入成功／取消時的姓名資料庫前後對帳。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "中",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "S"
       }
     },
     {
@@ -1390,14 +1527,21 @@
           "legacy"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "自主接觸計算套件進程中止，未確認 12 筆上限、保護格、知情與不具動機的負例組合。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "中",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "T"
       }
     },
     {
@@ -1451,14 +1595,21 @@
           "reading"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "正式 G 結果映射保 RNG 通過；新增 NPC／導師效果至公開關係歷史未同程核對。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "中",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "T"
       }
     },
     {
@@ -1474,14 +1625,21 @@
           "reading"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "圖表未知與真零分開；沒有實際 18 項姓名冊歷史、排序熱力圖及細節揭露畫面。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "U"
       }
     },
     {
@@ -1745,14 +1903,21 @@
           "legacy"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "權重／事件 ticket 已測；有效頁證據與正式寫入每人至多一筆尚欠。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "中",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "C"
       }
     },
     {
@@ -2000,14 +2165,21 @@
           "legacy"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "核對三種核定 10 頁原文與結束鍵；舊合成樁件 source 無 order，投影返回 null，未以真實異動重播。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "C"
       }
     },
     {
@@ -2024,14 +2196,21 @@
           "archiveSafety"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "既有動畫轉向守門不能替代活躍 AVG 中段的頁碼、選項及 commit；本次沒到瀏覽器場景。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "U"
       }
     },
     {
@@ -2968,14 +3147,21 @@
           "legacy"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "舊版首日曾測控制、重播及重載；候選僅沿用離線 C06/A01 代表與觸發資料，這次未測兩版播放器變動後的活躍控制。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "C"
       }
     },
     {
@@ -3007,14 +3193,21 @@
           "legacy"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "舊 OGG 端到端有時間證據，但播放器 blob 已變；本輪只測音量偏好及共用入口，不能宣告同步實測通過。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "C"
       }
     },
     {
@@ -3109,14 +3302,21 @@
           "reading"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "舊完成槽顯示／封存與同日入離班歷史有證據，缺名冊過濾、座號與封存三者的現行畫面交叉檢查。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "U"
       }
     },
     {
@@ -3132,14 +3332,21 @@
           "reading"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "已有只讀人物頁；未新增驗證學生、照顧者雙向連結及回到指定事件。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "U"
       }
     },
     {
@@ -3255,14 +3462,21 @@
           "reading"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "分科表和校內成績區分；缺具正式公告分科多科備份的實際原分及逐人 60 級分顯示。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "U"
       }
     },
     {
@@ -3318,14 +3532,21 @@
           "reading"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "測日期、線性事件與安全輸出；缺組合搜尋、人物／學期、分頁、返回及只讀 UI 全路徑。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "U"
       }
     },
     {
@@ -3383,14 +3604,21 @@
           "reading"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "救命卡投影 suite 沒跑到；未證實逐筆認領與日終值的現行投影。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "U"
       }
     },
     {
@@ -3406,14 +3634,21 @@
           "reading"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "日誌查閱部分已測，三類救命卡歷史收據沒有全部驗到。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "U"
       }
     },
     {
@@ -3429,14 +3664,20 @@
           "reading"
         ]
       },
-      "proof": [],
-      "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "proof": [
+        "B-remaining71"
+      ],
+      "result": "same-candidate-pass",
+      "limit": "當次原正式段考與學期六索引映射、考試列表及公告前遮蔽通過。",
       "blocksG3": false,
       "supplement": {
-        "classification": "非阻擋型未驗證限制",
-        "risk": "較低",
-        "receipt": "remaining-risk-review.json"
+        "classification": "本次正式驗證通過",
+        "receipt": "remaining71-final-review.json"
+      },
+      "remaining71Review": {
+        "class": "A",
+        "receipt": "remaining71-final-review.json",
+        "group": "U"
       }
     },
     {
@@ -3452,14 +3693,21 @@
           "reading"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "人工投影有公告模考與資格；未核全班模考平均趨勢及原因的正式 UI 整合。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "U"
       }
     },
     {
@@ -3475,14 +3723,21 @@
           "reading"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "25-A 修過離班路由，但人物 UI blob 後續有變，本輪未驗修正對應畫面。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "U"
       }
     },
     {
@@ -3538,14 +3793,21 @@
           "reading"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "既有讀取人物頁，缺同版立繪兩路、至多三筆已知事實及無立繪替代連續驗。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "U"
       }
     },
     {
@@ -3735,14 +3997,21 @@
           "legacy"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "正式學業政策 blob 未變，舊 H2 有證據；本輪學籍高三考次與 40/30/30 的整合 suite 未到案例。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "中",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "T"
       }
     },
     {
@@ -3815,14 +4084,20 @@
           "legacy"
         ]
       },
-      "proof": [],
-      "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "proof": [
+        "B-remaining71"
+      ],
+      "result": "historical-carried",
+      "limit": "既有同候選正式收據驗補考期效、實際學時重修／補修、學年重查、退班和重送拒絕；不宣稱自然逐分支全跑。",
       "blocksG3": false,
       "supplement": {
-        "classification": "非阻擋型未驗證限制",
-        "risk": "中",
-        "receipt": "remaining-risk-review.json"
+        "classification": "歷史證據有效沿用",
+        "receipt": "remaining71-final-review.json"
+      },
+      "remaining71Review": {
+        "class": "B",
+        "receipt": "remaining71-final-review.json",
+        "group": "T"
       }
     },
     {
@@ -3837,14 +4112,21 @@
           "legacy"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "120 結業下限與資格正反例、自然完成均有；本輪五月正式僅一次審查及凍結未重現。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "中",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "T"
       }
     },
     {
@@ -3859,14 +4141,21 @@
           "legacy"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "正式雙階段、獨立公布有歷史證據；本輪沒有 4+2 各考次收據鏈。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "中",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "T"
       }
     },
     {
@@ -3940,14 +4229,21 @@
           "legacy"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "舊 H3 禁止封存分數入資格；本輪沒核完整 T/G 真實候選與到考缺席對帳。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "中",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "T"
       }
     },
     {
@@ -3962,14 +4258,20 @@
           "legacy"
         ]
       },
-      "proof": [],
-      "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "proof": [
+        "B-remaining71"
+      ],
+      "result": "historical-carried",
+      "limit": "既有正式英聽公告守門及第二次到考不增加成績契約；校曆版本與英聽排程未變，未將第二次當成雙成績實測。",
       "blocksG3": false,
       "supplement": {
-        "classification": "非阻擋型未驗證限制",
-        "risk": "中",
-        "receipt": "remaining-risk-review.json"
+        "classification": "歷史證據有效沿用",
+        "receipt": "remaining71-final-review.json"
+      },
+      "remaining71Review": {
+        "class": "B",
+        "receipt": "remaining71-final-review.json",
+        "group": "T"
       }
     },
     {
@@ -4060,14 +4362,20 @@
           "legacy"
         ]
       },
-      "proof": [],
-      "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "proof": [
+        "B-remaining71"
+      ],
+      "result": "same-candidate-pass",
+      "limit": "同版受控具名志願、個人選擇、成績適配與多申請回執，非教師代填或人工跳日。",
       "blocksG3": false,
       "supplement": {
-        "classification": "非阻擋型未驗證限制",
-        "risk": "中",
-        "receipt": "remaining-risk-review.json"
+        "classification": "本次正式驗證通過",
+        "receipt": "remaining71-final-review.json"
+      },
+      "remaining71Review": {
+        "class": "A",
+        "receipt": "remaining71-final-review.json",
+        "group": "T"
       }
     },
     {
@@ -4082,14 +4390,21 @@
           "legacy"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "舊 H3 證明仍可應考且不重覆錄取；缺整條特殊選才申請、公告、本人確認前後收據。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "中",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "T"
       }
     },
     {
@@ -4123,14 +4438,20 @@
           "legacy"
         ]
       },
-      "proof": [],
-      "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "proof": [
+        "B-remaining71"
+      ],
+      "result": "historical-carried",
+      "limit": "沿用 1～7 類與第 8 類不同審查、面試不提前揭露；本次具名校系、五學期與排序守門通過。",
       "blocksG3": false,
       "supplement": {
-        "classification": "非阻擋型未驗證限制",
-        "risk": "中",
-        "receipt": "remaining-risk-review.json"
+        "classification": "歷史證據有效沿用",
+        "receipt": "remaining71-final-review.json"
+      },
+      "remaining71Review": {
+        "class": "B",
+        "receipt": "remaining71-final-review.json",
+        "group": "T"
       }
     },
     {
@@ -4241,14 +4562,21 @@
           "v5"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "續驗有合法暑期節點；本輪未取得八科實際選考、零分保留及實際公告內容，未重建暑期樣本。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "中",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "T"
       }
     },
     {
@@ -4263,14 +4591,21 @@
           "legacy"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "同版排序是受控計算；本輪沒確認公告後本人送件及無可選時完整收據。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "中",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "T"
       }
     },
     {
@@ -4469,14 +4804,21 @@
           "legacy"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "藝術／體育須已公布術科及不能以容量放行有證據；缺正式完整報名、2/2 密封、公布與套入篩選。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "中",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "T"
       }
     },
     {
@@ -4579,14 +4921,21 @@
           "legacy"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "自然評等與完成顯示可沿用作對照；本輪未新增四分項獨立權重及關係反向精確數字抽查。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "T"
       }
     },
     {
@@ -4666,14 +5015,21 @@
           "reading"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "代表完成槽可讀，舊工作室有謝幕；缺正式 40–44 人全部分組、空教室與畢典的活躍播放。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "C"
       }
     },
     {
@@ -4889,14 +5245,21 @@
           "archiveSafety"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "既有三槽、匯入覆蓋取消與匯出不變，不能當成新生涯覆蓋及刪除雙確認實測。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "中",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "S"
       }
     },
     {
@@ -5050,14 +5413,21 @@
           "archiveSafety"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "跨局記憶及 slot 切換的各別組件有證據；缺寫入失敗警示與真實姓名庫跨槽及刪槽獨立對照。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "中",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "S"
       }
     },
     {
@@ -5075,14 +5445,21 @@
           "reading"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "同 token 否則拒絕的單元、原生讀回 30/120 秒和 stale 匯入在不同案例；沒有舊 UI 查閱憑證直到過期後同槽／跨槽讀源隔離。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "中",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "S"
       }
     },
     {
@@ -5204,14 +5581,20 @@
           "legacy"
         ]
       },
-      "proof": [],
-      "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "proof": [
+        "B-remaining71"
+      ],
+      "result": "same-candidate-pass",
+      "limit": "當次正式 view 實測跨月、合法六學期、今日與不改查閱來源日期；不冒稱實機瀏覽器。",
       "blocksG3": false,
       "supplement": {
-        "classification": "非阻擋型未驗證限制",
-        "risk": "較低",
-        "receipt": "remaining-risk-review.json"
+        "classification": "本次正式驗證通過",
+        "receipt": "remaining71-final-review.json"
+      },
+      "remaining71Review": {
+        "class": "A",
+        "receipt": "remaining71-final-review.json",
+        "group": "U"
       }
     },
     {
@@ -5227,14 +5610,21 @@
           "reading"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "三項近期、日期去重、不漏私有資料已測；欠已知日期點到當日日誌的 handler 實測。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "U"
       }
     },
     {
@@ -5291,14 +5681,20 @@
           "legacy"
         ]
       },
-      "proof": [],
-      "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "proof": [
+        "B-remaining71"
+      ],
+      "result": "same-candidate-pass",
+      "limit": "用正式偏好函式設定、生效、重開讀回、無效值拒絕；只寫裝置偏好鍵，不動存檔。",
       "blocksG3": false,
       "supplement": {
-        "classification": "非阻擋型未驗證限制",
-        "risk": "較低",
-        "receipt": "remaining-risk-review.json"
+        "classification": "本次正式驗證通過",
+        "receipt": "remaining71-final-review.json"
+      },
+      "remaining71Review": {
+        "class": "A",
+        "receipt": "remaining71-final-review.json",
+        "group": "U"
       }
     },
     {
@@ -5313,14 +5709,21 @@
           "legacy"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "設定值邊界及正式畫面傳遞已過；此輪無 Chromium 確認手勢解鎖及偏好同步。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "U"
       }
     },
     {
@@ -5336,14 +5739,21 @@
           "reading"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "沒有活頁焦點圈、鍵盤退出及回到觸發元素的同版這輪實測。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "U"
       }
     },
     {
@@ -5360,14 +5770,21 @@
           "media"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "裝置選擇與舊三尺寸渲染可參照；本次沒有方向錯誤下 inert 與恢復的運作畫面。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "U"
       }
     },
     {
@@ -5384,14 +5801,21 @@
           "media"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "舊尺寸有完成槽無溢出；未涵各共用頁面的局部捲動、焦點與安全區。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "U"
       }
     },
     {
@@ -5408,14 +5832,21 @@
           "media"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "兩工具站候選能開的既有證據不等於設定標題連按三次的玩家入口。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "U"
       }
     },
     {
@@ -5580,14 +6011,20 @@
           "media"
         ]
       },
-      "proof": [],
-      "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "proof": [
+        "B-remaining71"
+      ],
+      "result": "same-candidate-pass",
+      "limit": "同版 Node 檢查整檔續用、保留、取消和分包暫停；舊小型正式 Cache HTTP 行為作交叉證據，不涵 REL-18 全量更新。",
       "blocksG3": false,
       "supplement": {
-        "classification": "非阻擋型未驗證限制",
-        "risk": "中",
-        "receipt": "remaining-risk-review.json"
+        "classification": "本次正式驗證通過",
+        "receipt": "remaining71-final-review.json"
+      },
+      "remaining71Review": {
+        "class": "A",
+        "receipt": "remaining71-final-review.json",
+        "group": "R"
       }
     },
     {
@@ -5604,14 +6041,20 @@
           "media"
         ]
       },
-      "proof": [],
-      "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "proof": [
+        "B-remaining71"
+      ],
+      "result": "same-candidate-pass",
+      "limit": "同版內容壞摘要拒用、伺服器 503 恰三次、QuotaExceeded 一次即停，保留舊 active。",
       "blocksG3": false,
       "supplement": {
-        "classification": "非阻擋型未驗證限制",
-        "risk": "中",
-        "receipt": "remaining-risk-review.json"
+        "classification": "本次正式驗證通過",
+        "receipt": "remaining71-final-review.json"
+      },
+      "remaining71Review": {
+        "class": "A",
+        "receipt": "remaining71-final-review.json",
+        "group": "R"
       }
     },
     {
@@ -5628,14 +6071,20 @@
           "media"
         ]
       },
-      "proof": [],
-      "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "proof": [
+        "B-remaining71"
+      ],
+      "result": "historical-carried",
+      "limit": "既有同候選小型正式安裝實證 pending、503 保舊版、成功後才切 active；本次補足發布變更及檔案消失守門，完全不裁決全量 REL-18。",
       "blocksG3": false,
       "supplement": {
-        "classification": "非阻擋型未驗證限制",
-        "risk": "中",
-        "receipt": "remaining-risk-review.json"
+        "classification": "歷史證據有效沿用",
+        "receipt": "remaining71-final-review.json"
+      },
+      "remaining71Review": {
+        "class": "B",
+        "receipt": "remaining71-final-review.json",
+        "group": "R"
       }
     },
     {
@@ -5652,14 +6101,21 @@
           "media"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "正式 T/G 相鄰頁與各結果 ID 的候選順序及分支縮限已直接用原函式驗證，不觸發交易；正式遊戲 warmFrames 的接線未以瀏覽器補驗。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "R"
       }
     },
     {
@@ -5676,14 +6132,21 @@
           "media"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "已測過期佇列放棄；沒覆核 P 真實腳本頁碼和換槽時保留原下載快取。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "R"
       }
     },
     {
@@ -5700,14 +6163,20 @@
           "media"
         ]
       },
-      "proof": [],
-      "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "proof": [
+        "B-remaining71"
+      ],
+      "result": "same-candidate-pass",
+      "limit": "同版低裝置解碼預算、保留顯示資源、舊工作汰換與單路併發守門。",
       "blocksG3": false,
       "supplement": {
-        "classification": "非阻擋型未驗證限制",
-        "risk": "中",
-        "receipt": "remaining-risk-review.json"
+        "classification": "本次正式驗證通過",
+        "receipt": "remaining71-final-review.json"
+      },
+      "remaining71Review": {
+        "class": "A",
+        "receipt": "remaining71-final-review.json",
+        "group": "R"
       }
     },
     {
@@ -5724,14 +6193,20 @@
           "media"
         ]
       },
-      "proof": [],
-      "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "proof": [
+        "B-remaining71"
+      ],
+      "result": "same-candidate-pass",
+      "limit": "正式設定 handler 顯示分項、手動檢查留原入口、同尺寸損毀以 repair flag 轉向；實際 store 驗證只補壞檔。",
       "blocksG3": false,
       "supplement": {
-        "classification": "非阻擋型未驗證限制",
-        "risk": "中",
-        "receipt": "remaining-risk-review.json"
+        "classification": "本次正式驗證通過",
+        "receipt": "remaining71-final-review.json"
+      },
+      "remaining71Review": {
+        "class": "A",
+        "receipt": "remaining71-final-review.json",
+        "group": "R"
       }
     },
     {
@@ -5748,14 +6223,21 @@
           "media"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "真正 handler 在受控 DOM 驗雙確認、其他頁拒絕、保留非本站快取、不碰 IDB；未在 Chromium 用實際三槽作清除前後對帳。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "中",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "R"
       }
     },
     {
@@ -5872,14 +6354,20 @@
           "media"
         ]
       },
-      "proof": [],
-      "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "proof": [
+        "B-remaining71"
+      ],
+      "result": "same-candidate-pass",
+      "limit": "正式 SW 訊息 handler 驗 pending 和未 pinned 分頁不回收、保留 active/previous/活分頁及使用同一鎖。",
       "blocksG3": false,
       "supplement": {
-        "classification": "非阻擋型未驗證限制",
-        "risk": "中",
-        "receipt": "remaining-risk-review.json"
+        "classification": "本次正式驗證通過",
+        "receipt": "remaining71-final-review.json"
+      },
+      "remaining71Review": {
+        "class": "A",
+        "receipt": "remaining71-final-review.json",
+        "group": "R"
       }
     },
     {
@@ -5896,14 +6384,21 @@
           "media"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "正式 SW 缺固定摘要回 503 與擁有者通知已實測；缺真實遊玩頁的停操作、再次校驗與不改槽前後對照。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "中",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "R"
       }
     },
     {
@@ -5920,14 +6415,20 @@
           "media"
         ]
       },
-      "proof": [],
-      "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "proof": [
+        "B-remaining71"
+      ],
+      "result": "same-candidate-pass",
+      "limit": "正式 SW 在受控 Cache 實測 Ogg MIME、普通／末端／開放範圍 206、錯誤 416、精確位元組且無網路。",
       "blocksG3": false,
       "supplement": {
-        "classification": "非阻擋型未驗證限制",
-        "risk": "中",
-        "receipt": "remaining-risk-review.json"
+        "classification": "本次正式驗證通過",
+        "receipt": "remaining71-final-review.json"
+      },
+      "remaining71Review": {
+        "class": "A",
+        "receipt": "remaining71-final-review.json",
+        "group": "R"
       }
     },
     {
@@ -6007,14 +6508,21 @@
           "media"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "舊版同候選首頁及離線暫停入口有證據；本輪未補章節與相關連結的手機收合、鍵盤焦點全流程。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "U"
       }
     },
     {
@@ -6468,14 +6976,21 @@
           "media"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "現行 T/G 搜索與分支資料契約通過；同候選歷史至少能查閱一篇 T/G，P 獨立正式索引檢索與閱讀未新增。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "C"
       }
     },
     {
@@ -6513,14 +7028,21 @@
           "media"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "原十類已有設計與示例，未核對候選完整示範入口與不交易。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "C"
       }
     },
     {
@@ -6537,14 +7059,21 @@
           "media"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "實測七曲與音量邊界；本輪未試演工作室試聽、切曲及不污染遊戲偏好。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "C"
       }
     },
     {
@@ -6561,14 +7090,21 @@
           "media"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "沒補正式 T/G 選角／選項、P 演員與拒錯版的同一工具入口。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "C"
       }
     },
     {
@@ -6585,14 +7121,21 @@
           "media"
         ]
       },
-      "proof": [],
+      "proof": [
+        "B-remaining71"
+      ],
       "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "limit": "缺現行抽屜防舞台輸入及同篇保頁／換篇重置的瀏覽器操作。",
       "blocksG3": false,
       "supplement": {
         "classification": "非阻擋型未驗證限制",
         "risk": "較低",
         "receipt": "remaining-risk-review.json"
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json",
+        "group": "C"
       }
     },
     {
@@ -6609,14 +7152,20 @@
           "media"
         ]
       },
-      "proof": [],
-      "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "proof": [
+        "B-remaining71"
+      ],
+      "result": "historical-carried",
+      "limit": "原四尺寸實際試演及來源編目既有驗收；主要工作室及系統投影四 blob 不變，同候選代表系統試演留有證據。",
       "blocksG3": false,
       "supplement": {
-        "classification": "非阻擋型未驗證限制",
-        "risk": "較低",
-        "receipt": "remaining-risk-review.json"
+        "classification": "歷史證據有效沿用",
+        "receipt": "remaining71-final-review.json"
+      },
+      "remaining71Review": {
+        "class": "B",
+        "receipt": "remaining71-final-review.json",
+        "group": "C"
       }
     },
     {
@@ -6633,14 +7182,20 @@
           "media"
         ]
       },
-      "proof": [],
-      "result": "unverified",
-      "limit": "保留原證據；代表測試未明確涵蓋本列全範圍，未以部分通過或程式存在補成通過。",
+      "proof": [
+        "B-remaining71"
+      ],
+      "result": "historical-carried",
+      "limit": "來源版本可見文字與唯讀警語在 25-A 修復收據已驗；兩版系統試演來源 blob 相同。保留非本次畫面測試標示。",
       "blocksG3": false,
       "supplement": {
-        "classification": "非阻擋型未驗證限制",
-        "risk": "較低",
-        "receipt": "remaining-risk-review.json"
+        "classification": "歷史證據有效沿用",
+        "receipt": "remaining71-final-review.json"
+      },
+      "remaining71Review": {
+        "class": "B",
+        "receipt": "remaining71-final-review.json",
+        "group": "C"
       }
     },
     {

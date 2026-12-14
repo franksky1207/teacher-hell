@@ -1,0 +1,2886 @@
+{
+  "mainAtStart": "4b5105765913a8108994838668592e1075d990f4",
+  "pages": "a717b518a719916b0be8cad138861a30002d12b2",
+  "candidate": "e5ac63f68ba5e721c793245202d174a0e5db66bd",
+  "releaseId": "72d071ed755181b2b959cb130f3ae3c7f0529a671d40af40190a78c4636f14d0",
+  "originalScopeCount": 71,
+  "groups": {
+    "S": {
+      "name": "存檔與姓名／查閱",
+      "method": "短檔、Worker acknowledgement 及姓名記憶；沒有再讀大型槽"
+    },
+    "T": {
+      "name": "學年、正式交易、考試與升學",
+      "method": "校曆、短程合法單元和已存收據，不建自然三年或假日期存檔"
+    },
+    "R": {
+      "name": "下載、離線資源行為",
+      "method": "Node 掛真正模組的 Cache/Worker 介面測項；無全量升級"
+    },
+    "U": {
+      "name": "介面、人物、查閱及方向",
+      "method": "受控資料投影及已存候選 UI 收據；新瀏覽器未開到場景"
+    },
+    "C": {
+      "name": "故事、動畫及工具站",
+      "method": "正式來源模型／讀者案例及歷史代表畫面；不重查 3018 篇"
+    }
+  },
+  "originalIds": [
+    "CORE-02",
+    "CORE-12",
+    "CORE-16",
+    "CORE-17",
+    "CORE-22",
+    "CORE-24",
+    "CORE-33",
+    "CORE-35",
+    "CORE-43",
+    "CORE-54",
+    "CORE-57",
+    "UI-19",
+    "STORY-14",
+    "STORY-28",
+    "STORY-34",
+    "ANIM-CTRL",
+    "ANIM-SYNC",
+    "UI-17",
+    "UI-18",
+    "UI-25",
+    "UI-28",
+    "UI-31",
+    "UI-32",
+    "UI-33",
+    "UI-34",
+    "UI-35",
+    "UI-42",
+    "CAREER-06",
+    "CAREER-10",
+    "CAREER-11",
+    "CAREER-12",
+    "CAREER-15",
+    "CAREER-20",
+    "CAREER-21",
+    "CAREER-23",
+    "CAREER-29",
+    "CAREER-30",
+    "CAREER-69",
+    "CAREER-70",
+    "CAREER-45",
+    "CAREER-49",
+    "CAREER-59",
+    "CAREER-66",
+    "CAREER-67",
+    "UI-04",
+    "UI-05",
+    "UI-08",
+    "UI-09",
+    "UI-10",
+    "UI-11",
+    "UI-12",
+    "UI-13",
+    "REL-08",
+    "REL-09",
+    "REL-10",
+    "REL-11",
+    "REL-12",
+    "REL-13",
+    "REL-14",
+    "REL-15",
+    "REL-20",
+    "REL-21",
+    "REL-22",
+    "UI-51",
+    "STORY-33",
+    "EXTRA-02",
+    "EXTRA-03",
+    "EXTRA-04",
+    "EXTRA-05",
+    "EXTRA-06",
+    "EXTRA-07"
+  ],
+  "totals": {
+    "A": 11,
+    "B": 8,
+    "C": 0,
+    "D": 52,
+    "E": 0
+  },
+  "matrix313": {
+    "same-candidate-pass": 174,
+    "historical-carried": 77,
+    "failed-or-pending": 2,
+    "unverified": 53,
+    "formal-scope-exception": 7
+  },
+  "node": {
+    "runtime": "v24.24.0",
+    "primarySecondAttempt": {
+      "storage": {
+        "tests": 14,
+        "pass": 13,
+        "fail": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "terminatedTestFiles": 1
+      },
+      "calendar": {
+        "tests": 15,
+        "pass": 11,
+        "fail": 4,
+        "skipped": 0,
+        "cancelled": 0,
+        "terminatedTestFiles": 4
+      },
+      "grades": {
+        "tests": 31,
+        "pass": 27,
+        "fail": 4,
+        "skipped": 0,
+        "cancelled": 0,
+        "terminatedTestFiles": 4
+      },
+      "people": {
+        "tests": 20,
+        "pass": 13,
+        "fail": 7,
+        "skipped": 0,
+        "cancelled": 0,
+        "terminatedTestFiles": 6
+      },
+      "release": {
+        "tests": 60,
+        "pass": 58,
+        "fail": 2,
+        "skipped": 0,
+        "cancelled": 0,
+        "terminatedTestFiles": 2
+      },
+      "reds": {
+        "tests": 2,
+        "pass": 0,
+        "fail": 2,
+        "skipped": 0,
+        "cancelled": 0,
+        "terminatedTestFiles": 2
+      },
+      "X": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "terminatedTestFiles": 0
+      }
+    },
+    "totals": {
+      "tests": 148,
+      "pass": 128,
+      "fail": 20,
+      "skipped": 0,
+      "cancelled": 0,
+      "terminatedTestFiles": 19
+    },
+    "firstAttempt": "另一次先試因部分 Node 子程序無法完成、且 Chromium driver 未起動；改先後執行並保存 SIGKILL，首輪重複測結果不加總。",
+    "raw": "remaining71-node.log",
+    "extraProbe": "remaining71-release-probe.mjs"
+  },
+  "chromium": {
+    "passed": 0,
+    "scenariosReached": 0,
+    "launchAttempts": 2,
+    "first": "Playwright driver initialized unsuccessfully; connection closed before a browser context existed.",
+    "second": "After sequencing Node then browser, launch connection closed before first page; stopped.",
+    "previousEvidence": "research/phase27b-formal/chromium-results.json",
+    "physicalDevicesTested": false
+  },
+  "historicalSource": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+  "moduleBlobComparison": {
+    "src/player/phase21d-balance.js": {
+      "historical": "79a5d65135d779e84136a847cc54f9ae9c4fd7dc",
+      "candidate": "79a5d65135d779e84136a847cc54f9ae9c4fd7dc"
+    },
+    "src/calendar/admissions.js": {
+      "historical": "222faf638dc424eb6afa5639d9d735d73a760fbf",
+      "candidate": "222faf638dc424eb6afa5639d9d735d73a760fbf"
+    },
+    "src/academics/policy.js": {
+      "historical": "50c1a27dced6046faa4b04fc248e51346380b259",
+      "candidate": "50c1a27dced6046faa4b04fc248e51346380b259"
+    },
+    "src/academics/rules.js": {
+      "historical": "b5c503b6e80621ef66755f738d28705d6989ec22",
+      "candidate": "b5c503b6e80621ef66755f738d28705d6989ec22"
+    },
+    "src/academics/subject-admission-rules.js": {
+      "historical": "7f712cf953e457de767f4eeafd22901324797c44",
+      "candidate": "7f712cf953e457de767f4eeafd22901324797c44"
+    },
+    "web/studio.js": {
+      "historical": "a0414efb55004f37a44921ec8f5e8a39fa6905c1",
+      "candidate": "a0414efb55004f37a44921ec8f5e8a39fa6905c1"
+    },
+    "web/system-performance-preview.js": {
+      "historical": "5628ddde872cae3e8a25b65679145d93b038d7c0",
+      "candidate": "5628ddde872cae3e8a25b65679145d93b038d7c0"
+    },
+    "web/system-preview-context.js": {
+      "historical": "4c7b37c5ea55170dff422ea8fbf30185f8fb7782",
+      "candidate": "4c7b37c5ea55170dff422ea8fbf30185f8fb7782"
+    },
+    "web/system-preview-panels.js": {
+      "historical": "0809746d70b810a41d0f6c2d6de73026dd39a8a1",
+      "candidate": "0809746d70b810a41d0f6c2d6de73026dd39a8a1"
+    },
+    "web/studio-animations/player/player.js": {
+      "historical": "0a6aa895667373dde5dca8ba79f05ae91476edef",
+      "candidate": "4597b044a521f16e771f11cfa5393e339039b78d"
+    },
+    "web/phase20-people.js": {
+      "historical": "9ecbcde14984783c32335fdbfb193908d53e0bc0",
+      "candidate": "08ff43cfe93ab6b9f76c0c54f7b303184a0a51f1"
+    },
+    "src/academics/admissions.js": {
+      "historical": "3d7e13e8ec71479b686f94d222398d220acab3de",
+      "candidate": "ec7c246a76080ba3ec6ec73d92905760bbbf2b03"
+    }
+  },
+  "historicalEvidence": {
+    "H-difficulty": {
+      "scope": "27-B 補修的九科×三難度 V3 round-trip，加 25-A CORE-02 已驗；正式平衡檔 Git blob 比對不變。",
+      "publishedReceipt": "research/phase27b-formal/supplement-node.json",
+      "docs": "docs/25-A-歷史漏項與補修結案報告.md",
+      "oldLoggedPasses": [
+        "✔ nine subjects and all three difficulties open the same legal calendar without a personal allocation; v3 round trips and rejects v2 (3021.721035ms)"
+      ]
+    },
+    "H-vacation": {
+      "scope": "既有 27-B 同候選正式 P2 週快轉暫停及以原方向／日期續行，25-E 邊界短例；不包含跨年重播。",
+      "publishedReceipt": "research/phase27b-formal/node-results.json#t",
+      "docs": "docs/27-B-G3-313項功能驗收矩陣.tsv",
+      "oldLoggedPasses": [
+        "✔ formal vacation driver pauses for P2 and then resumes stored date/direction without re-drawing within the window (3716.410774ms)"
+      ]
+    },
+    "H-input": {
+      "scope": "原母表及 27-B 同候選部分 Node T 輸出，僅可引用已有的受控分支。",
+      "publishedReceipt": "research/phase27b-formal/node-results.json#t",
+      "docs": null,
+      "oldLoggedPasses": []
+    },
+    "H-academic-support": {
+      "scope": "既有同候選 Node T 逐案例通過：A1 makeup、retake、supplementary、actual end-slot、annual credit reconsideration，以及 120／150/102/40 畢結業門檻。",
+      "publishedReceipt": "research/phase27b-formal/node-results.json#t",
+      "docs": null,
+      "oldLoggedPasses": [
+        "✔ A1 qualification: completion certificate at exactly 120 (0.720417ms)",
+        "✔ A1 makeup: later actual exam, pass registration capped, original kept, failure not guaranteed away (1.081647ms)",
+        "✔ A1 retake: recorded shared daily hours, no credit from elapsed days alone, pass after actual instruction (2.199524ms)",
+        "✔ A1 supplementary course: missing past course needs review, six hours/credit, actual registered mark and no duplicates (2.8003ms)",
+        "✔ A1 normal end-slot: academic support is journaled automatically; final-day makeup remains pending (5279.294714ms)",
+        "✔ A1 annual credit is reconsidered after a later failed spring makeup improves the registered mark (0.900011ms)"
+      ]
+    },
+    "H-entrance": {
+      "scope": "既有同候選 Node T，實際 H3 英聽公告、繁星第 8 類面試與隱藏分數、術科門檻、學業證據資格。非重新開始升學。",
+      "publishedReceipt": "research/phase27b-formal/node-results.json#t",
+      "docs": null,
+      "oldLoggedPasses": [
+        "✔ H3 English listening has its own publication gate (2.668951ms)",
+        "✔ H3 Stars groups 1–7 and group 8 follow different result and interview paths (11.139564ms)",
+        "✔ H3 event predicates cannot see sealed scores and graduation query stays separate (429.170779ms)",
+        "✔ H3 registered special-selection students may still sit GSAT without creating conflicting admissions (2.667104ms)",
+        "✔ H3 art/sport groups require a distinct published skills examination (2.495163ms)",
+        "✔ H3 public application and group8 interview scores remain hidden until their own result releases (13.503673ms)"
+      ]
+    },
+    "H-policy": {
+      "scope": "歷史及候選固定校曆相同 Git blob，10/21、10/31 與 12/16 固定校曆仍有分別；正式聽力欄位僅首考計算、公告階段才揭露，這是靜態比對。",
+      "publishedReceipt": null,
+      "docs": null,
+      "oldLoggedPasses": []
+    },
+    "H-natural": {
+      "scope": "真正自然結屆歷史及六月凍結到八月完整 12 節點。只支持該份 V3 實際有的資料，不等於本次或重播。",
+      "publishedReceipt": "research/phase27b-formal/career38-evidence-review.json",
+      "docs": "docs/25-C-E-學測修正後原生涯續驗收據.json",
+      "oldLoggedPasses": []
+    },
+    "H-browser": {
+      "scope": "27-B 已有同候選：早期槽、30／120 秒讀取、短程小型 IDB、兩工具站、完成槽唯讀 renderer、離線 C06/A01、手機與桌機指南，各有範圍。",
+      "publishedReceipt": "research/phase27b-formal/chromium-results.json",
+      "docs": null,
+      "oldLoggedPasses": []
+    },
+    "H-animation": {
+      "scope": "25-B 原有 Chromium 橫直音畫量測及真實小流程；新版播放器 blob 不同，不能直接用舊資料結案。",
+      "publishedReceipt": null,
+      "docs": "docs/25-B-三批2D動畫接入矩陣與驗收.md",
+      "oldLoggedPasses": []
+    },
+    "H-matrix": {
+      "scope": "原母表逐 ID 證據及 25-A 已知修補；只補足已明確涵蓋的分支。",
+      "publishedReceipt": null,
+      "docs": "docs/27-B-G3-313項功能驗收矩陣.tsv",
+      "oldLoggedPasses": []
+    },
+    "H-studio": {
+      "scope": "原 25-A 38f5ba5dc 系統預演來源的 61 項修後收據；新舊 web/studio 與三個試演投影 blob 一致，再加候選代表工具站原證據。",
+      "publishedReceipt": null,
+      "docs": "docs/25-A-歷史漏項與補修結案報告.md",
+      "oldLoggedPasses": []
+    },
+    "H-micro": {
+      "scope": "上一輪已存的小型真正 Chromium Cache/HTTP/Worker 資源行為，只沿用小型失敗保留及補件，不重測、不解除 REL-18。",
+      "publishedReceipt": "research/phase27b-formal/rel18-recovery-diagnostics.json",
+      "docs": null,
+      "oldLoggedPasses": []
+    },
+    "X-special": {
+      "scope": "本次 Node people 有明確 TypeError。歷史測試註明是 isolated presentation fixture；手動推入的 movement row 不帶 order，production pending 比較 order 時無法選取該列。不是合法存檔之重現。",
+      "publishedReceipt": "research/phase27b-formal/remaining71-node.log#people",
+      "docs": null,
+      "oldLoggedPasses": []
+    }
+  },
+  "rows": [
+    {
+      "id": "CORE-02",
+      "feature": "三難度與年資",
+      "group": "T",
+      "formalScope": "showDifficulty 選簡單／普通／困難→開局綁定 20／10／1 年資、不同能力及狀態→teacherTenure 依服務年顯示",
+      "productionSources": "src/runtime/schedule.js、src/player/phase21d-balance.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "受正式時序、交易或憑據約束",
+      "expected": "原合法規則、入口及輸出不變：showDifficulty 選簡單／普通／困難→開局綁定 20／10／1 年資、不同能力及狀態→teacherTenure 依服務年顯示",
+      "priorEvidence": {
+        "summary": "25-E preserved：25-A 修補 6210f0f8a 為候選祖先；不等於原網已部署或所有歷史情境重跑。本次 H04、79-15-52、三局開局抽查。舊畫面僅提年資，候選補明其他差異，功能已發布",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "supplement-node.json"
+        ]
+      },
+      "minimalVerification": "核對原裁決、證據與最終 Git 差異；只在相依改變時做定向重驗",
+      "sharedMethod": "校曆、短程合法單元和已存收據，不建自然三年或假日期存檔",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-difficulty"
+        }
+      ],
+      "decision": "B",
+      "reasonOrRemaining": "沿用全九科三難度真實開局快照與 V3 往返；未把本次未啟動的難度畫面測試計入。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "CORE-12",
+      "feature": "唯讀月曆與已見紀錄",
+      "group": "U",
+      "formalScope": "月曆→showCalendar 取實際年月、年級、已完成時段及日誌→查閱或切學期，不變更世界日期",
+      "productionSources": "web/calendar-view.js、web/game.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "原合法規則、入口及輸出不變：月曆→showCalendar 取實際年月、年級、已完成時段及日誌→查閱或切學期，不變更世界日期",
+      "priorEvidence": {
+        "summary": "25-E baseline-touched：本次 calendar-view 五例，含週一起、閏日、越界、已見內容",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "核對原裁決、證據與最終 Git 差異；只在相依改變時做定向重驗",
+      "sharedMethod": "受控資料投影及已存候選 UI 收據；新瀏覽器未開到場景",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "calendar",
+          "testsPassed": [
+            "G08 only renders admitted details from witnessed slots and never from future dates"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "A",
+      "reasonOrRemaining": "日曆以受控已見時段及日誌鍵驗證，不洩漏未見細節，切換不改今天；實際日誌跳轉屬 UI-05。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "CORE-16",
+      "feature": "寒暑輔、長假分段及週方向",
+      "group": "T",
+      "formalScope": "vacation-day 的週快轉→planVacation 儲存方向和週數，截於 continuousEnd→nextVacationOperation 逐日，遇 P2 暫停，不重抽當週",
+      "productionSources": "src/runtime/schedule.js、src/runtime/p-career-state.js、web/system-calendar-view.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "受正式時序、交易或憑據約束",
+      "expected": "資格、期界、公告、教師／學業結算及收據不變；受控分科不冒充自然實際應考",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：本次 p-career 2026-08-17 至 23 受控短例。原方向與結束日經持久化，暑輔另見 CORE-18",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "targeted-regression.log",
+          "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        ]
+      },
+      "minimalVerification": "依本項入口與正式來源跑校曆、學業、轉入、升學或交易最短定向案例",
+      "sharedMethod": "校曆、短程合法單元和已存收據，不建自然三年或假日期存檔",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-vacation"
+        },
+        {
+          "run": "calendar",
+          "testsPassed": [
+            "G08 calendar uses legal semester jumps and vacation bands without changing game today"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "B",
+      "reasonOrRemaining": "既有正式 P2 週進度暫停、存方向續行且不重抽，新測六學期、寒暑輔分段；未涵跨年暑輔重播。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "CORE-17",
+      "feature": "P2 完讀續行與整段生活摘要",
+      "group": "T",
+      "formalScope": "原本只寫 vacation-summary 且 P2 後須手動續。候選 p-complete 循原任務期限逐步續行，取同任務已完成篇名、日期、方向及四狀態首尾差，一次呈現",
+      "productionSources": "src/runtime/transactions.js、web/system-calendar-view.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "受正式時序、交易或憑據約束",
+      "expected": "資格、期界、公告、教師／學業結算及收據不變；受控分科不冒充自然實際應考",
+      "priorEvidence": {
+        "summary": "25-E bounded：25-C 受控合法 P2 週交易與重讀、夏季升年作業順序投影；未自然串接升年轉入及全部學期檢查點。 亦保留 25-A 修補 cd9be8917 譜系。",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "targeted-regression.log",
+          "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        ]
+      },
+      "minimalVerification": "依本項入口與正式來源跑校曆、學業、轉入、升學或交易最短定向案例",
+      "sharedMethod": "校曆、短程合法單元和已存收據，不建自然三年或假日期存檔",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-vacation"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "前例是一般週快轉停續；缺同任務多篇 P2 完讀後自動續行及四狀態摘要逐一對帳。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "CORE-22",
+      "feature": "春節六日與初五回顧",
+      "group": "T",
+      "formalScope": "除夕到初五每天 festival-day→P3 各抽一篇→pCareerSpringSummary 只以六日完成收據列篇及實際變動，不重算",
+      "productionSources": "src/runtime/p-career-state.js、web/p-career-view.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "受正式時序、交易或憑據約束",
+      "expected": "資格、期界、公告、教師／學業結算及收據不變；受控分科不冒充自然實際應考",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：21-C、21-G 春節定向證據，舊單段一件額度不適用獨立 P3",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "targeted-regression.log",
+          "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        ]
+      },
+      "minimalVerification": "依本項入口與正式來源跑校曆、學業、轉入、升學或交易最短定向案例",
+      "sharedMethod": "校曆、短程合法單元和已存收據，不建自然三年或假日期存檔",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "calendar",
+          "testsPassed": [
+            "fixed dates keep grade, activity, exams, holidays, admissions and aftercare separate"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "previousOrStatic": "H-vacation"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "已有春節區間／抽選分池證據；缺六日完成收據與初五摘要逐筆核對。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "CORE-24",
+      "feature": "畢典後四週善後",
+      "group": "T",
+      "formalScope": "6/1 畢典後→nextAftercareOperation→每週善後遇故事暫停，P6 完成再續，寫週摘要至 6/29，無一般高三上課",
+      "productionSources": "src/runtime/aftercare.js、src/runtime/transactions.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "受正式時序、交易或憑據約束",
+      "expected": "資格、期界、公告、教師／學業結算及收據不變；受控分科不冒充自然實際應考",
+      "priorEvidence": {
+        "summary": "25-E bounded：25-C 受控同槽與正式日曆／來源；跨年和六月只有定向工程驗收，未從開局實走到終局。",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "targeted-regression.log",
+          "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        ]
+      },
+      "minimalVerification": "依本項入口與正式來源跑校曆、學業、轉入、升學或交易最短定向案例",
+      "sharedMethod": "校曆、短程合法單元和已存收據，不建自然三年或假日期存檔",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "calendar",
+          "testsPassed": [
+            "fixed dates keep grade, activity, exams, holidays, admissions and aftercare separate"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "校曆已展示 6/1、6/29；aftercare 檔進程中止，未複核每週 P6 中斷與同一進度續行。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "CORE-33",
+      "feature": "手動選項、逐張確認及延後",
+      "group": "T",
+      "formalScope": "syncRescueDialogs→可略過提醒並同日再開，任選合法狀態→rescue-card-use 扣一張加 6→逐筆讀完提示才可再用",
+      "productionSources": "web/rescue-card-view.js、src/runtime/transactions.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "受正式時序、交易或憑據約束",
+      "expected": "資格、期界、公告、教師／學業結算及收據不變；受控分科不冒充自然實際應考",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：本次 manual +6 核非最低項、延後不扣、同日連用、待讀阻擋、重送及 v3；舊局 +5 依舊規",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "targeted-regression.log",
+          "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        ]
+      },
+      "minimalVerification": "依本項入口與正式來源跑校曆、學業、轉入、升學或交易最短定向案例",
+      "sharedMethod": "校曆、短程合法單元和已存收據，不建自然三年或假日期存檔",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-input"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "未複核同日延後後重開、逐張確認及四狀態安全結果；不以節次存檔替代完整用卡。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "CORE-35",
+      "feature": "小確幸揭示與結果確認",
+      "group": "T",
+      "formalScope": "持久 pending→renderRescueSupply 逐步呈現或揭示結果→rescue-supply-ack 清除待讀再進日程，重開不改抽定結果",
+      "productionSources": "web/rescue-card-view.js、web/game.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "受正式時序、交易或憑據約束",
+      "expected": "原合法規則、入口及輸出不變：持久 pending→renderRescueSupply 逐步呈現或揭示結果→rescue-supply-ack 清除待讀再進日程，重開不改抽定結果",
+      "priorEvidence": {
+        "summary": "25-E baseline-touched：21-B、21-C 旁白與阻擋驗收。十組文案不與故事篇數合計",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "targeted-regression.log",
+          "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        ]
+      },
+      "minimalVerification": "核對原裁決、證據與最終 Git 差異；只在相依改變時做定向重驗",
+      "sharedMethod": "校曆、短程合法單元和已存收據，不建自然三年或假日期存檔",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-input"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "缺重啟後同一抽定結果及實際 ack；notebook-rescue 檔未跑至案例。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "CORE-43",
+      "feature": "跨局姓名偏好與保存時機",
+      "group": "S",
+      "formalScope": "新開局待提交提案→preferUnusedOpeningNames 讀同命名空間近期名字→成功儲存後更新 4096 筆上限，舊局名單不變",
+      "productionSources": "src/runtime/opening-name-memory.js、src/storage/name-memory.js、web/progress-worker.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "涉及玩家槽、憑證或跨步安全",
+      "expected": "revision、永久 generation、實體 token 及原 v3 SHA 一致；不誤寫／重送",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：本次 name-memory 兩例。空間名稱在玩家包經建置替換，根目錄銜接另列發布單元；26-E 機器收據僅支持實際已驗的原件、各槽與操作。",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "previousRiskReceipt": [
+          "storage-safety.json",
+          "chromium-results.json"
+        ]
+      },
+      "minimalVerification": "隔離 Chromium 正式三槽、匯出／跨槽匯入／重開／兩分頁、CAS ABA、Worker 重建；只讀複本",
+      "sharedMethod": "短檔、Worker acknowledgement 及姓名記憶；沒有再讀大型槽",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "storage",
+          "testsPassed": [
+            "Name memory is bounded, LRU, shared independently of any save slot"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "run": "storage",
+          "testsPassed": [
+            "Opening prefers unused names across separate careers but does not rewrite saved names"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "通過 LRU、開局跨局偏好及舊名不改；沒有原生 Worker 真正寫入成功／取消時的姓名資料庫前後對帳。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "CORE-54",
+      "feature": "背景接觸與人物記憶條件",
+      "group": "T",
+      "formalScope": "finish-slot→institution-tick、npc-update→按接觸及既有知情篩選，最多 12 項，無動機或保護格不製造新事實",
+      "productionSources": "src/runtime/autonomy.js、src/social/information.js、src/runtime/transactions.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "受正式時序、交易或憑據約束",
+      "expected": "資格、期界、公告、教師／學業結算及收據不變；受控分科不冒充自然實際應考",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：本次 autonomy 無動機、版本、缺少接觸三例。正式呼叫可追，無當前自然樣本證明全部舊模型分支皆發生",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "targeted-regression.log",
+          "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        ]
+      },
+      "minimalVerification": "依本項入口與正式來源跑校曆、學業、轉入、升學或交易最短定向案例",
+      "sharedMethod": "校曆、短程合法單元和已存收據，不建自然三年或假日期存檔",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-input"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "自主接觸計算套件進程中止，未確認 12 筆上限、保護格、知情與不具動機的負例組合。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "CORE-57",
+      "feature": "結果回寫與可公開關係歷史",
+      "group": "T",
+      "formalScope": "T/G 結果→對應 NPC 或對導師效果→projectDisclosedRelationships 取有效歷史的加入、學期末及離班值，限 18 碼，不揭露個人內值",
+      "productionSources": "src/runtime/tg-career-targets.js、src/runtime/notebook-relationships.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "受正式時序、交易或憑據約束",
+      "expected": "公開界線與結果不變；同槽續讀不重解析大存檔；量時間／記憶體與權威檢查",
+      "priorEvidence": {
+        "summary": "25-E bounded：25-C 人物與學業公開投影及定向關係測試、正式首日查閱；未重新逐人遊玩全部選角組合。；26-E 機器收據僅支持實際已驗的原件、各槽與操作。",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "previousRiskReceipt": [
+          "targeted-regression.log",
+          "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        ]
+      },
+      "minimalVerification": "隔離 Chromium 正式 DOM：同一自然封存 v3，真等 30／120 秒後切換、查閱、回焦及跨槽",
+      "sharedMethod": "校曆、短程合法單元和已存收據，不建自然三年或假日期存檔",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "people",
+          "testsPassed": [
+            "19-E verifies formal G source and maps options to fixed results without consuming RNG"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "previousOrStatic": "H-input"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "正式 G 結果映射保 RNG 通過；新增 NPC／導師效果至公開關係歷史未同程核對。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "UI-19",
+      "feature": "十八項關係值、折線與熱力圖",
+      "group": "U",
+      "formalScope": "已揭露人物→projectDisclosedRelationships→18 項對導師值，依實存初值、入班、學期及離班紀錄畫趨勢與可排序熱力圖，無底層個人碼或補造初值",
+      "productionSources": "src/runtime/notebook-relationships.js、web/phase20-people.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "公開界線與結果不變；同槽續讀不重解析大存檔；量時間／記憶體與權威檢查",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：20-G G03、V1 立繪與精確關係驗收；複雜人物網已取消；26-E 機器收據僅支持實際已驗的原件、各槽與操作。",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "隔離 Chromium 正式 DOM：同一自然封存 v3，真等 30／120 秒後切換、查閱、回焦及跨槽",
+      "sharedMethod": "受控資料投影及已存候選 UI 收據；新瀏覽器未開到場景",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "people",
+          "testsPassed": [
+            "20-G chart distinguishes absent, genuine zero, and gaps"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "圖表未知與真零分開；沒有實際 18 項姓名冊歷史、排序熱力圖及細節揭露畫面。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "STORY-14",
+      "feature": "有效互動證據與曝光計次",
+      "group": "C",
+      "formalScope": "本槽真正呈現已標註頁→tgCareerInteractionHandoff→確認及完成時 verifyTgCareerPresentedPages→按同一事件每生至多一筆互動事實，翻頁本身不計",
+      "productionSources": "web/tg-career-view.js、src/runtime/transactions.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "受正式時序、交易或憑據約束",
+      "expected": "資格、期界、公告、教師／學業結算及收據不變；受控分科不冒充自然實際應考",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：test/tg-career-{avg,settlement}.test.js 實際頁證、篡改拒絕及 v3 寫入",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "targeted-regression.log",
+          "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        ]
+      },
+      "minimalVerification": "依本項入口與正式來源跑校曆、學業、轉入、升學或交易最短定向案例",
+      "sharedMethod": "正式來源模型／讀者案例及歷史代表畫面；不重查 3018 篇",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "people",
+          "testsPassed": [
+            "19-C exposure is bounded to 1–2 and uses the current maximum"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "run": "people",
+          "testsPassed": [
+            "19-C one story ticket uses the maximum, even with multiple cast permutations"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "權重／事件 ticket 已測；有效頁證據與正式寫入每人至多一筆尚欠。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "STORY-28",
+      "feature": "轉出、轉入及學期歸零失敗演出",
+      "group": "C",
+      "formalScope": "生涯異動或歸零失敗事實→pendingPhase20Avg→十頁演出，轉學使用真實座號與姓名→phase20-avg-page／finish 記錄頁序，未讀完不可略過",
+      "productionSources": "src/runtime/phase20-avg-state.js、web/phase20-avg-view.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "受正式時序、交易或憑據約束",
+      "expected": "原合法規則、入口及輸出不變：生涯異動或歸零失敗事實→pendingPhase20Avg→十頁演出，轉學使用真實座號與姓名→phase20-avg-page／finish 記錄頁序，未讀完不可略過",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：test/phase20-avg.test.js 三組十頁、離班學生與座號，20-H 整合紀錄",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "核對原裁決、證據與最終 Git 差異；只在相依改變時做定向重驗",
+      "sharedMethod": "正式來源模型／讀者案例及歷史代表畫面；不重查 3018 篇",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "people",
+          "testsPassed": [
+            "Each special AVG displays its ten approved unmodified pages, with an explicit finish"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "previousOrStatic": "X-special"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "核對三種核定 10 頁原文與結束鍵；舊合成樁件 source 無 order，投影返回 null，未以真實異動重播。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "STORY-34",
+      "feature": "活躍 AVG 旋轉阻擋、回正及續播",
+      "group": "U",
+      "formalScope": "玩家 AVG 進行中轉至不允方向→installGameDevice、protect 阻操作及設 inert→回正 onResume、whilePlayable 續行。頁碼、確認與儲存仍須在活躍實例核對",
+      "productionSources": "web/game-device.js、web/game.js、web/progress-worker.js、src/storage/indexeddb.js、scripts/verify-direction-state-browser.py",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "涉及玩家槽、憑證或跨步安全",
+      "expected": "revision、永久 generation、實體 token 及原 v3 SHA 一致；不誤寫／重送",
+      "priorEvidence": {
+        "summary": "25-E current-test：Chromium 158.0.8127.0 手機模擬；核對受測七個程式檔與 66e63b4e 位元組相同（game.js SHA-256 f0f89988b5e30fd4075824875092b8e63c9dd39e494a8f3d7629f334d393be77），實際按 C06 略過，開場 AVG 旋轉擋鍵鼠、不寫槽；回正原生 IndexedDB 只增一代及一修訂，重載同日仍第 2 頁，0 例外。故事選項確認是獨立元件；未跑完整 T/G 交易或自然終局。；26-E 機器收據僅支持實際已驗的原件、各槽與操作。",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "隔離 Chromium 正式三槽、匯出／跨槽匯入／重開／兩分頁、CAS ABA、Worker 重建；只讀複本",
+      "sharedMethod": "受控資料投影及已存候選 UI 收據；新瀏覽器未開到場景",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-animation"
+        },
+        {
+          "previousOrStatic": "H-browser"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "既有動畫轉向守門不能替代活躍 AVG 中段的頁碼、選項及 commit；本次沒到瀏覽器場景。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "ANIM-CTRL",
+      "feature": "播放控制、續接與重播復原",
+      "group": "C",
+      "formalScope": "工作坊 play／again／skip 可達。遊戲須接回待播 AVG、選擇或結果，重大停末格，日常與一般介面自動續接",
+      "productionSources": "web/studio-animations/player/player.js、web/game.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "原合法規則、入口及輸出不變：工作坊 play／again／skip 可達。遊戲須接回待播 AVG、選擇或結果，重大停末格，日常與一般介面自動續接",
+      "priorEvidence": {
+        "summary": "25-E bounded：測試合法略過／播放、重播、繼續與末格；真實首日觀察 C06／A01／C10。封存及長程轉場的驗收界線見 25-B。",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "核對原裁決、證據與最終 Git 差異；只在相依改變時做定向重驗",
+      "sharedMethod": "正式來源模型／讀者案例及歷史代表畫面；不重查 3018 篇",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-animation"
+        },
+        {
+          "previousOrStatic": "H-browser"
+        },
+        {
+          "run": "release",
+          "testsPassed": [
+            "catalog holds the full unchanged 9/17/20 formats and 104 versions"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "舊版首日曾測控制、重播及重載；候選僅沿用離線 C06/A01 代表與觸發資料，這次未測兩版播放器變動後的活躍控制。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "ANIM-SYNC",
+      "feature": "動畫音畫同步與正式音量",
+      "group": "C",
+      "formalScope": "展示 play→tick／sync 各用不同時鐘。正式須統一或校正，尊重音量與關閉，不雙播",
+      "productionSources": "web/studio-animations/player/player.js、web/music-player.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "原合法規則、入口及輸出不變：展示 play→tick／sync 各用不同時鐘。正式須統一或校正，尊重音量與關閉，不雙播",
+      "priorEvidence": {
+        "summary": "25-E bounded：Chromium 桌機／手機實測共用音訊時鐘、暫停拖曳、重播、落後停住及靜音復原；設備和場景限定如 25-B 收據。不聲稱所有硬體及 104 版逐一實測。",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "核對原裁決、證據與最終 Git 差異；只在相依改變時做定向重驗",
+      "sharedMethod": "正式來源模型／讀者案例及歷史代表畫面；不重查 3018 篇",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-animation"
+        },
+        {
+          "run": "release",
+          "testsPassed": [
+            "formal game screen forwards contextual track to MusicPlayer via set"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "舊 OGG 端到端有時間證據，但播放器 blob 已變；本輪只測音量偏好及共用入口，不能宣告同步實測通過。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "UI-17",
+      "feature": "座號、異動、已離班與封存名冊",
+      "group": "U",
+      "formalScope": "班級人物→projectPhase20People→在籍及異動、結屆 readHomeCompletionArchive→按分類／搜尋看正式座號姓名，不用現名冊推測過去身分",
+      "productionSources": "web/notebook-roster.js、web/phase20-people.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "公開界線與結果不變；同槽續讀不重解析大存檔；量時間／記憶體與權威檢查",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：20-G G03/G15 座號回歸；test/phase20-g-people.test.js；26-E 機器收據僅支持實際已驗的原件、各槽與操作。",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "隔離 Chromium 正式 DOM：同一自然封存 v3，真等 30／120 秒後切換、查閱、回焦及跨槽",
+      "sharedMethod": "受控資料投影及已存候選 UI 收據；新瀏覽器未開到場景",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-browser"
+        },
+        {
+          "previousOrStatic": "H-input"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "舊完成槽顯示／封存與同日入離班歷史有證據，缺名冊過濾、座號與封存三者的現行畫面交叉檢查。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "UI-18",
+      "feature": "家庭、主要照顧者及人物連結",
+      "group": "U",
+      "formalScope": "已知學生／照顧者→人物卡按正式家庭及聯絡人資料雙向切換→notebook-events-from-person 查相關已知事件",
+      "productionSources": "web/phase20-people.js、web/game.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "公開界線與結果不變；同槽續讀不重解析大存檔；量時間／記憶體與權威檢查",
+      "priorEvidence": {
+        "summary": "25-E baseline-touched：20-G G03 家庭連結；test/phase20-g-people.test.js；離班成績另見 UI-35；26-E 機器收據僅支持實際已驗的原件、各槽與操作。",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "隔離 Chromium 正式 DOM：同一自然封存 v3，真等 30／120 秒後切換、查閱、回焦及跨槽",
+      "sharedMethod": "受控資料投影及已存候選 UI 收據；新瀏覽器未開到場景",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-browser"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "已有只讀人物頁；未新增驗證學生、照顧者雙向連結及回到指定事件。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "UI-25",
+      "feature": "分科總表",
+      "group": "U",
+      "formalScope": "班級總表→projectClassSummary→renderClassSummary→同槽合法公告後僅列實際選考學生、報考科目、原始分及分發適用 60 級分",
+      "productionSources": "src/runtime/notebook-class-summary.js、web/phase20-academics.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "公開界線與結果不變；同槽續讀不重解析大存檔；量時間／記憶體與權威檢查",
+      "priorEvidence": {
+        "summary": "25-E baseline-touched：22 施工交接、test/phase22-class-summary.test.js；同槽封存全程留 25-E；26-E 機器收據僅支持實際已驗的原件、各槽與操作。",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "隔離 Chromium 正式 DOM：同一自然封存 v3，真等 30／120 秒後切換、查閱、回焦及跨槽",
+      "sharedMethod": "受控資料投影及已存候選 UI 收據；新瀏覽器未開到場景",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "grades",
+          "testsPassed": [
+            "GSAT and AST tables never reuse school-score mean or distribution"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "run": "grades",
+          "testsPassed": [
+            "admissions keeps forty pupils and shows only published official offers and same-slot summer confirmations"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "分科表和校內成績區分；缺具正式公告分科多科備份的實際原分及逐人 60 級分顯示。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "UI-28",
+      "feature": "日誌搜尋、日期、學期與人物篩選",
+      "group": "U",
+      "formalScope": "日誌／月曆／人物連結→renderPhase20Journal→按關鍵字、日期、學期或已知人物查閱、分頁及回人物卡，無時段異動",
+      "productionSources": "web/phase20-journal.js、web/game.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "公開界線與結果不變；同槽續讀不重解析大存檔；量時間／記憶體與權威檢查",
+      "priorEvidence": {
+        "summary": "25-E baseline-touched：20-G G05 與 G08；本批 test/notebook-visual-journal-career.test.js；26-E 機器收據僅支持實際已驗的原件、各槽與操作。",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "隔離 Chromium 正式 DOM：同一自然封存 v3，真等 30／120 秒後切換、查閱、回焦及跨槽",
+      "sharedMethod": "受控資料投影及已存候選 UI 收據；新瀏覽器未開到場景",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "people",
+          "testsPassed": [
+            "20-G journal calendar supports exact dates and safe named, linear results"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "測日期、線性事件與安全輸出；缺組合搜尋、人物／學期、分頁、返回及只讀 UI 全路徑。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "UI-31",
+      "feature": "教師救命卡歷史與日終狀態",
+      "group": "U",
+      "formalScope": "筆記本→教師紀錄→projectRescueHistory 讀已確認收據，顯示張數、累計與日終狀態",
+      "productionSources": "web/notebook-teacher.js、web/notebook-rescue.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "公開界線與結果不變；同槽續讀不重解析大存檔；量時間／記憶體與權威檢查",
+      "priorEvidence": {
+        "summary": "25-E preserved：25-A 修補 61b542193 為候選祖先；不等於原網已部署或所有歷史情境重跑。修前 已確認補給／年度獎勵／手動使用→正式收據存在，projectNotebookTeacher 未投影張數、累計、日期與恢復，日終快照漏 rescueCardState.after。20-G 施工紀錄 G02 明交第21批；21-D 手動恢復 6 點有交易，教師頁缺回讀。修後通過，見結案報告 61b542193，Chromium 兩尺寸用卡兩次後 18 張及日誌相符；26-E 機器收據僅支持實際已驗的原件、各槽與操作。",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "隔離 Chromium 正式 DOM：同一自然封存 v3，真等 30／120 秒後切換、查閱、回焦及跨槽",
+      "sharedMethod": "受控資料投影及已存候選 UI 收據；新瀏覽器未開到場景",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-input"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "救命卡投影 suite 沒跑到；未證實逐筆認領與日終值的現行投影。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "UI-32",
+      "feature": "救命卡使用、補給與年度獎勵日誌",
+      "group": "U",
+      "formalScope": "筆記本→事件日誌→projectRescueHistory 按日列已確認用卡、補給與年度獎勵",
+      "productionSources": "web/phase20-journal.js、web/notebook-rescue.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "公開界線與結果不變；同槽續讀不重解析大存檔；量時間／記憶體與權威檢查",
+      "priorEvidence": {
+        "summary": "25-E preserved：25-A 修補 61b542193 為候選祖先；不等於原網已部署或所有歷史情境重跑。修前 已確認救命卡事件→Worker 日誌投影未讀 rescue-card-use、rescue-supply-draw、rescue-annual-award，已保存結果無日誌入口。20-G 施工紀錄 G05 明交第21批；21-B/D 僅能證明交易及當場提示。修後通過，見結案報告 61b542193，Chromium 兩尺寸用卡兩次後 18 張及日誌相符；26-E 機器收據僅支持實際已驗的原件、各槽與操作。",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "隔離 Chromium 正式 DOM：同一自然封存 v3，真等 30／120 秒後切換、查閱、回焦及跨槽",
+      "sharedMethod": "受控資料投影及已存候選 UI 收據；新瀏覽器未開到場景",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "people",
+          "testsPassed": [
+            "20-G journal calendar supports exact dates and safe named, linear results"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "日誌查閱部分已測，三類救命卡歷史收據沒有全部驗到。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "UI-33",
+      "feature": "段考與學期總表六學期按鈕對應",
+      "group": "U",
+      "formalScope": "段考及學期總表→renderClassSummary 依日曆順序選期→顯示對應考次，未公布時遮蔽",
+      "productionSources": "web/phase20-academics.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "公開界線與結果不變；同槽續讀不重解析大存檔；量時間／記憶體與權威檢查",
+      "priorEvidence": {
+        "summary": "25-E preserved：25-A 修補 c9be97ce7 為候選祖先；不等於原網已部署或所有歷史情境重跑。修前 兩種表→renderClassSummary 對日曆順序字串再排序，同年 autumn 排在 spring 前，導致高一下與高二上、高二下與高三上互換。test/phase22-class-summary.test.js 首日正式校曆兩表各六個，補前中間四鈕錯指。修後通過，見結案報告 c9be97ce7；26-E 機器收據僅支持實際已驗的原件、各槽與操作。",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "隔離 Chromium 正式 DOM：同一自然封存 v3，真等 30／120 秒後切換、查閱、回焦及跨槽",
+      "sharedMethod": "受控資料投影及已存候選 UI 收據；新瀏覽器未開到場景",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "grades",
+          "testsPassed": [
+            "both school registers map each grade label to its chronological calendar term"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "run": "grades",
+          "testsPassed": [
+            "scores are fully concealed before release; table uses formal weighted ranking against the entire year"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "run": "grades",
+          "testsPassed": [
+            "class register has six notebook tabs, five tables and official two-level exam buttons"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "A",
+      "reasonOrRemaining": "當次原正式段考與學期六索引映射、考試列表及公告前遮蔽通過。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "UI-34",
+      "feature": "全班模考表、平均趨勢與畢業資格原因",
+      "group": "U",
+      "formalScope": "班級總表→升學總表→renderPublicAcademicSummary 取得已公布模考、趨勢及畢業審查",
+      "productionSources": "web/notebook-academics.js、web/phase20-academics.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "公開界線與結果不變；同槽續讀不重解析大存檔；量時間／記憶體與權威檢查",
+      "priorEvidence": {
+        "summary": "25-E preserved：25-A 修補 9b1489969 為候選祖先；不等於原網已部署或所有歷史情境重跑。修前 個人仍可讀；班級總表的 summary 提早回傳，原 renderPublicAcademicSummary 全班分支失去入口，已公布模考及資格無法整班對照。test/notebook-visual-academics.test.js 補前兩例失敗；22 規格移轉、未撤銷原查詢。修後通過，見結案報告 9b1489969；26-E 機器收據僅支持實際已驗的原件、各槽與操作。",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "隔離 Chromium 正式 DOM：同一自然封存 v3，真等 30／120 秒後切換、查閱、回焦及跨槽",
+      "sharedMethod": "受控資料投影及已存候選 UI 收據；新瀏覽器未開到場景",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "grades",
+          "testsPassed": [
+            "the class admissions register keeps disclosed mock marks and graduation review without re-counting offers"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "人工投影有公告模考與資格；未核全班模考平均趨勢及原因的正式 UI 整合。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "UI-35",
+      "feature": "離班學生人物卡直達已公布歷史成績",
+      "group": "U",
+      "formalScope": "離班人物卡→notebook-academic-from-person 傳 ID→有導師班已公開紀錄者可查個人成績",
+      "productionSources": "web/game.js、web/notebook-academics.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "公開界線與結果不變；同槽續讀不重解析大存檔；量時間／記憶體與權威檢查",
+      "priorEvidence": {
+        "summary": "25-E preserved：25-A 修補 9b1489969 為候選祖先；不等於原網已部署或所有歷史情境重跑。修前 離班者已有導師班公布紀錄→notebook-academic-from-person 未傳學生 ID，僅查現役清單，無法直接開啟可見歷史。test/phase20-g-people.test.js 補前路由斷言失敗；投影需同時限制已知人物及已公布班史。修後通過，見結案報告 9b1489969；26-E 機器收據僅支持實際已驗的原件、各槽與操作。",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "隔離 Chromium 正式 DOM：同一自然封存 v3，真等 30／120 秒後切換、查閱、回焦及跨槽",
+      "sharedMethod": "受控資料投影及已存候選 UI 收據；新瀏覽器未開到場景",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-matrix"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "25-A 修過離班路由，但人物 UI blob 後續有變，本輪未驗修正對應畫面。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "UI-42",
+      "feature": "V1 班級人物",
+      "group": "U",
+      "formalScope": "主線已接→已知名冊→readPlayerView 取至多三筆已揭露事實→connectRosterArt 兩路按需載圖，缺立繪用身分卡，保留文字名冊及 18 項關係；現役玩家版仍舊介面",
+      "productionSources": "web/phase20-people.js、web/game.js、docs/25-C-正式筆記本與同槽升學整合收據.md、web/progress-worker.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "公開界線與結果不變；同槽續讀不重解析大存檔；量時間／記憶體與權威檢查",
+      "priorEvidence": {
+        "summary": "25-E bounded：25-C 正式首日兩瀏覽器尺寸：六頁實際開啟、40 位學籍、依法公布成績才出現，查閱前後同一 v3 token 及 payload SHA-256 不變；自然合法完成槽另列未驗。；若 25-E 原列記自然樣本未驗，該句是舊候選限制。另見自然完成槽 Chromium 收據與 26-E 同原件各分頁紀錄，僅依實際覆蓋沿用。",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；e349f29a4622ce140826c7de209e8f85fc19e90d；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "隔離 Chromium 正式 DOM：同一自然封存 v3，真等 30／120 秒後切換、查閱、回焦及跨槽",
+      "sharedMethod": "受控資料投影及已存候選 UI 收據；新瀏覽器未開到場景",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-browser"
+        },
+        {
+          "previousOrStatic": "H-matrix"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "既有讀取人物頁，缺同版立繪兩路、至多三筆已知事實及無立繪替代連續驗。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "CAREER-06",
+      "feature": "高三下第一次段考與畢業考",
+      "group": "T",
+      "formalScope": "高三下開學→assessmentPolicy 綁考窗及輪次→平時、一段、畢業考按 40／30／30 結算，無第三段",
+      "productionSources": "src/academics/policy.js、src/runtime/academics.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "受正式時序、交易或憑據約束",
+      "expected": "資格、期界、公告、教師／學業結算及收據不變；受控分科不冒充自然實際應考",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：H2 驗收、senior-academics；全科政策後仍須核同批名冊",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "targeted-regression.log",
+          "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        ]
+      },
+      "minimalVerification": "依本項入口與正式來源跑校曆、學業、轉入、升學或交易最短定向案例",
+      "sharedMethod": "校曆、短程合法單元和已存收據，不建自然三年或假日期存檔",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-matrix"
+        },
+        {
+          "run": "calendar",
+          "testsPassed": [
+            "fixed dates keep grade, activity, exams, holidays, admissions and aftercare separate"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "正式學業政策 blob 未變，舊 H2 有證據；本輪學籍高三考次與 40/30/30 的整合 suite 未到案例。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "CAREER-10",
+      "feature": "補考、重修、補修及學年再核",
+      "group": "T",
+      "formalScope": "可補救學生逢合法日期→academicSupportDue→academicSupport 依項目核原始及登錄成績、學年重查與學分，留補救紀錄",
+      "productionSources": "src/runtime/academics.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "受正式時序、交易或憑據約束",
+      "expected": "資格、期界、公告、教師／學業結算及收據不變；受控分科不冒充自然實際應考",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：academics、senior-academics；A1 舊版及 H2 例證不等於新制所有分支均自然發生",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "targeted-regression.log",
+          "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        ]
+      },
+      "minimalVerification": "依本項入口與正式來源跑校曆、學業、轉入、升學或交易最短定向案例",
+      "sharedMethod": "校曆、短程合法單元和已存收據，不建自然三年或假日期存檔",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-academic-support"
+        }
+      ],
+      "decision": "B",
+      "reasonOrRemaining": "既有同候選正式收據驗補考期效、實際學時重修／補修、學年重查、退班和重送拒絕；不宣稱自然逐分支全跑。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "CAREER-11",
+      "feature": "五月高三審查與結業條件",
+      "group": "T",
+      "formalScope": "高三學習證據齊全及結算窗口→validateSeniorLifecycle→readSeniorAcademicReview 鎖審查結果，區分結業證明 120 與畢業",
+      "productionSources": "src/runtime/academics.js、src/academics/rules.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "受正式時序、交易或憑據約束",
+      "expected": "資格、期界、公告、教師／學業結算及收據不變；受控分科不冒充自然實際應考",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：H2 驗收、phase21e-education-eligibility；暑期另核入學依據",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "targeted-regression.log",
+          "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        ]
+      },
+      "minimalVerification": "依本項入口與正式來源跑校曆、學業、轉入、升學或交易最短定向案例",
+      "sharedMethod": "校曆、短程合法單元和已存收據，不建自然三年或假日期存檔",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-academic-support"
+        },
+        {
+          "previousOrStatic": "H-natural"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "120 結業下限與資格正反例、自然完成均有；本輪五月正式僅一次審查及凍結未重現。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "CAREER-12",
+      "feature": "四次模擬學測、兩次模擬分科收據",
+      "group": "T",
+      "formalScope": "模考日末→nextEntranceOperations→applyEntrance 留模擬考結果→readAdmissions 按公告投影，不代替正式成績",
+      "productionSources": "src/calendar/admissions.js、src/academics/admissions.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "受正式時序、交易或憑據約束",
+      "expected": "資格、期界、公告、教師／學業結算及收據不變；受控分科不冒充自然實際應考",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：H3 驗收、phase20-g-academics；班級顯示漏接與補修只計 UI-34",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "targeted-regression.log",
+          "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        ]
+      },
+      "minimalVerification": "依本項入口與正式來源跑校曆、學業、轉入、升學或交易最短定向案例",
+      "sharedMethod": "校曆、短程合法單元和已存收據，不建自然三年或假日期存檔",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-entrance"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "正式雙階段、獨立公布有歷史證據；本輪沒有 4+2 各考次收據鏈。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "CAREER-15",
+      "feature": "英聽考務與公告",
+      "group": "T",
+      "formalScope": "10/21 考務→10/31 公告→個人紀錄；12/16 第二次保留出席，不自行增第二成績",
+      "productionSources": "src/calendar/admissions.js、src/academics/admissions.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "受正式時序、交易或憑據約束",
+      "expected": "資格、期界、公告、教師／學業結算及收據不變；受控分科不冒充自然實際應考",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：H3 驗收、admissions；單次成績規則不擴充為雙次擇優",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "targeted-regression.log",
+          "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        ]
+      },
+      "minimalVerification": "依本項入口與正式來源跑校曆、學業、轉入、升學或交易最短定向案例",
+      "sharedMethod": "校曆、短程合法單元和已存收據，不建自然三年或假日期存檔",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-entrance"
+        },
+        {
+          "previousOrStatic": "H-policy"
+        }
+      ],
+      "decision": "B",
+      "reasonOrRemaining": "既有正式英聽公告守門及第二次到考不增加成績契約；校曆版本與英聽排程未變，未將第二次當成雙成績實測。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "CAREER-20",
+      "feature": "學生意向與具名志願排序",
+      "group": "T",
+      "formalScope": "學生條件、方向、成績與穩定種子→依適配排序具名志願→申請收據，無教師代填",
+      "productionSources": "src/academics/campus-preferences.js、src/academics/admissions.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "受正式時序、交易或憑據約束",
+      "expected": "資格、期界、公告、教師／學業結算及收據不變；受控分科不冒充自然實際應考",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：22 交接層級適配同種子、phase22-student-flow；罕見路徑另見 36～37",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "targeted-regression.log",
+          "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        ]
+      },
+      "minimalVerification": "依本項入口與正式來源跑校曆、學業、轉入、升學或交易最短定向案例",
+      "sharedMethod": "校曆、短程合法單元和已存收據，不建自然三年或假日期存檔",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "grades",
+          "testsPassed": [
+            "actual school entrance uses named submissions and can confirm multiple school departments"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "run": "grades",
+          "testsPassed": [
+            "same-grade homeroom uses individual choices without an anti-duplicate quota"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "run": "grades",
+          "testsPassed": [
+            "academic fit reads the actual programme courses, retains student choices and never changes the original floor"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "run": "grades",
+          "testsPassed": [
+            "August fit uses the recorded weighted marks; the same legal set can rank different tiers"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "A",
+      "reasonOrRemaining": "同版受控具名志願、個人選擇、成績適配與多申請回執，非教師代填或人工跳日。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "CAREER-21",
+      "feature": "特殊選才報名與公布",
+      "group": "T",
+      "formalScope": "高三特殊選才窗口→合資格學生按志願申請→applyEntrance 區分公告與個人確認，已確認排除後續重覆占位",
+      "productionSources": "src/academics/admissions.js、src/runtime/entrance.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "受正式時序、交易或憑據約束",
+      "expected": "資格、期界、公告、教師／學業結算及收據不變；受控分科不冒充自然實際應考",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：H3 驗收、admissions；舊 H3 成績不代表新版具名流向",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "targeted-regression.log",
+          "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        ]
+      },
+      "minimalVerification": "依本項入口與正式來源跑校曆、學業、轉入、升學或交易最短定向案例",
+      "sharedMethod": "校曆、短程合法單元和已存收據，不建自然三年或假日期存檔",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-entrance"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "舊 H3 證明仍可應考且不重覆錄取；缺整條特殊選才申請、公告、本人確認前後收據。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "CAREER-23",
+      "feature": "繁星輪次與第八類面試",
+      "group": "T",
+      "formalScope": "有效推薦→依指定科目與校系限制比序分輪，另核第八類面試→公告與後續狀態",
+      "productionSources": "src/academics/admissions.js、src/academics/subject-admission-rules.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "受正式時序、交易或憑據約束",
+      "expected": "資格、期界、公告、教師／學業結算及收據不變；受控分科不冒充自然實際應考",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：H3、22 交接 22-C、phase22-subject-admission；不以舊模板全數視為現行供給",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "targeted-regression.log",
+          "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        ]
+      },
+      "minimalVerification": "依本項入口與正式來源跑校曆、學業、轉入、升學或交易最短定向案例",
+      "sharedMethod": "校曆、短程合法單元和已存收據，不建自然三年或假日期存檔",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-entrance"
+        },
+        {
+          "run": "grades",
+          "testsPassed": [
+            "named Stars keeps five-term eligibility and the 400-person ranking apart from campus quota"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "run": "grades",
+          "testsPassed": [
+            "Stars examines the second subject, not average, and is separate from technical admissions"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "B",
+      "reasonOrRemaining": "沿用 1～7 類與第 8 類不同審查、面試不提前揭露；本次具名校系、五學期與排序守門通過。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "CAREER-29",
+      "feature": "七月八科分科考試、原分與級分",
+      "group": "T",
+      "formalScope": "正式暑期節點→7/14、15 各四科僅考已選→7/30 核完整再公告→readPublishedSubjectResult，合法零分保留",
+      "productionSources": "src/calendar/post-graduation.js、src/runtime/summer-admissions.js、src/academics/ast-score.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "受正式時序、交易或憑據約束",
+      "expected": "資格、期界、公告、教師／學業結算及收據不變；受控分科不冒充自然實際應考",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：25-A phase22-complete-records 選科、零分與缺科拒絕；隔離資料",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "targeted-regression.log",
+          "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        ]
+      },
+      "minimalVerification": "依本項入口與正式來源跑校曆、學業、轉入、升學或交易最短定向案例",
+      "sharedMethod": "校曆、短程合法單元和已存收據，不建自然三年或假日期存檔",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-natural"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "續驗有合法暑期節點；本輪未取得八科實際選考、零分保留及實際公告內容，未重建暑期樣本。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "CAREER-30",
+      "feature": "八月自主送件與分發採計",
+      "group": "T",
+      "formalScope": "分科公告→8/1～5 chooseAugustPreferences 對已選科、登記線與校系門檻→留本人送件或無可選依據",
+      "productionSources": "src/academics/summer-student-choice.js、src/academics/distribution-score.js、src/runtime/official-summer.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "受正式時序、交易或憑據約束",
+      "expected": "資格、期界、公告、教師／學業結算及收據不變；受控分科不冒充自然實際應考",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：22 交接自主送件、phase22-student-flow；未報科不得補零",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "targeted-regression.log",
+          "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        ]
+      },
+      "minimalVerification": "依本項入口與正式來源跑校曆、學業、轉入、升學或交易最短定向案例",
+      "sharedMethod": "校曆、短程合法單元和已存收據，不建自然三年或假日期存檔",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "grades",
+          "testsPassed": [
+            "August fit uses the recorded weighted marks; the same legal set can rank different tiers"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "previousOrStatic": "H-natural"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "同版排序是受控計算；本輪沒確認公告後本人送件及無可選時完整收據。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "CAREER-69",
+      "feature": "術科分組考試與特殊申請門檻",
+      "group": "T",
+      "formalScope": "志願涉及 4～7 類→報名時另記術科，2/2 應試密封、學測公告日才公開→prerequisites 核分與資格；一般班繁星不因興趣直推",
+      "productionSources": "src/academics/admissions.js、src/calendar/admissions.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "受正式時序、交易或憑據約束",
+      "expected": "資格、期界、公告、教師／學業結算及收據不變；受控分科不冒充自然實際應考",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：admissions 的 H3 art/sport 及 ordinary-class；受控群別審查非所有學生均可推，51 組禁用另見 18",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "targeted-regression.log",
+          "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        ]
+      },
+      "minimalVerification": "依本項入口與正式來源跑校曆、學業、轉入、升學或交易最短定向案例",
+      "sharedMethod": "校曆、短程合法單元和已存收據，不建自然三年或假日期存檔",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-entrance"
+        },
+        {
+          "run": "grades",
+          "testsPassed": [
+            "more seats cannot turn a recorded failing exam into a qualified programme"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "藝術／體育須已公布術科及不能以容量放行有證據；缺正式完整報名、2/2 密封、公布與套入篩選。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "CAREER-70",
+      "feature": "學業及升學實證供事件候選篩選",
+      "group": "T",
+      "formalScope": "正式 T/G 抽選前→academicEligible／entranceCondition 依真實紀錄過濾、entranceAbsent 核赴考缺席→僅合格人物進候選，不把未公布成績當已知",
+      "productionSources": "src/runtime/record-qualifications.js、src/runtime/tg-eligibility.js、src/runtime/entrance.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "受正式時序、交易或憑據約束",
+      "expected": "資格、期界、公告、教師／學業結算及收據不變；受控分科不冒充自然實際應考",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：tg-eligibility、tg-qualification-review-packets、19-F；具體故事逐篇對照另列故事單元",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "targeted-regression.log",
+          "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        ]
+      },
+      "minimalVerification": "依本項入口與正式來源跑校曆、學業、轉入、升學或交易最短定向案例",
+      "sharedMethod": "校曆、短程合法單元和已存收據，不建自然三年或假日期存檔",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-entrance"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "舊 H3 禁止封存分數入資格；本輪沒核完整 T/G 真實候選與到考缺席對帳。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "CAREER-45",
+      "feature": "21-F 四分項獨立標準化與權重",
+      "group": "T",
+      "formalScope": "合法完成→readCareerCompletion→projectPhase20Rating 取六能力、四狀態、班級 9-1～3 進展與師生／親師 80/20（5-4、8-2 反向）→權重 35/10/30/25",
+      "productionSources": "src/runtime/phase20-rating-data.js、src/runtime/phase20-rating.js、src/runtime/career.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "受正式時序、交易或憑據約束",
+      "expected": "資格、期界、公告、教師／學業結算及收據不變；受控分科不冒充自然實際應考",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：21-G §三總評相關 31 項、phase20-f；25-A 未重跑長路徑，跨暑期一致性見 44",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "依本項入口與正式來源跑校曆、學業、轉入、升學或交易最短定向案例",
+      "sharedMethod": "校曆、短程合法單元和已存收據，不建自然三年或假日期存檔",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-natural"
+        },
+        {
+          "previousOrStatic": "H-browser"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "自然評等與完成顯示可沿用作對照；本輪未新增四分項獨立權重及關係反向精確數字抽查。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "CAREER-49",
+      "feature": "學生分組、畢典與空教室",
+      "group": "C",
+      "formalScope": "具正式序列→endingSequenceForStudents 排 20～22 組夏季制服、開心表情、單人置中→全員退場後畢典及空教室",
+      "productionSources": "web/phase22-ending-pages.js、web/phase22-ending-view.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "公開界線與結果不變；同槽續讀不重解析大存檔；量時間／記憶體與權威檢查",
+      "priorEvidence": {
+        "summary": "25-E baseline-touched：25-A phase22-ending 演員順序與原文分頁，未含合法完成槽之整段裝置播放；若 25-E 原列記自然樣本未驗，該句是舊候選限制。另見自然完成槽 Chromium 收據與 26-E 同原件各分頁紀錄，僅依實際覆蓋沿用。",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；e349f29a4622ce140826c7de209e8f85fc19e90d；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "隔離 Chromium 正式 DOM：同一自然封存 v3，真等 30／120 秒後切換、查閱、回焦及跨槽",
+      "sharedMethod": "正式來源模型／讀者案例及歷史代表畫面；不重查 3018 篇",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-browser"
+        },
+        {
+          "previousOrStatic": "H-animation"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "代表完成槽可讀，舊工作室有謝幕；缺正式 40–44 人全部分組、空教室與畢典的活躍播放。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "CAREER-59",
+      "feature": "新槽與覆蓋建檔、刪除確認",
+      "group": "S",
+      "formalScope": "空槽 initialize；有槽新建經兩次確認及 token；刪除亦二次確認後 session.delete→重列槽位，取消保留原槽",
+      "productionSources": "web/game.js、web/progress-worker.js、src/storage/session.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "涉及玩家槽、憑證或跨步安全",
+      "expected": "revision、永久 generation、實體 token 及原 v3 SHA 一致；不誤寫／重送",
+      "priorEvidence": {
+        "summary": "25-E baseline-touched：SAVE 補修 Chromium 覆蓋、拒絕及中斷，storage；回覆丟失另見 64；26-E 機器收據僅支持實際已驗的原件、各槽與操作。",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "previousRiskReceipt": [
+          "storage-safety.json",
+          "chromium-results.json"
+        ]
+      },
+      "minimalVerification": "隔離 Chromium 正式三槽、匯出／跨槽匯入／重開／兩分頁、CAS ABA、Worker 重建；只讀複本",
+      "sharedMethod": "短檔、Worker acknowledgement 及姓名記憶；沒有再讀大型槽",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-browser"
+        },
+        {
+          "run": "storage",
+          "testsPassed": [
+            "opening reconciliation matches both saved identities and never treats another career as success"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "既有三槽、匯入覆蓋取消與匯出不變，不能當成新生涯覆蓋及刪除雙確認實測。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "CAREER-66",
+      "feature": "姓名記憶與三槽分離",
+      "group": "S",
+      "formalScope": "新建前讀 development 名簿→優先未用名→成功建檔後 rememberCommitted 最多 4096 筆，失敗警示不抹除世界",
+      "productionSources": "src/storage/name-memory.js、web/progress-worker.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "涉及玩家槽、憑證或跨步安全",
+      "expected": "revision、永久 generation、實體 token 及原 v3 SHA 一致；不誤寫／重送",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：name-memory；25-A 實核 Pages 遊戲與 Worker 讀寫同一獨立空間，非正式槽匯入欄位；26-E 機器收據僅支持實際已驗的原件、各槽與操作。",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "previousRiskReceipt": [
+          "storage-safety.json",
+          "chromium-results.json"
+        ]
+      },
+      "minimalVerification": "隔離 Chromium 正式三槽、匯出／跨槽匯入／重開／兩分頁、CAS ABA、Worker 重建；只讀複本",
+      "sharedMethod": "短檔、Worker acknowledgement 及姓名記憶；沒有再讀大型槽",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "storage",
+          "testsPassed": [
+            "Name memory is bounded, LRU, shared independently of any save slot"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "run": "storage",
+          "testsPassed": [
+            "Opening prefers unused names across separate careers but does not rewrite saved names"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "previousOrStatic": "H-browser"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "跨局記憶及 slot 切換的各別組件有證據；缺寫入失敗警示與真實姓名庫跨槽及刪槽獨立對照。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "CAREER-67",
+      "feature": "查閱憑證過期與讀取隔離",
+      "group": "S",
+      "formalScope": "完成查閱／筆記本→以當時槽 token 讀權威資料→不符拒絕，唯讀顯示不產生升學或一般進度交易",
+      "productionSources": "web/game.js、web/progress-worker.js、src/storage/session.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "涉及玩家槽、憑證或跨步安全",
+      "expected": "公開界線與結果不變；同槽續讀不重解析大存檔；量時間／記憶體與權威檢查",
+      "priorEvidence": {
+        "summary": "25-E baseline-touched：25-A ending、completion-review-consistency；SAVE 補修三尺寸唯讀元件，尚缺實槽重載證據；26-E 機器收據僅支持實際已驗的原件、各槽與操作。",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "previousRiskReceipt": [
+          "storage-safety.json",
+          "chromium-results.json"
+        ]
+      },
+      "minimalVerification": "隔離 Chromium 正式 DOM：同一自然封存 v3，真等 30／120 秒後切換、查閱、回焦及跨槽",
+      "sharedMethod": "短檔、Worker acknowledgement 及姓名記憶；沒有再讀大型槽",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-browser"
+        },
+        {
+          "run": "storage",
+          "testsPassed": [
+            "a memoized projection requires affirmative same-token metadata and refuses an unrelated acknowledgement"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "同 token 否則拒絕的單元、原生讀回 30/120 秒和 stale 匯入在不同案例；沒有舊 UI 查閱憑證直到過期後同槽／跨槽讀源隔離。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "UI-04",
+      "feature": "月曆翻月、學期定位、今日",
+      "group": "U",
+      "formalScope": "主畫面月曆→showCalendar→createCalendarView／updateCalendarView→週一起、月份及學期切換、假期與回到今天，只查校曆不推進",
+      "productionSources": "web/game.js、web/calendar-view.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "原合法規則、入口及輸出不變：主畫面月曆→showCalendar→createCalendarView／updateCalendarView→週一起、月份及學期切換、假期與回到今天，只查校曆不推進",
+      "priorEvidence": {
+        "summary": "25-E baseline-touched：本批 test/calendar-view.test.js 月份邊界、跨年閏日、學期與假期",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "核對原裁決、證據與最終 Git 差異；只在相依改變時做定向重驗",
+      "sharedMethod": "受控資料投影及已存候選 UI 收據；新瀏覽器未開到場景",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "calendar",
+          "testsPassed": [
+            "calendar is Monday-first, July and June outside cells cannot be selected"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "run": "calendar",
+          "testsPassed": [
+            "December crosses into January; leap-day selection and today leave saved inputs untouched"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "run": "calendar",
+          "testsPassed": [
+            "G08 calendar uses legal semester jumps and vacation bands without changing game today"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "A",
+      "reasonOrRemaining": "當次正式 view 實測跨月、合法六學期、今日與不改查閱來源日期；不冒稱實機瀏覽器。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "UI-05",
+      "feature": "近期行程與已知細節連日誌",
+      "group": "U",
+      "formalScope": "月曆→upcomingCalendarItems 去重連續考日、近期三項；seenSlotsByDate 只讀已見時段，journalDates→calendar-journal 開當日日誌；未來僅固定行程",
+      "productionSources": "web/calendar-view.js、web/game.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "公開界線與結果不變；同槽續讀不重解析大存檔；量時間／記憶體與權威檢查",
+      "priorEvidence": {
+        "summary": "25-E baseline-touched：本批 test/calendar-view.test.js 驗遮蔽、去重；跨頁見20-G G08；26-E 機器收據僅支持實際已驗的原件、各槽與操作。",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "隔離 Chromium 正式 DOM：同一自然封存 v3，真等 30／120 秒後切換、查閱、回焦及跨槽",
+      "sharedMethod": "受控資料投影及已存候選 UI 收據；新瀏覽器未開到場景",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "calendar",
+          "testsPassed": [
+            "G08 only renders admitted details from witnessed slots and never from future dates"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "run": "calendar",
+          "testsPassed": [
+            "G08 important fixed agenda deduplicates consecutive exam days and never includes private data"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "三項近期、日期去重、不漏私有資料已測；欠已知日期點到當日日誌的 handler 實測。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "UI-08",
+      "feature": "AVG 字級偏好",
+      "group": "U",
+      "formalScope": "首頁／選單設定→setAvgTextSize→套用可用字級、當地偏好跨槽沿用，不改 v3",
+      "productionSources": "web/player-preferences.js、web/game.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "原合法規則、入口及輸出不變：首頁／選單設定→setAvgTextSize→套用可用字級、當地偏好跨槽沿用，不改 v3",
+      "priorEvidence": {
+        "summary": "25-E baseline-touched：本批 test/phase20-g-menu.test.js；20-G G09 重載",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "核對原裁決、證據與最終 Git 差異；只在相依改變時做定向重驗",
+      "sharedMethod": "受控資料投影及已存候選 UI 收據；新瀏覽器未開到場景",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "X",
+          "testsPassed": [
+            "UI-08 accepted text size survives view recreation with the same device storage; invalid size cannot replace it"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "run": "release",
+          "testsPassed": [
+            "20-G uses one safe, local AVG text preference and leaves music with MusicPlayer"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "A",
+      "reasonOrRemaining": "用正式偏好函式設定、生效、重開讀回、無效值拒絕；只寫裝置偏好鍵，不動存檔。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "UI-09",
+      "feature": "音樂解鎖與設定同步",
+      "group": "U",
+      "formalScope": "玩家操作允許播放→MusicPlayer→共用音樂控制與設定同步，不由筆記本重建音源",
+      "productionSources": "web/music-player.js、web/game.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "原合法規則、入口及輸出不變：玩家操作允許播放→MusicPlayer→共用音樂控制與設定同步，不由筆記本重建音源",
+      "priorEvidence": {
+        "summary": "25-E baseline-touched：20-G G09、G13；瀏覽器首次播放政策仍依裝置",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "核對原裁決、證據與最終 Git 差異；只在相依改變時做定向重驗",
+      "sharedMethod": "受控資料投影及已存候選 UI 收據；新瀏覽器未開到場景",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "release",
+          "testsPassed": [
+            "formal game screen forwards contextual track to MusicPlayer via set"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "run": "release",
+          "testsPassed": [
+            "15-E settings are clamped and tolerate blocked or broken local storage data"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "設定值邊界及正式畫面傳遞已過；此輪無 Chromium 確認手勢解鎖及偏好同步。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "UI-10",
+      "feature": "彈窗鍵盤、離開與回焦",
+      "group": "U",
+      "formalScope": "可查閱時開工具→deskDialog→focusDeskDialog→焦點限制於彈窗、Esc 關閉、回到觸發按鈕，不改進度",
+      "productionSources": "web/game.js、web/phase20-dialog.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "公開界線與結果不變；同槽續讀不重解析大存檔；量時間／記憶體與權威檢查",
+      "priorEvidence": {
+        "summary": "25-E baseline-touched：20-G D1、D4 Chromium，23 指南鍵盤收據；26-E 機器收據僅支持實際已驗的原件、各槽與操作。",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "隔離 Chromium 正式 DOM：同一自然封存 v3，真等 30／120 秒後切換、查閱、回焦及跨槽",
+      "sharedMethod": "受控資料投影及已存候選 UI 收據；新瀏覽器未開到場景",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-browser"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "沒有活頁焦點圈、鍵盤退出及回到觸發元素的同版這輪實測。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "UI-11",
+      "feature": "手機、平板、桌機方向與輸入守門",
+      "group": "U",
+      "formalScope": "啟動→classifyGameDevice→installGameDevice→手機直式 9:16、平板橫式 16:9、電腦維持桌機；方向不符令 app.inert，回正解除，分割視窗或鍵盤不改機種",
+      "productionSources": "web/device-profile.js、web/game-device.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "各入口與 SHA 同版；v3、舊預覽及有效資源共存；錯版拒絕",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：本批 test/phase22-device.test.js 測分類及方向；22-E/F 交接，實機與活躍 AVG 另驗",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "同版正式建置、資源清單與差異；有 Chromium 標記者驗公開路徑的隔離入口、離線或版本守門",
+      "sharedMethod": "受控資料投影及已存候選 UI 收據；新瀏覽器未開到場景",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "release",
+          "testsPassed": [
+            "same device contract for all slots and directions, diff across profiles"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "previousOrStatic": "H-browser"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "裝置選擇與舊三尺寸渲染可參照；本次沒有方向錯誤下 inert 與恢復的運作畫面。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "UI-12",
+      "feature": "尺寸、捲動與共用視覺",
+      "group": "U",
+      "formalScope": "建立畫面→依視窗配置主頁、開局、結算、通訊與工具→安全區、觸控、局部捲動、可見焦點及減少動態",
+      "productionSources": "web/phase20-ui.css、web/phase20-responsive.css、web/phase20-visual.css",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "各入口與 SHA 同版；v3、舊預覽及有效資源共存；錯版拒絕",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：20-G G15 b72350a70 窄至超寬 Chromium 及視覺確認；不外推原生 WebKit、縮放或所有機種",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "同版正式建置、資源清單與差異；有 Chromium 標記者驗公開路徑的隔離入口、離線或版本守門",
+      "sharedMethod": "受控資料投影及已存候選 UI 收據；新瀏覽器未開到場景",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-browser"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "舊尺寸有完成槽無溢出；未涵各共用頁面的局部捲動、焦點與安全區。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "UI-13",
+      "feature": "設定內工作室與資料館入口",
+      "group": "U",
+      "formalScope": "設定→mountStudioEntry 標題連按三次及解鎖→新分頁 ../studio/、../stories/，只記該頁生命週期狀態，不授權遊戲資料",
+      "productionSources": "web/studio-entry.js、web/game.js、scripts/assemble-three-page-candidate.mjs",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "各入口與 SHA 同版；v3、舊預覽及有效資源共存；錯版拒絕",
+      "priorEvidence": {
+        "summary": "25-E bounded：同版候選 f74d305fe1bc4a5a，根 HTML base ./preview/，既有設定連結 ../studio/ 與 ../stories/ 對應兩工具入口，文件已在同一隔離樹。未宣稱已公開或逐項測了工具內按鍵。 WPE WebKit 26.5 實測同版兩工具入口：G0904 正文「進步五名」與工作坊素材庫，0 例外。個別設定按鈕未另點。",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "同版正式建置、資源清單與差異；有 Chromium 標記者驗公開路徑的隔離入口、離線或版本守門",
+      "sharedMethod": "受控資料投影及已存候選 UI 收據；新瀏覽器未開到場景",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-browser"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "兩工具站候選能開的既有證據不等於設定標題連按三次的玩家入口。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "REL-08",
+      "feature": "暫停、取消、斷線及整檔持久續傳",
+      "group": "R",
+      "formalScope": "下載中 abort／關頁→已核大小與 SHA 的檔案留 CacheStorage→重開 status／install 跳過合格檔案",
+      "productionSources": "web/player-download-ui.js、web/player-resource-store.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "涉及快取、版本或資源可用性，並非驗證 REL-18",
+      "expected": "各入口與 SHA 同版；v3、舊預覽及有效資源共存；錯版拒絕",
+      "priorEvidence": {
+        "summary": "25-E baseline-touched：test/player-resource-store.test.mjs；24-B Chromium 暫停時保留 72 個物件",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "release-compatibility.json",
+          "supplement-chromium.json"
+        ]
+      },
+      "minimalVerification": "同版正式建置、資源清單與差異；有 Chromium 標記者驗公開路徑的隔離入口、離線或版本守門",
+      "sharedMethod": "Node 掛真正模組的 Cache/Worker 介面測項；無全量升級",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "release",
+          "testsPassed": [
+            "partial download persists; closed tab or network loss resumes whole files without re-fetch"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "run": "release",
+          "testsPassed": [
+            "pause and cancel do not discard validated files or publish incomplete pointers"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "run": "release",
+          "testsPassed": [
+            "pause within a pack persists only its verified members; resume fetches only the missing member"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "previousOrStatic": "H-micro"
+        }
+      ],
+      "decision": "A",
+      "reasonOrRemaining": "同版 Node 檢查整檔續用、保留、取消和分包暫停；舊小型正式 Cache HTTP 行為作交叉證據，不涵 REL-18 全量更新。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "REL-09",
+      "feature": "檔案驗證、有限重試與空間不足",
+      "group": "R",
+      "formalScope": "install 逐檔量測大小、SHA→一般失敗至多三次，QuotaExceededError 直接停→保留已驗資料與舊指標",
+      "productionSources": "web/player-resource-store.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "涉及快取、版本或資源可用性，並非驗證 REL-18",
+      "expected": "各入口與 SHA 同版；v3、舊預覽及有效資源共存；錯版拒絕",
+      "priorEvidence": {
+        "summary": "25-E baseline-touched：test/player-resource-store.test.mjs；24-F 故障注入、save-001-004-pages 等長壞檔",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "release-compatibility.json",
+          "supplement-chromium.json"
+        ]
+      },
+      "minimalVerification": "同版正式建置、資源清單與差異；有 Chromium 標記者驗公開路徑的隔離入口、離線或版本守門",
+      "sharedMethod": "Node 掛真正模組的 Cache/Worker 介面測項；無全量升級",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "release",
+          "testsPassed": [
+            "quota failure preserves the previously active release and does not loop retries"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "run": "release",
+          "testsPassed": [
+            "changed and added files fetched; bad hash prevents activation; old release and removals stay available"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "run": "X",
+          "testsPassed": [
+            "REL-09 persistent HTTP failure makes at most three attempts, cannot publish active, and does not store unverified content"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "A",
+      "reasonOrRemaining": "同版內容壞摘要拒用、伺服器 503 恰三次、QuotaExceeded 一次即停，保留舊 active。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "REL-10",
+      "feature": "強制更新與啟用前版本確認",
+      "group": "R",
+      "formalScope": "已安裝遇新版→寫 pending、自動 install→beforeActivate 重讀線上版本，整包完成才寫 active，失敗不換版",
+      "productionSources": "web/player-download-ui.js、web/player-resource-store.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "涉及快取、版本或資源可用性，並非驗證 REL-18",
+      "expected": "各入口與 SHA 同版；v3、舊預覽及有效資源共存；錯版拒絕",
+      "priorEvidence": {
+        "summary": "25-E baseline-touched：test/player-resource-store.test.mjs；save-001-004-pages 雙版故障注入",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "release-compatibility.json",
+          "supplement-chromium.json"
+        ]
+      },
+      "minimalVerification": "同版正式建置、資源清單與差異；有 Chromium 標記者驗公開路徑的隔離入口、離線或版本守門",
+      "sharedMethod": "Node 掛真正模組的 Cache/Worker 介面測項；無全量升級",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-micro"
+        },
+        {
+          "run": "release",
+          "testsPassed": [
+            "before activation freshness failure keeps prior release and the verified staged file"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "run": "release",
+          "testsPassed": [
+            "record disappearing before activation is not falsely marked complete"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "B",
+      "reasonOrRemaining": "既有同候選小型正式安裝實證 pending、503 保舊版、成功後才切 active；本次補足發布變更及檔案消失守門，完全不裁決全量 REL-18。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "REL-11",
+      "feature": "T/G 相鄰頁及結果分支預載",
+      "group": "R",
+      "formalScope": "T/G 正式預約載入→adjacentPages、presentationResultIds→warmFrames 預解首幕，選定後只留適用分支，不做交易",
+      "productionSources": "web/game.js、web/player-preload.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "涉及快取、版本或資源可用性，並非驗證 REL-18",
+      "expected": "各入口與 SHA 同版；v3、舊預覽及有效資源共存；錯版拒絕",
+      "priorEvidence": {
+        "summary": "25-E bounded：player-preload 定向測試覆蓋相鄰頁、分支、隊列及快取界線；整合候選另核正式讀取，不將單元證據稱所有故事逐一實跑。",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "release-compatibility.json"
+        ]
+      },
+      "minimalVerification": "同版正式建置、資源清單與差異；有 Chromium 標記者驗公開路徑的隔離入口、離線或版本守門",
+      "sharedMethod": "Node 掛真正模組的 Cache/Worker 介面測項；無全量升級",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "release",
+          "testsPassed": [
+            "preload keeps page boundaries and prioritizes next then previous"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "run": "release",
+          "testsPassed": [
+            "all eight T and four G outcomes remain candidates; selections narrow legal branches without selecting a result"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "正式 T/G 相鄰頁與各結果 ID 的候選順序及分支縮限已直接用原函式驗證，不觸發交易；正式遊戲 warmFrames 的接線未以瀏覽器補驗。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "REL-12",
+      "feature": "P 線性頁面預載及換槽清理",
+      "group": "R",
+      "formalScope": "P 已保存腳本與頁碼→adjacentPages→warmFrames；換槽 clearPresentationBuffers 清解析及圖片佇列，保留下載快取",
+      "productionSources": "web/game.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "涉及快取、版本或資源可用性，並非驗證 REL-18",
+      "expected": "各入口與 SHA 同版；v3、舊預覽及有效資源共存；錯版拒絕",
+      "priorEvidence": {
+        "summary": "25-E bounded：player-preload 定向測試覆蓋相鄰頁、分支、隊列及快取界線；整合候選另核正式讀取，不將單元證據稱所有故事逐一實跑。",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "release-compatibility.json"
+        ]
+      },
+      "minimalVerification": "同版正式建置、資源清單與差異；有 Chromium 標記者驗公開路徑的隔離入口、離線或版本守門",
+      "sharedMethod": "Node 掛真正模組的 Cache/Worker 介面測項；無全量升級",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "release",
+          "testsPassed": [
+            "rapid navigation drops obsolete queued work; at most one active decode on a constrained device"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "已測過期佇列放棄；沒覆核 P 真實腳本頁碼和換槽時保留原下載快取。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "REL-13",
+      "feature": "裝置記憶體預算與演出緩衝",
+      "group": "R",
+      "formalScope": "profile、deviceMemory→preloadBudget→佇列與 evictPresentationCache；保護當前圖，新請求取代過時工作",
+      "productionSources": "web/player-preload.js、web/scene-background.js、web/story-portraits.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "涉及快取、版本或資源可用性，並非驗證 REL-18",
+      "expected": "各入口與 SHA 同版；v3、舊預覽及有效資源共存；錯版拒絕",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：test/player-preload.test.js 低記憶體／連翻；24-F 僅取樣 JS heap",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "release-compatibility.json",
+          "supplement-chromium.json"
+        ]
+      },
+      "minimalVerification": "同版正式建置、資源清單與差異；有 Chromium 標記者驗公開路徑的隔離入口、離線或版本守門",
+      "sharedMethod": "Node 掛真正模組的 Cache/Worker 介面測項；無全量升級",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "release",
+          "testsPassed": [
+            "constrained devices use a lower decode budget and visible resources survive eviction"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "run": "release",
+          "testsPassed": [
+            "rapid navigation drops obsolete queued work; at most one active decode on a constrained device"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "A",
+      "reasonOrRemaining": "同版低裝置解碼預算、保留顯示資源、舊工作汰換與單路併發守門。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "REL-14",
+      "feature": "設定內分項用量、檢查更新與單檔修復",
+      "group": "R",
+      "formalScope": "設定→mountPlayerResourceSettings→resourceInventory 去重列示，檢查更新導回入口，深驗失敗帶 repair-player-assets 補檔",
+      "productionSources": "web/player-resource-settings.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "涉及快取、版本或資源可用性，並非驗證 REL-18",
+      "expected": "各入口與 SHA 同版；v3、舊預覽及有效資源共存；錯版拒絕",
+      "priorEvidence": {
+        "summary": "25-E baseline-touched：test/player-resource-store.test.mjs；24-D 與 save-001-004-pages 缺件補抓",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "release-compatibility.json",
+          "supplement-chromium.json"
+        ]
+      },
+      "minimalVerification": "同版正式建置、資源清單與差異；有 Chromium 標記者驗公開路徑的隔離入口、離線或版本守門",
+      "sharedMethod": "Node 掛真正模組的 Cache/Worker 介面測項；無全量升級",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "release",
+          "testsPassed": [
+            "resource management counts each stored byte once and removes only its own regenerable files"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "run": "release",
+          "testsPassed": [
+            "deep validation catches damage despite the expected local header and repairs only that file"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "run": "X",
+          "testsPassed": [
+            "REL-14/15 actual settings handlers preserve correct history on canceled clearing, scope repair to this entry and block other-tab clearing"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "A",
+      "reasonOrRemaining": "正式設定 handler 顯示分項、手動檢查留原入口、同尺寸損毀以 repair flag 轉向；實際 store 驗證只補壞檔。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "REL-15",
+      "feature": "雙確認清除與存檔隔離",
+      "group": "R",
+      "formalScope": "清除→兩次確認→mutation 鎖、詢問 other-player-tabs→無其他分頁才撤銷 active、清本站可下載物→回下載頁，保留 IDB 與偏好",
+      "productionSources": "web/player-resource-settings.js、web/player-resource-store.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "涉及玩家槽、憑證或跨步安全",
+      "expected": "各入口與 SHA 同版；v3、舊預覽及有效資源共存；錯版拒絕",
+      "priorEvidence": {
+        "summary": "25-E baseline-touched：test/player-resource-store.test.mjs；24-D 三槽 token、外貌、姓名、偏好比對",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "release-compatibility.json",
+          "supplement-chromium.json"
+        ]
+      },
+      "minimalVerification": "同版正式建置、資源清單與差異；有 Chromium 標記者驗公開路徑的隔離入口、離線或版本守門",
+      "sharedMethod": "Node 掛真正模組的 Cache/Worker 介面測項；無全量升級",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "X",
+          "testsPassed": [
+            "REL-14/15 actual settings handlers preserve correct history on canceled clearing, scope repair to this entry and block other-tab clearing"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "run": "release",
+          "testsPassed": [
+            "download and clear share a root-specific mutation lock"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "真正 handler 在受控 DOM 驗雙確認、其他頁拒絕、保留非本站快取、不碰 IDB；未在 Chromium 用實際三槽作清除前後對帳。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "REL-20",
+      "feature": "站根資源鎖與回收舊快取",
+      "group": "R",
+      "formalScope": "withResourceMutation 串行安裝與清除；安裝後 reclaimRetired 保留 active、previous 及活分頁，遇 pending／未固定分頁停止回收",
+      "productionSources": "web/player-resource-store.js、web/player-resource-sw.js、test/player-resource-store.test.mjs",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "涉及快取、版本或資源可用性，並非驗證 REL-18",
+      "expected": "各入口與 SHA 同版；v3、舊預覽及有效資源共存；錯版拒絕",
+      "priorEvidence": {
+        "summary": "25-E bounded：同版發行資源工具 25/25；精確核對站根鎖、共用 bytes 同值去重、清除只碰可重建資源、空間不足或啟用前版本變更保留先前版本。未清真實存檔。",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "release-compatibility.json",
+          "supplement-chromium.json"
+        ]
+      },
+      "minimalVerification": "同版正式建置、資源清單與差異；有 Chromium 標記者驗公開路徑的隔離入口、離線或版本守門",
+      "sharedMethod": "Node 掛真正模組的 Cache/Worker 介面測項；無全量升級",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "release",
+          "testsPassed": [
+            "download and clear share a root-specific mutation lock"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "run": "X",
+          "testsPassed": [
+            "REL-20 reclaim is locked, pauses for pending/unpinned clients, and keeps active, previous and pinned releases"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "A",
+      "reasonOrRemaining": "正式 SW 訊息 handler 驗 pending 和未 pinned 分頁不回收、保留 active/previous/活分頁及使用同一鎖。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "REL-21",
+      "feature": "遊玩中缺件停止與恢復",
+      "group": "R",
+      "formalScope": "固定清單內檔案讀失敗→503、通知 owner→resourceBlocked、app.inert 停操作→重新檢查資源；不改槽",
+      "productionSources": "web/player-resource-sw.js、web/game.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "涉及快取、版本或資源可用性，並非驗證 REL-18",
+      "expected": "各入口與 SHA 同版；v3、舊預覽及有效資源共存；錯版拒絕",
+      "priorEvidence": {
+        "summary": "25-E baseline-touched：24-E 缺 P 檔停用與恢復；save-001-004-pages 離線缺件回驗",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "release-compatibility.json",
+          "supplement-chromium.json"
+        ]
+      },
+      "minimalVerification": "同版正式建置、資源清單與差異；有 Chromium 標記者驗公開路徑的隔離入口、離線或版本守門",
+      "sharedMethod": "Node 掛真正模組的 Cache/Worker 介面測項；無全量升級",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "X",
+          "testsPassed": [
+            "REL-21 a missing pinned digest returns 503 and notifies the owning player rather than requesting network"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "正式 SW 缺固定摘要回 503 與擁有者通知已實測；缺真實遊玩頁的停操作、再次校驗與不改槽前後對照。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "REL-22",
+      "feature": "本地音訊範圍請求",
+      "group": "R",
+      "formalScope": "MusicPlayer 讀 Ogg→SW serveRange 從固定 digest 回傳 206 或非法範圍 416；不額外寫槽",
+      "productionSources": "web/player-resource-sw.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "涉及快取、版本或資源可用性，並非驗證 REL-18",
+      "expected": "各入口與 SHA 同版；v3、舊預覽及有效資源共存；錯版拒絕",
+      "priorEvidence": {
+        "summary": "25-E baseline-touched：全域稽核10項 G-03 快取 home.ogg 206；本次校對 SW、7 首 Ogg",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "release-compatibility.json",
+          "supplement-chromium.json"
+        ]
+      },
+      "minimalVerification": "同版正式建置、資源清單與差異；有 Chromium 標記者驗公開路徑的隔離入口、離線或版本守門",
+      "sharedMethod": "Node 掛真正模組的 Cache/Worker 介面測項；無全量升級",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "X",
+          "testsPassed": [
+            "REL-22 pinned local Ogg serves bounded normal, open and suffix ranges, refuses invalid ranges and does not fetch HTTP"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "A",
+      "reasonOrRemaining": "正式 SW 在受控 Cache 實測 Ogg MIME、普通／末端／開放範圍 206、錯誤 416、精確位元組且無網路。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "UI-51",
+      "feature": "目錄、相關章節、手機收合及鍵盤操作",
+      "group": "U",
+      "formalScope": "指南→renderCareerGuide→career-guide-chapter 或相關連結→切章與焦點移動，手機可收合目錄",
+      "productionSources": "web/career-guide.js、web/game.js",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "各入口與 SHA 同版；v3、舊預覽及有效資源共存；錯版拒絕",
+      "priorEvidence": {
+        "summary": "25-E baseline-touched：23 發布與驗收 4a25c7c05、現役位元核對、本批 test/phase20-g-guide.test.js",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "同版正式建置、資源清單與差異；有 Chromium 標記者驗公開路徑的隔離入口、離線或版本守門",
+      "sharedMethod": "受控資料投影及已存候選 UI 收據；新瀏覽器未開到場景",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "release",
+          "testsPassed": [
+            "20-G mount handles guide-only toggle and optional focus without dispatching a game action"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "previousOrStatic": "H-browser"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "舊版同候選首頁及離線暫停入口有證據；本輪未補章節與相關連結的手機收合、鍵盤焦點全流程。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "STORY-33",
+      "feature": "故事資料館 T/G 與 P 正式檢索及唯讀閱讀",
+      "group": "C",
+      "formalScope": "由玩家支援連結至 /stories/→T/G 依學期、主題、池檢索並 selectStory 驗單篇後讀正文選項與結果，P 經 pReaderFilters、loadPStory 分類線性閱讀。只讀共用核准故事，不回寫生涯",
+      "productionSources": "story-reader/reader.js、scripts/three-page-pages-delta/index-delta.mjs",
+      "playerReachable": "可依母表路徑使用；正式條件不變",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "各入口與 SHA 同版；v3、舊預覽及有效資源共存；錯版拒絕",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：test/story-reader-ui.test.js 11 項、test/p-stage-a-reader.test.js 5 項，19-F 兩入口歷史驗收及本次 3,018 原稿比對。已發布指玩家可聯外閱讀",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "同版正式建置、資源清單與差異；有 Chromium 標記者驗公開路徑的隔離入口、離線或版本守門",
+      "sharedMethod": "正式來源模型／讀者案例及歷史代表畫面；不重查 3018 篇",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "release",
+          "testsPassed": [
+            "search title, ID, summary and combined semester/topic/pool filters"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "run": "release",
+          "testsPassed": [
+            "detail must match index and have four choices and eight results"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "previousOrStatic": "H-browser"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "現行 T/G 搜索與分支資料契約通過；同候選歷史至少能查閱一篇 T/G，P 獨立正式索引檢索與閱讀未新增。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "EXTRA-02",
+      "feature": "工作室特殊畫面十類示範",
+      "group": "C",
+      "formalScope": "/studio/ 特殊畫面展示→showUi4Preview→ui4FixtureBody→電話、即時訊息、公告、電子郵件、新聞、學期、學年、中斷、結局與不可逆操作警示，標示示範，無覆蓋或結算交易",
+      "productionSources": "web/studio.js、web/story-formats.js",
+      "playerReachable": "工作室展示，不是生涯交易",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "各入口與 SHA 同版；v3、舊預覽及有效資源共存；錯版拒絕",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：工作室整合部署收據 0b4f9c8c8 兩尺寸十例，22 施工交接保留獨立頁籤；83a05b462 回讀 UI4_CASES 十項",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "同版正式建置、資源清單與差異；有 Chromium 標記者驗公開路徑的隔離入口、離線或版本守門",
+      "sharedMethod": "正式來源模型／讀者案例及歷史代表畫面；不重查 3018 篇",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-matrix"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "原十類已有設計與示例，未核對候選完整示範入口與不交易。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "EXTRA-03",
+      "feature": "工作室七種背景音樂試聽",
+      "group": "C",
+      "formalScope": "/studio/ 背景音樂試聽→showMusicPreview→music-preview-track 驗證曲目→MusicPlayer 選曲、音量與開關，store 為 null，不寫遊戲音量偏好",
+      "productionSources": "web/studio.js、web/music-player.js",
+      "playerReachable": "工作室展示，不是生涯交易",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "各入口與 SHA 同版；v3、舊預覽及有效資源共存；錯版拒絕",
+      "priorEvidence": {
+        "summary": "25-E baseline-touched：0b4f9c8c8 兩尺寸七首 OGG 播放進度，現役 studio.r-7d1563d9b090e183.js 仍沿用七曲，不聲稱跨分頁控制",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "同版正式建置、資源清單與差異；有 Chromium 標記者驗公開路徑的隔離入口、離線或版本守門",
+      "sharedMethod": "正式來源模型／讀者案例及歷史代表畫面；不重查 3018 篇",
+      "newOrCrosscheckedEvidence": [
+        {
+          "run": "release",
+          "testsPassed": [
+            "15-E seven CC0 tracks have unique production audio keys and provenance"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        },
+        {
+          "run": "release",
+          "testsPassed": [
+            "15-E settings are clamped and tolerate blocked or broken local storage data"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "實測七曲與音量邊界；本輪未試演工作室試聽、切曲及不污染遊戲偏好。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "EXTRA-04",
+      "feature": "工作室正式故事排練、選角與版本拒讀",
+      "group": "C",
+      "formalScope": "/studio/ AVG 正式故事→loadAvgIndex／openPAvgCatalog→chooseAvgDraftStory→確認試演；T/G 查單篇版本、選角、G 季節服裝、四選與結果切換，P 固定該篇演員、逐頁重播，合成示範另列，不抽生涯結果",
+      "productionSources": "web/studio.js、web/story-performance-preview.js、web/story-preview-cast.js、web/p-story-avg.js",
+      "playerReachable": "工作室展示，不是生涯交易",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "各入口與 SHA 同版；v3、舊預覽及有效資源共存；錯版拒絕",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：S03 桌機及手機 T1-001、G0904、P1-001；19-F f3c2dda99 工作室八篇兩尺寸，舊 G0904 拒讀並可恢復；非全庫重播",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "同版正式建置、資源清單與差異；有 Chromium 標記者驗公開路徑的隔離入口、離線或版本守門",
+      "sharedMethod": "正式來源模型／讀者案例及歷史代表畫面；不重查 3018 篇",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-browser"
+        },
+        {
+          "run": "release",
+          "testsPassed": [
+            "nine preview subjects update words without changing the cached manuscript or story rules"
+          ],
+          "receipt": "research/phase27b-formal/remaining71-node.log"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "沒補正式 T/G 選角／選項、P 演員與拒錯版的同一工具入口。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "EXTRA-05",
+      "feature": "工作室自由演出、設定抽屜及輸入保護",
+      "group": "C",
+      "formalScope": "/studio/ AVG→openAvgMode→正式或自由各自首開抽屜；syncDrawer 鎖舞台，確認同篇保頁碼、異篇重設；自由 showFreePreview 選場景、人物、服裝、表情、背景、音樂與示範對話，僅工作室狀態",
+      "productionSources": "web/studio.js、web/scene-preview.js、web/ui2-preview.js",
+      "playerReachable": "工作室展示，不是生涯交易",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "各入口與 SHA 同版；v3、舊預覽及有效資源共存；錯版拒絕",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：S01、S04～06 及 0b4f9c8c8 兩尺寸驗節點、翻頁、捲動與鍵盤模擬；22 施工交接保留六種自由示範及原場景操作",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "同版正式建置、資源清單與差異；有 Chromium 標記者驗公開路徑的隔離入口、離線或版本守門",
+      "sharedMethod": "正式來源模型／讀者案例及歷史代表畫面；不重查 3018 篇",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-matrix"
+        }
+      ],
+      "decision": "D",
+      "reasonOrRemaining": "缺現行抽屜防舞台輸入及同篇保頁／換篇重置的瀏覽器操作。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "EXTRA-06",
+      "feature": "工作室系統演出第四分類及唯讀試演",
+      "group": "C",
+      "formalScope": "/studio/ AVG 正式故事→系統演出五組搜尋→openSystemCatalog→47 固定項、14 池 504 則逐則選情境→renderSystemPreview；開場、學期、年度卡、學籍、日誌外提示、結算及 40～44 人謝幕等只用正式來源或明標樣本，無存檔、抽選、錄取與封存交易",
+      "productionSources": "web/studio.js、web/system-performance-preview.js、web/system-preview-context.js、web/system-preview-panels.js",
+      "playerReachable": "工作室展示，不是生涯交易",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "各入口與 SHA 同版；v3、舊預覽及有效資源共存；錯版拒絕",
+      "priorEvidence": {
+        "summary": "25-E baseline-retained：專項 A 59000522e 及四尺寸 Chromium 核八類原佔位、43 人謝幕、試演隔離；本批 61 項初頁渲染，來源表頭問題見 EXTRA-07",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "同版正式建置、資源清單與差異；有 Chromium 標記者驗公開路徑的隔離入口、離線或版本守門",
+      "sharedMethod": "正式來源模型／讀者案例及歷史代表畫面；不重查 3018 篇",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-studio"
+        },
+        {
+          "previousOrStatic": "H-browser"
+        }
+      ],
+      "decision": "B",
+      "reasonOrRemaining": "原四尺寸實際試演及來源編目既有驗收；主要工作室及系統投影四 blob 不變，同候選代表系統試演留有證據。",
+      "productChanged": false,
+      "blocksG3": false
+    },
+    {
+      "id": "EXTRA-07",
+      "feature": "工作室系統演出來源版本與可見文字",
+      "group": "C",
+      "formalScope": "系統試演→renderSystemPreview 顯示來源名稱、當版編號及唯讀警語，保留內部欄位",
+      "productionSources": "web/system-performance-preview.js、web/studio.js",
+      "playerReachable": "工作室展示，不是生涯交易",
+      "riskSurface": "主要為唯讀投影、畫面或裝置控制",
+      "expected": "各入口與 SHA 同版；v3、舊預覽及有效資源共存；錯版拒絕",
+      "priorEvidence": {
+        "summary": "25-E preserved：25-A 修補 38f5ba5dc 為候選祖先；不等於原網已部署或所有歷史情境重跑。修前 /studio/ 選系統試演→renderSystemPreview 把內部 item.source 原樣輸出且缺可見來源版本，未達使用者要求的自然標示；保留正式出處及隔離警語。主線與 83a05b462 的 system-performance-preview.r-7d1563d9b090e183.js 同樣輸出；61 項中 8 顯示批次號、55 顯示檔名，兩者重疊 2 項；test/phase22-system-preview.test.js 補前失敗。修後通過，見結案報告 38f5ba5dc",
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "previousRiskReceipt": [
+          "chromium-results.json",
+          "test-coverage.json"
+        ]
+      },
+      "minimalVerification": "同版正式建置、資源清單與差異；有 Chromium 標記者驗公開路徑的隔離入口、離線或版本守門",
+      "sharedMethod": "正式來源模型／讀者案例及歷史代表畫面；不重查 3018 篇",
+      "newOrCrosscheckedEvidence": [
+        {
+          "previousOrStatic": "H-studio"
+        },
+        {
+          "previousOrStatic": "H-browser"
+        }
+      ],
+      "decision": "B",
+      "reasonOrRemaining": "來源版本可見文字與唯讀警語在 25-A 修復收據已驗；兩版系統試演來源 blob 相同。保留非本次畫面測試標示。",
+      "productChanged": false,
+      "blocksG3": false
+    }
+  ],
+  "existingReds": [
+    {
+      "id": "CORE-10",
+      "assertion": "test/annual.test.js:98",
+      "previous": "同候選不同選項的當日終點 snapshot 未符合差異斷言；年度門檻、無四年、正反交易及自然年度實績另有正向收據。",
+      "new": "測試子程序 SIGKILL，未到原斷言，不能說本輪重現或通過。",
+      "defect": "無證據指向合法自然封班失敗；當日粒度的快照差異仍未釐清，原斷言保留。"
+    },
+    {
+      "id": "CAREER-41",
+      "assertion": "test/reviews.test.js:26（等同比較約 :32）",
+      "previous": "既有同候選結果：確認與再載入另留一筆無數值異動的政策收據，舊測試期望整個 numeric 字節結構不變。六學期回顧、未讀阻擋與只讀證據另存。",
+      "new": "測試子程序 SIGKILL，未到原斷言，不能說本輪重現或通過。",
+      "defect": "既有證據偏向舊斷言對政策收據的預期不同；不改斷言或正式規則，仍列待查。"
+    }
+  ],
+  "confirmedProductDefects": [],
+  "productCodeChanged": false,
+  "rel18NotTested": true,
+  "g3BlockersUnchanged": [
+    "REL-18"
+  ],
+  "readyFor27C": false
+}

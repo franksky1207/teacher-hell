@@ -1,0 +1,42 @@
+=== first (driver startup) ===
+Traceback (most recent call last):
+  File "<work>/browser.py", line 17, in <module>
+    with sync_playwright() as pw:
+         ^^^^^^^^^^^^^^^^^
+  File "<playwright>/playwright/sync_api/_context_manager.py", line 79, in __enter__
+    playwright = self._playwright
+                 ^^^^^^^^^^^^^^^^
+AttributeError: 'PlaywrightContextManager' object has no attribute '_playwright'
+Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<Connection.run.<locals>.init() done, defined at <playwright>/playwright/_impl/_connection.py:343> exception=Exception('Connection.init: Connection closed while reading from the driver')>
+Traceback (most recent call last):
+  File "<playwright>/playwright/_impl/_connection.py", line 344, in init
+    self.playwright_future.set_result(await self._root_object.initialize())
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<playwright>/playwright/_impl/_connection.py", line 285, in initialize
+    await self._channel.send(
+  File "<playwright>/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<playwright>/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+Exception: Connection.init: Connection closed while reading from the driver
+
+=== second (sequential, launch) ===
+Traceback (most recent call last):
+  File "<work>/browser.py", line 18, in <module>
+    browser=pw.chromium.launch(executable_path=str(chrome),args=['--no-sandbox','--disable-gpu']);data['browser']=browser.version
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<playwright>/playwright/sync_api/_generated.py", line 16702, in launch
+    self._sync(
+  File "<playwright>/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "<playwright>/playwright/_impl/_browser_type.py", line 97, in launch
+    await self._channel.send(
+  File "<playwright>/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<playwright>/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+Exception: BrowserType.launch: Connection closed while reading from the driver

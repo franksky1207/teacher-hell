@@ -2,9 +2,10 @@
   "candidate": "e5ac63f68ba5e721c793245202d174a0e5db66bd",
   "priorUnverifiedCount": 75,
   "initial75Stats": {
-    "非阻擋型未驗證限制": 71,
+    "有效證據可沿用": 9,
+    "新補驗通過": 11,
+    "非阻擋型未驗證限制": 52,
     "有效證據可沿用（具非阻擋限制）": 2,
-    "有效證據可沿用": 1,
     "明確 G3 放行阻擋": 1
   },
   "initial75": [
@@ -13,11 +14,12 @@
       "feature": "三難度與年資",
       "scope": "src/runtime/schedule.js、src/player/phase21d-balance.js；25-A:3／25-E:3",
       "previous": "unverified",
-      "finalClassification": "非阻擋型未驗證限制",
-      "risk": "較低",
-      "reason": "候選正式 Node 已驗證九科、三難度、第一日、40 人與 V3 回讀；這筆測試沒有逐欄驗年資與難度顯示，留作非阻擋限制。",
+      "finalClassification": "有效證據可沿用",
+      "risk": "已受控",
+      "reason": "沿用全九科三難度真實開局快照與 V3 往返；未把本次未啟動的難度畫面測試計入。",
       "evidence": [
-        "supplement-node.json"
+        "supplement-node.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 3,
@@ -25,6 +27,10 @@
         "references": [
           "legacy"
         ]
+      },
+      "remaining71Review": {
+        "class": "B",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -32,12 +38,13 @@
       "feature": "唯讀月曆與已見紀錄",
       "scope": "web/calendar-view.js、web/game.js；25-A:13／25-E:13",
       "previous": "unverified",
-      "finalClassification": "非阻擋型未驗證限制",
-      "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "finalClassification": "新補驗通過",
+      "risk": "已受控",
+      "reason": "日曆以受控已見時段及日誌鍵驗證，不洩漏未見細節，切換不改今天；實際日誌跳轉屬 UI-05。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 13,
@@ -45,6 +52,10 @@
         "references": [
           "legacy"
         ]
+      },
+      "remaining71Review": {
+        "class": "A",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -52,12 +63,13 @@
       "feature": "寒暑輔、長假分段及週方向",
       "scope": "src/runtime/schedule.js、src/runtime/p-career-state.js、web/system-calendar-view.js；25-A:17／25-E:17",
       "previous": "unverified",
-      "finalClassification": "非阻擋型未驗證限制",
-      "risk": "中",
-      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "finalClassification": "有效證據可沿用",
+      "risk": "已受控",
+      "reason": "既有正式 P2 週進度暫停、存方向續行且不重抽，新測六學期、寒暑輔分段；未涵跨年暑輔重播。",
       "evidence": [
         "targeted-regression.log",
-        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        "docs/25-C-E-學測修正後原生涯續驗收據.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 17,
@@ -65,6 +77,10 @@
         "references": [
           "legacy"
         ]
+      },
+      "remaining71Review": {
+        "class": "B",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -74,10 +90,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "中",
-      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "reason": "前例是一般週快轉停續；缺同任務多篇 P2 完讀後自動續行及四狀態摘要逐一對帳。",
       "evidence": [
         "targeted-regression.log",
-        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        "docs/25-C-E-學測修正後原生涯續驗收據.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 18,
@@ -85,6 +102,10 @@
         "references": [
           "legacy"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -117,10 +138,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "中",
-      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "reason": "已有春節區間／抽選分池證據；缺六日完成收據與初五摘要逐筆核對。",
       "evidence": [
         "targeted-regression.log",
-        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        "docs/25-C-E-學測修正後原生涯續驗收據.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 23,
@@ -128,6 +150,10 @@
         "references": [
           "legacy"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -137,10 +163,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "中",
-      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "reason": "校曆已展示 6/1、6/29；aftercare 檔進程中止，未複核每週 P6 中斷與同一進度續行。",
       "evidence": [
         "targeted-regression.log",
-        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        "docs/25-C-E-學測修正後原生涯續驗收據.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 25,
@@ -148,6 +175,10 @@
         "references": [
           "legacy"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -157,10 +188,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "中",
-      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "reason": "未複核同日延後後重開、逐張確認及四狀態安全結果；不以節次存檔替代完整用卡。",
       "evidence": [
         "targeted-regression.log",
-        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        "docs/25-C-E-學測修正後原生涯續驗收據.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 34,
@@ -168,6 +200,10 @@
         "references": [
           "legacy"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -177,10 +213,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "中",
-      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "reason": "缺重啟後同一抽定結果及實際 ack；notebook-rescue 檔未跑至案例。",
       "evidence": [
         "targeted-regression.log",
-        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        "docs/25-C-E-學測修正後原生涯續驗收據.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 36,
@@ -188,6 +225,10 @@
         "references": [
           "legacy"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -217,10 +258,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "中",
-      "reason": "接觸正式槽或姓名記憶／查閱憑據；核心原生 CAS、三槽隔離、失敗不誤報已有證據，這一列附加邊界仍未完整同版實測。沒有已知可破壞玩家存檔的具體證據。",
+      "reason": "通過 LRU、開局跨局偏好及舊名不改；沒有原生 Worker 真正寫入成功／取消時的姓名資料庫前後對帳。",
       "evidence": [
         "storage-safety.json",
-        "chromium-results.json"
+        "chromium-results.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 44,
@@ -230,6 +272,10 @@
           "v5",
           "archiveSafety"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -239,10 +285,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "中",
-      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "reason": "自主接觸計算套件進程中止，未確認 12 筆上限、保護格、知情與不具動機的負例組合。",
       "evidence": [
         "targeted-regression.log",
-        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        "docs/25-C-E-學測修正後原生涯續驗收據.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 55,
@@ -250,6 +297,10 @@
         "references": [
           "legacy"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -259,10 +310,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "中",
-      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "reason": "正式 G 結果映射保 RNG 通過；新增 NPC／導師效果至公開關係歷史未同程核對。",
       "evidence": [
         "targeted-regression.log",
-        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        "docs/25-C-E-學測修正後原生涯續驗收據.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 58,
@@ -271,6 +323,10 @@
           "legacy",
           "reading"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -280,10 +336,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "reason": "圖表未知與真零分開；沒有實際 18 項姓名冊歷史、排序熱力圖及細節揭露畫面。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 59,
@@ -292,6 +349,10 @@
           "legacy",
           "reading"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -301,10 +362,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "中",
-      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "reason": "權重／事件 ticket 已測；有效頁證據與正式寫入每人至多一筆尚欠。",
       "evidence": [
         "targeted-regression.log",
-        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        "docs/25-C-E-學測修正後原生涯續驗收據.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 73,
@@ -312,6 +374,10 @@
         "references": [
           "legacy"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -321,10 +387,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "reason": "核對三種核定 10 頁原文與結束鍵；舊合成樁件 source 無 order，投影返回 null，未以真實異動重播。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 87,
@@ -332,6 +399,10 @@
         "references": [
           "legacy"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -341,10 +412,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "reason": "既有動畫轉向守門不能替代活躍 AVG 中段的頁碼、選項及 commit；本次沒到瀏覽器場景。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 88,
@@ -354,6 +426,10 @@
           "v5",
           "archiveSafety"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -363,10 +439,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "reason": "舊版首日曾測控制、重播及重載；候選僅沿用離線 C06/A01 代表與觸發資料，這次未測兩版播放器變動後的活躍控制。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 140,
@@ -374,6 +451,10 @@
         "references": [
           "legacy"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -383,10 +464,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "reason": "舊 OGG 端到端有時間證據，但播放器 blob 已變；本輪只測音量偏好及共用入口，不能宣告同步實測通過。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 142,
@@ -394,6 +476,10 @@
         "references": [
           "legacy"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -403,10 +489,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "reason": "舊完成槽顯示／封存與同日入離班歷史有證據，缺名冊過濾、座號與封存三者的現行畫面交叉檢查。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 147,
@@ -415,6 +502,10 @@
           "legacy",
           "reading"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -424,10 +515,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "reason": "已有只讀人物頁；未新增驗證學生、照顧者雙向連結及回到指定事件。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 148,
@@ -436,6 +528,10 @@
           "legacy",
           "reading"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -445,10 +541,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "reason": "分科表和校內成績區分；缺具正式公告分科多科備份的實際原分及逐人 60 級分顯示。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 154,
@@ -457,6 +554,10 @@
           "legacy",
           "reading"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -466,10 +567,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "reason": "測日期、線性事件與安全輸出；缺組合搜尋、人物／學期、分頁、返回及只讀 UI 全路徑。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 157,
@@ -478,6 +580,10 @@
           "legacy",
           "reading"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -487,10 +593,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "reason": "救命卡投影 suite 沒跑到；未證實逐筆認領與日終值的現行投影。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 160,
@@ -499,6 +606,10 @@
           "legacy",
           "reading"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -508,10 +619,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "reason": "日誌查閱部分已測，三類救命卡歷史收據沒有全部驗到。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 161,
@@ -520,6 +632,10 @@
           "legacy",
           "reading"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -527,12 +643,13 @@
       "feature": "段考與學期總表六學期按鈕對應",
       "scope": "web/phase20-academics.js；25-A:162／25-E:162",
       "previous": "unverified",
-      "finalClassification": "非阻擋型未驗證限制",
-      "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "finalClassification": "新補驗通過",
+      "risk": "已受控",
+      "reason": "當次原正式段考與學期六索引映射、考試列表及公告前遮蔽通過。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 162,
@@ -541,6 +658,10 @@
           "legacy",
           "reading"
         ]
+      },
+      "remaining71Review": {
+        "class": "A",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -550,10 +671,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "reason": "人工投影有公告模考與資格；未核全班模考平均趨勢及原因的正式 UI 整合。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 163,
@@ -562,6 +684,10 @@
           "legacy",
           "reading"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -571,10 +697,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "reason": "25-A 修過離班路由，但人物 UI blob 後續有變，本輪未驗修正對應畫面。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 164,
@@ -583,6 +710,10 @@
           "legacy",
           "reading"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -592,10 +723,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "reason": "既有讀取人物頁，缺同版立繪兩路、至多三筆已知事實及無立繪替代連續驗。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 167,
@@ -604,6 +736,10 @@
           "legacy",
           "reading"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -613,10 +749,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "中",
-      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "reason": "正式學業政策 blob 未變，舊 H2 有證據；本輪學籍高三考次與 40/30/30 的整合 suite 未到案例。",
       "evidence": [
         "targeted-regression.log",
-        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        "docs/25-C-E-學測修正後原生涯續驗收據.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 177,
@@ -624,6 +761,10 @@
         "references": [
           "legacy"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -631,12 +772,13 @@
       "feature": "補考、重修、補修及學年再核",
       "scope": "src/runtime/academics.js；25-A:181／25-E:181",
       "previous": "unverified",
-      "finalClassification": "非阻擋型未驗證限制",
-      "risk": "中",
-      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "finalClassification": "有效證據可沿用",
+      "risk": "已受控",
+      "reason": "既有同候選正式收據驗補考期效、實際學時重修／補修、學年重查、退班和重送拒絕；不宣稱自然逐分支全跑。",
       "evidence": [
         "targeted-regression.log",
-        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        "docs/25-C-E-學測修正後原生涯續驗收據.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 181,
@@ -644,6 +786,10 @@
         "references": [
           "legacy"
         ]
+      },
+      "remaining71Review": {
+        "class": "B",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -653,10 +799,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "中",
-      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "reason": "120 結業下限與資格正反例、自然完成均有；本輪五月正式僅一次審查及凍結未重現。",
       "evidence": [
         "targeted-regression.log",
-        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        "docs/25-C-E-學測修正後原生涯續驗收據.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 182,
@@ -664,6 +811,10 @@
         "references": [
           "legacy"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -673,10 +824,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "中",
-      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "reason": "正式雙階段、獨立公布有歷史證據；本輪沒有 4+2 各考次收據鏈。",
       "evidence": [
         "targeted-regression.log",
-        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        "docs/25-C-E-學測修正後原生涯續驗收據.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 183,
@@ -684,6 +836,10 @@
         "references": [
           "legacy"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -693,10 +849,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "中",
-      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "reason": "舊 H3 禁止封存分數入資格；本輪沒核完整 T/G 真實候選與到考缺席對帳。",
       "evidence": [
         "targeted-regression.log",
-        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        "docs/25-C-E-學測修正後原生涯續驗收據.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 187,
@@ -704,6 +861,10 @@
         "references": [
           "legacy"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -711,12 +872,13 @@
       "feature": "英聽考務與公告",
       "scope": "src/calendar/admissions.js、src/academics/admissions.js；25-A:188／25-E:188",
       "previous": "unverified",
-      "finalClassification": "非阻擋型未驗證限制",
-      "risk": "中",
-      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "finalClassification": "有效證據可沿用",
+      "risk": "已受控",
+      "reason": "既有正式英聽公告守門及第二次到考不增加成績契約；校曆版本與英聽排程未變，未將第二次當成雙成績實測。",
       "evidence": [
         "targeted-regression.log",
-        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        "docs/25-C-E-學測修正後原生涯續驗收據.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 188,
@@ -724,6 +886,10 @@
         "references": [
           "legacy"
         ]
+      },
+      "remaining71Review": {
+        "class": "B",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -731,12 +897,13 @@
       "feature": "學生意向與具名志願排序",
       "scope": "src/academics/campus-preferences.js、src/academics/admissions.js；25-A:193／25-E:193",
       "previous": "unverified",
-      "finalClassification": "非阻擋型未驗證限制",
-      "risk": "中",
-      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "finalClassification": "新補驗通過",
+      "risk": "已受控",
+      "reason": "同版受控具名志願、個人選擇、成績適配與多申請回執，非教師代填或人工跳日。",
       "evidence": [
         "targeted-regression.log",
-        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        "docs/25-C-E-學測修正後原生涯續驗收據.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 193,
@@ -744,6 +911,10 @@
         "references": [
           "legacy"
         ]
+      },
+      "remaining71Review": {
+        "class": "A",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -753,10 +924,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "中",
-      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "reason": "舊 H3 證明仍可應考且不重覆錄取；缺整條特殊選才申請、公告、本人確認前後收據。",
       "evidence": [
         "targeted-regression.log",
-        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        "docs/25-C-E-學測修正後原生涯續驗收據.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 194,
@@ -764,6 +936,10 @@
         "references": [
           "legacy"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -771,12 +947,13 @@
       "feature": "繁星輪次與第八類面試",
       "scope": "src/academics/admissions.js、src/academics/subject-admission-rules.js；25-A:196／25-E:196",
       "previous": "unverified",
-      "finalClassification": "非阻擋型未驗證限制",
-      "risk": "中",
-      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "finalClassification": "有效證據可沿用",
+      "risk": "已受控",
+      "reason": "沿用 1～7 類與第 8 類不同審查、面試不提前揭露；本次具名校系、五學期與排序守門通過。",
       "evidence": [
         "targeted-regression.log",
-        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        "docs/25-C-E-學測修正後原生涯續驗收據.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 196,
@@ -784,6 +961,10 @@
         "references": [
           "legacy"
         ]
+      },
+      "remaining71Review": {
+        "class": "B",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -793,10 +974,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "中",
-      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "reason": "續驗有合法暑期節點；本輪未取得八科實際選考、零分保留及實際公告內容，未重建暑期樣本。",
       "evidence": [
         "targeted-regression.log",
-        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        "docs/25-C-E-學測修正後原生涯續驗收據.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 202,
@@ -805,6 +987,10 @@
           "legacy",
           "v5"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -814,10 +1000,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "中",
-      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "reason": "同版排序是受控計算；本輪沒確認公告後本人送件及無可選時完整收據。",
       "evidence": [
         "targeted-regression.log",
-        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        "docs/25-C-E-學測修正後原生涯續驗收據.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 203,
@@ -825,6 +1012,10 @@
         "references": [
           "legacy"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -854,10 +1045,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "中",
-      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "reason": "藝術／體育須已公布術科及不能以容量放行有證據；缺正式完整報名、2/2 密封、公布與套入篩選。",
       "evidence": [
         "targeted-regression.log",
-        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+        "docs/25-C-E-學測修正後原生涯續驗收據.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 213,
@@ -865,6 +1057,10 @@
         "references": [
           "legacy"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -874,10 +1070,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "reason": "自然評等與完成顯示可沿用作對照；本輪未新增四分項獨立權重及關係反向精確數字抽查。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 218,
@@ -885,6 +1082,10 @@
         "references": [
           "legacy"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -894,10 +1095,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "reason": "代表完成槽可讀，舊工作室有謝幕；缺正式 40–44 人全部分組、空教室與畢典的活躍播放。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 222,
@@ -906,6 +1108,10 @@
           "legacy",
           "reading"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -915,10 +1121,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "中",
-      "reason": "接觸正式槽或姓名記憶／查閱憑據；核心原生 CAS、三槽隔離、失敗不誤報已有證據，這一列附加邊界仍未完整同版實測。沒有已知可破壞玩家存檔的具體證據。",
+      "reason": "既有三槽、匯入覆蓋取消與匯出不變，不能當成新生涯覆蓋及刪除雙確認實測。",
       "evidence": [
         "storage-safety.json",
-        "chromium-results.json"
+        "chromium-results.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 232,
@@ -928,6 +1135,10 @@
           "v5",
           "archiveSafety"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -937,10 +1148,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "中",
-      "reason": "接觸正式槽或姓名記憶／查閱憑據；核心原生 CAS、三槽隔離、失敗不誤報已有證據，這一列附加邊界仍未完整同版實測。沒有已知可破壞玩家存檔的具體證據。",
+      "reason": "跨局記憶及 slot 切換的各別組件有證據；缺寫入失敗警示與真實姓名庫跨槽及刪槽獨立對照。",
       "evidence": [
         "storage-safety.json",
-        "chromium-results.json"
+        "chromium-results.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 239,
@@ -950,6 +1162,10 @@
           "v5",
           "archiveSafety"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -959,10 +1175,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "中",
-      "reason": "接觸正式槽或姓名記憶／查閱憑據；核心原生 CAS、三槽隔離、失敗不誤報已有證據，這一列附加邊界仍未完整同版實測。沒有已知可破壞玩家存檔的具體證據。",
+      "reason": "同 token 否則拒絕的單元、原生讀回 30/120 秒和 stale 匯入在不同案例；沒有舊 UI 查閱憑證直到過期後同槽／跨槽讀源隔離。",
       "evidence": [
         "storage-safety.json",
-        "chromium-results.json"
+        "chromium-results.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 240,
@@ -973,6 +1190,10 @@
           "archiveSafety",
           "reading"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -980,12 +1201,13 @@
       "feature": "月曆翻月、學期定位、今日",
       "scope": "web/game.js、web/calendar-view.js；25-A:246／25-E:246",
       "previous": "unverified",
-      "finalClassification": "非阻擋型未驗證限制",
-      "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "finalClassification": "新補驗通過",
+      "risk": "已受控",
+      "reason": "當次正式 view 實測跨月、合法六學期、今日與不改查閱來源日期；不冒稱實機瀏覽器。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 246,
@@ -993,6 +1215,10 @@
         "references": [
           "legacy"
         ]
+      },
+      "remaining71Review": {
+        "class": "A",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -1002,10 +1228,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "reason": "三項近期、日期去重、不漏私有資料已測；欠已知日期點到當日日誌的 handler 實測。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 247,
@@ -1014,6 +1241,10 @@
           "legacy",
           "reading"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -1021,12 +1252,13 @@
       "feature": "AVG 字級偏好",
       "scope": "web/player-preferences.js、web/game.js；25-A:250／25-E:250",
       "previous": "unverified",
-      "finalClassification": "非阻擋型未驗證限制",
-      "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "finalClassification": "新補驗通過",
+      "risk": "已受控",
+      "reason": "用正式偏好函式設定、生效、重開讀回、無效值拒絕；只寫裝置偏好鍵，不動存檔。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 250,
@@ -1034,6 +1266,10 @@
         "references": [
           "legacy"
         ]
+      },
+      "remaining71Review": {
+        "class": "A",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -1043,10 +1279,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "reason": "設定值邊界及正式畫面傳遞已過；此輪無 Chromium 確認手勢解鎖及偏好同步。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 251,
@@ -1054,6 +1291,10 @@
         "references": [
           "legacy"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -1063,10 +1304,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "reason": "沒有活頁焦點圈、鍵盤退出及回到觸發元素的同版這輪實測。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 252,
@@ -1075,6 +1317,10 @@
           "legacy",
           "reading"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -1084,10 +1330,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "reason": "裝置選擇與舊三尺寸渲染可參照；本次沒有方向錯誤下 inert 與恢復的運作畫面。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 253,
@@ -1097,6 +1344,10 @@
           "overlay",
           "media"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -1106,10 +1357,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "reason": "舊尺寸有完成槽無溢出；未涵各共用頁面的局部捲動、焦點與安全區。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 254,
@@ -1119,6 +1371,10 @@
           "overlay",
           "media"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -1128,10 +1384,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "reason": "兩工具站候選能開的既有證據不等於設定標題連按三次的玩家入口。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 255,
@@ -1141,6 +1398,10 @@
           "overlay",
           "media"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -1148,12 +1409,13 @@
       "feature": "暫停、取消、斷線及整檔持久續傳",
       "scope": "web/player-download-ui.js、web/player-resource-store.js；25-A:263／25-E:263",
       "previous": "unverified",
-      "finalClassification": "非阻擋型未驗證限制",
-      "risk": "中",
-      "reason": "對正式下載／離線有影響；候選閉包、根／預覽正常離線、Worker 版本與工具站隔離已有證據；其餘注入變體未通過完整覆核。若同一缺口屬升級中斷，另由 REL-18 管制。",
+      "finalClassification": "新補驗通過",
+      "risk": "已受控",
+      "reason": "同版 Node 檢查整檔續用、保留、取消和分包暫停；舊小型正式 Cache HTTP 行為作交叉證據，不涵 REL-18 全量更新。",
       "evidence": [
         "release-compatibility.json",
-        "supplement-chromium.json"
+        "supplement-chromium.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 263,
@@ -1163,6 +1425,10 @@
           "overlay",
           "media"
         ]
+      },
+      "remaining71Review": {
+        "class": "A",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -1170,12 +1436,13 @@
       "feature": "檔案驗證、有限重試與空間不足",
       "scope": "web/player-resource-store.js；25-A:264／25-E:264",
       "previous": "unverified",
-      "finalClassification": "非阻擋型未驗證限制",
-      "risk": "中",
-      "reason": "對正式下載／離線有影響；候選閉包、根／預覽正常離線、Worker 版本與工具站隔離已有證據；其餘注入變體未通過完整覆核。若同一缺口屬升級中斷，另由 REL-18 管制。",
+      "finalClassification": "新補驗通過",
+      "risk": "已受控",
+      "reason": "同版內容壞摘要拒用、伺服器 503 恰三次、QuotaExceeded 一次即停，保留舊 active。",
       "evidence": [
         "release-compatibility.json",
-        "supplement-chromium.json"
+        "supplement-chromium.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 264,
@@ -1185,6 +1452,10 @@
           "overlay",
           "media"
         ]
+      },
+      "remaining71Review": {
+        "class": "A",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -1192,12 +1463,13 @@
       "feature": "強制更新與啟用前版本確認",
       "scope": "web/player-download-ui.js、web/player-resource-store.js；25-A:265／25-E:265",
       "previous": "unverified",
-      "finalClassification": "非阻擋型未驗證限制",
-      "risk": "中",
-      "reason": "對正式下載／離線有影響；候選閉包、根／預覽正常離線、Worker 版本與工具站隔離已有證據；其餘注入變體未通過完整覆核。若同一缺口屬升級中斷，另由 REL-18 管制。",
+      "finalClassification": "有效證據可沿用",
+      "risk": "已受控",
+      "reason": "既有同候選小型正式安裝實證 pending、503 保舊版、成功後才切 active；本次補足發布變更及檔案消失守門，完全不裁決全量 REL-18。",
       "evidence": [
         "release-compatibility.json",
-        "supplement-chromium.json"
+        "supplement-chromium.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 265,
@@ -1207,6 +1479,10 @@
           "overlay",
           "media"
         ]
+      },
+      "remaining71Review": {
+        "class": "B",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -1216,9 +1492,10 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "預載影響表演等待，不是交易或存檔契約；候選正式資源閉包存在，但未測每條分支的預載時機與完整換槽清理。",
+      "reason": "正式 T/G 相鄰頁與各結果 ID 的候選順序及分支縮限已直接用原函式驗證，不觸發交易；正式遊戲 warmFrames 的接線未以瀏覽器補驗。",
       "evidence": [
-        "release-compatibility.json"
+        "release-compatibility.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 266,
@@ -1228,6 +1505,10 @@
           "overlay",
           "media"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -1237,9 +1518,10 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "預載影響表演等待，不是交易或存檔契約；候選正式資源閉包存在，但未測每條分支的預載時機與完整換槽清理。",
+      "reason": "已測過期佇列放棄；沒覆核 P 真實腳本頁碼和換槽時保留原下載快取。",
       "evidence": [
-        "release-compatibility.json"
+        "release-compatibility.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 267,
@@ -1249,6 +1531,10 @@
           "overlay",
           "media"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -1256,12 +1542,13 @@
       "feature": "裝置記憶體預算與演出緩衝",
       "scope": "web/player-preload.js、web/scene-background.js、web/story-portraits.js；25-A:268／25-E:268",
       "previous": "unverified",
-      "finalClassification": "非阻擋型未驗證限制",
-      "risk": "中",
-      "reason": "對正式下載／離線有影響；候選閉包、根／預覽正常離線、Worker 版本與工具站隔離已有證據；其餘注入變體未通過完整覆核。若同一缺口屬升級中斷，另由 REL-18 管制。",
+      "finalClassification": "新補驗通過",
+      "risk": "已受控",
+      "reason": "同版低裝置解碼預算、保留顯示資源、舊工作汰換與單路併發守門。",
       "evidence": [
         "release-compatibility.json",
-        "supplement-chromium.json"
+        "supplement-chromium.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 268,
@@ -1271,6 +1558,10 @@
           "overlay",
           "media"
         ]
+      },
+      "remaining71Review": {
+        "class": "A",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -1278,12 +1569,13 @@
       "feature": "設定內分項用量、檢查更新與單檔修復",
       "scope": "web/player-resource-settings.js；25-A:269／25-E:269",
       "previous": "unverified",
-      "finalClassification": "非阻擋型未驗證限制",
-      "risk": "中",
-      "reason": "對正式下載／離線有影響；候選閉包、根／預覽正常離線、Worker 版本與工具站隔離已有證據；其餘注入變體未通過完整覆核。若同一缺口屬升級中斷，另由 REL-18 管制。",
+      "finalClassification": "新補驗通過",
+      "risk": "已受控",
+      "reason": "正式設定 handler 顯示分項、手動檢查留原入口、同尺寸損毀以 repair flag 轉向；實際 store 驗證只補壞檔。",
       "evidence": [
         "release-compatibility.json",
-        "supplement-chromium.json"
+        "supplement-chromium.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 269,
@@ -1293,6 +1585,10 @@
           "overlay",
           "media"
         ]
+      },
+      "remaining71Review": {
+        "class": "A",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -1302,10 +1598,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "中",
-      "reason": "對正式下載／離線有影響；候選閉包、根／預覽正常離線、Worker 版本與工具站隔離已有證據；其餘注入變體未通過完整覆核。若同一缺口屬升級中斷，另由 REL-18 管制。",
+      "reason": "真正 handler 在受控 DOM 驗雙確認、其他頁拒絕、保留非本站快取、不碰 IDB；未在 Chromium 用實際三槽作清除前後對帳。",
       "evidence": [
         "release-compatibility.json",
-        "supplement-chromium.json"
+        "supplement-chromium.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 270,
@@ -1315,6 +1612,10 @@
           "overlay",
           "media"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -1344,12 +1645,13 @@
       "feature": "站根資源鎖與回收舊快取",
       "scope": "web/player-resource-store.js、web/player-resource-sw.js、test/player-resource-store.test.mjs；25-A:275／25-E:275",
       "previous": "unverified",
-      "finalClassification": "非阻擋型未驗證限制",
-      "risk": "中",
-      "reason": "對正式下載／離線有影響；候選閉包、根／預覽正常離線、Worker 版本與工具站隔離已有證據；其餘注入變體未通過完整覆核。若同一缺口屬升級中斷，另由 REL-18 管制。",
+      "finalClassification": "新補驗通過",
+      "risk": "已受控",
+      "reason": "正式 SW 訊息 handler 驗 pending 和未 pinned 分頁不回收、保留 active/previous/活分頁及使用同一鎖。",
       "evidence": [
         "release-compatibility.json",
-        "supplement-chromium.json"
+        "supplement-chromium.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 275,
@@ -1359,6 +1661,10 @@
           "overlay",
           "media"
         ]
+      },
+      "remaining71Review": {
+        "class": "A",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -1368,10 +1674,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "中",
-      "reason": "對正式下載／離線有影響；候選閉包、根／預覽正常離線、Worker 版本與工具站隔離已有證據；其餘注入變體未通過完整覆核。若同一缺口屬升級中斷，另由 REL-18 管制。",
+      "reason": "正式 SW 缺固定摘要回 503 與擁有者通知已實測；缺真實遊玩頁的停操作、再次校驗與不改槽前後對照。",
       "evidence": [
         "release-compatibility.json",
-        "supplement-chromium.json"
+        "supplement-chromium.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 276,
@@ -1381,6 +1688,10 @@
           "overlay",
           "media"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -1388,12 +1699,13 @@
       "feature": "本地音訊範圍請求",
       "scope": "web/player-resource-sw.js；25-A:277／25-E:277",
       "previous": "unverified",
-      "finalClassification": "非阻擋型未驗證限制",
-      "risk": "中",
-      "reason": "對正式下載／離線有影響；候選閉包、根／預覽正常離線、Worker 版本與工具站隔離已有證據；其餘注入變體未通過完整覆核。若同一缺口屬升級中斷，另由 REL-18 管制。",
+      "finalClassification": "新補驗通過",
+      "risk": "已受控",
+      "reason": "正式 SW 在受控 Cache 實測 Ogg MIME、普通／末端／開放範圍 206、錯誤 416、精確位元組且無網路。",
       "evidence": [
         "release-compatibility.json",
-        "supplement-chromium.json"
+        "supplement-chromium.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 277,
@@ -1403,6 +1715,10 @@
           "overlay",
           "media"
         ]
+      },
+      "remaining71Review": {
+        "class": "A",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -1412,10 +1728,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "reason": "舊版同候選首頁及離線暫停入口有證據；本輪未補章節與相關連結的手機收合、鍵盤焦點全流程。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 281,
@@ -1425,6 +1742,10 @@
           "overlay",
           "media"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -1434,10 +1755,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "reason": "現行 T/G 搜索與分支資料契約通過；同候選歷史至少能查閱一篇 T/G，P 獨立正式索引檢索與閱讀未新增。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 304,
@@ -1447,6 +1769,10 @@
           "overlay",
           "media"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -1456,10 +1782,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "reason": "原十類已有設計與示例，未核對候選完整示範入口與不交易。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 306,
@@ -1469,6 +1796,10 @@
           "overlay",
           "media"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -1478,10 +1809,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "reason": "實測七曲與音量邊界；本輪未試演工作室試聽、切曲及不污染遊戲偏好。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 307,
@@ -1491,6 +1823,10 @@
           "overlay",
           "media"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -1500,10 +1836,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "reason": "沒補正式 T/G 選角／選項、P 演員與拒錯版的同一工具入口。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 308,
@@ -1513,6 +1850,10 @@
           "overlay",
           "media"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -1522,10 +1863,11 @@
       "previous": "unverified",
       "finalClassification": "非阻擋型未驗證限制",
       "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "reason": "缺現行抽屜防舞台輸入及同篇保頁／換篇重置的瀏覽器操作。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 309,
@@ -1535,6 +1877,10 @@
           "overlay",
           "media"
         ]
+      },
+      "remaining71Review": {
+        "class": "D",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -1542,12 +1888,13 @@
       "feature": "工作室系統演出第四分類及唯讀試演",
       "scope": "web/studio.js、web/system-performance-preview.js、web/system-preview-context.js、web/system-preview-panels.js；25-A:310／25-E:310",
       "previous": "unverified",
-      "finalClassification": "非阻擋型未驗證限制",
-      "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "finalClassification": "有效證據可沿用",
+      "risk": "已受控",
+      "reason": "原四尺寸實際試演及來源編目既有驗收；主要工作室及系統投影四 blob 不變，同候選代表系統試演留有證據。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 310,
@@ -1557,6 +1904,10 @@
           "overlay",
           "media"
         ]
+      },
+      "remaining71Review": {
+        "class": "B",
+        "receipt": "remaining71-final-review.json"
       }
     },
     {
@@ -1564,12 +1915,13 @@
       "feature": "工作室系統演出來源版本與可見文字",
       "scope": "web/system-performance-preview.js、web/studio.js；25-A:311／25-E:311",
       "previous": "unverified",
-      "finalClassification": "非阻擋型未驗證限制",
-      "risk": "較低",
-      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "finalClassification": "有效證據可沿用",
+      "risk": "已受控",
+      "reason": "來源版本可見文字與唯讀警語在 25-A 修復收據已驗；兩版系統試演來源 blob 相同。保留非本次畫面測試標示。",
       "evidence": [
         "chromium-results.json",
-        "test-coverage.json"
+        "test-coverage.json",
+        "remaining71-final-review.json"
       ],
       "originalEvidence": {
         "row": 311,
@@ -1579,6 +1931,10 @@
           "overlay",
           "media"
         ]
+      },
+      "remaining71Review": {
+        "class": "B",
+        "receipt": "remaining71-final-review.json"
       }
     }
   ],

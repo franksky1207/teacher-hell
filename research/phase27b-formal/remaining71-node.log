@@ -1,0 +1,1106 @@
+=== storage ===
+TAP version 13
+# Subtest: Name memory is bounded, LRU, shared independently of any save slot
+ok 1 - Name memory is bounded, LRU, shared independently of any save slot
+  ---
+  duration_ms: 5.983158
+  type: 'test'
+  ...
+# Subtest: Opening prefers unused names across separate careers but does not rewrite saved names
+ok 2 - Opening prefers unused names across separate careers but does not rewrite saved names
+  ---
+  duration_ms: 2.056021
+  type: 'test'
+  ...
+# Subtest: detached cache charges object graph, does not grow on duplicate, and refuses values above budget
+# Subtest: test/phase26f-reading-session.test.js
+not ok 2 - test/phase26f-reading-session.test.js
+  ---
+  duration_ms: 869.63774
+  type: 'test'
+  location: '<candidate>/test/phase26f-reading-session.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: sends once, terminates and removes all handlers, and ignores late or duplicate events
+ok 4 - sends once, terminates and removes all handlers, and ignores late or duplicate events
+  ---
+  duration_ms: 2.065788
+  type: 'test'
+  ...
+# Subtest: worker protocol failures preserve the exact code/message rather than becoming transport errors
+ok 5 - worker protocol failures preserve the exact code/message rather than becoming transport errors
+  ---
+  duration_ms: 0.534162
+  type: 'test'
+  ...
+# Subtest: setup, postMessage, error, messageerror and invalid replies never replay or silently succeed
+ok 6 - setup, postMessage, error, messageerror and invalid replies never replay or silently succeed
+  ---
+  duration_ms: 0.918405
+  type: 'test'
+  ...
+# Subtest: soft wait notifies once without terminating, settling or replaying
+ok 7 - soft wait notifies once without terminating, settling or replaying
+  ---
+  duration_ms: 3.678091
+  type: 'test'
+  ...
+# Subtest: abort always settles once, and aborting before setup never starts a worker
+ok 8 - abort always settles once, and aborting before setup never starts a worker
+  ---
+  duration_ms: 0.775124
+  type: 'test'
+  ...
+# Subtest: legitimate empty read views and acknowledgement-only operations succeed
+ok 9 - legitimate empty read views and acknowledgement-only operations succeed
+  ---
+  duration_ms: 0.517299
+  type: 'test'
+  ...
+# Subtest: transport loss on a read does not imply a missed storage mutation
+ok 10 - transport loss on a read does not imply a missed storage mutation
+  ---
+  duration_ms: 0.256153
+  type: 'test'
+  ...
+# Subtest: leased worker review remains available exactly until confirmation or transport failure
+ok 11 - leased worker review remains available exactly until confirmation or transport failure
+  ---
+  duration_ms: 0.460384
+  type: 'test'
+  ...
+# Subtest: a memoized projection requires affirmative same-token metadata and refuses an unrelated acknowledgement
+ok 12 - a memoized projection requires affirmative same-token metadata and refuses an unrelated acknowledgement
+  ---
+  duration_ms: 0.548344
+  type: 'test'
+  ...
+# Subtest: opening reconciliation matches both saved identities and never treats another career as success
+ok 13 - opening reconciliation matches both saved identities and never treats another career as success
+  ---
+  duration_ms: 1.165044
+  type: 'test'
+  ...
+# Subtest: summer reconciliation requires the original verified receipt and treats seal separately
+ok 14 - summer reconciliation requires the original verified receipt and treats seal separately
+  ---
+  duration_ms: 0.710025
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 13
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1669.565628
+
+
+=== calendar ===
+TAP version 13
+# Subtest: test/aftercare.test.js
+not ok 1 - test/aftercare.test.js
+  ---
+  duration_ms: 624.212005
+  type: 'test'
+  location: '<candidate>/test/aftercare.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: calendar is Monday-first, July and June outside cells cannot be selected
+ok 2 - calendar is Monday-first, July and June outside cells cannot be selected
+  ---
+  duration_ms: 23.576053
+  type: 'test'
+  ...
+# Subtest: December crosses into January; leap-day selection and today leave saved inputs untouched
+ok 3 - December crosses into January; leap-day selection and today leave saved inputs untouched
+  ---
+  duration_ms: 0.355407
+  type: 'test'
+  ...
+# Subtest: fixed dates keep grade, activity, exams, holidays, admissions and aftercare separate
+ok 4 - fixed dates keep grade, activity, exams, holidays, admissions and aftercare separate
+  ---
+  duration_ms: 2.336079
+  type: 'test'
+  ...
+# Subtest: G08 only renders admitted details from witnessed slots and never from future dates
+ok 5 - G08 only renders admitted details from witnessed slots and never from future dates
+  ---
+  duration_ms: 4.810602
+  type: 'test'
+  ...
+# Subtest: G08 calendar uses legal semester jumps and vacation bands without changing game today
+ok 6 - G08 calendar uses legal semester jumps and vacation bands without changing game today
+  ---
+  duration_ms: 25.380725
+  type: 'test'
+  ...
+# Subtest: G08 important fixed agenda deduplicates consecutive exam days and never includes private data
+ok 7 - G08 important fixed agenda deduplicates consecutive exam days and never includes private data
+  ---
+  duration_ms: 1.344308
+  type: 'test'
+  ...
+# Subtest: wardrobe and event scheduling share the Dec–Mar game season at all boundary dates
+ok 8 - wardrobe and event scheduling share the Dec–Mar game season at all boundary dates
+  ---
+  duration_ms: 2.332983
+  type: 'test'
+  ...
+# Subtest: special school outfits take precedence all day, including Thursdays and anniversary Saturdays
+ok 9 - special school outfits take precedence all day, including Thursdays and anniversary Saturdays
+  ---
+  duration_ms: 1.338859
+  type: 'test'
+  ...
+# Subtest: manual G wardrobe presets and two fixed December field trip cells keep their intended outfits
+ok 10 - manual G wardrobe presets and two fixed December field trip cells keep their intended outfits
+  ---
+  duration_ms: 0.988292
+  type: 'test'
+  ...
+# Subtest: all 21 P2 windows and 63 approved stories still match the same season and duration pools
+ok 11 - all 21 P2 windows and 63 approved stories still match the same season and duration pools
+  ---
+  duration_ms: 77.249554
+  type: 'test'
+  ...
+# Subtest: P2 winter backgrounds stay limited to approved daylight scenes; festival assets stay explicit
+ok 12 - P2 winter backgrounds stay limited to approved daylight scenes; festival assets stay explicit
+  ---
+  duration_ms: 0.740048
+  type: 'test'
+  ...
+# Subtest: test/p-career-state.test.js
+not ok 4 - test/p-career-state.test.js
+  ---
+  duration_ms: 758.086169
+  type: 'test'
+  location: '<candidate>/test/p-career-state.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: test/p6-h4.test.js
+not ok 5 - test/p6-h4.test.js
+  ---
+  duration_ms: 951.045572
+  type: 'test'
+  location: '<candidate>/test/p6-h4.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: test/senior-calendar.test.js
+not ok 6 - test/senior-calendar.test.js
+  ---
+  duration_ms: 994.295965
+  type: 'test'
+  location: '<candidate>/test/senior-calendar.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 11
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3691.07771
+
+
+=== grades ===
+TAP version 13
+# Subtest: test/academic-roster.test.js
+not ok 1 - test/academic-roster.test.js
+  ---
+  duration_ms: 800.192604
+  type: 'test'
+  location: '<candidate>/test/academic-roster.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: test/notebook-academics.test.js
+not ok 2 - test/notebook-academics.test.js
+  ---
+  duration_ms: 743.478385
+  type: 'test'
+  location: '<candidate>/test/notebook-academics.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: class visual overview uses only disclosed finite averages, preserving raw tables and zero
+ok 3 - class visual overview uses only disclosed finite averages, preserving raw tables and zero
+  ---
+  duration_ms: 2.975112
+  type: 'test'
+  ...
+# Subtest: GSAT and AST tables never reuse school-score mean or distribution
+ok 4 - GSAT and AST tables never reuse school-score mean or distribution
+  ---
+  duration_ms: 0.567244
+  type: 'test'
+  ...
+# Subtest: the class admissions register keeps disclosed mock marks and graduation review without re-counting offers
+ok 5 - the class admissions register keeps disclosed mock marks and graduation review without re-counting offers
+  ---
+  duration_ms: 0.656785
+  type: 'test'
+  ...
+# Subtest: personal academic charts precede details and preserve missing ranking states
+ok 6 - personal academic charts precede details and preserve missing ranking states
+  ---
+  duration_ms: 0.310665
+  type: 'test'
+  ...
+# Subtest: teacher foreground radar and four states keep source data and all controls
+ok 7 - teacher foreground radar and four states keep source data and all controls
+  ---
+  duration_ms: 1.311786
+  type: 'test'
+  ...
+# Subtest: test/phase22-a.test.js
+not ok 4 - test/phase22-a.test.js
+  ---
+  duration_ms: 797.809361
+  type: 'test'
+  location: '<candidate>/test/phase22-a.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# controlled August distinct campus programmes: 8 → 30
+# Subtest: named offerings separate independent pools without changing any template grade or limits
+ok 9 - named offerings separate independent pools without changing any template grade or limits
+  ---
+  duration_ms: 7.871394
+  type: 'test'
+  ...
+# Subtest: 40 students compete across named departments under the same template without sharing its old seats
+ok 10 - 40 students compete across named departments under the same template without sharing its old seats
+  ---
+  duration_ms: 3.879793
+  type: 'test'
+  ...
+# Subtest: actual school entrance uses named submissions and can confirm multiple school departments
+ok 11 - actual school entrance uses named submissions and can confirm multiple school departments
+  ---
+  duration_ms: 22.766461
+  type: 'test'
+  ...
+# Subtest: named final reserve covers forty valid submitted ordinary choices without using 17+1, but never invents consent
+ok 12 - named final reserve covers forty valid submitted ordinary choices without using 17+1, but never invents consent
+  ---
+  duration_ms: 5.462582
+  type: 'test'
+  ...
+# Subtest: named journal preserves actual offer evidence, new policy identity and ready-to-seal after confirmation
+ok 13 - named journal preserves actual offer evidence, new policy identity and ready-to-seal after confirmation
+  ---
+  duration_ms: 84.949362
+  type: 'test'
+  ...
+# Subtest: named Stars keeps five-term eligibility and the 400-person ranking apart from campus quota
+ok 14 - named Stars keeps five-term eligibility and the 400-person ranking apart from campus quota
+  ---
+  duration_ms: 248.884363
+  type: 'test'
+  ...
+# Subtest: more seats cannot turn a recorded failing exam into a qualified programme
+ok 15 - more seats cannot turn a recorded failing exam into a qualified programme
+  ---
+  duration_ms: 0.861495
+  type: 'test'
+  ...
+# Subtest: same-grade homeroom uses individual choices without an anti-duplicate quota
+ok 16 - same-grade homeroom uses individual choices without an anti-duplicate quota
+  ---
+  duration_ms: 314.03516
+  type: 'test'
+  ...
+# Subtest: academic fit reads the actual programme courses, retains student choices and never changes the original floor
+ok 17 - academic fit reads the actual programme courses, retains student choices and never changes the original floor
+  ---
+  duration_ms: 8.103051
+  type: 'test'
+  ...
+# Subtest: August fit uses the recorded weighted marks; the same legal set can rank different tiers
+ok 18 - August fit uses the recorded weighted marks; the same legal set can rank different tiers
+  ---
+  duration_ms: 6.326987
+  type: 'test'
+  ...
+# Subtest: class register has six notebook tabs, five tables and official two-level exam buttons
+ok 19 - class register has six notebook tabs, five tables and official two-level exam buttons
+  ---
+  duration_ms: 6.098839
+  type: 'test'
+  ...
+# Subtest: both school registers map each grade label to its chronological calendar term
+ok 20 - both school registers map each grade label to its chronological calendar term
+  ---
+  duration_ms: 1.930297
+  type: 'test'
+  ...
+# Subtest: scores are fully concealed before release; table uses formal weighted ranking against the entire year
+ok 21 - scores are fully concealed before release; table uses formal weighted ranking against the entire year
+  ---
+  duration_ms: 3.611199
+  type: 'test'
+  ...
+# Subtest: admissions keeps forty pupils and shows only published official offers and same-slot summer confirmations
+ok 22 - admissions keeps forty pupils and shows only published official offers and same-slot summer confirmations
+  ---
+  duration_ms: 1.653343
+  type: 'test'
+  ...
+# Subtest: only the weighted average uses two decimal places in every semester and exam
+ok 23 - only the weighted average uses two decimal places in every semester and exam
+  ---
+  duration_ms: 6.423057
+  type: 'test'
+  ...
+# Subtest: all 30 subject-admission policies match the approved compiled reference
+ok 24 - all 30 subject-admission policies match the approved compiled reference
+  ---
+  duration_ms: 7.541522
+  type: 'test'
+  ...
+# Subtest: Stars examines the second subject, not average, and is separate from technical admissions
+ok 25 - Stars examines the second subject, not average, and is separate from technical admissions
+  ---
+  duration_ms: 1.552345
+  type: 'test'
+  ...
+# Subtest: original screen capacity × factor, with same-average and same-primary ties only
+ok 26 - original screen capacity × factor, with same-average and same-primary ties only
+  ---
+  duration_ms: 12.04512
+  type: 'test'
+  ...
+# Subtest: approved second stage preserves original integer cut and does not require technical interview
+ok 27 - approved second stage preserves original integer cut and does not require technical interview
+  ---
+  duration_ms: 0.396366
+  type: 'test'
+  ...
+# Subtest: allocation honours rank, preferences and available seats; no consent or confirmation is invented
+ok 28 - allocation honours rank, preferences and available seats; no consent or confirmation is invented
+  ---
+  duration_ms: 1.879753
+  type: 'test'
+  ...
+# Subtest: 22-C official admissions journal uses recorded subject grades for Stars and never invents a June continuation
+ok 29 - 22-C official admissions journal uses recorded subject grades for Stars and never invents a June continuation
+  ---
+  duration_ms: 33.519817
+  type: 'test'
+  ...
+# Subtest: 22-C official applicant flow enforces subject-screen cap, separate technical weights and competition without duplicate seats
+ok 30 - 22-C official applicant flow enforces subject-screen cap, separate technical weights and competition without duplicate seats
+  ---
+  duration_ms: 10.220234
+  type: 'test'
+  ...
+# Subtest: test/senior-academics.test.js
+not ok 8 - test/senior-academics.test.js
+  ---
+  duration_ms: 709.3124
+  type: 'test'
+  location: '<candidate>/test/senior-academics.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 27
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5523.432193
+
+
+=== people ===
+TAP version 13
+# Subtest: test/autonomy.test.js
+not ok 1 - test/autonomy.test.js
+  ---
+  duration_ms: 988.638293
+  type: 'test'
+  location: '<candidate>/test/autonomy.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: test/notebook-people.test.js
+not ok 2 - test/notebook-people.test.js
+  ---
+  duration_ms: 1024.731085
+  type: 'test'
+  location: '<candidate>/test/notebook-people.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: test/notebook-rescue.test.js
+not ok 3 - test/notebook-rescue.test.js
+  ---
+  duration_ms: 863.018775
+  type: 'test'
+  location: '<candidate>/test/notebook-rescue.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: Each special AVG displays its ten approved unmodified pages, with an explicit finish
+ok 4 - Each special AVG displays its ten approved unmodified pages, with an explicit finish
+  ---
+  duration_ms: 12.108411
+  type: 'test'
+  ...
+# Subtest: Special AVG pure view binds departing student, reachable pages and the actual stored seat
+not ok 5 - Special AVG pure view binds departing student, reachable pages and the actual stored seat
+  ---
+  duration_ms: 372.431779
+  type: 'test'
+  location: '<candidate>/test/phase20-avg.test.js:25:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'page')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file://<candidate>/test/phase20-avg.test.js:32:35)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+    Test.postRun (node:internal/test_runner/test:1572:19)
+    Test.run (node:internal/test_runner/test:1497:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+# Subtest: 20-G chart distinguishes absent, genuine zero, and gaps
+ok 6 - 20-G chart distinguishes absent, genuine zero, and gaps
+  ---
+  duration_ms: 1.634368
+  type: 'test'
+  ...
+# Subtest: 20-G ranking charts show first place above lower ranks
+ok 7 - 20-G ranking charts show first place above lower ranks
+  ---
+  duration_ms: 0.384988
+  type: 'test'
+  ...
+# Subtest: 20-G radar uses fixed geometry, escapes labels, and omits missing polygon
+ok 8 - 20-G radar uses fixed geometry, escapes labels, and omits missing polygon
+  ---
+  duration_ms: 0.614616
+  type: 'test'
+  ...
+# Subtest: 20-G journal calendar supports exact dates and safe named, linear results
+ok 9 - 20-G journal calendar supports exact dates and safe named, linear results
+  ---
+  duration_ms: 5.538849
+  type: 'test'
+  ...
+# Subtest: test/phase20-g-people.test.js
+not ok 7 - test/phase20-g-people.test.js
+  ---
+  duration_ms: 1004.737254
+  type: 'test'
+  location: '<candidate>/test/phase20-g-people.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: test/story-history-contract.test.js
+not ok 8 - test/story-history-contract.test.js
+  ---
+  duration_ms: 804.92463
+  type: 'test'
+  location: '<candidate>/test/story-history-contract.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 19-E verified T source uses all four original matrix rows; zero weight never wins
+ok 12 - 19-E verified T source uses all four original matrix rows; zero weight never wins
+  ---
+  duration_ms: 38.246203
+  type: 'test'
+  ...
+# Subtest: 19-E verifies formal G source and maps options to fixed results without consuming RNG
+ok 13 - 19-E verifies formal G source and maps options to fixed results without consuming RNG
+  ---
+  duration_ms: 3.33387
+  type: 'test'
+  ...
+# Subtest: test/tg-career-result.test.js
+not ok 9 - test/tg-career-result.test.js
+  ---
+  duration_ms: 989.794455
+  type: 'test'
+  location: '<candidate>/test/tg-career-result.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 19-C exposure is bounded to 1–2 and uses the current maximum
+ok 15 - 19-C exposure is bounded to 1–2 and uses the current maximum
+  ---
+  duration_ms: 1.750304
+  type: 'test'
+  ...
+# Subtest: 19-C four-code casting uses all four directed fields, then student exposure
+ok 16 - 19-C four-code casting uses all four directed fields, then student exposure
+  ---
+  duration_ms: 0.510002
+  type: 'test'
+  ...
+# Subtest: 19-C one story ticket uses the maximum, even with multiple cast permutations
+ok 17 - 19-C one story ticket uses the maximum, even with multiple cast permutations
+  ---
+  duration_ms: 0.905347
+  type: 'test'
+  ...
+# Subtest: 19-C zero-exposure candidate mapping respects exclusions and one story ticket per person
+ok 18 - 19-C zero-exposure candidate mapping respects exclusions and one story ticket per person
+  ---
+  duration_ms: 0.493393
+  type: 'test'
+  ...
+# Subtest: 19-C zero-exposure tier obeys fixed calendar boundaries
+ok 19 - 19-C zero-exposure tier obeys fixed calendar boundaries
+  ---
+  duration_ms: 0.462916
+  type: 'test'
+  ...
+# Subtest: 19-C weighted selection consumes one replayable draw, none for a sole candidate
+ok 20 - 19-C weighted selection consumes one replayable draw, none for a sole candidate
+  ---
+  duration_ms: 1.093812
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 13
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7493.795191
+
+
+=== release ===
+TAP version 13
+# Subtest: catalog holds the full unchanged 9/17/20 formats and 104 versions
+ok 1 - catalog holds the full unchanged 9/17/20 formats and 104 versions
+  ---
+  duration_ms: 1.001817
+  type: 'test'
+  ...
+# Subtest: calendar-only projections match legal entry assets without mutating records
+ok 2 - calendar-only projections match legal entry assets without mutating records
+  ---
+  duration_ms: 228.849535
+  type: 'test'
+  ...
+# Subtest: all six semester report versions use the canonical period and actual receipt date
+ok 3 - all six semester report versions use the canonical period and actual receipt date
+  ---
+  duration_ms: 1.653207
+  type: 'test'
+  ...
+# Subtest: sports/anniversary use separate completed footage; trip montage needs all three receipts and can follow day 3 advance
+ok 4 - sports/anniversary use separate completed footage; trip montage needs all three receipts and can follow day 3 advance
+  ---
+  duration_ms: 1.30949
+  type: 'test'
+  ...
+# Subtest: vacation starts and class promotions are admitted only at actual boundaries
+ok 5 - vacation starts and class promotions are admitted only at actual boundaries
+  ---
+  duration_ms: 0.547795
+  type: 'test'
+  ...
+# Subtest: active class actor identity is not the demo ID, seat, or uninvolved former student
+ok 6 - active class actor identity is not the demo ID, seat, or uninvolved former student
+  ---
+  duration_ms: 0.887994
+  type: 'test'
+  ...
+# Subtest: daily hash uses five eligible gates; deterministic 8% and durable full 3-day cooldown
+ok 7 - daily hash uses five eligible gates; deterministic 8% and durable full 3-day cooldown
+  ---
+  duration_ms: 8.73993
+  type: 'test'
+  ...
+# Subtest: A09 defers the six formal grades until seal-ready, preserving the frozen grade
+ok 8 - A09 defers the six formal grades until seal-ready, preserving the frozen grade
+  ---
+  duration_ms: 1.883389
+  type: 'test'
+  ...
+# Subtest: B17 needs a verified registration with a subject on precisely this exam day
+ok 9 - B17 needs a verified registration with a subject on precisely this exam day
+  ---
+  duration_ms: 0.49816
+  type: 'test'
+  ...
+# Subtest: important same-day animation prevents daily draw without creating a daily cooldown
+ok 10 - important same-day animation prevents daily draw without creating a daily cooldown
+  ---
+  duration_ms: 0.408171
+  type: 'test'
+  ...
+# Subtest: 15-E seven CC0 tracks have unique production audio keys and provenance
+ok 11 - 15-E seven CC0 tracks have unique production audio keys and provenance
+  ---
+  duration_ms: 1.431146
+  type: 'test'
+  ...
+# Subtest: 15-E settings are clamped and tolerate blocked or broken local storage data
+ok 12 - 15-E settings are clamped and tolerate blocked or broken local storage data
+  ---
+  duration_ms: 0.350039
+  type: 'test'
+  ...
+# Subtest: daily music uses structured calendar contexts, while event music has priority
+ok 13 - daily music uses structured calendar contexts, while event music has priority
+  ---
+  duration_ms: 0.733196
+  type: 'test'
+  ...
+# Subtest: event and released-story schemas share the exact seven keys and keep legacy reads legal
+ok 14 - event and released-story schemas share the exact seven keys and keep legacy reads legal
+  ---
+  duration_ms: 11.900977
+  type: 'test'
+  ...
+# Subtest: AVG demo keeps touching through dialogue, confirmation and every result
+ok 15 - AVG demo keeps touching through dialogue, confirmation and every result
+  ---
+  duration_ms: 10.173351
+  type: 'test'
+  ...
+# Subtest: formal game screen forwards contextual track to MusicPlayer via set
+ok 16 - formal game screen forwards contextual track to MusicPlayer via set
+  ---
+  duration_ms: 8.957875
+  type: 'test'
+  ...
+# Subtest: Player guide has exactly twelve approved, unique chapters and one shared TOC
+ok 17 - Player guide has exactly twelve approved, unique chapters and one shared TOC
+  ---
+  duration_ms: 3.014295
+  type: 'test'
+  ...
+# Subtest: Guide keeps public labels and documents current player actions without formulas
+ok 18 - Guide keeps public labels and documents current player actions without formulas
+  ---
+  duration_ms: 0.531613
+  type: 'test'
+  ...
+# Subtest: 20-G mount handles guide-only toggle and optional focus without dispatching a game action
+ok 19 - 20-G mount handles guide-only toggle and optional focus without dispatching a game action
+  ---
+  duration_ms: 0.813655
+  type: 'test'
+  ...
+# Subtest: 20-G pause menu has six actions and honest worker-verified save metadata
+ok 20 - 20-G pause menu has six actions and honest worker-verified save metadata
+  ---
+  duration_ms: 2.972873
+  type: 'test'
+  ...
+# Subtest: 20-G does not show current screen as a save or leave it on unconfirmed state
+ok 21 - 20-G does not show current screen as a save or leave it on unconfirmed state
+  ---
+  duration_ms: 0.865043
+  type: 'test'
+  ...
+# Subtest: 20-G uses one safe, local AVG text preference and leaves music with MusicPlayer
+ok 22 - 20-G uses one safe, local AVG text preference and leaves music with MusicPlayer
+  ---
+  duration_ms: 0.652438
+  type: 'test'
+  ...
+# Subtest: test/phase22-ending.test.js
+not ok 5 - test/phase22-ending.test.js
+  ---
+  duration_ms: 882.189016
+  type: 'test'
+  location: '<candidate>/test/phase22-ending.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: test/phase22-system-preview.test.js
+not ok 6 - test/phase22-system-preview.test.js
+  ---
+  duration_ms: 2014.181681
+  type: 'test'
+  location: '<candidate>/test/phase22-system-preview.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: preload keeps page boundaries and prioritizes next then previous
+ok 25 - preload keeps page boundaries and prioritizes next then previous
+  ---
+  duration_ms: 1.617632
+  type: 'test'
+  ...
+# Subtest: all eight T and four G outcomes remain candidates; selections narrow legal branches without selecting a result
+ok 26 - all eight T and four G outcomes remain candidates; selections narrow legal branches without selecting a result
+  ---
+  duration_ms: 0.367534
+  type: 'test'
+  ...
+# Subtest: constrained devices use a lower decode budget and visible resources survive eviction
+ok 27 - constrained devices use a lower decode budget and visible resources survive eviction
+  ---
+  duration_ms: 0.283837
+  type: 'test'
+  ...
+# Subtest: rapid navigation drops obsolete queued work; at most one active decode on a constrained device
+ok 28 - rapid navigation drops obsolete queued work; at most one active decode on a constrained device
+  ---
+  duration_ms: 3.227228
+  type: 'test'
+  ...
+# Subtest: partial download persists; closed tab or network loss resumes whole files without re-fetch
+ok 29 - partial download persists; closed tab or network loss resumes whole files without re-fetch
+  ---
+  duration_ms: 21.205572
+  type: 'test'
+  ...
+# Subtest: pause and cancel do not discard validated files or publish incomplete pointers
+ok 30 - pause and cancel do not discard validated files or publish incomplete pointers
+  ---
+  duration_ms: 6.476114
+  type: 'test'
+  ...
+# Subtest: changed and added files fetched; bad hash prevents activation; old release and removals stay available
+ok 31 - changed and added files fetched; bad hash prevents activation; old release and removals stay available
+  ---
+  duration_ms: 8.133298
+  type: 'test'
+  ...
+# Subtest: deep validation catches damage despite the expected local header and repairs only that file
+ok 32 - deep validation catches damage despite the expected local header and repairs only that file
+  ---
+  duration_ms: 4.240232
+  type: 'test'
+  ...
+# Subtest: catalog hash and release index commitments must both match
+ok 33 - catalog hash and release index commitments must both match
+  ---
+  duration_ms: 2.57975
+  type: 'test'
+  ...
+# Subtest: resource management counts each stored byte once and removes only its own regenerable files
+ok 34 - resource management counts each stored byte once and removes only its own regenerable files
+  ---
+  duration_ms: 2.004307
+  type: 'test'
+  ...
+# Subtest: download and clear share a root-specific mutation lock
+ok 35 - download and clear share a root-specific mutation lock
+  ---
+  duration_ms: 0.338542
+  type: 'test'
+  ...
+# Subtest: before activation freshness failure keeps prior release and the verified staged file
+ok 36 - before activation freshness failure keeps prior release and the verified staged file
+  ---
+  duration_ms: 4.627314
+  type: 'test'
+  ...
+# Subtest: quota failure preserves the previously active release and does not loop retries
+ok 37 - quota failure preserves the previously active release and does not loop retries
+  ---
+  duration_ms: 5.137638
+  type: 'test'
+  ...
+# Subtest: aliases, rename and changed dependencies reuse one verified blob across releases
+ok 38 - aliases, rename and changed dependencies reuse one verified blob across releases
+  ---
+  duration_ms: 2.568493
+  type: 'test'
+  ...
+# Subtest: verified transport writes individual digest entries once and never caches the container
+ok 39 - verified transport writes individual digest entries once and never caches the container
+  ---
+  duration_ms: 3.172201
+  type: 'test'
+  ...
+# Subtest: missing or damaged pack falls back without accepting bytes under the wrong digest
+ok 40 - missing or damaged pack falls back without accepting bytes under the wrong digest
+  ---
+  duration_ms: 3.397106
+  type: 'test'
+  ...
+# Subtest: pause within a pack persists only its verified members; resume fetches only the missing member
+ok 41 - pause within a pack persists only its verified members; resume fetches only the missing member
+  ---
+  duration_ms: 2.585956
+  type: 'test'
+  ...
+# Subtest: pack validation rejects duplicate, non-content-addressed and malformed members
+ok 42 - pack validation rejects duplicate, non-content-addressed and malformed members
+  ---
+  duration_ms: 2.059328
+  type: 'test'
+  ...
+# Subtest: record disappearing before activation is not falsely marked complete
+ok 43 - record disappearing before activation is not falsely marked complete
+  ---
+  duration_ms: 1.540126
+  type: 'test'
+  ...
+# Subtest: hash-valid container with a wrong member still falls back to verified individual bytes
+ok 44 - hash-valid container with a wrong member still falls back to verified individual bytes
+  ---
+  duration_ms: 2.588508
+  type: 'test'
+  ...
+# Subtest: identical, first run, additions and deferred removals
+ok 45 - identical, first run, additions and deferred removals
+  ---
+  duration_ms: 2.574512
+  type: 'test'
+  ...
+# Subtest: same size changed content, damaged local bytes and absent files
+ok 46 - same size changed content, damaged local bytes and absent files
+  ---
+  duration_ms: 0.458174
+  type: 'test'
+  ...
+# Subtest: dependency changes are independent from bytes, incomplete targets are reported
+ok 47 - dependency changes are independent from bytes, incomplete targets are reported
+  ---
+  duration_ms: 0.267721
+  type: 'test'
+  ...
+# Subtest: reject malformed headers, paths, duplicate files, dependencies and invalid metadata
+ok 48 - reject malformed headers, paths, duplicate files, dependencies and invalid metadata
+  ---
+  duration_ms: 3.837286
+  type: 'test'
+  ...
+# Subtest: same device contract for all slots and directions, diff across profiles
+ok 49 - same device contract for all slots and directions, diff across profiles
+  ---
+  duration_ms: 0.745985
+  type: 'test'
+  ...
+# Subtest: search title, ID, summary and combined semester/topic/pool filters
+ok 50 - search title, ID, summary and combined semester/topic/pool filters
+  ---
+  duration_ms: 2.013192
+  type: 'test'
+  ...
+# Subtest: previous/next respects filtered reading order
+ok 51 - previous/next respects filtered reading order
+  ---
+  duration_ms: 0.277383
+  type: 'test'
+  ...
+# Subtest: theme and font size use safe defaults and range
+ok 52 - theme and font size use safe defaults and range
+  ---
+  duration_ms: 0.178758
+  type: 'test'
+  ...
+# Subtest: rejects path traversal and mismatched index detail paths
+ok 53 - rejects path traversal and mismatched index detail paths
+  ---
+  duration_ms: 0.827104
+  type: 'test'
+  ...
+# Subtest: detail must match index and have four choices and eight results
+ok 54 - detail must match index and have four choices and eight results
+  ---
+  duration_ms: 0.263023
+  type: 'test'
+  ...
+# Subtest: dropdown values use the selected field and parent filter
+ok 55 - dropdown values use the selected field and parent filter
+  ---
+  duration_ms: 7.856981
+  type: 'test'
+  ...
+# Subtest: topic and pool dropdown display official Chinese event titles, preserving original IDs
+ok 56 - topic and pool dropdown display official Chinese event titles, preserving original IDs
+  ---
+  duration_ms: 0.31843
+  type: 'test'
+  ...
+# Subtest: technical tables split eight results into teacher states, player underlying codes, and independent NPC deltas
+ok 57 - technical tables split eight results into teacher states, player underlying codes, and independent NPC deltas
+  ---
+  duration_ms: 0.802915
+  type: 'test'
+  ...
+# Subtest: technical tables parse full-width Chinese semicolon in published G deltas
+ok 58 - technical tables parse full-width Chinese semicolon in published G deltas
+  ---
+  duration_ms: 0.469388
+  type: 'test'
+  ...
+# Subtest: technical tables fail visibly for malformed values rather than inventing zeros
+ok 59 - technical tables fail visibly for malformed values rather than inventing zeros
+  ---
+  duration_ms: 0.290839
+  type: 'test'
+  ...
+# Subtest: nine preview subjects update words without changing the cached manuscript or story rules
+ok 60 - nine preview subjects update words without changing the cached manuscript or story rules
+  ---
+  duration_ms: 0.734131
+  type: 'test'
+  ...
+1..60
+# tests 60
+# suites 0
+# pass 58
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5511.912466
+
+
+=== reds ===
+TAP version 13
+# Subtest: test/annual.test.js
+not ok 1 - test/annual.test.js
+  ---
+  duration_ms: 924.997832
+  type: 'test'
+  location: '<candidate>/test/annual.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: test/reviews.test.js
+not ok 2 - test/reviews.test.js
+  ---
+  duration_ms: 783.44882
+  type: 'test'
+  location: '<candidate>/test/reviews.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1720.088793
+
+
+=== X ===
+TAP version 13
+# Subtest: REL-22 pinned local Ogg serves bounded normal, open and suffix ranges, refuses invalid ranges and does not fetch HTTP
+ok 1 - REL-22 pinned local Ogg serves bounded normal, open and suffix ranges, refuses invalid ranges and does not fetch HTTP
+  ---
+  duration_ms: 23.98002
+  type: 'test'
+  ...
+# Subtest: REL-21 a missing pinned digest returns 503 and notifies the owning player rather than requesting network
+ok 2 - REL-21 a missing pinned digest returns 503 and notifies the owning player rather than requesting network
+  ---
+  duration_ms: 2.614552
+  type: 'test'
+  ...
+# Subtest: REL-20 reclaim is locked, pauses for pending/unpinned clients, and keeps active, previous and pinned releases
+ok 3 - REL-20 reclaim is locked, pauses for pending/unpinned clients, and keeps active, previous and pinned releases
+  ---
+  duration_ms: 10.302431
+  type: 'test'
+  ...
+# Subtest: REL-09 persistent HTTP failure makes at most three attempts, cannot publish active, and does not store unverified content
+ok 4 - REL-09 persistent HTTP failure makes at most three attempts, cannot publish active, and does not store unverified content
+  ---
+  duration_ms: 913.229465
+  type: 'test'
+  ...
+# Subtest: REL-14/15 actual settings handlers preserve correct history on canceled clearing, scope repair to this entry and block other-tab clearing
+ok 5 - REL-14/15 actual settings handlers preserve correct history on canceled clearing, scope repair to this entry and block other-tab clearing
+  ---
+  duration_ms: 42.877975
+  type: 'test'
+  ...
+# Subtest: UI-08 accepted text size survives view recreation with the same device storage; invalid size cannot replace it
+ok 6 - UI-08 accepted text size survives view recreation with the same device storage; invalid size cannot replace it
+  ---
+  duration_ms: 0.568179
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1246.062909

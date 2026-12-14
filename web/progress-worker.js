@@ -1,3 +1,5 @@
+import {projectArchivedSlot} from './archived-slot-view.js';
+import {projectionCost,READ_PROJECTION_LIMIT} from './save-reading-session.js';
 import {readFormalEndingSequenceFromStoredWorld} from './phase22-ending-sequence.js';
 import {projectPhase20PeopleFromStoredWorld} from './phase20-people.js';
 import {projectNotebookTeacher} from './notebook-teacher.js';
@@ -78,7 +80,7 @@ function prime(owner){
  owner.primeTimer=setTimeout(()=>prime(owner),0);
 }
 async function strictView(storage,data){
- const {payload,token,projectSummer,authority}=await storage.read(data.slot,{readView:true});
+ const {payload,token,projectSummer,authority}=await storage.read(data.slot,{readView:true,exportRead:data.archiveView===true});
  const record={token,projectSummer,retryStreams:Object.keys(payload?.opening?.random??{}),
   payload:payload?{world:payload.world,postGraduation:payload.postGraduation}:null};
  const owner={slot:data.slot,token,authority,record,views:displayProjectionCache(),primed:0,omitted:[]};
@@ -132,12 +134,12 @@ self.onmessage=async({data})=>{
   storage=transactionOwner?.storage??createIndexedDBStorage({factory:indexedDB,namespace:'test',testId:'preview-no-events',maxRetainedRawBytes,
     onCommit:change=>channel?.postMessage({...change,client:data.changeClient})});
   const operations=['request','initialize','restart','replaceOpening','import','reviewedImport','delete','retry','summerAdvance','recoveryReview','recoveryImport','writeCheck'].filter(k=>Object.hasOwn(data,k));
-  if(operations.length>1||operations.length&&(data.view||data.cacheRead||data.checkViewToken||data.export||Object.hasOwn(data,'reviewImport')))
+  if(operations.length>1||operations.length&&(data.openArchive||data.view||data.cacheRead||data.checkViewToken||data.export||Object.hasOwn(data,'reviewImport')))
    throw Error('One stored operation per worker request');
   async function replySlotSummary(){
    const {token,summary}=await storage.inspect(data.slot,{verifyPages:true});
    if(summary!==undefined){self.postMessage({ok:true,token,summary,metadataOnly:!!summary});return;}
-   const record=await storage.read(data.slot);
+   const record=await storage.read(data.slot,{exportRead:true});
    const checked=slotSummary(record.payload);
    await storage.backfillSummary(data.slot,record).catch(()=>false);
    self.postMessage({ok:true,token:record.token,summary:checked,metadataOnly:false});
@@ -168,6 +170,22 @@ self.onmessage=async({data})=>{
    try{await rememberNames({factory:indexedDB,namespace:'development',names:generatedGivenNames(saved.payload.world)});}
    catch{ nameMemoryWarning=true; }
    self.postMessage({ok:true,nameMemoryWarning});return;
+  }
+  if(data.openArchive){
+   dropResident();clearReview();
+   const started=performance.now();
+   const owner=await strictView(storage,{...data,archiveView:true});
+   const payload=owner.record.payload;
+   const stage=payload?.postGraduation?.stage??null;
+   const archive=payload&&(!stage||stage==='sealed')?projectArchivedSlot(payload.world):null;
+   if(!archive||!sameToken(data.token,owner.token)){dropResident();throw stale();}
+   if(!await fence(storage,{...data,token:owner.token,authority:owner.authority},owner)&&
+      !sameToken((await storage.inspect(data.slot)).token,owner.token)){dropResident();throw stale();}
+   const record={archive,payload:{graduationStage:stage,summer:summerOf(owner)},token:owner.token,authority:owner.authority};
+   const cost=projectionCost(record,READ_PROJECTION_LIMIT);
+   if(cost===null){dropResident();throw Error('完成槽查閱資料超過顯示上限。');}
+   globalThis.phase26gPerf?.('archive-verified-projection',started,{bytes:cost,worldTransferred:false,transactionRetained:false});
+   self.postMessage({ok:true,record});return;
   }
   if(data.export){
    // The disk reader already checks every formal rule, page checksum and

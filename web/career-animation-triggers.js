@@ -225,8 +225,11 @@ export function milestoneCareerAnimations(w,{review=null,opening=false,allowDail
 
 export function careerRatingAnimation(w,{graduationStage,summer}={}){
  if(graduationStage!=='sealed'&&summer?.next?.id!=='seal')return null;
- const result=readCareerCompletion(w),v=ranks.indexOf(result?.rating?.grade);
- return result?.rating?.status==='rated'&&v>=0?select('A09',result.id,w.position.date,v,{grade:ranks[v],cast:'none'}):null;
+ return ratingAnimationForCompletion(readCareerCompletion(w),w.position.date);
+}
+export function ratingAnimationForCompletion(result,date){
+ const v=ranks.indexOf(result?.rating?.grade);
+ return result?.rating?.status==='rated'&&v>=0?select('A09',result.id,date,v,{grade:ranks[v],cast:'none'}):null;
 }
 
 export function careerSummerExamAnimation(w,node){

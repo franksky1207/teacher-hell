@@ -1,0 +1,244 @@
+{
+  "input": {
+    "bytes": 223196151,
+    "sha256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41",
+    "revision": 18701
+  },
+  "mode": "backup-proof",
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "playwright": "1.62.0",
+  "cases": [
+    {
+      "name": "original JSON imports into empty native slot 2",
+      "status": "ok",
+      "rssSamples": 137,
+      "peakRssBytes": 2551332864,
+      "pssSamples": 34,
+      "peakPssBytes": 2053828608,
+      "result": {
+        "alerts": 0,
+        "confirmations": 1
+      },
+      "elapsedMs": 42419.3
+    },
+    {
+      "name": "disk-backed JSON input re-exports exact after restart",
+      "status": "ok",
+      "rssSamples": 99,
+      "peakRssBytes": 1926692864,
+      "pssSamples": 25,
+      "peakPssBytes": 1574353920,
+      "result": {
+        "bytes": 223196151,
+        "unwrappedBytes": 223196151,
+        "sha256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41",
+        "format": "json"
+      },
+      "elapsedMs": 30760.7
+    },
+    {
+      "name": "corrupt copy cannot enter archive with unchanged head",
+      "status": "ok",
+      "rssSamples": 5,
+      "peakRssBytes": 1258008576,
+      "pssSamples": 1,
+      "peakPssBytes": 895987712,
+      "result": {
+        "corruptCopyRefused": true,
+        "sourceUnchanged": true
+      },
+      "elapsedMs": 1606.4
+    }
+  ],
+  "stages": [
+    {
+      "kind": "current-idb-read",
+      "ms": 4.100000008940697,
+      "mode": "head",
+      "bytes": 0,
+      "records": null
+    },
+    {
+      "kind": "current-idb-read",
+      "ms": 0.8999999910593033,
+      "mode": "head",
+      "bytes": 0,
+      "records": null
+    },
+    {
+      "kind": "current-idb-read",
+      "ms": 0.9000000059604645,
+      "mode": "head",
+      "bytes": 0,
+      "records": null
+    },
+    {
+      "kind": "current-idb-read",
+      "ms": 5.100000008940697,
+      "mode": "head",
+      "bytes": 0,
+      "records": null,
+      "case": "original JSON imports into empty native slot 2"
+    },
+    {
+      "kind": "backup-input-bytes",
+      "ms": 872.7000000029802,
+      "bytes": 223196151,
+      "case": "original JSON imports into empty native slot 2"
+    },
+    {
+      "kind": "backup-input-hashed",
+      "ms": 2001.7000000029802,
+      "bytes": 223196151,
+      "case": "original JSON imports into empty native slot 2"
+    },
+    {
+      "kind": "backup-v3-review-ready",
+      "ms": 21220.29999999702,
+      "case": "original JSON imports into empty native slot 2"
+    },
+    {
+      "kind": "current-idb-read",
+      "ms": 1.2999999970197678,
+      "mode": "head",
+      "bytes": 0,
+      "records": null,
+      "case": "original JSON imports into empty native slot 2"
+    },
+    {
+      "kind": "current-serialize-base",
+      "ms": 5709.9000000059605,
+      "bytes": 225246802,
+      "records": 111460,
+      "rows": null,
+      "case": "original JSON imports into empty native slot 2"
+    },
+    {
+      "kind": "current-persisted",
+      "ms": 19383.70000000298,
+      "revision": 18701,
+      "generation": 1,
+      "delta": false,
+      "fullFence": false,
+      "bytes": 225246802,
+      "fragments": 111460,
+      "logicalBytes": 225246802,
+      "case": "original JSON imports into empty native slot 2"
+    },
+    {
+      "kind": "current-idb-read",
+      "ms": 2,
+      "mode": "head",
+      "bytes": 0,
+      "records": null,
+      "case": "original JSON imports into empty native slot 2"
+    },
+    {
+      "kind": "current-idb-read",
+      "ms": 2,
+      "mode": "head",
+      "bytes": 0,
+      "records": null,
+      "case": "original JSON imports into empty native slot 2"
+    },
+    {
+      "kind": "current-idb-read",
+      "ms": 1.1000000089406967,
+      "mode": "head",
+      "bytes": 0,
+      "records": null,
+      "case": "original JSON imports into empty native slot 2"
+    },
+    {
+      "kind": "current-idb-read",
+      "ms": 437.8999999910593,
+      "mode": "head",
+      "bytes": 0,
+      "records": null
+    },
+    {
+      "kind": "current-idb-read",
+      "ms": 1.1000000089406967,
+      "mode": "head",
+      "bytes": 0,
+      "records": null
+    },
+    {
+      "kind": "current-idb-read",
+      "ms": 1.4000000059604645,
+      "mode": "head",
+      "bytes": 0,
+      "records": null
+    },
+    {
+      "kind": "current-export-snapshot",
+      "ms": 9063.699999988079,
+      "records": 111460,
+      "bytes": 225246802,
+      "case": "disk-backed JSON input re-exports exact after restart"
+    },
+    {
+      "kind": "current-strict-readback",
+      "ms": 15758,
+      "records": 111460,
+      "journalReplayed": 0,
+      "case": "disk-backed JSON input re-exports exact after restart"
+    },
+    {
+      "kind": "input-read",
+      "ms": 24824.70000000298,
+      "case": "disk-backed JSON input re-exports exact after restart"
+    },
+    {
+      "kind": "export-verified-input",
+      "ms": 24826,
+      "format": "json",
+      "case": "disk-backed JSON input re-exports exact after restart"
+    },
+    {
+      "kind": "export-encode-start",
+      "ms": 0,
+      "format": "json",
+      "stagedJSON": true,
+      "case": "disk-backed JSON input re-exports exact after restart"
+    },
+    {
+      "kind": "export-blob-ready",
+      "ms": 3899.2999999970198,
+      "format": "json",
+      "stagedJSON": true,
+      "bytes": 11257639,
+      "case": "disk-backed JSON input re-exports exact after restart"
+    },
+    {
+      "kind": "export-blob-posted",
+      "ms": 0.10000000894069672,
+      "format": "json",
+      "stagedJSON": true,
+      "bytes": 11257639,
+      "case": "disk-backed JSON input re-exports exact after restart"
+    },
+    {
+      "kind": "current-idb-read",
+      "ms": 2.2999999970197678,
+      "mode": "head",
+      "bytes": 0,
+      "records": null,
+      "case": "corrupt copy cannot enter archive with unchanged head"
+    }
+  ],
+  "crashes": 0,
+  "pageErrors": 0,
+  "memorySamplingMs": 300,
+  "pssEverySamples": 4,
+  "downloadBacking": "Single file retained via hard link, not a second 223 MB tmpfs copy",
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+  "sourceNativeSlot": {
+    "generation": 1,
+    "revision": 18701,
+    "layout": 5,
+    "fragments": 111460
+  },
+  "complete": true,
+  "sourceAfterSha256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41"
+}

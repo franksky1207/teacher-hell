@@ -180,7 +180,7 @@ export function createMaterializedStorage({factory,namespace,testId,faults={},on
  }
  async function read(slot,{readView=false,transactionSource=false,exportRead=false}={}){
   const start=performance.now();
-  const bounded=exportRead&&!readView&&!transactionSource;
+  const bounded=exportRead&&!transactionSource;
   let {head,generation,data,keys,values}=bounded?await readExportSnapshot(slot):await readPhysicalHead(slot,{all:true});
   if(!head){ensure(data.length===0,'CORRUPT','Orphan current records');mark('input-read',start);return {payload:null,token:null};}
   if(!owns(head)){

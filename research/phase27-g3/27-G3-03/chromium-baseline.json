@@ -1,0 +1,233 @@
+{
+  "input": {
+    "bytes": 223196151,
+    "sha256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41",
+    "revision": 18701
+  },
+  "mode": "open-only",
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "playwright": "1.62.0",
+  "cases": [
+    {
+      "name": "original JSON imports into empty native slot 1",
+      "status": "ok",
+      "rssSamples": 138,
+      "peakRssBytes": 2725961728,
+      "pssSamples": 34,
+      "peakPssBytes": 2100763648,
+      "result": {
+        "alerts": 0,
+        "confirmations": 1
+      },
+      "elapsedMs": 42577.0
+    },
+    {
+      "name": "cold UI opens sealed archive",
+      "status": "failed",
+      "rssSamples": 108,
+      "peakRssBytes": 3114065920,
+      "pssSamples": 27,
+      "peakPssBytes": 2619899904,
+      "error": "AssertionError",
+      "elapsedMs": 33713.0
+    }
+  ],
+  "stages": [
+    {
+      "kind": "current-idb-read",
+      "ms": 35.5,
+      "mode": "head",
+      "bytes": 0,
+      "records": null
+    },
+    {
+      "kind": "current-idb-read",
+      "ms": 0.9000000059604645,
+      "mode": "head",
+      "bytes": 0,
+      "records": null
+    },
+    {
+      "kind": "current-idb-read",
+      "ms": 1.7000000029802322,
+      "mode": "head",
+      "bytes": 0,
+      "records": null
+    },
+    {
+      "kind": "current-idb-read",
+      "ms": 3,
+      "mode": "head",
+      "bytes": 0,
+      "records": null,
+      "case": "original JSON imports into empty native slot 1"
+    },
+    {
+      "kind": "backup-input-bytes",
+      "ms": 797.2000000029802,
+      "bytes": 223196151,
+      "case": "original JSON imports into empty native slot 1"
+    },
+    {
+      "kind": "backup-input-hashed",
+      "ms": 1866.2999999970198,
+      "bytes": 223196151,
+      "case": "original JSON imports into empty native slot 1"
+    },
+    {
+      "kind": "backup-v3-review-ready",
+      "ms": 21304.5,
+      "case": "original JSON imports into empty native slot 1"
+    },
+    {
+      "kind": "current-idb-read",
+      "ms": 1.5,
+      "mode": "head",
+      "bytes": 0,
+      "records": null,
+      "case": "original JSON imports into empty native slot 1"
+    },
+    {
+      "kind": "current-serialize-base",
+      "ms": 5532,
+      "bytes": 225246802,
+      "records": 111460,
+      "rows": null,
+      "case": "original JSON imports into empty native slot 1"
+    },
+    {
+      "kind": "current-persisted",
+      "ms": 18923.70000000298,
+      "revision": 18701,
+      "generation": 1,
+      "delta": false,
+      "fullFence": false,
+      "bytes": 225246802,
+      "fragments": 111460,
+      "logicalBytes": 225246802,
+      "case": "original JSON imports into empty native slot 1"
+    },
+    {
+      "kind": "current-idb-read",
+      "ms": 2.7999999970197678,
+      "mode": "head",
+      "bytes": 0,
+      "records": null,
+      "case": "original JSON imports into empty native slot 1"
+    },
+    {
+      "kind": "current-idb-read",
+      "ms": 1.5,
+      "mode": "head",
+      "bytes": 0,
+      "records": null,
+      "case": "original JSON imports into empty native slot 1"
+    },
+    {
+      "kind": "current-idb-read",
+      "ms": 0.7000000029802322,
+      "mode": "head",
+      "bytes": 0,
+      "records": null,
+      "case": "original JSON imports into empty native slot 1"
+    },
+    {
+      "kind": "current-idb-read",
+      "ms": 450.20000000298023,
+      "mode": "head",
+      "bytes": 0,
+      "records": null
+    },
+    {
+      "kind": "current-idb-read",
+      "ms": 2.2999999970197678,
+      "mode": "head",
+      "bytes": 0,
+      "records": null
+    },
+    {
+      "kind": "current-idb-read",
+      "ms": 0.699999988079071,
+      "mode": "head",
+      "bytes": 0,
+      "records": null
+    },
+    {
+      "kind": "current-idb-read",
+      "ms": 4329,
+      "mode": "all-current-records",
+      "bytes": 225246802,
+      "records": 111460,
+      "case": "cold UI opens sealed archive"
+    },
+    {
+      "kind": "current-integrity",
+      "ms": 3720,
+      "records": 111460,
+      "case": "cold UI opens sealed archive"
+    },
+    {
+      "kind": "current-decode",
+      "ms": 1408.300000011921,
+      "records": 111460,
+      "journalReplayed": 0,
+      "case": "cold UI opens sealed archive"
+    },
+    {
+      "kind": "current-fragment-index",
+      "ms": 36.79999999701977,
+      "records": 111460,
+      "retained": true,
+      "case": "cold UI opens sealed archive"
+    },
+    {
+      "kind": "current-strict-readback",
+      "ms": 20616.19999998808,
+      "records": 111460,
+      "journalReplayed": 0,
+      "case": "cold UI opens sealed archive"
+    },
+    {
+      "kind": "current-commit-index",
+      "ms": 18.100000008940697,
+      "case": "cold UI opens sealed archive"
+    },
+    {
+      "kind": "input-read",
+      "ms": 30174.59999999404,
+      "case": "cold UI opens sealed archive"
+    },
+    {
+      "kind": "current-idb-read",
+      "ms": 1.2000000029802322,
+      "mode": "head",
+      "bytes": 0,
+      "records": null,
+      "case": "cold UI opens sealed archive"
+    },
+    {
+      "kind": "current-worker-prime-fence",
+      "ms": 1.4000000059604645,
+      "case": "cold UI opens sealed archive"
+    },
+    {
+      "kind": "worker-full-reply",
+      "ms": 0,
+      "edits": null,
+      "case": "cold UI opens sealed archive"
+    }
+  ],
+  "crashes": 1,
+  "pageErrors": 0,
+  "memorySamplingMs": 300,
+  "pssEverySamples": 4,
+  "downloadBacking": "Single file retained via hard link, not a second 223 MB tmpfs copy",
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+  "sourceNativeSlot": {
+    "generation": 1,
+    "revision": 18701,
+    "layout": 5,
+    "fragments": 111460
+  },
+  "sourceAfterSha256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41"
+}

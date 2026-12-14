@@ -90,11 +90,12 @@ test('T3 internal adapter: same-date annual roster can be reconstructed by order
 });
 
 test('T3 archive contract: ordered fact/qualification/leave replay rejects missing students, altered credits, duplicate and forged archives',()=>{
- const w=probe(),plan=compiled(w,false),{after,h,append}=materialize(w,plan);
- // Narrow validator contract only; full restore still rejects this probe's absent annual source.
+ const w=probe(),plan=compiled(w),{after,h,append}=materialize(w,plan);
+ // A third-year domain draft can exercise the archive audit, but this
+ // probe still lacks a verified annual success and an atomic terminal.
  append('year-transition',{previousClassId:n(w).classroom.id});
  validateCohortArchive(after,h);
- assert.throws(()=>validateCohortCompletions(after),/verified annual/);
+ assert.throws(()=>validateCohortCompletions(after),/atomic three-year terminal/);
  for(const mutate of [
   x=>runtimeOf(x).history.find(s=>s.type==='cohort-completion').data.outcomes.pop(),
   x=>{const c=runtimeOf(x).history.find(s=>s.type==='cohort-completion'),p=c.data.outcomes.pop().personId;runtimeOf(x).facts.find(f=>f.id===c.factIds[0]).data.outcomes.pop();runtimeOf(x).facts.find(f=>f.id===c.factIds[0]).subjectIds.pop();runtimeOf(x).history=runtimeOf(x).history.filter(s=>!(s.type==='school'&&s.data.change.personId===p&&s.data.change.type==='school-leave'));},

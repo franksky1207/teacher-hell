@@ -5,37 +5,43 @@
   "adjudicatedTotal": 313,
   "stats": {
     "same-candidate-pass": 163,
-    "unverified": 75,
-    "historical-carried": 65,
-    "failed-or-pending": 3,
+    "unverified": 74,
+    "historical-carried": 67,
+    "failed-or-pending": 2,
     "formal-scope-exception": 7
   },
   "blockers": [
     {
       "id": "CORE-18",
-      "reason": "兩個跨年暑輔正式進入／重試缺合法前學年結算憑據，這輪略過；自然舊歷史不是 V5 同版短流程。"
+      "reason": "自然舊版本確實兩次升年並下一日進入暑輔；沒有找到緊鄰邊界可直接用的兩份合法前像，沒有跨年 opening 捕捉、失敗重試和重送的 V5 同版整組收據。另場 V4 只有首年六月與第二年一月附近，不能用它補第二次邊界。"
     },
     {
       "id": "CAREER-38",
-      "reason": "既有受控升學與封存收據有保護證據，未補足 V5 以合法待升學樣本實跑短程確認／封存掉回覆的完整串接。"
-    },
-    {
-      "id": "CAREER-43",
-      "reason": "既有 cohort.test.js:92 archive contract 測試紅；原 H5 前置有相同限制。不以合成終局冒稱正常封班故障或通過。"
+      "reason": "已找到六月 teacher-frozen 原檔及封存原檔。前者符合歷史 SHA，後者已有 12 筆正式節點收據與同 runtime 嚴格唯讀。這次未取得可採用的同版待升學到持久化確認／重送／封存串接。"
     },
     {
       "id": "REL-18",
-      "reason": "確切舊 Worker 的短快取共存及版本拒絕通過；完整舊下載 profile 進入待更新時斷線的實際 UI→禁止降版路徑未實測。"
+      "reason": "真實舊版完整桌機下載、合法槽、必要更新期間斷線確實拒絕降版；復線後點下正式重試，150 秒內未取得新版就緒訊號；三槽與兩工具站的更新後確認未執行。原因未定。"
     }
   ],
   "readyFor27C": false,
   "remainingMinimum": [
-    "以既有合法、未封存的 V5 相容來源或同口徑合法檢查點覆核兩個跨年開局／回溯及高三結屆→暑期首次正式確認／封存的必要邊界；不跑完整三年。",
-    "用隔離舊下載 profile 補一次正式更新已知、暫時離線的拒絕降版，並核對三槽不變；不用再測大檔。",
-    "判讀 annual、cohort、reviews 三個舊／前版即有的測試差異；只修證實的產品問題，不改斷言來取得全綠。"
+    "尋回兩份邊界前像；從隔離副本確認一次正式升年、首格、學期 opening、重送和合法重試，不重跑整學年。",
+    "使用已找到的六月副本，在隔離資源足夠的環境定向補一次正式確認／封存／回覆遺失；若需縮短，先找緊鄰最後確認／seal 的既有暫存原件。",
+    "沿用相同真實舊版與同候選的隔離下載環境，僅補完整必要更新→離線拒絕→復線續傳；確定三槽、Cache Storage 與兩工具站不受影響。"
   ],
   "knownPerformance": "沿用 27-A；P95 441.3 ms、選槽 14.736 s 等非本輪性能重測，未因此停用 V5。",
   "browserReleaseHash": "e0432d62802891497837e90694618e9117ae2666140fe1ce4e2a262f1cd65476",
   "actualReleased": false,
-  "g3Sealed": false
+  "g3Sealed": false,
+  "supplement": {
+    "checkpoints": "checkpoint-inventory.json",
+    "riskReview": "remaining-risk-review.json",
+    "blockerDecisions": "blocker-closure.json",
+    "testedRuntime": "e5ac63f68ba5e721c793245202d174a0e5db66bd",
+    "testOnlyFiles": [
+      "test/cohort.test.js"
+    ],
+    "engineChanges": false
+  }
 }

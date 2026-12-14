@@ -1,0 +1,59 @@
+{
+  "source": "e5ac63f68ba5e721c793245202d174a0e5db66bd",
+  "version": "v24.24.0",
+  "cohortBaseline": {
+    "pass": 0,
+    "fail": 1,
+    "reason": "compiled(w,false) 先被第三年終端守門拒絕，沒有進到 archive audit"
+  },
+  "cohortPatched": {
+    "pass": 10,
+    "fail": 0,
+    "skip": 0,
+    "source": "test/cohort.test.js",
+    "testOnly": true
+  },
+  "separateStricterTrial": {
+    "result": "未採用",
+    "reason": "另一個拆分斷言的候選試次子程序未完整輸出，未作為採用證據"
+  },
+  "difficulty": {
+    "pass": 1,
+    "fail": 0,
+    "scope": "九科／三難度合法開局與 V3 roundtrip，不宣稱已逐欄補測師資年資顯示"
+  },
+  "annual": {
+    "freshRetest": false,
+    "historicalResult": "同一採樣日兩條選擇的官方快照沒有呈現預期差異；這個人工代表不能證明年度成功交易有錯，保留舊紅燈。",
+    "receipt": "targeted-regression.log"
+  },
+  "reviews": {
+    "freshRetest": false,
+    "historicalResult": "舊版與 27-B 都重現多出無數值差異的學期正規政策收據；不刪原斷言，也不把全部學期閘門視為新通過。",
+    "receipt": "node-results.json"
+  },
+  "summer": {
+    "strictProbes": "各程序停止未回結果；至少兩次 Killed，未取得 OOM 診斷。未完成任何大檔重新匯入、壓測或完整生涯。",
+    "lowerCostProbe": [
+      {
+        "kind": "historically-verified-june-digest",
+        "input": {
+          "bytes": 223104437,
+          "sha256": "dc70419afe76bc1b68f9f17f4b281ee095f027cc5288a402c54ed0cdc8a35aeb"
+        },
+        "revision": 18701,
+        "history": 59040,
+        "students": 42,
+        "orders": [
+          58992,
+          59039,
+          59040
+        ],
+        "anchorHash": "101706f05d76e1997e626c0cf7521db1625b120b8294db20756af02fb47b0c6b",
+        "nodeVersion": "v24.24.0",
+        "currentStrictInput": false
+      }
+    ],
+    "lowerCostProbeScope": "一次以指紋綁定的歷史已驗證六月原檔，核對 current runtime 投影所用的結屆收據；此補驗非嚴格回讀。未取得完整同版升學與 native CAS 提交確認，不續重試。"
+  }
+}

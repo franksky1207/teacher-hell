@@ -1,0 +1,55 @@
+=== 原始單案，預期紅燈 ===
+✖ T3 archive contract: ordered fact/qualification/leave replay rejects missing students, altered credits, duplicate and forged archives (755.441425ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1254.821799
+
+✖ failing tests:
+
+test at test/cohort.test.js:92:1
+✖ T3 archive contract: ordered fact/qualification/leave replay rejects missing students, altered credits, duplicate and forged archives (755.441425ms)
+  RangeError [Error]: COHORT: grade three terminal required
+      at need (file:///<isolated>/src/runtime/cohort.js:8:32)
+      at compileCohortCompletion (file:///<isolated>/src/runtime/cohort.js:14:2)
+      at compiled (file:///<isolated>/test/cohort.test.js:29:43)
+      at TestContext.<anonymous> (file:///<isolated>/test/cohort.test.js:93:23)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+
+=== 採用測試修正，10 定向回歸 ===
+✔ T3 compiler unit: official academic recognition yields mixed graduation/incomplete study with no mutation or fourth year (1449.763216ms)
+✔ T3 compiler unit: active roster includes transfers and excludes suspended/changed-class students (2709.919067ms)
+✔ T3 internal adapter: causal receipts preserve people, academics, relationships, original identity and teacher employment (1987.152068ms)
+✔ T3 internal adapter: same-date annual roster can be reconstructed by ordered receipts; no refill or failure records (2163.216463ms)
+✔ T3 archive contract: ordered fact/qualification/leave replay rejects missing students, altered credits, duplicate and forged archives (2387.587956ms)
+✔ T3 domain transaction: no public half-completion or unsourced normal duty end; ordinary sub-38 protection is unchanged (706.289314ms)
+✔ T3 legal-source integration: real opening and school activity cannot supply June success or bypass semester reviews (1247.803199ms)
+✔ T3 terminal domain transaction rejects a fourth school year or replacement cohort (5003.405002ms)
+✔ T4 terminal audit: a different assignment cannot disguise an early end of the opening homeroom duty (2357.526314ms)
+✔ A1 cohort adapter: completion certificate and incomplete are distinct, without changing career lifecycle (2651.811455ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23246.405207
+
+=== 九科三難度 ===
+✔ nine subjects and all three difficulties open the same legal calendar without a personal allocation; v3 round trips and rejects v2 (2439.988827ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3081.363925

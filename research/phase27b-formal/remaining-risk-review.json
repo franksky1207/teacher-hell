@@ -1,0 +1,1642 @@
+{
+  "candidate": "e5ac63f68ba5e721c793245202d174a0e5db66bd",
+  "priorUnverifiedCount": 75,
+  "initial75Stats": {
+    "非阻擋型未驗證限制": 71,
+    "明確 G3 放行阻擋": 3,
+    "有效證據可沿用": 1
+  },
+  "initial75": [
+    {
+      "id": "CORE-02",
+      "feature": "三難度與年資",
+      "scope": "src/runtime/schedule.js、src/player/phase21d-balance.js；25-A:3／25-E:3",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選正式 Node 已驗證九科、三難度、第一日、40 人與 V3 回讀；這筆測試沒有逐欄驗年資與難度顯示，留作非阻擋限制。",
+      "evidence": [
+        "supplement-node.json"
+      ],
+      "originalEvidence": {
+        "row": 3,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "CORE-12",
+      "feature": "唯讀月曆與已見紀錄",
+      "scope": "web/calendar-view.js、web/game.js；25-A:13／25-E:13",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 13,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "CORE-16",
+      "feature": "寒暑輔、長假分段及週方向",
+      "scope": "src/runtime/schedule.js、src/runtime/p-career-state.js、web/system-calendar-view.js；25-A:17／25-E:17",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "evidence": [
+        "targeted-regression.log",
+        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+      ],
+      "originalEvidence": {
+        "row": 17,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "CORE-17",
+      "feature": "P2 完讀續行與整段生活摘要",
+      "scope": "src/runtime/transactions.js、web/system-calendar-view.js；25-A:18／25-E:18",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "evidence": [
+        "targeted-regression.log",
+        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+      ],
+      "originalEvidence": {
+        "row": 18,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "CORE-18",
+      "feature": "長假最後一日接升年與暑輔",
+      "scope": "src/runtime/schedule.js、src/runtime/progression-core.js、src/runtime/retry-checkpoint.js；25-A:19／25-E:19",
+      "previous": "unverified",
+      "finalClassification": "明確 G3 放行阻擋",
+      "risk": "高",
+      "reason": "自然舊版本確實兩次升年並下一日進入暑輔；沒有找到緊鄰邊界可直接用的兩份合法前像，沒有跨年 opening 捕捉、失敗重試和重送的 V5 同版整組收據。另場 V4 只有首年六月與第二年一月附近，不能用它補第二次邊界。",
+      "evidence": [
+        "blocker-closure.json"
+      ],
+      "originalEvidence": {
+        "row": 19,
+        "version": "e349f29a4622ce140826c7de209e8f85fc19e90d；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "references": [
+          "legacy",
+          "v5",
+          "archiveSafety",
+          "archive"
+        ]
+      }
+    },
+    {
+      "id": "CORE-22",
+      "feature": "春節六日與初五回顧",
+      "scope": "src/runtime/p-career-state.js、web/p-career-view.js；25-A:23／25-E:23",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "evidence": [
+        "targeted-regression.log",
+        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+      ],
+      "originalEvidence": {
+        "row": 23,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "CORE-24",
+      "feature": "畢典後四週善後",
+      "scope": "src/runtime/aftercare.js、src/runtime/transactions.js；25-A:25／25-E:25",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "evidence": [
+        "targeted-regression.log",
+        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+      ],
+      "originalEvidence": {
+        "row": 25,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "CORE-33",
+      "feature": "手動選項、逐張確認及延後",
+      "scope": "web/rescue-card-view.js、src/runtime/transactions.js；25-A:34／25-E:34",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "evidence": [
+        "targeted-regression.log",
+        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+      ],
+      "originalEvidence": {
+        "row": 34,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "CORE-35",
+      "feature": "小確幸揭示與結果確認",
+      "scope": "web/rescue-card-view.js、web/game.js；25-A:36／25-E:36",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "evidence": [
+        "targeted-regression.log",
+        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+      ],
+      "originalEvidence": {
+        "row": 36,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "CORE-36",
+      "feature": "高二高三暑輔首格發卡",
+      "scope": "src/runtime/rescue-card-state.js、src/runtime/transactions.js；25-A:37／25-E:37",
+      "previous": "unverified",
+      "finalClassification": "有效證據可沿用",
+      "risk": "低",
+      "reason": "2028-11-18 原件歷史各見唯一一筆首格發卡：2027-07-19 13→14、2028-07-24 6→7，均 granted=1。當候選正式規則無新差異，沿用實際已發生路徑；不代表 CORE-18 重試通過。",
+      "evidence": [
+        "checkpoint-inventory.json",
+        "blocker-closure.json"
+      ],
+      "originalEvidence": {
+        "row": 37,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "CORE-43",
+      "feature": "跨局姓名偏好與保存時機",
+      "scope": "src/runtime/opening-name-memory.js、src/storage/name-memory.js、web/progress-worker.js；25-A:44／25-E:44",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "接觸正式槽或姓名記憶／查閱憑據；核心原生 CAS、三槽隔離、失敗不誤報已有證據，這一列附加邊界仍未完整同版實測。沒有已知可破壞玩家存檔的具體證據。",
+      "evidence": [
+        "storage-safety.json",
+        "chromium-results.json"
+      ],
+      "originalEvidence": {
+        "row": 44,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "references": [
+          "legacy",
+          "v5",
+          "archiveSafety"
+        ]
+      }
+    },
+    {
+      "id": "CORE-54",
+      "feature": "背景接觸與人物記憶條件",
+      "scope": "src/runtime/autonomy.js、src/social/information.js、src/runtime/transactions.js；25-A:55／25-E:55",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "evidence": [
+        "targeted-regression.log",
+        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+      ],
+      "originalEvidence": {
+        "row": 55,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "CORE-57",
+      "feature": "結果回寫與可公開關係歷史",
+      "scope": "src/runtime/tg-career-targets.js、src/runtime/notebook-relationships.js；25-A:58／25-E:58",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "evidence": [
+        "targeted-regression.log",
+        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+      ],
+      "originalEvidence": {
+        "row": 58,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "references": [
+          "legacy",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "UI-19",
+      "feature": "十八項關係值、折線與熱力圖",
+      "scope": "src/runtime/notebook-relationships.js、web/phase20-people.js；25-A:59／25-E:59",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 59,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "references": [
+          "legacy",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "STORY-14",
+      "feature": "有效互動證據與曝光計次",
+      "scope": "web/tg-career-view.js、src/runtime/transactions.js；25-A:73／25-E:73",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "evidence": [
+        "targeted-regression.log",
+        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+      ],
+      "originalEvidence": {
+        "row": 73,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "STORY-28",
+      "feature": "轉出、轉入及學期歸零失敗演出",
+      "scope": "src/runtime/phase20-avg-state.js、web/phase20-avg-view.js；25-A:87／25-E:87",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 87,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "STORY-34",
+      "feature": "活躍 AVG 旋轉阻擋、回正及續播",
+      "scope": "web/game-device.js、web/game.js、web/progress-worker.js、src/storage/indexeddb.js、scripts/verify-direction-state-browser.py；25-A:88／25-E:88",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 88,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "references": [
+          "legacy",
+          "v5",
+          "archiveSafety"
+        ]
+      }
+    },
+    {
+      "id": "ANIM-CTRL",
+      "feature": "播放控制、續接與重播復原",
+      "scope": "web/studio-animations/player/player.js、web/game.js；25-A:140／25-E:140",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 140,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "ANIM-SYNC",
+      "feature": "動畫音畫同步與正式音量",
+      "scope": "web/studio-animations/player/player.js、web/music-player.js；25-A:142／25-E:142",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 142,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "UI-17",
+      "feature": "座號、異動、已離班與封存名冊",
+      "scope": "web/notebook-roster.js、web/phase20-people.js；25-A:147／25-E:147",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 147,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "references": [
+          "legacy",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "UI-18",
+      "feature": "家庭、主要照顧者及人物連結",
+      "scope": "web/phase20-people.js、web/game.js；25-A:148／25-E:148",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 148,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "references": [
+          "legacy",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "UI-25",
+      "feature": "分科總表",
+      "scope": "src/runtime/notebook-class-summary.js、web/phase20-academics.js；25-A:154／25-E:154",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 154,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "references": [
+          "legacy",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "UI-28",
+      "feature": "日誌搜尋、日期、學期與人物篩選",
+      "scope": "web/phase20-journal.js、web/game.js；25-A:157／25-E:157",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 157,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "references": [
+          "legacy",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "UI-31",
+      "feature": "教師救命卡歷史與日終狀態",
+      "scope": "web/notebook-teacher.js、web/notebook-rescue.js；25-A:160／25-E:160",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 160,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "references": [
+          "legacy",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "UI-32",
+      "feature": "救命卡使用、補給與年度獎勵日誌",
+      "scope": "web/phase20-journal.js、web/notebook-rescue.js；25-A:161／25-E:161",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 161,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "references": [
+          "legacy",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "UI-33",
+      "feature": "段考與學期總表六學期按鈕對應",
+      "scope": "web/phase20-academics.js；25-A:162／25-E:162",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 162,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "references": [
+          "legacy",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "UI-34",
+      "feature": "全班模考表、平均趨勢與畢業資格原因",
+      "scope": "web/notebook-academics.js、web/phase20-academics.js；25-A:163／25-E:163",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 163,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "references": [
+          "legacy",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "UI-35",
+      "feature": "離班學生人物卡直達已公布歷史成績",
+      "scope": "web/game.js、web/notebook-academics.js；25-A:164／25-E:164",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 164,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "references": [
+          "legacy",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "UI-42",
+      "feature": "V1 班級人物",
+      "scope": "web/phase20-people.js、web/game.js、docs/25-C-正式筆記本與同槽升學整合收據.md、web/progress-worker.js；25-A:167／25-E:167",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 167,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；e349f29a4622ce140826c7de209e8f85fc19e90d；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "references": [
+          "legacy",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "CAREER-06",
+      "feature": "高三下第一次段考與畢業考",
+      "scope": "src/academics/policy.js、src/runtime/academics.js；25-A:177／25-E:177",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "evidence": [
+        "targeted-regression.log",
+        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+      ],
+      "originalEvidence": {
+        "row": 177,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "CAREER-10",
+      "feature": "補考、重修、補修及學年再核",
+      "scope": "src/runtime/academics.js；25-A:181／25-E:181",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "evidence": [
+        "targeted-regression.log",
+        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+      ],
+      "originalEvidence": {
+        "row": 181,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "CAREER-11",
+      "feature": "五月高三審查與結業條件",
+      "scope": "src/runtime/academics.js、src/academics/rules.js；25-A:182／25-E:182",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "evidence": [
+        "targeted-regression.log",
+        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+      ],
+      "originalEvidence": {
+        "row": 182,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "CAREER-12",
+      "feature": "四次模擬學測、兩次模擬分科收據",
+      "scope": "src/calendar/admissions.js、src/academics/admissions.js；25-A:183／25-E:183",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "evidence": [
+        "targeted-regression.log",
+        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+      ],
+      "originalEvidence": {
+        "row": 183,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "CAREER-70",
+      "feature": "學業及升學實證供事件候選篩選",
+      "scope": "src/runtime/record-qualifications.js、src/runtime/tg-eligibility.js、src/runtime/entrance.js；25-A:187／25-E:187",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "evidence": [
+        "targeted-regression.log",
+        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+      ],
+      "originalEvidence": {
+        "row": 187,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "CAREER-15",
+      "feature": "英聽考務與公告",
+      "scope": "src/calendar/admissions.js、src/academics/admissions.js；25-A:188／25-E:188",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "evidence": [
+        "targeted-regression.log",
+        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+      ],
+      "originalEvidence": {
+        "row": 188,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "CAREER-20",
+      "feature": "學生意向與具名志願排序",
+      "scope": "src/academics/campus-preferences.js、src/academics/admissions.js；25-A:193／25-E:193",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "evidence": [
+        "targeted-regression.log",
+        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+      ],
+      "originalEvidence": {
+        "row": 193,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "CAREER-21",
+      "feature": "特殊選才報名與公布",
+      "scope": "src/academics/admissions.js、src/runtime/entrance.js；25-A:194／25-E:194",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "evidence": [
+        "targeted-regression.log",
+        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+      ],
+      "originalEvidence": {
+        "row": 194,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "CAREER-23",
+      "feature": "繁星輪次與第八類面試",
+      "scope": "src/academics/admissions.js、src/academics/subject-admission-rules.js；25-A:196／25-E:196",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "evidence": [
+        "targeted-regression.log",
+        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+      ],
+      "originalEvidence": {
+        "row": 196,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "CAREER-29",
+      "feature": "七月八科分科考試、原分與級分",
+      "scope": "src/calendar/post-graduation.js、src/runtime/summer-admissions.js、src/academics/ast-score.js；25-A:202／25-E:202",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "evidence": [
+        "targeted-regression.log",
+        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+      ],
+      "originalEvidence": {
+        "row": 202,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy",
+          "v5"
+        ]
+      }
+    },
+    {
+      "id": "CAREER-30",
+      "feature": "八月自主送件與分發採計",
+      "scope": "src/academics/summer-student-choice.js、src/academics/distribution-score.js、src/runtime/official-summer.js；25-A:203／25-E:203",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "evidence": [
+        "targeted-regression.log",
+        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+      ],
+      "originalEvidence": {
+        "row": 203,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "CAREER-38",
+      "feature": "暑期節點校驗、重送與封存前置",
+      "scope": "src/runtime/official-summer.js、src/runtime/post-graduation.js、src/runtime/summer-admissions.js；25-A:211／25-E:211",
+      "previous": "unverified",
+      "finalClassification": "明確 G3 放行阻擋",
+      "risk": "高",
+      "reason": "已找到六月 teacher-frozen 原檔及封存原檔。前者符合歷史 SHA，後者已有 12 筆正式節點收據與同 runtime 嚴格唯讀。這次未取得可採用的同版待升學到持久化確認／重送／封存串接。",
+      "evidence": [
+        "blocker-closure.json"
+      ],
+      "originalEvidence": {
+        "row": 211,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "CAREER-69",
+      "feature": "術科分組考試與特殊申請門檻",
+      "scope": "src/academics/admissions.js、src/calendar/admissions.js；25-A:213／25-E:213",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "正式玩家可達，可能影響特定制度／事件或升學分支；現有自然軌跡與正式定向 Node 只覆蓋部分，未以程式存在或單一路線替代全條件。未有可重現核心流程阻斷。",
+      "evidence": [
+        "targeted-regression.log",
+        "docs/25-C-E-學測修正後原生涯續驗收據.json"
+      ],
+      "originalEvidence": {
+        "row": 213,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "CAREER-45",
+      "feature": "21-F 四分項獨立標準化與權重",
+      "scope": "src/runtime/phase20-rating-data.js、src/runtime/phase20-rating.js、src/runtime/career.js；25-A:218／25-E:218",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 218,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "CAREER-49",
+      "feature": "學生分組、畢典與空教室",
+      "scope": "web/phase22-ending-pages.js、web/phase22-ending-view.js；25-A:222／25-E:222",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 222,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；e349f29a4622ce140826c7de209e8f85fc19e90d；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "references": [
+          "legacy",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "CAREER-59",
+      "feature": "新槽與覆蓋建檔、刪除確認",
+      "scope": "web/game.js、web/progress-worker.js、src/storage/session.js；25-A:232／25-E:232",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "接觸正式槽或姓名記憶／查閱憑據；核心原生 CAS、三槽隔離、失敗不誤報已有證據，這一列附加邊界仍未完整同版實測。沒有已知可破壞玩家存檔的具體證據。",
+      "evidence": [
+        "storage-safety.json",
+        "chromium-results.json"
+      ],
+      "originalEvidence": {
+        "row": 232,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "references": [
+          "legacy",
+          "v5",
+          "archiveSafety"
+        ]
+      }
+    },
+    {
+      "id": "CAREER-66",
+      "feature": "姓名記憶與三槽分離",
+      "scope": "src/storage/name-memory.js、web/progress-worker.js；25-A:239／25-E:239",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "接觸正式槽或姓名記憶／查閱憑據；核心原生 CAS、三槽隔離、失敗不誤報已有證據，這一列附加邊界仍未完整同版實測。沒有已知可破壞玩家存檔的具體證據。",
+      "evidence": [
+        "storage-safety.json",
+        "chromium-results.json"
+      ],
+      "originalEvidence": {
+        "row": 239,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "references": [
+          "legacy",
+          "v5",
+          "archiveSafety"
+        ]
+      }
+    },
+    {
+      "id": "CAREER-67",
+      "feature": "查閱憑證過期與讀取隔離",
+      "scope": "web/game.js、web/progress-worker.js、src/storage/session.js；25-A:240／25-E:240",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "接觸正式槽或姓名記憶／查閱憑據；核心原生 CAS、三槽隔離、失敗不誤報已有證據，這一列附加邊界仍未完整同版實測。沒有已知可破壞玩家存檔的具體證據。",
+      "evidence": [
+        "storage-safety.json",
+        "chromium-results.json"
+      ],
+      "originalEvidence": {
+        "row": 240,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "references": [
+          "legacy",
+          "v5",
+          "archiveSafety",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "UI-04",
+      "feature": "月曆翻月、學期定位、今日",
+      "scope": "web/game.js、web/calendar-view.js；25-A:246／25-E:246",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 246,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "UI-05",
+      "feature": "近期行程與已知細節連日誌",
+      "scope": "web/calendar-view.js、web/game.js；25-A:247／25-E:247",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 247,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "references": [
+          "legacy",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "UI-08",
+      "feature": "AVG 字級偏好",
+      "scope": "web/player-preferences.js、web/game.js；25-A:250／25-E:250",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 250,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "UI-09",
+      "feature": "音樂解鎖與設定同步",
+      "scope": "web/music-player.js、web/game.js；25-A:251／25-E:251",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 251,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "UI-10",
+      "feature": "彈窗鍵盤、離開與回焦",
+      "scope": "web/game.js、web/phase20-dialog.js；25-A:252／25-E:252",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 252,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65；a81ce94df915e2a3fcf6b1a35ff743c134eb9cac",
+        "references": [
+          "legacy",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "UI-11",
+      "feature": "手機、平板、桌機方向與輸入守門",
+      "scope": "web/device-profile.js、web/game-device.js；25-A:253／25-E:253",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 253,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy",
+          "overlay",
+          "media"
+        ]
+      }
+    },
+    {
+      "id": "UI-12",
+      "feature": "尺寸、捲動與共用視覺",
+      "scope": "web/phase20-ui.css、web/phase20-responsive.css、web/phase20-visual.css；25-A:254／25-E:254",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 254,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy",
+          "overlay",
+          "media"
+        ]
+      }
+    },
+    {
+      "id": "UI-13",
+      "feature": "設定內工作室與資料館入口",
+      "scope": "web/studio-entry.js、web/game.js、scripts/assemble-three-page-candidate.mjs；25-A:255／25-E:255",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 255,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy",
+          "overlay",
+          "media"
+        ]
+      }
+    },
+    {
+      "id": "REL-08",
+      "feature": "暫停、取消、斷線及整檔持久續傳",
+      "scope": "web/player-download-ui.js、web/player-resource-store.js；25-A:263／25-E:263",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "對正式下載／離線有影響；候選閉包、根／預覽正常離線、Worker 版本與工具站隔離已有證據；其餘注入變體未通過完整覆核。若同一缺口屬升級中斷，另由 REL-18 管制。",
+      "evidence": [
+        "release-compatibility.json",
+        "supplement-chromium.json"
+      ],
+      "originalEvidence": {
+        "row": 263,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy",
+          "overlay",
+          "media"
+        ]
+      }
+    },
+    {
+      "id": "REL-09",
+      "feature": "檔案驗證、有限重試與空間不足",
+      "scope": "web/player-resource-store.js；25-A:264／25-E:264",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "對正式下載／離線有影響；候選閉包、根／預覽正常離線、Worker 版本與工具站隔離已有證據；其餘注入變體未通過完整覆核。若同一缺口屬升級中斷，另由 REL-18 管制。",
+      "evidence": [
+        "release-compatibility.json",
+        "supplement-chromium.json"
+      ],
+      "originalEvidence": {
+        "row": 264,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy",
+          "overlay",
+          "media"
+        ]
+      }
+    },
+    {
+      "id": "REL-10",
+      "feature": "強制更新與啟用前版本確認",
+      "scope": "web/player-download-ui.js、web/player-resource-store.js；25-A:265／25-E:265",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "對正式下載／離線有影響；候選閉包、根／預覽正常離線、Worker 版本與工具站隔離已有證據；其餘注入變體未通過完整覆核。若同一缺口屬升級中斷，另由 REL-18 管制。",
+      "evidence": [
+        "release-compatibility.json",
+        "supplement-chromium.json"
+      ],
+      "originalEvidence": {
+        "row": 265,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy",
+          "overlay",
+          "media"
+        ]
+      }
+    },
+    {
+      "id": "REL-11",
+      "feature": "T/G 相鄰頁及結果分支預載",
+      "scope": "web/game.js、web/player-preload.js；25-A:266／25-E:266",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "預載影響表演等待，不是交易或存檔契約；候選正式資源閉包存在，但未測每條分支的預載時機與完整換槽清理。",
+      "evidence": [
+        "release-compatibility.json"
+      ],
+      "originalEvidence": {
+        "row": 266,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy",
+          "overlay",
+          "media"
+        ]
+      }
+    },
+    {
+      "id": "REL-12",
+      "feature": "P 線性頁面預載及換槽清理",
+      "scope": "web/game.js；25-A:267／25-E:267",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "預載影響表演等待，不是交易或存檔契約；候選正式資源閉包存在，但未測每條分支的預載時機與完整換槽清理。",
+      "evidence": [
+        "release-compatibility.json"
+      ],
+      "originalEvidence": {
+        "row": 267,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy",
+          "overlay",
+          "media"
+        ]
+      }
+    },
+    {
+      "id": "REL-13",
+      "feature": "裝置記憶體預算與演出緩衝",
+      "scope": "web/player-preload.js、web/scene-background.js、web/story-portraits.js；25-A:268／25-E:268",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "對正式下載／離線有影響；候選閉包、根／預覽正常離線、Worker 版本與工具站隔離已有證據；其餘注入變體未通過完整覆核。若同一缺口屬升級中斷，另由 REL-18 管制。",
+      "evidence": [
+        "release-compatibility.json",
+        "supplement-chromium.json"
+      ],
+      "originalEvidence": {
+        "row": 268,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy",
+          "overlay",
+          "media"
+        ]
+      }
+    },
+    {
+      "id": "REL-14",
+      "feature": "設定內分項用量、檢查更新與單檔修復",
+      "scope": "web/player-resource-settings.js；25-A:269／25-E:269",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "對正式下載／離線有影響；候選閉包、根／預覽正常離線、Worker 版本與工具站隔離已有證據；其餘注入變體未通過完整覆核。若同一缺口屬升級中斷，另由 REL-18 管制。",
+      "evidence": [
+        "release-compatibility.json",
+        "supplement-chromium.json"
+      ],
+      "originalEvidence": {
+        "row": 269,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy",
+          "overlay",
+          "media"
+        ]
+      }
+    },
+    {
+      "id": "REL-15",
+      "feature": "雙確認清除與存檔隔離",
+      "scope": "web/player-resource-settings.js、web/player-resource-store.js；25-A:270／25-E:270",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "對正式下載／離線有影響；候選閉包、根／預覽正常離線、Worker 版本與工具站隔離已有證據；其餘注入變體未通過完整覆核。若同一缺口屬升級中斷，另由 REL-18 管制。",
+      "evidence": [
+        "release-compatibility.json",
+        "supplement-chromium.json"
+      ],
+      "originalEvidence": {
+        "row": 270,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy",
+          "overlay",
+          "media"
+        ]
+      }
+    },
+    {
+      "id": "REL-18",
+      "feature": "已知更新未完時禁止離線降版",
+      "scope": "web/player-resource-sw.js；25-A:273／25-E:273",
+      "previous": "unverified",
+      "finalClassification": "明確 G3 放行阻擋",
+      "risk": "高",
+      "reason": "真實舊版完整桌機下載、合法槽、必要更新期間斷線確實拒絕降版；復線後點下正式重試，150 秒內未取得新版就緒訊號；三槽與兩工具站的更新後確認未執行。原因未定。",
+      "evidence": [
+        "blocker-closure.json"
+      ],
+      "originalEvidence": {
+        "row": 273,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy",
+          "overlay",
+          "media"
+        ]
+      }
+    },
+    {
+      "id": "REL-20",
+      "feature": "站根資源鎖與回收舊快取",
+      "scope": "web/player-resource-store.js、web/player-resource-sw.js、test/player-resource-store.test.mjs；25-A:275／25-E:275",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "對正式下載／離線有影響；候選閉包、根／預覽正常離線、Worker 版本與工具站隔離已有證據；其餘注入變體未通過完整覆核。若同一缺口屬升級中斷，另由 REL-18 管制。",
+      "evidence": [
+        "release-compatibility.json",
+        "supplement-chromium.json"
+      ],
+      "originalEvidence": {
+        "row": 275,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy",
+          "overlay",
+          "media"
+        ]
+      }
+    },
+    {
+      "id": "REL-21",
+      "feature": "遊玩中缺件停止與恢復",
+      "scope": "web/player-resource-sw.js、web/game.js；25-A:276／25-E:276",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "對正式下載／離線有影響；候選閉包、根／預覽正常離線、Worker 版本與工具站隔離已有證據；其餘注入變體未通過完整覆核。若同一缺口屬升級中斷，另由 REL-18 管制。",
+      "evidence": [
+        "release-compatibility.json",
+        "supplement-chromium.json"
+      ],
+      "originalEvidence": {
+        "row": 276,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy",
+          "overlay",
+          "media"
+        ]
+      }
+    },
+    {
+      "id": "REL-22",
+      "feature": "本地音訊範圍請求",
+      "scope": "web/player-resource-sw.js；25-A:277／25-E:277",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "對正式下載／離線有影響；候選閉包、根／預覽正常離線、Worker 版本與工具站隔離已有證據；其餘注入變體未通過完整覆核。若同一缺口屬升級中斷，另由 REL-18 管制。",
+      "evidence": [
+        "release-compatibility.json",
+        "supplement-chromium.json"
+      ],
+      "originalEvidence": {
+        "row": 277,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy",
+          "overlay",
+          "media"
+        ]
+      }
+    },
+    {
+      "id": "UI-51",
+      "feature": "目錄、相關章節、手機收合及鍵盤操作",
+      "scope": "web/career-guide.js、web/game.js；25-A:281／25-E:281",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 281,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy",
+          "overlay",
+          "media"
+        ]
+      }
+    },
+    {
+      "id": "STORY-33",
+      "feature": "故事資料館 T/G 與 P 正式檢索及唯讀閱讀",
+      "scope": "story-reader/reader.js、scripts/three-page-pages-delta/index-delta.mjs；25-A:304／25-E:304",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 304,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy",
+          "overlay",
+          "media"
+        ]
+      }
+    },
+    {
+      "id": "EXTRA-02",
+      "feature": "工作室特殊畫面十類示範",
+      "scope": "web/studio.js、web/story-formats.js；25-A:306／25-E:306",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 306,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy",
+          "overlay",
+          "media"
+        ]
+      }
+    },
+    {
+      "id": "EXTRA-03",
+      "feature": "工作室七種背景音樂試聽",
+      "scope": "web/studio.js、web/music-player.js；25-A:307／25-E:307",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 307,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy",
+          "overlay",
+          "media"
+        ]
+      }
+    },
+    {
+      "id": "EXTRA-04",
+      "feature": "工作室正式故事排練、選角與版本拒讀",
+      "scope": "web/studio.js、web/story-performance-preview.js、web/story-preview-cast.js、web/p-story-avg.js；25-A:308／25-E:308",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 308,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy",
+          "overlay",
+          "media"
+        ]
+      }
+    },
+    {
+      "id": "EXTRA-05",
+      "feature": "工作室自由演出、設定抽屜及輸入保護",
+      "scope": "web/studio.js、web/scene-preview.js、web/ui2-preview.js；25-A:309／25-E:309",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 309,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy",
+          "overlay",
+          "media"
+        ]
+      }
+    },
+    {
+      "id": "EXTRA-06",
+      "feature": "工作室系統演出第四分類及唯讀試演",
+      "scope": "web/studio.js、web/system-performance-preview.js、web/system-preview-context.js、web/system-preview-panels.js；25-A:310／25-E:310",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 310,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy",
+          "overlay",
+          "media"
+        ]
+      }
+    },
+    {
+      "id": "EXTRA-07",
+      "feature": "工作室系統演出來源版本與可見文字",
+      "scope": "web/system-performance-preview.js、web/studio.js；25-A:311／25-E:311",
+      "previous": "unverified",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "較低",
+      "reason": "候選有相鄰介面／故事或動畫代表證據，未驗的完整互動仍是明確限制，沒有觀察到它會阻礙核心存檔、正常推進或版本隔離。",
+      "evidence": [
+        "chromium-results.json",
+        "test-coverage.json"
+      ],
+      "originalEvidence": {
+        "row": 311,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy",
+          "overlay",
+          "media"
+        ]
+      }
+    }
+  ],
+  "relatedPriorRed": [
+    {
+      "id": "CORE-10",
+      "feature": "年度成功與同屆封班",
+      "scope": "src/runtime/annual.js、src/runtime/career.js、src/runtime/transactions.js；25-A:11／25-E:11",
+      "previous": "failed-or-pending",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "舊測試斷言未收束，明列待查、不算通過。歷史自然年度／學期驗收覆蓋正向核心路徑，暫無證據確認玩家主線不能推進或正式保存不一致。",
+      "evidence": [
+        "supplement-node.json",
+        "targeted-regression.log"
+      ],
+      "originalEvidence": {
+        "row": 11,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "CAREER-41",
+      "feature": "六學期報告與已讀閘門",
+      "scope": "src/runtime/reviews.js、src/runtime/career.js、web/game.js；25-A:214／25-E:214",
+      "previous": "failed-or-pending",
+      "finalClassification": "非阻擋型未驗證限制",
+      "risk": "中",
+      "reason": "舊測試斷言未收束，明列待查、不算通過。歷史自然年度／學期驗收覆蓋正向核心路徑，暫無證據確認玩家主線不能推進或正式保存不一致。",
+      "evidence": [
+        "supplement-node.json",
+        "targeted-regression.log"
+      ],
+      "originalEvidence": {
+        "row": 214,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    },
+    {
+      "id": "CAREER-43",
+      "feature": "六月四週善後與結屆完成門檻",
+      "scope": "src/runtime/career.js、src/runtime/p6-career.js；25-A:216／25-E:216",
+      "previous": "failed-or-pending",
+      "finalClassification": "有效證據可沿用",
+      "risk": "已受控",
+      "reason": "舊 cohort 工程樁件用 terminal:false，進不到 archive 稽核；改用受第三年守門限制的 domain draft，仍拒絕缺正式原子終端的樁件，保留破壞與拒絕斷言。10/10。自然 25025 的六月凍結確有 42 人，年度成功→班級封存→三年完成同交易順序 58,992→59,039→59,040；原正式結果 8/22 封存並經 27-G3-03 嚴格唯讀、重開。兩版 src tree 完全相同。不是重跑六月善後。",
+      "evidence": [
+        "blocker-closure.json"
+      ],
+      "originalEvidence": {
+        "row": 216,
+        "version": "66e63b4ebd70e92e26a2ded0dca8d008900fab65",
+        "references": [
+          "legacy"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "task": "V5-06",
+  "scope": "3-year completed slot menu and read-only open stage breakdown (single isolated observation)",
+  "gitSha": "4244b693709ea326b441d6217838d210390ebd66",
+  "environment": {
+    "os": "linux",
+    "node": "v22.23.5",
+    "browser": "HeadlessChrome/158.0.0.0",
+    "profileReused": true,
+    "profilePath": "/tmp/v5-05-3yr-profile",
+    "coldStart": true
+  },
+  "fixture": {
+    "path": "test/fixtures/teacher-hell-natural-complete-seed25025-r18701.v3.json.gz",
+    "commit": "90a5a1f0519530ba4bde738bf73ad0f0afdb0353",
+    "rawBytes": 223196151,
+    "rawSha256": "2ba3f0efdce7eb796da5aca6728156b509b45260b499adabda05d5eed5df8e41",
+    "logicalBytes": 225246802,
+    "fragmentCount": 111460
+  },
+  "clockMethod": "performance.timeOrigin + performance.now() across main thread and temporary instrumented progress-worker.js copy",
+  "formalCodeModified": false,
+  "timingsMs": {
+    "tColdStartToHome": 1285.3,
+    "T1_slotMenu": 1434.7,
+    "T3_readOnlyOpenToPlayable": 44034.9
+  },
+  "workerCalls": [
+    {
+      "kind": "summary",
+      "slot": 1,
+      "roundtripMs": 1368.2,
+      "mainToWorkerMs": 920.4,
+      "workerTotalMs": 447.2,
+      "workerToMainMs": 0.6,
+      "stages": {
+        "current-idb-read": 444.7,
+        "input-inspect": 444.9
+      }
+    },
+    {
+      "kind": "summary",
+      "slot": 2,
+      "roundtripMs": 4.2,
+      "mainToWorkerMs": 0.1,
+      "workerTotalMs": 3.8,
+      "workerToMainMs": 0.3,
+      "stages": {
+        "current-idb-read": 3.6,
+        "input-inspect": 3.6
+      }
+    },
+    {
+      "kind": "summary",
+      "slot": 3,
+      "roundtripMs": 2.8,
+      "mainToWorkerMs": -0.1,
+      "workerTotalMs": 2.7,
+      "workerToMainMs": 0.2,
+      "stages": {
+        "current-idb-read": 2.6,
+        "input-inspect": 2.6
+      }
+    },
+    {
+      "kind": "summary",
+      "slot": 1,
+      "roundtripMs": 5.4,
+      "mainToWorkerMs": 0.2,
+      "workerTotalMs": 4.6,
+      "workerToMainMs": 0.6,
+      "stages": {
+        "current-idb-read": 4.3,
+        "input-inspect": 4.3
+      }
+    },
+    {
+      "kind": "openArchive",
+      "slot": 1,
+      "roundtripMs": 43986.8,
+      "mainToWorkerMs": 922.6,
+      "workerTotalMs": 43062.4,
+      "workerToMainMs": 1.8,
+      "projectionBytesEstimate": 947902,
+      "stages": {
+        "current-export-snapshot": 15180.8,
+        "current-strict-readback": 27820.5,
+        "input-read": 43007.9,
+        "refine-tg-exposure": [28.6, 15.4],
+        "input-inspect": 2.0,
+        "archive-verified-projection": 43062.0
+      }
+    }
+  ],
+  "notes": [
+    "current-strict-readback (27820.5 ms) and current-export-snapshot (15180.8 ms) account for 97.7% of T3_readOnlyOpenToPlayable.",
+    "Main thread UI render after openArchive reply took ~48.1 ms (44034.9 - 43986.8).",
+    "86s import breakdown is not measured here and marked pending targeted measurement in V5-10."
+  ]
+}

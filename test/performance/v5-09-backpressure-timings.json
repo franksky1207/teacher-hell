@@ -1,0 +1,46 @@
+{
+  "task": "V5-09-backpressure",
+  "timestamp": "2026-12-14T15:24:35.000Z",
+  "baseSha": "208629706f422cea7af80f28ae17a496841b0156",
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "linux",
+    "profileDir": "/tmp/v5-05-3yr-profile",
+    "origin": "http://127.0.0.1:41739/teacher-hell/",
+    "profileReused": true,
+    "reimported": false
+  },
+  "backpressureDesign": {
+    "exportReadBatch": 2048,
+    "maxInFlightReadBatches": 1,
+    "maxPendingVerifyBatches": 2,
+    "logicalMaxPendingFragments": 4096,
+    "logicalMaxPendingBytesNote": "Bounded to 2 batches (~8-10 MB logical bytes on 2048-fragment batches; exact heap peak not directly measured)"
+  },
+  "threeYearSingleRun": {
+    "sampleCount": 1,
+    "fragmentCount": 111460,
+    "logicalBytes": 225246802,
+    "readOnlyOpenMs": 37307.8,
+    "currentExportSnapshotMs": 9445.5,
+    "currentStrictReadbackMs": 26814.1,
+    "inputReadMs": 36272.4,
+    "archiveVerifiedProjectionMs": 36356.9,
+    "allSha256Completed": true,
+    "prematureTransactionClose": false,
+    "unhandledRejections": 0
+  },
+  "slowSha256UnitVerification": {
+    "testFile": "test/v5-09-export-backpressure.test.js",
+    "fragmentCount": 271,
+    "exportReadBatch": 64,
+    "digestDelayInjected": "8ms every 32 crypto.subtle.digest calls",
+    "observedMaxInFlightReadBatches": 1,
+    "observedMaxPendingVerifyBatches": 2,
+    "observedMaxPendingFragments": 128,
+    "allSha256Completed": true,
+    "prematureTransactionClose": false,
+    "unhandledRejections": 0,
+    "faultInjectionAndBoundaryTests": "3/3 passed (bad-hash, missing-row, bad-key, abort, 0/270/271/512 batch boundaries)"
+  }
+}

@@ -71,7 +71,7 @@ async function verifyFragment(r){
  ensure(bytesToHex(new Uint8Array(ab))===r.hash,'CORRUPT','Materialized fragment differs');
  return ab;
 }
-const EXPORT_READ_BATCH=2048;
+const EXPORT_READ_BATCH=2048,EXPORT_MAX_PENDING_BATCHES=2;
 export function createMaterializedStorage({factory,namespace,testId,faults={},onCommit,registerWorld,unpackLegacy,maxRetainedRawBytes=224*1024*1024}){
  ensure(factory&&typeof factory.open==='function','STORAGE','IndexedDB unavailable');
  ensure(['player','development','test'].includes(namespace),'NAMESPACE','Explicit storage namespace required');
@@ -108,19 +108,19 @@ export function createMaterializedStorage({factory,namespace,testId,faults={},on
     bytes:Array.isArray(out.data)?out.data.reduce((a,b)=>a+(b?.bytes??b?.byteLength??(typeof b==='string'?b.length*2:0)),0):out.data?.bytes??0,records:Array.isArray(out.data)?out.data.length:null});
   return out;
  }
- // Export reads batches from ONE read-only transaction. The tiny state
- // request chain keeps the IDB snapshot alive while WebCrypto yields. It
- // stops as soon as each batch verifies; no second head or revision is read
- // outside this transaction. No physical rows survive into V3 validation.
+ // Export reads batches from ONE read-only transaction with bounded backpressure
+ // (at most EXPORT_MAX_PENDING_BATCHES unverified batches and 1 in-flight IDB read).
+ // No physical rows survive into V3 validation.
  async function readExportSnapshot(slot){
   const db=await open(slot),start=performance.now();
   const snapshot=await new Promise((yes,no)=>{
    const tx=db.transaction(['state','pages'],'readonly'),state=tx.objectStore('state'),pages=tx.objectStore('pages');
    const h=state.get('save'),g=state.get('generation');
-   let head,generation,snapshot,failure;
-   const fail=error=>{failure=error;tx.abort();};
-   tx.oncomplete=()=>yes(snapshot);
-   tx.onabort=()=>no(failure??tx.error??new WorldError('ABORT','Export snapshot read aborted'));
+   let head,generation,snapshot,failure,txEnded=false;
+   const fail=error=>{if(!failure){failure=error;try{tx.abort();}catch{}}};
+   tx.oncomplete=()=>{txEnded=true;yes(snapshot);};
+   tx.onabort=()=>{txEnded=true;no(failure??tx.error??new WorldError('ABORT','Export snapshot read aborted'));};
+   tx.onerror=()=>{};
    g.onsuccess=()=>{
     try{
      head=h.result;generation=g.result??0;checkHead(head,generation);
@@ -130,56 +130,77 @@ export function createMaterializedStorage({factory,namespace,testId,faults={},on
      }
      const assembly=createPartitionAssembly(),acc=new Uint32Array(8);
      let last,count=0,bytes=0,witness=false,chain=Promise.resolve();
-     function keepSnapshot(untilDone){
-      let done=false,err;
-      untilDone.then(()=>{done=true;},e=>{done=true;err=e;});
-      function ping(){
-       if(failure)return;
-       if(done){if(err)fail(err);return;}
-       const req=state.get('generation');
-       req.onsuccess=()=>{if(!failure){if(done){if(err)fail(err);}else ping();}};
-      }
-      ping();
+     let reading=false,eof=false,pinging=false,finalizing=false;
+     let pendingBatches=0,pendingFragments=0,pendingBytes=0;
+     const report=()=>faults.onExportSnapshotState?.({
+      inFlightReadBatches:reading?1:0,pendingVerifyBatches:pendingBatches,pendingFragments,pendingBytes
+     });
+     const needsKeepAlive=()=>!failure&&!txEnded&&!reading&&((eof&&(pendingBatches>0||finalizing))||(!eof&&pendingBatches>=EXPORT_MAX_PENDING_BATCHES));
+     function keepAlive(){
+      if(pinging||!needsKeepAlive())return;
+      pinging=true;
+      const req=state.get('generation');
+      req.onsuccess=()=>{pinging=false;if(needsKeepAlive())keepAlive();};
+      req.onerror=()=>{pinging=false;};
      }
-     function batch(){
-      if(failure)return;
+     const readBatch=faults.exportReadBatch??EXPORT_READ_BATCH;
+     function maybeReadNext(){
+      if(failure||txEnded||reading||eof||pendingBatches>=EXPORT_MAX_PENDING_BATCHES){
+       keepAlive();return;
+      }
+      reading=true;report();
       const range=last===undefined?null:IDBKeyRange.lowerBound(last,true);
-      const keys=pages.getAllKeys(range,EXPORT_READ_BATCH),rows=pages.getAll(range,EXPORT_READ_BATCH);
+      const keys=pages.getAllKeys(range,readBatch),rows=pages.getAll(range,readBatch);
       rows.onsuccess=()=>{
-       if(failure)return;
+       reading=false;
+       if(failure||txEnded)return;
        const entries=rows.result,ids=keys.result;
        if(entries.length!==ids.length){fail(new WorldError('CORRUPT','Export keys differ from rows'));return;}
        if(!entries.length){
-        keepSnapshot(chain.then(()=>{
+        eof=true;finalizing=true;report();keepAlive();
+        chain=chain.then(()=>{
+         if(failure||txEnded)return;
          ensure(count===head.count&&bytes===head.bytes&&witness&&formatDigest(acc)===head.digest,
           'CORRUPT','Export snapshot differs from head');
          try{snapshot={head,generation,values:assembly.finish()};}
          catch(e){throw new WorldError('CORRUPT','Invalid export layout: '+e.message);}
-        }));
+         finalizing=false;
+        }).catch(e=>{finalizing=false;fail(e);});
         return;
        }
+       let batchBytes=0;
+       for(let i=0;i<entries.length;i++)batchBytes+=Number.isFinite(entries[i]?.bytes)?entries[i].bytes:0;
+       const batchLen=entries.length;
        last=ids.at(-1);
+       pendingBatches++;pendingFragments+=batchLen;pendingBytes+=batchBytes;
+       report();
        chain=chain.then(async()=>{
-        for(let at=0;at<entries.length;at+=HASH_BATCH){
-         const end=Math.min(at+HASH_BATCH,entries.length);
-         const checks=await Promise.all(entries.slice(at,end).map((r,i)=>{
-          ensure(r&&ids[at+i]===r.key,'CORRUPT','Export fragment key differs');
-          return verifyFragment(r);
-         }));
-         for(let i=at;i<end;i++){
-          const r=entries[i];bytes+=r.bytes;count++;xorDigest(acc,checks[i-at]);
-          ensure(bytes<=head.bytes&&count<=head.count,'CORRUPT','Export snapshot exceeds head');
-          witness||=r.key===head.witness;
-          try{assembly.append(r);}catch(e){throw new WorldError('CORRUPT','Invalid export fragment: '+e.message);}
-          entries[i]=null;
+        try{
+         for(let at=0;at<entries.length;at+=HASH_BATCH){
+          if(failure||txEnded)return;
+          const end=Math.min(at+HASH_BATCH,entries.length);
+          const checks=await Promise.all(entries.slice(at,end).map((r,i)=>{
+           ensure(r&&ids[at+i]===r.key,'CORRUPT','Export fragment key differs');
+           return verifyFragment(r);
+          }));
+          for(let i=at;i<end;i++){
+           const r=entries[i];bytes+=r.bytes;count++;xorDigest(acc,checks[i-at]);
+           ensure(bytes<=head.bytes&&count<=head.count,'CORRUPT','Export snapshot exceeds head');
+           witness||=r.key===head.witness;
+           try{assembly.append(r);}catch(e){throw new WorldError('CORRUPT','Invalid export fragment: '+e.message);}
+           entries[i]=null;
+          }
          }
+        }finally{
+         pendingBatches--;pendingFragments-=batchLen;pendingBytes-=batchBytes;
+         report();
+         if(!failure&&!txEnded)maybeReadNext();
         }
-       });
-       chain.catch(e=>{if(!failure)fail(e);});
-       batch();
+       }).catch(e=>{fail(e);});
+       maybeReadNext();
       };
      }
-     batch();
+     maybeReadNext();
     }catch(error){fail(error);}
    };
   });

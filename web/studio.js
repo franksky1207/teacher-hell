@@ -25,6 +25,12 @@ const navigation=document.querySelector('.studio-tabs');
 const readAsset=typeof document.studioAnimationAsset==='function' ? document.studioAnimationAsset : undefined;
 const music=new MusicPlayer({store:null,readAsset});
 let screen='',tab='art',drawerOpen=true;
+let waitingScope;
+const stopWaiting=()=>{waitingScope?.abort();waitingScope=null;};
+addEventListener('pagehide',()=>waitingScope?.abort());
+addEventListener('pageshow',event=>{
+ if(event.persisted&&tab==='special'&&ui4PreviewCase==='loading') showUi4Preview();
+});
 // Only shorten the drawer's visible scroll area while the keyboard is open.
 const resizeDrawer=()=>{
  const viewport=window.visualViewport;
@@ -43,7 +49,7 @@ const button=(text,action,extra='')=>`<button type="button" data-action="${actio
 
 let disposeArt,mediaScope;
 const mediaOptions=()=>({readAsset,signal:mediaScope?.signal});
-function set(html,track='school'){
+function set(html,track='school'){stopWaiting();
  disposeArt?.();disposeArt=null;mediaScope?.abort();mediaScope=readAsset?new AbortController():null;
  stage.innerHTML=html;music.sync();music.select(track);
 }
@@ -374,7 +380,7 @@ async function loadAvgIndex({force=false}={}){
  }}
 }
 function showMusicPreview(){screen='music-preview';set(`<main class="screen music-preview"><section class="panel"><h1>背景音樂試聽</h1><p>七種情境皆使用正式 OGG 音檔。選曲僅切換音樂，不會推進時間或更動存檔。</p><div class="music-preview__choices">${MUSIC_TRACKS.map(t=>button(`${esc(t.label)}｜${esc(t.title)}`,`music-preview-track:${t.key}`,`class="${musicPreviewMood===t.key?'music-preview__active':''}"`)).join('')}</div><p>使用畫面右上角的小喇叭開關音樂；展開箭頭即可調整音量。</p></section></main>`,musicPreviewMood);}
-const UI4_CASES=[['phone','電話'],['chat','即時訊息'],['notice','公告'],['email','電子郵件'],['news','新聞'],['semester','學期回顧'],['annual','學年結算'],['failure','職務中斷'],['career','三年結局'],['warning','不可逆操作']];
+const UI4_CASES=[['phone','電話'],['chat','即時訊息'],['notice','公告'],['email','電子郵件'],['news','新聞'],['semester','學期回顧'],['annual','學年結算'],['failure','職務中斷'],['career','三年結局'],['warning','不可逆操作'],['loading','等待動畫']];
 function ui4FixtureBody(type,page=ui4PreviewPage){
  const msg='關於明天的班級活動，校方已收到你的需求。確認後會再公告相關安排。';
  if(['phone','chat','notice','email','news'].includes(type)){
@@ -394,7 +400,21 @@ function ui4FixtureBody(type,page=ui4PreviewPage){
 }
 function showUi4Preview(){
  screen='ui4-preview';const title=UI4_CASES.find(([key])=>key===ui4PreviewCase)?.[1]??'電話';
- set(`<main class="screen ui4-preview"><section class="ui4-preview__shell"><header><h1>特殊畫面展示</h1><p>僅使用安全展示資料；不寫入任何遊戲存檔。</p></header><nav class="ui4-preview__tabs" aria-label="切換特殊畫面">${UI4_CASES.map(([key,label])=>button(label,`ui4-case:${key}`,ui4PreviewCase===key?'class="selected" aria-pressed="true"':'aria-pressed="false"')).join('')}</nav><section class="ui4-preview__stage" data-ui4-case="${ui4PreviewCase}" aria-label="${esc(title)}畫面"><h2>${esc(title)}</h2>${ui4FixtureBody(ui4PreviewCase)}</section></section></main>`);
+ set(`<main class="screen ui4-preview"><section class="ui4-preview__shell"><header><h1>特殊畫面展示</h1><p>僅使用安全展示資料；不寫入任何遊戲存檔。</p></header><nav class="ui4-preview__tabs" aria-label="切換特殊畫面">${UI4_CASES.map(([key,label])=>button(label,`ui4-case:${key}`,ui4PreviewCase===key?'class="selected" aria-pressed="true"':'aria-pressed="false"')).join('')}</nav><section class="ui4-preview__stage" data-ui4-case="${ui4PreviewCase}" aria-label="${esc(title)}畫面"><h2>${esc(title)}</h2>${ui4PreviewCase==='loading'?'<div data-studio-waiting>正在載入等待動畫…</div>':ui4FixtureBody(ui4PreviewCase)}</section></section></main>`);
+ if(ui4PreviewCase==='loading'){
+  const root=stage.querySelector('[data-studio-waiting]');
+  const scope=waitingScope=new AbortController();
+  const {signal}=scope;
+  const visibility=new MutationObserver(()=>{if(panel.hidden)stopWaiting();});
+  const panel=stage.closest('#studio-panel');
+  visibility.observe(panel,{attributes:true,attributeFilter:['hidden']});
+  signal.addEventListener('abort',()=>visibility.disconnect(),{once:true});
+  void import('./studio-waiting.js').then(({mountStudioWaiting})=>{
+   if(!signal.aborted)return mountStudioWaiting(root,{base:document.baseURI,signal,readAsset:document.studioAnimationAsset});
+  }).catch(()=>{
+   if(!signal.aborted)root.textContent='等待動畫無法載入，請切換展示後再試。';
+  });
+ }
 }
 
 const tabLabels={art:'美術素材庫',avg:'AVG 演出',special:'特殊畫面展示',music:'背景音樂試聽'};

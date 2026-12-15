@@ -4,7 +4,9 @@ const $ = id => document.getElementById(id);
 const root = $('bench');
 const FADE = .650;
 let tracks = [], selected = 0, mode = 'native', volume = .5;
-let current, side, ctx, master, transition, timer, action = 0, cue = null;
+let current, side, ctx, master, transition, timer, suspension, action = 0, cue = null;
+
+let playIntent=false;
 
 const label = t => t ? t.label + '｜' + t.title : '無';
 const active = ch => !!ch && !ch.audio.paused && !ch.audio.ended;
@@ -133,9 +135,11 @@ function makeChannel(index,weight){
   for(const event of ['loadeddata','waiting','playing','pause','ended','error']){
    audio.addEventListener(event,()=>{
     if(current!==ch&&side!==ch)return;
+    if(event==='ended'&&current===ch&&!side)playIntent=false;
     if(event==='error'){
      error('無法載入或解碼 '+track.title+'（音訊錯誤 '+(audio.error?.code??'未知')+'）。可按「停止測試」後再試。');
      if(side===ch)clearSide();
+     else if(current===ch)playIntent=false;
     }
     render();
    },{signal:events.signal});
@@ -163,7 +167,10 @@ function tryStart(ch,token,ready){
   if(ch.audio.readyState>=1)restore();
   else ch.audio.addEventListener('loadedmetadata',restore,{once:true,signal:ch.events.signal});
  }
- const resume=ch.gain ? ctx.resume() : undefined;
+ // While switching on a running graph there is nothing to wake. An explicit
+ // stop or return from interruption can still need resume in this gesture,
+ // including a stop whose suspend promise has not settled yet.
+ const resume=ch.gain && (ctx.state!=='running' || suspension?.context===ctx) ? ctx.resume() : undefined;
  const playback=ch.audio.play();
  void Promise.all([resume,playback]).then(()=>{
   if(token!==action || (current!==ch&&side!==ch))return;
@@ -173,13 +180,14 @@ function tryStart(ch,token,ready){
  }).catch(e=>{
   if(token!==action || (current!==ch&&side!==ch))return;
   if(side===ch)clearSide();
-  else ch.audio.pause();
+  else {ch.audio.pause();playIntent=false;}
   error('播放或音訊解鎖失敗：'+(e.name||'音訊錯誤')+'。請再按一次「播放／解鎖」，或用 A 模式比較。');
   render();
  });
 }
 function play(){
  if(!$('enabled').checked || !tracks.length)return;
+ playIntent=true;
  const token=++action;
  error('');
  clearSide();
@@ -191,31 +199,40 @@ function play(){
   }
   tryStart(current,token,()=>notice('音訊已開始。可調整滑桿，播放不會重新載入。'));
  }catch(e){
+  playIntent=false;
   error('無法初始化音訊：'+e.message+'。可切回 A 模式。');
  }
  render();
 }
 function pause(){
+ playIntent=false;
  ++action;
  current?.audio.pause();
  clearSide();
  notice('已暫停；按播放／解鎖可接續。');
  render();
 }
-function release({close=false}={}){
+function release({close=false,suspend=false}={}){
+ playIntent=false;
  ++action;
  clearSide();
  const old=current;current=null;drop(old);
  if(ctx){
   const c=ctx;
   if(close){
-   ctx=null;master.disconnect();master=null;
+   ctx=null;suspension=null;master.disconnect();master=null;
    void c.close().catch(()=>{});
-  }else if(c.state==='running')void c.suspend().catch(()=>{});
+  }else if(suspend && c.state!=='closed'){
+   const pending={context:c};
+   suspension=pending;
+   void c.suspend().catch(()=>{}).finally(()=>{
+    if(suspension===pending)suspension=null;
+   });
+  }
  }
 }
 function stop(){
- release();
+ release({suspend:true});
  cue=null;
  error('');
  notice('已停止並移除播放通道；再次播放會從頭開始。');
@@ -224,7 +241,7 @@ function stop(){
 function changeMode(next){
  if(next===mode)return;
  const seek=current?.index===selected ? current.audio.currentTime : null;
- release();
+ release({suspend:next==='native'});
  if(seek!==null)cue={index:selected,time:seek};
  mode=next;
  error('');
@@ -233,8 +250,10 @@ function changeMode(next){
 }
 function choose(i){
  if(i===selected || !tracks[i])return;
- const wasLive=playing();
+ // A pending play() is also play intent: the media paused flag may lag.
+ const wasLive=playIntent||playing();
  selected=i; $('track').value=String(i);cue=null;
+ // Retire media nodes, not the shared audio clock, on ordinary track changes.
  release();
  error('');
  if(wasLive&&$('enabled').checked)play();

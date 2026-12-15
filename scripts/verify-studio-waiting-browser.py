@@ -11,6 +11,7 @@ parser.add_argument('base')
 parser.add_argument('chromium')
 parser.add_argument('--proxy', action='store_true')
 parser.add_argument('--neighbors', action='store_true', help='Check the deployed sibling entries')
+parser.add_argument('--long', action='store_true', help='Observe the full 12-line loop on desktop')
 args = parser.parse_args()
 base = args.base.rstrip('/')
 site = urlsplit(base)
@@ -59,6 +60,13 @@ def check(browser,w,h):
     original=page.evaluate(AUDIO)[0]
     assert original['src'].endswith('/school.ogg') or original['src'].startswith('blob:')
     assert not original['paused']
+    quote_loop=args.long and w==1280
+    if quote_loop:
+        page.evaluate("""()=>{
+          window.waitQuotes=[];
+          const line=document.querySelector('.wait-line');
+          new MutationObserver(()=>waitQuotes.push([line.textContent,performance.now()])).observe(line,{childList:true});
+        }""")
     start.click()
     t=page.evaluate('performance.now()')
     expect(layer).to_be_hidden()
@@ -92,6 +100,17 @@ def check(browser,w,h):
        r.left>=box.left-2&&r.right<=box.right+2&&r.top>=box.top-2&&r.bottom<=box.bottom+2&&
        !overlap(r,copy)&&nodes.slice(i+1).every(o=>!overlap(r,o)))};
     }"""); assert geometry['ok'],geometry
+    if quote_loop:
+        page.wait_for_function('waitQuotes.length>=13',timeout=65000)
+        quotes=page.evaluate("""async()=>{
+         const css=[...document.querySelectorAll('link[rel=stylesheet]')].find(e=>new URL(e.href).pathname.endsWith('/loading-overlay.css'));
+         const js=new URL(css.href);js.pathname=js.pathname.replace(/\\.css$/,'.js');
+         return (await import(js.href)).WAITING_LINES;
+        }""")
+        observed=page.evaluate('waitQuotes.slice(0,13)')
+        assert len(quotes)==12 and [q[0] for q in observed]==quotes+[quotes[0]],observed
+        assert all(4650<b[1]-a[1]<5350 for a,b in zip(observed,observed[1:])),observed
+        print(json.dumps({'publicQuoteCount':len(quotes),'firstLineReturned':True,'cycleMs':round(observed[-1][1]-observed[0][1])}),flush=True)
     expand.click()
     end.click()
     assert layer.evaluate("e=>e.classList.contains('wait-layer--ending')||e.hidden")
@@ -142,12 +161,9 @@ with sync_playwright() as pw:
     if args.neighbors:
         context=browser.new_context()
         p=context.new_page()
-        for path,target in [('preview/','h1'),('stories/','#search'),('loading-test/','#start')]:
+        for path,target in [('preview/','h1'),('stories/','#search')]:
             assert p.goto(base+'/'+path,wait_until='domcontentloaded').ok
             expect(p.locator(target).first).to_be_visible(timeout=30000)
-        expect(p.locator('#start')).to_be_enabled(timeout=30000)
-        p.locator('#start').click()
-        expect(p.locator('.wait-layer')).to_be_visible(timeout=6000)
-        p.locator('#end').click()
-        expect(p.locator('.wait-layer')).to_be_hidden(timeout=1000)
-        print(json.dumps({'neighbors':['preview','stories','loading-test'],'loadingTestStartEnd':True}),flush=True)
+        retired=context.request.get(base+'/loading-test/',max_redirects=0)
+        assert retired.status==404,retired.status
+        print(json.dumps({'neighbors':['preview','stories'],'retiredHTTP':retired.status}),flush=True)

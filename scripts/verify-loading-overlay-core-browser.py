@@ -1,4 +1,4 @@
-"""Local Chromium acceptance for /loading-test/; no player profile or save."""
+"""Local Chromium regression for the shared waiting overlay, without a published test page."""
 import argparse
 import json
 from pathlib import Path
@@ -9,7 +9,6 @@ from playwright.sync_api import expect, sync_playwright
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("base")
 parser.add_argument("chromium")
-parser.add_argument("--shots", help="Optional local screenshot directory")
 args = parser.parse_args()
 base = args.base.rstrip("/")
 assert urlsplit(base).hostname in {"localhost", "127.0.0.1", "::1"}, "loopback only"
@@ -63,91 +62,14 @@ def unchanged(page, errors):
     assert errors == [], errors
 
 
-def check_view(browser, width, height):
-    context, page, errors = watched_page(browser, width, height)
-    page.goto(base + "/loading-test/")
-    expect(page.locator('#demo-status')).to_have_text('就緒')
-    expect(page.locator('.story-speaker')).to_have_text('學生')
-    expect(page.locator('.story-text')).to_contain_text('教室')
-    portrait = page.locator('[data-uniform]')
-    expect(portrait).to_have_count(2)
-    assert portrait.evaluate_all("""els=>els.every(e=>e.width>0 && e.height>0 &&
-        e.getContext('2d').getImageData(0,0,e.width,e.height).data.some((a,i)=>i%4===3 && a>0))""")
-    actual_background = page.locator('#demo-background').evaluate("e=>[e.currentSrc,e.naturalWidth]")
-    assert actual_background[1] > 0 and ('/mobile/' if width < height else '/desktop/') in actual_background[0]
-    overlay = page.locator('.wait-layer')
-    actors = page.locator('.wait-actor')
-    expect(overlay).to_be_hidden()
-    # A keyboard-focus/pointer probe under the demo overlay, not a new user button.
-    page.evaluate("""() => {
-      const e=document.createElement('button');e.id='probe';e.textContent='probe';
-      Object.assign(e.style,{position:'absolute',left:'2px',top:'2px',zIndex:'9',opacity:'0'});
-      window.probeClicks=0;e.onclick=()=>probeClicks++;document.querySelector('#demo-underlay').append(e);
-      window.shown=[]; window.layerClosed=[];
-      const layer=document.querySelector('.wait-layer');
-      new MutationObserver(()=>{(layer.hidden?layerClosed:shown).push(performance.now())})
-        .observe(layer,{attributes:true,attributeFilter:['hidden']});
-      // Bind to actual user controls so timing does not include round-trips.
-      document.querySelector('#start').addEventListener('click',()=>window.tStart=performance.now(),true);
-      document.querySelector('#end').addEventListener('click',()=>window.tEnd=performance.now(),true);
-    }""")
-    page.locator('#start').click()
-    page.wait_for_timeout(2600)
-    expect(overlay).to_be_hidden()
-    page.locator('#end').click()
-    page.wait_for_timeout(450)
-    assert page.evaluate("shown.length") == 0, "a short operation flashed the overlay"
-
-    page.locator('#start').click()
-    expect(overlay).to_be_visible(timeout=4300)
-    expect(page.locator('.wait-title')).to_have_text('正在處理中…')
-    expect(page.locator('.wait-line')).to_have_text('老師，等一下啦，真的有在處理。')
-    expect(actors).to_have_count(3)
-    delay = page.evaluate("shown.at(-1)-tStart")
-    assert 2990 <= delay < 3350, delay
-    assert page.locator('#demo-underlay').evaluate("e=>e.inert")
-    probe = page.locator('#probe')
-    probe.evaluate("e=>e.focus()")
-    assert not probe.evaluate("e=>document.activeElement===e")
-    xy = probe.bounding_box()
-    page.mouse.click(xy['x']+2, xy['y']+2)
-    if width <= 1024:
-        page.touchscreen.tap(xy['x']+2, xy['y']+2)
-    assert page.evaluate("probeClicks") == 0
-    assert page.evaluate(GEOMETRY, {"stageSelector":"#demo-stage","extra":",.demo-dialog,.story-speaker"})
-    before = actors.evaluate_all(CAST)
-    assert len(set(x[0] for x in before)) == 3
-    assert all(0 <= int(row[1]) <= 5 for row in before)
-    stage_height = page.locator('#demo-stage').bounding_box()['height']
-    target = .17 if width < height else .22 if width < 1150 else .25
-    measured = actors.first.evaluate("e=>parseFloat(e.style.height)")
-    assert abs(measured/stage_height-target) < .002
-    if args.shots:
-        page.wait_for_timeout(310)
-        page.screenshot(path=f'{args.shots}/loading-test-{width}x{height}.png')
-    page.wait_for_function("([id]) => document.querySelectorAll('.wait-actor').length===3 && "
-                           "document.querySelector('.wait-actor').dataset.student!==id",arg=[before[0][0]])
-    after = actors.evaluate_all(CAST)
-    assert before[1:] == after[:2], (before, after)
-    assert after[-1][0] not in [x[0] for x in before]
-    page.locator('#end').click()
-    expect(overlay).to_have_class('wait-layer wait-layer--ending')
-    expect(overlay).to_be_hidden()
-    fade = page.evaluate("layerClosed.at(-1)-tEnd")
-    assert 185 <= fade < 350, fade
-    assert not page.locator('#demo-underlay').evaluate("e=>e.inert")
-    expect(actors).to_have_count(0)
-    probe.click()
-    assert page.evaluate("probeClicks") == 1
-    unchanged(page, errors)
-    context.close()
-    return {"size":[width,height], "delayMs":round(delay,1), "fadeMs":round(fade,1), "visibleHeightRatio":target}
-
-
 def make_harness(page, mode, url):
     # Load the same tested module via a same-origin, resource-free document.
-    page.goto(base + "/loading-test/")
-    expect(page.locator('#demo-status')).to_have_text('就緒')
+    target=url + '/__waiting-overlay-harness__/'
+    page.unroute(target)
+    page.route(target,lambda route:route.fulfill(content_type='text/html',body=(
+        '<!doctype html><meta charset="UTF-8"><link rel="stylesheet" '
+        'href="/web/loading-overlay.css"><body></body>')))
+    page.goto(target)
     page.evaluate("""async ({url,mode})=>{
       const api=await import(url+'/web/loading-overlay.js');
       const stage=document.createElement('div'), underlay=document.createElement('div');
@@ -215,13 +137,12 @@ def check_reduced(browser):
     context, page, errors = watched_page(browser,390,844,reduced="reduce")
     requests = []
     page.on('request',lambda r:requests.append(r.url) if '-casual.png' in r.url else None)
-    page.goto(base+'/loading-test/')
-    expect(page.locator('#demo-status')).to_have_text('就緒')
-    page.locator('#start').click()
-    expect(page.locator('.wait-layer')).to_be_visible()
-    expect(page.locator('.wait-actor')).to_have_count(0)
-    page.locator('#end').click()
-    expect(page.locator('.wait-layer')).to_be_hidden()
+    make_harness(page,'real',base)
+    layer=page.locator('#harness .wait-layer')
+    expect(layer).to_be_visible()
+    expect(layer.locator('.wait-actor')).to_have_count(0)
+    assert page.evaluate("job.finish()")
+    expect(layer).to_be_hidden()
     assert not requests, requests
     unchanged(page,errors)
     context.close()
@@ -285,8 +206,6 @@ def check_game_entry(browser):
 
 with sync_playwright() as playwright:
     browser=playwright.chromium.launch(executable_path=args.chromium,args=['--no-sandbox','--disable-dev-shm-usage'])
-    for width,height in [(1280,720),(1024,768),(390,844)]:
-        print('PASS viewport',json.dumps(check_view(browser,width,height)),flush=True)
     print('PASS boundaries',json.dumps(check_boundaries(browser)),flush=True)
     check_reduced(browser)
     print('PASS reduced motion',flush=True)

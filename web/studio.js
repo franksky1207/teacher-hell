@@ -13,7 +13,7 @@ import {renderScenePreview,scenePreviewControls} from './scene-preview.js';
 import {mountSceneBackground} from './scene-background.js';
 import {renderSpecialStoryBody} from './story-formats.js';
 import {makeUi2PreviewState,renderUi2Preview,mountUi2Preview,ui2PreviewAction,ui2PreviewControls,ui2ExpressionControls} from './ui2-preview.js';
-import {mountStoryPortraits} from './story-portraits.js';
+import {carryStudioPortraits,mountStoryPortraits} from './story-portraits.js';
 import {renderArtPreview,mountArtPreview} from './art-preview.js';
 import {ABILITY_NAMES,STATE_NAMES} from '../src/player/panel.js';
 import {BACKGROUND_GROUPS,BACKGROUND_ENTRIES,backgroundVariantLabel} from './background-scenes.js';
@@ -49,9 +49,15 @@ const button=(text,action,extra='')=>`<button type="button" data-action="${actio
 
 let disposeArt,mediaScope;
 const mediaOptions=()=>({readAsset,signal:mediaScope?.signal});
-function set(html,track='school'){stopWaiting();
+function set(html,track='school',{reusePortraits=false}={}){stopWaiting();
  disposeArt?.();disposeArt=null;mediaScope?.abort();mediaScope=readAsset?new AbortController():null;
- stage.innerHTML=html;music.sync();music.select(track);
+ if(reusePortraits){
+  const template=document.createElement('template');
+  template.innerHTML=html;
+  carryStudioPortraits(stage,template.content);
+  stage.replaceChildren(template.content);
+ }else stage.innerHTML=html;
+ music.sync();music.select(track);
 }
 function syncDrawer({focus=false}={}){
  const avg=tab==='avg';
@@ -93,11 +99,11 @@ async function openSystemCatalog(){
 }
 function systemRender({enter=false}={}){
  const preview=renderSystemPreview(systemActive,systemState,ui4FixtureBody,currentPreviewAppVersion(import.meta.url,document));
- set(preview.html,preview.track);
+ set(preview.html,preview.track,{reusePortraits:true});
  const surface=stage.querySelector('[data-system-preview]');
  if(enter)surface.classList.add('system-preview--arriving');
  if(preview.entry)mountSceneBackground(surface,preview.entry,{...mediaOptions(),preview:true});
- void mountStoryPortraits(surface,mediaOptions());
+ void mountStoryPortraits(surface,{...mediaOptions(),reuseReady:true});
 }
 async function systemAction(action){
  if(systemTurning)return;
@@ -146,11 +152,11 @@ function showFormalPreview(){
  screen='avg-formal';
  if(systemActive){systemRender();return;}
  const preview=avgPreview.pStory?renderPStoryAvg(avgPreview.pStory,{page:avgPreview.page,ended:avgPreview.pEnded}):renderStoryPerformancePreview(avgPreview);
- set(preview.html,preview.music);
+ set(preview.html,preview.music,{reusePortraits:true});
  if(preview.entry)mountSceneBackground(stage.querySelector('.avg-story-preview'),preview.entry,{
   ...mediaOptions(),preview:true,caption:app.querySelector('[data-avg-background-status]')
  });
- void mountStoryPortraits(app,mediaOptions());
+ void mountStoryPortraits(stage,{...mediaOptions(),reuseReady:true});
 }
 const isGStoryId=id=>typeof id==='string'&&/^G\d{4}$/.test(id);
 function renderGCostumeControls(context={}){

@@ -68,6 +68,43 @@ export function transferReadyPortraits(oldRoot,newRoot){
   ready.delete(key);
  }
 }
+// Studio replaces its whole stage when paging. Keep only a matching actor's
+// pixels while its next expression is drawn; never borrow another cast member.
+const carriedStudioPortraits=new WeakSet();
+const temporaryStudioPortraits=new WeakSet();
+const studioIdentity=c=>JSON.stringify([
+ c.dataset.storyPortrait,c.dataset.storyAdult,c.dataset.storyWear,
+ c.closest('.story-actor')?.getAttribute('aria-label'),
+]);
+const studioPose=c=>JSON.stringify([studioIdentity(c),c.dataset.expression,c.dataset.storyCell,c.dataset.adultPose]);
+export function carryStudioPortraits(oldRoot,newRoot){
+ const selector='.story-actor canvas[data-story-portrait],.story-actor canvas[data-story-adult]';
+ const ready=[...oldRoot.querySelectorAll(selector)].filter(c=>c.closest('.story-actor--art-ready'));
+ const targets=[...newRoot.querySelectorAll(selector)];
+ const matched=new Set();
+ const consume=(target,source,exact)=>{
+  const actor=target.closest('.story-actor');
+  if(exact){
+   target.replaceWith(source);carriedStudioPortraits.add(source);
+  }else{
+   const ctx=target.getContext('2d');
+   if(!ctx)return;
+   target.width=source.width;target.height=source.height;
+   ctx.drawImage(source,0,0);temporaryStudioPortraits.add(target);
+  }
+  actor.classList.add('story-actor--art-ready');
+  matched.add(target);ready.splice(ready.indexOf(source),1);
+ };
+ for(const target of targets){
+  const source=ready.find(c=>!temporaryStudioPortraits.has(c)&&studioPose(c)===studioPose(target));
+  if(source)consume(target,source,true);
+ }
+ for(const target of targets){
+  if(matched.has(target))continue;
+  const source=ready.find(c=>studioIdentity(c)===studioIdentity(target));
+  if(source)consume(target,source,false);
+ }
+}
 function isStudent(id){return /^student-0(?:[0-3][0-9]|4[0-4])$/.test(id);}
 const legalWear=new Set(STUDENT_ART_OUTFITS.map(([key])=>key));
 const legalCasual=new Set(FULL_SHEET_CASUAL_SCENES.map(([key])=>key));
@@ -133,6 +170,7 @@ async function paintStudent(canvas,manifest,readAsset,signal){
    ctx.drawImage(image,crop.sx,crop.sy,crop.sw,crop.sh,dest.dx,dest.dy,dest.dw,dest.dh);
   }
   if(canvas.isConnected){
+   temporaryStudioPortraits.delete(canvas);
    canvas.closest('.story-actor')?.classList.add('story-actor--art-ready');
    canvas.closest('.notebook-student-portrait')?.classList.add('notebook-student-portrait--art-ready');
   }
@@ -164,12 +202,16 @@ async function paintAdult(canvas,readAsset,signal){
   ctx.clearRect(0,0,canvas.width,canvas.height);
   ctx.drawImage(image,(index%3)*512,Math.floor(index/3)*1152,512,1152,
    dest.dx,dest.dy,dest.dw,dest.dh);
-  if(canvas.isConnected)canvas.closest('.story-actor')?.classList.add('story-actor--art-ready');
+  if(canvas.isConnected){
+   temporaryStudioPortraits.delete(canvas);
+   canvas.closest('.story-actor')?.classList.add('story-actor--art-ready');
+  }
  }catch{ /* CSS fallback remains visible. */ }
 }
-export async function mountStoryPortraits(root,{readAsset,signal}={}){
- const studentTargets=[...root.querySelectorAll('canvas[data-story-portrait]')];
- const adultTargets=[...root.querySelectorAll('canvas[data-story-adult]')];
+export async function mountStoryPortraits(root,{readAsset,signal,reuseReady=false}={}){
+ const unfinished=c=>!reuseReady||!carriedStudioPortraits.has(c);
+ const studentTargets=[...root.querySelectorAll('canvas[data-story-portrait]')].filter(unfinished);
+ const adultTargets=[...root.querySelectorAll('canvas[data-story-adult]')].filter(unfinished);
  if(!studentTargets.length&&!adultTargets.length)return;
  // Adults must not depend on the student manifest existing.
  const jobs=adultTargets.map(c=>paintAdult(c,readAsset,signal));
@@ -178,4 +220,9 @@ export async function mountStoryPortraits(root,{readAsset,signal}={}){
    Promise.all(studentTargets.map(c=>paintStudent(c,manifest,readAsset,signal)))).catch(()=>{}));
  }
  await Promise.allSettled(jobs);
+ if(reuseReady&&!signal?.aborted){
+  for(const canvas of [...studentTargets,...adultTargets]){
+   if(canvas.isConnected&&temporaryStudioPortraits.delete(canvas))canvas.closest('.story-actor')?.classList.remove('story-actor--art-ready');
+  }
+ }
 }

@@ -10,7 +10,7 @@ import {resourcesFor,compareResources} from './player-resources.mjs';
 import {buildPlayerPacks} from './player-download-packs.mjs';
 
 const [stage,candidate,legacy]=process.argv.slice(2);
-const {paths,edges,previous,animation}=JSON.parse(readFileSync(0));
+const {paths,edges,previous,animation,rootCanonical=false}=JSON.parse(readFileSync(0));
 const read=p=>readFileSync(join(stage,p));
 const digest=b=>createHash('sha256').update(b).digest('hex');
 const seal='three-page-release.json', meta='preview/release.json', html='preview/index.html';
@@ -42,7 +42,10 @@ const modules=JSON.parse(add(moduleManifest,'release',[],common.moduleManifestSH
 const entry='preview/release-entry-'+releaseId.slice(0,16)+'.js';
 const links=playerAssets(html,read(html).toString());
 assert(links.includes(entry));
-add(html,'entry',links);
+// The temporary online preview landing page is not an offline dependency
+// of the canonical root and can be withdrawn after live acceptance.
+if(rootCanonical) assert(existsSync(join(stage,'index.html')),'Missing canonical player entry');
+else add(html,'entry',links);
 if(existsSync(join(stage,'index.html'))){
  const rootLinks=playerAssets('index.html',read('index.html').toString());
  assert.deepEqual(rootLinks,links,'Root and preview must use the same sealed bootstrap/assets');

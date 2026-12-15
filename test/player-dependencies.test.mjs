@@ -106,3 +106,11 @@ test('formal root uses exactly the same preview resource graph without moving sh
   {path:'preview/release-entry-a.js',dependencies:[]},
  ]});
 });
+
+// The canonical root can retire the temporary preview HTML without orphaning offline files.
+test('canonical root-only closure does not require preview HTML',()=>{
+ const entry={path:'index.html',dependencies:['preview/release-entry-test.js']};
+ const module={path:'preview/release-entry-test.js',dependencies:[]};
+ verifyClosure({missing:[],files:[entry,module]});
+ assert.throws(()=>verifyClosure({missing:[],files:[module]}),/Missing player root/);
+});

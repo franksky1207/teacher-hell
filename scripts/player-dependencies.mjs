@@ -21,6 +21,7 @@ const dynamic = new Map(Object.entries({
  'music-player.js': ['source.url','url'],
  'student-portrait-calibration.js': ['portraitCalibrationUrl(base)',"'./web/portrait-calibration.json'"],
  'studio-entry.js': ['path'],
+ 'loading-overlay.js': ['url','local'],
  'player-download-ui.js': ['location.href',"'preview/player-resource-sw.js'","'player-resource-sw.js'","'preview/release.json'",'url'],
  'player-resource-settings.js': ['location.href'],
  'player-resource-store.js': ["'.player-cache/sha256/' + digest","'.player-cache/' + key","manifestPath + '.sha256'",'manifestPath','row.path','projectRoot']
@@ -118,7 +119,8 @@ export const retainedLegacyRelease='663cc8d9281e8544b887db6918e849c0b6437457828f
 export function verifyClosure({files,missing}){
  assert.deepEqual(missing,[]);
  const byPath=new Map(files.map(f=>[f.path,f]));
- const reachable=new Set(['preview/index.html',...byPath.has('index.html')?['index.html']:[]]);
+ const reachable=new Set(['preview/index.html','index.html'].filter(path=>byPath.has(path)));
+ assert(reachable.size>0,'Missing player root');
  for(const path of reachable){
   assert(byPath.has(path),'Missing player root '+path);
   for(const p of byPath.get(path).dependencies) reachable.add(p);

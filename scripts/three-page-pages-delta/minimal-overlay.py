@@ -10,8 +10,9 @@ from collections import Counter
 from pathlib import Path
 
 base, candidate, out, legacy = [Path(p) for p in sys.argv[1:5]]
-assert sys.argv[5:] in ([], ['--root-player']), 'unknown overlay option'
+assert sys.argv[5:] in ([], ['--root-player'], ['--root-player', '--root-canonical']), 'unknown overlay option'
 root_player = bool(sys.argv[5:])
+root_canonical = '--root-canonical' in sys.argv[5:]
 def sha(b):
     return hashlib.sha256(b).hexdigest()
 def blob(b):
@@ -205,6 +206,8 @@ if root_player:
     assert navigation_worker.count(anchor) == 1
     worker_scripts['player-resource-sw.js'] = navigation_worker.replace(anchor, b"const entryMode = 'root';")
     common['playerNavigationWorkers'] = {path:sha(data) for path,data in worker_scripts.items()}
+if root_canonical:
+    common['playerEntryPolicy'] = 'canonical-root'
 commonbytes = dump(common)
 staged[manifest_path] = manifest
 staged['three-page-release.json'] = commonbytes
@@ -301,7 +304,7 @@ with tempfile.TemporaryDirectory(dir=candidate.parent) as directory:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
     diff_path = Path(directory)/'player-diff.json'
-    graph = {'previous':previous,'paths': {p:release_path(p) for p in code},
+    graph = {'previous':previous,'rootCanonical':root_canonical,'paths': {p:release_path(p) for p in code},
              'edges': {p:[target for _,_,target in refs] for p,refs in deps.items()},
              'animation':{'owner':player_animation_owner,'files':sorted(player_animation_pack)} if player_animation_pack else None}
     staged[player_path] = subprocess.check_output(

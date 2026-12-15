@@ -3,10 +3,10 @@ import {fullSheetAssetUrl,fullSheetCrop} from './full-sheet-preview.js';
 import {analyzePortraitSheet} from './student-portrait-layout.js';
 
 export async function mountStudioWaiting(root,{base,signal,readAsset}){
- const styles=['./loading-overlay.css','./studio-waiting.css'].map(path=>{
+ const styles=[new URL('./loading-overlay.css',import.meta.url),new URL('./studio-waiting.css',import.meta.url)].map(url=>{
   const css=document.createElement('link');
   css.rel='stylesheet';
-  css.href=new URL(path,import.meta.url).href;
+  css.href=url.href;
   return new Promise((resolve,reject)=>{
    css.onload=resolve;css.onerror=()=>reject(new Error('等待展示樣式無法載入'));
    signal.addEventListener('abort',()=>{css.remove();resolve();},{once:true});

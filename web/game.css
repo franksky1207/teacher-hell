@@ -743,3 +743,8 @@ button:active:not(:disabled){transform:translateY(0)}
 }
 .player-download progress { width: 100%; margin: .5rem 0; }
 .player-download button { margin: .25rem .35rem .25rem 0; }
+
+/* The music dock and orientation notice remain independent of the wait lock. */
+#game-wait-underlay{display:contents}
+.game-waiting-stage{position:fixed;inset:0;z-index:10000;pointer-events:none}
+:root[data-game-direction-blocked=true] .game-waiting-stage{visibility:hidden}

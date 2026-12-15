@@ -40,6 +40,7 @@ import {loadTGCareerAvg,projectTGCareerAvg,tgCareerPresentationKey,tgCareerAvgAc
 import {tgCurrentCareerReservation,tgCareerStatus} from '../src/runtime/tg-career-state.js';
 import {currentPCareerStory,currentPCareerOccurrence,pCareerSpringSummary,pCareerStoryMetadata} from '../src/runtime/p-career-state.js';
 import {MusicPlayer} from './music-player.js';
+import {installGameWaiting} from './game-waiting.js';
 import {gameMusic} from './music-context.js';
 import {nextProgression} from '../src/runtime/progression.js';
 import {makeTeacherProfile,teacherDisplayName} from '../src/runtime/teacher-profile.js';
@@ -78,10 +79,12 @@ import {weekday} from '../src/calendar/civil.js';
 import {SCHOOL_SUBJECTS} from '../src/runtime/story-text.js';
 
 const app=document.querySelector('#app');
+const gameWaiting=installGameWaiting(document.querySelector('#game-wait-underlay'));
 let resourceBlocked=false;
 navigator.serviceWorker?.addEventListener('message',event=>{
  if(event.source!==navigator.serviceWorker.controller||event.data?.type!=='player-resource-unavailable'||resourceBlocked)return;
  resourceBlocked=true;
+ gameWaiting.cancel();
  // A repair nudge must stay above any optional presentation and must
  // never acknowledge or continue its interrupted formal activity.
  app.querySelector('.career-animation-layer')?.remove();
@@ -439,7 +442,7 @@ function showSubjects(){
 }
 async function showReview(){screen='review';set('<main class="screen"><p>正在確認正式開局資料…</p></main>');proposal=await makeProposal();const n=proposal.numeric.evolution.world,p=deriveWorldPanel(n),start=newThreeYearStart(draft.taipeiDate);set(`<main class="screen ui4-setup"><section class="panel stack"><h2>最終確認</h2><p>教師姓名：${esc(teacherDisplayName(proposal))}</p><p>存檔 ${slot}・${labels[draft.difficulty]}・任教第 ${tenures[draft.difficulty]} 年<br>任教 ${draft.subject}<br>起始學年 ${start.startYear}・${start.start} 暑輔開始</p><p>${n.background?.episodes.map(e=>esc(e.summary)).join(' ')||'首次任教，沒有資深前史。'}</p>${panelBars(p,ABILITY_NAMES)}<p class="notice">確認後才會寫入存檔。若此槽已有資料，將再次確認覆蓋。${draft.nameMemoryWarning?'（姓名歷史暫時無法讀取，跨生涯避重名可能無法生效。）':''}</p><div class="row">${button('返回修改','subjects')}${button('建立正式生涯','create')}</div></section></main>`);}
 function lockControls(){const controls=[...app.querySelectorAll('button')].map(button=>({button,disabled:button.disabled}));for(const {button} of controls)button.disabled=true;return ()=>{for(const {button,disabled} of controls)if(button.isConnected)button.disabled=disabled;};}
-async function storageAction(message,run){const note=document.createElement('p');note.className='operation-status';note.setAttribute('role','status');note.textContent=message;app.append(note);const previous=storyBusy,unlock=lockControls();storyBusy=true;try{return await run();}finally{note.remove();unlock();storyBusy=previous;}}
+async function storageAction(message,run){const note=document.createElement('p');note.className='operation-status';note.setAttribute('role','status');note.textContent=message;app.append(note);const previous=storyBusy,unlock=lockControls();storyBusy=true;const endWait=gameWaiting.begin();try{return await run();}finally{endWait();note.remove();unlock();storyBusy=previous;}}
 function showUnconfirmedSlotWrite(spec){
  unconfirmedSlotWrite=spec;screen='save-recovery';
  set(`<main class="screen"><section class="panel stack"><h2>無法確認存檔結果</h2><p role="alert">存檔 ${spec.slot} 尚未能核對。可能已保存，也可能尚未保存。請先重新讀取，不會自動重送原操作。</p><div class="row">${button('重新核對同一存檔','save-write-check')}${button('返回存檔列表','slots')}</div></section></main>`);
@@ -508,6 +511,7 @@ function selectRecoveryBackup(target){
 async function load(i){
  screen='loading';dropTransactionWorker();dropProjectionWorker();clearPresentationBuffers();resetNotebook();slot=i;
  set('<main class="screen"><p role="status">正在讀取並驗證存檔…</p></main>');
+ const endWait=gameWaiting.begin();
  try{
   const {summary,token}=await slotMenuSummary(i);
   if(summary&&careerSlotStage(summary).readOnly){
@@ -525,6 +529,7 @@ async function load(i){
   }
   openingPage=0;ceremonyPage=0;showGame();
  }catch(error){showHome();throw error;}
+ finally{endWait();}
 }
 // Widgets share one detached read-only snapshot; every transaction replaces current.
 let displayedSession=null,displayedWorld=null,displayedToken=null;
@@ -1041,12 +1046,13 @@ async function executeProgress(request,{automaticP=false}={}){
  const previous=gameData().extensions['teacher-hell/world'].history.findLast(h=>h.type==='annual-success'||h.type==='annual-failure')?.id??null;
  storyBusy=true;const unlock=lockControls(),note=document.createElement('p');note.setAttribute('role','status');note.textContent='正在處理並保存，請稍候…';note.className='operation-status';document.querySelector('.game')?.append(note);
  document.querySelectorAll('[data-action="progress"]').forEach(b=>b.disabled=true);
+ const endWait=gameWaiting.begin();
  try{
   const {record}=await workerRead({slot,request,expectedToken:displayedToken});current={snapshot:()=>record};showGame();
   const latest=gameData().extensions['teacher-hell/world'].history.findLast(h=>h.type==='annual-success'||h.type==='annual-failure')?.id??null;
   if(failureResult(gameData())&&latest&&latest!==previous&&!isDirectCareer(gameData())&&!document.querySelector('.overlay'))showYearResult();
  }catch(error){if(error.code==='DIRECTION')return;if(automaticP)pAutoFailure={requestId:request.id,message:error.message};try{const {record}=await workerRead({slot});current=record.payload?{snapshot:()=>record}:null;}catch{}if(current)showGame();else showHome();throw error;}
- finally{unlock();storyBusy=false;}
+ finally{endWait();unlock();storyBusy=false;}
 }
 function showPendingReview(){
  if(!current||document.querySelector('.overlay')||failureResult(gameData())||careerResult(gameData()))return;

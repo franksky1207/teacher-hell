@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <title>背景音樂 A／B 測試｜今天也要當導師</title>
+ <link rel="stylesheet" href="./audio-test.css">
+ <script type="module" src="./audio-test.js"></script>
+</head>
+<body>
+<main id="bench" data-catalog="../src/runtime/story-music.js" data-audio="../web/assets/music/">
+ <header>
+  <p class="eyebrow">今天也要當導師｜獨立音訊測試</p>
+  <h1>背景音樂音量 A／B</h1>
+  <p>用同一首歌輪流測兩種模式。先調低手機的系統音量，再分別聽 10% 與 100% 的差別。</p>
+ </header>
+ <section aria-labelledby="player-title">
+  <h2 id="player-title">曲目與播放</h2>
+  <label for="track">七首正式背景音樂</label>
+  <select id="track" disabled></select>
+  <div class="buttons" role="group" aria-label="播放控制">
+   <button type="button" id="play">播放／解鎖</button>
+   <button type="button" id="pause">暫停</button>
+   <button type="button" id="stop">停止測試</button>
+   <button type="button" id="previous">上一首</button>
+   <button type="button" id="next">下一首</button>
+  </div>
+  <div class="buttons">
+   <label class="check"><input id="enabled" type="checkbox" checked>音樂開關</label>
+   <label class="check"><input id="loop" type="checkbox" checked>循環播放</label>
+  </div>
+ </section>
+ <section aria-labelledby="volume-title">
+  <h2 id="volume-title">模式與音量</h2>
+  <fieldset>
+   <legend>音量控制方式</legend>
+   <label class="check"><input type="radio" name="mode" value="native" checked> A．HTML Audio（原版）</label>
+   <label class="check"><input type="radio" name="mode" value="gain"> B．Web Audio GainNode</label>
+  </fieldset>
+  <p class="hint">切換模式會暫停，按「播放／解鎖」接續同一首歌。A 模式的 0% 使用靜音，所以請以 10% 和 100% 比較實際音量。</p>
+  <div class="level">
+   <label for="volume">音量</label>
+   <input id="volume" type="range" min="0" max="100" step="1" value="50">
+   <output for="volume" id="percent">50%</output>
+  </div>
+  <div class="buttons" role="group" aria-label="快速音量">
+   <button type="button" data-volume="0">0%</button>
+   <button type="button" data-volume="10">10%</button>
+   <button type="button" data-volume="50">50%</button>
+   <button type="button" data-volume="100">100%</button>
+  </div>
+  <button type="button" id="crossfade" disabled>交叉淡入淡出到下一首</button>
+  <p class="hint">約 650 毫秒。僅限 B 模式，避免 Safari 若忽略原生音量時，兩首歌同時以原音量播放。</p>
+ </section>
+ <section aria-labelledby="status-title">
+  <h2 id="status-title">狀態</h2>
+  <dl>
+   <dt>選取</dt><dd id="selected">載入名冊中</dd>
+   <dt>目前音訊</dt><dd id="audible">無</dd>
+   <dt>播放</dt><dd id="state">未播放</dd>
+   <dt>音量／模式</dt><dd id="active-mode">50%／HTML Audio</dd>
+   <dt>AudioContext</dt><dd id="context-state">尚未初始化</dd>
+   <dt>音檔</dt><dd id="file-state">尚未載入</dd>
+  </dl>
+  <p id="notice" aria-live="polite">不會自動播放。準備好後按播放。</p>
+  <p id="error" role="alert"></p>
+ </section>
+ <noscript>此測試需要啟用 JavaScript。</noscript>
+</main>
+</body>
+</html>

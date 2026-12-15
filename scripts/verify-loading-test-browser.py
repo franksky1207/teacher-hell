@@ -23,7 +23,11 @@ MONITOR = """() => {
   [ServiceWorkerContainer.prototype,['register']]
  ]) for (const key of names) if (typeof proto[key] === 'function') {
   const fn=proto[key];
-  proto[key]=function(...args){ touches.push([key,new Error().stack]); return fn.apply(this,args) };
+  proto[key]=function(...args){
+   if (!(this === window.localStorage && ['getItem','setItem'].includes(key) && args[0]==='teacher-hell:music:v1'))
+    touches.push([key,new Error().stack]);
+   return fn.apply(this,args)
+  };
  }
 }"""
 

@@ -1,13 +1,22 @@
 import {createWaitingOverlay} from '../web/loading-overlay.js';
 import {fullSheetAssetUrl,fullSheetCrop} from '../web/full-sheet-preview.js';
 import {analyzePortraitSheet} from '../web/student-portrait-layout.js';
+import {MusicPlayer} from '../web/music-player.js';
 
 const base = new URL('../',import.meta.url);
 const stage = document.getElementById('demo-stage'), underlay = document.getElementById('demo-underlay');
 const start = document.getElementById('start'), end = document.getElementById('end');
 const status = document.getElementById('demo-status');
 const overlay = createWaitingOverlay({stage,underlay,base,avoid:[...underlay.querySelectorAll('.demo-dialog,.story-speaker')]});
-let job;
+// The original player owns the dock and the standard music preference. Neither
+// the simulated job nor the overlay owns or changes audio playback.
+const music = new MusicPlayer({assetBase:new URL('web/assets/music/',base).href});
+const toolbar = document.querySelector('.demo-controls');
+const measureToolbar = () => music.dock.style.setProperty('--demo-controls-height',toolbar.offsetHeight+'px');
+const toolbarResize = new ResizeObserver(measureToolbar);
+toolbarResize.observe(toolbar);
+measureToolbar();
+let job, resumeMusic;
 
 // Read the same original 3×2 sheet and alpha crop as AVG, then paint a
 // static sample. No story events, character records or game instance.
@@ -43,6 +52,19 @@ end.addEventListener('click',() => {
  start.focus();
 });
 addEventListener('pagehide',event => {
- if (!event.persisted) overlay.destroy();
- else if (job) end.click();
+ if (event.persisted) {
+  if (job) end.click();
+  resumeMusic ??= music.suspend();
+  return;
+ }
+ toolbarResize.disconnect();
+ music.suspend();
+ music.stopChannel(music.active);
+ music.active = null;
+ music.dock.remove();
+ overlay.destroy();
+});
+addEventListener('pageshow',() => {
+ resumeMusic?.();
+ resumeMusic = null;
 });

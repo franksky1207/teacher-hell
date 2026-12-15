@@ -32,3 +32,17 @@ select,#status { font:inherit; color:#fff7df; background:#193735; border:1px sol
  output { display:none }
  header, fieldset { font-size:12px }
 }
+
+/* Only the Studio iframe supplies these controls. */
+.gallery-step {
+ flex: 0 0 100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px;
+ letter-spacing:normal;
+}
+.gallery-step button {min-height:40px;padding:6px 4px}
+.gallery-step button:disabled {opacity:.5;cursor:default;background:transparent;color:inherit}
+#gallery-audio-status:not([hidden]) {flex:0 0 100%;margin:0;letter-spacing:normal}
+#sound[data-audio-state="blocked"],#sound[data-audio-state="failed"],#sound[data-audio-state="stalled"] {border-color:#efc886}
+@media(max-width:850px) {
+ .gallery-step button {min-height:44px}
+ header:has(.gallery-step) #sound {max-width:44%;white-space:normal;line-height:1.25}
+}

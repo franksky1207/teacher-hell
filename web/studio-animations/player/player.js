@@ -23,6 +23,26 @@ const getCalibration=()=>calibration??=(async()=>{
 })().catch(error=>{calibration=null;throw error;});
 let index=0,variant=0,versionData,shots=[],ticket=0,ready=false,muted=gallery?.muted??false;
 let clipStart=0,clipEnd=0,clock=null,playEpoch=0,blockedResume=false,viewResume=false;
+let galleryAudioState='idle';
+function showGalleryAudio(state){
+ if(!gallery)return;
+ galleryAudioState=state;
+ const labels={muted:'開啟音樂',preparing:'音樂準備中',starting:'音樂啟動中',playing:'關閉音樂',
+  paused:'關閉音樂',armed:'關閉音樂',blocked:'點一下開啟音樂',failed:'重試音樂',stalled:'重試音樂',idle:'關閉音樂'};
+ const detail={preparing:'正在準備音樂',blocked:'瀏覽器未允許自動播放，請點一下開啟音樂。',
+  stalled:'音樂未開始播放，動畫仍可觀看。',armed:'音樂已開啟，下次播放時生效。',failed:'音檔無法載入或解碼，動畫仍可觀看。'}[state];
+ const note=$('#gallery-audio-status');
+ sound.textContent=labels[state];sound.dataset.audioState=state;
+ sound.setAttribute('aria-pressed',state==='playing'||state==='paused'||state==='armed');
+ sound.disabled=state==='preparing'||state==='starting';
+ note.textContent=detail??'';note.hidden=!detail;
+}
+const gallerySource=()=>new URL('assets/music/'+program[index].music+'.ogg',web).href;
+function galleryPlayError(error){
+ if(error?.name==='NotAllowedError')return 'blocked';
+ if(error?.name==='NotSupportedError'||audio.error)return 'failed';
+ return 'stalled';
+}
 function paint(t){
   time=t;
   const {start:begin,end}=cutAt(t);
@@ -57,7 +77,9 @@ function tick(now){
     const a=audio.currentTime;
     if(!audio.paused&&a>clock.last+.001){
       clock.last=a;clock.moved=now;next=a;
+      if(gallery&&galleryAudioState!=='playing')showGalleryAudio('playing');
     }else if(now-clock.moved>1200||audio.ended||audio.error){
+      if(gallery)showGalleryAudio(audio.error?'failed':'stalled');
       silentClock(now,time);
     }else next=time;
   }
@@ -70,8 +92,10 @@ function tick(now){
       else career.onFinish();
     }
   }else frame=requestAnimationFrame(tick);
+  if(gallery&&time===clipEnd&&galleryAudioState==='playing')showGalleryAudio('paused');
 }
 function soundLabel(){
+  if(gallery){showGalleryAudio(muted?'muted':'idle');return;}
   sound.textContent=muted?'開啟音樂':'關閉音樂';
   sound.setAttribute('aria-pressed',!muted);
 }
@@ -81,17 +105,28 @@ function play(from){
   const epoch=playEpoch,now=performance.now();time=from;
   $('#play').textContent='暫停';
   if(muted) silentClock(now,from);
+  else if(gallery&&audio.error){showGalleryAudio('failed');silentClock(now,from);}
   else {
     clock={kind:'audio',last:from,moved:now};
+    if(gallery)showGalleryAudio('starting');
     // Some engines reject a seek before metadata exists. Only fall back
     // for this play request; a stale promise never revives a stopped clip.
-    const fallback=()=>{
-     if(epoch===playEpoch&&clock?.kind==='audio')silentClock(performance.now(),time);
+    const fallback=error=>{
+     if(epoch===playEpoch&&clock?.kind==='audio'){
+      if(gallery)showGalleryAudio(galleryPlayError(error));
+      silentClock(performance.now(),time);
+     }
     };
     try {
-      audio.currentTime=from;
+      if(gallery&&audio.readyState===0){
+       // Seek on metadata if this engine cannot seek yet. Do not wait for
+       // metadata to call play() in the recovery click's user gesture.
+       audio.addEventListener('loadedmetadata',()=>{
+        if(epoch===playEpoch&&clock?.kind==='audio')audio.currentTime=from;
+       },{once:true});
+      }else audio.currentTime=from;
       Promise.resolve(audio.play()).catch(fallback);
-    }catch{fallback();}
+    }catch(error){fallback(error);}
   }
   tick(now);
 }
@@ -145,7 +180,7 @@ async function selectMusic(source,id){
  if(!gallery){if(audio.src!==source)audio.src=source;return;}
  if(audio.dataset.source===source)return;
  const blob=await sharedAsset(new URL(source));
- if(id!==ticket)return;
+ if(id!==ticket||audio.dataset.source===source)return;
  const previous=musicBlob;
  musicBlob=blob&&URL.createObjectURL(blob);
  audio.src=musicBlob||source;
@@ -182,6 +217,7 @@ async function prepare(){
   range.min=clipStart;range.max=clipEnd;
   const source=new URL('assets/music/'+item.music+'.ogg',web).href;
   audio.preload='auto';
+  if(gallery)showGalleryAudio(muted?'muted':'preparing');
   const musicReady=gallery
    ?muted?null:selectMusic(source,id).then(()=>id===ticket?awaitMusic():null)
    :(audio.src!==source&&(audio.src=source),awaitMusic());
@@ -250,7 +286,7 @@ async function prepare(){
     }
     $('fieldset').disabled=false;statusButton.hidden=true;ready=true;
     if(resume&&!document.hidden&&(!career||career.allowed()))play(time);
-    else {if(resume&&career)blockedResume=true;paint(time);}
+    else {if(resume&&career)blockedResume=true;paint(time);if(gallery&&!muted)showGalleryAudio(audio.error?'failed':'paused');}
     if(career&&!resume&&reduced){
       paint(clipEnd);
       if(career.important)finish.hidden=false;
@@ -292,23 +328,60 @@ program.forEach((item,i)=>{
 if([...menu.options].some(o=>o.value===frameElement.dataset.scene))menu.value=frameElement.dataset.scene;
 menu.onchange=changeMenu;
 choices.onchange=select;
+if(gallery){
+ const prev=$('#scene-prev'),next=$('#scene-next');
+ const syncSteps=()=>{
+  prev.disabled=menu.selectedIndex<=0;
+  next.disabled=menu.selectedIndex<0||menu.selectedIndex>=menu.options.length-1;
+ };
+ const step=offset=>{
+  const target=menu.selectedIndex+offset;
+  if(target<0||target>=menu.options.length)return;
+  menu.selectedIndex=target;
+  menu.dispatchEvent(new Event('change'));
+ };
+ prev.onclick=()=>step(-1);next.onclick=()=>step(1);
+ menu.addEventListener('change',syncSteps);
+ // Catalog/search/share selection updates the menu and dispatches a version change.
+ choices.addEventListener('change',syncSteps);
+ syncSteps();
+}
 $('#wide').onclick=()=>switchMode('desktop');
 $('#tall').onclick=()=>switchMode('mobile');
 $('#again').onclick=()=>play(clipStart);
-$('#skip').onclick=()=>{if(career){career.onFinish();return;}pause();paint(clipEnd)};
+$('#skip').onclick=()=>{if(career){career.onFinish();return;}pause();paint(clipEnd);if(gallery&&galleryAudioState==='playing')showGalleryAudio('paused');};
 if(finish)finish.onclick=()=>career.onFinish();
-$('#play').onclick=()=>frame?pause():play(time===clipEnd?clipStart:time);
-range.oninput=()=>{pause();paint(Number(range.value))};
-sound.onclick=async ()=>{
-  const id=ticket;
+$('#play').onclick=()=>{
+ if(frame){pause();if(gallery&&galleryAudioState==='playing')showGalleryAudio('paused');}
+ else play(time===clipEnd?clipStart:time);
+};
+range.oninput=()=>{pause();paint(Number(range.value));if(gallery&&galleryAudioState==='playing')showGalleryAudio('paused');};
+sound.onclick=()=>{
+ if(!gallery){
   muted=!muted;soundLabel();
-  if(gallery&&!muted){
-   const source=new URL('assets/music/'+program[index].music+'.ogg',web).href;
-   await selectMusic(source,id);
-   if(id!==ticket||muted)return;
-  }else if(muted)stopMusic?.();
+  if(muted)stopMusic?.();
   if(ready&&frame)play(time);
   else if(!muted&&ready)play(time===clipEnd?clipStart:time);
+  return;
+ }
+ if(!ready)return;
+ const recovery=['muted','blocked','failed','stalled'].includes(galleryAudioState);
+ if(!recovery){
+  muted=true;gallery.onMuteChange?.(true);showGalleryAudio('muted');stopMusic?.();
+  if(frame)play(time);
+  return;
+ }
+ muted=false;gallery.onMuteChange?.(false);
+ const source=gallerySource();
+ if(audio.error||audio.dataset.source!==source){
+  const previous=musicBlob;musicBlob=null;
+  audio.dataset.source=source;
+  audio.src=source;if(previous)URL.revokeObjectURL(previous);
+ }
+ // A finished clip never starts again just because music was enabled.
+ if(time>=clipEnd){showGalleryAudio('armed');return;}
+ // No async work here: the iframe's own trusted click calls HTMLMediaElement.play().
+ play(time);
 };
 statusButton.onclick=()=>career||gallery?prepare():parent.location.reload();
 document.addEventListener('visibilitychange',()=>{

@@ -51,6 +51,11 @@ const playerDocument=`<!doctype html>
 <select id="scene" aria-label="動畫類型"></select>
 <select id="variant" aria-label="場合或展示版本"></select>
 <button id="sound">開啟音樂</button>
+<small id="gallery-audio-status" role="status" hidden></small>
+<nav class="gallery-step" aria-label="切換動畫">
+ <button id="scene-prev" type="button" disabled>上一個動畫</button>
+ <button id="scene-next" type="button" disabled>下一個動畫</button>
+</nav>
 </header>
 <section><canvas aria-label="校園重要時刻動畫"></canvas>
 <button id="status" disabled>載入中…</button></section>
@@ -72,7 +77,7 @@ const playerDocument=`<!doctype html>
 const style=document.createElement('link');
 style.rel='stylesheet';style.href=new URL('gallery.css',import.meta.url);
 document.head.append(style);
-let frame,entries=[],selected,restoreMusic=false,timeout;
+let frame,entries=[],selected,restoreMusic=false,timeout,galleryMuted;
 const codes=n=>String(n).padStart(3,'0');
 const clothes={'uniform-summer':'夏季制服','uniform-winter':'冬季制服','sports-summer':'夏季運動服','sports-winter':'冬季運動服',casual:'便服'};
 function matches(entry){
@@ -161,7 +166,8 @@ function openGallery(){
  frame.title='2D 動畫播放器';
  frame.allow='autoplay; fullscreen';
  frame.dataset.scene=code||selected||'';
- frame.galleryAnimationOptions={version,muted:!restoreMusic,read:document.studioAnimationAsset};
+ frame.galleryAnimationOptions={version,muted:galleryMuted??!restoreMusic,read:document.studioAnimationAsset,
+  onMuteChange:value=>{galleryMuted=value;}};
  frame.srcdoc=playerDocument;
  const current=frame;
  const fail=()=>{

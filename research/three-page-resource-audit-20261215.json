@@ -1,0 +1,398 @@
+{
+  "scope": "Repository audit and isolated HTTP browser probes; no live Pages performance, full download, real player data or three-year run.",
+  "main": "d9998b27d6ed8929c4b75122afd67e3a0fe0d438",
+  "pages": "a717b518a719916b0be8cad138861a30002d12b2",
+  "published": {
+    "seals": [
+      {
+        "page": "preview",
+        "releaseId": "663cc8d9281e8544b887db6918e849c0b6437457828fe4402d1cf09ac8c45082",
+        "sourceCommit": "8f404e5e1719d0ae87e31b5ee34748278704ca8d",
+        "commonSHA256": "b1d27e4d7a12333a3e2d9718b7171058d8a888cd11e3dc2c69823219fffd640b"
+      },
+      {
+        "page": "studio",
+        "releaseId": "663cc8d9281e8544b887db6918e849c0b6437457828fe4402d1cf09ac8c45082",
+        "sourceCommit": "8f404e5e1719d0ae87e31b5ee34748278704ca8d",
+        "commonSHA256": "b1d27e4d7a12333a3e2d9718b7171058d8a888cd11e3dc2c69823219fffd640b"
+      },
+      {
+        "page": "stories",
+        "releaseId": "663cc8d9281e8544b887db6918e849c0b6437457828fe4402d1cf09ac8c45082",
+        "sourceCommit": "8f404e5e1719d0ae87e31b5ee34748278704ca8d",
+        "commonSHA256": "b1d27e4d7a12333a3e2d9718b7171058d8a888cd11e3dc2c69823219fffd640b"
+      }
+    ],
+    "hashes": [
+      {
+        "path": "three-page-release.json",
+        "actual": "b1d27e4d7a12333a3e2d9718b7171058d8a888cd11e3dc2c69823219fffd640b",
+        "expected": "b1d27e4d7a12333a3e2d9718b7171058d8a888cd11e3dc2c69823219fffd640b",
+        "match": true
+      },
+      {
+        "path": "preview/manifest-663cc8d9281e8544.json",
+        "actual": "61428387f832140b0f0428fb2c410154279e17be1e11594cd0b8bb91de852675",
+        "expected": "61428387f832140b0f0428fb2c410154279e17be1e11594cd0b8bb91de852675",
+        "match": true
+      },
+      {
+        "path": "stories/data/index.json",
+        "actual": "15d7b848da3627a1b8c75b01caf3584d6a6827181894bf1a5e9fcac2a7b2c6ba",
+        "expected": "15d7b848da3627a1b8c75b01caf3584d6a6827181894bf1a5e9fcac2a7b2c6ba",
+        "match": true
+      },
+      {
+        "path": "stories/formal-data/index.json",
+        "actual": "e6d20b10a1f31f49b8222d0d8800644c933eaf6ebf4e546a9a498e0eaed75c58",
+        "expected": "e6d20b10a1f31f49b8222d0d8800644c933eaf6ebf4e546a9a498e0eaed75c58",
+        "match": true
+      },
+      {
+        "path": "stories/p-data/index.json",
+        "actual": "fa88d504f970a4a2b8bca427341f8d83381b72c36ef0993acfe7021002fea98b",
+        "expected": "fa88d504f970a4a2b8bca427341f8d83381b72c36ef0993acfe7021002fea98b",
+        "match": true
+      },
+      {
+        "path": "preview/player-resources-663cc8d9281e8544.json",
+        "actual": "1b9c29d224b4651ccafd2e976ce37bc50589f8fdfdd79ca746cc2f05f66f3a61",
+        "expected": "1b9c29d224b4651ccafd2e976ce37bc50589f8fdfdd79ca746cc2f05f66f3a61",
+        "match": true
+      },
+      {
+        "path": "preview/player-resource-sw.js",
+        "actual": "4160345a472e5057127a692eb1bf6a7d85a7e048d46cd2bae938c3731c31d479",
+        "expected": "4160345a472e5057127a692eb1bf6a7d85a7e048d46cd2bae938c3731c31d479",
+        "match": true
+      }
+    ],
+    "catalog": {
+      "total": 4363,
+      "packs": 47,
+      "byCategory": {
+        "G": 1752,
+        "P": 618,
+        "narration": 3,
+        "T": 648,
+        "entry": 3,
+        "release": 4,
+        "module": 240,
+        "background": 216,
+        "npc": 18,
+        "student": 220,
+        "music": 7,
+        "style": 9,
+        "guide": 2,
+        "calibration": 1,
+        "worker": 1,
+        "index": 3,
+        "P-detail": 618
+      },
+      "byProfile": {
+        "desktop": {
+          "paths": 4255,
+          "bytes": 694107201,
+          "uniqueDigests": 3637,
+          "uniqueBytes": 692655344,
+          "missing": 0
+        },
+        "mobile": {
+          "paths": 4255,
+          "bytes": 694299199,
+          "uniqueDigests": 3637,
+          "uniqueBytes": 692847342,
+          "missing": 0
+        }
+      }
+    }
+  },
+  "node": {
+    "version": "24.24.0",
+    "commands": [
+      "node --test test/player-resource-store.test.mjs test/studio-animation-cache.test.mjs test/player-download-ui.test.js test/story-reader-ui.test.js"
+    ],
+    "pass": 32,
+    "fail": 0,
+    "skip": 0,
+    "note": "An initial probe was missing one reader import chain; all four suites ran after copying the exact dependencies."
+  },
+  "browser": {
+    "method": "Loopback HTTP, new contexts, exact main downloader/reader, full-sheet renderer and SW; root worker built via the same entryMode substitution as the release overlay. Tiny synthetic files, no public CDN or player profile. Server encoded response body bytes for the four media paths and calibration only, excluding response headers and scripts. Single-sample decode() elapsed includes scheduling; no CPU decode or RSS allocation claims. The repeated ResourceTiming entry for an identical URL was not a new network event.",
+    "chromium": "158.0.8127.0",
+    "cleanReader": {
+      "result": {
+        "hit": false
+      },
+      "serverAssetRequests": 0,
+      "serverAssetBodyBytes": 0,
+      "serverAssetPaths": []
+    },
+    "downloadFixture": {
+      "result": {
+        "release": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cacheEntries": 10
+      },
+      "serverAssetRequests": 5,
+      "serverAssetBodyBytes": 486,
+      "serverAssetPaths": [
+        "preview/web/assets/characters/students/student-001/student-001-full-sheet-uniform-summer.png",
+        "preview/web/assets/characters/adults/adult-female-01.png",
+        "preview/web/assets/backgrounds/desktop/test-scene.webp",
+        "preview/web/portrait-calibration.json",
+        "preview/web/assets/music/school.ogg"
+      ]
+    },
+    "pinnedPreviewQuery": {
+      "result": {
+        "status": 200,
+        "body": 75
+      },
+      "serverAssetRequests": 0,
+      "serverAssetBodyBytes": 0,
+      "serverAssetPaths": []
+    },
+    "pinnedPreviewRange": {
+      "result": {
+        "status": 206,
+        "range": "bytes 0-2/21",
+        "n": 3
+      },
+      "serverAssetRequests": 0,
+      "serverAssetBodyBytes": 0,
+      "serverAssetPaths": []
+    },
+    "previewScopeControllers": [
+      "preview/player-resource-sw.js",
+      null,
+      null
+    ],
+    "studioReaderFirstImage": {
+      "result": {
+        "hit": true,
+        "blobBytes": 75,
+        "width": 6,
+        "decodeMs": 2.8999999999941792
+      },
+      "serverAssetRequests": 0,
+      "serverAssetBodyBytes": 0,
+      "serverAssetPaths": []
+    },
+    "studioReaderSecondDecodeNoAppReuse": {
+      "result": {
+        "hit": true,
+        "blobBytes": 75,
+        "width": 6,
+        "decodeMs": 1.1999999999825377
+      },
+      "serverAssetRequests": 0,
+      "serverAssetBodyBytes": 0,
+      "serverAssetPaths": []
+    },
+    "galleryTimestamp1": {
+      "result": {
+        "url": "/teacher-hell/preview/web/assets/characters/students/student-001/student-001-full-sheet-uniform-summer.png?refresh=171-a",
+        "decoded": true,
+        "waitMs": 2.7999999999883585,
+        "timing": [
+          {
+            "transferSize": 375,
+            "encodedBodySize": 75,
+            "decodedBodySize": 75,
+            "deliveryType": ""
+          }
+        ]
+      },
+      "serverAssetRequests": 1,
+      "serverAssetBodyBytes": 75,
+      "serverAssetPaths": [
+        "preview/web/assets/characters/students/student-001/student-001-full-sheet-uniform-summer.png?refresh=171-a"
+      ]
+    },
+    "galleryTimestamp2": {
+      "result": {
+        "url": "/teacher-hell/preview/web/assets/characters/students/student-001/student-001-full-sheet-uniform-summer.png?refresh=172-b",
+        "decoded": true,
+        "waitMs": 2.6999999999825377,
+        "timing": [
+          {
+            "transferSize": 375,
+            "encodedBodySize": 75,
+            "decodedBodySize": 75,
+            "deliveryType": ""
+          }
+        ]
+      },
+      "serverAssetRequests": 1,
+      "serverAssetBodyBytes": 75,
+      "serverAssetPaths": [
+        "preview/web/assets/characters/students/student-001/student-001-full-sheet-uniform-summer.png?refresh=172-b"
+      ]
+    },
+    "galleryStableUrlRepeatControl": {
+      "result": {
+        "url": "/teacher-hell/preview/web/assets/characters/students/student-001/student-001-full-sheet-uniform-summer.png?refresh=172-b",
+        "decoded": true,
+        "waitMs": 0.20000000001164153,
+        "timing": [
+          {
+            "transferSize": 375,
+            "encodedBodySize": 75,
+            "decodedBodySize": 75,
+            "deliveryType": ""
+          }
+        ]
+      },
+      "serverAssetRequests": 0,
+      "serverAssetBodyBytes": 0,
+      "serverAssetPaths": []
+    },
+    "refusals": {
+      "wrongRelease": true,
+      "query": true,
+      "npc": true
+    },
+    "formalGalleryMount1": {
+      "result": "學生 001・夏季制服｜平靜（完整六格）",
+      "serverAssetRequests": 2,
+      "serverAssetBodyBytes": 315,
+      "serverAssetPaths": [
+        "preview/web/assets/characters/students/student-001/student-001-full-sheet-uniform-summer.png?refresh=1797310689587-1",
+        "preview/web/portrait-calibration.json"
+      ]
+    },
+    "formalGalleryRemount": {
+      "result": "學生 001・夏季制服｜平靜（完整六格）",
+      "serverAssetRequests": 1,
+      "serverAssetBodyBytes": 75,
+      "serverAssetPaths": [
+        "preview/web/assets/characters/students/student-001/student-001-full-sheet-uniform-summer.png?refresh=1797310689726-1"
+      ]
+    },
+    "alreadyOpenStudioOfflineCache": {
+      "result": {
+        "hit": true,
+        "blobBytes": 75,
+        "width": 6,
+        "decodeMs": 1.2999999999883585
+      },
+      "serverAssetRequests": 0,
+      "serverAssetBodyBytes": 0,
+      "serverAssetPaths": []
+    },
+    "offlineStoriesHarness": "Page.goto: net::ERR_INTERNET_DISCONNECTED at <local-origin>/teacher-hell/stories/?cold=1",
+    "truncatedRejected": true,
+    "rootScopeToolControllers": [
+      "player-resource-sw.js",
+      "player-resource-sw.js"
+    ],
+    "rootWorkerStudioPassesHTTP": {
+      "result": 200,
+      "serverAssetRequests": 1,
+      "serverAssetBodyBytes": 75,
+      "serverAssetPaths": [
+        "preview/web/assets/characters/students/student-001/student-001-full-sheet-uniform-summer.png?tool=studio"
+      ]
+    },
+    "rootWorkerStoriesPassesHTTP": {
+      "result": 200,
+      "serverAssetRequests": 1,
+      "serverAssetBodyBytes": 75,
+      "serverAssetPaths": [
+        "preview/web/assets/characters/students/student-001/student-001-full-sheet-uniform-summer.png?tool=stories"
+      ]
+    },
+    "reproduce": {
+      "case": "Real gallery mounting with a small fixture and HTTP warm control",
+      "path": "preview/web/assets/characters/students/student-001/student-001-full-sheet-uniform-summer.png",
+      "fixtureImage": {
+        "pixels": [
+          6,
+          4
+        ],
+        "type": "PNG"
+      },
+      "fixtureCalibration": {
+        "version": 1,
+        "stage": {
+          "bodyHeight": 1000
+        },
+        "sheets": {
+          "student-001/uniform-summer": {
+            "width": 6,
+            "height": 4,
+            "bounds": [
+              [
+                0,
+                0,
+                2,
+                2
+              ],
+              [
+                0,
+                0,
+                2,
+                2
+              ],
+              [
+                0,
+                0,
+                2,
+                2
+              ],
+              [
+                0,
+                0,
+                2,
+                2
+              ],
+              [
+                0,
+                0,
+                2,
+                2
+              ],
+              [
+                0,
+                0,
+                2,
+                2
+              ]
+            ],
+            "scales": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      },
+      "httpMediaCacheControl": "public, max-age=3600",
+      "httpOtherCacheControl": "no-store",
+      "steps": [
+        "Start loopback under /teacher-hell/ and mount exact web modules at /teacher-hell/web/.",
+        "Define a player-resources/1 tiny manifest with hashes for entry, seal, module manifest, PNG, NPC PNG, a desktop background MIME test file, calibration and a short audio Range test body. Use createResourceStore.install, not synthetic active state, to seed Cache Storage. Main player-resource-sw.js is at preview/player-resource-sw.js.",
+        "In /preview/ register Worker; wait for controller then send pin-player-release using a MessageChannel. Measure a query-bearing asset and a 0-2 byte Range with server logging.",
+        "Open /studio/ at the same origin and set base to ../preview/ for gallery use. Make the exact createStudioAssetReader using the release commitments; read the canonical PNG, createObjectURL, decode, and revoke. Repeat with HTTP disconnected in the already-open page.",
+        "Inject only the small harness section: call renderFullSheetPreview and mountFullSheetPreview with the published base. Wait for 完整六格 status, remount, and compare refresh URLs and actual response body bytes. Compare calling fullSheetAssetUrl twice with same nonce as a normal HTTP cache control.",
+        "Use a fresh browser context to serve a root Worker with entryMode root, then verify both tool clients can have a controller yet test asset requests reach server.",
+        "Verify wrong release, query, and NPC reader refusal, then truncate the isolated cache blob while leaving the expected size header and verify reader rejects that response."
+      ]
+    }
+  },
+  "unmeasured": [
+    "Whole three-site navigation with a full download in this turn",
+    "Pages CDN/browser repeat transfer counts for text AVG, ordinary music, NPC gallery and background gallery",
+    "End-to-end offline cold launch of studio/story reader",
+    "Safari hardware and cache eviction",
+    "Pure image decoder CPU, bitmap RSS, and statistical timing"
+  ],
+  "writes": {
+    "pathsOnly": true,
+    "deploy": false,
+    "playerData": false
+  }
+}

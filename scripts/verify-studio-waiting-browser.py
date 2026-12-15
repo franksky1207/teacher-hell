@@ -11,6 +11,7 @@ parser.add_argument('base')
 parser.add_argument('chromium')
 parser.add_argument('--proxy', action='store_true')
 parser.add_argument('--neighbors', action='store_true', help='Check the deployed sibling entries')
+parser.add_argument('--neighbors-only', action='store_true', help='Only verify published entry points and retirement')
 parser.add_argument('--long', action='store_true', help='Observe the full 12-line loop on desktop')
 args = parser.parse_args()
 base = args.base.rstrip('/')
@@ -152,18 +153,27 @@ def check(browser,w,h):
     return {'size':[w,h],'showMs':round(elapsed),'schoolBefore':original['time'],
             'schoolAfter':audio[0]['time'],'volume':audio[0]['volume'],'jsErrors':errors,'galleryCleanup':has_gallery}
 
+def check_neighbors(browser):
+    context=browser.new_context()
+    p=context.new_page()
+    try:
+        for path,target in [('preview/','h1'),('stories/','#search')]:
+            assert p.goto(base+'/'+path,wait_until='domcontentloaded').ok
+            expect(p.locator(target).first).to_be_visible(timeout=30000)
+        # Use Chromium's actual navigation (and its proxy/TLS settings), not
+        # the separate API transport; a redirect followed by a 404 is a fail.
+        retired=p.goto(base+'/loading-test/',wait_until='domcontentloaded')
+        assert retired and retired.status==404 and not retired.request.redirected_from
+        print(json.dumps({'neighbors':['preview','stories'],'retiredHTTP':retired.status}),flush=True)
+    finally:
+        context.close()
+
 with sync_playwright() as pw:
     options={'proxy':{'server':os.environ['HTTPS_PROXY']}} if args.proxy else {}
     browser=pw.chromium.launch(executable_path=args.chromium,args=['--no-sandbox','--disable-dev-shm-usage','--autoplay-policy=user-gesture-required'],**options)
     print(json.dumps({'chromium':browser.version},ensure_ascii=False),flush=True)
-    for width,height in SIZES:
-        print(json.dumps(check(browser,width,height),ensure_ascii=False),flush=True)
-    if args.neighbors:
-        context=browser.new_context()
-        p=context.new_page()
-        for path,target in [('preview/','h1'),('stories/','#search')]:
-            assert p.goto(base+'/'+path,wait_until='domcontentloaded').ok
-            expect(p.locator(target).first).to_be_visible(timeout=30000)
-        retired=context.request.get(base+'/loading-test/',max_redirects=0)
-        assert retired.status==404,retired.status
-        print(json.dumps({'neighbors':['preview','stories'],'retiredHTTP':retired.status}),flush=True)
+    if not args.neighbors_only:
+        for width,height in SIZES:
+            print(json.dumps(check(browser,width,height),ensure_ascii=False),flush=True)
+    if args.neighbors or args.neighbors_only:
+        check_neighbors(browser)

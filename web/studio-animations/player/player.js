@@ -1,9 +1,9 @@
 'use strict';
-const audio=new Audio();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const menu=$('#scene'), choices=$('#variant'), statusButton=$('#status');
 const range=$('input'), sound=$('#sound');
 const career=frameElement?.careerAnimationOptions??null;
+const audio=career?.audio??new Audio();
 const gallery=career?null:frameElement?.galleryAnimationOptions;
 const web=career?new URL(career.assetWeb):new URL('./web/',parent.document.baseURI);
 if(career)mode=career.mode;
@@ -23,7 +23,33 @@ const getCalibration=()=>calibration??=(async()=>{
 })().catch(error=>{calibration=null;throw error;});
 let index=0,variant=0,versionData,shots=[],ticket=0,ready=false,muted=gallery?.muted??false;
 let clipStart=0,clipEnd=0,clock=null,playEpoch=0,blockedResume=false,viewResume=false;
-let galleryAudioState='idle';
+let galleryAudioState='idle',careerSilent=false,careerSeekCleanup=null;
+const careerPlay=$('#play'),careerSilentButton=$('#career-watch-silent'),careerAudioStatus=$('#career-audio-status');
+function showCareerAudio(state,notice=''){
+ if(!career)return;
+ careerAudioStatus.dataset.audioState=state;
+ careerAudioStatus.textContent=notice;careerAudioStatus.hidden=!notice;
+ if(state!=='blocked'&&state!=='failed'&&state!=='stalled'&&state!=='seek')careerSilentButton.hidden=true;
+}
+function stopForCareerAudio(state,notice){
+ pause();
+ paint(time);
+ showCareerAudio(state,notice);
+ careerPlay.textContent=time===clipStart?'開始有聲動畫':'繼續有聲動畫';
+ careerPlay.focus({preventScroll:true});
+ careerSilentButton.hidden=false;
+}
+function careerAudioFailure(error,seek=false){
+ if(error?.name==='NotAllowedError'){
+  stopForCareerAudio('blocked','瀏覽器需要你點一下，才能開始有聲播放。');
+ }else if(seek){
+  stopForCareerAudio('seek','音訊播放位置尚未準備好。你可以重試、無聲觀看或略過。');
+ }else if(audio.error||error?.name==='NotSupportedError'){
+  stopForCareerAudio('failed',audio.error?.code===3?'音檔無法解碼。你可以重試、無聲觀看或略過。':'音檔無法載入。你可以重試、無聲觀看或略過。');
+ }else{
+  stopForCareerAudio('stalled','音樂尚未開始或已中斷。你可以重試、無聲觀看或略過。');
+ }
+}
 function showGalleryAudio(state){
  if(!gallery)return;
  galleryAudioState=state;
@@ -57,6 +83,7 @@ function paint(t){
 }
 function pause(){
   ++playEpoch;
+  careerSeekCleanup?.();
   cancelAnimationFrame(frame);
   frame=null;clock=null;
   audio.pause();
@@ -75,10 +102,12 @@ function tick(now){
     // Decode/network stalls stop the image too; permanently stalled or
     // blocked music falls back once to a monotonic, silent clock.
     const a=audio.currentTime;
-    if(!audio.paused&&a>clock.last+.001){
+    if(!clock.pendingSeek&&!audio.paused&&a>clock.last+.001){
       clock.last=a;clock.moved=now;next=a;
+      if(career&&!clock.hasStarted){clock.hasStarted=true;showCareerAudio('playing');}
       if(gallery&&galleryAudioState!=='playing')showGalleryAudio('playing');
-    }else if(now-clock.moved>1200||audio.ended||audio.error){
+    }else if(now-clock.moved>(career&&!clock.hasStarted?4000:1200)||audio.ended||audio.error){
+      if(career){careerAudioFailure(null,clock.pendingSeek&&!audio.error);return;}
       if(gallery)showGalleryAudio(audio.error?'failed':'stalled');
       silentClock(now,time);
     }else next=time;
@@ -104,26 +133,45 @@ function play(from){
   if(finish)finish.hidden=true;
   const epoch=playEpoch,now=performance.now();time=from;
   $('#play').textContent='暫停';
-  if(muted) silentClock(now,from);
+  if(muted||careerSilent){
+    showCareerAudio(muted?'muted':'silent',careerSilent?'本段以無聲模式播放。':'');
+    silentClock(now,from);
+  }
   else if(gallery&&audio.error){showGalleryAudio('failed');silentClock(now,from);}
   else {
     clock={kind:'audio',last:from,moved:now};
     if(gallery)showGalleryAudio('starting');
+    showCareerAudio('starting');
     // Some engines reject a seek before metadata exists. Only fall back
     // for this play request; a stale promise never revives a stopped clip.
     const fallback=error=>{
      if(epoch===playEpoch&&clock?.kind==='audio'){
+      if(career){careerAudioFailure(error);return;}
       if(gallery)showGalleryAudio(galleryPlayError(error));
       silentClock(performance.now(),time);
      }
     };
     try {
-      if(gallery&&audio.readyState===0){
+      if(career&&audio.error)audio.load();
+      if(career&&audio.readyState===0){
+       // Do not await metadata before calling play() in a trusted click.
+       const seek=()=>{
+        careerSeekCleanup?.();
+        if(epoch!==playEpoch||clock?.kind!=='audio')return;
+        try{audio.currentTime=from;clock.pendingSeek=false;}
+        catch(error){careerAudioFailure(error,true);}
+       };
+       clock.pendingSeek=true;
+       careerSeekCleanup=()=>{audio.removeEventListener('loadedmetadata',seek);careerSeekCleanup=null;};
+       audio.addEventListener('loadedmetadata',seek);
+      }else if(gallery&&audio.readyState===0){
        // Seek on metadata if this engine cannot seek yet. Do not wait for
        // metadata to call play() in the recovery click's user gesture.
        audio.addEventListener('loadedmetadata',()=>{
         if(epoch===playEpoch&&clock?.kind==='audio')audio.currentTime=from;
        },{once:true});
+      }else if(career){
+       try{audio.currentTime=from;}catch(error){careerAudioFailure(error,true);return;}
       }else audio.currentTime=from;
       Promise.resolve(audio.play()).catch(fallback);
     }catch(error){fallback(error);}
@@ -218,9 +266,10 @@ async function prepare(){
   const source=new URL('assets/music/'+item.music+'.ogg',web).href;
   audio.preload='auto';
   if(gallery)showGalleryAudio(muted?'muted':'preparing');
+  showCareerAudio(muted?'muted':'preparing');
   const musicReady=gallery
    ?muted?null:selectMusic(source,id).then(()=>id===ticket?awaitMusic():null)
-   :(audio.src!==source&&(audio.src=source),awaitMusic());
+   :muted?null:(audio.src!==source&&(audio.src=source),awaitMusic());
   const cache=new Map(),loaded=new Map();
   const outgoing=activeImages,reusable=warmImages;
   if(gallery){activeImages=new Map();warmImages=new Map();decodedBytes=0;}
@@ -348,7 +397,8 @@ if(gallery){
 }
 $('#wide').onclick=()=>switchMode('desktop');
 $('#tall').onclick=()=>switchMode('mobile');
-$('#again').onclick=()=>play(clipStart);
+$('#again').onclick=()=>{careerSilent=false;play(clipStart);};
+if(career)careerSilentButton.onclick=()=>{careerSilent=true;play(time);};
 $('#skip').onclick=()=>{if(career){career.onFinish();return;}pause();paint(clipEnd);if(gallery&&galleryAudioState==='playing')showGalleryAudio('paused');};
 if(finish)finish.onclick=()=>career.onFinish();
 $('#play').onclick=()=>{
@@ -399,7 +449,7 @@ if(career){
   }
  });
 }
-window.addEventListener('gallery-close',()=>{++ticket;pause();stopMusic?.();audio.removeAttribute('src');audio.load();
+window.addEventListener('gallery-close',()=>{++ticket;pause();stopMusic?.();if(!career){audio.removeAttribute('src');audio.load();}
  if(musicBlob)URL.revokeObjectURL(musicBlob);activeImages.clear();warmImages.clear();decodedBytes=0;
 },{once:true});
 soundLabel();changeMenu(gallery?.version??0);

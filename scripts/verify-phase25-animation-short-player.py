@@ -75,7 +75,19 @@ try:
             page.locator('[name="teacher-given-name"]').fill("之恆")
             for key in ["teacher","subjects","subject:數學","review","create"]:
                 action(page,key)
-            animation(page,"C06")
+            first=animation(page,"C06")
+            first.locator('#play').evaluate("""async e => {
+              const w=e.ownerDocument.defaultView;
+              await new Promise((resolve,reject)=>{
+                const start=performance.now();
+                const check=()=>{
+                  if(w.eval('clock?.kind==="audio" && !audio.paused && time>clipStart+.15'))resolve();
+                  else if(performance.now()-start>7000)reject(Error('C06 first playhead did not progress on audio'));
+                  else requestAnimationFrame(check);
+                };
+                check();
+              });
+            }""")
             page.get_by_role("button",name="略過動畫",exact=True).click()
             expect(page.locator(".story-page-number")).to_have_text("1／5",timeout=55000)
             for i in range(2,6):
@@ -83,6 +95,18 @@ try:
                 expect(page.locator(".story-page-number")).to_have_text(f"{i}／5",timeout=55000)
             page.locator('[data-story-action="finish"]').click()
             frame=animation(page,"A01")
+            frame.locator('#play').evaluate("""async e => {
+              const w=e.ownerDocument.defaultView;
+              await new Promise((resolve,reject)=>{
+                const start=performance.now();
+                const check=()=>{
+                  if(w.eval('clock?.kind==="audio" && !audio.paused && time>clipStart+.15'))resolve();
+                  else if(performance.now()-start>7000)reject(Error('A01 first playhead did not progress on audio'));
+                  else requestAnimationFrame(check);
+                };
+                check();
+              });
+            }""")
             before=page.evaluate(snapshot)
             assert before['date']=='2026-07-20' and before['token'],before
             c=frame.locator("canvas").evaluate("e=>[e.width,e.height]")
@@ -124,7 +148,7 @@ try:
             assert after["date"]==before["date"] and after["slot"]==before["slot"],(before,after)
             assert not errors and not missing,(errors,missing)
             print(json.dumps({"engine":engine,"browser":browser.version,"difficulty":difficulty,"viewport":[width,height],
-                              "canvas":c,"date":after["date"],"slot":after["slot"],"openingAndA01":True,
+                              "canvas":c,"date":after["date"],"slot":after["slot"],"openingAndA01AudioClockWithoutManualPlay":True,
                               "noDateOrSlotAdvance":True,**extra},ensure_ascii=False),flush=True)
             context.close()
         browser.close()

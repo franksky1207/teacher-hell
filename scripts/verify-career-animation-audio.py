@@ -75,21 +75,51 @@ try:
             frame.wait_for_function('clock?.kind==="audio" && time>0.08 && time<1')
             replayed=frame.evaluate('Math.abs(audio.currentTime-time)')
             assert replayed < .16, replayed
-            # Force an audio stall with native media API. The real implementation
-            # must hold the real canvas clock, then rescue playback silently.
+            # A renderer stall must not silently play through the performance.
             frame.evaluate('audio.pause()')
             frozen=frame.evaluate('time')
             page.wait_for_timeout(500)
             assert frame.evaluate('time')==frozen
+            frame.wait_for_function("""document.querySelector("#career-audio-status").dataset.audioState==="stalled" """,timeout=5000)
+            assert frame.evaluate('time')==frozen
+            frame.click('#career-watch-silent')
             frame.wait_for_function('clock?.kind==="silent" && time>'+str(frozen),timeout=3200)
             frame.wait_for_selector('#continue')
             frame.click('#continue')
             assert page.evaluate('bench.count===1 && bench.music.suspensions===0')
+            original=page.evaluate('''() => {
+              window.careerPlayNative = HTMLMediaElement.prototype.play;
+              let blocked=false;
+              HTMLMediaElement.prototype.play = function(){
+                if(!blocked && 'careerAnimationAudio' in this.dataset){
+                  blocked=true;window.blockedElement=this;
+                  return Promise.reject(new DOMException('test policy rejection','NotAllowedError'));
+                }
+                return careerPlayNative.call(this);
+              };
+              return true;
+            }''')
+            assert original
+            page.click('#run')
+            frame=page.locator('.career-animation-layer iframe').element_handle().content_frame()
+            frame.wait_for_function('''document.querySelector('#career-audio-status').dataset.audioState==='blocked' ''')
+            assert frame.evaluate('time===clipStart && !clock && audio===parent.blockedElement')
+            frame.click('#play')
+            frame.wait_for_function('clock?.kind==="audio" && time>0.15')
+            page.get_by_role('button',name='略過動畫',exact=True).click()
+            assert page.evaluate('bench.count===2 && bench.music.suspensions===0 && blockedElement.paused')
+            page.evaluate('bench.music.setEnabled(false)')
+            page.click('#run')
+            frame=page.locator('.career-animation-layer iframe').element_handle().content_frame()
+            frame.wait_for_function('clock?.kind==="silent" && time>0.15')
+            assert frame.evaluate('audio===parent.blockedElement && audio.paused')
+            page.get_by_role('button',name='略過動畫',exact=True).click()
+            assert page.evaluate('bench.count===3 && !bench.music.settings.enabled && blockedElement.paused')
             assert not errors and not responses,(errors,responses)
             print(json.dumps({'chromium':browser.version,'viewport':[width,height],
              'audioLeadInDeltaSeconds':round(first['drift'],5),'resumeDeltaSeconds':round(resumed,5),
              'replayDeltaSeconds':round(replayed,5),'pauseSeekReplayCompleted':True,
-             'forcedStallHeldThenFellBackSilently':True,'finalFrameManuallyContinuedOnce':True}),flush=True)
+             'forcedStallHeldUntilExplicitSilentChoice':True,'finalFrameManuallyContinuedOnce':True,'injectedNotAllowedHeldFirstFrameUntilTrustedClick':True,'hostMediaReused':True,'mutedSettingPreserved':True}),flush=True)
             context.close()
         browser.close()
 finally:

@@ -7,13 +7,23 @@ const renderer = new URL('./studio-animations/player/',import.meta.url).href;
 const assetWeb = new URL('./',import.meta.url).href;
 const scriptFiles=['program.js','scene.js','encounters.js','cues.js','moments.js','player.js'];
 export const careerAnimationRendererFiles=Object.freeze([...scriptFiles,'style.css']);
+// Keep one media element in the top-level document; a new iframe must not
+// discard any browser permission already granted to this element.
+const animationAudioByDocument=new WeakMap();
+const getAnimationAudio=doc=>{
+ let audio=animationAudioByDocument.get(doc);
+ if(!audio){audio=doc.createElement('audio');audio.dataset.careerAnimationAudio='';animationAudioByDocument.set(doc,audio);}
+ return audio;
+};
 const frameDocument=(token)=>{
  const suffix=token?'?career-frame='+encodeURIComponent(token):'';
  return `<!doctype html><html lang="zh-Hant" data-career-animation><meta charset="utf-8">
 <base href="${renderer}"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>三年光景</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css${suffix}">
 <main><header><strong>三年光景</strong><select id="scene" hidden></select><select id="variant" hidden></select>
-<button id="sound" type="button" hidden>開啟音樂</button></header>
+<button id="sound" type="button" hidden>開啟音樂</button>
+<p id="career-audio-status" role="status" style="flex:0 0 100%;margin:0;letter-spacing:normal" hidden></p>
+<button type="button" id="career-watch-silent" hidden>無聲觀看這一段</button></header>
 <section><canvas aria-label="校園重要時刻動畫"></canvas><button type="button" id="status" disabled>載入中…</button></section>
 <fieldset disabled><button type="button" id="wide" hidden>橫式</button><button type="button" id="tall" hidden>直式</button>
 <input type="range" aria-label="播放位置（秒）" min="0" step=".01" value="0"><output></output>
@@ -33,12 +43,15 @@ export function mountCareerAnimation(app,selection,{music,device,allowed,onFinis
  Object.assign(frame.style,{width:'100%',height:'100%',border:'0',minHeight:'0',position:'relative',zIndex:'1'});
  const musicWasInert=music.dock.inert;music.dock.inert=true;
  const release=music.suspend();
+ const audio=getAnimationAudio(doc);
  let closed=false;
  const close=()=>{
   if(closed)return;
   closed=true;
   observer.disconnect();
   try{frame.contentWindow?.dispatchEvent(new Event('gallery-close'));}catch{}
+  audio.pause();
+  if(audio.hasAttribute('src')){audio.removeAttribute('src');audio.load();}
   layer.remove();
   for(const [el,was] of siblings)if(el.isConnected)el.inert=was;
   music.dock.inert=musicWasInert;release();
@@ -60,7 +73,7 @@ export function mountCareerAnimation(app,selection,{music,device,allowed,onFinis
  skip.type='button';skip.textContent='略過動畫';skip.onclick=finish;
  layer.append(frame,skip);
  frame.careerAnimationOptions=Object.freeze({...selection,mode:device.background,assetWeb,
-  volume:music.settings.volume,muted:!music.settings.enabled||!music.unlocked,allowed,onFinish:finish});
+  audio,volume:music.settings.volume,muted:!music.settings.enabled||music.settings.volume===0,allowed,onFinish:finish});
  frame.dataset.scene=selection.code;
  void grantCareerAnimationFrame().then(token=>{
   if(!closed)frame.srcdoc=frameDocument(token);

@@ -7,12 +7,13 @@ import {loadPortraitCalibration,calibrationEntry,calibratedPortraitLayout} from 
 import {fullSheetCrop,fullSheetAssetUrl,FULL_SHEET_EXPRESSIONS,FULL_SHEET_CASUAL_SCENES,STUDENT_ART_OUTFITS} from './full-sheet-preview.js';
 import {NPC_SILHOUETTE_IDS,NPC_SILHOUETTE_POSES,npcSilhouetteAssetUrl} from './npc-silhouette-preview.js';
 
+import {setStudioImageSource} from './studio-media.js';
 import {evictPresentationCache} from './player-preload.js';
 let imageLimit=10;
 let protectedImages=new Set();
 const images=new Map();
 const adultLayouts=new Map();
-function cachedImage(key,url){
+function cachedImage(key,url,readAsset){
  if(images.has(key)){
   const cached=images.get(key);images.delete(key);images.set(key,cached);return cached;
  }
@@ -23,7 +24,7 @@ function cachedImage(key,url){
  });
  images.set(key,task);
  evictPresentationCache(images,imageLimit,protectedImages);
- image.src=url;
+ setStudioImageSource(image,url,{readAsset});
  return task;
 }
 export function clearStoryArtCache(){images.clear();adultLayouts.clear();protectedImages.clear();keepRevision++;}
@@ -95,7 +96,8 @@ export function notebookPortraitCrop(entry,index,sourceWidth,sourceHeight){
  return {sx,sy,sw,sh,dx:(width-sw*scale)/2,dy:height-margin-sh*scale,
   dw:sw*scale,dh:sh*scale,width,height};
 }
-async function paintStudent(canvas,manifest){
+async function paintStudent(canvas,manifest,readAsset,signal){
+ if(signal?.aborted)return;
  const id=canvas.dataset.storyPortrait;
  if(!isStudent(id))return;
  let wear=canvas.dataset.storyWear??'uniform-summer';
@@ -109,8 +111,8 @@ async function paintStudent(canvas,manifest){
  if(!entry)return;
  try{
   const image=await cachedImage(artKey(id,wear,entry),
-   fullSheetAssetUrl(id,wear,document.baseURI,entry.sha256));
-  if(!canvas.isConnected)return;
+   fullSheetAssetUrl(id,wear,document.baseURI,entry.sha256),readAsset);
+  if(signal?.aborted||!canvas.isConnected)return;
   const tile=canvas.hasAttribute('data-phase20-lazy-portrait');
   const notebook=canvas.closest('.notebook-student-portrait');
   const layout=notebook||tile?null:calibratedPortraitLayout(image,entry);
@@ -139,15 +141,16 @@ async function paintStudent(canvas,manifest){
   /* Keep existing neutral shape, never block game or saves. */
  }
 }
-async function paintAdult(canvas){
+async function paintAdult(canvas,readAsset,signal){
+ if(signal?.aborted)return;
  const id=canvas.dataset.storyAdult,pose=canvas.dataset.adultPose??'neutral';
  const person=NPC_SILHOUETTE_IDS.find(a=>a.id===id);
  if(!person)return;
  const index=NPC_SILHOUETTE_POSES.findIndex(([key])=>key===pose);
  if(index<0)return;
  try{
-  const image=await cachedImage('adult/'+id,npcSilhouetteAssetUrl(id,document.baseURI,'formal'));
-  if(!canvas.isConnected||image.naturalWidth!==1536||image.naturalHeight!==2304)return;
+  const image=await cachedImage('adult/'+id,npcSilhouetteAssetUrl(id,document.baseURI,'formal'),readAsset);
+  if(signal?.aborted||!canvas.isConnected||image.naturalWidth!==1536||image.naturalHeight!==2304)return;
   let layout=adultLayouts.get(id);
   if(!layout){
    const scanned=analyzePortraitSheet(image,PORTRAIT_PREVIEW_STAGE);
@@ -164,15 +167,15 @@ async function paintAdult(canvas){
   if(canvas.isConnected)canvas.closest('.story-actor')?.classList.add('story-actor--art-ready');
  }catch{ /* CSS fallback remains visible. */ }
 }
-export async function mountStoryPortraits(root){
+export async function mountStoryPortraits(root,{readAsset,signal}={}){
  const studentTargets=[...root.querySelectorAll('canvas[data-story-portrait]')];
  const adultTargets=[...root.querySelectorAll('canvas[data-story-adult]')];
  if(!studentTargets.length&&!adultTargets.length)return;
  // Adults must not depend on the student manifest existing.
- const jobs=adultTargets.map(paintAdult);
+ const jobs=adultTargets.map(c=>paintAdult(c,readAsset,signal));
  if(studentTargets.length){
-  jobs.push(loadPortraitCalibration().then(manifest=>
-   Promise.all(studentTargets.map(c=>paintStudent(c,manifest)))).catch(()=>{}));
+  jobs.push(loadPortraitCalibration(document.baseURI,{readAsset,signal}).then(manifest=>
+   Promise.all(studentTargets.map(c=>paintStudent(c,manifest,readAsset,signal)))).catch(()=>{}));
  }
  await Promise.allSettled(jobs);
 }

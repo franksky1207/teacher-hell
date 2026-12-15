@@ -2,9 +2,11 @@
  * Each target has its own revision so a stale preview cannot alter the game.
  * The only gradient fallback is for missing/invalid artwork.
  */
+import {studioMediaSource} from './studio-media.js';
 import {sceneImageUrls} from './scene-context.js';
 import {evictPresentationCache} from './player-preload.js';
 const query=window.matchMedia('(max-width:650px), (orientation:portrait)');
+const widthQuery=window.matchMedia('(max-width:650px)');
 const neutralDesktop='linear-gradient(135deg,#263a52,#121f34)';
 const neutralMobile='linear-gradient(180deg,#30445b,#131f33)';
 const surfaces=new Map();
@@ -44,10 +46,12 @@ function imageFor(url,sha){
 }
 export function clearSceneImageCache(){decoded.clear();}
 function update(target,item){
- if(!target.isConnected)return;
+ if(!target.isConnected||item.signal?.aborted)return;
+ item.cancel?.();
+ item.cancel=null;
  const token=++item.revision;
  const game=!!item.device,profile=item.device;
- const prefix=item.preview?'--scene-preview-':'--current-scene-';
+ const prefix=item.prefix??(item.preview?'--scene-preview-':'--current-scene-');
  const neutral = () => {
   if(game)target.style.setProperty('--game-scene-art',profile.background==='mobile'?neutralMobile:neutralDesktop);
  };
@@ -63,7 +67,7 @@ function update(target,item){
  if(!item.entry){fail();return;}
  target.dataset.sceneAsset='loading';
  if(item.simulateMissing){fail();return;}
- const orientation=game?profile.background:query.matches?'mobile':'desktop';
+ const orientation=game?profile.background:(item.widthOnly?widthQuery:query).matches?'mobile':'desktop';
  const proof=item.entry.p2Proof?.[orientation] ?? item.entry.p3Proof?.[orientation] ?? item.entry.p4Proof?.[orientation];
  // Archived previews have their own explicitly pinned overlay; V1 always loads its local assets.
  const base=document.baseURI;
@@ -72,28 +76,55 @@ function update(target,item){
  const assetUrl=new URL(urls[orientation]);
  if(proof)assetUrl.searchParams.set('sha256',proof);
  const url=assetUrl.href;
- return imageFor(url,proof).then(img=>{
-  if(item.revision!==token||!target.isConnected)return;
+ // Archived trial proofs retain the original verify-before-display path.
+ const job=item.readAsset&&!game&&!proof ? (async()=>{
+  const controller=new AbortController();
+  const {signal}=controller;
+  let urlLease;
+  const img=new Image();
+  const cancel=()=>{controller.abort();urlLease?.release();img.removeAttribute('src');};
+  item.cancel=cancel;
+  const source=await studioMediaSource(url,item.readAsset,signal);
+  if(!source)return null;
+  if(signal.aborted){source.release();return null;}
+  urlLease=source;
+  const ready=await new Promise((resolve,reject)=>{
+   signal.addEventListener('abort',()=>resolve(null),{once:true});
+   img.onload=()=>resolve(img);
+   img.onerror=()=>reject(Error('Background unavailable'));
+   img.src=source.url;
+  }).catch(error=>{cancel();throw error;});
+  return ready&&{img:ready,displayUrl:source.url};
+ })() : imageFor(url,proof).then(img=>({img,displayUrl:url}));
+ return job.then(result=>{
+  if(!result||item.signal?.aborted||item.revision!==token||!target.isConnected)return;
+  const {img,displayUrl}=result;
   const ratio=orientation==='mobile'?9/16:16/9;
-  if(!img.naturalWidth||!img.naturalHeight||Math.abs(img.naturalWidth/img.naturalHeight-ratio)>.015){fail();return;}
-  target.style.setProperty(game?'--game-scene-art':prefix+orientation,'url("'+url+'")');
+  if(!img.naturalWidth||!img.naturalHeight||Math.abs(img.naturalWidth/img.naturalHeight-ratio)>.015){item.cancel?.();fail();return;}
+  target.style.setProperty(game?'--game-scene-art':prefix+orientation,'url("'+displayUrl+'")');
   target.dataset.sceneAsset='ready';
   if(item.caption)item.caption.textContent='背景已成功載入（'+(orientation==='mobile'?'直式':'橫式')+'）。';
  }).catch(fail);
 }
-function refreshPreviews(){
+function refreshPreviews(widthOnly){
  for(const [target,item] of surfaces){
-  if(!target.isConnected){surfaces.delete(target);continue;}
-  if(!item.device)update(target,item);
+  if(!target.isConnected){item.cleanup?.();surfaces.delete(target);continue;}
+  if(!item.device&&Boolean(item.widthOnly)===widthOnly)update(target,item);
  }
 }
-if(query.addEventListener)query.addEventListener('change',refreshPreviews);else query.addListener?.(refreshPreviews);
-export function mountSceneBackground(target,entry,{preview=false,simulateMissing=false,caption=null,device=null}={}){
+for(const [media,widthOnly] of [[query,false],[widthQuery,true]]){
+ const resize=()=>refreshPreviews(widthOnly);
+ if(media.addEventListener)media.addEventListener('change',resize);else media.addListener?.(resize);
+}
+export function mountSceneBackground(target,entry,{preview=false,simulateMissing=false,caption=null,device=null,readAsset,signal,prefix,widthOnly}={}){
  if(!target)throw new TypeError('Missing scene background target');
  const previous=surfaces.get(target);
- const item={entry,preview,simulateMissing,caption,device,revision:previous?.revision??0};
+ previous?.cleanup?.();
+ const item={entry,preview,simulateMissing,caption,device,readAsset,signal,prefix,widthOnly,revision:previous?.revision??0};
+ item.cleanup=()=>{item.revision++;item.cancel?.();signal?.removeEventListener('abort',item.cleanup);if(surfaces.get(target)===item)surfaces.delete(target);};
+ signal?.addEventListener('abort',item.cleanup,{once:true});
  surfaces.set(target,item);
  // Preview nodes are replaced frequently; clean dead nodes now.
- for(const node of surfaces.keys())if(!node.isConnected)surfaces.delete(node);
+ for(const node of surfaces.keys())if(!node.isConnected)surfaces.get(node)?.cleanup();
  return update(target,item);
 }

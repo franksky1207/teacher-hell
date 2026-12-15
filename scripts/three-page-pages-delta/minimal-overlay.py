@@ -247,9 +247,9 @@ for page in pages:
         # reader tied to the already verified release, not a second manifest.
         store = './' + release_path('preview/web/player-resource-store.js').removeprefix('preview/')
         s = s.replace(anchor,
-            f' let studioReader; document.studioAnimationAsset = async url => (await '
-            f'(studioReader ??= import(new URL({json.dumps(store)},document.baseURI).href).then(m=>m.createStudioAssetReader('
-            f'new URL("../",document.baseURI),{{...r,commonSHA256:meta.commonSHA256}}))))(url);\n'+anchor)
+            f' let studioReader; document.studioAnimationAsset = async (url,options) => (await '
+            f'(studioReader ??= import(new URL({json.dumps(store)},document.baseURI).href).then(m=>m.createSharedAssetReader({{'
+            f'projectRoot:new URL("../",document.baseURI),sealedRelease:{{...r,commonSHA256:meta.commonSHA256}}}}))))(url,options);\n'+anchor)
     if page == 'preview':
         launcher = './' + release_path('preview/web/player-download-ui.js').removeprefix('preview/')
         s = s.replace(anchor,

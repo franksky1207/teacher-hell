@@ -22,7 +22,8 @@ const app=document.querySelector('#app'), stage=document.querySelector('#studio-
 const drawer=document.querySelector('#studio-drawer'), handle=document.querySelector('#studio-open');
 const drawerContent=drawer.querySelector('.studio-drawer__body');
 const navigation=document.querySelector('.studio-tabs');
-const music=new MusicPlayer({store:null});
+const readAsset=typeof document.studioAnimationAsset==='function' ? document.studioAnimationAsset : undefined;
+const music=new MusicPlayer({store:null,readAsset});
 let screen='',tab='art',drawerOpen=true;
 // Only shorten the drawer's visible scroll area while the keyboard is open.
 const resizeDrawer=()=>{
@@ -40,7 +41,12 @@ let musicPreviewMood='school';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const button=(text,action,extra='')=>`<button type="button" data-action="${action}" ${extra}>${text}</button>`;
 
-function set(html,track='school'){stage.innerHTML=html;music.sync();music.select(track);}
+let disposeArt,mediaScope;
+const mediaOptions=()=>({readAsset,signal:mediaScope?.signal});
+function set(html,track='school'){
+ disposeArt?.();disposeArt=null;mediaScope?.abort();mediaScope=readAsset?new AbortController():null;
+ stage.innerHTML=html;music.sync();music.select(track);
+}
 function syncDrawer({focus=false}={}){
  const avg=tab==='avg';
  drawer.hidden=!avg||!drawerOpen;
@@ -84,8 +90,8 @@ function systemRender({enter=false}={}){
  set(preview.html,preview.track);
  const surface=stage.querySelector('[data-system-preview]');
  if(enter)surface.classList.add('system-preview--arriving');
- if(preview.entry)mountSceneBackground(surface,preview.entry,{preview:true});
- void mountStoryPortraits(surface);
+ if(preview.entry)mountSceneBackground(surface,preview.entry,{...mediaOptions(),preview:true});
+ void mountStoryPortraits(surface,mediaOptions());
 }
 async function systemAction(action){
  if(systemTurning)return;
@@ -136,9 +142,9 @@ function showFormalPreview(){
  const preview=avgPreview.pStory?renderPStoryAvg(avgPreview.pStory,{page:avgPreview.page,ended:avgPreview.pEnded}):renderStoryPerformancePreview(avgPreview);
  set(preview.html,preview.music);
  if(preview.entry)mountSceneBackground(stage.querySelector('.avg-story-preview'),preview.entry,{
-  preview:true,caption:app.querySelector('[data-avg-background-status]')
+  ...mediaOptions(),preview:true,caption:app.querySelector('[data-avg-background-status]')
  });
- void mountStoryPortraits(app);
+ void mountStoryPortraits(app,mediaOptions());
 }
 const isGStoryId=id=>typeof id==='string'&&/^G\d{4}$/.test(id);
 function renderGCostumeControls(context={}){
@@ -406,7 +412,7 @@ function setTab(id){
  if(id==='special'){showUi4Preview();return;}
  if(id==='music'){showMusicPreview();return;}
  screen='art';set('<main class="screen studio-art"><h1>美術素材庫</h1>'+renderArtPreview()+'</main>');
- mountArtPreview(stage.querySelector('.art-preview'));
+ disposeArt=mountArtPreview(stage.querySelector('.art-preview'),{readAsset});
 }
 let lastMode='formal';
 function openAvgMode(mode){
@@ -449,12 +455,14 @@ function showFreePreview(){
   screen='scene-preview';
   const preview=renderScenePreview(scenePreviewCase,scenePreviewCast,scenePreviewWear,null,{entry,settings:ui2PreviewState,narration:freeNarration});
   set(preview.html,freeMusic||contextMusic(preview.context));
-  mountSceneBackground(stage.querySelector('.scene-preview'),preview.entry,{preview:true,simulateMissing:preview.simulateMissing,caption:stage.querySelector('.scene-preview__load')});
-  void mountStoryPortraits(stage);
+  mountSceneBackground(stage.querySelector('.scene-preview'),preview.entry,{...mediaOptions(),preview:true,simulateMissing:preview.simulateMissing,caption:stage.querySelector('.scene-preview__load')});
+  void mountStoryPortraits(stage,mediaOptions());
  }else{
   screen='ui2-preview';
-  set(renderUi2Preview(ui2PreviewState,null,{entry,narration:freeNarration}),freeMusic||'school');
-  mountUi2Preview(stage);
+  set(renderUi2Preview(ui2PreviewState,null,{entry,narration:freeNarration,readAsset}),freeMusic||'school');
+  if(readAsset)mountSceneBackground(stage.querySelector('.ui2-preview'),entry??BACKGROUND_ENTRIES.find(row=>row.filename==='school-classroom-day.webp'),
+   {...mediaOptions(),preview:true,prefix:'--ui2-bg-',widthOnly:true});
+  mountUi2Preview(stage,mediaOptions());
  }
 }
 navigation.addEventListener('keydown',event=>{

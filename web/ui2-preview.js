@@ -51,10 +51,10 @@ export function ui2PreviewControls(state){
 export function renderUi2Preview(state,modeControl=null,studio=null){
  const shown=studio?.narration?{...state,caseId:studio.narration}:state;
  const chosen=UI2_CASES.find(x=>x[0]===shown.caseId);
- const urls=studio?.entry?sceneImageUrls(studio.entry,document.baseURI):null;
+ const urls=studio?.entry&&!studio.readAsset?sceneImageUrls(studio.entry,document.baseURI):null;
  const desktop=urls?.desktop??new URL('./web/assets/backgrounds/desktop/school-classroom-day.webp',document.baseURI).href;
  const mobile=urls?.mobile??new URL('./web/assets/backgrounds/mobile/school-classroom-day.webp',document.baseURI).href;
- return `<main class="game game--story ui2-preview" style="--ui2-bg-desktop:url('${desktop}');--ui2-bg-mobile:url('${mobile}')">
+ return `<main class="game game--story ui2-preview"${studio?.readAsset?'':` style="--ui2-bg-desktop:url('${desktop}');--ui2-bg-mobile:url('${mobile}')"`}>
   ${studio?'':`<div class="top">${modeControl??'劇情畫面預覽・示範資料，不會寫入遊戲'}</div>`}
   ${studio?'':`<nav class="ui2-preview-tools" aria-label="劇情預覽控制">
    ${ui2PreviewControls(state)}
@@ -63,7 +63,7 @@ export function renderUi2Preview(state,modeControl=null,studio=null){
   <p class="ui2-preview-caption" role="status">${state.confirmed?'已示範確認，沒有實際寫入任何遊戲資料。':'場景、人物、選項均為展示資料；選項點擊只模擬呈現。'}　${escape(chosen?.[1]??'')}</p>
  </main>`;
 }
-export function mountUi2Preview(root){void mountStoryPortraits(root);}
+export function mountUi2Preview(root,options){void mountStoryPortraits(root,options);}
 export function ui2PreviewAction(state,action,optionId){
  if(action==='select'&&/^option-[0-7]$/.test(optionId)){
   const choices=ui2PreviewProjection(state).choices;

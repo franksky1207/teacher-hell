@@ -230,43 +230,96 @@ export function createResourceStore({root, cache, device, fetcher = fetch}) {
 // Studio is outside the player navigation/pin flow. Reuse only bytes
 // already verified by the downloader for this exact sealed release. This
 // reader never creates cache entries, changes the active marker, or pins a client.
-export function createStudioAssetReader(root, release, storage = globalThis.caches) {
-  let inventory, checkedAt = 0;
-  const read = async () => {
-    try {
-      if (!storage || !await storage.has(CACHE)) return null;
-      const cache = await storage.open(CACHE);
-      const active = await cache.match(markerKey(root, 'active'));
-      const manifest = (await active?.json())?.manifest;
-      if (manifest?.releaseId !== release.releaseId || manifest.sourceCommit !== release.sourceCommit) return null;
-      const rows = new Map(validateManifest(manifest).files.map(row => [row.path, row]));
-      if (rows.get('three-page-release.json')?.sha256 !== release.commonSHA256 ||
-          rows.get(release.moduleManifest)?.sha256 !== release.moduleManifestSHA256) return null;
-      return {cache, rows};
-    } catch { return null; }
+const studioAssetPatterns = [
+  [/^portrait-calibration\.json$/, 'calibration'],
+  [/^assets\/backgrounds\/(?:mobile|desktop)\/[\w-]+\.webp$/, 'background'],
+  [/^assets\/characters\/students\/(student-\d{3})\/\1-full-sheet-(?:uniform-summer|uniform-winter|sports-summer|sports-winter|casual)\.png$/, 'student'],
+  [/^assets\/characters\/adults\/adult-(?:(?:young|senior)-)?(?:male|female)-0[1-3]\.png$/, 'npc'],
+  [/^assets\/music\/[\w-]+\.ogg$/, 'music'],
+];
+
+// Read only the installed, sealed release and its selected device paths. Do not
+// perform inventory scans or hash file bodies again on the presentation path.
+export function createSharedAssetReader({projectRoot, sealedRelease, storage = globalThis.caches, origin = globalThis.location?.origin}) {
+  const invalid = async () => null;
+  let root;
+  try { root = new URL(projectRoot); } catch { return invalid; }
+  if (!/^https?:$/.test(root.protocol) || root.username || root.password || root.search || root.hash ||
+      !root.pathname.endsWith('/') || (origin && root.origin !== origin)) return invalid;
+  const release = Object.freeze({...sealedRelease});
+  const base = new URL('preview/web/', root);
+  const inFlight = new Map();
+  let inventory, lastText, lastCatalog;
+  const readInventory = async () => {
+    let match;
+    if (typeof storage?.match === 'function') match = key => storage.match(key, {cacheName: CACHE});
+    else if (storage && await storage.has(CACHE)) {
+      const cache = await storage.open(CACHE); // compatibility for injected storage adapters
+      match = key => cache.match(key);
+    }
+    if (!match) return null;
+    const active = await match(markerKey(root, 'active'));
+    const text = await active?.text();
+    if (text !== undefined && text === lastText) return {...lastCatalog, match};
+    lastText = lastCatalog = undefined;
+    if (!text) return null;
+    const record = JSON.parse(text);
+    const manifest = record?.manifest;
+    if (manifest?.releaseId !== release.releaseId || manifest?.sourceCommit !== release.sourceCommit || !record?.paths) return null;
+    const rows = new Map(validateManifest(manifest).files.map(row => [row.path, row]));
+    const pins = [
+      ['three-page-release.json', release.commonSHA256], [release.moduleManifest, release.moduleManifestSHA256],
+      ['stories/data/index.json', release.tgBaseIndexSHA256], ['stories/formal-data/index.json', release.tgIndexSHA256],
+      ['stories/p-data/index.json', release.pIndexSHA256],
+    ];
+    if (pins.some(([path, digest]) => !digest || rows.get(path)?.sha256 !== digest)) return null;
+    lastText = text;
+    lastCatalog = {rows, paths: record.paths};
+    return {...lastCatalog, match};
   };
-  const base = new URL('preview/web/', root).href;
-  return async input => {
+  const activeInventory = () => {
+    // Coalesce concurrent mounts, but never retain a positive or negative
+    // snapshot across calls after the in-flight check has completed.
+    if (!inventory) inventory = readInventory().catch(() => null).finally(() => { inventory = null; });
+    return inventory;
+  };
+  return async (input, {signal} = {}) => {
+    if (signal?.aborted) return null;
     let url;
     try { url = new URL(input); } catch { return null; }
-    if (!url.href.startsWith(base) || url.search || url.hash) return null;
-    const path = url.href.slice(base.length);
-    if (!/^(?:portrait-calibration\.json|assets\/(?:backgrounds\/(?:mobile|desktop)\/[\w-]+\.webp|characters\/students\/student-\d{3}\/[\w-]+\.png|music\/[\w-]+\.ogg))$/.test(path)) return null;
-    if (!inventory) { checkedAt = performance.now(); inventory = read(); }
-    let found = await inventory;
-    if (!found && performance.now() - checkedAt >= 2000) {
-      checkedAt = performance.now(); inventory = read();
-      found = await inventory;
+    if (url.origin !== root.origin || url.username || url.password || url.hash || !url.pathname.startsWith(base.pathname)) return null;
+    const path = url.pathname.slice(base.pathname.length);
+    const category = studioAssetPatterns.find(([pattern]) => pattern.test(path))?.[1];
+    if (!category) return null;
+    if (url.search && !(category === 'npc' && url.search === '?refresh=formal') &&
+        !(category === 'student' && /^\?refresh=(?:[a-f0-9]{16}|[a-f0-9]{64})$/.test(url.search))) return null;
+    const found = await activeInventory();
+    const key = 'preview/web/' + path;
+    const row = found?.rows.get(key);
+    if (signal?.aborted || row?.category !== category || !Object.hasOwn(found.paths, key) || found.paths[key] !== row.sha256 ||
+        (category === 'student' && url.search && ![row.sha256, row.sha256.slice(0, 16)].some(digest => url.search === '?refresh=' + digest))) return null;
+
+    const digestKey = keyFor(row);
+    let task = inFlight.get(digestKey);
+    if (!task) {
+      // A busy tab uses its ordinary sealed URL rather than queuing an
+      // unbounded number of body reads in memory.
+      if (inFlight.size >= 8) return null;
+      task = (async () => {
+        const response = await found.match(resourceKey(root, row.sha256));
+        if (!response?.ok || response.headers.get('x-player-bytes') !== String(row.size)) return null;
+        const blob = await response.blob();
+        return blob.size === row.size ? blob : null;
+      })().catch(() => null).finally(() => inFlight.delete(digestKey));
+      inFlight.set(digestKey, task);
     }
-    try {
-      const row = found?.rows.get('preview/web/' + path);
-      if (!row) return null;
-      const response = await found.cache.match(resourceKey(root, row.sha256));
-      if (!response?.ok || response.headers.get('x-player-bytes') !== String(row.size)) return null;
-      const blob = await response.blob();
-      return blob.size === row.size ? blob : null;
-    } catch { return null; }
+    const blob = await task;
+    return signal?.aborted ? null : blob;
   };
+}
+
+export function createStudioAssetReader(projectRoot, sealedRelease, storage) {
+  return createSharedAssetReader({projectRoot, sealedRelease, storage});
 }
 
 export async function resourceInventory({root, cache, record}) {

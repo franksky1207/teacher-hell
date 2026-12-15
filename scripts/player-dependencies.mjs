@@ -10,17 +10,20 @@ const dynamic = new Map(Object.entries({
  'career-guide.js': ["'./web/assets/backgrounds/'+variant+'/school-gate-day.webp'"],
  'game.js': ['location.href', "'./web/assets/backgrounds/'+gameDevice.profile.background+'/school-gate-day.webp'"],
  'full-sheet-preview.js': ['fullSheetAssetUrl(id,wear,document.baseURI,`${Date.now()}-${token}`)', '`./web/assets/characters/students/${id}/${id}-full-sheet-${wear}.png`'],
- 'npc-silhouette-preview.js': ["npcSilhouetteAssetUrl(entry.id,document.baseURI,Date.now()+'-'+token)","'./web/assets/characters/adults/'+id+'.png'"],
+ 'npc-silhouette-preview.js': ["'./web/assets/characters/adults/'+id+'.png'"],
  'p-career-view.js': ['`content/events-v1/P/${id.slice(0,2)}/${id}.json`','url'],
  'tg-career-view.js': ['path','url'],
  'progress-worker.js': ["data.storySourceBase??'../'",'path','url'],
- 'scene-background.js': ['urls[orientation]','url','url','url'],
- 'story-portraits.js': ['url'],
+ 'scene-background.js': ['urls[orientation]','url','url','url','source.url'],
+ // Formal asset paths remain inventoried by their original producers.
+ // The adapter only assigns their URL or a temporary, locally read Blob URL.
+ 'studio-media.js': ['url','source.url','url'],
+ 'music-player.js': ['source.url','url'],
  'student-portrait-calibration.js': ['portraitCalibrationUrl(base)',"'./web/portrait-calibration.json'"],
  'studio-entry.js': ['path'],
  'player-download-ui.js': ['location.href',"'preview/player-resource-sw.js'","'player-resource-sw.js'","'preview/release.json'",'url'],
  'player-resource-settings.js': ['location.href'],
- 'player-resource-store.js': ["'.player-cache/sha256/' + digest","'.player-cache/' + key","manifestPath + '.sha256'",'manifestPath','row.path']
+ 'player-resource-store.js': ["'.player-cache/sha256/' + digest","'.player-cache/' + key","manifestPath + '.sha256'",'manifestPath','row.path','projectRoot']
 }).map(([file,args])=>['preview/web/'+file,args]));
 
 export function playerAssets(owner,source){

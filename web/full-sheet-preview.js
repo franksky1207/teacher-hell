@@ -1,3 +1,4 @@
+import {setStudioImageSource} from './studio-media.js';
 import {PORTRAIT_PREVIEW_STAGE,analyzePortraitSheet,portraitDestination} from './student-portrait-layout.js';
 import {loadPortraitCalibration,calibrationEntry,calibratedPortraitLayout} from './student-portrait-calibration.js';
 // Complete student six-cell preview: four six-expression uniforms/sportswear and one six-scene casual sheet.
@@ -31,7 +32,7 @@ const option=(value,label)=>`<option value="${value}">${label}</option>`;
 // Always load the current published PNG directory, not a snapshot under a versioned JS module.
 export function fullSheetAssetUrl(id,wear,baseUrl,nonce){
  const url=new URL(`./web/assets/characters/students/${id}/${id}-full-sheet-${wear}.png`,baseUrl);
- url.searchParams.set('refresh',String(nonce));
+ if(nonce!=null)url.searchParams.set('refresh',String(nonce));
  return url.href;
 }
 export const FULL_SHEET_PREVIEW_VERSION=import.meta.url.match(/\/assets\/([a-f0-9]{12})\/web\//)?.[1]??'本機開發版';
@@ -45,10 +46,10 @@ export function renderFullSheetPreview(){
   <div class="student-art-stage"><canvas data-full-sheet-canvas width="1152" height="1152" role="img" aria-label="完整人物六表情立繪"></canvas><p class="student-art-empty" data-full-sheet-error hidden></p></div>
   <div class="student-art-buttons" role="group" aria-label="切換六格表情">${FULL_SHEET_EXPRESSIONS.map(([id,label])=>`<button type="button" data-full-sheet-expression="${id}" aria-pressed="${id==='calm'}" disabled>${label}</button>`).join('')}</div>
   <p class="student-art-status" data-full-sheet-status role="status">正在載入完整六圖測試素材…</p>
-  <p class="student-art-caption" data-full-sheet-version>預覽程式版本：${FULL_SHEET_PREVIEW_VERSION}｜學生圖片每次切換皆重新讀取目前發布的檔案</p>
+  <p class="student-art-caption" data-full-sheet-version>預覽程式版本：${FULL_SHEET_PREVIEW_VERSION}｜優先使用同版已下載素材</p>
  </section>`;
 }
-export function mountFullSheetPreview(root){
+export function mountFullSheetPreview(root,{readAsset,forceRefresh=!readAsset}={}){
  if(!root)return;
  const student=root.querySelector('[data-full-sheet-student]');
  const outfit=root.querySelector('[data-full-sheet-outfit]');
@@ -60,7 +61,8 @@ export function mountFullSheetPreview(root){
  const ctx=canvas.getContext('2d');
  let current='calm',image=null,layout=null,request=0;
  const choices=()=>fullSheetChoices(outfit.value);
- const awaitCalibration=()=>loadPortraitCalibration();
+ let controller;
+ const awaitCalibration=signal=>loadPortraitCalibration(document.baseURI,{readAsset:forceRefresh?null:readAsset,signal});
  const syncChoices=()=>{
   const selected=choices();
   buttons.forEach((button,index)=>{
@@ -105,6 +107,9 @@ export function mountFullSheetPreview(root){
  };
  function update(){
   syncNavigators();
+  controller?.abort();
+  controller=new AbortController();
+  const signal=controller.signal;
   const token=++request,id=student.value,wear=outfit.value;
   current=choices()[0][0];syncChoices();image=null;layout=null;setEnabled(false);
   ctx?.clearRect(0,0,canvas.width,canvas.height);
@@ -116,7 +121,7 @@ export function mountFullSheetPreview(root){
    try{
     if(!ctx)throw new Error('Canvas 無法使用');
     fullSheetCrop(current,img.naturalWidth,img.naturalHeight);
-    const manifest=awaitCalibration();
+    const manifest=await awaitCalibration(signal);
     if(token!==request||!root.isConnected)return;
     layout=calibratedPortraitLayout(img,calibrationEntry(manifest,id,wear))??analyzePortraitSheet(img,PORTRAIT_PREVIEW_STAGE,id);
     image=img;paint();
@@ -131,7 +136,7 @@ export function mountFullSheetPreview(root){
    error.textContent=`${id.replace('student-','學生 ')}・${label()} 尚無完整六格測試素材`;
    status.textContent='此組合尚未製作完整六格';
   };
-  img.src=fullSheetAssetUrl(id,wear,document.baseURI,`${Date.now()}-${token}`);
+  setStudioImageSource(img,fullSheetAssetUrl(id,wear,document.baseURI,forceRefresh?`${Date.now()}-${token}`:null),{readAsset:forceRefresh?null:readAsset,signal});
  }
  student.value='student-001';outfit.value='uniform-summer';
  student.addEventListener('change',update);
@@ -147,4 +152,5 @@ export function mountFullSheetPreview(root){
   paint();
  });
  update();
+ return ()=>{++request;controller?.abort();image=null;layout=null;};
 }

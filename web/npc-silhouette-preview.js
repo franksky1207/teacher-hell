@@ -1,3 +1,4 @@
+import {setStudioImageSource} from './studio-media.js';
 import {PORTRAIT_PREVIEW_STAGE,analyzePortraitSheet,portraitExpressionScales,portraitDestination} from './student-portrait-layout.js';
 
 // Fixed 18 identities, filenames and relative display heights from the 15-B silhouette SOP.
@@ -18,7 +19,7 @@ export const NPC_SILHOUETTE_POSES=Object.freeze([
 ]);
 export function npcSilhouetteAssetUrl(id,baseUrl,nonce){
  const url=new URL('./web/assets/characters/adults/'+id+'.png',baseUrl);
- url.searchParams.set('refresh',String(nonce));
+ if(nonce!=null)url.searchParams.set('refresh',String(nonce));
  return url.href;
 }
 export function renderNpcSilhouettePreview(){
@@ -31,10 +32,10 @@ export function renderNpcSilhouettePreview(){
   <div class="student-art-stage npc-silhouette-stage npc-silhouette-stage--light" data-npc-stage><canvas data-npc-canvas width="1152" height="1152" role="img" aria-label="NPC 六姿勢剪影"></canvas><p class="student-art-empty" data-npc-error hidden></p></div>
   <div class="student-art-buttons" role="group" aria-label="切換剪影姿勢">${NPC_SILHOUETTE_POSES.map(([id,label],i)=>`<button type="button" data-npc-pose="${id}" aria-pressed="${i===0}" disabled>${label}</button>`).join('')}</div>
   <p class="student-art-status" data-npc-status role="status">正在載入剪影素材…</p>
-  <p class="student-art-caption">顯示高度依 SOP 相對於最高學生 100% 校正；每次切換皆讀取目前發布素材。</p>
+  <p class="student-art-caption">顯示高度依 SOP 相對於最高學生 100% 校正；優先使用同版已下載素材。</p>
  </section>`;
 }
-export function mountNpcSilhouettePreview(root){
+export function mountNpcSilhouettePreview(root,{readAsset,forceRefresh=!readAsset}={}){
  if(!root)return;
  const select=root.querySelector('[data-npc-select]');
  const back=root.querySelector('[data-npc-background]');
@@ -46,7 +47,7 @@ export function mountNpcSilhouettePreview(root){
  const prev=root.querySelector('[data-npc-prev]');
  const next=root.querySelector('[data-npc-next]');
  const ctx=canvas.getContext('2d');
- let current='neutral',image=null,layout=null,request=0;
+ let current='neutral',image=null,layout=null,request=0,controller;
  const selected=()=>NPC_SILHOUETTE_IDS.find(entry=>entry.id===select.value);
  const syncNav=()=>{
   const index=NPC_SILHOUETTE_IDS.findIndex(entry=>entry.id===select.value);
@@ -73,6 +74,7 @@ export function mountNpcSilhouettePreview(root){
  };
  const update=()=>{
   syncNav();
+  controller?.abort();controller=new AbortController();
   const token=++request,entry=selected();
   current='neutral';image=null;layout=null;setEnabled(false);
   ctx?.clearRect(0,0,canvas.width,canvas.height);
@@ -91,7 +93,8 @@ export function mountNpcSilhouettePreview(root){
    }catch(e){fail(entry.name+'｜'+e.message);}
   };
   img.onerror=()=>{if(token===request&&root.isConnected)fail(entry.name+' 尚無完整六姿勢剪影素材');};
-  img.src=npcSilhouetteAssetUrl(entry.id,document.baseURI,Date.now()+'-'+token);
+  setStudioImageSource(img,npcSilhouetteAssetUrl(entry.id,document.baseURI,forceRefresh?Date.now()+'-'+token:'formal'),
+   {readAsset:forceRefresh?null:readAsset,signal:controller.signal});
  };
  const step=direction=>{
   const index=NPC_SILHOUETTE_IDS.findIndex(entry=>entry.id===select.value)+direction;
@@ -104,4 +107,5 @@ export function mountNpcSilhouettePreview(root){
  back.addEventListener('change',()=>{stage.classList.toggle('npc-silhouette-stage--dark',back.value==='dark');stage.classList.toggle('npc-silhouette-stage--light',back.value!=='dark');});
  buttons.forEach(button=>button.addEventListener('click',()=>{if(!image||button.disabled)return;current=button.dataset.npcPose;paint();}));
  update();
+ return ()=>{++request;controller?.abort();image=null;layout=null;};
 }

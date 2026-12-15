@@ -19,22 +19,26 @@ export function renderArtPreview(){
  </section>`;
 }
 
-export function mountArtPreview(root,{allowOcclusionDemo=true}={}){
+export function mountArtPreview(root,{allowOcclusionDemo=true,readAsset,forceRefresh=!readAsset}={}){
  if(!root)return;
  const category=root.querySelector('[data-art-preview-category]');
  const content=root.querySelector('[data-art-preview-content]');
+ let dispose;
  const show=()=>{
+  dispose?.();
+  dispose=null;
   if(category.value==='backgrounds'){
    content.innerHTML=renderBackgroundPreview({allowOcclusionDemo});
-   mountBackgroundPreview(content.querySelector('.background-preview'));
+   dispose=mountBackgroundPreview(content.querySelector('.background-preview'),{readAsset});
   }else if(category.value==='silhouettes'){
    content.innerHTML=renderNpcSilhouettePreview();
-   mountNpcSilhouettePreview(content.querySelector('.npc-silhouette-preview'));
+   dispose=mountNpcSilhouettePreview(content.querySelector('.npc-silhouette-preview'),{readAsset,forceRefresh});
   }else{
    content.innerHTML=renderFullSheetPreview();
-   mountFullSheetPreview(content.querySelector('.full-sheet-preview'));
+   dispose=mountFullSheetPreview(content.querySelector('.full-sheet-preview'),{readAsset,forceRefresh});
   }
  };
  category.addEventListener('change',show);
  show();
+ return ()=>{category.removeEventListener('change',show);dispose?.();};
 }

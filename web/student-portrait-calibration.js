@@ -3,7 +3,15 @@
 import {PORTRAIT_PREVIEW_STAGE} from './student-portrait-layout.js';
 let calibrationRequest=null;
 export const portraitCalibrationUrl=base=>new URL('./web/portrait-calibration.json',base).href;
-export function loadPortraitCalibration(base=document.baseURI){
+export async function loadPortraitCalibration(base=document.baseURI,{readAsset,signal}={}){
+ if(readAsset){
+  try{
+   const local=await readAsset(portraitCalibrationUrl(base),{signal});
+   if(signal?.aborted)return null;
+   if(local)return JSON.parse(await local.text());
+  }catch{ /* retain the published calibration fallback */ }
+ }
+ if(signal?.aborted)return null;
  if(!calibrationRequest){
   calibrationRequest=fetch(portraitCalibrationUrl(base)).then(r=>r.ok?r.json():null).catch(()=>null);
  }

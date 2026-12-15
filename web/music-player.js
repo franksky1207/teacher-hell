@@ -1,6 +1,7 @@
 /** 15-E background music. Playback is a nonblocking, save-independent UI effect.
  * Browser user gesture controls playback (especially iOS Safari).
  */
+import {studioMediaSource} from './studio-media.js';
 import {MUSIC_TRACKS,MUSIC_KEYS} from '../src/runtime/story-music.js';
 export {MUSIC_TRACKS,MUSIC_KEYS};
 export const MUSIC_STORE_KEY='teacher-hell:music:v1';
@@ -10,9 +11,11 @@ export function parseMusicSettings(text){
   volume:Number.isFinite(data.volume)?Math.max(0,Math.min(1,data.volume)):0.65
  };} catch {return {enabled:true,volume:0.65};}
 }
+// Silent PCM: keep the user-activated media element while the local lookup resolves.
+const STUDIO_GESTURE_AUDIO='data:audio/wav;base64,UklGRjQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YRAAAACAgICAgICAgICAgICAgICA';
 export class MusicPlayer {
- constructor({doc=document,store=globalThis.localStorage,AudioClass=globalThis.Audio,assetBase=new URL('./web/assets/music/',document.baseURI).href}={}){
-  this.doc=doc;this.store=store;this.AudioClass=AudioClass;this.assetBase=assetBase;
+ constructor({doc=document,store=globalThis.localStorage,AudioClass=globalThis.Audio,readAsset,assetBase=new URL('./web/assets/music/',document.baseURI).href}={}){
+  this.doc=doc;this.store=store;this.AudioClass=AudioClass;this.assetBase=assetBase;this.readAsset=readAsset;
   let saved=null;try{saved=store?.getItem(MUSIC_STORE_KEY)}catch{}
   this.settings=parseMusicSettings(saved);this.unlocked=false;this.mood='school';
   this.active=null;this.incoming=null;this.token=0;this.frame=0;this.expanded=false;this.suspensions=0;
@@ -36,6 +39,11 @@ export class MusicPlayer {
   // A user gesture is mandatory before any audio is created/started.
   this.doc.addEventListener('pointerdown',()=>this.unlock(),{once:true,capture:true});
   this.doc.addEventListener('keydown',()=>this.unlock(),{once:true,capture:true});
+  if(this.readAsset){
+   const retry=()=>{const ch=this.incoming??this.active;if(ch?.audio.paused&&this.unlocked&&this.settings.enabled&&!this.suspensions)this.tryPlay(ch);};
+   this.doc.addEventListener('pointerdown',retry,{capture:true});
+   this.doc.addEventListener('keydown',retry,{capture:true});
+  }
   this.sync();
  }
  sync(){
@@ -51,13 +59,31 @@ export class MusicPlayer {
  setEnabled(enabled){this.settings.enabled=!!enabled;this.save();this.apply();this.sync();}
  setVolume(volume){this.settings.volume=Math.max(0,Math.min(1,Number(volume)||0));this.save();this.applyVolume();this.sync();}
  select(key){const next=MUSIC_KEYS.has(key)?key:'school';if(this.mood===next)return;this.mood=next;this.apply();}
- stopChannel(channel){if(!channel)return;channel.audio.pause();channel.audio.src='';}
+ stopChannel(channel){if(!channel)return;channel.controller?.abort();channel.audio.pause();channel.audio.src='';channel.source?.release();}
  newChannel(key){
   const track=MUSIC_TRACKS.find(t=>t.key===key);
-  const audio=new this.AudioClass(this.assetBase+key+'.ogg');
+  const url=this.assetBase+key+'.ogg';
+  const audio=new this.AudioClass(this.readAsset?STUDIO_GESTURE_AUDIO:url);
   audio.loop=true;audio.preload='auto';audio.volume=0;
   audio.addEventListener('error',()=>{console.warn('背景音樂無法載入：'+track.title);},{once:true});
-  return {key,audio,gain:0};
+  const channel={key,audio,gain:0};
+  if(this.readAsset){
+   const controller=new AbortController();
+   channel.controller=controller;
+   const {signal}=controller;
+   void studioMediaSource(url,this.readAsset,signal).then(source=>{
+    if(!source)return;
+    if(signal.aborted){source.release();return;}
+    channel.source=source;
+    audio.src=source.url;
+    if(this.settings.enabled&&!this.suspensions)this.tryPlay(channel);
+   }).catch(()=>{
+    if(signal.aborted)return;
+    audio.src=url;
+    if(this.settings.enabled&&!this.suspensions)this.tryPlay(channel);
+   });
+  }
+  return channel;
  }
  /** Mute and pause the background channels while a cutscene owns audio.
   * Unlike the settings button, a lease never alters or persists preferences. */

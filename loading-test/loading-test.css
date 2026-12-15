@@ -38,3 +38,25 @@ html,body { margin:0; min-height:100%; color:#fdf6e9; background:#101b2c }
  .demo-uniforms { gap:.6rem; padding-inline:0 }
  .demo-uniforms canvas { height:49vh; max-width:49% }
 }
+
+/* Official music dock rules from web/game.css; scoped by this page's stylesheet. */
+.music-dock{position:fixed;z-index:10010;right:max(.65rem,env(safe-area-inset-right));top:max(.65rem,env(safe-area-inset-top));display:flex;align-items:flex-start;gap:.22rem;filter:drop-shadow(0 2px 8px #0007);font-family:system-ui,'Noto Sans TC',sans-serif}
+.music-dock button{border:1px solid #d6c7a7;background:#172d48ef;color:#fff5df;min-height:2.3rem;min-width:2.3rem;padding:.3rem .48rem;line-height:1.25;border-radius:.5rem;touch-action:manipulation}
+.music-dock__toggle{font-size:1.22rem;font-weight:700}
+.music-dock__expand{font-size:1.1rem}
+.music-dock__panel{position:absolute;right:0;top:2.7rem;width:min(14.5rem,80vw);padding:.6rem .8rem;border:1px solid #d6c7a7;border-radius:.55rem;background:#172d48f7;color:#fff5df}
+.music-dock__panel[hidden]{display:none}
+.music-dock__panel label{display:flex;align-items:center;gap:.55rem;white-space:nowrap;font-size:.88rem}
+.music-dock input[type=range]{min-width:0;flex:1;accent-color:#e0b36b}
+.music-dock output{font-variant-numeric:tabular-nums;min-width:2.4rem;text-align:right}
+@media(max-width:650px),(orientation:portrait){
+ .music-dock{top:max(.32rem,env(safe-area-inset-top));right:max(.35rem,env(safe-area-inset-right));gap:.16rem}
+ .music-dock button{min-width:2rem;min-height:2rem;padding:.2rem .38rem}
+ .music-dock__panel{top:2.4rem}
+}
+/* Reserve the dock at the header's right. On narrow screens the open panel
+   starts below the test buttons, so 結束測試 stays directly reachable. */
+.demo-controls{padding-inline-end:calc(5.35rem + env(safe-area-inset-right))}
+@media(max-width:650px),(orientation:portrait){
+ .music-dock__panel{top:max(2.4rem,calc(var(--demo-controls-height,6rem) - max(.32rem,env(safe-area-inset-top)) + .25rem))}
+}

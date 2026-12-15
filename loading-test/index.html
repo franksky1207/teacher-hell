@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>等待動畫測試｜今天也要當導師</title>
+ <link rel="stylesheet" href="../preview/web/story-view.css">
+ <link rel="stylesheet" href="./web/loading-overlay.css">
+ <link rel="stylesheet" href="./loading-test.css">
+ <script type="module" src="./loading-test.js"></script>
+</head>
+<body class="loading-demo">
+ <header class="demo-controls">
+  <h1>等待動畫測試</h1>
+  <div class="demo-buttons">
+   <button type="button" id="start" disabled>開始測試</button>
+   <button type="button" id="end" disabled>結束測試</button>
+  </div>
+  <p id="demo-status" aria-live="polite">正在準備靜態場景</p>
+ </header>
+ <main id="demo-stage" class="demo-stage">
+  <div id="demo-underlay" class="demo-underlay game--story">
+   <section class="story-view story-view--avg demo-avg" aria-label="靜態 AVG 示範">
+    <picture class="demo-background">
+     <source media="(orientation:portrait)" srcset="../preview/web/assets/backgrounds/mobile/school-classroom-day.webp">
+     <img id="demo-background" src="../preview/web/assets/backgrounds/desktop/school-classroom-day.webp" alt="白天的教室">
+    </picture>
+    <div class="demo-uniforms">
+     <canvas data-uniform="student-001" aria-hidden="true"></canvas>
+     <canvas data-uniform="student-002" aria-hidden="true"></canvas>
+    </div>
+    <div class="story-bottom-frame demo-dialog">
+     <span class="story-speaker story-speaker--floating">學生</span>
+     <div class="story-reader"><p class="story-text">老師，我們先在教室等一下。</p></div>
+    </div>
+   </section>
+  </div>
+ </main>
+</body>
+</html>

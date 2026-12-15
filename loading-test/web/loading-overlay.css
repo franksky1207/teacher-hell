@@ -1,0 +1,37 @@
+.wait-layer[hidden], .wait-actor[hidden] { display:none }
+.wait-layer {
+ position:absolute; inset:0; z-index:10; overflow:hidden; touch-action:none;
+ background:rgba(6,13,26,.59); color:#fff; isolation:isolate;
+ pointer-events:auto; user-select:none;
+}
+.wait-layer--ending { opacity:0; transition:opacity 200ms ease-out }
+.wait-layer--ending .wait-actor { animation-play-state:paused }
+.wait-sprites { position:absolute; inset:0; pointer-events:none }
+.wait-actor {
+ position:absolute; translate:-50% -50%; transform-origin:50% 100%;
+ animation:wait-enter 250ms cubic-bezier(.18,.74,.42,1) var(--wait-entry-delay,0ms) both;
+}
+.wait-actor canvas { display:block; width:100%; height:100% }
+.wait-actor--leaving { animation:wait-leave 200ms ease-in both }
+@keyframes wait-enter {
+ 0% { opacity:0; transform:scale(.85) }
+ 68% { opacity:1; transform:scale(1.03) }
+ 100% { opacity:1; transform:scale(1) }
+}
+@keyframes wait-leave {
+ from { opacity:1; transform:scale(1) }
+ to { opacity:0; transform:scale(.85) }
+}
+.wait-copy {
+ position:absolute; z-index:1; left:50%; top:50%; translate:-50% -50%;
+ box-sizing:border-box; width:min(30rem, calc(100% - 2rem)); min-height:7.25rem;
+ border:1px solid #e4c58e80; border-radius:1rem; padding:.85rem 1rem;
+ display:grid; align-content:center; gap:.45rem; text-align:center;
+ background:#111e33f2; box-shadow:0 .75rem 2.2rem #070e2060;
+}
+.wait-title { font-weight:800; font-size:clamp(1.25rem,2vw,1.6rem); color:#ffe5af }
+.wait-line { margin:0; font-size:clamp(.94rem,1.5vw,1.08rem); line-height:1.5; overflow-wrap:anywhere }
+@media(prefers-reduced-motion:reduce) {
+ .wait-layer--ending { transition:none }
+ .wait-actor,.wait-actor--leaving { animation:none }
+}

@@ -49,7 +49,17 @@ with sync_playwright() as pw:
             choose_dir.click()
             expect(page.locator('[data-bg-image]')).to_be_visible()
             assert '/mobile/' in page.locator('[data-bg-image]').get_attribute('src')
-            assert page.locator('[data-bg-cast-choice]').count()==0
+            # Approved occlusion control: verify it is preserved and works.
+            expect(page.locator('[data-bg-cast-choice]')).to_have_count(1)
+            expect(page.locator('[data-bg-cast-choice]')).to_have_value('none')
+            expect(page.locator('[data-bg-cast]')).to_be_hidden()
+            choose('[data-bg-cast-choice]','one')
+            expect(page.locator('[data-bg-cast]')).to_be_visible()
+            expect(page.locator('.background-test-person')).to_have_count(1)
+            choose('[data-bg-cast-choice]','two')
+            expect(page.locator('.background-test-person')).to_have_count(2)
+            choose('[data-bg-cast-choice]','none')
+            expect(page.locator('[data-bg-cast]')).to_be_hidden()
             tab('avg')
             expect(page.locator('#studio-drawer')).to_be_visible()
             expect(page.locator('.avg-picker__count')).to_contain_text('648')

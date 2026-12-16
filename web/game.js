@@ -896,6 +896,16 @@ const runtimePlan=w=>w.extensions['teacher-hell/world'].plan;
 function requestedBoundary(w,request,day=runtimeCalendarDay(w)){
  return boundaryKind(w.position,runtimePlan(w),day,request);
 }
+function p2DepartureBoundary(w,next,day){
+ const op=next.request?.operations[0];
+ if(runtimePlan(w).vacation||w.position.slotId!=='vacation-day'||day.kind!=='long-vacation'||
+    next.status!=='action'||next.request?.operations.length!==1||
+    !(op.type==='school-action'||op.type==='finish-slot'&&op.completedActivityIds?.length===0)||
+    pDay(w.position.date).category!=='P2')return null;
+ // Classify the boundary for display only. The real planner must supply
+ // the advance request after slot completion is durably confirmed.
+ return requestedBoundary(w,{operations:[{type:'advance-time',steps:1}]},day);
+}
 function boundaryButton(kind){return '<div class="daily-line" data-time-boundary="'+kind+'">'+
  button(kind==='week'?'進入下一週':'進入下一天','confirm-time-boundary')+'</div>';}
 function vacationBoundary(w,next){
@@ -1000,6 +1010,10 @@ function ordinaryStep(w,next,day){
  const complete=!!firstJournalRow(w,plan.cursor,h=>h.type==='slot-complete'&&h.attemptId===attemptId,'cursor');
  const command=ordinaryCommand({next,position,plan,day,boundary,slotComplete:complete,consumed:tg.consumed||pCareerConsumesSlot(w),sameDay});
  if(!command)return null;
+ // An unplanned long vacation is a real scheduling choice. Keep its
+ // configurator available before completing the slot (the engine closes it
+ // afterwards). Daily departure is offered via the same boundary command.
+ if(p2DepartureBoundary(w,next,day))return null;
  const {request}=command;
  const occurrence=currentPCareerOccurrence(w);
  if(category==='P5'&&command.kind==='routine'&&slotId==='p8'){
@@ -1096,11 +1110,9 @@ function progressionControls(w){
  if(ordinaryFailure?.attemptId===w.identity.attemptId)return '<p role="alert">'+esc(ordinaryFailure.message)+'</p>'+button('重新檢查並繼續','retry-ordinary');
  if(dayEnd)return '<section data-tg-career-zero class="daily-line" aria-label="日末旁白"><h3>'+esc(dayEnd.date)+'</h3><p><span data-narration-copy>'+esc(dayEnd.line)+'</span></p>'+boundaryButton('day')+'</section>';
  const boundary=requestedBoundary(w,next.request,day);
- if(boundary&&next.request.operations[0].type==='advance-time'){
-  const plan=runtimePlan(w);
-  const configure=!plan.vacation&&day.kind==='long-vacation'&&pDay(w.position.date).category==='P2'?vacationControls(w):'';
-  return boundaryButton(boundary)+configure;
- }
+ if(boundary&&next.request.operations[0].type==='advance-time')return boundaryButton(boundary);
+ const vacationChoice=p2DepartureBoundary(w,next,day);
+ if(vacationChoice)return boundaryButton(vacationChoice)+vacationControls(w);
  const step=ordinaryStep(w,next,day);
  if(step&&!step.pool)return '<span hidden data-ordinary-line></span>';
  if(step)return '<p data-ordinary-line'+(step.scene?' data-p5-transition="'+esc(step.scene)+'"':'')+
@@ -1142,19 +1154,22 @@ function discardStaleView(){
 }
 async function checkOpenView(){
  if(!current||screen!=='game'||document.hidden)return;
- if(localSaveWrites){recheckView=true;return;}
+ if(localSaveWrites||progressWriteBusy){recheckView=true;return;}
  if(checkingView){recheckView=true;return;}
  const opened=current,target=slot,{token,authority}=opened.snapshot();
  checkingView=true;
  try{
   const live=await storage.inspect(target,{readView:true});
-  if(localSaveWrites){recheckView=true;return;}
+  if(localSaveWrites||progressWriteBusy){recheckView=true;return;}
   if(opened===current&&target===slot&&(!sameToken(token,live.token)||
       authority&&!storageAuthorityMatches(authority,live.authority)))discardStaleView();
  }catch{
+  if(localSaveWrites||progressWriteBusy){recheckView=true;return;}
   if(opened===current&&target===slot)discardStaleView();
  }finally{
-  checkingView=false;if(recheckView){recheckView=false;void checkOpenView();}else resumeBackgroundProgress();
+  checkingView=false;
+  if(recheckView&&!progressWriteBusy&&!localSaveWrites){recheckView=false;void checkOpenView();}
+  else if(!recheckView)resumeBackgroundProgress();
  }
 }
 if(saveChanges)saveChanges.onmessage=({data})=>{
@@ -1479,7 +1494,16 @@ async function executeProgress(request,{automaticP=false,ordinary=false,firstRev
   }
   throw error;
  }
- finally{unlock();progressWriteBusy=false;storyBusy=inheritedBusy;queueMicrotask(resumeBackgroundProgress);}
+ finally{
+  unlock();progressWriteBusy=false;storyBusy=inheritedBusy;
+  // The CAS/ACK reconciler, including its strict read-back, owns the view
+  // until this point. A concurrent focus check must not discard its old token
+  // merely because our own durable write already advanced the revision.
+  queueMicrotask(()=>{
+   if(recheckView){recheckView=false;void checkOpenView();}
+   else resumeBackgroundProgress();
+  });
+ }
 }
 function showPendingReview(){
  if(!current||document.querySelector('.overlay')||failureResult(gameData())||careerResult(gameData()))return;
@@ -1741,10 +1765,22 @@ if(cmd==='career-guide-chapter'){
     !el.isConnected||app.querySelector('.overlay,.career-animation-layer,.calendar-reveal'))return;
  const w=gameData(),inv=rescueCardInventory(w);
  if(inv?.pendingUse||inv?.supply.pending||rescueCardSupplyOpportunity(w)||pendingPanelSettlement(w))return;
- const vacationTask=runtimePlan(w).vacation?.id??null;
- const next=vacationTask?nextVacationOperation(w):nextProgression(w,progressionOptions);
+ const vacationTask=runtimePlan(w).vacation?.id??null,ownerSlot=slot;
+ let next=vacationTask?nextVacationOperation(w):nextProgression(w,progressionOptions);
+ const day=runtimeCalendarDay(w);
+ if(p2DepartureBoundary(w,next,day)){
+  // The player chose daily departure instead of configuring a fast-forward.
+  // Complete this same slot first; a newly uncovered stop always wins.
+  if(await executeProgress(finishAtBoundary(w,day,next.request))!=='confirmed'||!current||slot!==ownerSlot||
+     screen!=='game'||document.hidden||!document.hasFocus()||!gameDevice.allowed()||checkingView||recheckView)return;
+  const updated=gameData(),r=rescueCardInventory(updated);
+  if(updated.identity.attemptId!==w.identity.attemptId||updated.position.date!==w.position.date||
+     updated.position.slotId!==w.position.slotId||r?.pendingUse||r?.supply.pending||rescueCardSupplyOpportunity(updated)||
+     pendingPanelSettlement(updated)||app.querySelector('.overlay,.rescue-layer,.calendar-reveal,[data-story-title-reveal]'))return;
+  next=nextProgression(updated,progressionOptions);
+ }
  if(next.status!==(vacationTask?'advance':'action')||next.request?.operations.length!==1||
-    next.request.operations[0].type!=='advance-time'||!requestedBoundary(w,next.request))return;
+    next.request.operations[0].type!=='advance-time'||!requestedBoundary(gameData(),next.request))return;
  if(await executeProgress(next.request,{vacationTask})==='confirmed'&&vacationTask&&!pendingDateReveal)
   showVacationSummary(vacationTask,slot);
  return;

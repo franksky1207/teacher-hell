@@ -25,7 +25,7 @@ window.Worker=class extends NativeSaveWorker{
    EventTarget.prototype.addEventListener.call(this,'message',e=>{
     if(!this.dropCommand||!e.data?.ok)return;
     dropped.push(this.dropCommand);this.dropCommand=null;e.stopImmediatePropagation();
-    queueMicrotask(()=>this.dispatchEvent(new MessageEvent('message',{data:{ok:false,code:'UNKNOWN',message:'ACK lost after durable commit'}})));
+    queueMicrotask(()=>this.dispatchEvent(new MessageEvent('messageerror')));
    },{capture:true});
  }
  postMessage(data,...args){

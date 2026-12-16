@@ -40,6 +40,7 @@ for(let date=start;date<=end;date=addDays(date,1)){
   // The formal H4 planner projects aftercare and its weekly segment. Civil days
   // under it are NOT separate player cursors eligible for daily automation.
   const boundary=p.category==='H4'?(last?'h4-week-planner-dependent':null):boundaryKind(pos,plan,day,dayRequest);
+  const activeVacationBoundary=p.category==='P2'?boundaryKind(pos,{...plan,vacation:{id:'shape-only-vacation'}},day,dayRequest):null;
   const fixed=slot.protected||slot.activityIds.length>0||fixedKinds.has(slot.kind);
   const owner={day,slotId:slot.id,category:p.category,poolRef:p.poolRef,dayRows:[],attemptId:'matrix-only'};
   const admission=ordinaryCalendarAdmission(owner)??'calendar-open';
@@ -73,7 +74,7 @@ for(let date=start;date<=end;date=addDays(date,1)){
   inc(counts,route);inc(totals.routes,route);totals.slots++;
   if(boundary)inc(totals.boundaries,boundary);
   rows.push({date,grade,kind:day.kind,category:p.category,poolRef:p.poolRef??null,slot:slot.id,slotKind:slot.kind,
-   activityIds:slot.activityIds,fixed,hasExam:day.exam,annual:day.annualBoundary,review:day.finalReview,last,boundary,route,
+   activityIds:slot.activityIds,fixed,hasExam:day.exam,annual:day.annualBoundary,review:day.finalReview,last,boundary,activeVacationBoundary,route,
    p03Pool:pool,p5Pool:p5,specialPool:ordinarySpecialPool(owner),coldCalendarAdmission:admission,needsStoryCheck:true,interludeBefore:p.interlude?.beforeSlot===slot.id});
  }
 }
@@ -82,6 +83,8 @@ assert.equal(rows.length,9527);
 assert.equal(new Set(rows.map(r=>r.date+'/'+r.slot)).size,rows.length);
 assert.equal(rows.filter(r=>r.p5Pool).length,14);
 assert.ok(rows.every(r=>!r.boundary||r.last));
+assert.equal(rows.filter(r=>r.activeVacationBoundary==='week').length,22);
+assert.equal(rows.filter(r=>r.activeVacationBoundary==='day').length,0);
 assert.ok(rows.filter(r=>r.category==='P2'||r.category==='H4').every(r=>r.route==='existing-week-driver'));
 assert.equal(rows.filter(r=>r.date==='2026-09-05'&&r.slot==='morning')[0].route,'fixed-calendar-stop');
 assert.equal(rows.filter(r=>r.date==='2026-09-05'&&r.slot==='evening')[0].boundary,'day');

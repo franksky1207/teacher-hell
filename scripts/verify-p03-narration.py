@@ -24,6 +24,17 @@ REFERENCE_SHA256 = dict(zip(REFERENCES, (
 )))
 SELECTION = {"mode": "sequential-cycle", "onExhausted": "wrap-to-first", "random": False, "shuffle": False, "indexScope": "per-pool"}
 HAN = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
+# Integer half-seconds keep the editorial timing totals exact.
+DURATION_BANDS = ((12, 15, 4), (16, 20, 5), (21, 25, 6), (26, 30, 7))
+CONTRAST = re.compile(r"反倒|反而|倒比|總比|不一定|未必|只好|卻|才")
+def duration_distribution(lengths):
+    counts = {f"{a}–{b}": sum(lengths[n] for n in range(a,b+1))
+              for a,b,_ in DURATION_BANDS}
+    half_seconds = sum(h*counts[f"{a}–{b}"] for a,b,h in DURATION_BANDS)
+    n = sum(counts.values())
+    return dict(counts=counts, validLines=n, totalSeconds=half_seconds/2,
+                averageSeconds=round(half_seconds/(2*n), 6) if n else None)
+
 RISK = {
     "weekday": r"早自習|午休|午餐|中午|清晨|早晨|傍晚|深夜|凌晨|放學後|晚自習|第[一二三四五六七八九十]節|最後一堂|下雨|下雪|寒假|暑假|寒輔|暑輔|高[一二三]|期末|期初|春節|國定假日|全班都|你(?:走|看|吃|回|到|收到|已經|正在|剛才)|今天[一已沒被]|(?:家長|學生).{0,7}(?:投訴|打架|處分|住院|退學)",
     "holiday-morning": r"午睡後|晚餐後|剛吃完|已出門|睡過頭|明天一定|春節|除夕",
@@ -71,6 +82,8 @@ def main():
             row = (relative, i, s, key, True)
             rows.append(row)
             occurrences[key].append(row)
+    all_lengths = Counter()
+    contrasts = {}
     for pool, target in POOLS.items():
         relative = FOLDER / (pool + ".json")
         f = args.root / relative
@@ -91,6 +104,8 @@ def main():
         if len(seq) > target or not args.partial and len(seq) != target:
             errors.append(f"{relative}: expected {target}, got {len(seq)}")
         exact_length = Counter()
+        contrast_lines = Counter()
+        contrast_count = 0
         for i, s in enumerate(seq, 1):
             loc = f"{pool}:{i}"
             if not isinstance(s, str) or not s.strip() or s != s.strip() or PLACEHOLDER.search(s):
@@ -98,6 +113,9 @@ def main():
                 continue
             n = len(HAN.findall(s))
             exact_length[n] += 1
+            mentions = set(CONTRAST.findall(s))
+            contrast_count += bool(mentions)
+            contrast_lines.update(mentions)
             if not 12 <= n <= 30 or not re.fullmatch(r"[^。！？?!\r\n]+。", s):
                 errors.append(f"{loc}: sentence count, punctuation or Han length {n}")
             m = re.search(RISK[pool], s) or NON_TW.search(s)
@@ -110,7 +128,10 @@ def main():
         short = sum(v for k,v in exact_length.items() if 12 <= k <= 24)
         if short / len(seq) < .8:
             errors.append(f"{relative}: fewer than 80% of lines in 12–24 Han chars")
-        docs[pool] = dict(count=len(seq), sha256=sha256(raw).hexdigest(), preferredLength=short, lengths=dict(sorted(exact_length.items())))
+        docs[pool] = dict(count=len(seq), sha256=sha256(raw).hexdigest(), preferredLength=short,
+                          lengths=dict(sorted(exact_length.items())), duration=duration_distribution(exact_length))
+        all_lengths.update(exact_length)
+        contrasts[pool] = dict(any=contrast_count, perTerm=dict(contrast_lines))
     dup = [[r[:3] for r in group] for group in occurrences.values() if len(group) > 1 and any(not r[4] for r in group)]
     prefixes, suffixes, inverted = defaultdict(list), defaultdict(list), defaultdict(list)
     near, adjacent, recurring, folds = [], [], [], []
@@ -118,6 +139,8 @@ def main():
     pool_size = {pool: docs.get(pool, {}).get("count", 0) for pool in POOLS}
     def position(r):
         return dict(pool=r[0], line=r[1], text=r[2])
+    row_index = {(row[0], row[1]): j for j,row in enumerate(rows) if not row[4]}
+    local_pairs = Counter()
     for j, row in enumerate(rows):
         pool, index, s, key, legacy = row
         if not legacy:
@@ -140,18 +163,28 @@ def main():
         for token in g3:
             possible.update(inverted[token])
             inverted[token].append(j)
+        if not legacy:
+            length = pool_size[pool]
+            local = {row_index[(pool, (index-1+offset) % length + 1)]
+                     for offset in range(-10,11)
+                     if (pool, (index-1+offset) % length + 1) in row_index}
+            local = {i for i in local if i < j}
+            possible.update(local)
+            local_pairs[pool] += len(local)
+        else:
+            local = set()
         for i in sorted(possible):
             old = rows[i]
             if legacy and old[4] or old[3] == key:
                 continue
             other = old[3]
-            if not .65 <= len(key)/max(1, len(other)) <= 1/.65:
+            if i not in local and not .65 <= len(key)/max(1, len(other)) <= 1/.65:
                 continue
             g_old = grams(other, 3)
             jac = len(g3 & g_old)/max(1, len(g3 | g_old))
             g_old2 = grams(other, 2)
             bi = len(g2 & g_old2)/max(1, len(g2 | g_old2))
-            if jac < .18 and bi < .40 and key[:4] != other[:4] and key[-4:] != other[-4:]:
+            if i not in local and jac < .18 and bi < .40 and key[:4] != other[:4] and key[-4:] != other[-4:]:
                 continue
             diff = SequenceMatcher(None,key,other,autojunk=False)
             ratio = diff.ratio()
@@ -185,12 +218,15 @@ def main():
                 recurring.append(dict(pool=pool, side=side, fragment=fragment, lines=[r[1] for r in found]))
     result = dict(mode="checkpoint" if args.partial else "final-structure", files=docs, errors=errors,
                   exactDuplicates=dup, highSimilarity=near, nearInPlayback=adjacent, repeatedAffixes=recurring, sharedClauses=repeated_clauses,
-                  contextFlags=prompts, editorialTopicGroups=themes, clauseFrames=folds, manualReviewRequired=True)
+                  contextFlags=prompts, editorialTopicGroups=themes, clauseFrames=folds,
+                  plannedDuration=duration_distribution(all_lengths), contrastMarkers=contrasts,
+                  cyclicPairsScanned=dict(local_pairs), manualReviewRequired=True)
     if args.report:
         args.report.write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     print(json.dumps(dict(count=sum(pool_size.values()), referenceCount=sum(x["count"] for k,x in docs.items() if k in REFERENCES),
                           errors=errors, exactDuplicates=len(dup), highSimilarity=len(near), nearInPlayback=len(adjacent),
-                          repeatedAffixes=len(recurring), sharedClauses=len(repeated_clauses), contextFlags=len(prompts)),ensure_ascii=False,indent=2))
+                          repeatedAffixes=len(recurring), sharedClauses=len(repeated_clauses), contextFlags=len(prompts),
+                          plannedDuration=result["plannedDuration"], cyclicPairsScanned=result["cyclicPairsScanned"]),ensure_ascii=False,indent=2))
     return 1 if errors or dup else 0
 
 if __name__ == "__main__":

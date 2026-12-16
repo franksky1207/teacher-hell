@@ -1,4 +1,5 @@
 /** Display only. The controller must verify and fence actual storage transactions. */
+import {studySlotLabel} from './ui-label.js';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const civilDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d);
 export function playerSemesterLabel(id){
@@ -9,8 +10,7 @@ export function playerSlotLabel(slot){
  const fixed={early:'早自習',lunch:'午餐',noon:'午休',private:'私人時間',morning:'上午',afternoon:'下午',evening:'晚間',dinner:'晚餐','vacation-day':'假期','festival-day':'春節'};
  if(Object.hasOwn(fixed,slot))return fixed[slot];
  if(/^p[1-8]$/.test(slot??''))return '第 '+slot.slice(1)+' 節';
- if(/^study[1-3]$/.test(slot??''))return '晚自習第 '+slot.slice(5)+' 節';
- return '';
+ return studySlotLabel(slot)??'';
 }
 export function careerSlotStage(summary){
  const pending=['teacher-frozen','admissions-pending'].includes(summary?.graduationStage);

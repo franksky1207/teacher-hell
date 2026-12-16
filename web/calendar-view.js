@@ -1,4 +1,4 @@
-import {labelParts} from './ui-label.js';
+import {labelParts,studySlotLabel} from './ui-label.js';
 /** Read-only view over the fixed civil school calendar. No career/session access. */
 import { calendarDay,careerRange,gradeAt,yearData,semester,examSchedule,assessmentCalendar,teachingTerm,requireCalendarVersion } from '../src/calendar/calendar.js';
 import { addDays,dayNumber,datesBetween,weekMonday,weekday } from '../src/calendar/civil.js';
@@ -12,7 +12,7 @@ const KINDS={school:'上課日',weekend:'週末',holiday:'假日','grade3-saturd
 const ACTIVITIES={parents:'家長日','teachers-day':'教師節活動',halloween:'萬聖節', 'japan-visit':'國際交流','field-trip':'校外教學',sports:'運動會',anniversary:'校慶',christmas:'聖誕晚會',clubs:'社團活動','university-fair':'大學博覽會','class-song':'班際合唱','fair':'春季園遊會','english-song':'英語歌唱','graduation-trip-1':'畢旅第 1 日','graduation-trip-2':'畢旅第 2 日','graduation-trip-3':'畢旅第 3 日','mock-gsat':'學測模考','formal-gsat':'正式學測','mock-subject':'分科模考',graduation:'畢業典禮'};
 const ENTRANCE={'gsat-score':'學測成績公布','stars-rank':'繁星校內排名','stars-school-selection':'繁星選填','stars-registration':'繁星報名','stars-results':'繁星結果','application-registration':'申請入學報名','application-first-stage-results':'申請一階結果','application-document-upload':'申請備審上傳','application-interview-window':'申請面試','application-second-stage-results':'申請二階結果','subject-registration':'分科測驗報名','application-preference-registration':'申請志願登記','application-distribution-results':'申請統一分發','application-waiver':'申請放棄資格窗口'};
 const SLOTS={early:'早自習',morning:'上午',afternoon:'下午',lunch:'午餐',noon:'午休',dinner:'晚餐',private:'私人時間',evening:'晚間',all:'全天','travel-day':'全天'};
-const slotLabel=id=>SLOTS[id]??(/^p[1-8]$/.test(id)?'第 '+id.slice(1)+' 節':id);
+const slotLabel=id=>SLOTS[id]??studySlotLabel(id)??(/^p[1-8]$/.test(id)?'第 '+id.slice(1)+' 節':id);
 const escape=value=>String(value).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 
 /** Only dates from the already-revealed journal can link out of this read-only view. */

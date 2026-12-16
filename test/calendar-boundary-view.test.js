@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {calendarDay,gradeAt,CALENDAR_VERSION,THREE_YEAR} from '../src/calendar/calendar.js';
-import {boundaryKind,finishBeforeBoundary,calendarRevealDetails} from '../web/calendar-boundary-view.js';
+import {boundaryKind,finishBeforeBoundary,calendarRevealDetails,sameDayStoryAdvance} from '../web/calendar-boundary-view.js';
 
 const plan={startYear:2026,calendarVersion:CALENDAR_VERSION,validation:'fixed-calendar-v2',
  career:{version:2,mode:THREE_YEAR,difficulty:'normal',backgroundSeed:0}};
@@ -40,4 +40,20 @@ test('date reveal reads formal school, camp, spring festival and vacation anchor
  assert.equal(calendarRevealDetails(day('2027-02-06'),CALENDAR_VERSION).period,'春節');
  assert.equal(calendarRevealDetails(day('2026-08-17'),CALENDAR_VERSION).period,'暑假・第 1 週');
  assert.equal(calendarRevealDetails(calendarDay('2027-01-25',1),CALENDAR_VERSION).period,'高一寒輔・第 1 週');
+});
+
+test('a completed story can only resume through a fresh standalone same-day plan',()=>{
+ const d=day('2026-07-21'),fixed={...plan,id:'plan'},p={date:d.date,slotId:'noon'};
+ const request={...advance,operations:[{...advance.operations[0],planId:'plan'}]};
+ const next={status:'action',request};
+ assert.equal(sameDayStoryAdvance(p,fixed,d,next),request);
+ for(const extra of [{status:'attention-required'},{status:'review-required'},{automaticP:true},
+  {automaticTG:true},{weekly:true},{settlement:true},{request:{operations:[{type:'finish-slot'}]}},
+  {request:{operations:[{...request.operations[0],steps:2}]}},{request:null}])
+  assert.equal(sameDayStoryAdvance(p,fixed,d,{...next,...extra}),null);
+ for(const date of ['2026-07-20','2026-08-17','2026-08-23','2027-02-06','2029-06-01','2029-06-29']){
+  const end=day(date);
+  assert.equal(sameDayStoryAdvance({date,slotId:end.slots.at(-1).id},fixed,end,next),null,date);
+ }
+ assert.equal(sameDayStoryAdvance(p,{...fixed,vacation:{id:'weekly'}},d,next),null);
 });

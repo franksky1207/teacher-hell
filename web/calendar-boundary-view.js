@@ -16,6 +16,16 @@ export function boundaryKind(position,plan,day,request){
  return following.segment?.id===day.segment?.id?null:'week';
 }
 
+/** The player already confirmed the source slot; never confirm a date for them. */
+export function sameDayStoryAdvance(position,plan,day,next){
+ const request=next.request,op=request?.operations[0];
+ if(plan.validation!=='fixed-calendar-v2'||plan.vacation||['aftercare','long-vacation'].includes(day.kind)||
+    next.status!=='action'||next.automaticP||next.automaticTG||next.weekly||next.settlement||
+    request?.operations.length!==1||op?.type!=='advance-time'||op.steps!==1||op.planId!==plan.id||
+    position.slotId===day.slots.at(-1)?.id||boundaryKind(position,plan,day,request))return null;
+ return nextPosition(position,plan.startYear,planMode(plan),plan.calendarVersion).date===position.date?request:null;
+}
+
 export function finishBeforeBoundary(request,slot){
  if(request.operations.length!==1||request.operations[0].type!=='school-action')return request;
  const finish={type:'finish-slot',completedActivityIds:slot.activityIds};

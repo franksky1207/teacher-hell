@@ -2,7 +2,7 @@ import {firstJournalRow,journalRows,indexedReference,pendingReferenceEvents} fro
 import { SCHOOL_SUBJECTS } from '../world/school-subjects.js';
 import {rejectedIssueReservation} from './issue-candidates.js';
 import {currentPCareerStory,pAllowsTG,pCareerAction} from './p-career-state.js';
-import { runtimeCalendarDay,aftercareActive,retiredAftercareReservation } from './aftercare-calendar.js';
+import { runtimeCalendarDay,aftercareActive,aftercareWeekBoundary,retiredAftercareReservation } from './aftercare-calendar.js';
 import { permitsStoryFollowup } from './story-content.js';
 /** Calendar boundary used by runtime/model and transactions; never imports runtime authority. */
 import { createId } from '../contracts/foundation.js';
@@ -61,7 +61,7 @@ export function createCalendarBaseline(foundation,{startYear,subject,career=null
 export function guardCalendarOperation(world,command,op){
  const plan=world.extensions['teacher-hell/world'].plan;if(!isFormal(plan))return;
  const {slot}=formalSlot(world),context=command.calendarContext??{kind:'formal-event'};
- if(aftercareActive(world)&&['school-action','campus','finish-slot','advance-time'].includes(op.type))need(command.operations.some(o=>o.type==='aftercare-week')||op.type==='finish-slot'&&command.operations.length===1&&command.operations[0].type==='story'&&command.operations[0].action==='finish','AFTERCARE','Use the weekly aftercare operation; original slots are internal coverage only');
+ if(aftercareActive(world)&&['school-action','campus','finish-slot','advance-time'].includes(op.type))need(command.operations.some(o=>o.type==='aftercare-week')||op.type==='advance-time'&&context.kind==='routine'&&command.operations.length===1&&command.operations[0]===op&&aftercareWeekBoundary(world)||op.type==='finish-slot'&&command.operations.length===1&&command.operations[0].type==='story'&&command.operations[0].action==='finish','AFTERCARE','Use the weekly aftercare operation; original slots are internal coverage only');
  assertShape(context,context.kind==='activity'?['kind','activityId']:['kind']);
  need(['formal-event','activity','procedure','routine'].includes(context.kind),'CALENDAR_CONTEXT','Unknown calendar result channel');
  if(aftercareActive(world)&&op.type==='open-event'&&context.kind==='formal-event')need(world.extensions['teacher-hell/world'].history.some(h=>h.type==='event-selection'&&h.data.selected.some(s=>s.eventId===op.event.id))&&!retiredAftercareReservation(world,op.event.id),'AFTERCARE','Aftercare formal events require a qualified registered reservation');

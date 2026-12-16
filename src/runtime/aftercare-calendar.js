@@ -47,6 +47,16 @@ export function runtimeCalendarDay(w,date=w.position.date,cursor=null,order=null
  const a=adoption.data,bucket=Math.floor((dayNumber(date)-dayNumber(a.startDate))/7),start=addDays(a.startDate,bucket*7),end=[addDays(start,6),a.endDate].sort()[0];
  return {...day,kind:'aftercare',activities:[],exam:false,quota:{kind:'aftercare',min:0,max:1},segment:{id:`aftercare:${a.startDate}:${bucket}`,start,end,quota:1},slots:day.slots.map(s=>({...s,period:null,kind:'aftercare',activityIds:[],protected:false}))};
 }
+/** A saved, finished H4 week may leave its original final cursor only once. */
+export function aftercareWeekBoundary(w){
+ const adoption=aftercareAdoption(w);
+ if(!adoption||w.position.date>=adoption.data.endDate)return false;
+ const {plan}=runtime(w),day=runtimeCalendarDay(w);
+ return day.kind==='aftercare'&&w.position.date===day.segment.end&&
+  w.position.slotId===day.slots.at(-1)?.id&&
+  !!firstJournalRow(w,plan.cursor,h=>h.type==='aftercare-week-summary'&&h.data.weekId===day.segment.id,'cursor')&&
+  !!firstJournalRow(w,plan.cursor,h=>h.type==='slot-complete','cursor');
+}
 /** Explicitly qualified remote/administrative interactions only. */
 export function aftercareDefinition(d){return d.eligibility.dayKinds.includes('aftercare')||['crisis','support','social'].includes(d.eligibility.homeroom);}
 /** Automatic children remain bound to the weekly command and actual slot evidence. */

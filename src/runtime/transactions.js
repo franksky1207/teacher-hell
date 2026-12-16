@@ -571,8 +571,8 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
     ensure(!indexedReference(world,'stages',op.stageId),'DUPLICATE','Stage ID already used');event.stageId=op.stageId;event.choice=clone(op.choice);
     const h=history(world,command,'stage',event.id,event.stageId,[],{previousStageId:op.fromStageId});r.stages.push({id:op.stageId,eventId:event.id,order:h.order});
   } else if(op.type==='aftercare-week') {
-    assertShape(op,['type',...(Object.hasOwn(op,'includeP6')?['includeP6']:[])]);
-    ensure((!Object.hasOwn(op,'includeP6')||op.includeP6===true)&&command.actorId===world.identity.playerId&&command.operations.length===1&&command.calendarContext?.kind==='routine','AFTERCARE','Advance one week in its own routine transaction');
+    assertShape(op,['type',...(Object.hasOwn(op,'includeP6')?['includeP6']:[]),...(Object.hasOwn(op,'deferBoundary')?['deferBoundary']:[])]);
+    ensure((!Object.hasOwn(op,'includeP6')||op.includeP6===true)&&(!Object.hasOwn(op,'deferBoundary')||op.deferBoundary===true)&&command.actorId===world.identity.playerId&&command.operations.length===1&&command.calendarContext?.kind==='routine','AFTERCARE','Advance one week in its own routine transaction');
     ensure(aftercareActive(world),'AFTERCARE','Not in senior aftercare');
     ensure(!pendingPCareerH4(world),'P_STORY_PENDING','請先讀完本時段的 P6 事件');
     const priorTask=activeAftercareWeek(world);
@@ -603,7 +603,7 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
       }
       if(world.position.date===task.endDate&&runtimeCalendarDay(world).slots.at(-1).id===world.position.slotId){
         syncNumeric(world,numericSession);history(world,command,'aftercare-week-summary',null,null,[],weekSummary(world,task));
-        if(world.position.date!==aftercareAdoption(world).data.endDate&&!pendingSemesterReview(world))numericSession=execute(world,command,{type:'advance-time',planId:r.plan.id,steps:1},numericSession,receipt);
+        if(!op.deferBoundary&&world.position.date!==aftercareAdoption(world).data.endDate&&!pendingSemesterReview(world))numericSession=execute(world,command,{type:'advance-time',planId:r.plan.id,steps:1},numericSession,receipt);
         break;
       }
       if(pendingSemesterReview(world)||pendingSchoolEvent(world))break;

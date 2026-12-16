@@ -132,3 +132,27 @@ test('H4 ceremony reads genuine published offers while June allocations and late
  assert.ok(Object.values(june.students).every(p=>p.offers.filter(o=>o.status==='confirmed').length<=1));
  assert.deepEqual(readAftercare(normal).weeks.map(s=>s.endDate),['2029-06-08','2029-06-15']);
 });
+
+test('H4 opt-in week confirmation survives strict reload and permits just one legal advance',()=>{
+ let w=mixedBase();
+ const options={confirmAftercareBoundary:true};
+ const rejected={...nextAftercareOperation(w,options).request,
+  operations:[{type:'advance-time',steps:1,planId:r(w).plan.id}]};
+ assert.throws(()=>prepareWorldOperation(w,rejected),/weekly aftercare/);
+ const work=nextAftercareOperation(w,options).request;
+ w=prepareWorldOperation(w,work).world;
+ assert.equal(w.position.date,'2029-06-08');
+ assert.equal(readAftercare(w).weeks.length,1);
+ w=restoreSave(encodeSave(createSave(w))).world;
+ const next=nextAftercareOperation(w,options);
+ assert.equal(next.weekBoundary,true);
+ assert.equal(next.request.operations[0].type,'advance-time');
+ const advanced=prepareWorldOperation(w,next.request).world;
+ assert.equal(advanced.position.date,'2029-06-09');
+ assert.equal(readAftercare(advanced).weeks.length,1);
+ assert.deepEqual(advanced.random,w.random);
+ assert.equal(prepareWorldOperation(advanced,next.request).duplicate,true);
+ assert.throws(()=>prepareWorldOperation(advanced,{...next.request,id:id('operation','skip-week'),expectedRevision:r(advanced).revision}),/weekly aftercare/);
+ assert.equal(nextAftercareOperation(advanced,options).weekBoundary,false);
+ assert.deepEqual(restoreWorldState(JSON.stringify(advanced)),advanced);
+});

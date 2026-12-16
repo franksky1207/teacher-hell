@@ -1,0 +1,192 @@
+diff --git a/src/runtime/transactions.js b/src/runtime/transactions.js
+--- a/src/runtime/transactions.js
++++ b/src/runtime/transactions.js
+@@ -899,7 +899,7 @@
+ // Async form for loaders that must verify story bytes between ordered commands.
+  // Only the detached progression view, current reservation and RNG state leave
+  // the closed draft; every command owns normal journal/CAS-ready evidence.
+-export async function prepareWorldSequenceWithStories(saved,next,{limit=1000,progressionOptions={enableTGCareer:true},headless=false,retryOpening=null,returnAt=null}={}){
++export async function prepareWorldSequenceWithStories(saved,next,{limit=1000,progressionOptions={enableTGCareer:true},headless=false,retryOpening=null,returnAt=null,researchPreDraw=null}={}){
+  ensure(typeof next==='function'&&Number.isInteger(limit)&&limit>0&&limit<=10000,'SEQUENCE','A bounded command producer is required');
+  ensure(returnAt===null||Number.isInteger(returnAt)&&returnAt>=1&&returnAt<=limit,'SEQUENCE','Invalid controlled return boundary');
+  let world=restoreWorldState(saved),numerical=createSettlementSession(world.numeric);const receipts=[];
+@@ -920,6 +920,7 @@
+    const step=await next(clone({...context,reservation,randomEvents:world.random.events,...projected}));
+    if(step===null){world.numeric=numerical.snapshot();return {world:restoreWorldState(world),receipts};}
+    ensure(i<limit,'SEQUENCE_LIMIT','Command sequence did not terminate');
++   if(researchPreDraw&&step.request.operations[0].type==='tg-career-draw')researchPreDraw(world);
+    const prepared=prepareDraft(world,step.request,numerical,step.source??null);
+    world=prepared.world;numerical=prepared.numerical??numerical;receipts.push(prepared.receipt);
+    // A headless caller still must stop at the same legal boundary as the v3
+diff --git a/a3-prefix-probe.mjs b/a3-prefix-probe.mjs
+new file mode 100644
+--- /dev/null
++++ b/a3-prefix-probe.mjs
+@@ -0,0 +1,126 @@
++// Research only: replay real V3 commands from a compact birth recipe, not from a terminal world.
++// The witness deliberately does not alter the live v5 restore path or define a v6 file format.
++import assert from 'node:assert/strict';
++import {performance} from 'node:perf_hooks';
++import {createHash} from 'node:crypto';
++import {createIntegratedDirectOpening} from './src/runtime/opening.js';
++import {createDirectAbilityDraft} from './src/player/direct-ability-draft.js';
++import {createId} from './src/contracts/foundation.js';
++import {preferUnusedOpeningNames} from './src/runtime/opening-name-memory.js';
++import {runtimeOf} from './src/runtime/model.js';
++import {createSave,encodeSave,restoreSave} from './src/storage/format.js';
++import {prepareWorldSequenceWithStories} from './src/runtime/transactions.js';
++import {progressionContext,planProgression} from './src/runtime/progression-core.js';
++import {tgDrawRecord,tgCurrentCareerReservation} from './src/runtime/tg-career-state.js';
++import {buildTgCareerEligibility,TG_ACTIVE_QUALIFICATIONS} from './src/runtime/tg-eligibility.js';
++import {TG_CAREER_CATALOG} from './src/runtime/tg-career-catalog.js';
++import {canonicalData} from './src/changes/settlement.js';
++import {sourceFor} from './simulation/phase21d-source.mjs';
++const measure=performance.now.bind(performance);
++const hash=x=>createHash('sha256').update(canonicalData(x)).digest('hex');
++import {restoreRandom} from './src/numeric/random.js';
++import {tgCastingContext} from './src/runtime/tg-career-casting.js';
++import {planTgDrawFullDay} from './src/runtime/tg-draw.js';
++import {hasBalance21D} from './src/player/phase21d-balance.js';
++function capture6(world){
++ const prior=tgDrawRecord(world),history=runtimeOf(world).history;
++ const usedStoryIds=[...new Set(history.filter(h=>h.type==='tg-career-draw').flatMap(h=>h.data.selected.map(row=>row.storyId)))];
++ const data=buildTgCareerEligibility(world,TG_CAREER_CATALOG,{usedStoryIds,allowGInstructionalCamps:true});
++ const rng=restoreRandom(prior.randomBefore);
++ const v=planTgDrawFullDay(rng,{...data,slots:data.day.slots,casting:tgCastingContext(world),balanced:hasBalance21D(world)});
++ return {date:prior.date,revision:runtimeOf(world).revision,qualification:data.candidates.length,...v,after:rng.snapshot()};
++}
++const extension=w=>w.numeric.evolution.world.registry.profiles;
++const settings={seed:1207,difficulty:'normal',subject:'數學',taipeiDate:'2026-12-13',teacherName:{surname:'許',givenName:'知禾'}};
++const options={enablePCareer:true,enableTGCareer:true,enableP6:true};
++const native=w=>createIntegratedDirectOpening(w);
++const make=careerKey=>({...settings,careerKey,abilityDraft:createDirectAbilityDraft(settings.seed,settings.difficulty)});
++function genesis(recipe){
++ const w=native(recipe.options);
++ for(const [id,name] of Object.entries(recipe.names)){
++  assert(Object.hasOwn(extension(w),id),'recipe name targets a non-genesis identity');
++  extension(w)[id].displayName=name;
++ }
++ return w;
++}
++function chosenKey(wantZero){
++ for(let i=0;i<200;i++){
++  const props=make('g4-a3-proof-'+i),w=native(props),lock=tgDrawRecord(w);
++  if((lock.selected.length===0)===wantZero)return props;
++ }
++ throw Error('failed to pick known board type');
++}
++const tgType=t=>['tg-career-start','tg-career-confirm','tg-career-finish'].includes(t);
++const cmd=(c,op)=>({id:createId('operation',[c.identity.attemptId,'a3-proof',String(c.revision)]),attemptId:c.identity.attemptId,expectedRevision:c.revision,actorId:c.identity.playerId,preconditions:[],calendarContext:{kind:'formal-event'},operations:[op]});
++async function play(opening,{maxSteps,maxDates}){
++ let frames=0, inspected=0, uniqueDates=new Set(), preview6=[];
++ const produced=await prepareWorldSequenceWithStories(opening,async c=>{
++  if(frames>=maxSteps)return null;
++  const date=c.position.date;
++  if(!uniqueDates.has(date)&&uniqueDates.size>=maxDates)return null;
++  uniqueDates.add(date);
++  if(c.tg?.blocked){
++   const r=c.reservation;assert(r,'unreachable current TG reservation');
++   // Read actual story bytes with pinned production loader, no mocked successful play.
++   const {source,claims}=await sourceFor(r);
++   const st=c.tgStatus,op=!st.started?{type:'tg-career-start',storyId:r.storyId}:
++    !st.confirmed?{type:'tg-career-confirm',storyId:r.storyId,optionId:'A',pages:claims('opening',r)}:
++    {type:'tg-career-finish',storyId:r.storyId,pages:claims(st.confirmed.resultId,r)};
++   inspected++;frames++;return {request:cmd(c,op),source};
++  }
++  if(c.pStory&&!c.pStory.completed||c.specialAvg||c.pendingReview||c.failed||c.supplyDue)return null;
++  const req=planProgression(c).request;
++  if(!req)return null;
++  frames++;return {request:req};
++ },{limit:maxSteps+1,headless:true,progressionOptions:options,researchPreDraw:w=>preview6.push(capture6(w))});
++ return {...produced,frames,inspected,preview6};
++}
++async function replay(recipe,imported){
++ const reconstructed=genesis(recipe),startRevision=runtimeOf(reconstructed).revision;
++ const baseRows=runtimeOf(imported).commits;
++ assert.deepEqual(runtimeOf(reconstructed).commits,baseRows.slice(0,startRevision),'genesis committed prefix differs');
++ const commands=baseRows.slice(startRevision),expectedHistory=runtimeOf(imported).history;
++ if(commands.some(row=>!Array.isArray(JSON.parse(row.request).operations)))throw Error('unsupported proof: retry or history without replayable commands');
++ let i=0,sourceReads=0,preview6=[];
++ const phaseStart=measure();
++ const {world,receipts}=await prepareWorldSequenceWithStories(reconstructed,async c=>{
++  if(i===commands.length)return null;
++  const request=JSON.parse(commands[i++].request),type=request.operations[0].type;
++  assert.equal(c.revision,request.expectedRevision);
++  let source;
++  if(tgType(type)){
++   assert(c.reservation,'locked reservation missing on reconstructed world');
++   source=(await sourceFor(c.reservation)).source;sourceReads++;
++  }
++  return {request,source};
++ },{limit:commands.length+1,headless:true,progressionOptions:options,researchPreDraw:w=>preview6.push(capture6(w))});
++ assert.deepEqual(receipts,commands,'committed receipts differ');
++ assert.deepEqual(runtimeOf(world).history,expectedHistory,'replayed history differs');
++ assert.equal(hash(world),hash(imported),'world differs after deterministic replay');
++ return {world,elapsedMs:measure()-phaseStart,sourceReads,commands:commands.length,preview6};
++}
++const kind=process.argv[2]??'zero';
++const props=chosenKey(kind==='zero'),old=native(props),start=structuredClone(old);
++const keys=Object.values(extension(start)).map(x=>x.displayName).slice(0,25);
++// Simulate actual cross-career client naming preference once; replay stores only changed names.
++preferUnusedOpeningNames(start,keys.flatMap(n=>[...n].map((_,i)=>n.slice(i+1))));
++const names=Object.fromEntries(Object.entries(extension(start)).filter(([id,x])=>x.displayName!==extension(old)[id].displayName).map(([id,x])=>[id,x.displayName]));
++const recipe={options:props,names};
++assert.equal(hash(genesis(recipe)),hash(start),'compact recipe did not reproduce real opening');
++const live=await play(start,{maxSteps:kind==='long'?120:kind==='zero'?26:20,maxDates:kind==='long'?12:2});
++const encoded=encodeSave(createSave(live.world,start));
++const ts=measure();
++const restored=restoreSave(encoded);
++const baselineRestoreMs=measure()-ts;
++const cold=await replay(recipe,restored.world);
++const drawRows=w=>runtimeOf(w).history.filter(h=>h.type==='tg-career-draw');
++const locks=drawRows(restored.world);
++assert.deepEqual(live.preview6,cold.preview6);
++const wrongPreview=structuredClone(cold.preview6);wrongPreview[0].qualification++;
++assert.notEqual(hash(wrongPreview),hash(live.preview6));
++assert(locks.length>=1,'no lock made');
++const wrong=structuredClone(restored.world);
++drawRows(wrong)[0].data.hasTWindow=!locks[0].data.hasTWindow;
++await assert.rejects(()=>replay(recipe,wrong),/history differs/);
++const missingSupported={openingBytes:Buffer.byteLength(JSON.stringify(start)),recipeBytes:Buffer.byteLength(JSON.stringify(recipe)),payloadBytes:Buffer.byteLength(encoded)};
++console.log(JSON.stringify({kind,...missingSupported,nameOverrides:Object.keys(names).length,liveFrames:live.frames,storyOperations:live.inspected,sourceProofsReplayed:cold.sourceReads,locks:locks.map(h=>({date:h.at.date,selected:h.data.selected.length})),baselineRestoreMs,coldReplayMs:cold.elapsedMs,changedHistoryRejected:true,sameCanonicalWorld:true,reconstructedV6PreviewCount:cold.preview6.length,previewHashes:cold.preview6.map(hash),v6HistoryPersisted:false}));
+diff --git a/a3-day-kind-census.mjs b/a3-day-kind-census.mjs
+new file mode 100644
+--- /dev/null
++++ b/a3-day-kind-census.mjs
+@@ -0,0 +1,36 @@
++import assert from 'node:assert/strict';
++import {SENIOR_CALENDAR_VERSION} from './src/calendar/calendar.js';
++import {TG_ACTIVE_QUALIFICATIONS,buildTgCareerEligibility as check} from './src/runtime/tg-eligibility.js';
++import {TG_CAREER_CATALOG} from './src/runtime/tg-career-catalog.js';
++function world(date,slotId='early'){
++ return {identity:{playerId:'player'},position:{date,slotId},numeric:{evolution:{world:{
++  people:{old:{kind:'student'},a:{kind:'student'},b:{kind:'student'},care:{kind:'caregiver'}},
++  careLinks:[{caregiverId:'care',studentId:'a'}],
++  registry:{homeClassId:'home',enrollments:[
++   {personId:'a',classId:'home',from:'2026-07-20',until:null,status:'enrolled'},
++   {personId:'b',classId:'other',from:'2026-07-20',until:null,status:'enrolled'},
++   {personId:'old',classId:'home',from:'2026-07-20',until:'2026-08-15',status:'withdrawn'}
++  ],assignments:[]}
++ }}},extensions:{'teacher-hell/world':{
++  plan:{validation:'fixed-calendar-v2',startYear:2026,calendarVersion:SENIOR_CALENDAR_VERSION,
++   career:{mode:'three-year',version:2,difficulty:'normal',backgroundSeed:0}},
++  history:[],facts:[],disclosures:[],knowledge:[]
++ }}};
++}
++
++
++const all=TG_CAREER_CATALOG.filter(x=>x.type==='G');assert.equal(all.length,1752);
++assert.equal(new Set(all.map(x=>x.id)).size,1752);
++for(const story of all){
++ const q=TG_ACTIVE_QUALIFICATIONS[story.id];assert.equal(q.sha256,story.sha256);assert(q.dayKinds.includes('school'));
++}
++const outcomes=['2026-08-03','2027-01-25','2027-07-19','2028-02-07','2028-07-24'].map(date=>{
++ const old=check(world(date),all),proposal=check(world(date),all,{allowGInstructionalCamps:true});
++ const counts=Object.create(null);
++ for(const row of proposal.rejected)counts[row.reason]=(counts[row.reason]??0)+1;
++ assert.equal(old.rejected.filter(x=>x.reason==='outside-story-day-kind').length,1752);
++ assert.equal(counts['outside-story-day-kind'],undefined);
++ assert.equal(proposal.candidates.length+proposal.rejected.length,1752);
++ return {date,oldDayKindRejections:1752,newDayKindRejections:0,passedDayKindGate:1752,candidates:proposal.candidates.length,otherRejections:counts};
++});
++console.log(JSON.stringify(outcomes));

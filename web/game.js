@@ -852,7 +852,7 @@ const evidenceState=careerTGState,owner=current,targetSlot=slot;
  if(!openingPage&&!visibleStory&&!pView&&!tgView&&!done&&!failed)syncRescueDialogs(w);
  if(starting){
   const playable=()=>!resourceBlocked&&gameDevice.allowed()&&!document.hidden&&document.hasFocus()&&
-   !checkingView&&!recheckView&&!storyBusy&&!progressWriteBusy&&!animationReturn&&
+   !checkingView&&!recheckView&&!storyBusy&&!progressWriteBusy&&!animationReturn&&!pVacationRunning&&
    !app.querySelector('.overlay,.rescue-layer,.calendar-reveal');
   // A formal stop opened by the original flow remains above the opening.
   // Do not expose/acknowledge the underlying first page before its reveal.
@@ -925,7 +925,7 @@ async function followVacation(){
  try{
   // The existing vacation driver ends at its original date boundary, or stops
   // before a reserved event. It never advances in place of reading P2.
-  while(!resourceBlocked&&!document.hidden&&document.hasFocus()&&gameDevice.allowed()&&screen==='game'&&current&&owner===slot&&!app.querySelector('.overlay')){
+  while(!resourceBlocked&&!document.hidden&&document.hasFocus()&&gameDevice.allowed()&&screen==='game'&&current&&owner===slot&&!app.querySelector('.overlay,[data-story-title-reveal]')){
    const w=gameData(),state=w.extensions['teacher-hell/world'];
    if(state.plan.vacation?.id!==taskId||pendingPanelSettlement(w)||pendingSemesterReview(w)||failureResult(w))break;
    const next=nextVacationOperation(w);
@@ -2068,7 +2068,8 @@ app.addEventListener('change',async event=>{
  }catch(error){alert('查詢失敗：'+error.message);}
 });
 app.addEventListener('click',async event=>{
- if(animationReturn||app.querySelector('[data-story-title-reveal]')){event.preventDefault();return;}
+ if(animationReturn||app.querySelector('[data-story-title-reveal]')&&
+    !event.target.closest('.music-dock,.overlay,.rescue-layer')){event.preventDefault();return;}
  if(resourceBlocked||!gameDevice.allowed())return;
  const heat=event.target.closest('.roster-heat > summary')?.parentElement;
  if(heat&&!heat.open&&current&&screen==='game'){

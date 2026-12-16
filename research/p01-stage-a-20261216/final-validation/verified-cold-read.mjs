@@ -1,0 +1,21 @@
+// Read one digest-identified portable V3 fixture. No storage writes or replay.
+import {performance} from 'node:perf_hooks';
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {gunzipSync} from 'node:zlib';
+import assert from 'node:assert/strict';
+import {restoreSave} from '../../../src/storage/format.js';
+import {runtimeOf} from '../../../src/runtime/model.js';
+import {tgCareerProgress,tgCurrentCareerReservation} from '../../../src/runtime/tg-career-state.js';
+const [file,sha,rawSize]=process.argv.slice(2);
+assert(file&&/^[\da-f]{64}$/.test(sha)&&Number.isSafeInteger(Number(rawSize)),'fixture path, raw SHA-256 and bytes required');
+const t0=performance.now(),gzip=await readFile(file);
+let raw=gunzipSync(gzip);
+const t1=performance.now(),digest=createHash('sha256').update(raw).digest('hex');
+assert.equal(raw.length,Number(rawSize));assert.equal(digest,sha);
+const text=raw.toString('utf8');raw=null;
+const t2=performance.now(),saved=restoreSave(text),t3=performance.now();
+const w=saved.world, rt=runtimeOf(w),versions={};
+for(const h of rt.history)if(h.type==='tg-career-draw')versions[h.data.version]=(versions[h.data.version]??0)+1;
+const projections={currentReservation:tgCurrentCareerReservation(w)?.storyId??null,needsDraw:!!tgCareerProgress(w,true).action};
+console.log(JSON.stringify({rawSha256:digest,rawBytes:Number(rawSize),gzipBytes:gzip.length,ioAndInflateMs:t1-t0,hashAndTextMs:t2-t1,strictRestoreMs:t3-t2,revision:rt.revision,date:w.position.date,serviceYear:w.position.serviceYear,endLocked:!!saved.postGraduation,drawVersions:versions,historyRows:rt.history.length,projections,node:process.version}));

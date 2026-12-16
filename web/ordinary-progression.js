@@ -116,3 +116,50 @@ export function ordinaryJournal(w,prior=null){
  }
  return state;
 }
+
+// Calendar admission is not progression authorization. Evaluate the actual
+// verified slot; whole-day labels are never proof that an activity finished.
+const ordinaryIds=new Set(['early','lunch','noon','dinner','study1','study2','study3','private',
+ 'morning','afternoon','evening','festival-day','vacation-day']);
+export function ordinaryCalendarAdmission({day,slotId,category,dayRows=[],attemptId}){
+ const index=day.slots.findIndex(s=>s.id===slotId),s=day.slots[index];
+ if(!s)return 'unknown-slot';
+ if(['H4','P6'].includes(category)||day.kind==='aftercare')return 'owned-week';
+ if(!['TG','P1','P2','P3','P4','P5'].includes(category))return 'unknown-day';
+ if(s.protected||s.activityIds.length||['activity','exam','assembly','class-meeting','travel-day'].includes(s.kind))return 'formal-slot';
+ if(day.annualBoundary&&index===day.slots.length-1)return 'annual-boundary';
+ if(s.kind!=='period'&&(!ordinaryIds.has(s.id)||s.kind!==s.id))return 'unknown-slot';
+ // Grant only where all earlier scheduled activities actually left their slot
+ // receipt. Future activities do not occupy this slot and remain planner stops.
+ for(const earlier of day.slots.slice(0,index))if(earlier.activityIds.length&&
+    !dayRows.some(h=>h.type==='slot-complete'&&h.at.date===day.date&&h.at.slotId===earlier.id&&
+     h.attemptId===attemptId&&earlier.activityIds.every(id=>h.data?.activityIds?.includes(id))))return 'activity-receipt';
+ return null;
+}
+export function ordinarySpecialPool({day,slotId,category,poolRef,zeroLine}){
+ if(zeroLine)return null; // retain the saved special zero text without a second line
+ if(category==='P4'&&poolRef==='parents'&&day.kind==='weekend'&&['afternoon','evening'].includes(slotId))
+  return 'holiday-'+slotId;
+ if(category==='P4'&&['mock-gsat','mock-subject'].includes(poolRef)&&schoolKinds.has(day.kind)&&slotId==='private'&&!day.exam)
+  return 'weekday';
+ return null; // P2/P3/P5 outside approved dedicated windows use no pool.
+}
+export function ordinaryCommand({next,position,plan,day,boundary,slotComplete,consumed,sameDay}){
+ const request=next?.request,ops=request?.operations,op=ops?.[0];
+ if(next?.status!=='action'||next.automaticP||next.automaticTG||next.weekly||next.settlement||
+    plan.validation!=='fixed-calendar-v2'||plan.vacation||request?.calendarContext?.kind!=='routine'||!ops)return null;
+ const s=day.slots.find(s=>s.id===position.slotId);
+ if(!s||!op)return null;
+ if(op.type==='school-action'&&ops.length===1&&neutral.has(op.activity)&&!slotComplete&&
+    (sameDay||boundary))return {kind:'routine',request};
+ // The pre-camp calendar sometimes offers this exact finish-only sequence
+ // before its separate, mandatory transition-school-year action.
+ if(day.kind==='long-vacation'&&s.id==='vacation-day'&&!slotComplete&&boundary&&
+    ops.length===2&&op.type==='campus'&&op.activity==='rest'&&
+    ops[1].type==='finish-slot'&&ops[1].completedActivityIds?.length===0)return {kind:'finish',request};
+ if(op.type==='finish-slot'&&ops.length===1&&consumed&&!slotComplete&&
+    op.completedActivityIds?.length===0)return {kind:'finish',request};
+ if(ops.length===1&&op.type==='advance-time'&&op.steps===1&&op.planId===plan.id&&
+    slotComplete&&sameDay&&!boundary)return {kind:'advance',request};
+ return null;
+}

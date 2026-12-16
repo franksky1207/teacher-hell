@@ -16,7 +16,7 @@ async function fixture(){
  const start=createCareerOpening({candidate:createCandidate({seed:74,playerId:'teacher',schoolId:'school'}),
  seed:75,taipeiDate:'2026-11-06',difficulty:'normal',subject:'國文',careerKey:'19B-fixed-4'});
  let w=start;
- for(let i=0;i<4&&!tgCurrentCareerReservation(w);i++)w=prepareWorldOperation(w,nextProgression(w,{enableTGCareer:true}).request).world;
+ for(let i=0;i<32&&!tgCurrentCareerReservation(w);i++)w=prepareWorldOperation(w,nextProgression(w,{enableTGCareer:true}).request).world;
  const reservation=tgCurrentCareerReservation(w);
  const story=await loadTGCareerAvg(base,reservation,{fetcher});
  return {start,w,story,reservation};

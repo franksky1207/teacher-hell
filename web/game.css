@@ -722,7 +722,8 @@ button:active:not(:disabled){transform:translateY(0)}
 .avg-update-banner button{padding:.32rem .75rem;border:1px solid #f0c66c;border-radius:.45rem;background:#d49d35;color:#1b1507;font-weight:700;cursor:pointer}
 /* Formal P uses the same story frame as T/G, with private event context kept
    above the stage rather than occupying the authored body or dialogue panel. */
-.game--story .p-career-view{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:.2rem}
+.game--story .p-career-view{min-height:0;display:grid;grid-template-rows:minmax(0,1fr)}
+.game--story .p-career-view--has-tools{grid-template-rows:auto minmax(0,1fr);gap:.2rem}
 .p-career-view__status{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem;padding:.15rem .4rem;color:#fff1d8;font-size:.75rem;background:rgba(17,31,53,.78);border-radius:.45rem}
 .p-career-view__status button{margin-inline-start:auto;padding:.15rem .4rem;font-size:inherit}
 
@@ -794,4 +795,30 @@ button:active:not(:disabled){transform:translateY(0)}
  position:absolute;inset-inline-start:0;inset-block-start:0;
  display:block;inline-size:max-content;max-inline-size:none;
  visibility:hidden;pointer-events:none;white-space:pre;text-wrap:nowrap;
+}
+
+
+/* Formal T/G/P opening only; leave date and other AVG overlays untouched. */
+[data-story-title-covered]{visibility:hidden}
+.story-title-reveal{
+ position:fixed;inset:0;z-index:9;display:grid;grid-template-rows:minmax(0,1fr) auto;
+ justify-items:center;box-sizing:border-box;
+ padding:max(3.25rem,env(safe-area-inset-top)) max(.875rem,env(safe-area-inset-right))
+   max(.875rem,env(safe-area-inset-bottom)) max(.875rem,env(safe-area-inset-left));
+ color:#fff;background:radial-gradient(ellipse at center,rgba(8,15,27,.92),rgba(8,15,27,.68) 56%,rgba(8,15,27,.34));
+}
+.story-title-reveal[data-scene="waiting"],.story-title-reveal[data-scene="fallback"]{background:#0b1523}
+.story-title-reveal[data-scene="waiting"] h1{visibility:hidden}
+.story-title-reveal__body{
+ display:grid;align-items:safe center;justify-items:center;overflow:auto;min-height:0;
+ width:min(100%,36rem);width:min(100%,24ic,46rem);margin-block:.35rem;
+}
+.story-title-reveal h1{
+ margin:0;padding:.2em;max-width:100%;font-size:clamp(1.5rem,1.1rem + 1.7vmin,2.5rem);
+ font-weight:700;line-height:1.25;text-align:center;text-shadow:0 2px 8px #000,0 0 15px #000;
+ text-wrap:balance;line-break:strict;overflow-wrap:anywhere;
+}
+.story-title-reveal button{min-height:44px;max-width:100%;color:#fff;background:#1d314b}
+@media(max-height:430px){
+ .story-title-reveal h1{font-size:clamp(1.375rem,1.05rem + 1.5vmin,2rem)}
 }

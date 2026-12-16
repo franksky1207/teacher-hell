@@ -5,8 +5,8 @@ import {loadTransitionNarration} from './transition-narration.js';
 import {createNarrationLayout} from './narration-layout.js';
 import {academicTermStatus,academicSupportDueForWorld,academicState} from '../src/runtime/academics.js';
 import {nextEntranceOperations,entranceCalendarEnabled} from '../src/runtime/entrance.js';
-import {teachingTerm,assessmentCalendar} from '../src/calendar/calendar.js';
-import {journalRows as zeroDayRows} from '../src/runtime/history-query.js';
+import {teachingTerm,assessmentCalendar,nextPosition,planMode} from '../src/calendar/calendar.js';
+import {journalRows as zeroDayRows,firstJournalRow} from '../src/runtime/history-query.js';
 import {allowsArchivedSlotAction} from './archived-slot-view.js';
 import {applyRecorded} from '../src/runtime/recorded-delta.js';
 import {beginDraft,finishDraft} from '../src/runtime/tracked-cow.js';
@@ -44,6 +44,7 @@ import {renderPanelSettlement} from './panel-settlement-view.js';
 import {tgCareerProgress} from '../src/runtime/tg-career-state.js';
 import {createCalendarView,mountCalendarView} from './calendar-view.js';
 import {pAvgAction} from './p-story-avg.js';
+import {createStoryTitleReveal} from './story-title-reveal.js';
 import {loadPCareerStory,projectPCareerStory,makePCareerStoryRequest,pFestivalRecap} from './p-career-view.js';
 import {loadTGCareerAvg,projectTGCareerAvg,tgCareerPresentationKey,tgCareerAvgAction,tgCareerInteractionHandoff} from './tg-career-view.js';
 import {tgCurrentCareerReservation,tgCareerStatus} from '../src/runtime/tg-career-state.js';
@@ -64,7 +65,7 @@ import {createId} from '../src/contracts/foundation.js';
 import {PHASE20_TABS,renderPhase20Notebook,handleNotebookTabKey} from './phase20-notebook.js';
 import {focusDeskDialog} from './phase20-dialog.js';
 import {periodLabel} from './presentation.js';
-import {allowsRoutineButton,visibleRoutineChoices,zeroDayCard,ordinaryPool,ordinaryJournal,narrationRequestId,narrationDuration,narrationLine} from './ordinary-progression.js';
+import {allowsRoutineButton,visibleRoutineChoices,zeroDayCard,ordinaryPool,ordinaryCalendarAdmission,ordinarySpecialPool,ordinaryCommand,ordinaryJournal,narrationRequestId,narrationDuration,narrationLine} from './ordinary-progression.js';
 import {routineChoices,slotDisplayName,systemSceneContext,routineNotice,renderScheduledNotice,ceremonyNarrativePages,renderCeremonyNarrative,renderAftercareSummary,renderVacationPlanner,renderVacationSummary} from './system-calendar-view.js';
 import {renderStoryView} from './story-view.js';
 import {selectScene} from './scene-context.js';
@@ -89,12 +90,14 @@ import {weekday} from '../src/calendar/civil.js';
 import {SCHOOL_SUBJECTS} from '../src/runtime/story-text.js';
 
 const app=document.querySelector('#app');
+const storyTitleReveal=createStoryTitleReveal(document);
 const narrationLayout=createNarrationLayout(document);
 const gameWaiting=installGameWaiting(document.querySelector('#game-wait-underlay'));
 let resourceBlocked=false;
 navigator.serviceWorker?.addEventListener('message',event=>{
  if(event.source!==navigator.serviceWorker.controller||event.data?.type!=='player-resource-unavailable'||resourceBlocked)return;
  resourceBlocked=true;
+ storyTitleReveal.clear();
  gameWaiting.cancel();
  // A repair nudge must stay above any optional presentation and must
  // never acknowledge or continue its interrupted formal activity.
@@ -149,6 +152,7 @@ function warmFrames(currentFrame, frames){
  previewQueue.replace(tasks);
 }
 function clearPresentationBuffers(){
+ storyTitleReveal.clear();
  previewQueue.clear();careerPStories.clear();careerTGCache.clear();careerTGState=null;
  clearStoryArtCache();clearSceneImageCache();
 }
@@ -255,7 +259,7 @@ function schedulePCareerAction(world,next){
   button('重新檢查本時段','p-career-retry-auto');
  // A reload reads the committed store before selecting again.
  requestAnimationFrame(()=>whilePlayable('story',()=>{
-  if(screen!=='game'||!current||document.hidden||!document.hasFocus()||animationReturn||storyBusy||storyFinish||pVacationRunning||checkingView||recheckView||document.querySelector('.overlay,.career-animation-layer')||gameData()!==world)return;
+  if(screen!=='game'||!current||document.hidden||!document.hasFocus()||animationReturn||storyBusy||storyFinish||pVacationRunning||checkingView||recheckView||document.querySelector('.overlay,.career-animation-layer,.calendar-reveal,[data-story-title-reveal]')||gameData()!==world)return;
   const retry=nextProgression(world,progressionOptions);
   if(!(retry.automaticP||retry.automaticTG)||retry.request.id!==request.id)return;
   void executeProgress(request,{automaticP:true}).catch(()=>{});
@@ -264,6 +268,22 @@ function schedulePCareerAction(world,next){
 }
 const careerPStories=new Map();
 const careerPKey=(world,record)=>world.identity.attemptId+':'+record.occurrenceKey;
+const careerPTitleKey=(world,record)=>JSON.stringify(['P',world.identity.attemptId,record.occurrenceKey,record.storyId,pCareerStoryMetadata(record.storyId)?.sha256]);
+function storyTitleIdentity(world){
+ if(currentStory(world)||pendingPhase21dNarration(world)||failureResult(world)||careerResult(world))return null;
+ const p=currentPCareerStory(world);
+ if(p&&!p.completed&&!(p.category==='P6'&&pendingSchoolEvent(world)))
+  return {key:careerPTitleKey(world,p),kind:'P',opening:p.page===0};
+ const tg=tgCurrentCareerReservation(world);
+ if(!tg)return null;
+ const status=tgCareerStatus(world,tg);
+ return {key:tgCareerPresentationKey(world,tg),kind:tg.type,opening:status.started&&!status.confirmed};
+}
+function observeCommittedStory(before,after,request){
+ // The visual queue cannot invalidate or retry a successful save.
+ try{storyTitleReveal.observe(storyTitleIdentity(before),storyTitleIdentity(after),request.operations[0]?.type);}
+ catch(error){storyTitleReveal.clear();console.warn('無法確認開場標題',error);}
+}
 function careerPContent(world,record){
  const meta=pCareerStoryMetadata(record.storyId);
  if(!meta)return {error:'存檔中的 P 故事不在這次建置。'};
@@ -271,11 +291,12 @@ function careerPContent(world,record){
  if(careerPStories.has(key))return careerPStories.get(key);
  if(careerPStories.size>=12)careerPStories.delete(careerPStories.keys().next().value);
  const state={};careerPStories.set(key,state);
+ const target=slot,attempt=world.identity.attemptId,occurrence=record.occurrenceKey;
  // Keep networking separate from authoritative transaction progress.
  loadPCareerStory(document.baseURI,meta).then(story=>{state.story=story;},error=>{state.error=error.message;}).then(()=>{
-  if(screen!=='game'||!current||document.querySelector('.overlay'))return;
-  const shown=currentPCareerStory(gameData());
-  if(shown?.storyId===record.storyId)showGame();
+  if(screen!=='game'||!current||slot!==target||document.querySelector('.overlay'))return;
+  const live=gameData(),shown=currentPCareerStory(live);
+  if(live.identity.attemptId===attempt&&shown?.occurrenceKey===occurrence&&shown.storyId===record.storyId)showGame();
  });
  return state;
 }
@@ -290,10 +311,11 @@ function careerPViewport(world,record){
    const preview=projectPCareerStory(world,content.story,{...record,page,completed:false});
    return {entry:preview.scene.entry,view:preview.view};
   }));
-  const label=esc(content.story.title);
-  return {html:`<div class="p-career-view" data-p-career="${esc(record.storyId)}">
-   <div class="p-career-view__status"><strong>${label}</strong>${metadata}${replay?button('離開重播','p-career-close-replay'):''}</div>
-   ${renderStoryView(view)}</div>`,entry:scene.entry};
+  const tools=metadata+(replay?button('離開重播','p-career-close-replay'):'');
+  const title=!replay&&!record.completed&&currentPage===0?{key:careerPTitleKey(world,record),id:record.storyId,kind:'P',title:content.story.title}:null;
+  return {html:`<div class="p-career-view${tools?' p-career-view--has-tools':''}" data-p-career="${esc(record.storyId)}">
+   ${tools?'<div class="p-career-view__status">'+tools+'</div>':''}
+   ${renderStoryView(view)}</div>`,entry:scene.entry,title};
  }catch(error){
   return {html:`<div class="story story--idle" role="alert">故事暫時無法播放。</div>`,entry:null};
  }
@@ -345,8 +367,9 @@ function careerTGViewport(world,reservation){
   }
   warmFrames(projection,frames);
   return {...projection,html:'<div class="p-career-view" data-tg-career="'+esc(reservation.storyId)+'" data-tg-branch="'+esc(branch)+'">'+
-   '<div class="p-career-view__status"><strong>'+esc(loaded.story.detail.title)+'</strong></div>'+
-   renderStoryView(projection.view)+'</div>'};
+   renderStoryView(projection.view)+'</div>',
+   title:branch==='opening'&&projection.view.pageIndex===0?
+    {key,id:reservation.storyId,kind:reservation.type,title:loaded.story.detail.title}:null};
  }catch(error){
   return {entry:null,html:'<div class="story story--idle" role="alert">故事暫時無法播放。</div>'};
  }
@@ -387,6 +410,7 @@ const seed=()=>crypto.getRandomValues(new Uint32Array(1))[0];
 const value=displayPlayerValue;
 function panelBars(p,names){return `<div class="bars">${names.map(n=>`<div class="bar"><span>${n}</span><progress max="100" value="${p[n]}"></progress><span>${value(p[n],n)}</span></div>`).join('')}</div>`;}
 function set(html,track='school'){
+ storyTitleReveal.detach();
  const dock=document.querySelector('.music-dock');if(app.querySelector('.rescue-layer')&&dock)dock.inert=false;
  const next=document.createElement('template');
  next.innerHTML=html;
@@ -800,9 +824,11 @@ const pAftermath=pOccurrence?.status==='zero'&&pOccurrence.zeroLine?
  pRecord?.completed?'<p>本次故事已完成。 '+button('重播本次故事','p-career-replay')+'</p>'+recap:'';
 if(!pView&&!tgView)previewQueue.clear();
 const visualScene=tgView?tgView.entry:pView?pView.entry:selectScene({...sceneContext,sceneTag:visibleStory?.page?.scene??null,presentation:visibleStory?.page?.presentation??null});
-if(pendingDateReveal?.key===revealKey(w)&&!openingPage&&!done&&!failed&&!visibleStory&&!pView&&!tgView&&
+const title=tgView?.title??pView?.title;
+ const starting=storyTitleReveal.pending(title?.key);
+ if(pendingDateReveal?.key===revealKey(w)&&!openingPage&&!done&&!failed&&!visibleStory&&((!pView&&!tgView)||starting)&&
  !pendingPanelSettlement(w)&&!pendingSemesterReview(w)&&!inv?.pendingUse&&!inv?.supply.pending){
- showDateReveal(w,day,visualScene);return;
+ showDateReveal(w,day,starting?selectScene(sceneContext):visualScene);return;
 }
 app.dataset.sceneName=visualScene?.filename??'neutral';
 const lowRescueStates=inv?rescueCardEligibleStates(n.teacherStates):[];
@@ -814,9 +840,27 @@ if(p5Line)void sceneMounted.then(()=>{
  if(!ordinarySceneReady(p5Line))p5Line.replaceWith(p5BackgroundFallback());
  else resumeBackgroundProgress();
 });
-if(tgView?.evidence&&!careerTGState.seen.has(tgView.evidence.id)&&app.querySelector('[data-tg-career] .story-view'))
- careerTGState.seen.set(tgView.evidence.id,tgView.evidence);
-if(visibleStory||pView||tgView)void mountStoryPortraits(app);if(!done&&!openingPage)showPanelSettlement(w);showPendingReview();if(!openingPage&&!visibleStory&&!pView&&!tgView&&!done&&!failed)syncRescueDialogs(w);
+const evidenceState=careerTGState,owner=current,targetSlot=slot;
+ const stillCurrent=()=>current===owner&&slot===targetSlot&&screen==='game'&&gameData()===w;
+ const markStorySeen=()=>{
+  if(stillCurrent()&&evidenceState&&careerTGState===evidenceState&&tgView?.evidence&&
+     app.querySelector('[data-tg-career] .story-view')&&!evidenceState.seen.has(tgView.evidence.id))
+   evidenceState.seen.set(tgView.evidence.id,tgView.evidence);
+ };
+ if(visibleStory||pView||tgView)void mountStoryPortraits(app);
+ if(!done&&!openingPage)showPanelSettlement(w);showPendingReview();
+ if(!openingPage&&!visibleStory&&!pView&&!tgView&&!done&&!failed)syncRescueDialogs(w);
+ if(starting){
+  const playable=()=>!resourceBlocked&&gameDevice.allowed()&&!document.hidden&&document.hasFocus()&&
+   !checkingView&&!recheckView&&!storyBusy&&!progressWriteBusy&&!animationReturn&&
+   !app.querySelector('.overlay,.rescue-layer,.calendar-reveal');
+  // A formal stop opened by the original flow remains above the opening.
+  // Do not expose/acknowledge the underlying first page before its reveal.
+  if(app.querySelector('.overlay,.rescue-layer')){
+   const hidden=app.querySelector('.p-career-view');if(hidden){hidden.inert=true;hidden.setAttribute('aria-hidden','true');hidden.dataset.storyTitleCovered='';}
+  }else storyTitleReveal.mount({meta:title,main:app.querySelector('main.game'),scene:sceneMounted,
+   current:stillCurrent,playable,presented:markStorySeen});
+ }else markStorySeen();
 if(!openingPage&&!failed&&!done&&!visibleStory&&!pView&&!tgView&&!rescueCardSupplyOpportunity(w)&&!app.querySelector('.overlay,.rescue-layer'))
  showCareerMilestone(w,{allowDaily:dailyAnimationEnabled()});
 if(done&&current.snapshot().payload.graduationStage==='sealed'){
@@ -931,39 +975,51 @@ function ordinaryAcademicStop(w,day){
  return false;
 }
 function ordinaryStep(w,next,day){
- const formalDay=pDay(w.position.date),category=formalDay.category;
- const pool=category==='P5'?null:ordinaryPool(day,w.position.slotId);
- if(category==='P5'?w.position.slotId!=='p8':!pool||!['TG','P1'].includes(category))return null;
- const plan=runtimePlan(w);
- if(!isIntegratedDirectCareer(w)||plan.vacation||
-    pendingSchoolEvent(w)||tgCareerProgress(w,true).consumed||pCareerConsumesSlot(w)||
-    next.status!=='action'||next.automaticP||next.automaticTG||currentZeroDay(w,next,day)||
-    next.request.operations.length!==1||ordinaryAcademicStop(w,day))return null;
- if(category==='P5'){
-  if(requestedBoundary(w,next.request,day)||pendingPanelSettlement(w)||
-     pendingSemesterReview(w)||pendingPhase21dNarration(w)||currentPCareerStory(w)||tgCareerProgress(w,true).blocked||
-     pendingDateReveal?.key===revealKey(w)||rescueCardSupplyOpportunity(w))return null;
-  const inv=rescueCardInventory(w);
-  if(inv?.pendingUse||inv?.supply.pending)return null;
-  const activity=day.activities.find(a=>a.id===formalDay.poolRef);
-  const code=activity&&Object.hasOwn(p5TransitionAnimationCodes,activity.kind)&&p5TransitionAnimationCodes[activity.kind];
-  // A cold import past the animation lacks this proof if the local seen
-  // receipt is missing. Keep the ordinary manual control in that case.
-  const seen=key=>animationJournal.state(w.identity.careerId,key)==='seen';
-  if(!code||!seen(code+'/'+activity.id)||milestoneCareerAnimations(w).some(cue=>!seen(cue.key)))return null;
-  ordinaryWitness=ordinaryJournal(w,ordinaryWitness);
-  return p5TransitionStep({world:w,day,next,occurrence:currentPCareerOccurrence(w),
-   dayRows:zeroDayRows(w,w.position.date,'date'),journal:ordinaryWitness,
-   scene:selectScene(systemSceneContext(day,w.position.slotId)),animationResolved:true});
+ const position=w.position,plan=runtimePlan(w),{attemptId}=w.identity,date=position.date,slotId=position.slotId;
+ if(!isIntegratedDirectCareer(w)||plan.vacation||next.status!=='action'||next.automaticP||next.automaticTG||
+    pendingPanelSettlement(w)||pendingPhase21dNarration(w)||next.weekly||next.settlement||
+    pendingDateReveal?.key===revealKey(w)||rescueCardSupplyOpportunity(w))return null;
+ const inv=rescueCardInventory(w);
+ if(inv?.pendingUse||inv?.supply.pending)return null;
+ const formalDay=pDay(date),{category,poolRef}=formalDay,tg=tgCareerProgress(w,true),p=currentPCareerStory(w);
+ if(tg.blocked||p&&!p.completed||pendingSchoolEvent(w)||currentZeroDay(w,next,day))return null;
+ // Academic close/support is part of the authoritative finish receipt. Use
+ // no incidental narration at that edge; the next render observes the actual
+ // review, rescue or other required stop before anything can advance.
+ const academicEdge=slotId===day.slots.at(-1)?.id&&ordinaryAcademicStop(w,day);
+ const dayRows=day.activities.length?zeroDayRows(w,date,'date'):[];
+ if(ordinaryCalendarAdmission({day,slotId,category,poolRef,dayRows,attemptId}))return null;
+ const ceremony=aftercareWindow(w);
+ if(date===ceremony?.ceremonyDate){
+  const summary=w.extensions['teacher-hell/world'].facts.findLast(f=>f.data.graduationSummary)?.data.graduationSummary;
+  if(!summary||ceremonyPage<(summary.representatives?.length??0))return null;
  }
- const {request}=next,op=request.operations[0];
- const isFinish=op.type==='school-action'&&allowsRoutineButton(day,request);
- const afterFinish=op.type==='advance-time'&&op.steps===1&&!requestedBoundary(w,request,day);
- if(!isFinish&&!afterFinish)return null;
+ const boundary=requestedBoundary(w,next.request,day);
+ const sameDay=day.slots.at(-1)?.id!==slotId&&
+   nextPosition(position,plan.startYear,planMode(plan),plan.calendarVersion).date===date;
+ const complete=!!firstJournalRow(w,plan.cursor,h=>h.type==='slot-complete'&&h.attemptId===attemptId,'cursor');
+ const command=ordinaryCommand({next,position,plan,day,boundary,slotComplete:complete,consumed:tg.consumed||pCareerConsumesSlot(w),sameDay});
+ if(!command)return null;
+ const {request}=command;
+ const occurrence=currentPCareerOccurrence(w);
+ if(category==='P5'&&command.kind==='routine'&&slotId==='p8'){
+  const activity=day.activities.find(a=>a.id===poolRef);
+  const code=activity&&Object.hasOwn(p5TransitionAnimationCodes,activity.kind)&&p5TransitionAnimationCodes[activity.kind];
+  const seen=key=>animationJournal.state(w.identity.careerId,key)==='seen';
+  if(code&&seen(code+'/'+activity.id)&&!milestoneCareerAnimations(w).some(cue=>!seen(cue.key))){
+   ordinaryWitness=ordinaryJournal(w,ordinaryWitness);
+   const choice=p5TransitionStep({world:w,day,next,occurrence,dayRows,journal:ordinaryWitness,
+    scene:selectScene(systemSceneContext(day,slotId)),animationResolved:true});
+   if(choice)return choice;
+  }
+ }
+ if(command.kind!=='routine')return {request};
+ const original=['TG','P1'].includes(category)?ordinaryPool(day,slotId):null;
+ const pool=academicEdge?null:original??ordinarySpecialPool({day,slotId,category,poolRef,zeroLine:occurrence?.status==='zero'&&occurrence.zeroLine});
+ const operation=finishAtBoundary(w,day,request);
+ if(!pool)return {request:operation};
  ordinaryWitness=ordinaryJournal(w,ordinaryWitness);
- if(afterFinish&&(ordinaryWitness.cursor!==plan.cursor||ordinaryWitness.pool!==pool))return null;
- return {pool,index:afterFinish?ordinaryWitness.index:ordinaryWitness.counts[pool],afterFinish,
-  request:isFinish?{...finishAtBoundary(w,day,request),id:narrationRequestId(request.attemptId,request.expectedRevision,pool)}:request};
+ return {pool,index:ordinaryWitness.counts[pool],request:{...operation,id:narrationRequestId(request.attemptId,request.expectedRevision,pool)}};
 }
 function ordinarySceneReady(node){
  const expected=node.dataset.p5Transition;
@@ -977,9 +1033,8 @@ function p5BackgroundFallback(){
 function ordinaryCanSend(run){
  return ordinaryRun===run&&screen==='game'&&current&&gameData()===run.world&&sameToken(run.token,displayedToken)&&
   !resourceBlocked&&gameDevice.allowed()&&!document.hidden&&document.hasFocus()&&!checkingView&&!recheckView&&
-  !animationReturn&&!storyBusy&&!pVacationRunning&&!app.querySelector('.overlay,.rescue-layer,.career-animation-layer,.calendar-reveal')&&
-  run.node.isConnected&&ordinarySceneReady(run.node)&&
-  (!run.node.dataset.p5Transition||!app.querySelector('[data-story-title-reveal],.game--active-dialogue'));
+  !animationReturn&&!storyBusy&&!storyFinish&&!progressWriteBusy&&!pVacationRunning&&!app.querySelector('.overlay,.rescue-layer,.career-animation-layer,.calendar-reveal,[data-story-title-reveal],.game--active-dialogue')&&
+  run.node.isConnected&&ordinarySceneReady(run.node);
 }
 function ordinaryError(error,world){
  ordinaryFailure={attemptId:world.identity.attemptId,message:error.message};
@@ -988,7 +1043,7 @@ function ordinaryError(error,world){
 function resumeBackgroundProgress(){
  if(animationReturn||storyFinish||screen!=='game'||!current||currentArchive()||storyBusy||
   resourceBlocked||!gameDevice.allowed()||document.hidden||!document.hasFocus()||checkingView||recheckView||
-  pVacationRunning||app.querySelector('.overlay,.rescue-layer,.calendar-reveal'))return;
+  pVacationRunning||app.querySelector('.overlay,.rescue-layer,.calendar-reveal,[data-story-title-reveal]'))return;
  if(app.querySelector('[data-p-career-auto]')){
   const w=gameData(),next=nextProgression(w,progressionOptions);
   if(next.automaticP||next.automaticTG)schedulePCareerAction(w,next);
@@ -1002,27 +1057,27 @@ function kickOrdinary(){
  if(!step||!ordinarySceneReady(node))return;
  const run={node,world,token:displayedToken,timer:null};ordinaryRun=run;
  if(!ordinaryCanSend(run)){pauseOrdinary();return;}
- void loadTransitionNarration(step.pool).then(lines=>{
+ const schedule=line=>{
   if(!ordinaryCanSend(run)){if(ordinaryRun===run)pauseOrdinary();return;}
-  const line=narrationLine(step.pool,step.index,lines);
-  narrationLayout.show(node.querySelector('[data-narration-copy]'),line);
-  // Measure from the first visible paint. Reload on the same completed
-  // slot retains the same line and need not repeat its already-earned dwell.
+  if(line)narrationLayout.show(node.querySelector('[data-narration-copy]'),line);
+  // Still pass through the same visible, current frame & single-flight owner.
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
    if(!ordinaryCanSend(run)){if(ordinaryRun===run)pauseOrdinary();return;}
    run.timer=setTimeout(async()=>{
     if(!ordinaryCanSend(run)){if(ordinaryRun===run)pauseOrdinary();return;}
-    try{
-     const outcome=await executeProgress(step.request,{ordinary:true});
-     if(outcome!=='confirmed')return;
-    }catch(error){ordinaryError(error,world);}
+    try{await executeProgress(step.request,{ordinary:true});}
+    catch(error){ordinaryError(error,world);}
     finally{
      if(ordinaryRun===run)pauseOrdinary();
      if(!ordinaryFailure&&!document.hidden)kickOrdinary();
     }
-   },step.afterFinish?0:narrationDuration(line));
+   },line?narrationDuration(line):0);
   }));
- }).catch(error=>{if(ordinaryRun===run){pauseOrdinary();ordinaryError(error,world);}});
+ };
+ if(!step.pool){schedule(null);return;}
+ void loadTransitionNarration(step.pool).then(lines=>schedule(narrationLine(step.pool,step.index,lines)))
+  .catch(error=>{if(ordinaryRun===run){pauseOrdinary();ordinaryError(error,world);}});
+
 }
 function finishAtBoundary(w,day,request){
  return requestedBoundary(w,request,day)?finishBeforeBoundary(request,day.slots.at(-1)):request;
@@ -1041,8 +1096,13 @@ function progressionControls(w){
  if(ordinaryFailure?.attemptId===w.identity.attemptId)return '<p role="alert">'+esc(ordinaryFailure.message)+'</p>'+button('重新檢查並繼續','retry-ordinary');
  if(dayEnd)return '<section data-tg-career-zero class="daily-line" aria-label="日末旁白"><h3>'+esc(dayEnd.date)+'</h3><p><span data-narration-copy>'+esc(dayEnd.line)+'</span></p>'+boundaryButton('day')+'</section>';
  const boundary=requestedBoundary(w,next.request,day);
- if(boundary&&next.request.operations[0].type==='advance-time')return boundaryButton(boundary);
+ if(boundary&&next.request.operations[0].type==='advance-time'){
+  const plan=runtimePlan(w);
+  const configure=!plan.vacation&&day.kind==='long-vacation'&&pDay(w.position.date).category==='P2'?vacationControls(w):'';
+  return boundaryButton(boundary)+configure;
+ }
  const step=ordinaryStep(w,next,day);
+ if(step&&!step.pool)return '<span hidden data-ordinary-line></span>';
  if(step)return '<p data-ordinary-line'+(step.scene?' data-p5-transition="'+esc(step.scene)+'"':'')+
   ' class="daily-line"><span data-narration-copy></span></p>';
  const choices=visibleRoutineChoices(day,routineChoices(next,w.position.slotId,tgCareerProgress(w,true).zeroLine));
@@ -1389,6 +1449,7 @@ async function executeProgress(request,{automaticP=false,ordinary=false,firstRev
   if(!record?.payload?.world||record.token?.attemptId!==token?.attemptId||
       record.payload.world.extensions['teacher-hell/world'].revision!==request.expectedRevision+1)
    throw Object.assign(Error('尚未確認交易結果，請重新檢查存檔。'),{code:'UNKNOWN'});
+  observeCommittedStory(previousWorld,record.payload.world,request);
   current={snapshot:()=>record};
   queueReveal(record);showGame();
   const latest=gameData().extensions['teacher-hell/world'].history.findLast(h=>h.type==='annual-success'||h.type==='annual-failure')?.id??null;
@@ -1406,7 +1467,10 @@ async function executeProgress(request,{automaticP=false,ordinary=false,firstRev
      const committed=state?.commits.at(-1);
      // A missing ACK is only recovered when the issued command actually owns
      // the newest durable revision. Never resend the next-day command blindly.
-     if(shouldReveal&&record.token?.attemptId===token?.attemptId&&state?.revision===request.expectedRevision+1&&committed?.id===request.id){
+     if(record.token?.attemptId===token?.attemptId&&state?.revision===request.expectedRevision+1&&committed?.id===request.id){
+      if(ordinary)ordinaryFailure=null;
+      if(automaticP)pAutoFailure=null;
+      observeCommittedStory(previousWorld,record.payload.world,request);
       queueReveal(record);showGame();return 'confirmed';
      }
     }
@@ -1571,7 +1635,7 @@ async function actRescue(action){
 function close(){if(app.querySelector('.rescue-layer')){if(app.querySelector('[data-rescue-kind="options"],[data-rescue-kind="reminder"]'))void deferRescue().catch(error=>alert(error.message));return;}clearRosterArt();if(app.querySelector('[data-panel-settlement]'))return;if(current&&!currentArchive()&&!failureResult(gameData())&&!careerResult(gameData())&&pendingSemesterReview(gameData())&&document.querySelector('.overlay .notebook-reviews'))return;const layer=document.querySelector('.overlay'),wasCalendar=layer?.querySelector('.career-calendar'),wasVacation=layer?.querySelector('[data-vacation-summary]');
  const topic=layer?.querySelector('.phase20-notebook');if(topic){notebookActionEpoch++;notebookScroll.set(topic.dataset.notebookTopic,topic.querySelector('.phase20-notebook__content')?.scrollTop??0);rememberRoster(topic.querySelector('.notebook-person-list'));}
  layer?.remove();const recover=returnDeskFocus;returnDeskFocus=null;recover?.();
- if(screen==='game'&&current&&(wasVacation||app.querySelector('[data-tg-career-loading]')))showGame();
+ if(screen==='game'&&current&&(wasVacation||app.querySelector('[data-tg-career-loading],[data-story-title-covered]')))showGame();
  if(wasCalendar)app.querySelector('[data-action=calendar]')?.focus();
  resumeBackgroundProgress();}
 async function submitSummerNode(nodeId){
@@ -2004,7 +2068,7 @@ app.addEventListener('change',async event=>{
  }catch(error){alert('查詢失敗：'+error.message);}
 });
 app.addEventListener('click',async event=>{
- if(animationReturn){event.preventDefault();return;}
+ if(animationReturn||app.querySelector('[data-story-title-reveal]')){event.preventDefault();return;}
  if(resourceBlocked||!gameDevice.allowed())return;
  const heat=event.target.closest('.roster-heat > summary')?.parentElement;
  if(heat&&!heat.open&&current&&screen==='game'){

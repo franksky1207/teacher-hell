@@ -22,7 +22,8 @@ test('formal daily boundary covers camp, term, ordinary holiday, six festival da
 });
 test('weekly vacation uses the canonical segment and does not label same-week steps',()=>{
  const d=day('2026-08-17');
- assert.equal(d.kind,'long-vacation');assert.equal(kind(d),null);
+ assert.equal(d.kind,'long-vacation');assert.equal(kind(d),'day');
+ assert.equal(boundaryKind({date:d.date,slotId:d.slots[0].id},{...plan,vacation:{id:'accepted'}},d,advance),null);
  const end=day(d.segment.end);assert.equal(kind(end),'week');
  assert.equal(kind(d,{operations:[{type:'p-draw'}]}),null);
 });

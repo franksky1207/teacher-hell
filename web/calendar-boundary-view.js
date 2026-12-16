@@ -1,3 +1,4 @@
+import {pDay} from '../src/runtime/p-career.js';
 import {calendarDay,gradeAt,nextPosition,planMode,yearData} from '../src/calendar/calendar.js';
 import {dayNumber} from '../src/calendar/civil.js';
 
@@ -11,9 +12,9 @@ export function boundaryKind(position,plan,day,request){
  if(position.date==='2029-06-29')return null; // existing end-of-career settlement, not a time button
  const at=nextPosition(position,plan.startYear,planMode(plan),plan.calendarVersion);
  if(at.date===position.date)return null;
- if(day.kind!=='long-vacation')return 'day';
+ if(day.kind!=='long-vacation'||pDay(position.date).category==='P4')return 'day';
  const following=calendarDay(at.date,gradeAt(at.date,plan.startYear),plan.calendarVersion);
- return following.segment?.id===day.segment?.id?null:'week';
+ return following.segment?.id===day.segment?.id?(plan.vacation?null:'day'):'week';
 }
 
 /** The player already confirmed the source slot; never confirm a date for them. */

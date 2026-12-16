@@ -3,9 +3,13 @@ const id = "P23-00-01";
 const title = "夜間擲骰";
 const caption = "今晚，會發生什麼？";
 const seconds = 3;
-const settleTimes = [1.46, 1.65, 1.80];
-const launchTimes = [0.34, 0.41, 0.48];
-const holdAt = 2.83;
+// One contact timeline for both orientations and the Web Audio score.
+const tracks = [
+  { entry:.11, landing:[.52,.759,.939], ticks:[1.097,1.245], stop:1.462, yaw:-.31, skew:-.23, turns:2.00 },
+  { entry:.15, landing:[.601,.846,1.021], ticks:[1.160,1.327], stop:1.641, yaw:.21, skew:.17, turns:2.25 },
+  { entry:.19, landing:[.679,.938,1.109], ticks:[1.257,1.474], stop:1.797, yaw:-.12, skew:-.16, turns:2.38 },
+];
+const revealAt=1.849, verdictAt=2.305, holdAt=2.87;
 const PI = Math.PI;
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const ramp = (t, a, b) => clamp((t - a) / (b - a));
@@ -85,35 +89,46 @@ function haze(c, x, y, rx, ry, color, alpha) {
   g.addColorStop(0, color); g.addColorStop(1, "transparent");
   c.fillStyle = g; oval(c, 0, 0, 1, 1); c.fill(); c.restore();
 }
-function bounce(u) {
-  const beats = [[0,.38,.94],[.38,.66,.39],[.66,.86,.16],[.86,1,.051]];
-  for (const [from, to, h] of beats) if (u >= from && u < to) {
-    const k = ramp(u, from, to);
-    return h * 4 * k * (1 - k);
-  }
-  return 0;
+function orbit(v, yaw, tilt, skew, twist) {
+  // A mainly forward tumble, with slight variation in launch angle and yaw.
+  return az(az(ax(az(v,-skew),tilt),skew),yaw+twist);
 }
-function pose(t, i, pip, L) {
-  const u = ramp(t, launchTimes[i], settleTimes[i]);
-  const slide = 1 - (1 - u) ** 2.6;
-  const roll = (1 - u) ** 1.75;
-  const sign = i === 1 ? -1 : 1;
-  const yaw = [-.20, .17, -.14][i];
-  const spin = (v) => {
-    v = upright[pip](v);
-    v = ay(v, sign * roll * (5.1 + i * .35));
-    v = ax(v, roll * (10.5 - i * .64));
-    return az(v, yaw + sign * roll * (3 + i * .85));
-  };
-  const [x, y, s] = L.lanes[i];
-  const drift = L.drift[i];
-  return { x: x + (1-slide)*drift, y: y + (1-slide)*L.approach + sin(PI*u)*L.arc*(i === 1 ? .4 : 1),
-    s, spin, rise: bounce(u), alpha: step(t, launchTimes[i] - .035, launchTimes[i] + .12) };
+const contactVertices = mesh.flatMap(m=>m.points);
+function pose(t,i,pip,L) {
+  const q=tracks[i], [first,second,third]=q.landing;
+  if(t<q.entry) return null;
+  const air=ramp(t,q.entry,first), on=ramp(t,first,q.stop);
+  const [tx,ty,s]=L.lanes[i];
+  // Entry and runout are position/velocity continuous at the first impact
+  // (Hermite entry, cubic roll-out). Later motion is contact-driven.
+  const run=[69,79,74][i], away=run*(1-on)**3;
+  const span=first-q.entry, slope=3*run/(q.stop-first)*span;
+  const t2=air*air, t3=t2*air;
+  const start=L.entry-ty-run;
+  const approach=(2*t3-3*t2+1)*start+(t3-2*t2+air)*(-1.28*start)+(t3-t2)*(-slope);
+  const lane=[-.38,.46,-.20][i]*s;
+  const y=ty+(t<first?run+approach:away);
+  const x=tx+lane*(1-on)**2+sin(on*PI)*[.29,-.31,.37][i]*s;
+  const size=s*(1+.16*clamp((y-ty)/(L.edge-ty)));
+  let rise=0;
+  if(t<first) rise=.86*(1-air)*(.76+air*1.7);
+  else if(t<second) rise=4*.54*ramp(t,first,second)*(1-ramp(t,first,second));
+  else if(t<third) rise=4*.20*ramp(t,second,third)*(1-ramp(t,second,third));
+  else if(t<q.ticks[0]) rise=4*.067*ramp(t,third,q.ticks[0])*(1-ramp(t,third,q.ticks[0]));
+  const sign=-1;
+  const skid=(1-on)**2.05;
+  const slopeTheta=sign*PI*q.turns*2.05/(q.stop-first)*span;
+  const roll=t<first ? sign*PI*q.turns + (1-air)*slopeTheta : sign*PI*q.turns*skid;
+  const rock=ramp(t,q.ticks[1],q.stop);
+  const wobble=.17*sin(rock*2*PI)*sin(rock*PI);
+  const twist=[-.51,.48,-.43][i]*(1-on)**1.7+.07*(second>t?sin(air*PI):0);
+  const spin=v=>orbit(upright[pip](v),q.yaw,roll+wobble,q.skew,twist);
+  const support=-Math.min(...contactVertices.map(v=>spin(v)[2]));
+  return {x,y,s:size,spin,rise,support,alpha:1, desk:1-step(y,L.edge-46,L.edge)};
 }
 function paintDie(c, q) {
-  const { x, y, s, spin, rise, alpha } = q;
+  const { x, y, s, spin, rise, support:offset, alpha, desk } = q;
   if (!alpha) return;
-  const offset = -Math.min(...mesh.flatMap((m) => m.points.map((v) => spin(v)[2])));
   const screen = (v) => {
     const [a,b,d] = spin(v);
     return [x + a*s, y + (b*VIEW[2] - (d + offset + rise)*VIEW[1])*s];
@@ -121,10 +136,10 @@ function paintDie(c, q) {
   c.save(); c.globalAlpha *= alpha;
 
   // Contact shadow tightens again on each bounce. Warm light comes from upper left in both plates.
-  haze(c, x+s*.36, y+s*.13, s*(1.72+rise*.64), s*(.68+rise*.38), "#0a0809", .76/(1+rise));
-  haze(c, x+s*.15, y+s*.05, s*1.03, s*.30, "#100909", .38/(1+rise*2));
+  haze(c, x+s*.36, y+s*.13, s*(1.72+rise*.64), s*(.68+rise*.38), "#0a0809", desk*.76/(1+rise));
+  haze(c, x+s*.15, y+s*.05, s*1.16, s*.36, "#100909", desk*.56/(1+rise*2));
   c.globalCompositeOperation = "screen";
-  haze(c, x-s*.24, y+s*.13, s*1.65, s*.41, "#a26736", .17/(1+rise));
+  haze(c, x-s*.24, y+s*.13, s*1.65, s*.41, "#a26736", desk*.17/(1+rise));
   c.globalCompositeOperation = "source-over";
 
   const visible = mesh.map((m) => {
@@ -135,14 +150,14 @@ function paintDie(c, q) {
     const points = m.points.map(screen);
     const shine = Math.max(0, dot(n, light));
     const top = Math.max(0, n[2]);
-    const col = 102 + 107*shine+27*top;
-    const hi = [col+18,col+2,col-20], lo = [col-4,col-22,col-47];
+    const col = 89 + 119*shine+29*top;
+    const hi = [col+25,col+16,col+1], lo = [col-8,col-25,col-46];
     const toRGB=(x)=>"rgb("+x.map((v)=>Math.max(0,Math.min(255,Math.round(v)))).join(",")+")";
     const xs = points.map(v=>v[0]), ys = points.map(v=>v[1]);
     const grad=c.createLinearGradient(Math.min(...xs),Math.min(...ys),Math.max(...xs)+.001,Math.max(...ys)+.001);
     grad.addColorStop(0, toRGB(hi)); grad.addColorStop(.70,toRGB(lo.map((v,i)=>mix(hi[i],v,.64)))); grad.addColorStop(1,toRGB(lo));
     polygon(c, points); c.fillStyle=grad; c.fill();
-    c.lineWidth = .67; c.strokeStyle=toRGB(lo); c.stroke();
+    c.lineWidth = .72; c.strokeStyle=m.point?toRGB(lo):toRGB(hi); c.stroke();
 
     if (!m.point) continue;
     // Pips share the face plane, so they foreshorten and flip with the cube.
@@ -162,10 +177,10 @@ function paintDie(c, q) {
 }
 
 const layouts = {
-  desktop: { w:1600,h:900, lanes:[[536,528,59],[800,550,62],[1064,531,59]],
-    drift:[-252,14,246],approach:96,arc:-30,capY:340,totalY:633,statusY:739 },
-  mobile: { w:900,h:1600, lanes:[[231,974,52],[450,1004,57],[669,978,52]],
-    drift:[-112,12,113],approach:145,arc:-49,capY:714,totalY:1120,statusY:1258 },
+  desktop: { w:1600,h:900, lanes:[[480,527,59],[800,550,62],[1120,528,59]],
+    entry:1140,edge:792,capY:329,totalY:649,statusY:755 },
+  mobile: { w:900,h:1600, lanes:[[186,963,50],[450,993,54],[714,966,50]],
+    entry:1810,edge:1600,capY:667,totalY:1127,statusY:1263 },
 };
 function drawText(c,x,y,s,text,color,opacity) {
   if(opacity<=0)return;
@@ -196,30 +211,29 @@ function paintFrame(c, image, t, l, result) {
   try {
     c.resetTransform();
     c.globalAlpha=1; c.globalCompositeOperation="source-over";
-    const tight = 1 + .024*step(t,0,1.7);
-    c.drawImage(image,-w*(tight-1)/2,-h*(tight-1)*.57,w*tight,h*tight);
+    c.drawImage(image,0,0,w,h);
     const shade=c.createLinearGradient(0,h*.46,0,h);
     shade.addColorStop(0,"transparent");shade.addColorStop(.45,"#110b140a");shade.addColorStop(1,"#0c0914e8");
     c.fillStyle=shade;c.fillRect(0,h*.46,w,h*.54);
 
-    const finish=step(t,2.34,2.75);
+    const finish=step(t,verdictAt,2.67);
     if (!result.success && finish>0) {
       const cool=c.createLinearGradient(0,h*.33,0,h*.93);
-      cool.addColorStop(0,"transparent");cool.addColorStop(.43,"#182034ba");cool.addColorStop(1,"#13172976");
-      c.save();c.globalAlpha=.37*finish;c.fillStyle=cool;c.fillRect(0,h*.33,w,h*.67);c.restore();
+      cool.addColorStop(0,"transparent");cool.addColorStop(.43,"#192339d1");cool.addColorStop(1,"#121a307d");
+      c.save();c.globalAlpha=.51*finish;c.fillStyle=cool;c.fillRect(0,h*.33,w,h*.67);c.restore();
     }
     c.globalCompositeOperation="screen";
     haze(c,w*.48,l.lanes[1][1]-28,w*.34,h*.15,"#9f602e",.31*step(t,0,.38)*(1-.38*finish));
-    haze(c,w*.51,l.lanes[1][1]-44,w*.40,h*.17,result.success?"#bf8239":"#4e546d",finish*(result.success?.53:.22));
+    haze(c,w*.51,l.lanes[1][1]-44,w*.40,h*.17,result.success?"#bf8239":"#4e546d",finish*(result.success?.73:.18));
     c.globalCompositeOperation="source-over";
 
-    const dice = result.dice.map((v,i)=>pose(t,i,v,l)).sort((a,b)=>a.y-b.y);
+    const dice = result.dice.map((v,i)=>pose(t,i,v,l)).filter(Boolean).sort((a,b)=>a.y-b.y);
     for(const die of dice) paintDie(c,die);
     motes(c,t,l,result.success,step(t,1.81,2.02)*(1-step(t,2.37,2.82))*(result.success?.83:.30));
 
     const intro=step(t,.03,.34)*(1-step(t,1.35,1.73));
     drawText(c,w/2,l.capY+8*(1-intro),l===layouts.mobile?43:42,caption,"#fff0d7",intro);
-    const revealed=step(t,1.85,2.14);
+    const revealed=step(t,revealAt,2.10);
     if(revealed>0) {
       const statusColor=result.success?"#f9d697":"#e1dbe7";
       const y=l.totalY+9*(1-revealed);
@@ -237,7 +251,12 @@ function paintFrame(c, image, t, l, result) {
 /** Bind one authoritative outcome; replay the same object without rolling again. */
 export function createDiceRoll(dice) {
   const result = getDiceRollResult(dice);
-  const item = { id, title, caption, seconds, result };
+  const item = {
+    id, title, caption, seconds, result,
+    sound(ctx, when=ctx.currentTime, destination=ctx.destination) {
+      return playSound(ctx, when, destination, result.success);
+    },
+  };
   for (const [name, layout] of Object.entries(layouts)) {
     item[name] = Object.freeze({
       src: new URL(`../../../assets/private-time/${name}/00-dice-roll/p23-00-01.webp`, import.meta.url).href,
@@ -245,4 +264,104 @@ export function createDiceRoll(dice) {
     });
   }
   return Object.freeze(item);
+}
+
+
+// Original foley synthesis: a short resin click, damped walnut modes and
+// a little broadband contact noise. Nothing is fetched or shared with music.
+const activeSound = new WeakMap();
+const sampleCache = new WeakMap();
+function foley(ctx) {
+  const cached=sampleCache.get(ctx);
+  if(cached) return cached;
+  function make(duration,fn) {
+    const b=ctx.createBuffer(1,Math.ceil(duration*ctx.sampleRate),ctx.sampleRate);
+    const a=b.getChannelData(0);
+    let seed=0x497a12bd, lp=0;
+    for(let i=0;i<a.length;i++){
+      seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;
+      const white=(seed>>>0)/2147483648-1;
+      lp+=(white-lp)*.20;
+      const t=i/ctx.sampleRate;
+      a[i]=fn(t,white,lp)*Math.min(1,t*14000,(duration-t)*220);
+    }
+    return b;
+  }
+  const ring=(t,f,k)=>sin(2*PI*f*t)*Math.exp(-t*k);
+  const contact=make(.144,(t,n,lp)=>
+    .39*ring(t,183,47)+.224*ring(t,363,67)+.140*ring(t,728,104)
+    +.150*ring(t,1847,205)+.096*ring(t,2735,313)
+    +(.36*lp+.16*(n-lp))*Math.exp(-t*173));
+  const clack=make(.088,(t,n,lp)=>
+    .18*ring(t,305,69)+.23*ring(t,504,93)+.19*ring(t,1230,140)
+    +.12*ring(t,3101,235)+(.36*lp+.17*(n-lp))*Math.exp(-t*205));
+  const grain=make(.24,(t,n,lp)=>
+    (.48*lp+.12*n)*(.6+.4*sin(2*PI*37*t)**2)*Math.exp(-t*17)
+    +.10*ring(t,190,25));
+  // Felt-damped bronze and softly struck wood, respectively.
+  const bell=make(.5,(t)=>.45*ring(t,587.33,11)+.19*ring(t,1177,17)
+    +.08*ring(t,1758,26)+.051*ring(t,2493,37));
+  const felt=make(.44,(t,n,lp)=>.46*ring(t,174.61,16)+.22*ring(t,261.63,23)
+    +.11*ring(t,696,42)+.14*lp*Math.exp(-t*82));
+  const data={contact,clack,grain,bell,felt};
+  sampleCache.set(ctx,data);
+  return data;
+}
+
+/**
+ * Same host-owned Web Audio contract as the private-time sound scenes:
+ * schedule on the host clock and route through its destination/GainNode.
+ * Start/resume audio in the trusted gesture on Safari; no autoplay workaround.
+ * Call the returned cleanup on skip, visibility loss, pause or slot switch.
+ */
+function playSound(ctx, when, destination, success) {
+  if (!Number.isFinite(when)) throw new TypeError("Audio start time must be finite.");
+  const data=foley(ctx);
+  activeSound.get(ctx)?.(); // A replay replaces even a still-scheduled take.
+  const base=Math.max(ctx.currentTime,when), bus=ctx.createGain();
+  bus.gain.value=.69;
+  bus.connect(destination);
+  const voices=new Set();
+  let closed=false;
+  function cleanup() {
+    if(closed) return;
+    closed=true;
+    for(const voice of [...voices]) voice(true);
+    bus.disconnect();
+    if(activeSound.get(ctx)===cleanup) activeSound.delete(ctx);
+  }
+  activeSound.set(ctx,cleanup);
+  function hit(sample,time,level,pan,rate=1) {
+    const node=ctx.createBufferSource(), gain=ctx.createGain();
+    const stereo=typeof ctx.createStereoPanner==="function" ? ctx.createStereoPanner() : null;
+    node.buffer=sample; node.playbackRate.value=rate; gain.gain.value=level;
+    node.connect(gain);
+    if(stereo){stereo.pan.value=pan;gain.connect(stereo);stereo.connect(bus);}
+    else gain.connect(bus);
+    const end=(abort=false)=>{
+      if(!voices.delete(end)) return;
+      node.onended=null;
+      if(abort) {try{node.stop();}catch{}}
+      node.disconnect(); gain.disconnect(); stereo?.disconnect();
+      if(!voices.size && !closed) cleanup();
+    };
+    voices.add(end); node.onended=()=>end();
+    node.start(base+time);
+  }
+  try {
+    tracks.forEach((q,i)=>{
+      const pan=[-.46,0,.46][i], tint=[1.06,.91,1.01][i];
+      q.landing.forEach((time,j)=>hit(j===0?data.contact:data.clack,time,[.72,.46,.28][j],pan,tint+j*.046));
+      q.ticks.forEach((time,j)=>hit(data.clack,time,[.21,.14][j],pan,tint+.12+j*.065));
+      hit(data.grain,q.landing[2]+.018,.20,pan,tint);
+      hit(data.clack,q.stop,.18,pan,tint*.9);
+    });
+    // Small total cue followed by the distinct verdict, leaving breathing room.
+    hit(data.felt,revealAt,.17,0,1.34);
+    if(success){
+      hit(data.bell,verdictAt,.31,-.11);
+      hit(data.bell,verdictAt+.105,.25,.12,1.5);
+    } else hit(data.felt,verdictAt,.34,0,.89);
+  } catch(error) {cleanup(); throw error;}
+  return cleanup;
 }

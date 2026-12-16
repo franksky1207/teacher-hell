@@ -784,3 +784,14 @@ button:active:not(:disabled){transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){
  .calendar-reveal[data-revealing] .calendar-reveal__title{animation:none;opacity:1}
 }
+
+/* Only regular narration text, never the card's date, buttons or AVG. */
+.game > .story--idle [data-narration-copy]{
+ display:block;box-sizing:border-box;inline-size:100%;min-inline-size:0;
+ overflow-wrap:anywhere;text-wrap:balance;
+}
+.game > .story--idle [data-narration-measure]{
+ position:absolute;inset-inline-start:0;inset-block-start:0;
+ display:block;inline-size:max-content;max-inline-size:none;
+ visibility:hidden;pointer-events:none;white-space:pre;text-wrap:nowrap;
+}

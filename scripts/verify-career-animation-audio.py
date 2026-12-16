@@ -151,7 +151,7 @@ try:
             before=f.locator('canvas').bounding_box()
             page.wait_for_timeout(250)
             assert f.locator('canvas').bounding_box()==before and page.evaluate('bench.count')==i-1
-            f.locator('#continue').evaluate('e=>{e.click();e.click()}')
+            page.evaluate("""()=>{const e=document.querySelector('.career-animation-layer iframe').contentDocument.querySelector('#continue');e.click();e.click();}""")
             assert page.evaluate('bench.count')==i
         # Same renderer, same controls with OS reduced-motion requested.
         page.emulate_media(reduced_motion='reduce')

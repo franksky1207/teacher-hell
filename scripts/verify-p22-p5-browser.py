@@ -9,14 +9,20 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 from tempfile import TemporaryDirectory
 from playwright.sync_api import sync_playwright, expect
-import os,json,time
+import os,json
 root=Path(os.environ['P22_FIXTURES']).resolve()
 class Quiet(SimpleHTTPRequestHandler):
  def log_message(self,*a):pass
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(Path(os.environ['P22_BUILD']).resolve())))
 Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}/'
-inj="""(()=>{window.p5audit=[];window.NativeSaveWorker=window.Worker;
+inj="""(()=>{window.p5audit=[];window.animationWrites=[];
+ const set=Storage.prototype.setItem;
+ Storage.prototype.setItem=function(k,v){
+   if(k.startsWith('teacher-hell:career-animation:v1:'))animationWrites.push([k,JSON.parse(v)]);
+   return set.call(this,k,v);
+ };
+ window.NativeSaveWorker=window.Worker;
  window.Worker=class extends NativeSaveWorker{
    constructor(url,opts){super(url,opts);if(String(url).includes('progress-worker'))window.p5WorkerUrl=String(url);
    }
@@ -34,7 +40,9 @@ inspect="""async slot=>{
  const p=new Promise(resolve=>w.onmessage=e=>resolve(e.data));w.postMessage({slot});const result=await p;w.terminate();
  if(!result.ok)throw Error(result.message);
  const {world}=result.record.payload, runtime=world.extensions['teacher-hell/world'];
- return {revision:runtime.revision,position:world.position,marked:runtime.commits.filter(r=>r.id.includes('p5-transition-v1')).map(r=>r.id),
+ const bytes=new TextEncoder().encode(JSON.stringify(result.record.payload));
+ const digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(b=>b.toString(16).padStart(2,'0')).join('');
+ return {digest,revision:runtime.revision,position:world.position,marked:runtime.commits.filter(r=>r.id.includes('p5-transition-v1')).map(r=>r.id),
   legacy:runtime.commits.filter(r=>r.id.includes('p03-transition')).length};
 }"""
 with TemporaryDirectory(prefix='p5i-browser-') as td,sync_playwright() as pw:
@@ -58,7 +66,6 @@ with TemporaryDirectory(prefix='p5i-browser-') as td,sync_playwright() as pw:
  imp('start',1);expect(story).to_be_visible(timeout=120000)
  assert p.locator('[data-p5-transition]').count()==0
  tag=lambda: [e for e in p.evaluate('p5audit') if 'p5-transition-v1' in e['id']]
- f=p.locator('[data-p-career] [data-story-action="finish"]').first
  for _ in range(30):
   control=p.locator('[data-p-career] :is([data-story-action="finish"],[data-story-action="next"]):enabled').first
   expect(control).to_be_visible(timeout=25000)
@@ -77,21 +84,24 @@ with TemporaryDirectory(prefix='p5i-browser-') as td,sync_playwright() as pw:
  frame.wait_for_function("careerPhase==='playing' && time>clipStart+.1")
  assert frame.evaluate("menu.value==='B02' && !document.querySelector('input,output,#skip')")
  original=p.evaluate(inspect,1)
+ replay_counts=p.evaluate('()=>[p5audit.length,animationWrites.length]')
+ assert replay_counts[1]>0
  identity=frame.evaluate("()=>[menu.value,versionData.date,variant,clipStart,clipEnd,shots.map(s=>s.bg)]")
  for _ in range(2):
   frame.wait_for_selector('#continue',timeout=45000)
   p.wait_for_timeout(450)
   assert frame.evaluate("time===clipEnd && !clock && careerPhase==='ended'")
   assert frame.evaluate("Array.from(document.querySelectorAll('button:not([hidden])'),e=>e.textContent).join('|')==='重播|繼續遊戲'")
-  assert p.evaluate(inspect,1)==original and not tag()
+  assert p.evaluate(inspect,1)==original and p.evaluate('()=>[p5audit.length,animationWrites.length]')==replay_counts and not tag()
   assert p.locator('[data-p5-transition]').count()==0
   frame.click('#again')
   assert frame.is_hidden('#continue') and frame.is_hidden('#again')
   assert frame.evaluate("()=>[menu.value,versionData.date,variant,clipStart,clipEnd,shots.map(s=>s.bg)]")==identity
  frame.wait_for_selector('#continue',timeout=45000)
- assert p.evaluate(inspect,1)==original and not tag()
- frame.locator('#continue').evaluate("e=>{e.click();e.click();}")
+ assert p.evaluate(inspect,1)==original and p.evaluate('()=>[p5audit.length,animationWrites.length]')==replay_counts and not tag()
+ p.evaluate("""()=>{const e=document.querySelector('.career-animation-layer iframe').contentDocument.querySelector('#continue');e.click();e.click();}""")
  expect(layer).to_have_count(0,timeout=35000)
+ assert p.evaluate('animationWrites.length')==replay_counts[1]+1
  print('P5-002 B02 complete, two replays; same clip and durable revision; double continue accepted once',flush=True)
  n=p.locator('[data-p5-transition] [data-narration-copy]')
  for _ in range(4):

@@ -1,0 +1,350 @@
+diff --git a/src/runtime/tg-eligibility.js b/src/runtime/tg-eligibility.js
+--- a/src/runtime/tg-eligibility.js
++++ b/src/runtime/tg-eligibility.js
+@@ -112,7 +112,7 @@
+  const w=story.window;
+  return story.type==='T'&&w?.dates.includes(day.date)&&w.grade===day.grade;
+ }
+-function temporalRule(story,day,qualification){
++function temporalRule(story,day,qualification,allowGInstructionalCamps=false){
+  if(!['T','G'].includes(story.type))return 'invalid-type';
+  if(story.type==='T'){
+    if(!inTWindow(story,day))return 'outside-t-window';
+@@ -125,7 +125,7 @@
+       !qualification?.checks?.some(c=>c.kind==='known-fact'))return 'participant-knowledge-unverified';
+  }
+  if(!qualification||qualification.sha256!==story.sha256)return 'unverified-story-conditions';
+- if(!qualification.dayKinds.includes(day.kind))return 'outside-story-day-kind';
++ if(!qualification.dayKinds.includes(day.kind)&&!(allowGInstructionalCamps&&story.type==='G'&&qualification.dayKinds.includes('school')&&['summer-camp','winter-camp'].includes(day.kind)))return 'outside-story-day-kind';
+  if(qualification.grades&&!qualification.grades.includes(day.grade))return 'outside-story-grade';
+  if(qualification.dates&&!qualification.dates.includes(day.date)||!allowsTgReviewDay(day,qualification.dayRequirements))return 'outside-story-date';
+  return null;
+@@ -517,7 +517,7 @@
+  return result;
+ }
+ 
+-export function buildTgCareerEligibility(world,catalog,{usedStoryIds=[],reservations=[],qualifications=TG_ACTIVE_QUALIFICATIONS,omitReservation=null}={}){
++export function buildTgCareerEligibility(world,catalog,{usedStoryIds=[],reservations=[],qualifications=TG_ACTIVE_QUALIFICATIONS,omitReservation=null,allowGInstructionalCamps=false}={}){
+  const day=tgCareerDay(world),rejected=[],candidates=[];
+  const hasTWindow=day.eligible&&catalog.some(s=>{
+    if(!inTWindow(s,day))return false;
+@@ -531,7 +531,7 @@
+  const current=day.slots.findIndex(s=>s.id===world.position.slotId);
+  for(const story of catalog){
+    const qualification=Object.hasOwn(qualifications,story.id)?qualifications[story.id]:null;
+-   let reason=used.has(story.id)?'already-used':temporalRule(story,day,qualification);
++   let reason=used.has(story.id)?'already-used':temporalRule(story,day,qualification,allowGInstructionalCamps);
+    const slotIds=reason||current<0?[]:day.slots.filter(s=>
+      (qualification.periods?allowsTgStoryPeriod(s,qualification.periods):
+        !tgSlotReservedForSchool(s)&&qualification.slotIds.includes(s.id)&&allowsTgReviewSlot(day,s,qualification.slotRequirements))&&activeSlot(day,current,s.id)&&
+@@ -545,10 +545,10 @@
+  return {day,hasTWindow,candidates,rejected};
+ }
+ 
+-export function validateTgCareerReservation(world,catalog,reservation,{reservations=[],qualifications=TG_ACTIVE_QUALIFICATIONS}={}){
++export function validateTgCareerReservation(world,catalog,reservation,{reservations=[],qualifications=TG_ACTIVE_QUALIFICATIONS,allowGInstructionalCamps=false}={}){
+  if(world.position.date!==reservation.date||world.position.slotId!==reservation.slotId)return false;
+  const story=catalog.find(x=>x.id===reservation.storyId);
+  if(!story)return false;
+- const result=buildTgCareerEligibility(world,[story],{reservations,qualifications,omitReservation:reservation});
++ const result=buildTgCareerEligibility(world,[story],{reservations,qualifications,omitReservation:reservation,allowGInstructionalCamps});
+  return result.candidates[0]?.bindingsBySlot[reservation.slotId]?.some(b=>sameBindings(b,reservation.bindings))??false;
+ }
+diff --git a/src/runtime/tg-draw.js b/src/runtime/tg-draw.js
+--- a/src/runtime/tg-draw.js
++++ b/src/runtime/tg-draw.js
+@@ -1,3 +1,4 @@
++import {allocationPlan} from './isolated-allocation.js';
+ import {tgCastOptions,tgDrawWeighted,tgStoryExposureWeight,tgZeroExposureCandidates} from './tg-exposure-selection.js';
+ // Formal 19-B selection. The legacy event-selection and K weights are intentionally not used.
+ export const TG_DAILY_WEIGHTS=Object.freeze([10,15,25,30,15,5]);
+@@ -69,3 +70,65 @@
+  }
+  return {target,categories,selected};
+ }
++
++export function planTgDrawFullDay(rng,{hasTWindow,candidates,slots,casting,balanced=false}){
++ slots=tgSlotOrder(slots);
++ const target=drawTgTarget(rng,balanced),categories=drawTgCategories(rng,target,hasTWindow);
++ const ordered=[...candidates].sort((a,b)=>a.storyId.localeCompare(b.storyId));
++ if(new Set(ordered.map(c=>c.storyId)).size!==ordered.length)throw new RangeError('Duplicate formal T/G candidate');
++ const provisional=[],unfilled=[],used=new Set(),pending=new Set(casting.reservedStudentIds);
++
++ for(const [position,type] of categories.entries()){
++  const pool=[];
++  for(const candidate of ordered){
++   if(candidate.type!==type||used.has(candidate.storyId))continue;
++   const carriers=slots.flatMap((slot,index)=>{
++    if(slot.protected||!candidate.slotIds.includes(slot.id))return [];
++    const casts=candidate.bindingsBySlot[slot.id];
++    return casts?.length?[{slot,index,casts}]:[];
++   });
++   if(!carriers.length)continue;
++   // Formal eligibility shares one frozen tuple list across slots. Keep the
++   // ordered union for callers supplying distinct lists per carrier.
++   const first=carriers[0].casts;
++   const signature=r=>JSON.stringify(Object.keys(r).sort().map(k=>[k,r[k]]));
++   const casts=carriers.every(c=>c.casts===first)?first:[...new Map(carriers.flatMap(c=>c.casts).map(row=>[signature(row),row])).values()];
++   pool.push({...candidate,carriers,casts});
++  }
++  if(!pool.length){unfilled.push({position,type,reason:'no-candidate'});continue;}
++  const receipts=[],priority=casting.priorityChance;
++  const zero=priority===0?new Map():tgZeroExposureCandidates(pool,pending,casting.count);
++  const priorityChecked=zero.size>0;
++  const priorityStudent=priorityChecked&&rng.chance(priority)
++   ?tgDrawWeighted(rng,[...zero.keys()].sort(),()=>1,receipts).value:null;
++  const storyPool=priorityStudent===null?pool:zero.get(priorityStudent);
++  const {value:picked}=tgDrawWeighted(rng,storyPool,
++   candidate=>tgStoryExposureWeight(candidate.casts,candidate.studentSlots,casting.factor),receipts);
++  let casts=picked.casts;
++  if(priorityStudent!==null)casts=casts.filter(row=>picked.studentSlots.some(key=>row[key]===priorityStudent));
++  const bindings={};
++  for(const key of Object.keys(casts[0]).sort((a,b)=>Number(picked.studentSlots.includes(b))-Number(picked.studentSlots.includes(a))||a.localeCompare(b))){
++   const options=tgCastOptions(casts,key);
++   const {value:id}=tgDrawWeighted(rng,options,value=>casting.roleWeight(picked,key,value),receipts);
++   bindings[key]=id;
++   casts=casts.filter(row=>row[key]===id);
++  }
++  for(const key of picked.studentSlots)pending.add(bindings[key]);
++  const legalSlotIds=picked.carriers.filter(c=>c.casts.some(row=>Object.keys(row).length===Object.keys(bindings).length&&Object.keys(bindings).every(k=>bindings[k]===row[k]))).map(c=>c.slot.id);
++  if(!legalSlotIds.length)throw new RangeError('selected cast has no carrier');
++  provisional.push({position,type,storyId:picked.storyId,legalSlotIds,bindings,
++   priorityChecked,priorityStudent,weightedReceipts:receipts});
++  used.add(picked.storyId);
++
++ }
++ const plan=allocationPlan(provisional,slots);
++ const rank=plan.total===1?0:rng.integer(0,plan.total-1);
++ const selected=plan.at(rank).map(({pickIndex,slotId})=>{
++  const {legalSlotIds,...pick}=provisional[pickIndex];
++  return {...pick,slotId};
++ });
++ const selectedPositions=new Set(selected.map(s=>s.position));
++ for(const pick of provisional)if(!selectedPositions.has(pick.position))
++  unfilled.push({position:pick.position,type:pick.type,reason:'maximal-allocation-capacity'});
++ return {target,categories,provisional,selected,allocation:{rank,total:plan.total},unfilled:unfilled.sort((a,b)=>a.position-b.position)};
++}
+diff --git a/src/runtime/isolated-allocation.js b/src/runtime/isolated-allocation.js
+new file mode 100644
+--- /dev/null
++++ b/src/runtime/isolated-allocation.js
+@@ -0,0 +1,43 @@
++// Staged prototype for P-02/P-06. This file does not change the active policy.
++export function allocationPlan(picks,slots){
++ if(picks.length>5||slots.length>32)throw new RangeError('outside bounded daily graph');
++ if(new Set(slots.map(s=>s.id)).size!==slots.length)throw new RangeError('duplicate calendar slot');
++ const memo=new Map(), limit=1<<picks.length;
++ const edge=slots.map(s=>picks.reduce((mask,p,i)=>mask|(!s.protected&&p.legalSlotIds.includes(s.id)?1<<i:0),0));
++ const step=(i,mask,night)=>{
++  const s=slots[i], out=[[-1,mask,night]];
++  if(s.nightStudy&&night)return out;
++  for(let j=0;j<picks.length;j++)if((edge[i]&(1<<j))&&!(mask&(1<<j)))out.push([j,mask|(1<<j),night||!!s.nightStudy]);
++  return out;
++ };
++ function count(i,mask,night){
++  if(i===slots.length)return {best:0,total:1};
++  const k=(i*limit+mask)*2+Number(night);
++  if(memo.has(k))return memo.get(k);
++  let best=-1,total=0;
++  for(const [j,m,n] of step(i,mask,night)){
++   const v=count(i+1,m,n), vBest=v.best+Number(j>=0);
++   if(vBest>best){best=vBest;total=v.total;}
++   else if(vBest===best)total+=v.total;
++  }
++  if(!Number.isSafeInteger(total)||total<1)throw new RangeError('allocation count overflow');
++  const v={best,total};memo.set(k,v);return v;
++ }
++ const {best,total}=count(0,0,false);
++ function at(rank){
++  if(!Number.isSafeInteger(rank)||rank<0||rank>=total)throw new RangeError('allocation rank out of range');
++  let mask=0,night=false;const result=[];
++  for(let i=0;i<slots.length;i++){
++   const top=count(i,mask,night).best;
++   for(const [j,m,n] of step(i,mask,night)){
++    const v=count(i+1,m,n);
++    if(v.best+Number(j>=0)!==top)continue;
++    if(rank>=v.total){rank-=v.total;continue;}
++    if(j>=0)result.push({pickIndex:j,slotId:slots[i].id});
++    mask=m;night=n;break;
++   }
++  }
++  return result.sort((a,b)=>a.pickIndex-b.pickIndex);
++ }
++ return {best,total,visited:memo.size,at};
++}
+diff --git a/camp-check.mjs b/camp-check.mjs
+new file mode 100644
+--- /dev/null
++++ b/camp-check.mjs
+@@ -0,0 +1,44 @@
++import assert from 'node:assert/strict';
++import {calendarDay,SENIOR_CALENDAR_VERSION} from './src/calendar/calendar.js';
++import {buildTgCareerEligibility as check,tgCareerDay,validateTgCareerReservation as reserve} from './src/runtime/tg-eligibility.js';
++import {TG_CAREER_CATALOG} from './src/runtime/tg-career-catalog.js';
++function world(date,slotId='early'){
++ return {identity:{playerId:'player'},position:{date,slotId},numeric:{evolution:{world:{
++  people:{old:{kind:'student'},a:{kind:'student'},b:{kind:'student'},care:{kind:'caregiver'}},
++  careLinks:[{caregiverId:'care',studentId:'a'}],
++  registry:{homeClassId:'home',enrollments:[
++   {personId:'a',classId:'home',from:'2026-07-20',until:null,status:'enrolled'},
++   {personId:'b',classId:'other',from:'2026-07-20',until:null,status:'enrolled'},
++   {personId:'old',classId:'home',from:'2026-07-20',until:'2026-08-15',status:'withdrawn'}
++  ],assignments:[]}
++ }}},extensions:{'teacher-hell/world':{
++  plan:{validation:'fixed-calendar-v2',startYear:2026,calendarVersion:SENIOR_CALENDAR_VERSION,
++   career:{mode:'three-year',version:2,difficulty:'normal',backgroundSeed:0}},
++  history:[],facts:[],disclosures:[],knowledge:[]
++ }}};
++}
++
++const G={id:'G9001',type:'G',sha256:'f'.repeat(64),roleSlots:[]};
++const rule={sha256:G.sha256,dayKinds:['school'],slotIds:['p1'],roles:[]};
++const dates=[['2026-08-03','summer-camp'],['2027-01-25','winter-camp'],['2027-07-19','summer-camp'],['2028-02-07','winter-camp'],['2028-07-24','summer-camp']];
++const common={allowGInstructionalCamps:true};
++const counts=[];
++for(const [date,kind] of dates){
++ const w=world(date);
++ const opts={...common,qualifications:{[G.id]:rule}};
++ assert.equal(tgCareerDay(w).kind,kind);
++ assert.equal(check(w,[G],opts).candidates[0]?.storyId,G.id);
++ assert.equal(check(w,[G],{...opts,allowGInstructionalCamps:false}).rejected[0]?.reason,'outside-story-day-kind');
++ assert.equal(check(w,[G],{...opts,usedStoryIds:[G.id]}).rejected[0]?.reason,'already-used');
++ assert.equal(check(w,[{...G,sha256:'1'.repeat(64)}],opts).rejected[0]?.reason,'unverified-story-conditions');
++ assert.equal(check(w,[G],{...opts,qualifications:{[G.id]:{...rule,grades:[4]}}}).rejected[0]?.reason,'outside-story-grade');
++ w.position.slotId='p1';const reservation={date,slotId:'p1',storyId:G.id,bindings:{}};
++ assert(reserve(w,[G],reservation,opts));assert(!reserve(w,[G],reservation,{...opts,allowGInstructionalCamps:false}));
++ const normal=check(w,TG_CAREER_CATALOG,{}),cand=check(w,TG_CAREER_CATALOG,common);
++ assert.deepEqual(normal.candidates.filter(x=>x.type==='T'),cand.candidates.filter(x=>x.type==='T'));
++ counts.push({date,kind,gBefore:normal.candidates.filter(x=>x.type==='G').length,gAfter:cand.candidates.filter(x=>x.type==='G').length});
++}
++for(const date of ['2028-07-27','2028-07-28','2028-07-29','2028-07-30'])assert.equal(tgCareerDay(world(date)).eligible,false);
++const monday=world('2026-08-03');
++assert.equal(check(monday,[G],{...common,qualifications:{[G.id]:{...rule,dayRequirements:['school-monday']}}}).rejected[0]?.reason,'outside-story-date');
++console.log(JSON.stringify({mode:'isolated predicate fixture, not a V3 replay',counts,positiveDates:dates.length,guardDates:4}));
+diff --git a/plan-check.mjs b/plan-check.mjs
+new file mode 100644
+--- /dev/null
++++ b/plan-check.mjs
+@@ -0,0 +1,24 @@
++import assert from 'node:assert/strict';
++import {planTgDraw,planTgDrawFullDay} from './src/runtime/tg-draw.js';
++import {createRandom} from './src/numeric/random.js';
++const cast={reservedStudentIds:[],priorityChance:0,count:()=>0,factor:()=>1,roleWeight:()=>1};
++const c=(storyId,ids,tuples)=>({storyId,type:'G',slotIds:ids,studentSlots:[],bindingsBySlot:Object.fromEntries(ids.map((id,i)=>[id,tuples?tuples[i]:[{}]]))});
++const opt={hasTWindow:false,candidates:[c('G0001',['p1','p2']),c('G0002',['early'])],slots:['early','p1','p2'].map(id=>({id})),casting:cast,balanced:true};
++const rng=()=>({integer:min=>min===1?25:min,next:()=>0});
++assert.equal(planTgDraw(rng(),opt).selected.length,1);
++const got=planTgDrawFullDay(rng(),opt);
++assert.equal(got.selected.length,2);assert.deepEqual(got.selected.map(s=>s.slotId),['p2','early']);assert.equal(got.allocation.total,2);
++let repeats=0, unplaced=0;
++for(let i=0;i<200;i++){
++ const o={...opt,candidates:[c('G0001',['study1']),c('G0002',['study2']),c('G0003',['study3'])],slots:['study1','study2','study3'].map(id=>({id}))};
++ const r=createRandom(i),a=planTgDrawFullDay(r,o),after=r.snapshot(),r2=createRandom(i),b=planTgDrawFullDay(r2,o);
++ assert.deepEqual(a,b);assert.deepEqual(after,r2.snapshot());
++ assert(a.selected.length<=1);
++ assert.equal(a.provisional.length,Math.min(a.target,3));
++ assert.equal(new Set(a.provisional.map(x=>x.storyId)).size,a.provisional.length);
++ assert.equal(a.target,a.unfilled.length+a.selected.length);repeats++;unplaced+=a.provisional.length-a.selected.length;
++}
++const tuple=planTgDrawFullDay({integer:min=>min===1?11:min,next:()=>0},{...opt,candidates:[c('G0001',['p1','p2'],[[{actor:'a'}],[{actor:'b'}]])]});
++assert.deepEqual(tuple.provisional[0].legalSlotIds,['p1']);
++assert.deepEqual(tuple.selected[0].bindings,{actor:'a'});
++console.log(JSON.stringify({replaySeeds:repeats,unplaced,protectedNightCap:true,tupleEdges:true,witness:got.selected.map(x=>[x.storyId,x.slotId])}));
+diff --git a/opening-check.mjs b/opening-check.mjs
+new file mode 100644
+--- /dev/null
++++ b/opening-check.mjs
+@@ -0,0 +1,24 @@
++import assert from 'node:assert/strict';
++import {performance} from 'node:perf_hooks';
++import {createIntegratedDirectOpening} from './src/runtime/opening.js';
++import {createDirectAbilityDraft} from './src/player/direct-ability-draft.js';
++import {buildTgCareerEligibility} from './src/runtime/tg-eligibility.js';
++import {TG_CAREER_CATALOG} from './src/runtime/tg-career-catalog.js';
++import {tgCastingContext} from './src/runtime/tg-career-casting.js';
++import {createRandom} from './src/numeric/random.js';
++import {planTgDrawFullDay} from './src/runtime/tg-draw.js';
++const rows=[];
++for(const difficulty of ['easy','normal','hard'])for(const seed of [25025,1207]){
++ const w=createIntegratedDirectOpening({seed,difficulty,subject:'數學',taipeiDate:'2026-12-13',careerKey:'p01-a-prior-'+difficulty+'-'+seed,
++ teacherName:{surname:'許',givenName:'知禾'},abilityDraft:createDirectAbilityDraft(seed,difficulty)});
++ assert.equal(w.position.date,'2026-07-20');
++ const t=performance.now(), prior=buildTgCareerEligibility(w,TG_CAREER_CATALOG), current=buildTgCareerEligibility(w,TG_CAREER_CATALOG,{allowGInstructionalCamps:true});
++ const elapsedMs=performance.now()-t;
++ assert(!prior.candidates.some(x=>x.type==='G'));assert(current.candidates.some(x=>x.type==='G'));
++ assert.deepEqual(prior.candidates.filter(x=>x.type==='T'),current.candidates.filter(x=>x.type==='T'));
++ const options={...current,slots:current.day.slots,casting:tgCastingContext(w),balanced:true};
++ const rng=createRandom(seed),o=planTgDrawFullDay(rng,options),r=createRandom(seed);
++ assert.deepEqual(o,planTgDrawFullDay(r,options));assert.deepEqual(rng.snapshot(),r.snapshot());
++ rows.push({difficulty,seed,date:w.position.date,roster:w.numeric.evolution.world.classroom.studentIds.length,priorG:0,proposedG:current.candidates.filter(x=>x.type==='G').length,target:o.target,selected:o.selected.map(x=>[x.storyId,x.slotId]),eligibilityTwoVersionsMs:elapsedMs});
++}
++console.log(JSON.stringify(rows));
+diff --git a/p01-allocation-check.mjs b/p01-allocation-check.mjs
+new file mode 100644
+--- /dev/null
++++ b/p01-allocation-check.mjs
+@@ -0,0 +1,39 @@
++import assert from 'node:assert/strict';
++import {performance} from 'node:perf_hooks';
++import {allocationPlan} from './src/runtime/isolated-allocation.js';
++const canonical=x=>JSON.stringify(x);
++function oracle(picks,slots){
++ let max=-1, paths=new Set;
++ function rec(i,a,used,night){
++  if(i===picks.length){if(a.length>max){max=a.length;paths=new Set;}if(a.length===max)paths.add(canonical(a));return;}
++  rec(i+1,a,used,night);
++  for(const s of slots)if(!s.protected&&!(night&&s.nightStudy)&&!used.has(s.id)&&picks[i].legalSlotIds.includes(s.id)){
++   used.add(s.id);rec(i+1,[...a,{pickIndex:i,slotId:s.id}],used,night||s.nightStudy);used.delete(s.id);
++  }
++ }
++ rec(0,[],new Set,false);return {max,paths};
++}
++const before=(p,s)=>{let next=0,night=false, count=0;for(const x of p){const i=s.findIndex((c,j)=>j>=next&&!c.protected&&!(night&&c.nightStudy)&&x.legalSlotIds.includes(c.id));if(i>=0){next=i+1;night||=!!s[i].nightStudy;count++;}}return count;};
++const W=[{id:'early'},{id:'p1'},{id:'p2'}],P=[{legalSlotIds:['p1','p2']},{legalSlotIds:['early']}];
++const witness=allocationPlan(P,W);assert.equal(before(P,W),1);assert.equal(witness.best,2);assert.equal(witness.total,2);
++let seed=25025;
++const next=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2**32};
++let graphs=0,ranks=0,strictlyImproved=0;
++for(let round=0;round<640;round++){
++ const S=1+Math.floor(next()*8);
++ const slots=Array.from({length:S},(_,i)=>({id:'s'+i,protected:next()<.2,nightStudy:i>S-3&&next()<.65}));
++ const K=round%6,picks=Array.from({length:K},()=>({legalSlotIds:slots.filter(()=>next()<.52).map(s=>s.id)}));
++ const opt=allocationPlan(picks,slots),o=oracle(picks,slots);
++ assert.equal(opt.best,o.max);
++ assert.equal(opt.total,o.paths.size);
++ const seen=new Set;
++ for(let rank=0;rank<opt.total;rank++){const key=canonical(opt.at(rank));assert(o.paths.has(key));assert(!seen.has(key));seen.add(key);ranks++;}
++ assert(opt.best>=before(picks,slots));
++ if(opt.best>before(picks,slots))strictlyImproved++;graphs++;
++}
++for(const f of [()=>allocationPlan([{legalSlotIds:[]}],Array(33).fill({id:'p'})),()=>witness.at(witness.total),()=>witness.at(-1)])assert.throws(f,RangeError);
++const slots=Array.from({length:18},(_,i)=>({id:'s'+i,nightStudy:i>=15}));
++const picks=Array.from({length:5},()=>({legalSlotIds:slots.map(s=>s.id)}));
++const bound=allocationPlan(picks,slots);
++function bench(fn,n){for(let i=0;i<80;i++)fn();const ms=[];for(let i=0;i<n;i++){const t=performance.now();fn();ms.push(performance.now()-t);}ms.sort((a,b)=>a-b);return {n,p50Ms:ms[Math.floor(n*.50)],p95Ms:ms[Math.floor(n*.95)],maxMs:ms.at(-1)};}
++console.log(JSON.stringify({graphs,ranks,strictlyImproved,witness:{greedy:1,max:witness.best,optimalConfigurations:witness.total},bound:{slots:slots.length,max:bound.best,optimalConfigurations:bound.total,visited:bound.visited},greedy:bench(()=>before(picks,slots),500),dp:bench(()=>{const p=allocationPlan(picks,slots);p.at(p.total-1);},500),node:process.version}));
+diff --git a/cold-check.mjs b/cold-check.mjs
+new file mode 100644
+--- /dev/null
++++ b/cold-check.mjs
+@@ -0,0 +1,20 @@
++import assert from 'node:assert/strict';
++import {tgApplicationInterviewPhase} from './src/runtime/tg-eligibility.js';
++import {admissionCalendar} from './src/calendar/admissions.js';
++import {SENIOR_CALENDAR_VERSION as V,seniorCalendar} from './src/calendar/calendar.js';
++const date=seniorCalendar.admissions.find(n=>n.kind==='application-interview-window').start;
++let out;
++for(const cohort of [2026,2027,2028,2029]){
++ const nodes=admissionCalendar(cohort,V);
++ const reg=nodes.find(n=>n.kind==='application-register'),screen=nodes.find(n=>n.kind==='application-screen');
++ const review=nodes.find(n=>n.kind==='application-review'),release=nodes.find(n=>n.kind==='application-result');
++ const state={cohort,completed:[reg,screen],students:{student:{joinedAt:'2026-07-20',applications:[{route:'application',programmeId:'demo',status:'screened',screenedAt:screen.date}]}}};
++ const f=x=>tgApplicationInterviewPhase(x,'student',date,V,'before');
++ if(!f(state))continue;
++ const later=structuredClone(state),p=later.students.student.applications[0];later.completed.push(review,release);p.status='admitted';p.reviewedAt=review.date;p.publishedAt=release.date;
++ assert.equal(f(later),false);
++ out={sameEvaluationDate:date,cohort,drawTimeStatus:'screened',liveAtDraw:f(state),laterStatus:'admitted',laterSubstitutedIntoSameDate:f(later),publication:release.date,kind:'isolated official predicate with synthetic evidence states (not save replay)'};
++ break;
++}
++assert(out);
++console.log(JSON.stringify(out));

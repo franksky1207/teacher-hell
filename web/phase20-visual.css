@@ -299,3 +299,45 @@
   gap: .6rem;
   padding-block-start: .75rem;
 }
+
+/* Paper screens inherit dark ink. Give their action buttons an explicit
+   foreground and an opaque fill instead of reusing the dark stage's glass.
+   Leave the light, aria-pressed selection cards, notebook and AVG alone. */
+#app > :is(.ui4-slots-screen,.ui4-setup) button:not(:is(.ui4-difficulty-card,.ui4-subject-card)),
+#app > .game.phase20-completion > .story button:not(.story-view button) {
+  --campus-action-fill: #34475c;
+  --campus-action-hover: #42586e;
+  --campus-action-edge: #5c728a;
+  background: var(--campus-action-fill);
+  border-color: var(--campus-action-edge);
+  color: #fffaf0;
+}
+#app > :is(.ui4-slots-screen,.ui4-setup) :is(
+  .ui4-slot-card__primary, .ui4-setup__next, button[data-action="subjects"]:last-child,
+  button[data-action="create"], button[data-action^="recover-import:"]) {
+  --campus-action-fill: var(--campus-forest);
+  --campus-action-hover: #315e4f;
+  --campus-action-edge: #537862;
+}
+#app > .ui4-slots-screen .ui4-slot-card:not(.ui4-slot-card--empty) .ui4-slot-card__more-actions button:is(
+  .ui4-slot-card__danger, [data-action^="new:"], [data-action^="import:"]) {
+  --campus-action-fill: #793d49;
+  --campus-action-hover: #8a4955;
+  --campus-action-edge: #a66c78;
+}
+#app > :is(.ui4-slots-screen,.ui4-setup) button:not(:is(.ui4-difficulty-card,.ui4-subject-card)):is(:hover,:focus-visible):not(:disabled),
+#app > .game.phase20-completion > .story button:not(.story-view button):is(:hover,:focus-visible):not(:disabled) {
+  background: var(--campus-action-hover);
+  color: #fffaf0;
+}
+#app > :is(.ui4-slots-screen,.ui4-setup) button:disabled,
+#app > .game.phase20-completion > .story button:not(.story-view button):disabled {
+  /* Disabled/temporarily locked buttons remain legible and look inactive. */
+  opacity: 1;
+  background: #e1e4e6;
+  border-color: #91999e;
+  color: #535b61;
+}
+#app > .ui4-setup :is(.ui4-difficulty-card,.ui4-subject-card):disabled :is(strong,small,span) {
+  color: inherit;
+}

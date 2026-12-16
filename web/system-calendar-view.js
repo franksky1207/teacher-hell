@@ -4,9 +4,10 @@ import {slotActivityKinds} from './music-context.js';
 import {STATE_NAMES} from '../src/player/panel.js';
 import {playerValueComparison} from './phase20-panel-format.js';
 import {scheduledPhase} from './presentation.js';
+import {studySlotLabel} from './ui-label.js';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-export const slotDisplayName=id=>({early:'早自習',lunch:'午餐',noon:'午休',private:'私人時間',morning:'上午',afternoon:'下午',evening:'晚間',dinner:'晚餐','vacation-day':'假期','festival-day':'春節'})[id]??(id.startsWith('p')?`第 ${id.slice(1)} 節`:id);
+export const slotDisplayName=id=>({early:'早自習',lunch:'午餐',noon:'午休',private:'私人時間',morning:'上午',afternoon:'下午',evening:'晚間',dinner:'晚餐','vacation-day':'假期','festival-day':'春節'})[id]??studySlotLabel(id)??(id?.startsWith('p')?`第 ${id.slice(1)} 節`:id);
 export function systemSceneContext(day,slotId,{opening=false,completed=false,failed=false,aftercare=false,grade=day.grade}={}){
  return {opening,completed,failed,aftercare,slotId,dayKind:day.kind,activityKinds:slotActivityKinds(day,slotId),grade,termId:day.term?.id??day.courseSemesterId};
 }

@@ -69,7 +69,7 @@ export function calendarDay(date,grade,version=CALENDAR_VERSION){
  const base=basicDay(date,grade,version),y=yearData(Number(date.slice(0,4)),version),acts=[...(activitiesFor(version).get(date)??[]),...SENIOR_CALENDAR.nodes.filter(n=>n.date===date||n.dates?.includes(date))].filter(a=>a.grades.includes(grade));
  const school=['school','summer-camp','winter-camp'].includes(base.kind);
  let slotIds=school?['early','p1','p2','p3','p4','lunch','noon','p5','p6','p7','p8']:base.kind==='spring-festival'?['festival-day']:base.kind==='long-vacation'?['vacation-day']:['morning','afternoon'];
- if(school&&(isSeniorVersion(version)&&grade===3&&base.term.id.endsWith(':spring')&&!base.term.camp?[1,4]:({1:[2,4],2:[1,4,5],3:[1,2,4,5]})[grade]).includes(base.weekday))slotIds.push('dinner','study1','study2','study3');
+ if(base.kind==='school'&&(isSeniorVersion(version)&&grade===3&&base.term.id.endsWith(':spring')?[1,4]:({1:[2,4],2:[1,4,5],3:[1,2,4,5]})[grade]).includes(base.weekday))slotIds.push('dinner','study1','study2','study3');
  if(!['spring-festival','long-vacation'].includes(base.kind))slotIds.push(school||base.kind==='grade3-saturday'?'private':'evening');
  const full=acts.find(a=>a.slots.includes('all'));
  if(full)slotIds=full.kind.startsWith('graduation-trip')?['travel-day']:['morning','afternoon','private'];

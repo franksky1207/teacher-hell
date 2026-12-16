@@ -103,3 +103,28 @@ test('calendar: fixed three-year cursor roundtrip and post-completion boundary',
  }
  for(const date of ['2027-02-29','2028-02-30','2027-06-30T00:00:00+08:00'])assert.throws(()=>newThreeYearStart(date));
 });
+
+test('all 70 instructional camp dates keep daytime courses without late study',()=>{
+ const {start,end}=careerRange(2026),counts={};
+ const evening=['dinner','study1','study2','study3'];
+ for(let date=start;date<=end;date=addDays(date,1)){
+  const grade=gradeAt(date,2026),day=calendarDay(date,grade),ids=day.slots.map(s=>s.id);
+  if(['summer-camp','winter-camp'].includes(day.kind)){
+   const key=grade+':'+day.kind;counts[key]=(counts[key]??0)+1;
+   assert.ok(evening.every(id=>!ids.includes(id)),date);
+   // Days with a formal all-day activity keep that activity's established layout.
+   if(!day.activities.some(a=>a.slots.includes('all')))
+    assert.deepEqual(ids,['early','p1','p2','p3','p4','lunch','noon','p5','p6','p7','p8','private'],date);
+  }else if(day.kind==='school'&&!day.activities.some(a=>a.slots.includes('all'))){
+   const weekdays=grade===3&&day.term.id.endsWith(':spring')?[1,4]:({1:[2,4],2:[1,4,5],3:[1,2,4,5]})[grade];
+   assert.deepEqual(ids.filter(id=>evening.includes(id)),weekdays.includes(day.weekday)?evening:[],date);
+  }
+ }
+ assert.deepEqual(counts,{'1:summer-camp':20,'1:winter-camp':5,'2:summer-camp':20,'2:winter-camp':5,'3:summer-camp':20});
+ for(const date of ['2026-07-21','2027-07-19','2028-07-24']){
+  const position=positionFor(date,'p8',2026);
+  assert.equal(nextPosition(position,2026).slotId,'private',date);
+  assert.equal(positionAt(cursorFor(date,'private',2026),2026).slotId,'private',date);
+ }
+ assert.throws(()=>positionAt(cursorFor('2026-07-21','private',2026),2026,THREE_YEAR,'tw-school-2026-2029-senior-h1-v3'),{code:'CALENDAR_VERSION'});
+});

@@ -1,4 +1,4 @@
-import {boundaryKind,finishBeforeBoundary,calendarRevealDetails} from './calendar-boundary-view.js';
+import {boundaryKind,finishBeforeBoundary,calendarRevealDetails,sameDayStoryAdvance} from './calendar-boundary-view.js';
 import {pDay} from '../src/runtime/p-career.js';
 import {loadTransitionNarration} from './transition-narration.js';
 import {academicTermStatus,academicSupportDueForWorld,academicState} from '../src/runtime/academics.js';
@@ -218,7 +218,7 @@ function schedulePCareerAction(world,next){
   button('重新檢查本時段','p-career-retry-auto');
  // A reload reads the committed store before selecting again.
  requestAnimationFrame(()=>whilePlayable('story',()=>{
-  if(screen!=='game'||!current||document.hidden||!document.hasFocus()||storyBusy||pVacationRunning||checkingView||document.querySelector('.overlay,.career-animation-layer')||gameData()!==world)return;
+  if(screen!=='game'||!current||document.hidden||!document.hasFocus()||storyBusy||storyFinish||pVacationRunning||checkingView||document.querySelector('.overlay,.career-animation-layer')||gameData()!==world)return;
   const retry=nextProgression(world,progressionOptions);
   if(!(retry.automaticP||retry.automaticTG)||retry.request.id!==request.id)return;
   void executeProgress(request,{automaticP:true}).catch(()=>{});
@@ -823,7 +823,8 @@ function showVacationSummary(taskId,owner){
  });
 }
 
-let ordinaryRun=null,ordinaryWitness=null,ordinaryFailure=null;
+let ordinaryRun=null,ordinaryWitness=null,ordinaryFailure=null,storyFinish=null;
+function cancelStoryFinish(){if(storyFinish)storyFinish.cancelled=true;}
 function pauseOrdinary(){
  if(!ordinaryRun)return;
  clearTimeout(ordinaryRun.timer);ordinaryRun=null;
@@ -868,6 +869,7 @@ function ordinaryError(error,world){
  if(screen==='game'&&current&&gameData().identity.attemptId===world.identity.attemptId&&!document.hidden)showGame();
 }
 function resumeBackgroundProgress(){
+ if(storyFinish)return;
  if(screen==='game'&&current&&!storyBusy&&!document.hidden&&document.hasFocus()&&app.querySelector('[data-p-career-auto]')){
   const w=gameData(),next=nextProgression(w,progressionOptions);
   if(next.automaticP||next.automaticTG)schedulePCareerAction(w,next);
@@ -875,7 +877,7 @@ function resumeBackgroundProgress(){
  kickOrdinary();
 }
 function kickOrdinary(){
- if(screen!=='game'||!current||ordinaryRun||ordinaryFailure||storyBusy||document.hidden||!document.hasFocus())return;
+ if(screen!=='game'||!current||ordinaryRun||ordinaryFailure||storyBusy||storyFinish||document.hidden||!document.hasFocus())return;
  const node=app.querySelector('[data-ordinary-line]');if(!node)return;
  const world=gameData(),step=ordinaryStep(world,nextProgression(world,progressionOptions),runtimeCalendarDay(world));
  if(!step)return;
@@ -927,7 +929,7 @@ function progressionControls(w){
  if(choices.length)return '<div class="row">'+choices.map(([id,label])=>
   button(label,id===next.request.operations[0].activity?'progress':'routine:'+id)).join('')+'</div>';
  return next.status==='action'?`<p>${button(next.label,'progress')}</p>`+vacationControls(w):`<p role="status">${esc(next.label??({ 'review-required':'請先閱讀學期報告','attention-required':'請先處理事件','failed':'本次任期已結束',boundary:'已到結算邊界' }[next.status]??''))}</p>`;}
-function forgetCurrentView(){pauseOrdinary();pendingDateReveal=null;ordinaryWitness=null;ordinaryFailure=null;notebookDisplayCache.clear();dropSlotMenuWorker();dropTransactionWorker();dropProjectionWorker();clearPresentationBuffers();directionDeferred.clear();endingPlayback=null;resetNotebook();current=null;displayedSession=null;displayedWorld=null;displayedToken=null;}
+function forgetCurrentView(){cancelStoryFinish();pauseOrdinary();pendingDateReveal=null;ordinaryWitness=null;ordinaryFailure=null;notebookDisplayCache.clear();dropSlotMenuWorker();dropTransactionWorker();dropProjectionWorker();clearPresentationBuffers();directionDeferred.clear();endingPlayback=null;resetNotebook();current=null;displayedSession=null;displayedWorld=null;displayedToken=null;}
 const writesSave=data=>['request','initialize','restart','replaceOpening','import','reviewedImport','delete','retry','summerAdvance','recoveryImport'].some(k=>Object.hasOwn(data,k));
 const makeSaveWorker=()=>new Worker(new URL('./progress-worker.js',import.meta.url),{type:'module'});
 let projectionWorker=null,transactionWorker=null,slotMenuWorker=null,slotMenuTimer=null;
@@ -978,7 +980,7 @@ if(saveChanges)saveChanges.onmessage=({data})=>{
  if(data?.namespace===storage.namespace&&data.slot===slot&&(!changeClient||data.client!==changeClient)){
   // Do not interrupt an in-flight write merely for this signal: native CAS
   // settles it, then the ordinary caller reconciles the durable outcome.
-  pauseOrdinary();
+  cancelStoryFinish();pauseOrdinary();
   if(transactionWorker?.pending)transactionWorker.invalidate=true;
   else dropTransactionWorker();
   void checkOpenView();
@@ -986,11 +988,12 @@ if(saveChanges)saveChanges.onmessage=({data})=>{
 };
 document.addEventListener('visibilitychange',()=>{
  if(!document.hidden)void checkOpenView();
- else {pauseOrdinary();dropSlotMenuWorker();if(transactionWorker?.pending)transactionWorker.invalidate=true;else dropTransactionWorker();}
+ else {cancelStoryFinish();pauseOrdinary();dropSlotMenuWorker();if(transactionWorker?.pending)transactionWorker.invalidate=true;else dropTransactionWorker();}
 });
 window.addEventListener('focus',()=>void checkOpenView());
-window.addEventListener('blur',pauseOrdinary);
-window.addEventListener('pagehide',pauseOrdinary);
+const pauseForegroundProgress=()=>{cancelStoryFinish();pauseOrdinary();};
+window.addEventListener('blur',pauseForegroundProgress);
+window.addEventListener('pagehide',pauseForegroundProgress);
 // Also catches older tabs without notifications and a writer interrupted
 // immediately after commit. A hidden tab checks before displaying on return.
 setInterval(()=>{
@@ -1219,6 +1222,32 @@ async function retryFailedYear(){
  }
 }
 let progressWriteBusy=false;
+async function finishStoryAndContinue(world,request){
+ const run={slot,cancelled:false,token:displayedToken};storyFinish=run;
+ try{
+  // An uncertain finish is reconciled by executeProgress but never chained
+  // here. A confirmed finish always has its own durable revision and receipt.
+  if(await executeProgress(request)!=='confirmed'||run.cancelled||slot!==run.slot||screen!=='game'||
+     !current||document.hidden||!document.hasFocus()||checkingView||recheckView||
+     resourceBlocked||!gameDevice.allowed()||openingPage||pendingDateReveal||
+     document.querySelector('.overlay,.rescue-layer,.career-animation-layer,.calendar-reveal,[data-phase21d-narration],.game--active-dialogue')||
+     !app.querySelector('[data-action="progress"]'))return;
+  const updated=gameData(),state=updated.extensions['teacher-hell/world'],token=displayedToken;
+  if(!run.token||token?.careerId!==run.token.careerId||token.attemptId!==run.token.attemptId||
+     token.revision!==request.expectedRevision+1||state.revision!==token.revision||
+     state.commits.at(-1)?.id!==request.id||
+     updated.position.date!==world.position.date||updated.position.slotId!==world.position.slotId||
+     state.plan.cursor!==runtimePlan(world).cursor)return;
+  const next=nextProgression(updated,progressionOptions);
+  const advance=sameDayStoryAdvance(updated.position,state.plan,runtimeCalendarDay(updated),next);
+  // executeProgress captures the latest token and uses the original CAS.
+  // No retry or second draw on a failed or missing acknowledgement.
+  if(advance)await executeProgress(advance);
+ }finally{
+  if(storyFinish===run)storyFinish=null;
+  queueMicrotask(resumeBackgroundProgress);
+ }
+}
 async function executeProgress(request,{automaticP=false,ordinary=false,firstReveal=false,vacationTask=null}={}){
  if(resourceBlocked||progressWriteBusy||!gameDevice.allowed()||!current)return 'not-submitted';
  const owner=current,targetSlot=slot,token=displayedToken,previousWorld=gameData();
@@ -1533,9 +1562,18 @@ if(cmd==='career-guide-chapter'){
   showVacationSummary(vacationTask,slot);
  return;
 }if(cmd==='progress'){
+ if(storyFinish||progressWriteBusy||storyBusy||!current||screen!=='game'||!el.isConnected)return;
  const w=gameData(),next=nextProgression(w,progressionOptions),day=runtimeCalendarDay(w);
  if(next.request?.operations[0].type==='advance-time'&&requestedBoundary(w,next.request,day)||ordinaryStep(w,next,day))return;
- if(next.status==='action'&&allowsRoutineButton(day,next.request))await executeProgress(finishAtBoundary(w,day,next.request));
+ if(next.status==='action'&&allowsRoutineButton(day,next.request)){
+  const request=finishAtBoundary(w,day,next.request);
+  if(next.request.operations.length===1&&next.request.operations[0].type==='finish-slot'&&
+     ['TG','P1','P3','P4','P5'].includes(pDay(w.position.date).category)&&
+     !runtimePlan(w).vacation&&day.kind!=='aftercare'&&
+     (pCareerConsumesSlot(w)||tgCareerProgress(w,true).consumed))
+   await finishStoryAndContinue(w,request);
+  else await executeProgress(request);
+ }
  else showGame();
  return;
 }if(cmd==='completion-details'){

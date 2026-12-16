@@ -37,3 +37,14 @@ test('20-G uses one safe, local AVG text preference and leaves music with MusicP
  assert.match(html,/data-music-enabled/);assert.match(html,/data-music-volume/);
  assert.match(html,/value="large" selected/);assert.equal((html.match(/<option /g)||[]).length,3);
 });
+
+test('menu and formal system scenes use the same three late study labels',async()=>{
+ const {playerSlotLabel}=await import('../web/phase20-menu.js');
+ const {slotDisplayName}=await import('../web/system-calendar-view.js');
+ for(const n of [1,2,3]){
+  assert.equal(playerSlotLabel('study'+n),'晚自習第 '+n+' 節');
+  assert.equal(slotDisplayName('study'+n),playerSlotLabel('study'+n));
+ }
+ assert.equal(playerSlotLabel('unlisted'),'');
+ assert.equal(slotDisplayName('unlisted'),'unlisted');
+});

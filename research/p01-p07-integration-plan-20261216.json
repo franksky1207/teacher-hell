@@ -1,0 +1,429 @@
+{
+  "phase": 1,
+  "status": "planning-only",
+  "baseMain": "e99a7530b8532e4e3debb9a9a519b5c8dd02ff3e",
+  "ghPagesAtStart": "cff50acc35f97441c0006285bea6e93784eed3d3",
+  "decisionSource": "docs/實際遊戲問題修正.md",
+  "decisions": {
+    "P-01": [
+      "A",
+      "B",
+      "web/game.js::progressionControls",
+      "src/runtime/progression-core.js::planProgression",
+      "src/runtime/campus.js::compileCampus"
+    ],
+    "P-02": [
+      "B1",
+      "A",
+      "src/runtime/tg-draw.js::planTgDraw",
+      "src/runtime/tg-career-state.js::validateTgCareerHistory"
+    ],
+    "P-03": [
+      "ordinary-slot-A",
+      "B",
+      "web/game.js::executeProgress",
+      "web/progress-worker.js",
+      "scripts/player-dependencies.mjs::playerAssets"
+    ],
+    "P-04": [
+      "D1a",
+      "B",
+      "src/runtime/tg-career-state.js::tgCareerProgress",
+      "src/runtime/p-career.js::pDay",
+      "web/game.js::showGame"
+    ],
+    "P-05": [
+      "all-1752-school-G",
+      "A",
+      "src/runtime/tg-eligibility.js::temporalRule",
+      "src/runtime/tg-eligibility.js::validateTgCareerReservation"
+    ],
+    "P-06": [
+      "A-no-refill",
+      "A",
+      "src/runtime/tg-draw.js::planTgDraw",
+      "src/runtime/tg-exposure-selection.js"
+    ],
+    "P-07": [
+      "A-silent",
+      "B",
+      "web/game.js::executeProgress",
+      "web/game.js::schedulePCareerAction",
+      "web/save-worker-request.js"
+    ]
+  },
+  "dependencies": [
+    "P05 supplies P02/P06",
+    "P02/P06 lock validation supplies P03 hard-stop authority",
+    "P01 neutral whitelist precedes P03",
+    "P04 gate precedes time automation",
+    "P07 UI only; P03 waits for confirmed writes"
+  ],
+  "safety": [
+    "No redraw/refill for locked days",
+    "Qualified G equivalence only; no calendar alias outside qualification gate",
+    "DP maximizes fixed provisional candidates only",
+    "Trusted preimage proof on restore; old test-save migration excluded",
+    "Only confirmed one-slot operations; cancel unsent continuation",
+    "P04 uses existing zero allocation and write authority",
+    "Four resource leaves and no extra persistent cache"
+  ],
+  "baseline": {
+    "nodeVersion": "24.24.0",
+    "testGroups": [
+      {
+        "paths": [
+          "test/tg-draw.test.js",
+          "test/tg-career-state.test.js",
+          "test/progression.test.js",
+          "test/save-worker-request.test.js",
+          "test/p-career-state.test.js"
+        ],
+        "pass": 41,
+        "fail": 0
+      },
+      {
+        "paths": [
+          "test/tg-eligibility.test.js"
+        ],
+        "pass": 102,
+        "fail": 0,
+        "fixtureSetup": "Add exact pinned content/events-v1, research and docs."
+      },
+      {
+        "paths": [
+          "test/calendar-view.test.js",
+          "test/phase21d-tg-index.test.js",
+          "test/progression-draft-index.test.js"
+        ],
+        "pass": 9,
+        "fail": 0
+      }
+    ],
+    "probe": {
+      "cmd": "node scripts/research-g4-gameplay-flow-20261216.mjs --probe",
+      "weights": [
+        9,
+        15,
+        25,
+        31,
+        15,
+        5
+      ],
+      "old": [
+        [
+          "G0001",
+          "p1"
+        ]
+      ],
+      "legalAlternative": [
+        [
+          "G0002",
+          "early"
+        ],
+        [
+          "G0001",
+          "p1"
+        ]
+      ]
+    },
+    "narration": {
+      "cmd": "python3 scripts/verify-p03-narration.py --report /tmp/p01-narration.json",
+      "lines": 4500,
+      "legacy": 504,
+      "displayTierCounts": [
+        37,
+        1968,
+        2442,
+        53
+      ],
+      "errors": 0,
+      "exactDuplicates": 0,
+      "highSimilarity": 0,
+      "nearInPlayback": 0,
+      "repeatedAffixes": 8,
+      "contextFlags": 8,
+      "thirdRoundEdits": 631
+    },
+    "total": {
+      "pass": 152,
+      "fail": 0
+    },
+    "setupRetries": [
+      "Sparse worktree initially lacked docs qualification pins (T3-054 setup assertion) and the B8 owner acceptance input; corrected by adding unmodified pinned files. Complete suite 102/102."
+    ]
+  },
+  "gates": {
+    "A": [
+      "trusted evidence for legal masks on import",
+      "lawful reserved story reach-time under state changes",
+      "max-match and RNG oracle",
+      "new career roundtrip"
+    ],
+    "B": [
+      "recoverable per-pool cursor from durable confirmed history",
+      "disjoint ordinary/official/zero-end gates",
+      "delayed and unknown writes must fail closed",
+      "four required sealed offline resources"
+    ]
+  },
+  "confirmed": [
+    "current G dayKinds blocks camps",
+    "old selected arrays are temporal and positional",
+    "executeProgress may return without a commit",
+    "TG zeroLine is inline"
+  ],
+  "unverified": [
+    "v6 proof coverage",
+    "cursor derivation from every historical preimage",
+    "new integration/Chromium",
+    "iPhone Safari",
+    "new three-year density"
+  ],
+  "requiresNewUserDecision": [],
+  "tests": [
+    {
+      "id": "A01",
+      "type": "Node",
+      "fixture": "一般學期／已啟用 T 或 G",
+      "procedure": "同前像雙版比較",
+      "pass": "原學期資格、權重及單故事一票照舊",
+      "fail": "未符合任一預期或缺少可追溯權威證據",
+      "status": "planned"
+    },
+    {
+      "id": "A02",
+      "type": "Node",
+      "fixture": "五段輔導各年級合法前像",
+      "procedure": "逐日 calendar＋候選；新開局或合法新版檢查點演出",
+      "pass": "70／68、模考無 TG；五段可證合法 G，區分候選/排入/完成",
+      "fail": "未符合任一預期或缺少可追溯權威證據",
+      "status": "planned"
+    },
+    {
+      "id": "A03",
+      "type": "Node",
+      "fixture": "T 專屬窗口前中後、G-only、T/G 同日",
+      "procedure": "凍結日、選角、種子比較",
+      "pass": "T 不因 G 擴充進入禁日，類別照原規則",
+      "fail": "未符合任一預期或缺少可追溯權威證據",
+      "status": "planned"
+    },
+    {
+      "id": "A04",
+      "type": "Node",
+      "fixture": "保護、P 占用、固定校曆格及限早／午／晚故事",
+      "procedure": "注入正式合法候選與歷史重驗",
+      "pass": "無越界／撞格、晚自習至多一件",
+      "fail": "未符合任一預期或缺少可追溯權威證據",
+      "status": "planned"
+    },
+    {
+      "id": "A05",
+      "type": "Node",
+      "fixture": "目標 0–5，已用、候選空或人物不足",
+      "procedure": "重放 target/category/weight 及 used IDs",
+      "pass": "原因正確、無重抽或額外票；避免已用 ID",
+      "fail": "未符合任一預期或缺少可追溯權威證據",
+      "status": "planned"
+    },
+    {
+      "id": "A06",
+      "type": "Node",
+      "fixture": "G0001→p1 或 p2、G0002→early 的研究反例",
+      "procedure": "凍結研究反例的兩個暫選，比對舊 greedy／窮舉／新 DP",
+      "pass": "舊實測 1、新應 2；每個最優配置可再現",
+      "fail": "未符合任一預期或缺少可追溯權威證據",
+      "status": "planned"
+    },
+    {
+      "id": "A07",
+      "type": "Node",
+      "fixture": "多解／同分、5 件最壞圖與角色 tuple",
+      "procedure": "枚舉小圖、分種子統計、最壞效能",
+      "pass": "件數不低於 oracle、無格數加票、固定 seed/receipt 可照算",
+      "fail": "未符合任一預期或缺少可追溯權威證據",
+      "status": "planned"
+    },
+    {
+      "id": "A08",
+      "type": "Node+Chromium",
+      "fixture": "高三合法在籍／曝光、先演造成後續條件變化",
+      "procedure": "選角＋實際到該格開演",
+      "pass": "未合法者排除；不悄悄重抽或偷偷越過鎖",
+      "fail": "未符合任一預期或缺少可追溯權威證據",
+      "status": "planned"
+    },
+    {
+      "id": "A09",
+      "type": "Node+Chromium",
+      "fixture": "同日抽定成功後 V3 匯出、重新打開、篡改複本",
+      "procedure": "依序改時段、來源、角色、暫選 RNG、rank、重用故事",
+      "pass": "原樣通過、所有不法修改拒絕；不再抽定",
+      "fail": "未符合任一預期或缺少可追溯權威證據",
+      "status": "planned"
+    },
+    {
+      "id": "A10",
+      "type": "Node",
+      "fixture": "三年級合法樣本，25025／1207，易中難",
+      "procedure": "成對記錄目標、供給、容量、晚自習與候選耗損",
+      "pass": "無保底／補抽，報分布及耗時，不拿歷史檔冒充新版",
+      "fail": "未符合任一預期或缺少可追溯權威證據",
+      "status": "planned"
+    },
+    {
+      "id": "B01",
+      "type": "Node+Chromium",
+      "fixture": "一般上課日 0/1/3 件",
+      "procedure": "原預設手動與新控制逐格配對",
+      "pass": "同級歷史、RNG、數值、命令數；沒有自由選單／class-talk",
+      "fail": "未符合任一預期或缺少可追溯權威證據",
+      "status": "planned"
+    },
+    {
+      "id": "B02",
+      "type": "Chromium",
+      "fixture": "上午有／無故事、下午才有、晚自習預約",
+      "procedure": "觀察停點與實際選項",
+      "pass": "不越過預約格，故事完按原規則接續",
+      "fail": "未符合任一預期或缺少可追溯權威證據",
+      "status": "planned"
+    },
+    {
+      "id": "B03",
+      "type": "Node+Chromium",
+      "fixture": "一般週末、國定假日、暑寒輔",
+      "procedure": "跨三時段及平日池、切槽、模擬回池",
+      "pass": "四池各自循環，同格同句；無錯用假日池",
+      "fail": "未符合任一預期或缺少可追溯權威證據",
+      "status": "planned"
+    },
+    {
+      "id": "B04",
+      "type": "Node+Chromium",
+      "fixture": "長假按週、春節、高三週六及 P1–P5",
+      "procedure": "執行各原按鈕或故事入口",
+      "pass": "原週快轉及特殊流程不自動代選，不顯 TG 日末卡",
+      "fail": "未符合任一預期或缺少可追溯權威證據",
+      "status": "planned"
+    },
+    {
+      "id": "B05",
+      "type": "Chromium",
+      "fixture": "校務固定活動，救命卡，TG/P/AVG/2D",
+      "procedure": "觸發開演或呈現",
+      "pass": "既有停止／前後關係與使用者選項保留",
+      "fail": "未符合任一預期或缺少可追溯權威證據",
+      "status": "planned"
+    },
+    {
+      "id": "B06",
+      "type": "Node+Chromium",
+      "fixture": "成績、學期回顧、跨學年、升學／結局",
+      "procedure": "使用可追溯正式邊界 fixture 執行",
+      "pass": "硬停、既有凍結／完成槽唯讀不變",
+      "fail": "未符合任一預期或缺少可追溯權威證據",
+      "status": "planned"
+    },
+    {
+      "id": "B07",
+      "type": "Chromium",
+      "fixture": "連續 TG 零件日、目標零／正目標實排零、末格有無其他正式故事",
+      "procedure": "從末格完成至卡、再確認",
+      "pass": "只有合格日出現一次；被抑制的零件鎖索引不回收；100 池獨立",
+      "fail": "未符合任一預期或缺少可追溯權威證據",
+      "status": "planned"
+    },
+    {
+      "id": "B08",
+      "type": "Chromium",
+      "fixture": "確認前 reload、確認後 reload、提交 ACK 遺失",
+      "procedure": "分別控制完成／跨日兩筆與確認回覆",
+      "pass": "未換日恢復原卡；已換日不補播；token/索引不多消耗",
+      "fail": "未符合任一預期或缺少可追溯權威證據",
+      "status": "planned"
+    },
+    {
+      "id": "B09",
+      "type": "Node+Chromium",
+      "fixture": "同格重入、連點、切槽或跨分頁",
+      "procedure": "延遲回覆並競爭提交",
+      "pass": "單飛、不重複命令；取消未送步，正確重讀",
+      "fail": "未符合任一預期或缺少可追溯權威證據",
+      "status": "planned"
+    },
+    {
+      "id": "B10",
+      "type": "Chromium+Safari",
+      "fixture": "切背景／前景含視窗隱藏期間有在途寫入",
+      "procedure": "真實工作階段＋不同時間點切換",
+      "pass": "背景無連發，回前景權威重讀，不多消耗旁白",
+      "fail": "未符合任一預期或缺少可追溯權威證據",
+      "status": "planned"
+    },
+    {
+      "id": "B11",
+      "type": "Node+Chromium",
+      "fixture": "Worker 中斷、寫入失敗／衝突／結果未知",
+      "procedure": "失敗在 commit 前、commit 後 ACK 前；驗證歷史",
+      "pass": "明確停點與警示，未確認不可續行或盲重送",
+      "fail": "未符合任一預期或缺少可追溯權威證據",
+      "status": "planned"
+    },
+    {
+      "id": "B12",
+      "type": "Chromium",
+      "fixture": "離線已有素材／缺件／損毀／錯 release",
+      "procedure": "封印候選、斷網或篡改指定葉",
+      "pass": "四份同版可用，缺錯拒收且保護進度，工作室／故事館不被接線",
+      "fail": "未符合任一預期或缺少可追溯權威證據",
+      "status": "planned"
+    },
+    {
+      "id": "B13",
+      "type": "Chromium+Safari",
+      "fixture": "不同字數邊界、長時遊玩、連續多格畫面",
+      "procedure": "DOM/clock/heap/遙測與真機閱讀",
+      "pass": "計時不早於規格，次格前必有新權威；無閃爍、記憶體趨勢可報",
+      "fail": "未符合任一預期或缺少可追溯權威證據",
+      "status": "planned"
+    },
+    {
+      "id": "N01",
+      "type": "Chromium",
+      "fixture": "快速正常保存，連續正常遊玩與自動故事抽定",
+      "procedure": "監看 DOM/ARIA 及 journal",
+      "pass": "無保存中／成功提示，保存頻率 revision 與原契約一致",
+      "fail": "未符合任一預期或缺少可追溯權威證據",
+      "status": "planned"
+    },
+    {
+      "id": "N02",
+      "type": "Node+Chromium",
+      "fixture": "確實慢、失敗、跨頁衝突、回覆遺失",
+      "procedure": "按已測量閾值注入並比 commits",
+      "pass": "最多一個慢狀態，失敗／衝突／未知清楚告知，不超前",
+      "fail": "未符合任一預期或缺少可追溯權威證據",
+      "status": "planned"
+    },
+    {
+      "id": "N03",
+      "type": "Chromium",
+      "fixture": "主動匯入、匯出、刪除、覆蓋、換槽",
+      "procedure": "合法 V3 與隔離三槽",
+      "pass": "確認、狀態回饋、檔案、安全拒寫保留",
+      "fail": "未符合任一預期或缺少可追溯權威證據",
+      "status": "planned"
+    },
+    {
+      "id": "N04",
+      "type": "Safari",
+      "fixture": "真 iPhone 正常連續保存與切前景背景",
+      "procedure": "隔離測試帳／來源，觀察狀態及重載",
+      "pass": "快速保存無提示，背景停止續行；實機結果獨立紀錄",
+      "fail": "未符合任一預期或缺少可追溯權威證據",
+      "status": "planned"
+    }
+  ]
+}

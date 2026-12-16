@@ -1,3 +1,4 @@
+import {p5TransitionAnimationCodes} from './p5-transition.js';
 /** Presentation only. Never consumes a persisted RNG, constructs an operation,
  * or assumes that a date by itself is a result/participation receipt. */
 import {addDays,dayNumber} from '../src/calendar/civil.js';
@@ -152,13 +153,13 @@ export function milestoneCareerAnimations(w,{review=null,opening=false,allowDail
  }
  for(const a of day.activities){
   if(!entered(a))continue;
-  if(a.kind==='class-song'||a.kind==='english-song')pick('A03',a.id,a.kind==='class-song'?0:1);
+  if(a.kind==='class-song'||a.kind==='english-song')pick(p5TransitionAnimationCodes[a.kind],a.id,a.kind==='class-song'?0:1);
   if(a.kind==='field-trip'){
    const term=day.term?.id??day.courseSemesterId;
    if(g===1||g===2&&term?.endsWith(':autumn'))pick('A04',a.id,g===2?2:Number(term?.endsWith(':spring')));
   }
-  const codes={'teachers-day':'B02',halloween:'B03',christmas:'B04',fair:'B05','japan-visit':'B06',clubs:'B07',parents:'B08','university-fair':'B09'};
-  if(codes[a.kind]){
+  const codes={...p5TransitionAnimationCodes,christmas:'B04',fair:'B05','japan-visit':'B06',parents:'B08'};
+  if(codes[a.kind]&&a.kind!=='class-song'&&a.kind!=='english-song'){
    const v=a.kind==='japan-visit'?0:['clubs','parents'].includes(a.kind)?graded(day,g):g-1;
    if((a.kind!=='clubs'&&a.kind!=='university-fair')||g<=2)
     pick(codes[a.kind],a.id,v,{cast:['clubs','parents','japan-visit','christmas','teachers-day'].includes(a.kind)?'none':'any'});

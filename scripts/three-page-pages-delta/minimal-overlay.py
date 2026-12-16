@@ -288,6 +288,8 @@ narration = common.get('transitionNarration')
 if narration is not None:
     exact = {f'preview/web/assets/narration/transitions/{name}.json' for name in
              ('weekday', 'holiday-morning', 'holiday-afternoon', 'holiday-evening')}
+    exact |= {f'preview/web/assets/narration/transitions/p5/{name}.json' for name in
+              ('teachers-day', 'halloween', 'clubs', 'university-fair', 'class-song', 'english-song')}
     assert set(narration) == exact and common.get('runtimePinned') is True
     assert all(re.fullmatch(r'[a-f0-9]{64}', h) and
                sha((candidate / p).read_bytes()) == h for p,h in narration.items())
@@ -299,8 +301,8 @@ for pattern in ('preview/web/assets/**/*','preview/content/events-v1/**/*','stor
             b = f.read_bytes()
             if before.get(p,{}).get('sha') != blob(b):
                 if narration and p in narration and p not in before:
-                    # Exactly four new player assets, verified from pinned
-                    # authors' bytes. No overwrite of an existing raw leaf.
+                    # Only allowlisted narration leaves from pinned source
+                    # bytes. No overwrite of an existing raw leaf.
                     staged[p] = b
                     continue
                 unauthorized.append(p)

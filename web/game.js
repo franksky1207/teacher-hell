@@ -1,5 +1,6 @@
 import {boundaryKind,finishBeforeBoundary,calendarRevealDetails,sameDayStoryAdvance} from './calendar-boundary-view.js';
 import {pDay} from '../src/runtime/p-career.js';
+import {p5TransitionAnimationCodes,p5TransitionStep} from './p5-transition.js';
 import {loadTransitionNarration} from './transition-narration.js';
 import {createNarrationLayout} from './narration-layout.js';
 import {academicTermStatus,academicSupportDueForWorld,academicState} from '../src/runtime/academics.js';
@@ -804,7 +805,14 @@ if(pendingDateReveal?.key===revealKey(w)&&!openingPage&&!done&&!failed&&!visible
 }
 app.dataset.sceneName=visualScene?.filename??'neutral';
 const lowRescueStates=inv?rescueCardEligibleStates(n.teacherStates):[];
-set(`<main class="game game--story ${done?'phase20-completion':''} ${visibleStory||pView||tgView||done?'game--active-dialogue':''}" data-revision="${w.extensions['teacher-hell/world'].revision}"${visibleStory||!!pView?.entry||!!tgView?.entry?' data-phase20-story':''}><div class="top">${labelParts(w.position.date,'星期'+'一二三四五六日'[weekday(w.position.date)-1],'任教第 '+teacherTenure(w)+' 年','導師 '+teacherDisplayName(w),'高'+'一二三'[grade-1])}${labelParts('遊玩第 '+w.position.serviceYear+' 學年',aftercarePhase?'六月教師善後':period,aftercarePhase?'週進度':pView&&pRecord?.interlude?'午餐':slotText)}</div><nav class="game-nav">${button('月曆','calendar')}${button('筆記本','notebook')}${button('選單','menu')}</nav><section class="states" aria-label="教師當前狀態">${STATE_NAMES.map(k=>`<div class="state-meter"><span class="state-meter__head"><span class="state-meter__name">${esc(k)}${lowRescueStates.includes(k)?'<span class="rescue-state-low" title="真實值低於 10">偏低</span>':''}</span><span class="state-meter__value">${value(panel[k],k)}</span></span><progress max="100" value="${Math.max(0,Math.min(100,Number(panel[k])||0))}" aria-label="${esc(k)}"></progress></div>`).join('')}<div class="rescue-state-actions">${!done?rescueCardButton(inv):''}${button('<span aria-hidden="true">▤</span> 教師能力與狀態 <span aria-hidden="true">›</span>','panel','class="state-detail-button" aria-label="查看教師六項長期能力與四項當前狀態"')}</div></section>${tgView?tgView.html:pView?pView.html:visibleStory?renderStoryView(visibleStory):`<div class="story ${!done&&!failed?'story--idle':''}">${done?completionCard(w):failed?failureCard(w):openingPage===1?'【開場 1／2】暑輔的第一天，你站在校門前。新的三年，從這裡開始。':openingPage===2?'【開場 2／2】走進校園，準備迎接你的導師班。接下來依校曆與班級近況展開。':(aftercarePhase?routineNotice('aftercare'):w.position.date===aftercare?.ceremonyDate?routineNotice('graduation'):'')}${!done&&!failed&&!openingPage?renderScheduledNotice(day,w.position.slotId)+pAftermath+h4Controls(w)+progressionControls(w):''}${openingPage?`<p>${button(openingPage===1?'下一頁':'結束開場','opening-next')}</p>`:''}</div>`}</main>`,tgView?.music??gameMusic(w,visibleStory,sceneContext));mountGameScene(visualScene);
+set(`<main class="game game--story ${done?'phase20-completion':''} ${visibleStory||pView||tgView||done?'game--active-dialogue':''}" data-revision="${w.extensions['teacher-hell/world'].revision}"${visibleStory||!!pView?.entry||!!tgView?.entry?' data-phase20-story':''}><div class="top">${labelParts(w.position.date,'星期'+'一二三四五六日'[weekday(w.position.date)-1],'任教第 '+teacherTenure(w)+' 年','導師 '+teacherDisplayName(w),'高'+'一二三'[grade-1])}${labelParts('遊玩第 '+w.position.serviceYear+' 學年',aftercarePhase?'六月教師善後':period,aftercarePhase?'週進度':pView&&pRecord?.interlude?'午餐':slotText)}</div><nav class="game-nav">${button('月曆','calendar')}${button('筆記本','notebook')}${button('選單','menu')}</nav><section class="states" aria-label="教師當前狀態">${STATE_NAMES.map(k=>`<div class="state-meter"><span class="state-meter__head"><span class="state-meter__name">${esc(k)}${lowRescueStates.includes(k)?'<span class="rescue-state-low" title="真實值低於 10">偏低</span>':''}</span><span class="state-meter__value">${value(panel[k],k)}</span></span><progress max="100" value="${Math.max(0,Math.min(100,Number(panel[k])||0))}" aria-label="${esc(k)}"></progress></div>`).join('')}<div class="rescue-state-actions">${!done?rescueCardButton(inv):''}${button('<span aria-hidden="true">▤</span> 教師能力與狀態 <span aria-hidden="true">›</span>','panel','class="state-detail-button" aria-label="查看教師六項長期能力與四項當前狀態"')}</div></section>${tgView?tgView.html:pView?pView.html:visibleStory?renderStoryView(visibleStory):`<div class="story ${!done&&!failed?'story--idle':''}">${done?completionCard(w):failed?failureCard(w):openingPage===1?'【開場 1／2】暑輔的第一天，你站在校門前。新的三年，從這裡開始。':openingPage===2?'【開場 2／2】走進校園，準備迎接你的導師班。接下來依校曆與班級近況展開。':(aftercarePhase?routineNotice('aftercare'):w.position.date===aftercare?.ceremonyDate?routineNotice('graduation'):'')}${!done&&!failed&&!openingPage?renderScheduledNotice(day,w.position.slotId)+pAftermath+h4Controls(w)+progressionControls(w):''}${openingPage?`<p>${button(openingPage===1?'下一頁':'結束開場','opening-next')}</p>`:''}</div>`}</main>`,tgView?.music??gameMusic(w,visibleStory,sceneContext));
+const sceneMounted=mountGameScene(visualScene);
+const p5Line=app.querySelector('[data-p5-transition]');
+if(p5Line)void sceneMounted.then(()=>{
+ if(!p5Line.isConnected||screen!=='game'||!current||gameData()!==w)return;
+ if(!ordinarySceneReady(p5Line))p5Line.replaceWith(p5BackgroundFallback());
+ else resumeBackgroundProgress();
+});
 if(tgView?.evidence&&!careerTGState.seen.has(tgView.evidence.id)&&app.querySelector('[data-tg-career] .story-view'))
  careerTGState.seen.set(tgView.evidence.id,tgView.evidence);
 if(visibleStory||pView||tgView)void mountStoryPortraits(app);if(!done&&!openingPage)showPanelSettlement(w);showPendingReview();if(!openingPage&&!visibleStory&&!pView&&!tgView&&!done&&!failed)syncRescueDialogs(w);
@@ -922,11 +930,31 @@ function ordinaryAcademicStop(w,day){
  return false;
 }
 function ordinaryStep(w,next,day){
- const plan=w.extensions['teacher-hell/world'].plan,pool=ordinaryPool(day,w.position.slotId);
- if(!pool||!isIntegratedDirectCareer(w)||plan.vacation||!['TG','P1'].includes(pDay(w.position.date).category)||pendingSchoolEvent(w)||
-    tgCareerProgress(w,true).consumed||pCareerConsumesSlot(w)||
+ const formalDay=pDay(w.position.date),category=formalDay.category;
+ const pool=category==='P5'?null:ordinaryPool(day,w.position.slotId);
+ if(category==='P5'?w.position.slotId!=='p8':!pool||!['TG','P1'].includes(category))return null;
+ const plan=runtimePlan(w);
+ if(!isIntegratedDirectCareer(w)||plan.vacation||
+    pendingSchoolEvent(w)||tgCareerProgress(w,true).consumed||pCareerConsumesSlot(w)||
     next.status!=='action'||next.automaticP||next.automaticTG||currentZeroDay(w,next,day)||
     next.request.operations.length!==1||ordinaryAcademicStop(w,day))return null;
+ if(category==='P5'){
+  if(requestedBoundary(w,next.request,day)||pendingPanelSettlement(w)||
+     pendingSemesterReview(w)||pendingPhase21dNarration(w)||currentPCareerStory(w)||tgCareerProgress(w,true).blocked||
+     pendingDateReveal?.key===revealKey(w)||rescueCardSupplyOpportunity(w))return null;
+  const inv=rescueCardInventory(w);
+  if(inv?.pendingUse||inv?.supply.pending)return null;
+  const activity=day.activities.find(a=>a.id===formalDay.poolRef);
+  const code=activity&&Object.hasOwn(p5TransitionAnimationCodes,activity.kind)&&p5TransitionAnimationCodes[activity.kind];
+  // A cold import past the animation lacks this proof if the local seen
+  // receipt is missing. Keep the ordinary manual control in that case.
+  const seen=key=>animationJournal.state(w.identity.careerId,key)==='seen';
+  if(!code||!seen(code+'/'+activity.id)||milestoneCareerAnimations(w).some(cue=>!seen(cue.key)))return null;
+  ordinaryWitness=ordinaryJournal(w,ordinaryWitness);
+  return p5TransitionStep({world:w,day,next,occurrence:currentPCareerOccurrence(w),
+   dayRows:zeroDayRows(w,w.position.date,'date'),journal:ordinaryWitness,
+   scene:selectScene(systemSceneContext(day,w.position.slotId)),animationResolved:true});
+ }
  const {request}=next,op=request.operations[0];
  const isFinish=op.type==='school-action'&&allowsRoutineButton(day,request);
  const afterFinish=op.type==='advance-time'&&op.steps===1&&!requestedBoundary(w,request,day);
@@ -936,11 +964,21 @@ function ordinaryStep(w,next,day){
  return {pool,index:afterFinish?ordinaryWitness.index:ordinaryWitness.counts[pool],afterFinish,
   request:isFinish?{...finishAtBoundary(w,day,request),id:narrationRequestId(request.attemptId,request.expectedRevision,pool)}:request};
 }
+function ordinarySceneReady(node){
+ const expected=node.dataset.p5Transition;
+ return !expected||app.dataset.sceneName===expected&&app.dataset.sceneAsset==='ready';
+}
+function p5BackgroundFallback(){
+ const line=document.createElement('p');
+ line.innerHTML=button('繼續活動／課程','progress','data-p5-background-fallback');
+ return line;
+}
 function ordinaryCanSend(run){
  return ordinaryRun===run&&screen==='game'&&current&&gameData()===run.world&&sameToken(run.token,displayedToken)&&
   !resourceBlocked&&gameDevice.allowed()&&!document.hidden&&document.hasFocus()&&!checkingView&&!recheckView&&
   !animationReturn&&!storyBusy&&!pVacationRunning&&!app.querySelector('.overlay,.rescue-layer,.career-animation-layer,.calendar-reveal')&&
-  run.node.isConnected;
+  run.node.isConnected&&ordinarySceneReady(run.node)&&
+  (!run.node.dataset.p5Transition||!app.querySelector('[data-story-title-reveal],.game--active-dialogue'));
 }
 function ordinaryError(error,world){
  ordinaryFailure={attemptId:world.identity.attemptId,message:error.message};
@@ -960,7 +998,7 @@ function kickOrdinary(){
  if(screen!=='game'||!current||ordinaryRun||ordinaryFailure||animationReturn||storyBusy||storyFinish||document.hidden||!document.hasFocus())return;
  const node=app.querySelector('[data-ordinary-line]');if(!node)return;
  const world=gameData(),step=ordinaryStep(world,nextProgression(world,progressionOptions),runtimeCalendarDay(world));
- if(!step)return;
+ if(!step||!ordinarySceneReady(node))return;
  const run={node,world,token:displayedToken,timer:null};ordinaryRun=run;
  if(!ordinaryCanSend(run)){pauseOrdinary();return;}
  void loadTransitionNarration(step.pool).then(lines=>{
@@ -1003,7 +1041,9 @@ function progressionControls(w){
  if(dayEnd)return '<section data-tg-career-zero class="daily-line" aria-label="日末旁白"><h3>'+esc(dayEnd.date)+'</h3><p><span data-narration-copy>'+esc(dayEnd.line)+'</span></p>'+boundaryButton('day')+'</section>';
  const boundary=requestedBoundary(w,next.request,day);
  if(boundary&&next.request.operations[0].type==='advance-time')return boundaryButton(boundary);
- if(ordinaryStep(w,next,day))return '<p data-ordinary-line class="daily-line"><span data-narration-copy></span></p>';
+ const step=ordinaryStep(w,next,day);
+ if(step)return '<p data-ordinary-line'+(step.scene?' data-p5-transition="'+esc(step.scene)+'"':'')+
+  ' class="daily-line"><span data-narration-copy></span></p>';
  const choices=visibleRoutineChoices(day,routineChoices(next,w.position.slotId,tgCareerProgress(w,true).zeroLine));
  if(!allowsRoutineButton(day,next.request)&&next.status==='action')return '<p role="status">請先處理待辦</p>';
  if(choices.length)return '<div class="row">'+choices.map(([id,label])=>
@@ -1646,7 +1686,10 @@ if(cmd==='career-guide-chapter'){
 }if(cmd==='progress'){
  if(storyFinish||progressWriteBusy||storyBusy||!current||screen!=='game'||!el.isConnected)return;
  const w=gameData(),next=nextProgression(w,progressionOptions),day=runtimeCalendarDay(w);
- if(next.request?.operations[0].type==='advance-time'&&requestedBoundary(w,next.request,day)||ordinaryStep(w,next,day))return;
+ if(next.request?.operations[0].type==='advance-time'&&requestedBoundary(w,next.request,day))return;
+ const step=ordinaryStep(w,next,day);
+ if(step&&!(step.scene&&el.hasAttribute('data-p5-background-fallback')&&
+    !app.querySelector('[data-p5-transition]')))return;
  if(next.status==='action'&&allowsRoutineButton(day,next.request)){
   const request=finishAtBoundary(w,day,next.request);
   if(next.request.operations.length===1&&next.request.operations[0].type==='finish-slot'&&

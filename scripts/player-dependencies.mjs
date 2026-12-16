@@ -143,5 +143,9 @@ export function playerDeltaBaseline(previous){
  return {...previous,files:previous.files.filter(f=>!retired.has(f.path))};
 }
 
-export const transitionNarrationPaths=['weekday','holiday-morning','holiday-afternoon','holiday-evening']
- .map(id=>['content/narration/transitions/'+id+'.json','web/assets/narration/transitions/'+id+'.json']);
+export const transitionNarrationPaths=[
+ ...['weekday','holiday-morning','holiday-afternoon','holiday-evening']
+  .map(id=>['content/narration/transitions/'+id+'.json','web/assets/narration/transitions/'+id+'.json']),
+ ...['teachers-day','halloween','clubs','university-fair','class-song','english-song']
+  .map(id=>['content/events-v1/P/P5/transitions/'+id+'.json','web/assets/narration/transitions/p5/'+id+'.json'])
+];

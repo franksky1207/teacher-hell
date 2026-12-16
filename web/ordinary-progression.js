@@ -1,3 +1,5 @@
+import {p5TransitionCounts,p5TransitionMarker} from './p5-transition.js';
+
 /** Present ordinary progress without exposing optional campus effects. */
 const schoolKinds=new Set(['school','summer-camp','winter-camp']);
 const holidayKinds=new Set(['weekend','holiday']);
@@ -43,6 +45,8 @@ export function beforeZeroDay(request,slot){
 }
 
 export const narrationCounts=Object.freeze({weekday:3600,'holiday-morning':300,'holiday-afternoon':300,'holiday-evening':300});
+export const transitionNarrationCount=pool=>Object.hasOwn(narrationCounts,pool)?narrationCounts[pool]:
+ Object.hasOwn(p5TransitionCounts,pool)?p5TransitionCounts[pool]:null;
 export function narrationDuration(line){
  const length=(line.match(/\p{Script=Han}/gu)??[]).length;
  return length<12||length>30?null:length<=15?2000:length<=20?2500:length<=25?3000:3500;
@@ -58,9 +62,10 @@ export function ordinaryPool(day,slotId){
 }
 
 export function narrationLine(pool,index,data){
- if(!Object.hasOwn(narrationCounts,pool)||!Number.isSafeInteger(index)||index<0||data?.length!==narrationCounts[pool])
+ const count=transitionNarrationCount(pool);
+ if(count===null||!Number.isSafeInteger(index)||index<0||data?.length!==count)
   throw new Error('旁白池或播放位置無效。');
- return data[index%narrationCounts[pool]];
+ return data[index%count];
 }
 
 // Use only existing, strictly verified V3 operation IDs/receipts. No fields
@@ -73,11 +78,19 @@ export function ordinaryJournal(w,prior=null){
   (!prior.h||history[prior.h-1]?.id===prior.hId)&&(!prior.c||commits[prior.c-1]?.id===prior.cId)?prior:null;
  const state={attemptId,h:history.length,c:commits.length,hId:history.at(-1)?.id,cId:commits.at(-1)?.id,
   counts:{...(tail?.counts??Object.fromEntries(Object.keys(narrationCounts).map(id=>[id,0])))},
-  cursor:tail?.cursor??null,pool:tail?.pool??null,index:tail?.index??null};
+  cursor:tail?.cursor??null,pool:tail?.pool??null,index:tail?.index??null,
+  p5:{counts:{...(tail?.p5?.counts??Object.fromEntries(Object.keys(p5TransitionCounts).map(id=>[id,0])))},
+   used:new Set(tail?.p5?.used)}};
  const owners=new Map();
  for(let i=tail?.c??0;i<commits.length;i++){
   const record=commits[i];
-  if(record.attemptId!==attemptId||!record.id.includes(',"p03-transition",'))continue;
+  if(record.attemptId!==attemptId)continue;
+  if(record.id.includes(',"p5-transition-v1",')){
+   const p5=p5TransitionMarker(record,JSON.parse(record.request));
+   if(p5)owners.set(record.id,{p5,ids:new Set(record.historyIds)});
+   continue;
+  }
+  if(!record.id.includes(',"p03-transition",'))continue;
   const pool=Object.keys(narrationCounts).find(key=>record.id===narrationRequestId(attemptId,record.revision-1,key));
   if(!pool)continue;
   const request=JSON.parse(record.request);
@@ -93,7 +106,13 @@ export function ordinaryJournal(w,prior=null){
   if(h.type!=='slot-complete'||h.attemptId!==attemptId||state.cursor===h.cursor)continue;
   const owner=owners.get(h.operationId);
   if(!owner?.ids.has(h.id))continue;
-  state.cursor=h.cursor;state.pool=owner.pool;state.index=state.counts[owner.pool]++;
+  if(owner.p5){
+   const {activityId,date,pool,slotId}=owner.p5;
+   if(h.at?.date!==date||h.at?.slotId!==slotId||state.p5.used.has(activityId))continue;
+   state.p5.used.add(activityId);state.p5.counts[pool]++;
+  }else{
+   state.cursor=h.cursor;state.pool=owner.pool;state.index=state.counts[owner.pool]++;
+  }
  }
  return state;
 }

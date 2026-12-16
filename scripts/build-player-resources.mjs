@@ -4,7 +4,7 @@ import {existsSync,mkdirSync,readFileSync,readdirSync,writeFileSync} from 'node:
 import {createHash} from 'node:crypto';
 import {dirname,join,relative,sep} from 'node:path';
 import {registerMedia,registerStories} from './player-catalogs.mjs';
-import {playerAssets,verifyClosure,playerDeltaBaseline} from './player-dependencies.mjs';
+import {playerAssets,verifyClosure,playerDeltaBaseline,transitionNarrationPaths} from './player-dependencies.mjs';
 import {resourcesFor,compareResources} from './player-resources.mjs';
 
 import {buildPlayerPacks} from './player-download-packs.mjs';
@@ -107,6 +107,15 @@ const records=JSON.parse(add(old,'index',[],common.tgBaseIndexSHA256,readFileSyn
 const delta=JSON.parse(add(tg,'index',[old],common.tgIndexSHA256));
 const pIndex=JSON.parse(add(pi,'index',[],common.pIndexSHA256));
 registerStories({asset,register,rows,contract,records,delta,digest,common,tg,pi,pIndex});
+if(common.transitionNarration){
+ const paths=transitionNarrationPaths.map(([,target])=>'preview/'+target);
+ assert.deepEqual(Object.keys(common.transitionNarration).sort(),paths.sort());
+ for(const path of paths){
+  assert.equal(media.get(path),'preview/web/transition-narration.js');
+  assert.match(common.transitionNarration[path],/^[a-f0-9]{64}$/);
+  asset(path,'narration',common.transitionNarration[path]);
+ }
+}
 for(const [path,owner] of media){
  if(rows.has(path))continue;
  try{asset(path,'asset');}catch(error){throw Error(owner+' -> '+path+': '+error.message);}

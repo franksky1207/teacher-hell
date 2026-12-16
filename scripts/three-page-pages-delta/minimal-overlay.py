@@ -284,12 +284,25 @@ staged['stories/p-data/index.json'] = p_index
 # Any mismatch must be reviewed as an independent content/assets release.
 immutable_names = []
 unauthorized = []
+narration = common.get('transitionNarration')
+if narration is not None:
+    exact = {f'preview/web/assets/narration/transitions/{name}.json' for name in
+             ('weekday', 'holiday-morning', 'holiday-afternoon', 'holiday-evening')}
+    assert set(narration) == exact and common.get('runtimePinned') is True
+    assert all(re.fullmatch(r'[a-f0-9]{64}', h) and
+               sha((candidate / p).read_bytes()) == h for p,h in narration.items())
+
 for pattern in ('preview/web/assets/**/*','preview/content/events-v1/**/*','stories/p-data/story/*'):
     for f in (candidate).glob(pattern):
         if f.is_file():
             p = f.relative_to(candidate).as_posix()
             b = f.read_bytes()
             if before.get(p,{}).get('sha') != blob(b):
+                if narration and p in narration and p not in before:
+                    # Exactly four new player assets, verified from pinned
+                    # authors' bytes. No overwrite of an existing raw leaf.
+                    staged[p] = b
+                    continue
                 unauthorized.append(p)
             immutable_names.append(p)
 if unauthorized:
@@ -341,6 +354,7 @@ for p,b in sorted(staged.items()):
         continue
     is_versioned = p in {release_path(x) for x in versioned} or p in (manifest_path, player_path, player_path + '.sha256') or p in {f'{page}/release-entry-{rid[:16]}.js' for page in pages}
     is_versioned |= p in generated_pack_paths
+    is_versioned |= narration is not None and p in narration
     is_versioned |= p in player_animation_pack or bool(root_player and p.startswith(f'studio/animations-r-{rid[:16]}/'))
     assert p in replaceable or (is_versioned and prev is None), ('unapproved path or immutable collision',p)
     assert prev is None or prev['mode'] == '100644'

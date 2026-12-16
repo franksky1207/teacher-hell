@@ -8,6 +8,7 @@ import {posix} from 'node:path';
 const dynamic = new Map(Object.entries({
  'background-scenes.js': ["'./web/assets/backgrounds/'+(orientation==='mobile'?'mobile':'desktop')+'/'+entry.filename"],
  'career-guide.js': ["'./web/assets/backgrounds/'+variant+'/school-gate-day.webp'"],
+ 'transition-narration.js':['url'],
  'game.js': ['location.href', "'./web/assets/backgrounds/'+gameDevice.profile.background+'/school-gate-day.webp'"],
  'full-sheet-preview.js': ['fullSheetAssetUrl(id,wear,document.baseURI,`${Date.now()}-${token}`)', '`./web/assets/characters/students/${id}/${id}-full-sheet-${wear}.png`'],
  'npc-silhouette-preview.js': ["'./web/assets/characters/adults/'+id+'.png'"],
@@ -141,3 +142,6 @@ export function playerDeltaBaseline(previous){
  for(const pack of previous.packs??[])assert(pack.files.every(path=>!retired.has(path)),'Legacy resource is still packed');
  return {...previous,files:previous.files.filter(f=>!retired.has(f.path))};
 }
+
+export const transitionNarrationPaths=['weekday','holiday-morning','holiday-afternoon','holiday-evening']
+ .map(id=>['content/narration/transitions/'+id+'.json','web/assets/narration/transitions/'+id+'.json']);

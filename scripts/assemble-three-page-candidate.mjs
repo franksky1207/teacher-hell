@@ -1,4 +1,4 @@
-import {pNarrationPaths} from './player-dependencies.mjs';
+import {pNarrationPaths,transitionNarrationPaths} from './player-dependencies.mjs';
 /** Assemble only a localhost/isolated Pages candidate. Never writes Git or deploys. */
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -64,7 +64,8 @@ export function skipWebCopy(path){
 
 async function verifyPinnedRuntime(sourceCommit) {
  const directories=['src','web','story-reader'];
- const pins=execFileSync('git',['-C',root,'ls-tree','-r','-z',sourceCommit,'--',...directories],{maxBuffer:16*1024*1024});
+ const narrationSources=transitionNarrationPaths.map(([path])=>path);
+ const pins=execFileSync('git',['-C',root,'ls-tree','-r','-z',sourceCommit,'--',...directories,...narrationSources],{maxBuffer:16*1024*1024});
  const expected=new Map();
  for(const line of pins.toString('utf8').split('\0').filter(Boolean)){
   const parsed=/^100(?:644|755) blob ([a-f0-9]{40})\t(.+)$/.exec(line);
@@ -83,6 +84,12 @@ async function verifyPinnedRuntime(sourceCommit) {
   }
  }
  for(const dir of directories)await verify(dir);
+ for(const p of narrationSources){
+  const bytes=await readFile(join(root,p));
+  const blobHash=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+  need(expected.get(p)===blobHash,'narration bytes differ from pinned source '+p);
+  expected.delete(p);
+ }
  need(!expected.size,'checked out runtime incomplete: '+[...expected.keys()].slice(0,8).join(', '));
 }
 export async function assembleThreePageCandidate(dataDir,output,{requirePinnedRuntime=false}={}){
@@ -111,6 +118,12 @@ export async function assembleThreePageCandidate(dataDir,output,{requirePinnedRu
   const to=join(preview,s);
   await mkdirFor(to);await link(join(root,s),to);
  }
+ const transitionNarration={};
+ for(const [source,target] of transitionNarrationPaths){
+  const to=join(preview,target),from=join(root,source);
+  transitionNarration['preview/'+target]=hash(await readFile(from));
+  await mkdirFor(to);await link(from,to);
+ }
  // Candidate namespace is stable across tabs/workers and does not touch
  // legacy preview saves. Do not export this candidate as a live page.
  for(const f of ['game.js','progress-worker.js']){
@@ -130,7 +143,7 @@ export async function assembleThreePageCandidate(dataDir,output,{requirePinnedRu
  const common={schema:'teacher-hell-three-page-isolated/1',status:'isolated-candidate-do-not-publish',releaseId:contract.releaseId,sourceCommit:contract.sourceCommit,
   fingerprints:contract.fingerprints,tgIndexSHA256:hash(await readFile(join(stories,'data/index.json'))),
   pIndexSHA256:hash(await readFile(join(stories,'p-data/index.json'))),pReleaseId:p.manifest.releaseId, runtimePinned:requirePinnedRuntime,
-  backgrounds:p.info,sourceContractSHA256:hash(await readFile(join(a,'source-contract.json')))};
+  transitionNarration,backgrounds:p.info,sourceContractSHA256:hash(await readFile(join(a,'source-contract.json')))};
  const commonText=JSON.stringify(common,null,2)+'\n',commonSHA256=hash(commonText);
  await writeFile(join(b,'three-page-release.json'),commonText,{flag:'wx'});
  await link(join(a,'source-contract.json'),join(b,'source-contract.json'));

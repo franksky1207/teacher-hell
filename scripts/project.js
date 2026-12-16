@@ -1,4 +1,4 @@
-import {pNarrationPaths} from './player-dependencies.mjs';
+import {pNarrationPaths,transitionNarrationPaths} from './player-dependencies.mjs';
 import { readFile, readdir, mkdir, cp, rm, writeFile } from 'node:fs/promises';
 import { resolve, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -73,6 +73,10 @@ export async function buildProject() {
   }
   for (const pathname of pNarrationPaths) {
     await cp(resolve(root, pathname), resolve(destination, pathname));
+  }
+  for(const [source,target] of transitionNarrationPaths){
+    const path=resolve(destination,target);await mkdir(resolve(path,'..'),{recursive:true});
+    await cp(resolve(root,source),path);
   }
   // Pin approved T/G originals for the career adapter without publishing Evidence.
   const { copyTGCareerOriginals } = await import('./tg-career-catalog.mjs');

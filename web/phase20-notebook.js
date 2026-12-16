@@ -33,14 +33,14 @@ export function handleNotebookTabKey(event,root){
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function renderPhase20Notebook({
  date,readonly=false,careerStatus=null,tab='teacher',teacher=null,teacherMetric,teacherRange,
- people=null,selectedPersonId=null,personCategory='student',personSearch='',portrait=null,rosterMode='cards',relationMetric,relationSort=false,
+ people=null,selectedPersonId=null,personCategory='student',personSearch='',portrait=null,rosterMode='cards',rosterOpen=false,relationMetric,relationSort=false,
  academics=null,classSummary=null,classSummaryOptions,events=null,journalOptions,career=null,careerOptions
 }){
  const active=PHASE20_TABS.find(([id])=>id===tab)??PHASE20_TABS[0];
  const nav=PHASE20_TABS.map(([id,label,subtitle])=>'<button type="button" id="phase20-notebook-'+id+'" role="tab" data-action="notebook-tab:'+id+
   '" aria-selected="'+String(id===active[0])+'" tabindex="'+(id===active[0]?'0':'-1')+'" aria-controls="phase20-notebook-content">'+icon(id)+'<span class="notebook-tab-label">'+label+'<small>'+subtitle+'</small></span></button>').join('');
  const body=active[0]==='teacher'?renderNotebookTeacher(teacher,teacherMetric,teacherRange):
-  active[0]==='people'?renderPhase20People(people,{selectedId:selectedPersonId,search:personSearch,category:personCategory,portrait,mode:rosterMode,metric:relationMetric,sort:relationSort}):
+  active[0]==='people'?renderPhase20People(people,{selectedId:selectedPersonId,search:personSearch,category:personCategory,portrait,mode:rosterMode,metric:relationMetric,sort:relationSort,open:rosterOpen}):
   active[0]==='academics'&&academics?renderNotebookAcademics(academics):
   active[0]==='classSummary'&&classSummary?renderClassSummary(classSummary,classSummaryOptions):
   active[0]==='events'?renderPhase20Journal(events,journalOptions):active[0]==='career'?renderPhase20Career(career,careerOptions):

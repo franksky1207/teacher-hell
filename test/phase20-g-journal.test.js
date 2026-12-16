@@ -9,5 +9,5 @@ test('20-G journal calendar supports exact dates and safe named, linear results'
  assert.match(html,/測試&lt;script&gt;/);assert.doesNotMatch(html,/<script>|另一事件|幕後/);
  assert.match(html,/資料|已揭露結果/);assert.match(html,/2027-01/);
  assert.doesNotMatch(renderPhase20Journal(data,{date:'2027-01-20'}),/你的選擇/);
- assert.doesNotMatch(renderPhase20Journal(data,{person:'林同學'}),/另一事件/);
+ assert.doesNotMatch(renderPhase20Journal(data,{personId:'student1'}),/另一事件/);
 });

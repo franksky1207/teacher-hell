@@ -36,7 +36,11 @@ function fixture(kind){
  const o=open(kind==='T'?'19B-fixed-4':'19B-fixed-2');
  if(kind==='T'){
   let w=o;
-  for(let i=0;i<4&&!tgCurrentCareerReservation(w);i++)w=prepareWorldOperation(w,nextProgression(w,{enableTGCareer:true}).request).world;
+  // V6 can place the first story later in the day; follow legal progression
+  // to the reserved slot instead of assuming four morning operations.
+  for(let i=0;i<20&&w.position.date===o.position.date&&!tgCurrentCareerReservation(w);i++)
+   w=prepareWorldOperation(w,nextProgression(w,{enableTGCareer:true}).request).world;
+  assert.ok(tgCurrentCareerReservation(w),'fixed first-day T fixture must reach its reservation');
   return [o,w];
  }
  for(const date of ['2026-11-09','2026-11-16','2026-11-23']){

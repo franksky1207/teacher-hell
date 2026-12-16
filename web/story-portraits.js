@@ -170,6 +170,7 @@ async function paintStudent(canvas,manifest,readAsset,signal){
    ctx.drawImage(image,crop.sx,crop.sy,crop.sw,crop.sh,dest.dx,dest.dy,dest.dw,dest.dh);
   }
   if(canvas.isConnected){
+   if(tile)canvas.dataset.rosterPainted='true';
    temporaryStudioPortraits.delete(canvas);
    canvas.closest('.story-actor')?.classList.add('story-actor--art-ready');
    canvas.closest('.notebook-student-portrait')?.classList.add('notebook-student-portrait--art-ready');

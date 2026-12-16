@@ -291,3 +291,36 @@
 @media(max-width:360px) { .notebook--v1 .phase20-notebook__tabs svg { display:none; } }
 .notebook--v1 .notebook-person-hero { align-items:start; }
 .notebook--v1 .roster-card-person[aria-pressed=true] .roster-card-seat { color:#f5daa5; }
+
+/* The notebook's people tab owns its scrollports; the main modal is not the roster. */
+.notebook--v1 .notebook-person-navigation{
+ position:sticky;inset-block-start:0;z-index:2;background:var(--note-paper,#f7efdd);
+ padding-block:.35rem;align-items:center;
+}
+.notebook--v1 .notebook-person-navigation button{min-inline-size:44px;min-block-size:44px}
+.notebook--v1 .notebook-person-current{font-weight:700;flex:1 1 8rem;min-inline-size:0;overflow-wrap:anywhere}
+.notebook--v1 .notebook-roster-chooser{min-width:0;min-height:0}
+.notebook--v1 .phase20-roster .notebook-person-list{
+ max-block-size:min(45dvh,25rem);min-block-size:0;overflow:auto;
+ overscroll-behavior:contain;scrollbar-gutter:stable;
+}
+.notebook--v1 .phase20-roster:not([data-roster-open]) .notebook-roster-chooser{display:none}
+@media(min-width:1180px) and (min-height:520px){
+ .notebook--v1 .phase20-roster .roster-layout{
+  grid-template-columns:minmax(16rem,.9fr) minmax(0,1.5fr);align-items:start;
+ }
+ .notebook--v1 .phase20-roster .notebook-roster-chooser,
+ .notebook--v1 .phase20-roster:not([data-roster-open]) .notebook-roster-chooser{display:block}
+ .notebook--v1 .phase20-roster .roster-list--cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .notebook--v1 .phase20-roster .notebook-person-list,
+ .notebook--v1 .phase20-roster .notebook-person-details{
+  max-block-size:min(60dvh,48rem);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;
+ }
+ .notebook--v1 .notebook-roster-toggle{display:none}
+}
+@media(max-width:1179px),(max-height:519px){
+ .notebook--v1 .phase20-roster .roster-layout{grid-template-columns:minmax(0,1fr)}
+ .notebook--v1 .phase20-roster .notebook-person-hero{grid-template-columns:minmax(0,1fr)}
+ .notebook--v1 .phase20-roster .roster-card-person{min-block-size:44px}
+ /* Keep details the first destination. Expanded chooser is adjacent to the navigation. */
+}

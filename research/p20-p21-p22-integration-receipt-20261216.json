@@ -1,0 +1,236 @@
+{
+  "integrationBase": "f76e35a156be18e1556285629bc727c592aac155",
+  "candidateSource": "bf52e5c88c57a1848da97e7f5ee12c5e3922505a",
+  "published": false,
+  "pagesBefore": "787182487c708299fdbfe7a8bdef9b09b4a86601",
+  "pagesAfter": "787182487c708299fdbfe7a8bdef9b09b4a86601",
+  "liveRelease": "458cef0eb81401e3209c8c22ca0e5f2ae65ec979513979d46d7003c0d65b7c1b",
+  "candidate": {
+    "source": "bf52e5c88c57a1848da97e7f5ee12c5e3922505a",
+    "release": "a0bccae76366d7501a53a3119d8a859d1d4e300eb1385d050876e99d6e4fc4b8",
+    "sealSHA256": "4b573d27ad790a813f4d37264efc6a3374cb90356bf80796ce3a4098c3b8ce0b",
+    "immutableReadbacks": 12,
+    "rootOnly": true,
+    "changes": 52,
+    "manifestSHA256": "b2c208ecc922df29b39e3b2d0bd7e227e6bd7be198ccc0b2367427217a5846ab",
+    "resources": 4408
+  },
+  "storySourceGate": {
+    "T": 648,
+    "G": 1752,
+    "P1": 243,
+    "P2": 63,
+    "P3": 87,
+    "P4": 111,
+    "P5": 102,
+    "P6": 12,
+    "passed": 3018,
+    "failed": 0
+  },
+  "matrix": {
+    "evidence": "static calendar and presentation input only; no played story or synthetic save",
+    "startYear": 2026,
+    "start": "2026-07-20",
+    "end": "2029-06-29",
+    "calendarVersion": "tw-school-2026-2029-senior-h1-v4",
+    "by": {
+      "TG": {
+        "days": 550,
+        "slots": 7652,
+        "kinds": {
+          "summer-camp": 58,
+          "school": 482,
+          "winter-camp": 10
+        },
+        "routes": {
+          "p03-candidate": 7564,
+          "fixed-calendar-stop": 88
+        },
+        "boundaries": {
+          "day": 550
+        }
+      },
+      "P1": {
+        "days": 243,
+        "slots": 729,
+        "kinds": {
+          "weekend": 210,
+          "holiday": 33
+        },
+        "routes": {
+          "p03-candidate": 729
+        },
+        "boundaries": {
+          "day": 243
+        }
+      },
+      "P2": {
+        "days": 112,
+        "slots": 112,
+        "kinds": {
+          "long-vacation": 112
+        },
+        "routes": {
+          "existing-week-driver": 112
+        },
+        "boundaries": {
+          "day": 90,
+          "week": 22
+        }
+      },
+      "P4": {
+        "days": 80,
+        "slots": 662,
+        "kinds": {
+          "weekend": 5,
+          "school": 46,
+          "summer-camp": 2,
+          "grade3-saturday": 23,
+          "holiday": 1,
+          "long-vacation": 3
+        },
+        "routes": {
+          "fixed-calendar-stop": 304,
+          "parents-tail-planner-dependent": 11,
+          "exam-review-planner-dependent": 208,
+          "annual-semester-terminal-stop": 59,
+          "planner-dependent": 14,
+          "saturday-procedure-planner-dependent": 66
+        },
+        "boundaries": {
+          "day": 80
+        }
+      },
+      "P3": {
+        "days": 29,
+        "slots": 51,
+        "kinds": {
+          "holiday": 11,
+          "spring-festival": 18
+        },
+        "routes": {
+          "festival-planner-dependent": 51
+        },
+        "boundaries": {
+          "day": 29
+        }
+      },
+      "P5": {
+        "days": 34,
+        "slots": 293,
+        "kinds": {
+          "school": 31,
+          "weekend": 2,
+          "grade3-saturday": 1
+        },
+        "routes": {
+          "planner-dependent": 171,
+          "fixed-calendar-stop": 62,
+          "p5-dedicated-candidate": 14,
+          "activity-tail-planner-dependent": 46
+        },
+        "boundaries": {
+          "day": 34
+        }
+      },
+      "H4": {
+        "days": 28,
+        "slots": 28,
+        "kinds": {
+          "long-vacation": 28
+        },
+        "routes": {
+          "existing-week-driver": 28
+        },
+        "boundaries": {
+          "h4-week-planner-dependent": 28
+        }
+      }
+    },
+    "counts": {
+      "p03-candidate": 8293,
+      "existing-week-driver": 140,
+      "fixed-calendar-stop": 454,
+      "parents-tail-planner-dependent": 11,
+      "festival-planner-dependent": 51,
+      "planner-dependent": 185,
+      "p5-dedicated-candidate": 14,
+      "activity-tail-planner-dependent": 46,
+      "exam-review-planner-dependent": 208,
+      "annual-semester-terminal-stop": 59,
+      "saturday-procedure-planner-dependent": 66
+    },
+    "coldCalendarAdmission": {
+      "calendar-open": 8912,
+      "formal-slot": 486,
+      "activity-receipt": 99,
+      "annual-boundary": 2,
+      "owned-week": 28
+    }
+  },
+  "node": {
+    "targetedPassed": 128,
+    "targetedFailed": 0,
+    "finalCoreRerunPassed": 25,
+    "finalCoreRerunFailed": 0,
+    "overlappingCounts": true
+  },
+  "chromium": {
+    "version": "158.0.8127.0",
+    "naturalStoryEntries": [
+      "T1-015",
+      "G0854",
+      "P1-122",
+      "P2-040",
+      "P3-002",
+      "P3-036",
+      "P4-051",
+      "P5-002",
+      "P5-005"
+    ],
+    "boundaryCases": {
+      "parent": [
+        "864→865 same date",
+        "866 after one confirmed advance"
+      ],
+      "vacationDay": [
+        "551→552 same date",
+        "553 confirmed next day"
+      ],
+      "vacationWeek": [
+        "559 before confirmation",
+        "560 at next week"
+      ],
+      "teacherDay": [
+        "1377→1378 dedicated marker",
+        "1383 same-day boundary",
+        "P13 next date"
+      ],
+      "halloween": [
+        "1832 dedicated marker",
+        "1838 same-day boundary"
+      ]
+    },
+    "p5TeacherReplayCount": 2,
+    "storageBasics": [
+      "three slot isolation",
+      "real two-page CAS single winner",
+      "lost response reopen RNG exact",
+      "P21 post-commit response loss on finish and date advance"
+    ],
+    "storageFailure": "stock storage-browser codec fault: expected rejection absent at test/support/storage-checks.js:33",
+    "sealedBrowser": [
+      "fresh install and SW control",
+      "offline reopen",
+      "10 pools / 4542 SHA-256 readback",
+      "offline formal C06 to opening page",
+      "studio desktop/mobile controls",
+      "story reader common release"
+    ]
+  },
+  "hold": [
+    "Current-calendar natural high-school year 3 mock exam, graduation, and P6/H4 end-to-end still unverified; prior v3-calendar archive is sealed and cannot substitute.",
+    "Original browser storage fault suite still fails at expected codec rejection; remaining full export/import and fault paths not certified.",
+    "No real iPhone Safari; offline upgrade/resume differences not fully rerun on this exact candidate."
+  ]
+}

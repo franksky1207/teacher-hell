@@ -2,7 +2,7 @@
   "baseMain": "7711f0fe18da292f9ca50ed8e7596b00d76c7c5f",
   "ghPages": "cff50acc35f97441c0006285bea6e93784eed3d3",
   "stage": "A",
-  "releaseDecision": "blocked-no-runtime-update",
+  "releaseDecision": "stage-a-closed-no-deployment",
   "productionChanged": false,
   "prototype": {
     "sha256": "0989e1436858dfbef453e2d2a5c12667163df281e1f21c41c5920d7f3d7d378d",
@@ -673,5 +673,55 @@
       "A09": "v6 high1 six locks valid cold + Chromium; legacy high3 sealed strictly opens; writable v6 high3 unverified",
       "A10": "unverified v6 grade2 and grade3 authentic long saves; no new three-year natural run"
     }
+  },
+  "closure": {
+    "baseMain": "64097b1f40a1cea3518efda707c4c3c77ee22ba0",
+    "runtimeMain": "ccab136045265fa131a3f02559b9fd57ab6258e7",
+    "ghPages": "cff50acc35f97441c0006285bea6e93784eed3d3",
+    "supersedes": "finalValidation.decision (prior evidence kept)",
+    "decision": "stage-a-closed",
+    "a3": "complete",
+    "productionBlockers": [],
+    "scope": "static reachability review plus carried measured evidence; no new gameplay replay",
+    "fourCode": {
+      "qualificationGate": false,
+      "weightFormula": "(10 + directionScore) * exposureFactor",
+      "zeroDirectionHasPositiveWeight": true,
+      "promotedRowsInspected": 2393,
+      "pilotRowsInspected": 7
+    },
+    "a08": {
+      "classification": "controlled-artificial-enrollment-edit",
+      "testOutcome": "stalled with TG_PRESENTATION_PENDING; illegal presentation, redraw and recast did not occur",
+      "naturalReachability": "not established after review of T/G/P settlement, calendar-owned transfer, routine campus/NPC, academic and same-day admission operations",
+      "blocking": false
+    },
+    "sourceChecks": [
+      "tg-career-casting.js",
+      "tg-exposure-selection.js",
+      "tg-eligibility.js",
+      "tg-broad-promoted.generated.js",
+      "tg-broad-pilot.js",
+      "transactions.js",
+      "p-career-state.js",
+      "academic-movement.js",
+      "record-qualifications.js",
+      "entrance.js",
+      "campus.js",
+      "autonomy.js"
+    ],
+    "carriedEvidence": [
+      "finalValidation.grade1",
+      "finalValidation.browserRerun",
+      "finalValidation.grade3Archived (v5 readonly historical reference)"
+    ],
+    "unverified": [
+      "grade-2 legal V3 cold-read sample",
+      "long-running writable grade-3 v6 cold read",
+      "natural v6 multi-grade longitudinal coverage"
+    ],
+    "runtimeChanged": false,
+    "deployed": false,
+    "phaseBStarted": false
   }
 }

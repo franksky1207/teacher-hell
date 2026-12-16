@@ -88,16 +88,24 @@ def run(browser, url, viewport):
     click("create")
     for _ in range(60):
         if page.locator('[data-action="menu"]').is_visible() and not page.locator('.career-animation-layer,.calendar-reveal,.overlay').count(): break
-        for selector in ('.calendar-reveal','.career-animation-layer > button',
-                         '[data-phase21d-narration] [data-story-action="next"]',
-                         '[data-phase21d-narration] [data-story-action="finish"]'):
-            entry=page.locator(selector).first
-            if entry.is_visible() and entry.is_enabled():
-                entry.click(timeout=15000)
-                break
+        page.evaluate("""()=>{for(const selector of ['.career-animation-layer > button','.calendar-reveal',
+          '[data-phase21d-narration] [data-story-action="next"]','[data-phase21d-narration] [data-story-action="finish"]']){
+          const action=document.querySelector(selector);
+          if(action?.getClientRects().length&&!action.disabled){action.click();break;}
+        }}""")
         page.wait_for_timeout(100)
+    click("notebook")
+    audit("notebook", ".phase20-sheet button:not(:disabled)")
+    page.locator('.phase20-sheet > header [data-action="close"]').first.click()
     click("menu")
     audit("in-game menu", ".phase20-menu-dialog button:not(:disabled)")
+    def accept_slot_confirmation(dialog):
+        if dialog.type == "confirm" and dialog.message == "離開目前畫面並選擇存檔？":
+            dialog.accept()
+        else:
+            errors.append(dialog.message)
+            dialog.dismiss()
+    page.on("dialog",accept_slot_confirmation)
     click("menu-choose-slot")
     page.locator('[data-action="load:1"]').wait_for()
     for detail in page.locator(".ui4-slot-card details").all():

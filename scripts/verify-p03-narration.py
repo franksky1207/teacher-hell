@@ -17,6 +17,11 @@ REFERENCES = {
     "content/events-v1/P/P1/零事件旁白.json": 300,
     "content/events-v1/P/P4/零事件旁白.json": 104,
 }
+REFERENCE_SHA256 = dict(zip(REFERENCES, (
+    "787a01dd52963e55572621784d714ce4c7997d7666d24187d0823e4baad5e69c",
+    "bab242ebaf5af489b7569e1807a32eda4b17efa9a12a01cef91fb28d91c17337",
+    "e27d5e7d119bbbf4c257fe820392558314f5edce524d7819a45fdcbe6fd4d2b2",
+)))
 SELECTION = {"mode": "sequential-cycle", "onExhausted": "wrap-to-first", "random": False, "shuffle": False, "indexScope": "per-pool"}
 HAN = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
 RISK = {
@@ -25,7 +30,7 @@ RISK = {
     "holiday-afternoon": r"(?:今天)?(?:上午|早上).{0,8}(?:已|剛|買|去過|回來|吃完)|明天一定|春節|除夕",
     "holiday-evening": r"剛回家|已經睡|已出門|明天(?:上課|要上課|是星期一|得上課)|春節|除夕",
 }
-NON_TW = re.compile(r"視頻|質量|程序員|鼠標|信息|屏幕|打印|軟件|管道裡頭")
+NON_TW = re.compile(r"視頻|質量|程序員|鼠標|信息|屏幕|打印|軟件|哔|课|学|声|灯|听|时|间|还|这|电|门|发|说|写|业|纸|觉|别处|宽|钩|铃|张|边|条|将|墙|锁|显|过|进|个|实|态|数|归|断|变|远|线|组|种|开|备|对|样|术|网|则")
 # Topic neighborhoods intentionally broad. Presence is not a defect; this report
 # groups observations for editorial comparison, not a semantic pass/fail score.
 THEMES = {
@@ -59,8 +64,8 @@ def main():
         doc = json.loads(raw.decode("utf-8"))
         seq = doc["lines"] if "lines" in doc else [s for p in doc["pools"] for s in p["lines"]]
         docs[relative] = dict(count=len(seq), sha256=sha256(raw).hexdigest())
-        if len(seq) != target:
-            errors.append(f"{relative}: expected {target}, got {len(seq)}")
+        if len(seq) != target or docs[relative]["sha256"] != REFERENCE_SHA256[relative]:
+            errors.append(f"{relative}: original reference count or SHA-256 changed (expected {target} lines)")
         for i, s in enumerate(seq, 1):
             key = normalize(s)
             row = (relative, i, s, key, True)
@@ -108,7 +113,7 @@ def main():
         docs[pool] = dict(count=len(seq), sha256=sha256(raw).hexdigest(), preferredLength=short, lengths=dict(sorted(exact_length.items())))
     dup = [[r[:3] for r in group] for group in occurrences.values() if len(group) > 1 and any(not r[4] for r in group)]
     prefixes, suffixes, inverted = defaultdict(list), defaultdict(list), defaultdict(list)
-    near, adjacent, recurring = [], [], []
+    near, adjacent, recurring, folds = [], [], [], []
     themes = {k: [] for k in THEMES}
     pool_size = {pool: docs.get(pool, {}).get("count", 0) for pool in POOLS}
     def position(r):
@@ -121,7 +126,16 @@ def main():
         for topic, pattern in THEMES.items():
             if re.search(pattern, s):
                 themes[topic].append(position(row))
+        # A masked-clause view catches similar framing with near-synonyms even
+        # where exactly matching trigrams are sparse. Emit buckets for review.
+        if not legacy and "，" in s:
+            a, b = map(normalize, s.split("，",1))
+            prefix = re.match(r"(?:有些|有的|不是|不必|不用|越|假日|午後|下午|晚上|夜裡|早晨|早上|在|同一)",a)
+            hinge = re.search(r"反而|才|倒|卻|就|還是|一樣|不一定|未必|更",b)
+            if prefix and hinge:
+                folds.append(dict(pool=pool, line=index, frame=prefix.group()+"…，…"+hinge.group()+"…", text=s))
         g3 = grams(key, 3)
+        g2 = grams(key, 2)
         possible = set()
         for token in g3:
             possible.update(inverted[token])
@@ -135,7 +149,9 @@ def main():
                 continue
             g_old = grams(other, 3)
             jac = len(g3 & g_old)/max(1, len(g3 | g_old))
-            if jac < .18 and key[:4] != other[:4] and key[-4:] != other[-4:]:
+            g_old2 = grams(other, 2)
+            bi = len(g2 & g_old2)/max(1, len(g2 | g_old2))
+            if jac < .18 and bi < .40 and key[:4] != other[:4] and key[-4:] != other[-4:]:
                 continue
             diff = SequenceMatcher(None,key,other,autojunk=False)
             ratio = diff.ratio()
@@ -144,24 +160,37 @@ def main():
             same_pool = not legacy and pool == old[0]
             delta = abs(index-old[1])
             near_order = same_pool and min(delta, pool_size[pool]-delta) <= 10
-            metrics = dict(trigramJaccard=round(jac,3), sequenceRatio=round(ratio,3), longestPhrase=longest)
+            metrics = dict(bigramJaccard=round(bi,3), trigramJaccard=round(jac,3), sequenceRatio=round(ratio,3), longestPhrase=longest)
             pair = dict(a=left,b=right,**metrics)
-            if jac >= .45 or ratio >= .78 or (longest >= 10 and ratio >= .63) or (key[:4] == other[:4] and key[-4:] == other[-4:] and ratio >= .65):
+            if bi >= .58 or jac >= .45 or ratio >= .78 or (longest >= 10 and ratio >= .63) or (key[:4] == other[:4] and key[-4:] == other[-4:] and ratio >= .65):
                 near.append(pair)
             if near_order and (ratio >= .60 or jac >= .25 or longest >= 7):
                 adjacent.append(pair)
+    # A shared complete half-sentence is useful evidence of template reuse,
+    # even when punctuation changed or the other clause is unrelated.
+    clauses = defaultdict(list)
+    for row in rows:
+        for fragment in re.split(r"[，：；。！？]", row[2]):
+            key = normalize(fragment)
+            if len(key) >= 9:
+                clauses[key].append(row)
+    repeated_clauses = [
+        dict(fragment=key, locations=[position(r) for r in matches])
+        for key, matches in sorted(clauses.items())
+        if len({(r[0],r[1]) for r in matches}) >= 2 and any(not r[4] for r in matches)
+    ]
     for side,mapping in (("prefix",prefixes),("suffix",suffixes)):
         for (pool, fragment), found in sorted(mapping.items()):
             if len(found) >= 5:
                 recurring.append(dict(pool=pool, side=side, fragment=fragment, lines=[r[1] for r in found]))
     result = dict(mode="checkpoint" if args.partial else "final-structure", files=docs, errors=errors,
-                  exactDuplicates=dup, highSimilarity=near, nearInPlayback=adjacent, repeatedAffixes=recurring,
-                  contextFlags=prompts, editorialTopicGroups=themes, manualReviewRequired=True)
+                  exactDuplicates=dup, highSimilarity=near, nearInPlayback=adjacent, repeatedAffixes=recurring, sharedClauses=repeated_clauses,
+                  contextFlags=prompts, editorialTopicGroups=themes, clauseFrames=folds, manualReviewRequired=True)
     if args.report:
         args.report.write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     print(json.dumps(dict(count=sum(pool_size.values()), referenceCount=sum(x["count"] for k,x in docs.items() if k in REFERENCES),
                           errors=errors, exactDuplicates=len(dup), highSimilarity=len(near), nearInPlayback=len(adjacent),
-                          repeatedAffixes=len(recurring), contextFlags=len(prompts)),ensure_ascii=False,indent=2))
+                          repeatedAffixes=len(recurring), sharedClauses=len(repeated_clauses), contextFlags=len(prompts)),ensure_ascii=False,indent=2))
     return 1 if errors or dup else 0
 
 if __name__ == "__main__":

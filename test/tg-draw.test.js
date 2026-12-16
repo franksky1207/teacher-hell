@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRandom} from '../src/numeric/random.js';
-import {drawTgTarget,drawTgCategories,planTgDraw,TG_DAILY_WEIGHTS} from '../src/runtime/tg-draw.js';
+import {drawTgTarget,drawTgCategories,planTgDraw,planTgDrawFullDay,TG_DAILY_WEIGHTS} from '../src/runtime/tg-draw.js';
 test('19-B exact count buckets and 2.4 mean; no-T means G only',()=>{
  const counts=Array(6).fill(0);
  for(let i=1;i<=100;i++)counts[drawTgTarget({integer:()=>i})]++;
@@ -56,4 +56,34 @@ test('19-B chronology, once per story, night-study cap, no forced refill',()=>{
  assert.deepEqual(got.selected.map(({position,slotId})=>[position,slotId]),[[0,'p1'],[2,'n1']]);
  const rng=createRandom(19),prev=rng.snapshot();
  assert.deepEqual(planTgDraw(rng,{hasTWindow:true,candidates,slots,casting}),planTgDraw(createRandom(prev.state),{hasTWindow:true,candidates,slots,casting}));
+});
+
+test('v6 maximizes fixed picks and replays a separate unbiased allocation rank',()=>{
+ const slots=['early','p1','p2'].map(id=>({id}));
+ const candidates=[c('G0001','G',['p1','p2']),c('G0002','G',['early'])];
+ const options={hasTWindow:false,candidates,slots,casting,balanced:true};
+ for(const rank of [0,1]){
+  const rng={integer:min=>min===1?25:rank,next:()=>0};
+  const row=planTgDrawFullDay(rng,options);
+  assert.deepEqual(row.allocation,{rank,total:2});
+  assert.deepEqual(row.selected.map(r=>[r.storyId,r.slotId]),[['G0001',rank===0?'p2':'p1'],['G0002','early']]);
+  assert.deepEqual(row.unfilled,[]);
+ }
+ assert.equal(planTgDraw({integer:()=>25,next:()=>0},options).selected.length,1);
+});
+
+test('v6 slot shortage never substitutes a story or consumes dropped locks',()=>{
+ const slots=['study1','study2','study3'].map(id=>({id}));
+ const candidates=slots.map((s,i)=>c('G000'+(1+i),'G',[s.id]));
+ for(let seed=0;seed<200;seed++){
+  const options={hasTWindow:false,candidates,slots,casting};
+  const rng=createRandom(seed),replay=createRandom(seed);
+  const x=planTgDrawFullDay(rng,options);
+  assert.deepEqual(x,planTgDrawFullDay(replay,options));
+  assert.deepEqual(rng.snapshot(),replay.snapshot());
+  assert.equal(x.selected.length,Number(x.target>0));
+  assert.equal(x.provisional.length,Math.min(x.target,3));
+  assert.equal(x.unfilled.length+x.selected.length,x.target);
+  assert.equal(new Set(x.provisional.map(r=>r.storyId)).size,x.provisional.length);
+ }
 });

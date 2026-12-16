@@ -1557,3 +1557,25 @@ test('the seven rebuilt G cases enter lawful draw slots using only verified care
  }
  assert.equal(Object.keys(TG_ACTIVE_QUALIFICATIONS).length,2400);
 });
+
+
+test('v6 all 1,752 pinned G rules gain the common camp day kind, not other qualifications',()=>{
+ const all=TG_CAREER_CATALOG.filter(s=>s.type==='G');assert.equal(all.length,1752);
+ assert.equal(new Set(all.map(s=>s.id)).size,1752);
+ for(const s of all){
+  assert.equal(TG_ACTIVE_QUALIFICATIONS[s.id].sha256,s.sha256);
+  assert.ok(TG_ACTIVE_QUALIFICATIONS[s.id].dayKinds.includes('school'));
+ }
+ for(const [date,kind] of [['2026-08-03','summer-camp'],['2027-01-25','winter-camp'],['2027-07-19','summer-camp'],['2028-02-07','winter-camp'],['2028-07-24','summer-camp']]){
+  const w=world(date),old=currentEligibility(w,all),next=currentEligibility(w,all,{allowGInstructionalCamps:true});
+  assert.equal(next.day.kind,kind);
+  assert.equal(old.rejected.filter(r=>r.reason==='outside-story-day-kind').length,1752);
+  assert.equal(next.rejected.some(r=>r.reason==='outside-story-day-kind'),false);
+  assert.equal(next.candidates.length+next.rejected.length,1752);
+  assert.ok(next.candidates.length>0&&next.rejected.some(r=>r.reason==='no-legal-bindings'));
+  const t=TG_CAREER_CATALOG.filter(s=>s.type==='T');
+  assert.deepEqual(currentEligibility(w,t,{allowGInstructionalCamps:true}),currentEligibility(w,t));
+ }
+ for(const date of ['2028-07-27','2028-07-28','2028-07-29','2028-07-30'])
+  assert.equal(currentEligibility(world(date),all,{allowGInstructionalCamps:true}).day.eligible,false);
+});

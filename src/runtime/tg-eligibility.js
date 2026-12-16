@@ -96,12 +96,12 @@ const night=id=>/^study[123]$/.test(id);
 const activeSlot=(day,current,id)=>day.slots.findIndex(s=>s.id===id)>=current;
 const sameBindings=(a,b)=>a&&b&&Object.keys(a).length===Object.keys(b).length&&Object.entries(a).every(([key,value])=>Object.hasOwn(b,key)&&b[key]===value);
 
-export function tgCareerDay(world){
+export function tgCareerDay(world,{cursor=null,order=null}={}){
  const {date}=world.position,plan=runtime(world)?.plan;
  if(plan?.validation!=='fixed-calendar-v2'||plan.startYear!==2026||
     plan.calendarVersion!==SENIOR_CALENDAR_VERSION||planMode(plan)!==THREE_YEAR)return {date,grade:null,kind:null,eligible:false,slots:[]};
  const fixed=pDay(date);
- const calendar=runtimeCalendarDay(world);
+ const calendar=runtimeCalendarDay(world,date,cursor,order);
  const eligible=fixed.category==='TG'&&['school','summer-camp','winter-camp'].includes(calendar.kind)&&
    !calendar.exam&&!calendar.holiday.length&&!calendar.activities.length;
  return {date,grade:fixed.grade,kind:calendar.kind,eligible,slots:eligible?calendar.slots:[]};
@@ -112,7 +112,7 @@ function inTWindow(story,day){
  const w=story.window;
  return story.type==='T'&&w?.dates.includes(day.date)&&w.grade===day.grade;
 }
-function temporalRule(story,day,qualification){
+function temporalRule(story,day,qualification,allowGInstructionalCamps=false){
  if(!['T','G'].includes(story.type))return 'invalid-type';
  if(story.type==='T'){
    if(!inTWindow(story,day))return 'outside-t-window';
@@ -125,7 +125,7 @@ function temporalRule(story,day,qualification){
       !qualification?.checks?.some(c=>c.kind==='known-fact'))return 'participant-knowledge-unverified';
  }
  if(!qualification||qualification.sha256!==story.sha256)return 'unverified-story-conditions';
- if(!qualification.dayKinds.includes(day.kind))return 'outside-story-day-kind';
+ if(!qualification.dayKinds.includes(day.kind)&&!(allowGInstructionalCamps&&story.type==='G'&&qualification.dayKinds.includes('school')&&['summer-camp','winter-camp'].includes(day.kind)))return 'outside-story-day-kind';
  if(qualification.grades&&!qualification.grades.includes(day.grade))return 'outside-story-grade';
  if(qualification.dates&&!qualification.dates.includes(day.date)||!allowsTgReviewDay(day,qualification.dayRequirements))return 'outside-story-date';
  return null;
@@ -517,25 +517,40 @@ function compileBindings(story,qualification,ctx){
  return result;
 }
 
-export function buildTgCareerEligibility(world,catalog,{usedStoryIds=[],reservations=[],qualifications=TG_ACTIVE_QUALIFICATIONS,omitReservation=null}={}){
- const day=tgCareerDay(world),rejected=[],candidates=[];
- const hasTWindow=day.eligible&&catalog.some(s=>{
+/** Static witnesses shared by the live compiler and the cold lock checker.
+ * Casts and transient facts are checked by the live eligibility context, not
+ * reconstructed from the terminal registry during V3 restore. */
+export function tgHasTWindow(day,catalog,qualifications=TG_ACTIVE_QUALIFICATIONS){
+ return day.eligible&&catalog.some(s=>{
    if(!inTWindow(s,day))return false;
    if(s.window.phaseConfirmed)return true;
    const rule=Object.hasOwn(qualifications,s.id)?qualifications[s.id]:null;
    return !!rule?.phaseReviewed&&rule.sha256===s.sha256&&rule.dayKinds.includes(day.kind)&&
      (!rule.dates||rule.dates.includes(day.date));
  });
+}
+export function tgLegalCarrierIds(day,startSlotId,story,qualification,occupied,{allowGInstructionalCamps=false}={}){
+ if(!day.eligible||temporalRule(story,day,qualification,allowGInstructionalCamps))return [];
+ return carrierIds(day,startSlotId,qualification,occupied);
+}
+function carrierIds(day,startSlotId,qualification,occupied){
+ const current=day.slots.findIndex(s=>s.id===startSlotId),nightOccupied=[...occupied].some(night);
+ if(current<0)return [];
+ return day.slots.filter(s=>
+   (qualification.periods?allowsTgStoryPeriod(s,qualification.periods):
+    !tgSlotReservedForSchool(s)&&qualification.slotIds.includes(s.id)&&allowsTgReviewSlot(day,s,qualification.slotRequirements))&&
+   activeSlot(day,current,s.id)&&!occupied.has(s.id)&&(!night(s.id)||!nightOccupied)).map(s=>s.id);
+}
+
+export function buildTgCareerEligibility(world,catalog,{usedStoryIds=[],reservations=[],qualifications=TG_ACTIVE_QUALIFICATIONS,omitReservation=null,allowGInstructionalCamps=false}={}){
+ const day=tgCareerDay(world),rejected=[],candidates=[];
+ const hasTWindow=tgHasTWindow(day,catalog,qualifications);
  if(!day.eligible)return {day,hasTWindow,candidates,rejected};
  const ctx=buildContext(world,day,reservations,omitReservation),used=new Set(usedStoryIds);
- const current=day.slots.findIndex(s=>s.id===world.position.slotId);
  for(const story of catalog){
    const qualification=Object.hasOwn(qualifications,story.id)?qualifications[story.id]:null;
-   let reason=used.has(story.id)?'already-used':temporalRule(story,day,qualification);
-   const slotIds=reason||current<0?[]:day.slots.filter(s=>
-     (qualification.periods?allowsTgStoryPeriod(s,qualification.periods):
-       !tgSlotReservedForSchool(s)&&qualification.slotIds.includes(s.id)&&allowsTgReviewSlot(day,s,qualification.slotRequirements))&&activeSlot(day,current,s.id)&&
-     !ctx.occupied.has(s.id)&&(!night(s.id)||![...ctx.occupied].some(night))).map(s=>s.id);
+   let reason=used.has(story.id)?'already-used':temporalRule(story,day,qualification,allowGInstructionalCamps);
+   const slotIds=reason?[]:carrierIds(day,world.position.slotId,qualification,ctx.occupied);
    if(!reason&&!slotIds.length)reason='no-legal-slot';
    const bindings=reason?[]:compileBindings(story,qualification,ctx);
    if(!reason&&!bindings.length)reason='no-legal-bindings';
@@ -545,10 +560,10 @@ export function buildTgCareerEligibility(world,catalog,{usedStoryIds=[],reservat
  return {day,hasTWindow,candidates,rejected};
 }
 
-export function validateTgCareerReservation(world,catalog,reservation,{reservations=[],qualifications=TG_ACTIVE_QUALIFICATIONS}={}){
+export function validateTgCareerReservation(world,catalog,reservation,{reservations=[],qualifications=TG_ACTIVE_QUALIFICATIONS,allowGInstructionalCamps=false}={}){
  if(world.position.date!==reservation.date||world.position.slotId!==reservation.slotId)return false;
  const story=catalog.find(x=>x.id===reservation.storyId);
  if(!story)return false;
- const result=buildTgCareerEligibility(world,[story],{reservations,qualifications,omitReservation:reservation});
+ const result=buildTgCareerEligibility(world,[story],{reservations,qualifications,omitReservation:reservation,allowGInstructionalCamps});
  return result.candidates[0]?.bindingsBySlot[reservation.slotId]?.some(b=>sameBindings(b,reservation.bindings))??false;
 }

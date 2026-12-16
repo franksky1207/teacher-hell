@@ -8,6 +8,7 @@ import {prepareWorldOperation} from '../src/runtime/transactions.js';
 import {tgDrawRecord,tgCurrentCareerReservation} from '../src/runtime/tg-career-state.js';
 import {sameToken,saveToken,restoreSave} from '../src/storage/format.js';
 import {createStoredSession} from '../src/storage/session.js';
+import {tgCareerDay} from '../src/runtime/tg-eligibility.js';
 
 const open=key=>createCareerOpening({candidate:createCandidate({seed:74,playerId:'teacher',schoolId:'school'}),
  seed:75,taipeiDate:'2026-11-06',difficulty:'normal',subject:'國文',careerKey:key});
@@ -40,8 +41,9 @@ test('formal draw is atomic; failed write, reopened page and competing writes ca
  // the multiple locked reservations must remain future-only.
  const {w,proposal,db,tab}=await drawFixture(2);
  assert.ok(proposal.selected.length>=2,'fixture must lock multiple authentic candidates');
- const first=proposal.selected[0];
- assert.notEqual(proposal.selected[1].slotId,first.slotId,'multiple candidates need distinct carriers');
+ const slots=tgCareerDay(w).slots.map(s=>s.id);
+ const [first,second]=proposal.selected.toSorted((a,b)=>slots.indexOf(a.slotId)-slots.indexOf(b.slotId));
+ assert.notEqual(second.slotId,first.slotId,'multiple candidates need distinct carriers');
  const other=await createStoredSession(db,1),token=tab.snapshot().token;
  const next=nextProgression(w,options);
  assert.equal(next.automaticTG,true);
@@ -53,7 +55,7 @@ test('formal draw is atomic; failed write, reopened page and competing writes ca
  await assert.rejects(tab.execute(next.request,{expectedToken:token}),/quota/);
  assert.deepEqual(tab.snapshot(),await db.read(1));assert.equal(record(tab.snapshot().payload.world),undefined);
  const ok=await tab.execute(next.request,{expectedToken:token});assert.equal(ok.committed,true);
- const saved=restoreSave(await tab.export());assert.equal(saved.version,3);assert.equal(record(saved.world).version,5);assert.deepEqual(record(saved.world),proposal);
+ const saved=restoreSave(await tab.export());assert.equal(saved.version,3);assert.equal(record(saved.world).version,6);assert.deepEqual(record(saved.world),proposal);
  assert.deepEqual(saved.world.random,w.random);assert.deepEqual(saved.world.numeric,w.numeric);
  assert.equal((await other.execute(next.request,{expectedToken:token})).duplicate,true);
  await assert.rejects(other.execute(command(w,'stale-different',[{type:'tg-career-draw'}]),{expectedToken:token}),{code:'STALE'});
@@ -61,7 +63,7 @@ test('formal draw is atomic; failed write, reopened page and competing writes ca
  const immediate=first.slotId===restored.position.slotId;
  assert.equal(nextProgression(restored,options).status,immediate?'tg-presentation-pending':'action');
  assert.equal(tgCurrentCareerReservation(restored)?.storyId??null,immediate?first.storyId:null);
- assert.ok(!JSON.stringify(progressionContext(restored,options)).includes(proposal.selected[1].storyId));
+ assert.ok(!JSON.stringify(progressionContext(restored,options)).includes(second.storyId));
  assert.throws(()=>prepareWorldOperation(restored,command(restored,'invalid-redraw',[{type:'tg-career-draw'}])),/不重新抽選/);
  let due=restored;
  for(let i=0;i<12&&due.position.slotId!==first.slotId;i++){
@@ -74,11 +76,23 @@ test('formal draw is atomic; failed write, reopened page and competing writes ca
  assert.throws(()=>prepareWorldOperation(due,command(due,'invalid-skip',[{type:'finish-slot',completedActivityIds:[]}],'routine')),{code:'TG_PRESENTATION_PENDING'});
  assert.deepEqual(record(fresh.snapshot().payload.world),proposal);
  const retired=structuredClone(saved);
- record(retired.world).version=4;
+ Object.assign(record(retired.world),{version:4});
+ for(const key of ['provisional','allocation','unfilled'])delete record(retired.world)[key];
  assert.throws(()=>restoreSave(retired),/日鎖格式錯誤/);
  const tampered=structuredClone(saved);
  record(tampered.world).randomAfter.state^=1;
  assert.throws(()=>restoreSave(tampered),/亂數狀態不一致/);
+ for(const edit of [
+  d=>d.selected[1].slotId=d.selected[0].slotId,
+  d=>d.selected.pop(),
+  d=>d.provisional[0].legalSlotIds.pop(),
+  d=>d.provisional[0].sourceSha256='0'.repeat(64),
+  d=>d.provisional.push(structuredClone(d.provisional[0])),
+  d=>d.allocation.rank++,
+  d=>d.allocation.total++,
+  d=>d.hasTWindow=!d.hasTWindow,
+ ]){const bad=structuredClone(saved);edit(record(bad.world));assert.throws(()=>restoreSave(bad),/T\/G/);}
+
 });
 
 test('fixed zero-target draw persists no event or result, and routine time is still saved',async()=>{
@@ -95,10 +109,19 @@ test('fixed zero-target draw persists no event or result, and routine time is st
  assert.notEqual(read.position.slotId,'early');
  assert.deepEqual(read.position,current.position);assert.deepEqual(record(read),record(current));
  assert.equal(runtimeOf(read).history.filter(h=>h.type==='tg-career-draw').length,1);
+ // A zero-target day has identical RNG consumption in v5 and v6. Restore
+ // the prior schema and verify the reader does not re-plan that old lock.
+ const legacy=JSON.parse(await tab.export());
+ const oldLock=record(legacy.world);oldLock.version=5;
+ for(const key of ['provisional','allocation','unfilled'])delete oldLock[key];
+ const oldWorld=restoreSave(legacy).world;
+ assert.deepEqual(record(oldWorld),oldLock);
+ assert.deepEqual(oldWorld.position,read.position);
+
 });
 
 test('a contextual NPC is a pinned scene slot through a v3 reload, never a new person or numerical input',async()=>{
- const {w,proposal,db,tab}=await drawFixture(4);
+ const {w,proposal,db,tab}=await drawFixture(9);
  const event=proposal.selected.find(row=>Object.values(row.bindings).some(id=>id.startsWith('tg-local:')));
  assert.ok(event,'fixture must lock an official story with a contextual NPC');
  const [key,local]=Object.entries(event.bindings).find(([,id])=>id.startsWith('tg-local:'));

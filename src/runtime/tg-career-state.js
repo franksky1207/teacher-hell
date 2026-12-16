@@ -1,3 +1,4 @@
+import {allocationPlan} from './tg-slot-allocation.js';
 import {compilerJournalProjection,forkJournalMap,forkJournalSet,firstJournalRow,lastJournalRow} from './history-query.js';
 import {BALANCE_21D,hasBalance21D} from '../player/phase21d-balance.js';
 import {storyAbilityAverage} from '../player/p-state.js';
@@ -10,9 +11,9 @@ import {assertShape,ABILITY_NAMES,STATE_NAMES} from '../player/panel.js';
 import {createRandom,restoreRandom} from '../numeric/random.js';
 import {canonicalData} from '../changes/settlement.js';
 import {TG_CAREER_CATALOG,TG_CAREER_CATALOG_VERSION,tgCareerStory} from './tg-career-catalog.js';
-import {buildTgCareerEligibility,tgCareerDay,validateTgCareerReservation,TG_ACTIVE_QUALIFICATIONS} from './tg-eligibility.js';
+import {buildTgCareerEligibility,tgCareerDay,validateTgCareerReservation,TG_ACTIVE_QUALIFICATIONS,tgHasTWindow,tgLegalCarrierIds} from './tg-eligibility.js';
 import {P_ZERO_POOLS} from './p-career-catalog.generated.js';
-import {drawTgTarget,drawTgCategories,planTgDraw,tgSlotOrder} from './tg-draw.js';
+import {drawTgTarget,drawTgCategories,planTgDrawFullDay,tgSlotOrder} from './tg-draw.js';
 import {tgCastingContext,tgFormalExposureCounts} from './tg-career-casting.js';
 import {tgVerifyWeighted,tgZeroExposureChance} from './tg-exposure-selection.js';
 
@@ -20,7 +21,7 @@ const get=w=>w.extensions['teacher-hell/world'];
 const entryType='tg-career-draw';
 // Qualification policy changes the candidates of new draws, not the save
 // format, journal RNG facts, used IDs or originally pinned binding strings.
-const qualificationDrawVersion=5;
+const legacyDrawVersion=5,qualificationDrawVersion=6;
 const need=(value,msg,code='TG_CAREER')=>{
  if(!value)throw Object.assign(new RangeError(msg),{code});
 };
@@ -68,11 +69,12 @@ function journal(w,fresh=false){
 export function tgDrawRecord(w){
  const state=journal(w),date=w.position.date;
  need(!state.dates.has(date),'今日正式事件已抽定，不重新抽選');
- const {day,hasTWindow,candidates}=buildTgCareerEligibility(w,TG_CAREER_CATALOG,{usedStoryIds:[...state.used]});
+ const {day,hasTWindow,candidates}=buildTgCareerEligibility(w,TG_CAREER_CATALOG,{usedStoryIds:[...state.used],allowGInstructionalCamps:true});
  need(day.eligible,'非正式 T/G 日期');
  const randomBefore=state.latest?.attemptId===w.identity.attemptId?state.latest.data.randomAfter:initialRandom(w.identity.attemptId);
- const rng=restoreRandom(randomBefore),plan=planTgDraw(rng,{hasTWindow,candidates,slots:day.slots,casting:tgCastingContext(w),balanced:hasBalance21D(w)});
+ const rng=restoreRandom(randomBefore),plan=planTgDrawFullDay(rng,{hasTWindow,candidates,slots:day.slots,casting:tgCastingContext(w),balanced:hasBalance21D(w)});
  return {version:qualificationDrawVersion,catalogueVersion:TG_CAREER_CATALOG_VERSION,date,hasTWindow,randomBefore,randomAfter:rng.snapshot(),...plan,
+  provisional:plan.provisional.map(s=>({...s,sourceSha256:tgCareerStory(s.storyId).sha256})),
   selected:plan.selected.map(s=>({...s,sourceSha256:tgCareerStory(s.storyId).sha256})),
   zero:plan.selected.length===0?state.zeroIndex:null};
 }
@@ -89,7 +91,7 @@ export function tgCurrentCareerReservation(w,lock=currentDraw(w)){
  const {storyId,sourceSha256,slotId,bindings,type}=row,story=tgCareerStory(storyId);
  const reservation={date:lock.date,slotId,storyId,type,sourceSha256,bindings};
  if(story?.sha256!==sourceSha256)return null;
- if(!validateTgCareerReservation(w,TG_CAREER_CATALOG,reservation))return null;
+ if(!validateTgCareerReservation(w,TG_CAREER_CATALOG,reservation,{allowGInstructionalCamps:lock.version===qualificationDrawVersion}))return null;
  if(w.identity?.attemptId&&tgCareerStatus(w,reservation).finished)return null;
  return structuredClone({...reservation,catalogueVersion:lock.catalogueVersion});
 }
@@ -112,33 +114,64 @@ export function guardTgCareerTime(w){
  need(!p.action,'須先透過交易鎖定今日正式事件');
  need(!p.blocked,'此時段有已保存但未完成的正式事件，不得略過或代結算','TG_PRESENTATION_PENDING');
 }
+// Single ordered pass: only occupancy already in the ledger at draw time
+// can narrow the carriers. Later slot completions never change an earlier lock.
+function indexDrawOccupancy({reservations,completed,inactive},h){
+ if(h.type==='event-admission-rejection')inactive.add(h.data.eventId);
+ else if(h.type==='aftercare-adoption')for(const id of h.data.retiredReservationIds??[])inactive.add(id);
+ else if(h.type==='event-selection')for(const row of h.data.selected){
+  const rows=reservations.get(row.date)??[];
+  rows.push(row);reservations.set(row.date,rows);
+ }else if(h.type==='slot-complete'){
+  const slots=completed.get(h.at.date)??new Set();
+  slots.add(h.at.slotId);completed.set(h.at.date,slots);
+ }
+}
+function occupiedAtDraw({reservations,completed,inactive},date){
+ const slots=new Set(completed.get(date));
+ for(const row of reservations.get(date)??[])if(!inactive.has(row.eventId))slots.add(row.slotId);
+ return slots;
+}
 export function validateTgCareerHistory(w,commits){
  const state=get(w),used=new Set(),dates=new Set();
  let latest=null,zeroIndex=0;
- const owners=new Set();
+ const owners=new Set(),occupancy={reservations:new Map(),completed:new Map(),inactive:new Set()};
  for(const h of state.history){
-  if(h.type!==entryType)continue;
-  const d=h.data;assertShape(d,['version','catalogueVersion','date','hasTWindow','randomBefore','randomAfter','target','categories','selected','zero']);
+  if(h.type!==entryType){indexDrawOccupancy(occupancy,h);continue;}
+  const d=h.data,fullDay=d.version===qualificationDrawVersion;
+  assertShape(d,['version','catalogueVersion','date','hasTWindow','randomBefore','randomAfter','target','categories','selected','zero',...(fullDay?['provisional','allocation','unfilled']:[])]);
   const owner=commits.get(JSON.stringify([h.attemptId,h.operationId]));
   need(owner,'T/G 日鎖缺少交易擁有者');
   const request=JSON.parse(owner.request);
   need(h.eventId===null&&h.stageId===null&&h.factIds.length===0&&owner.numericReceiptIds.length===0&&owner.draws.length===0,'T/G 日鎖不得帶入故事結算或其他亂數');
   need(compare(request.operations,[{type:entryType}])&&request.calendarContext?.kind==='formal-event'&&request.actorId===w.identity.playerId&&!owners.has(h.operationId),'未受交易擁有的 T/G 抽選');
   owners.add(h.operationId);
-  need(d.version===qualificationDrawVersion&&typeof d.hasTWindow==='boolean'&&/^[0-9a-f]{64}$/.test(d.catalogueVersion)&&d.date===h.at.date&&!dates.has(d.date),'T/G 日鎖格式錯誤或重複');
+  need((fullDay||d.version===legacyDrawVersion)&&typeof d.hasTWindow==='boolean'&&/^[0-9a-f]{64}$/.test(d.catalogueVersion)&&d.date===h.at.date&&!dates.has(d.date),'T/G 日鎖格式錯誤或重複');
   dates.add(d.date);
-  const day=tgCareerDay({...w,position:{...w.position,...h.at}});
+  const day=tgCareerDay({...w,position:{...w.position,...h.at}},fullDay?{cursor:h.cursor,order:h.order}:undefined);
   need(day.eligible,'T/G 抽選日期不合法');
+  if(fullDay)need(d.catalogueVersion===TG_CAREER_CATALOG_VERSION&&d.hasTWindow===tgHasTWindow(day,TG_CAREER_CATALOG),'T/G 日鎖原稿版本或 T 窗口不合法');
   const before=latest?.attemptId===h.attemptId?latest.data.randomAfter:initialRandom(h.attemptId);
   need(compare(d.randomBefore,before),'T/G 亂數鏈不一致');
   const rng=restoreRandom(before),target=drawTgTarget(rng,hasBalance21D(w)),categories=drawTgCategories(rng,target,d.hasTWindow);
   need(d.target===target&&compare(d.categories,categories)&&Array.isArray(d.selected),'T/G 件數或分類與固定亂數不符');
   const slots=tgSlotOrder(day.slots);let order=-1,next=slots.findIndex(s=>s.id===h.at.slotId),night=false;
   need(next>=0,'T/G 日鎖所在時段不合法');
-  for(const s of d.selected){
-   assertShape(s,['position','type','storyId','slotId','priorityChecked','priorityStudent','weightedReceipts','bindings','sourceSha256']);
-   const index=slots.findIndex(x=>x.id===s.slotId);
-   need(Number.isInteger(s.position)&&s.position>order&&categories[s.position]===s.type&&index>=next&&!slots[index].protected&&!(night&&slots[index].nightStudy),'T/G 排程與時段額度不符');
+  if(fullDay)need(Array.isArray(d.provisional)&&d.provisional.length<=target&&d.selected.length<=d.provisional.length,'T/G 暫選超出件數');
+  const provisionalIds=new Set(),rows=fullDay?d.provisional:d.selected;
+  const blocked=fullDay?occupiedAtDraw(occupancy,d.date):null;
+  for(const s of rows){
+   assertShape(s,['position','type','storyId',fullDay?'legalSlotIds':'slotId','priorityChecked','priorityStudent','weightedReceipts','bindings','sourceSha256']);
+   const index=fullDay?-1:slots.findIndex(x=>x.id===s.slotId);
+   need(Number.isInteger(s.position)&&s.position>order&&categories[s.position]===s.type&&
+      (fullDay||index>=next&&!slots[index].protected&&!(night&&slots[index].nightStudy)),'T/G 排程與時段額度不符');
+   if(fullDay){
+    const story=tgCareerStory(s.storyId),rule=TG_ACTIVE_QUALIFICATIONS[s.storyId];
+    need(story?.type===s.type&&story.sha256===s.sourceSha256&&!provisionalIds.has(s.storyId),'T/G 暫選故事來源或一次性額度不符');
+    const eligible=tgLegalCarrierIds(day,h.at.slotId,story,rule,blocked,{allowGInstructionalCamps:true});
+    need(eligible.length>0&&Array.isArray(s.legalSlotIds)&&s.legalSlotIds.length===eligible.length&&s.legalSlotIds.every((id,i)=>id===eligible[i]),'T/G 暫選合法時段不符');
+    provisionalIds.add(s.storyId);
+   }
    need((s.type==='T'?/^T[1-6]-\d{3}$/:/^G\d{4}$/).test(s.storyId)&&!used.has(s.storyId)&&/^[0-9a-f]{64}$/.test(s.sourceSha256),'T/G 故事 ID 或來源不合法');
    need(s.bindings&&Object.getPrototypeOf(s.bindings)===Object.prototype&&
     Object.values(s.bindings).every(id=>typeof id==='string'&&id.length>0)&&
@@ -163,7 +196,21 @@ export function validateTgCareerHistory(w,commits){
     need(tgVerifyWeighted(rng,receipt),'T/G 加權亂數區間不一致');
    }
    if(d.catalogueVersion===TG_CAREER_CATALOG_VERSION)need(tgCareerStory(s.storyId)?.sha256===s.sourceSha256,'T/G 正式原稿版本與日鎖不符');
-   used.add(s.storyId);order=s.position;next=index+1;night||=!!slots[index].nightStudy;
+   order=s.position;
+   if(!fullDay){used.add(s.storyId);next=index+1;night||=!!slots[index].nightStudy;}
+  }
+  if(fullDay){
+   assertShape(d.allocation,['rank','total']);
+   const plan=allocationPlan(d.provisional,slots),rank=plan.total===1?0:rng.integer(0,plan.total-1);
+   need(d.allocation.rank===rank&&d.allocation.total===plan.total,'T/G 配置收據與固定亂數不符');
+   const selected=plan.at(rank).map(({pickIndex,slotId})=>{
+    const {legalSlotIds,...row}=d.provisional[pickIndex];return {...row,slotId};
+   });
+   need(compare(d.selected,selected),'T/G 配置與最大合法件數不符');
+   const chosen=new Set(selected.map(s=>s.position)),picked=new Set(d.provisional.map(s=>s.position));
+   const unfilled=categories.flatMap((type,position)=>chosen.has(position)?[]:[{position,type,reason:picked.has(position)?'maximal-allocation-capacity':'no-candidate'}]);
+   need(compare(d.unfilled,unfilled),'T/G 未填位置收據不一致');
+   for(const row of selected)used.add(row.storyId);
   }
   need(compare(rng.snapshot(),d.randomAfter),'T/G 抽選後亂數狀態不一致');
   need(d.zero===(d.selected.length?null:zeroIndex),'T/G 零件旁白序號不一致');

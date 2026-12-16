@@ -1,0 +1,129 @@
+"""Chromium P22/P5 integration. Set P22_BUILD to the engineering dist,
+P22_FIXTURES to a directory containing the natural P5-002 start.v3.json
+(see the P5/P-22 reports), and optionally CHROMIUM_BIN.
+Uses the real game, Worker and IndexedDB; does not synthesize world state.
+"""
+from pathlib import Path
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
+from tempfile import TemporaryDirectory
+from playwright.sync_api import sync_playwright, expect
+import os,json,time
+root=Path(os.environ['P22_FIXTURES']).resolve()
+class Quiet(SimpleHTTPRequestHandler):
+ def log_message(self,*a):pass
+server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(Path(os.environ['P22_BUILD']).resolve())))
+Thread(target=server.serve_forever,daemon=True).start()
+base=f'http://127.0.0.1:{server.server_port}/'
+inj="""(()=>{window.p5audit=[];window.NativeSaveWorker=window.Worker;
+ window.Worker=class extends NativeSaveWorker{
+   constructor(url,opts){super(url,opts);if(String(url).includes('progress-worker'))window.p5WorkerUrl=String(url);
+   }
+   postMessage(data,...args){
+    if(data?.request){
+     window.p5audit.push({id:data.request.id,revision:data.request.expectedRevision,operations:data.request.operations});
+    }
+    return super.postMessage(data,...args);
+   }
+ };
+ try{localStorage.setItem('teacher-hell:daily-animation-enabled:v1','false')}catch{}
+})()"""
+inspect="""async slot=>{
+ const w=new NativeSaveWorker(p5WorkerUrl,{type:'module'});
+ const p=new Promise(resolve=>w.onmessage=e=>resolve(e.data));w.postMessage({slot});const result=await p;w.terminate();
+ if(!result.ok)throw Error(result.message);
+ const {world}=result.record.payload, runtime=world.extensions['teacher-hell/world'];
+ return {revision:runtime.revision,position:world.position,marked:runtime.commits.filter(r=>r.id.includes('p5-transition-v1')).map(r=>r.id),
+  legacy:runtime.commits.filter(r=>r.id.includes('p03-transition')).length};
+}"""
+with TemporaryDirectory(prefix='p5i-browser-') as td,sync_playwright() as pw:
+ c=pw.chromium.launch_persistent_context(td,executable_path=os.environ.get('CHROMIUM_BIN'),args=['--no-sandbox','--disable-dev-shm-usage'],viewport={'width':1280,'height':800})
+ c.add_init_script(inj); p=c.pages[0]; errors=[]; p.on('pageerror',lambda e:errors.append(str(e))); alerts=[]
+ def dialog(d):
+  if d.type=='alert': alerts.append(d.message)
+  d.accept()
+ p.on('dialog',dialog)
+ p.goto(base,wait_until='domcontentloaded',timeout=60000)
+ def click(k):p.locator(f'[data-action="{k}"]').first.click(timeout=60000)
+ def imp(filename,slot):
+  click('slots'); card=p.locator('.ui4-slot-card').nth(slot-1)
+  b=card.locator(f'[data-action="import:{slot}"]')
+  if not b.is_visible(): card.locator('summary').first.click(timeout=10000)
+  with p.expect_file_chooser() as f: b.click(timeout=15000)
+  f.value.set_files(str(root/(filename+'.v3.json')))
+  expect(p.get_by_text('存檔匯入成功',exact=True)).to_be_visible(timeout=120000)
+  click('close');click(f'load:{slot}')
+ story=p.locator('[data-p-career] .story-view')
+ imp('start',1);expect(story).to_be_visible(timeout=120000)
+ assert p.locator('[data-p5-transition]').count()==0
+ tag=lambda: [e for e in p.evaluate('p5audit') if 'p5-transition-v1' in e['id']]
+ f=p.locator('[data-p-career] [data-story-action="finish"]').first
+ for _ in range(30):
+  control=p.locator('[data-p-career] :is([data-story-action="finish"],[data-story-action="next"]):enabled').first
+  expect(control).to_be_visible(timeout=25000)
+  action=control.get_attribute('data-story-action')
+  before=p.locator('main.game').get_attribute('data-revision')
+  control.click(timeout=15000)
+  if action=='finish':break
+  p.wait_for_function("r=>document.querySelector('main.game')?.dataset.revision!==r",arg=before,timeout=35000)
+ else: raise AssertionError('no finish')
+ panel=p.locator('[data-action="panel-settlement-close"]').first
+ expect(panel).to_be_visible(timeout=55000);panel.click()
+ layer=p.locator('.career-animation-layer')
+ expect(layer).to_be_visible(timeout=65000)
+ assert not tag() and p.locator('[data-p5-transition]').count()==0
+ frame=layer.locator('iframe').element_handle().content_frame()
+ frame.wait_for_function("careerPhase==='playing' && time>clipStart+.1")
+ assert frame.evaluate("menu.value==='B02' && !document.querySelector('input,output,#skip')")
+ original=p.evaluate(inspect,1)
+ identity=frame.evaluate("()=>[menu.value,versionData.date,variant,clipStart,clipEnd,shots.map(s=>s.bg)]")
+ for _ in range(2):
+  frame.wait_for_selector('#continue',timeout=45000)
+  p.wait_for_timeout(450)
+  assert frame.evaluate("time===clipEnd && !clock && careerPhase==='ended'")
+  assert frame.evaluate("Array.from(document.querySelectorAll('button:not([hidden])'),e=>e.textContent).join('|')==='重播|繼續遊戲'")
+  assert p.evaluate(inspect,1)==original and not tag()
+  assert p.locator('[data-p5-transition]').count()==0
+  frame.click('#again')
+  assert frame.is_hidden('#continue') and frame.is_hidden('#again')
+  assert frame.evaluate("()=>[menu.value,versionData.date,variant,clipStart,clipEnd,shots.map(s=>s.bg)]")==identity
+ frame.wait_for_selector('#continue',timeout=45000)
+ assert p.evaluate(inspect,1)==original and not tag()
+ frame.locator('#continue').evaluate("e=>{e.click();e.click();}")
+ expect(layer).to_have_count(0,timeout=35000)
+ print('P5-002 B02 complete, two replays; same clip and durable revision; double continue accepted once',flush=True)
+ n=p.locator('[data-p5-transition] [data-narration-copy]')
+ for _ in range(4):
+  if n.count():break
+  g=p.locator('[data-action="progress"]').first
+  expect(g).to_be_enabled(timeout=50000);g.click()
+  p.wait_for_timeout(350)
+ expect(n).to_contain_text('教師節活動結束了，課表和備課進度可不會跟著放假。',timeout=90000)
+ assert p.locator('[data-action="progress"]').count()==0
+ # Force actual blur: background tab cannot submit while narration is pending.
+ p.evaluate("Object.defineProperty(document,'hasFocus',{value:()=>false,configurable:true}); window.dispatchEvent(new Event('blur'));")
+ p.wait_for_timeout(3700)
+ assert not tag(),tag()
+ p.evaluate("delete document.hasFocus;window.dispatchEvent(new Event('focus'));")
+ expect(n).to_contain_text('教師節活動結束了，課表和備課進度可不會跟著放假。',timeout=45000)
+ p.wait_for_function("p5audit.filter(r=>r.id.includes('p5-transition-v1')).length===1",timeout=60000)
+ expect(n).to_have_count(0,timeout=90000)
+ one=p.evaluate(inspect,1)
+ assert len(one['marked'])==1 and one['position']['slotId']=='dinner' and one['legacy']==0,one
+ print(json.dumps({'slot1':one,'p5Owned':tag(),'focusHold':True},ensure_ascii=False),flush=True)
+ # Complete remaining normal/manual controls (outside this authorized change).
+ q=p.locator('[data-time-boundary="day"]')
+ for _ in range(12):
+  ready=p.locator(':is([data-action="confirm-time-boundary"],[data-action="progress"]):enabled').first
+  expect(ready).to_be_visible(timeout=90000)
+  if ready.get_attribute('data-action')=='confirm-time-boundary':break
+  before=p.locator('main.game').get_attribute('data-revision')
+  ready.click(timeout=10000)
+  p.wait_for_function("r=>document.querySelector('main.game')?.dataset.revision!==r",arg=before,timeout=45000)
+ expect(q).to_contain_text('進入下一天',timeout=55000)
+ expect(p.locator('main.game')).to_contain_text('2026-10-01')
+ assert len(tag())==1
+ end=p.evaluate(inspect,1)
+ assert len(end['marked'])==1 and end['position']['date']=='2026-10-01' and not errors and not alerts,(end,errors,alerts)
+ print(json.dumps({'chromium':c.browser.version,'lastSlot':end,'scene':identity,'replays':2,'scope':'natural V3 fixture, real game, Worker and IndexedDB','errors':errors},ensure_ascii=False),flush=True)

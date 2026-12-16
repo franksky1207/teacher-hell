@@ -46,3 +46,11 @@ select,#status { font:inherit; color:#fff7df; background:#193735; border:1px sol
  .gallery-step button {min-height:44px}
  header:has(.gallery-step) #sound {max-width:44%;white-space:normal;line-height:1.25}
 }
+
+/* P22: the gallery keeps its toolbar; only formal career frames use this UI. */
+[data-career-animation] main {width:100%;grid-template-rows:minmax(0,1fr)}
+[data-career-animation] fieldset {position:absolute;inset:auto 0 0;justify-content:center;flex-wrap:wrap;background:linear-gradient(transparent,#102423 48%);padding:14px max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+[data-career-animation] [hidden] {display:none!important}
+[data-career-animation] fieldset button {min-height:44px;padding-inline:16px}
+[data-career-animation] #career-audio-status {flex:0 0 100%;text-align:center;margin:0}
+[data-career-animation] #status {margin:0}

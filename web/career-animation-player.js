@@ -20,69 +20,97 @@ const frameDocument=(token)=>{
  return `<!doctype html><html lang="zh-Hant" data-career-animation><meta charset="utf-8">
 <base href="${renderer}"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>三年光景</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css${suffix}">
-<main><header><strong>三年光景</strong><select id="scene" hidden></select><select id="variant" hidden></select>
-<button id="sound" type="button" hidden>開啟音樂</button>
-<p id="career-audio-status" role="status" style="flex:0 0 100%;margin:0;letter-spacing:normal" hidden></p>
-<button type="button" id="career-watch-silent" hidden>無聲觀看這一段</button></header>
-<section><canvas aria-label="校園重要時刻動畫"></canvas><button type="button" id="status" disabled>載入中…</button></section>
-<fieldset disabled><button type="button" id="wide" hidden>橫式</button><button type="button" id="tall" hidden>直式</button>
-<input type="range" aria-label="播放位置（秒）" min="0" step=".01" value="0"><output></output>
-<button type="button" id="play">播放</button><button type="button" id="again">重播</button>
-<button type="button" id="skip">略過</button><button type="button" id="continue" hidden>繼續遊戲</button></fieldset></main>
+<main><select id="scene" hidden></select><select id="variant" hidden></select>
+<section><canvas aria-label="校園動畫"></canvas><p id="status" role="status">載入中…</p></section>
+<fieldset disabled hidden aria-label="動畫操作">
+<p id="career-audio-status" role="status" hidden></p>
+<button type="button" id="play" hidden>開始有聲動畫</button>
+<button type="button" id="career-watch-silent" hidden>無聲觀看這一段</button>
+<button type="button" id="again" hidden>重播</button>
+<button type="button" id="continue" hidden>繼續遊戲</button></fieldset></main>
 ${scriptFiles.map(file=>'<script src="'+file+suffix+'"><'+'/script>').join('')}</html>`;
 };
 
 export function mountCareerAnimation(app,selection,{music,device,allowed,onFinish}){
  const doc=app.ownerDocument,previousFocus=doc.activeElement;
- const layer=doc.createElement('div'), frame=doc.createElement('iframe'),skip=doc.createElement('button');
+ const layer=doc.createElement('div'),recovery=doc.createElement('div');
+ const note=doc.createElement('p'),retry=doc.createElement('button'),back=doc.createElement('button');
  const siblings=[...app.children].map(element=>[element,element.inert]);
- layer.className='overlay career-animation-layer';
+ layer.className='overlay career-animation-layer';layer.tabIndex=-1;
  layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');layer.setAttribute('aria-label','校園動畫');
  Object.assign(layer.style,{display:'grid',gridTemplateRows:'minmax(0,1fr) auto',padding:'0',zIndex:'10900',background:'#102423',overflow:'hidden'});
- frame.title='三年光景｜校園動畫';frame.allow='autoplay';
- Object.assign(frame.style,{width:'100%',height:'100%',border:'0',minHeight:'0',position:'relative',zIndex:'1'});
+ recovery.hidden=true;recovery.dataset.careerAnimationRecovery='';
+ Object.assign(recovery.style,{position:'relative',zIndex:'2',textAlign:'center',padding:'1rem',alignSelf:'center'});
+ note.setAttribute('role','status');
+ retry.type=back.type='button';retry.textContent='重新嘗試';back.textContent='返回遊戲';
+ recovery.append(note,retry,back);
  const musicWasInert=music.dock.inert;music.dock.inert=true;
- const release=music.suspend();
- const audio=getAnimationAudio(doc);
- let closed=false;
- const close=()=>{
-  if(closed)return;
-  closed=true;
-  observer.disconnect();
-  try{frame.contentWindow?.dispatchEvent(new Event('gallery-close'));}catch{}
+ const release=music.suspend(),audio=getAnimationAudio(doc);
+ let closed=false,frame,watchdog,generation=0,loading=false,retried=false;
+ const stopFrame=()=>{
+  clearTimeout(watchdog);
+  try{frame?.contentWindow?.dispatchEvent(new Event('gallery-close'));}catch{}
+  frame?.remove();frame=null;
   audio.pause();
   if(audio.hasAttribute('src')){audio.removeAttribute('src');audio.load();}
-  layer.remove();
+ };
+ const close=()=>{
+  if(closed)return;
+  closed=true;++generation;
+  observer.disconnect();doc.removeEventListener('visibilitychange',armWatchdog);
+  doc.defaultView?.removeEventListener('blur',syncFocus);doc.defaultView?.removeEventListener('focus',syncFocus);
+  stopFrame();layer.remove();
   for(const [el,was] of siblings)if(el.isConnected)el.inert=was;
   music.dock.inert=musicWasInert;release();
   if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true});
  };
+ const active=()=>!closed&&layer.isConnected&&allowed();
  const finish=()=>{
-  if(closed||!allowed())return;
+  if(!active())return;
   close();onFinish();
  };
+ const fail=(id)=>{
+  if(closed||generation!==id||!layer.isConnected)return;
+  ++generation;loading=false;stopFrame();
+  note.textContent='動畫資源暫時無法載入或播放。';
+  retry.hidden=retried;recovery.hidden=false;
+  (retried?back:retry).focus({preventScroll:true});
+ };
+ function armWatchdog(){
+  clearTimeout(watchdog);
+  if(loading&&!doc.hidden){const id=generation;watchdog=setTimeout(()=>fail(id),45000);}
+ }
+ function syncFocus(){
+  queueMicrotask(()=>{try{frame?.contentWindow?.dispatchEvent(new Event('career-direction'));}catch{}});
+ }
  const observer=new MutationObserver(()=>{
   if(!layer.isConnected){close();return;}
-  try{frame.contentWindow?.dispatchEvent(new Event('career-direction'));}catch{}
+  syncFocus();
  });
  observer.observe(app,{childList:true});
  observer.observe(doc.documentElement,{attributes:true,attributeFilter:['data-game-direction-blocked']});
- // WebKit may give even an adjacent srcdoc browsing context hit-test
- // priority. Give the host escape control its own higher stacking layer.
- Object.assign(skip.style,{position:'relative',zIndex:'2',minHeight:'2.5rem',margin:'0'});
- skip.type='button';skip.textContent='略過動畫';skip.onclick=finish;
- layer.append(frame,skip);
- frame.careerAnimationOptions=Object.freeze({...selection,mode:device.background,assetWeb,
-  audio,volume:music.settings.volume,muted:!music.settings.enabled||music.settings.volume===0,allowed,onFinish:finish});
- frame.dataset.scene=selection.code;
- void grantCareerAnimationFrame().then(token=>{
-  if(!closed)frame.srcdoc=frameDocument(token);
- }).catch(()=>{
-  if(closed)return;
-  frame.hidden=true;skip.textContent='動畫資源暫時無法載入，略過以繼續';
- });
+ doc.addEventListener('visibilitychange',armWatchdog);
+ doc.defaultView?.addEventListener('blur',syncFocus);doc.defaultView?.addEventListener('focus',syncFocus);
+ const open=()=>{
+  const id=++generation;
+  loading=true;recovery.hidden=true;
+  const next=doc.createElement('iframe');frame=next;
+  next.title='三年光景｜校園動畫';next.allow='autoplay';next.dataset.scene=selection.code;
+  Object.assign(next.style,{width:'100%',height:'100%',border:'0',minHeight:'0',position:'relative',zIndex:'1'});
+  next.careerAnimationOptions=Object.freeze({...selection,mode:device.background,assetWeb,
+   audio,volume:music.settings.volume,muted:!music.settings.enabled||music.settings.volume===0,
+   allowed:()=>generation===id&&active()&&!doc.hidden&&doc.hasFocus(),
+   onReady(){if(generation===id){loading=false;clearTimeout(watchdog);}},
+   onError:()=>fail(id),
+   onFinish(){if(generation===id)finish();}});
+  layer.prepend(next);armWatchdog();
+  void grantCareerAnimationFrame().then(token=>{
+   if(generation===id&&layer.isConnected)next.srcdoc=frameDocument(token);
+  }).catch(()=>fail(id));
+ };
+ retry.onclick=()=>{if(active()&&!retried&&!recovery.hidden){retried=true;layer.focus({preventScroll:true});open();}};
+ back.onclick=()=>{if(!recovery.hidden)finish();};
  for(const [el] of siblings)el.inert=true;
- app.append(layer);
- skip.focus({preventScroll:true});
+ layer.append(recovery);app.append(layer);layer.focus({preventScroll:true});open();
  return close;
 }

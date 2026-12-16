@@ -205,8 +205,9 @@ function delayForCareerAnimation(w,selection,resume){
  try{
   mountCareerAnimation(app,{...selection,actors:selection.actors??(archived?[]:admittedAnimationCast(
    w,selection.date,selection.key,selection.cast,null,selection.maxActors))},{music,device:gameDevice.profile,
-   allowed:()=>!resourceBlocked&&gameDevice.allowed(),
+   allowed:()=>!resourceBlocked&&gameDevice.allowed()&&current===owner&&slot===target&&screen==='game'&&epoch===animationViewEpoch,
    onFinish(){
+    if(current!==owner||slot!==target||screen!=='game'||epoch!==animationViewEpoch)return;
     animationJournal.finish(id,selection);
     if(owner===current&&screen==='game')whilePlayable('career-animation-return',()=>{
      void returnFromCareerAnimation(owner,target,epoch,resume);

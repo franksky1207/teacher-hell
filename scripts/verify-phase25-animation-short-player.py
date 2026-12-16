@@ -88,7 +88,8 @@ try:
                 check();
               });
             }""")
-            page.get_by_role("button",name="略過動畫",exact=True).click()
+            expect(first.locator("#continue")).to_be_visible(timeout=35000)
+            first.locator("#continue").click()
             expect(page.locator(".story-page-number")).to_have_text("1／5",timeout=55000)
             for i in range(2,6):
                 page.locator('[data-story-action="next"]').click()
@@ -107,6 +108,8 @@ try:
                 check();
               });
             }""")
+            expect(frame.locator("#again")).to_be_hidden()
+            expect(frame.locator("input[type=range], output, #skip")).to_have_count(0)
             before=page.evaluate(snapshot)
             assert before['date']=='2026-07-20' and before['token'],before
             c=frame.locator("canvas").evaluate("e=>[e.width,e.height]")
@@ -132,16 +135,18 @@ try:
                     "width":height,"height":width,"deviceScaleFactor":1,"mobile":True,
                     "screenOrientation":{"type":"landscapePrimary","angle":90}})
                 expect(page.locator(".phase20-rotate-notice")).to_be_visible()
-                page.locator('.career-animation-layer button').evaluate('e=>e.click()')
+                frame.locator('#continue').evaluate('e=>e.click()')
                 assert page.evaluate(snapshot)==before
                 cdp.send("Emulation.setDeviceMetricsOverride",{
                     "width":width,"height":height,"deviceScaleFactor":1,"mobile":True,
                     "screenOrientation":{"type":"portraitPrimary","angle":0}})
                 expect(page.locator('.career-animation-layer')).to_be_visible()
-                page.get_by_role("button",name="略過動畫",exact=True).click()
-                extra.update(rotationCannotSkip=True)
+                expect(frame.locator("#continue")).to_be_visible(timeout=35000)
+                frame.locator("#continue").click()
+                extra.update(rotationCannotBypass=True)
             else:
-                frame.locator("#skip").click()
+                expect(frame.locator("#continue")).to_be_visible(timeout=35000)
+                frame.locator("#continue").click()
             expect(page.locator(".career-animation-layer")).to_have_count(0,timeout=55000)
             expect(page.locator('button[data-action="notebook"]')).to_be_visible(timeout=55000)
             after=page.evaluate(snapshot)

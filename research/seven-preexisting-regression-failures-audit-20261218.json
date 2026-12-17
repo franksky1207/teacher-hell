@@ -1,0 +1,444 @@
+{
+  "basis": {
+    "main": "45e569fc3f59e2926fa2755b2f7ed245e06f1ad9",
+    "ghPages": "b59e9c98dd760f2b474315bb6c4c24a705aa846a",
+    "releaseId": "aeb9187944b9c4dedab92d6bf7e13f233e3a2e7feea22d79070a84a1367a3979",
+    "commonSealSHA256": "34b1ad7e2383bc7dde67346a1da1e3bd9f1dd5321af080ea637b20cb25d7191b",
+    "sourceCommit": "17ab7a88562beb1611dad86e31f08637c8335c63",
+    "node": "24.24.0",
+    "previousFormalTests": {
+      "files": 82,
+      "tests": 830,
+      "pass": 823,
+      "fail": 7,
+      "skip": 0
+    }
+  },
+  "researchScope": "No production/test changes, no deploy. Exact original scoped runs, plus legal controlled probes and desktop Chromium; no three-year run.",
+  "caseResults": [
+    {
+      "testFile": "test/annual.test.js",
+      "testName": "annual: real choices in the same admitted story create different official snapshot evidence",
+      "expected": "seed74 60 planner loops admit T1-017; valid A/B snapshots differ",
+      "actual": "started=null at step60; null.identity; never reaches snapshot",
+      "reproduced": true,
+      "rootCause": "Eligible but not selected by independent weighted day-lock; fixed count/seed no guarantee",
+      "classification": {
+        "primary": "B",
+        "secondary": []
+      },
+      "sourceFiles": [
+        "test/annual.test.js:102-123",
+        "test/support/annual-scenario.js:14-25",
+        "test/support/runtime.js:13",
+        "src/runtime/tg-career-catalog-0.generated.js:20",
+        "src/runtime/tg-broad-promoted.generated.js:1766",
+        "src/runtime/tg-career-state.js:69-80",
+        "src/runtime/tg-eligibility.js:550-565",
+        "src/runtime/annual.js:134-154"
+      ],
+      "evidence": {
+        "detail": "Probe annual evidence in evidence.json; real G1307 A/R1 vs B/R2: 熱忱 97/98, 掌控 98/97; cold both pass; 2 adjacent original barriers pass"
+      },
+      "playerImpact": "No confirmed game defect. Actual annual evidence differs when authored outcomes differ; no annual completion claim.",
+      "recommendedFix": "Fix test only: deterministic planner-derived G1307 fixture, fail explicit missing prerequisites, check exact A/B effects and snapshot and unchanged protection. Do not force T1-017 or RNG.",
+      "regressionTests": [
+        "Original annual snapshot behavior with real source-pinned story",
+        "Insufficient rating until formal evidence",
+        "Annual boundary and two reviews",
+        "Cold-read and exactly-once"
+      ],
+      "requiresDecision": false
+    },
+    {
+      "testFile": "test/notebook-rescue.test.js",
+      "testName": "supply reveal protects both count and journal, with no draw metadata or writes",
+      "expected": "Pending award not shown before ack; shown once after",
+      "actual": "TIME: Invalid recorded cursor at model.js:157 through academicAt; assertions not reached",
+      "reproduced": true,
+      "rootCause": "helper traverses draw order not legal time order; p1→early retains future history",
+      "classification": {
+        "primary": "C",
+        "secondary": []
+      },
+      "sourceFiles": [
+        "test/support/rescue-supply.js:13-35",
+        "test/support/senior-academic.js:11-15",
+        "src/runtime/model.js:154-157",
+        "src/runtime/rescue-card-window.js:31-47",
+        "web/notebook-rescue.js:11-29"
+      ],
+      "evidence": {
+        "pending": {
+          "name": "rescue-chronological-contrast",
+          "phase": "pending",
+          "when": {
+            "date": "2026-09-01",
+            "slotId": "private",
+            "schoolYearId": "challenge:2026:1",
+            "openingId": "opening:2026-07-20",
+            "serviceYear": 1,
+            "statisticsPeriodId": "2026:autumn"
+          },
+          "history": {
+            "count": 19,
+            "used": 1,
+            "received": 0,
+            "entries": [
+              {
+                "date": "2026-07-25",
+                "title": "使用救命卡",
+                "result": "恢復精神，剩下 19 張"
+              }
+            ]
+          },
+          "journal": false
+        },
+        "acknowledged": {
+          "name": "rescue-chronological-contrast",
+          "phase": "acknowledged",
+          "when": {
+            "date": "2026-09-01",
+            "slotId": "private",
+            "schoolYearId": "challenge:2026:1",
+            "openingId": "opening:2026-07-20",
+            "serviceYear": 1,
+            "statisticsPeriodId": "2026:autumn"
+          },
+          "history": {
+            "count": 20,
+            "used": 1,
+            "received": 1,
+            "entries": [
+              {
+                "date": "2026-07-25",
+                "title": "使用救命卡",
+                "result": "恢復精神，剩下 19 張"
+              },
+              {
+                "date": "2026-09-01",
+                "title": "今日的小確幸",
+                "result": "獲得救命卡 1 張"
+              }
+            ]
+          },
+          "journal": true
+        },
+        "limit": "lowFixture and isolated date; cold-readable controlled scenario, not natural play"
+      },
+      "playerImpact": "Validator correct; no shown legitimate notebook failure",
+      "recommendedFix": "Sort copied selected array by legal slot order or use formal planner; preserve draw order and hidden metadata rules; cold read before/after and duplicate ack. Test-only.",
+      "regressionTests": [
+        "Illegal backward cursor rejects",
+        "Supply pending 19 not exposed",
+        "Ack 20 one entry",
+        "Reload/ack no new receipt",
+        "No exposure of draw metadata"
+      ],
+      "requiresDecision": false
+    },
+    {
+      "testFile": "test/story-shell.test.js",
+      "testName": "13-G: story main and header are valid HTML openings",
+      "expected": "literal header interpolates w.position.date directly",
+      "actual": "line9 assert false",
+      "reproduced": true,
+      "rootCause": "Actual DOM template uses labelParts escaped nested fields",
+      "classification": {
+        "primary": "B",
+        "secondary": []
+      },
+      "sourceFiles": [
+        "test/story-shell.test.js:9-10",
+        "web/game.js:31,868",
+        "web/ui-label.js:2-4"
+      ],
+      "evidence": {
+        "companionNode": "68/68",
+        "browser": "real G0168 r1360→1361→1372; correct visible day/slot, restore identical"
+      },
+      "playerImpact": "No demonstrated player header defect",
+      "recommendedFix": "Behavioral DOM checks replace old exact string, keep real date/revision/top and focus/scroll checks. Test-only.",
+      "regressionTests": [
+        "Real main/top unique",
+        "Day/slot/label escaped",
+        "Story and ordinary view",
+        "Reload and revision"
+      ],
+      "requiresDecision": false
+    },
+    {
+      "testFile": "test/story-shell.test.js",
+      "testName": "13-G: real transaction route and style entry are connected",
+      "expected": "inline worker.postMessage(data) and exact workerRead old variable names",
+      "actual": "line15 pattern not found, line19 also lexically obsolete",
+      "reproduced": true,
+      "rootCause": "Transport delegated to save-worker-request.js; token/slot variables intentionally snapshotted",
+      "classification": {
+        "primary": "B",
+        "secondary": []
+      },
+      "sourceFiles": [
+        "test/story-shell.test.js:15,19",
+        "web/game.js:39,1170,1282-1324,1495-1508",
+        "web/save-worker-request.js:55-73",
+        "web/progress-worker.js:268,296,330-335",
+        "web/index.html:14"
+      ],
+      "evidence": {
+        "companionNode": "68/68 shared with #3",
+        "browser": "G0168 native Worker IndexedDB legal V3 start, confirm, double finish; each 1 receipt; same day lock; next day 10/02"
+      },
+      "playerImpact": "No demonstrated worker or style route failure",
+      "recommendedFix": "Replace lexical asserts with transport unit, real Worker, cached state, UI, CAS and CSS behavior. Retain guards; test-only.",
+      "regressionTests": [
+        "Exactly one request and receipt",
+        "Stale token rejected",
+        "Lost acknowledgement reconciliation",
+        "Cold restore, double finish",
+        "CSS actually loaded"
+      ],
+      "requiresDecision": false
+    },
+    {
+      "testFile": "test/story.test.js",
+      "testName": "story: two complete branches, distinct outcomes, NPC subjectivity and public deltas",
+      "expected": "two public deltas differ",
+      "actual": "both 12 original public deltas=0; ERR_ASSERTION :26:1005",
+      "reproduced": true,
+      "rootCause": "Engineering demo raw hidden effects do not drive independently stored teacher states; distinct hidden effects factual/relationship changes still apply",
+      "classification": {
+        "primary": "B",
+        "secondary": []
+      },
+      "sourceFiles": [
+        "test/story.test.js:26",
+        "test/support/story-scenario.js:12-20",
+        "src/runtime/story-content.js:81-92",
+        "src/runtime/story.js:99-127",
+        "src/social/reputation.js:55-62",
+        "src/player/panel.js:30,92",
+        "src/runtime/event-candidates.js:85,164,187"
+      ],
+      "evidence": {
+        "snapshots": [
+          {
+            "name": "before",
+            "teacher": 28.2,
+            "student": 44.87150152854156,
+            "relationship": [
+              55.323013660249245,
+              78.24829417484258
+            ],
+            "rep": [
+              70.84366475974093,
+              52.90018808865256
+            ],
+            "direct": false,
+            "panel": {
+              "教學能力": 31.145068359375,
+              "班級經營": 92.710693359375,
+              "溝通協調": 70.099755859375,
+              "行政應對": 39.2022216796875,
+              "危機處理": 17.8431640625,
+              "情緒調適": 66.9647216796875,
+              "掌控": 100,
+              "精神": 100,
+              "抗壓": 100,
+              "聲望": 67.16666666666666,
+              "熱忱": 100,
+              "情緒": 100
+            },
+            "sameEvent": true
+          },
+          {
+            "name": "listen",
+            "teacher": 22.456170418936836,
+            "student": 49.87150152854156,
+            "relationship": [
+              55.323013660249245,
+              78.24829417484258
+            ],
+            "rep": [
+              71.84366475974093,
+              53.90018808865256
+            ],
+            "direct": false,
+            "panel": {
+              "教學能力": 31.145068359375,
+              "班級經營": 92.710693359375,
+              "溝通協調": 70.099755859375,
+              "行政應對": 39.2022216796875,
+              "危機處理": 17.8431640625,
+              "情緒調適": 66.9647216796875,
+              "掌控": 100,
+              "精神": 100,
+              "抗壓": 100,
+              "聲望": 67.16666666666666,
+              "熱忱": 100,
+              "情緒": 100
+            },
+            "sameEvent": true
+          },
+          {
+            "name": "angry",
+            "teacher": 31.456170418936836,
+            "student": 40.87150152854156,
+            "relationship": [
+              53.323013660249245,
+              80.24829417484258
+            ],
+            "rep": [
+              70.84366475974093,
+              54.90018808865256
+            ],
+            "direct": false,
+            "panel": {
+              "教學能力": 31.145068359375,
+              "班級經營": 92.710693359375,
+              "溝通協調": 70.099755859375,
+              "行政應對": 39.2022216796875,
+              "危機處理": 17.8431640625,
+              "情緒調適": 66.9647216796875,
+              "掌控": 100,
+              "精神": 100,
+              "抗壓": 100,
+              "聲望": 67.16666666666666,
+              "熱忱": 100,
+              "情緒": 100
+            },
+            "sameEvent": true
+          }
+        ],
+        "limit": "Engineering demo; not published T/G/P. Subsequent live catalogue change not proven."
+      },
+      "playerImpact": "No demonstrated official outcome omission; do not call hidden differences public",
+      "recommendedFix": "Preserve actual branch, privacy, result/fact and replay guards; assert exact hidden effects and independently test formal public R delta with G1307. Test-only.",
+      "regressionTests": [
+        "Distinct options and real changes",
+        "Private facts not leaked",
+        "Same outcome allowed for same R",
+        "Direct panel delta equals authored R",
+        "Cold and no repeat"
+      ],
+      "requiresDecision": false
+    },
+    {
+      "testFile": "test/failure.test.js",
+      "testName": "failure: ordinary pressure via real choices opens N7 crisis and naturally becomes effective resignation; no injected states",
+      "expected": "3 pressures and N7 crisis, legal exhaustion help, unique resigned/unable terminal",
+      "actual": "assert.ok(h), null at :28:56",
+      "reproduced": true,
+      "rootCause": "Old pressure raw effects do not lower four independent teacher states; old six-channel N7 route not supported by integrated direct public planner/session",
+      "classification": {
+        "primary": "B",
+        "secondary": [
+          "E"
+        ]
+      },
+      "sourceFiles": [
+        "test/failure.test.js:13,27-33",
+        "test/support/failure-scenario.js:14-18,33-34",
+        "src/assessment/crisis.js:5-22",
+        "src/runtime/story-content.js:110-129,148-150",
+        "src/runtime/event-candidates.js:92-105,187",
+        "src/runtime/story.js:114,126-127",
+        "src/player/panel.js:92",
+        "src/runtime/transactions.js:334-335,588,810,817",
+        "src/storage/session.js:9-16,83-97",
+        "src/runtime/progression-core.js:37-63",
+        "src/runtime/homeroom.js:41-74,82-99"
+      ],
+      "evidence": {
+        "shortTrace": "evidence.json: pressureTrace",
+        "currentGate": "evidence.json: crisisGate",
+        "actualStateZero": "phase21d-formal-balance.test.js:191-238 passed 1/1 with controlled legal test-owned low-state setup",
+        "policy": [
+          "docs/04-筆記本學年與結局.md:168-170",
+          "docs/三年制六學期失敗重玩規格與第二批實作契約.md:15",
+          "docs/20-三年生涯與四狀態整合規劃.md:75,82-86,237,241",
+          "web/career-guide.js:31"
+        ],
+        "freshExactRun": {
+          "testDurationMs": 382809.561329,
+          "error": "assert.ok(h); actual null",
+          "location": "test/failure.test.js:28:56",
+          "sharedProcessDurationMs": 384204.498305
+        },
+        "legacyFullTrace": {
+          "commands": 271,
+          "ordinaryPressureReceipts": 13,
+          "failure": false,
+          "score": 94.399164184276,
+          "band": "一般",
+          "fourStatesAll": 100,
+          "sixSingleGatesFalse": true
+        }
+      },
+      "playerImpact": "Current state-zero flow verified, objective nonzero resignation/replacement player reachability gap confirmed for old route; whether required is policy E. No confirmed current rule A without that decision.",
+      "recommendedFix": "Do not expand time/force legacy draw. A: retain historical objective validation, separate new formal failure tests. B: if required, approved formal event source/four-state and objective receipt integration; never weaken gate.",
+      "regressionTests": [
+        "Three difficulty stored session rejects legacy op with no write",
+        "Real end-of-story state-zero receipt / AVG / retry",
+        "If B: objective confirmed termination vs notice/temporary, exact replay, CAS, legacy V3"
+      ],
+      "requiresDecision": true
+    },
+    {
+      "testFile": "test/failure.test.js",
+      "testName": "failure: actual support/temporary cover can improve the same threatened world without erasing retained crisis",
+      "expected": "independent crisis before snapshot, real support lowers risk and retains history",
+      "actual": "beforeCrisis undefined; crisisContext position throws, no assertion on recovery reached",
+      "reproduced": true,
+      "rootCause": "Shared invalid prerequisite from #6; old support raw changes also incompatible with new state projection",
+      "classification": {
+        "primary": "C",
+        "secondary": [
+          "B",
+          "E"
+        ]
+      },
+      "sourceFiles": [
+        "test/failure.test.js:13,42-45",
+        "src/runtime/homeroom.js:29-36",
+        "src/runtime/story-content.js:126-129",
+        "src/runtime/story.js:126-127"
+      ],
+      "evidence": {
+        "legacySupport": "evidence.json: controlled support trial, genuine 3 pressure receipts, temporary 1/effectiveAt null; risk stays 97/no failure/cold history identical; not public path or true risk recovery",
+        "freshExactRun": {
+          "testDurationMs": 1.101617,
+          "error": "Cannot read properties of undefined (reading 'position')",
+          "location": "test/failure.test.js:43:37"
+        }
+      },
+      "playerImpact": "No independent player support defect proved; shared objective-path E remains.",
+      "recommendedFix": "Build independent valid precondition and test legal support/temporary + authority/replay. Preserve respite and nonterminal; if A, use actual formal recovery; if B, model approved formal support. Never skip undefined prerequisite.",
+      "regressionTests": [
+        "No borrowed sibling fixture",
+        "Temporary does not end assignment",
+        "Real recognized recovery, retained exposure only if approved",
+        "Cold reload and repeat protection"
+      ],
+      "requiresDecision": true
+    }
+  ],
+  "classificationCounts": {
+    "A": 0,
+    "B": 5,
+    "C": 2,
+    "D": 0,
+    "EPrimary": 0,
+    "F": 0,
+    "crossCuttingProductDecisions": 1
+  },
+  "decision": "Whether current release should preserve 11-C objective role termination/resignation as an independent path alongside the four state-zero rule. A: state-zero only, historical validation retained; B: approve a formal new/connected lawful objective route.",
+  "publication": "Not necessary for test-only changes; if player-facing B approved, must validate and publish separately. This research changes no public refs.",
+  "freshOriginalTotals": {
+    "files": 5,
+    "tests": 11,
+    "pass": 4,
+    "fail": 7,
+    "skip": 0
+  }
+}

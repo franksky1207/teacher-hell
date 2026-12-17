@@ -1,0 +1,165 @@
+## annual original (2 adjacent passed)
+✔ annual: final examination day still runs every slot before the annual barrier (1766.598698ms)
+✔ annual: real summer opening, ten baseline values, strict versions and early settlement rejection (1061.426311ms)
+✖ annual: real choices in the same admitted story create different official snapshot evidence (27082.730849ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31085.51026
+
+✖ failing tests:
+
+test at test/annual.test.js:102:1
+✖ annual: real choices in the same admitted story create different official snapshot evidence (27082.730849ms)
+  TypeError [Error]: Cannot read properties of null (reading 'identity')
+      at request (file://<checkout>/test/support/runtime.js:13:50)
+      at pick (file://<checkout>/test/annual.test.js:117:53)
+      at TestContext.<anonymous> (file://<checkout>/test/annual.test.js:120:10)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+## notebook rescue original
+TAP version 13
+# Subtest: supply reveal protects both count and journal, with no draw metadata or writes
+not ok 1 - supply reveal protects both count and journal, with no draw metadata or writes
+  ---
+  duration_ms: 5330.763247
+  type: 'test'
+  location: '<checkout>/test/notebook-rescue.test.js:35:1'
+  failureType: 'testCodeFailure'
+  error: 'TIME: Invalid recorded cursor'
+  code: 'TIME'
+  name: 'WorldError'
+  stack: |-
+    ensure (file://<checkout>/src/runtime/model.js:44:74)
+    stamp (file://<checkout>/src/runtime/model.js:157:3)
+    file://<checkout>/src/runtime/model.js:404:5
+    Array.forEach (<anonymous>)
+    file://<checkout>/src/runtime/model.js:396:13
+    withCheckedAcademicHistory (file://<checkout>/src/runtime/academics.js:422:13)
+    validateWorldStateInternal (file://<checkout>/src/runtime/model.js:313:10)
+    validateWorldState (file://<checkout>/src/runtime/model.js:304:17)
+    restoreWorldState (file://<checkout>/src/runtime/model.js:501:3)
+    academicAt (file://<checkout>/test/support/senior-academic.js:15:146)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6764.673563
+
+## engineering story original
+TAP version 13
+# Subtest: story: two complete branches, distinct outcomes, NPC subjectivity and public deltas
+not ok 1 - story: two complete branches, distinct outcomes, NPC subjectivity and public deltas
+  ---
+  duration_ms: 23421.451563
+  type: 'test'
+  location: '<checkout>/test/story.test.js:26:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected "actual" not to be strictly deep-equal to:
+    
+    {
+      '危機處理': 0,
+      '情緒': 0,
+      '情緒調適': 0,
+      '抗壓': 0,
+      '掌控': 0,
+      '教學能力': 0,
+      '溝通協調': 0,
+      '熱忱': 0,
+      '班級經營': 0,
+      '精神': 0,
+      '聲望': 0,
+      '行政應對': 0
+    }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    教學能力: 0
+    班級經營: 0
+    溝通協調: 0
+    行政應對: 0
+    危機處理: 0
+    情緒調適: 0
+    掌控: 0
+    精神: 0
+    抗壓: 0
+    聲望: 0
+    熱忱: 0
+    情緒: 0
+  actual:
+    教學能力: 0
+    班級經營: 0
+    溝通協調: 0
+    行政應對: 0
+    危機處理: 0
+    情緒調適: 0
+    掌控: 0
+    精神: 0
+    抗壓: 0
+    聲望: 0
+    熱忱: 0
+    情緒: 0
+  operator: 'notDeepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<checkout>/test/story.test.js:26:1005)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.start (node:internal/test_runner/test:1292:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 24992.731496
+
+## story-shell original — exact terminal excerpt; huge full source in regex failure intentionally omitted
+not ok 1 - 13-G: story main and header are valid HTML openings
+    TestContext.<anonymous> (file:///workspace/scratch/8b2e2125c72e/p2728/test/story-shell.test.js:9:9)
+not ok 2 - 13-G: real transaction route and style entry are connected
+    TestContext.<anonymous> (file:///workspace/scratch/8b2e2125c72e/p2728/test/story-shell.test.js:15:9)
+ok 3 - 13-G: scoped portrait and desktop layout, accessible focus and scroll
+ok 4 - 13-G: scroll guard prevents story turning from messages
+# tests 4
+# pass 2
+# fail 2
+# cancelled 0
+# skipped 0
+# duration_ms 290.560783
+Expected header literal: <div class="top">${w.position.date}; actual lacked direct interpolation.
+Expected inline regex: worker.postMessage(data); actual absent from game.js (delegated).
+
+## failure.test.js — fresh exact pair, compact terminal excerpt (not separate executions)
+not ok 1 - failure: ordinary pressure via real choices opens N7 crisis and naturally becomes effective resignation; no injected states
+duration_ms: 382809.561329
+ERR_ASSERTION: assert.ok(h); actual null, expected truthy
+ at test/failure.test.js:28:56
+not ok 2 - failure: actual support/temporary cover can improve the same threatened world without erasing retained crisis
+duration_ms: 1.101617
+TypeError: Cannot read properties of undefined (reading 'position')
+ at src/runtime/homeroom.js:30:15
+ at crisisContext (src/runtime/homeroom.js:36:52)
+ at test/failure.test.js:43:37
+# tests 2
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# duration_ms 384204.498305
+process exit 1

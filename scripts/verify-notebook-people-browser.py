@@ -262,7 +262,9 @@ def main():
     else:raise AssertionError('legal T1-006 was not reached')
     out('T1-006 heading',text=pg.locator('[data-tg-career="T1-006"]').inner_text()[:90])
     for i in range(180):
-     if not shown('[data-tg-career="T1-006"] .story-view') and action('progress').is_visible() and not shown('.overlay'):break
+     if (pg.evaluate("writes.some(w=>w.type==='tg-career-finish'&&w.id.includes('T1-006'))")
+         and not shown('[data-tg-career="T1-006"] .story-view') and action('notebook').is_enabled()
+         and not shown('.overlay,.calendar-reveal,[data-story-title-reveal],.game-waiting-stage .wait-layer')):break
      handle_progress(True);pg.wait_for_timeout(170)
     else:raise AssertionError('legal T1-006 did not finish')
     after_story=pg.evaluate('writes.length')

@@ -151,7 +151,7 @@ async function pExample(date,difficulty,kind,t){
  assert.fail('No legitimate P draw for fixed test seeds');
 }
 for(const [date,difficulty,kind] of [['2026-07-25','hard','P1'],['2026-08-17','easy','P2'],['2026-09-25','hard','P3'],
- ['2026-09-05','easy','P4'],['2026-10-01','easy','P5']])
+ ['2026-09-05','easy','P4'],['2026-09-24','easy','P5']])
  test(`${kind} uses the official draw, page completion and v3 path`,t=>pExample(date,difficulty,kind,t));
 test('P3 reads the persisted ability head changed by a prior T result, not the difficulty default',async t=>{
  const {o,locked,source,started}=await fixture('2026-07-20','T1-022',75,'hard');

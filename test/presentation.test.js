@@ -13,7 +13,7 @@ test('camp, semester and vacation labels use actual calendar boundaries',()=>{
 test('calendar keeps dual-week assembly and dated overrides',()=>{
  assert.equal(calendarDay('2026-09-04',1).slots.find(s=>s.id==='p6').kind,'assembly');
  assert.equal(calendarDay('2026-09-11',1).slots.find(s=>s.id==='p6').kind,'period');
- assert.equal(calendarDay('2026-10-01',1).slots.find(s=>s.id==='p6').kind,'activity');
+ assert.equal(calendarDay('2026-09-24',1).slots.find(s=>s.id==='p6').kind,'activity');
  assert.equal(calendarDay('2026-10-05',1).exam,true);
 });
 

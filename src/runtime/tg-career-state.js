@@ -91,7 +91,8 @@ export function tgCurrentCareerReservation(w,lock=currentDraw(w)){
  const {storyId,sourceSha256,slotId,bindings,type}=row,story=tgCareerStory(storyId);
  const reservation={date:lock.date,slotId,storyId,type,sourceSha256,bindings};
  if(story?.sha256!==sourceSha256)return null;
- if(!validateTgCareerReservation(w,TG_CAREER_CATALOG,reservation,{allowGInstructionalCamps:lock.version===qualificationDrawVersion}))return null;
+ const reservations=lock.selected.filter(s=>s!==row).map(s=>({...s,date:lock.date}));
+ if(!validateTgCareerReservation(w,TG_CAREER_CATALOG,reservation,{reservations,allowGInstructionalCamps:lock.version===qualificationDrawVersion}))return null;
  if(w.identity?.attemptId&&tgCareerStatus(w,reservation).finished)return null;
  return structuredClone({...reservation,catalogueVersion:lock.catalogueVersion});
 }

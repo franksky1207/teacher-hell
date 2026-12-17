@@ -68,7 +68,7 @@ test('events: holidays/weekends share 0–1; vacation and six-day festival consu
  }
 });
 test('events: special activity full-day cannot draw; short protected slot schedules outside protection',()=>{
- const w=eventWorld(74,'2026-10-01','p6'),result=run(w).world,day=calendarDay(w.position.date,1);
+ const w=eventWorld(74,'2026-09-24','p6'),result=run(w).world,day=calendarDay(w.position.date,1);
  for(const s of selection(result).selected)assert.equal(day.slots.find(x=>x.id===s.slotId).protected,false);
  // school anniversary is an all-day protected quota even with a private slot remaining.
  let full;for(let month=8;month<=12&&!full;month++)for(let n=1;n<=28;n++){const date=`2026-${String(month).padStart(2,'0')}-${String(n).padStart(2,'0')}`,day=calendarDay(date,1);if(day.quota?.kind==='protected-day'){full=day;break;}}
@@ -178,7 +178,7 @@ test('events: actual multi-person candidates need current objective contact, ded
 test('events: raw open cannot bypass locked admission; protected activity cannot run lifecycle/continuation',()=>{
  const w=eventWorld(),e={schemaVersion:1,id:createId('event',['raw']),definitionId:'formal:unselected',contentVersion:'v1',type:'direct',participantIds:[w.identity.playerId],stageId:createId('stage',['raw']),facts:[],knowledge:[],results:[],choice:null};
  assert.throws(()=>prepareWorldOperation(w,request(w,'raw-open',[{type:'open-event',event:e}])),/locked selection/);
- const protectedWorld=eventWorld(74,'2026-10-01','p6');assert.deepEqual(readEventContinuations(protectedWorld),[]);
+ const protectedWorld=eventWorld(74,'2026-09-24','p6');assert.deepEqual(readEventContinuations(protectedWorld),[]);
  assert.throws(()=>prepareWorldOperation(protectedWorld,request(protectedWorld,'protected-lifecycle',[{type:'event-lifecycle',eventId:e.id,status:'ended',basisFactId:createId('fact',['raw'])}])),/ACTIVITY_PROTECTED/);
 });
 

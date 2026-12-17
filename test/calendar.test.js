@@ -128,3 +128,32 @@ test('all 70 instructional camp dates keep daytime courses without late study',(
  }
  assert.throws(()=>positionAt(cursorFor('2026-07-21','private',2026),2026,THREE_YEAR,'tw-school-2026-2029-senior-h1-v3'),{code:'CALENDAR_VERSION'});
 });
+
+test('P-26: all three Teachers’ Day celebrations precede the holiday and retain only p6/p7 protection',()=>{
+ const dates=['2026-09-24','2027-09-27','2028-09-27'];
+ const schedule=CALENDAR.years.flatMap(y=>y.activities).filter(a=>a.kind==='teachers-day');
+ assert.deepEqual(schedule.map(a=>a.date),dates);
+ for(const [index,date] of dates.entries()){
+  const grade=index+1, year=2026+index, id=year+':autumn:teachers-day:123';
+  const day=calendarDay(date,grade),holiday=year+'-09-28';
+  assert.equal(gradeAt(date,2026),grade);
+  assert.ok(date<holiday);
+  assert.equal(calendarDay(holiday,grade).kind,'holiday');
+  assert.equal(day.kind,'school');assert.equal(day.exam,false);
+  assert.deepEqual(day.activities.map(a=>a.id),[id]);
+  assert.deepEqual(schedule[index].slots,['p6','p7']);
+  assert.deepEqual(day.slots.filter(s=>s.protected).map(s=>[s.id,s.kind,s.activityIds]),[['p6','activity',[id]],['p7','activity',[id]]]);
+  const first=positionFor(date,'p5',2026),p6=nextPosition(first,2026),p7=nextPosition(p6,2026),p8=nextPosition(p7,2026);
+  assert.deepEqual([p6,p7,p8].map(p=>[p.date,p.slotId]),[[date,'p6'],[date,'p7'],[date,'p8']]);
+  const previous=addDays(date,-1),prevLast=calendarDay(previous,grade).slots.at(-1);
+  assert.deepEqual(nextPosition(positionFor(previous,prevLast.id,2026),2026),positionFor(date,'early',2026));
+  assert.deepEqual(nextPosition(positionFor(date,day.slots.at(-1).id,2026),2026),positionFor(addDays(date,1),calendarDay(addDays(date,1),grade).slots[0].id,2026));
+ }
+ assert.equal(calendarDay('2026-09-25',1).holiday[0].name,'中秋節');
+ for(const [date,grade] of [['2026-10-01',1],['2027-09-30',2]]){
+  const day=calendarDay(date,grade);
+  assert.equal(day.kind,'school');
+  assert.ok(!day.activities.some(a=>a.kind==='teachers-day'));
+  assert.deepEqual(day.slots.filter(s=>['p6','p7'].includes(s.id)).map(s=>[s.id,s.kind,s.protected,s.activityIds]),[['p6','period',false,[]],['p7','period',false,[]]]);
+ }
+});

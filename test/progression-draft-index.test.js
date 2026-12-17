@@ -19,7 +19,7 @@ function forward(draft,world){
  Object.assign(draft,next);
 }
 test('append-only progression cache agrees with fresh reads after legal P adoption, draw, page, and detached context edits',()=>{
- const date='2026-10-01';
+ const date='2026-09-24';
  const start=academicAt(eventWorld(74,null,null,{version:1,mode:'three-year',difficulty:'hard'}),date,pDay(date).firstSlot);
  const draft=structuredClone(start);indexProgressionDraft(draft);
  let world=start;

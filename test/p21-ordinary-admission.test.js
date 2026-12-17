@@ -29,9 +29,9 @@ test('real calendar preserves travel, activities, H4/weekly ownership and no ina
  const spring=context('2027-02-05','festival-day');
  assert.equal(ordinaryCalendarAdmission(spring),null);
  assert.equal(ordinarySpecialPool(spring),null);
- const teacher=context('2026-10-01','p6');
+ const teacher=context('2026-09-24','p6');
  assert.equal(ordinaryCalendarAdmission(teacher),'formal-slot');
- assert.equal(ordinarySpecialPool(context('2026-10-01','p8')),null);
+ assert.equal(ordinarySpecialPool(context('2026-09-24','p8')),null);
  const aftercare=context('2029-06-02','vacation-day');
  assert.equal(ordinaryCalendarAdmission(aftercare),'owned-week');
 });

@@ -90,7 +90,7 @@ try{
   P2:()=>prepareP('P2','2026-08-17',s=>s.pageCount>=5),
   P3:()=>prepareP('P3','2027-02-05'),
   P4:prepareP4,
-  P5:()=>prepareP('P5','2026-10-01')
+  P5:()=>prepareP('P5','2026-09-24')
  }).filter(([key])=>!wanted.size||wanted.has(key)).map(([key,prepare])=>{
   const test=prepare();assert.ok(test,'Missing legal fixture '+key);return test;
  });

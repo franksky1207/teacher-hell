@@ -137,14 +137,14 @@ with TemporaryDirectory(prefix='p5i-browser-') as td,sync_playwright() as pw:
  # No more routine clicks. The P21 owner handles empty tail slots one by one.
  q=p.locator('[data-time-boundary="day"]')
  expect(q).to_contain_text('進入下一天',timeout=55000)
- expect(p.locator('main.game')).to_contain_text('2026-10-01')
+ expect(p.locator('main.game')).to_contain_text('2026-09-24')
  assert len(tag())==1
  assert p.locator('[data-action="confirm-time-boundary"]').count()==1
  assert p.locator('[data-action="progress"]').count()==0
  end=p.evaluate(inspect,1)
- assert len(end['marked'])==1 and end['position']['date']=='2026-10-01' and end['legacy']==0 and not errors and not alerts,(end,errors,alerts)
+ assert len(end['marked'])==1 and end['position']['date']=='2026-09-24' and end['legacy']==0 and not errors and not alerts,(end,errors,alerts)
  if os.environ.get('P22_BEFORE_DRAW'):
   p.evaluate("()=>{const e=document.querySelector('[data-action=confirm-time-boundary]');e.click();e.click();}")
-  expect(p.locator('.calendar-reveal')).to_contain_text('10 月 2 日',timeout=55000)
+  expect(p.locator('.calendar-reveal')).to_contain_text('9 月 25 日',timeout=55000)
   assert [r['revision'] for r in p.evaluate('p5audit') if r['revision']==end['revision']]==[end['revision']]
  print(json.dumps({'chromium':c.browser.version,'lastSlot':end,'scene':identity,'replays':2,'scope':'natural V3 fixture, real game, Worker and IndexedDB','errors':errors},ensure_ascii=False),flush=True)

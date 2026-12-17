@@ -2,7 +2,7 @@ import {pendingPanelSettlement} from '../src/runtime/panel-settlement.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {pTeacherTransition,validatePTeacherDelta,zeroPOffset} from '../src/player/p-state.js';
-import {pDay,planPDraw} from '../src/runtime/p-career.js';
+import {pDay,pCandidates,planPDraw} from '../src/runtime/p-career.js';
 import {pCareerAction,pCareerHistory,currentPCareerStory,pAllowsTG,pCareerConsumesSlot} from '../src/runtime/p-career-state.js';
 import {prepareWorldOperation,forkWorldAttempt} from '../src/runtime/transactions.js';
 import {createId} from '../src/contracts/foundation.js';
@@ -17,7 +17,7 @@ const opening=()=>eventWorld(74,null,null,{version:1,mode:'three-year',difficult
 const request=(w,op,kind='formal-event')=>({id:createId('operation',['p-career-test',String(runtimeOf(w).revision),op.type]),attemptId:w.identity.attemptId,expectedRevision:runtimeOf(w).revision,actorId:w.identity.playerId,preconditions:[],calendarContext:{kind},operations:[op]});
 const write=(w,op,kind)=>prepareWorldOperation(w,request(w,op,kind)).world;
 const freezeSave=(w,o)=>restoreSave(encodeSave(createSave(w,o))).world;
-const p5='2026-10-01';
+const p5='2026-09-24';
 const play=(w,s)=>{
  for(let i=s.page+1;i<s.pageCount;i++)w=write(w,{type:'p-page',direction:'next',occurrenceKey:s.occurrenceKey});
  return w;
@@ -206,4 +206,26 @@ test('P4 Saturday without a lunch draw has no extra pause; earlier v1 Saturday l
  assert.equal(currentPCareerStory(zero),null);
  assert.equal(nextProgression(zero).status,'action');
  assert.equal(pCareerHistory(freezeSave(zero)).length,1);
+});
+
+test('P-26: unchanged activity IDs select the same authored P5 pools on the new calendar only',()=>{
+ const roster=Array.from({length:40},(_,i)=>'student:'+i);
+ for(const [date,year,grade,storyIds] of [
+  ['2026-09-24',2026,1,['P5-001','P5-002','P5-003']],
+  ['2027-09-27',2027,2,['P5-040','P5-041','P5-042']],
+  ['2028-09-27',2028,3,['P5-082','P5-083','P5-084']],
+ ]){
+  const day=pDay(date);
+  assert.equal(day.category,'P5');assert.equal(day.grade,grade);
+  assert.equal(day.poolRef,year+':autumn:teachers-day:123');
+  assert.deepEqual(day.activitySlots,['p6','p7']);
+  const rows=pCandidates(day,P_CAREER_STORIES,[],roster);
+  assert.deepEqual(rows.map(x=>x.story.id),storyIds);
+  assert.ok(rows.every(x=>x.slots.join(',')==='p6,p7'));
+ }
+ for(const oldDate of ['2026-10-01','2027-09-30']){
+  const day=pDay(oldDate);
+  assert.equal(day.category,'TG');
+  assert.ok(!pCandidates(day,P_CAREER_STORIES,[],roster).length);
+ }
 });

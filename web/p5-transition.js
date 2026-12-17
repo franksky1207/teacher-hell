@@ -13,13 +13,13 @@ export const p5TransitionAnimationCodes=Object.freeze({
 });
 
 const windows=new Map([
- ['2026:autumn:teachers-day:123','2026-10-01'],
+ ['2026:autumn:teachers-day:123','2026-09-24'],
  ['2026:autumn:halloween:123','2026-10-27'],
  ['2026:autumn:clubs:123','2027-01-08'],
  ['2027:spring:university-fair:1','2027-03-15'],
  ['2027:spring:class-song:1','2027-04-09'],
  ['2027:spring:clubs:123','2027-06-04'],
- ['2027:autumn:teachers-day:123','2027-09-30'],
+ ['2027:autumn:teachers-day:123','2027-09-27'],
  ['2027:autumn:halloween:123','2027-10-26'],
  ['2027:autumn:english-song:2','2027-11-19'],
  ['2027:autumn:clubs:123','2028-01-07'],

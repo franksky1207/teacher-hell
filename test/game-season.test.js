@@ -27,7 +27,7 @@ test('wardrobe and event scheduling share the Dec–Mar game season at all bound
 
 test('special school outfits take precedence all day, including Thursdays and anniversary Saturdays',()=>{
  for(const [date,expected] of [
-  ['2026-10-01','uniform-summer'], // Teachers’ Day
+  ['2026-09-24','uniform-summer'], // Teachers’ Day
   ['2026-10-27','uniform-summer'], // Halloween
   ['2026-12-24','uniform-winter'], // Christmas performance
   ['2026-12-11','sports-winter'],

@@ -107,7 +107,7 @@ test('Bound alone, private or future facts, duplicate exposure and choice text c
 });
 
 test('P5-002: actor from pinned authored speaking page and completed occurrence, including V3 re-read',()=>{
- const opening=eventWorld(74,null,null,{version:1,mode:'three-year',difficulty:'hard'}),date='2026-10-01';
+ const opening=eventWorld(74,null,null,{version:1,mode:'three-year',difficulty:'hard'}),date='2026-09-24';
  const op=(w,operation)=>prepareWorldOperation(w,q({revision:w.extensions[key].revision,identity:w.identity},operation,formal)).world;
  let w=academicAt(opening,date,pDay(date).firstSlot),old=w.numeric.evolution.world;
  delete old.teacherStates;w.numeric.evolution.clock.lastNaturalDate=w.position.date;

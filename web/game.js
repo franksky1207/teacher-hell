@@ -343,7 +343,7 @@ function careerPViewport(world,record){
   }));
   const tools=metadata+(replay?button('離開重播','p-career-close-replay'):'');
   const title=!replay&&!record.completed&&currentPage===0?{key:careerPTitleKey(world,record),id:record.storyId,kind:'P',title:content.story.title}:null;
-  return {html:`<div class="p-career-view${tools?' p-career-view--has-tools':''}" data-p-career="${esc(record.storyId)}">
+  return {html:`<div class="p-career-view${tools?' p-career-view--has-tools':''}" data-p-career="${esc(record.storyId)}"${replay?' data-p-career-replay':''}>
    ${tools?'<div class="p-career-view__status">'+tools+'</div>':''}
    ${renderStoryView(view)}</div>`,entry:scene.entry,title};
  }catch(error){
@@ -651,7 +651,7 @@ function selectRecoveryBackup(target){
  input.click();
 }
 async function load(i){
- screen='loading';dropTransactionWorker();dropProjectionWorker();clearPresentationBuffers();resetNotebook();slot=i;
+ screen='loading';pCareerReplay=null;dropTransactionWorker();dropProjectionWorker();clearPresentationBuffers();resetNotebook();slot=i;
  set('<main class="screen"><p role="status">正在讀取並驗證存檔…</p></main>');
  const endWait=gameWaiting.begin();
  try{
@@ -1159,7 +1159,7 @@ function progressionControls(w){
  if(choices.length)return '<div class="row">'+choices.map(([id,label])=>
   button(label,id===next.request.operations[0].activity?'progress':'routine:'+id)).join('')+'</div>';
  return next.status==='action'?`<p>${button(next.label,'progress')}</p>`+vacationControls(w):`<p role="status">${esc(next.label??({ 'review-required':'請先閱讀學期報告','attention-required':'請先處理事件','failed':'本次任期已結束',boundary:'已到結算邊界' }[next.status]??''))}</p>`;}
-function forgetCurrentView(){privateTimeFlow.close();animationViewEpoch++;animationReturn=null;cancelStoryFinish();pauseOrdinary();pendingDateReveal=null;ordinaryWitness=null;ordinaryFailure=null;notebookDisplayCache.clear();dropSlotMenuWorker();dropTransactionWorker();dropProjectionWorker();clearPresentationBuffers();directionDeferred.clear();endingPlayback=null;resetNotebook();current=null;displayedSession=null;displayedWorld=null;displayedToken=null;}
+function forgetCurrentView(){pCareerReplay=null;privateTimeFlow.close();animationViewEpoch++;animationReturn=null;cancelStoryFinish();pauseOrdinary();pendingDateReveal=null;ordinaryWitness=null;ordinaryFailure=null;notebookDisplayCache.clear();dropSlotMenuWorker();dropTransactionWorker();dropProjectionWorker();clearPresentationBuffers();directionDeferred.clear();endingPlayback=null;resetNotebook();current=null;displayedSession=null;displayedWorld=null;displayedToken=null;}
 const writesSave=data=>['request','initialize','restart','replaceOpening','import','reviewedImport','delete','retry','summerAdvance','recoveryImport'].some(k=>Object.hasOwn(data,k));
 const makeSaveWorker=()=>new Worker(new URL('./progress-worker.js',import.meta.url),{type:'module'});
 let projectionWorker=null,transactionWorker=null,slotMenuWorker=null,slotMenuTimer=null;
@@ -2236,7 +2236,12 @@ app.addEventListener('click',async event=>{
      return;
     }
     if(record?.completed&&pCareerReplay?.key===careerPKey(w,record)){
-     Object.assign(pCareerReplay,pAvgAction(pCareerReplay,action,record.pageCount));
+     const replayRoot=(control??safeSurface)?.closest('[data-p-career-replay]');
+     if(!replayRoot?.isConnected||!app.contains(replayRoot))return;
+     const next=pAvgAction(pCareerReplay,action,record.pageCount);
+     // A completed-story replay never sends a transaction. End it before
+     // rendering so the current saved world supplies the normal controls.
+     pCareerReplay=next.ended?null:{...pCareerReplay,...next};
      showGame();return;
     }
     if(!view&&!record)throw Error('沒有可操作的正式劇情');

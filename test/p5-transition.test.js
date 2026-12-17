@@ -11,7 +11,16 @@ import {loadTransitionNarration} from '../web/transition-narration.js';
 
 const path=k=>new URL('../content/events-v1/P/P5/transitions/'+k+'.json',import.meta.url);
 const audit=JSON.parse(await readFile(new URL('../research/p21-p5-activity-transition-audit-20261216.json',import.meta.url),'utf8'));
-const slots=audit.rows.filter(r=>r.candidate.conditionalC);
+// Keep the P-21 research receipt historical; P-26 moves just these two activities.
+const movedTeacherDays={
+ '2026:autumn:teachers-day:123':['2026-10-01','2026-09-24'],
+ '2027:autumn:teachers-day:123':['2027-09-30','2027-09-27'],
+};
+const auditRows=audit.rows.map(row=>{
+ const moved=movedTeacherDays[row.activityId];
+ return moved&&row.date===moved[0]?{...row,date:moved[1]}:row;
+});
+const slots=auditRows.filter(r=>r.candidate.conditionalC);
 const legacyCounts={weekday:0,'holiday-morning':0,'holiday-afternoon':0,'holiday-evening':0};
 const key='teacher-hell/world';
 
@@ -79,7 +88,7 @@ test('approved formal calendar has exactly 14 same-day P5 transitions and six in
  }
  assert.equal(new Set(all).size,6);
  // Walk the full legal date list from the audit; outside the slots no implicit opt-in.
- for(const row of audit.rows.filter(r=>!r.candidate.conditionalC))
+ for(const row of auditRows.filter(r=>!r.candidate.conditionalC))
   assert.equal(p5TransitionStep(contract(row)),null,row.date+' '+row.slotId);
 });
 test('P5 cannot start with a partial activity, occupied slot, blocked animator, wrong image, or unsafe request',()=>{
@@ -124,7 +133,7 @@ test('no P5 count for legacy completion, a malformed or unowned marker, the wron
  commit(a,h,c);
  c.at(-1).historyIds=['wrong'];assert.equal(ordinaryJournal(a.world).p5.used.size,0);
  c.at(-1).historyIds=[h.at(-1).id];const orig=h.at(-1).at;
- h.at(-1).at={...orig,date:'2026-10-02'};assert.equal(ordinaryJournal(a.world).p5.used.size,0);
+ h.at(-1).at={...orig,date:'2026-10-01'};assert.equal(ordinaryJournal(a.world).p5.used.size,0);
  h.at(-1).at=orig;
  const prior=ordinaryJournal(a.world);assert.equal(prior.p5.used.size,1);
  const id=narrationRequestId(attemptId,c.length,'weekday');

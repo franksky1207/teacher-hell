@@ -137,7 +137,12 @@ function buildContext(world,day,reservations,omitted){
   .filter(r=>r.date===day.date&&!retiredAftercareReservation(world,r.eventId)&&!rejectedIssueReservation(world,r.eventId)).map(r=>r.slotId));
  for(const r of reservations)
    if(r.date===day.date&&r!==omitted&&r.storyId!==omitted?.storyId)occupied.add(r.slotId);
+ // At playback, a pinned story has already won the nightly allocation.
+ // Other event reservations still count, but a plain slot completion only
+ // closes its own carrier. Keep draw-time occupancy and cold receipts intact.
+ const reservedNight=[...occupied].some(night);
  for(const h of journalRows(world,day.date,'date'))if(h.type==='slot-complete')occupied.add(h.at.slotId);
+ const nightOccupied=omitted?reservedNight:[...occupied].some(night);
  const home=[...new Set(registry.enrollments.filter(e=>e.classId===registry.homeClassId&&e.status==='enrolled'&&active(e,day.date)&&n.people[e.personId]?.kind==='student').map(e=>e.personId))].sort();
  let academics;
  const academic=()=>academics??=academicState(world);
@@ -158,7 +163,7 @@ function buildContext(world,day,reservations,omitted){
  let facts;
  // A context is local to one eligibility query. Only evidence-sensitive
  // qualifications need this exact ordered, time-bounded view.
- return {rt,n,registry,home,presentStudent,staff,academic,occupied,before,world,day,bindingCache,eligibleTransfers,
+ return {rt,n,registry,home,presentStudent,staff,academic,occupied,nightOccupied,before,world,day,bindingCache,eligibleTransfers,
   get facts(){return facts??=rt.facts.filter(f=>{
    if(f.order>=before)return false;
    if(f.occurredAt.date!==day.date)return f.occurredAt.date<day.date;
@@ -533,8 +538,8 @@ export function tgLegalCarrierIds(day,startSlotId,story,qualification,occupied,{
  if(!day.eligible||temporalRule(story,day,qualification,allowGInstructionalCamps))return [];
  return carrierIds(day,startSlotId,qualification,occupied);
 }
-function carrierIds(day,startSlotId,qualification,occupied){
- const current=day.slots.findIndex(s=>s.id===startSlotId),nightOccupied=[...occupied].some(night);
+function carrierIds(day,startSlotId,qualification,occupied,nightOccupied=[...occupied].some(night)){
+ const current=day.slots.findIndex(s=>s.id===startSlotId);
  if(current<0)return [];
  return day.slots.filter(s=>
    (qualification.periods?allowsTgStoryPeriod(s,qualification.periods):
@@ -550,7 +555,7 @@ export function buildTgCareerEligibility(world,catalog,{usedStoryIds=[],reservat
  for(const story of catalog){
    const qualification=Object.hasOwn(qualifications,story.id)?qualifications[story.id]:null;
    let reason=used.has(story.id)?'already-used':temporalRule(story,day,qualification,allowGInstructionalCamps);
-   const slotIds=reason?[]:carrierIds(day,world.position.slotId,qualification,ctx.occupied);
+   const slotIds=reason?[]:carrierIds(day,world.position.slotId,qualification,ctx.occupied,ctx.nightOccupied);
    if(!reason&&!slotIds.length)reason='no-legal-slot';
    const bindings=reason?[]:compileBindings(story,qualification,ctx);
    if(!reason&&!bindings.length)reason='no-legal-bindings';

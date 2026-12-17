@@ -1,17 +1,12 @@
 /** Display only. The controller must verify and fence actual storage transactions. */
-import {studySlotLabel} from './ui-label.js';
+import {calendarMomentName,calendarSlotName} from './presentation.js';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const civilDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d);
 export function playerSemesterLabel(id){
  const match=/^(\d{4}):(autumn|spring)$/.exec(id??'');
  return match?String(Number(match[1])-(match[2]==='spring'?1:0))+'學年度'+(match[2]==='spring'?'下':'上')+'學期':'';
 }
-export function playerSlotLabel(slot){
- const fixed={early:'早自習',lunch:'午餐',noon:'午休',private:'私人時間',morning:'上午',afternoon:'下午',evening:'晚間',dinner:'晚餐','vacation-day':'假期','festival-day':'春節'};
- if(Object.hasOwn(fixed,slot))return fixed[slot];
- if(/^p[1-8]$/.test(slot??''))return '第 '+slot.slice(1)+' 節';
- return studySlotLabel(slot)??'';
-}
+export const playerSlotLabel=slot=>calendarSlotName(slot)??'';
 export function careerSlotStage(summary){
  const pending=['teacher-frozen','admissions-pending'].includes(summary?.graduationStage);
  if(pending&&summary.summerNextId==='seal')return {readOnly:false,action:'查看結局並封存',status:'升學已完成・等待封存'};
@@ -25,7 +20,7 @@ export function renderPhase20Menu({slot,position=null,summary=null,savedToken=nu
  const confirmed=!!(validSlot&&!busy&&!failed&&summary&&civilDate(summary.date)&&savedToken&&currentToken&&sameToken?.(savedToken,currentToken));
  const positionDate=civilDate(position?.date)?position.date:'尚無資料';
  const at=[positionDate,playerSemesterLabel(position?.statisticsPeriodId)].filter(Boolean).join('・');
- const savedAt=confirmed?[summary.date,summary.progressLabel||playerSlotLabel(summary.slotId)||'尚無時段資訊'].join('・'):'';
+ const savedAt=confirmed?[summary.date,summary.progressLabel||calendarMomentName(summary.date,summary.slotId)||'尚無時段資訊'].join('・'):'';
  const stage=careerSlotStage(summary);
  const status=busy?'正在保存，請稍候。':failed?'尚未確認本次保存。':confirmed?(summary.graduationStage?'教師任期結算：'+summary.date:'最近成功保存：'+savedAt):'正在核對存檔資訊，或存檔已更新。';
  const row=(action,label,disabled=false)=>'<button type="button" data-action="'+esc(action)+'"'+(disabled?' disabled':'')+'>'+label+'</button>';

@@ -1,3 +1,4 @@
+import {SECOND_LISTENING_POLICY} from '../academics/listening.js';
 import {COMPLETE_RECORDS_KEY} from '../academics/complete-records.js';
 import {EIGHT_CAMPUS_POLICY} from '../academics/campus-competition.js';
 import {ORDINARY_FINAL_POLICY} from '../academics/ordinary-campus-entry.js';
@@ -54,7 +55,7 @@ export function graduatedEntrantsForAftercarePhase(registry,entrance,node,isAfte
 
 export function entranceCalendarEnabled(w){const p=runtime(w).plan,registry=w.numeric.evolution.world.registry;return p.calendarVersion===SENIOR_CALENDAR_VERSION&&planMode(p)===THREE_YEAR&&registry.academicYear-registry.cohortStart===2;}
 export function entranceCompatible(w,s){const registry=w.numeric.evolution.world.registry;return entranceCalendarEnabled(w)&&s.version===2&&!s.admissions.some(a=>a.year===registry.cohortStart+2);}
-export function entranceInput(w,op,s,{historicalInit=false,useFictionalCatalogue=true,useNamedCampus=true,useIndividualCampusPreferences=true,useOrdinaryFinal=true,useCampusTierFit=true,useEightCampus=true,useFormalGsatRoster=true}={}){
+export function entranceInput(w,op,s,{historicalInit=false,useFictionalCatalogue=true,useNamedCampus=true,useIndividualCampusPreferences=true,useOrdinaryFinal=true,useCampusTierFit=true,useEightCampus=true,useFormalGsatRoster=true,useSecondListening=true}={}){
  assertShape(op,['type','action','node',...['nodeId','personId','delta','decision','groups','basisFactId'].filter(k=>Object.hasOwn(op,k))]);
  need(op.action==='entrance'&&entranceCompatible(w,s),'incompatible admissions/calendar/academic policy');
  const r=runtime(w),registry=w.numeric.evolution.world.registry,date=w.position.date,cohort=registry.cohortStart;
@@ -85,7 +86,7 @@ export function entranceInput(w,op,s,{historicalInit=false,useFictionalCatalogue
   const route=s.entrance.students[op.personId]?.confirmed?.route;const deadlines={special:`${cohort+3}-03-03`,stars:`${cohort+3}-03-22`,stars8:`${cohort+3}-06-14`,application:`${cohort+3}-06-18`,technical:`${cohort+3}-06-18`};const deadline=deadlines[route]??date;
   return {...input,personId:op.personId,...(op.node==='guidance'?{delta:op.delta}:op.node==='decision'?{decision:op.decision}:op.node==='eligibility'?{groups:op.groups}:{}),basisFactId:op.basisFactId,sourceOrder:f.order,deadline,windows:admissionCalendar(cohort,r.plan.calendarVersion).filter(n=>['application-register','application-result','application-allocation'].includes(n.kind)||op.decision?.kind==='subject-choice'&&n.kind==='subject-register').map(n=>({kind:n.kind,date:n.date,...(n.kind==='subject-register'?{window:n.window}: {})}))};
  }
- const node=admissionCalendar(cohort,r.plan.calendarVersion).find(n=>n.id===op.nodeId);
+ const node=admissionCalendar(cohort,r.plan.calendarVersion,{secondListening:useSecondListening}).find(n=>n.id===op.nodeId);
  need(node&&node.kind===op.node&&date===node.date,'admissions calendar mismatch');
  const day=calendarDay(date,3,r.plan.calendarVersion),complete=r.history.findLast(h=>h.type==='slot-complete'&&h.at.date===date&&h.at.slotId===day.slots.at(-1).id);
  if(node.kind.startsWith('mock-'))need(mockEvidence(r,node.id,date),'both actual mock stages required');
@@ -96,7 +97,11 @@ export function entranceInput(w,op,s,{historicalInit=false,useFictionalCatalogue
  const examPeople=pinnedRegistration?formalGsatRegistrationIds(s.entrance):people;
  const examContinuous=pinnedRegistration?examPeople.filter(id=>people.includes(id)?continuousIds.includes(id):s.entrance.students[id]?.continuous===true):continuousIds;
  const gsat=node.kind==='gsat-exam'&&s.entrance.gsatPolicy===GSAT_JOURNAL_POLICY?gsatEvidence(w,s,node,examPeople,pinnedRegistration):null;
- return {...input,nodeId:node.id,sourceOrder:complete.order,...(node.kind==='subject-register'&&s.entrance.gsatPolicy===GSAT_JOURNAL_POLICY?{studentChoicePolicy:SUMMER_STUDENT_CHOICE}:{}),...(gsat?{gsat}:{}),...(pinnedRegistration?{gsatRosterPolicy:GSAT_ROSTER_POLICY}:{}),...(node.dates?{examDates:[...node.dates]}:{}),...(portfolio?{portfolio}:{}),people:examPeople,continuousIds:examContinuous};
+ const secondListening=useSecondListening&&s.entrance.gsatPolicy===GSAT_JOURNAL_POLICY&&
+  ['listening-exam-second','listening-release-second'].includes(node.kind);
+ if(node.kind==='listening-release-second')need(secondListening&&
+  s.entrance.completed.some(n=>n.id==='listening-exam-second'&&n.listeningPolicy===SECOND_LISTENING_POLICY),'second listening lacks a verified sitting');
+ return {...input,nodeId:node.id,sourceOrder:complete.order,...(secondListening?{listeningPolicy:SECOND_LISTENING_POLICY}:{}),...(node.kind==='subject-register'&&s.entrance.gsatPolicy===GSAT_JOURNAL_POLICY?{studentChoicePolicy:SUMMER_STUDENT_CHOICE}:{}),...(gsat?{gsat}:{}),...(pinnedRegistration?{gsatRosterPolicy:GSAT_ROSTER_POLICY}:{}),...(node.dates?{examDates:[...node.dates]}:{}),...(portfolio?{portfolio}:{}),people:examPeople,continuousIds:examContinuous};
 }
 export function nextEntranceOperations(w,s){
  if(!entranceCompatible(w,s))return [];
@@ -105,7 +110,8 @@ export function nextEntranceOperations(w,s){
  const operations=[];
  if(!s.entrance)operations.push({type:'academic',action:'entrance',node:'init'});
  const done=new Set(s.entrance?.completed.map(n=>n.id)??[]),cohort=w.numeric.evolution.world.registry.cohortStart;
- for(const node of admissionCalendar(cohort,r.plan.calendarVersion).filter(n=>n.date===date&&!done.has(n.id)&&(!n.kind.startsWith('mock-')||mockEvidence(r,n.id,date))))operations.push({type:'academic',action:'entrance',node:node.kind,nodeId:node.id});
+ const secondListening=s.entrance?.completed.some(n=>n.id==='listening-exam-second'&&n.listeningPolicy===SECOND_LISTENING_POLICY)??false;
+ for(const node of admissionCalendar(cohort,r.plan.calendarVersion,{secondListening}).filter(n=>n.date===date&&!done.has(n.id)&&(!n.kind.startsWith('mock-')||mockEvidence(r,n.id,date))))operations.push({type:'academic',action:'entrance',node:node.kind,nodeId:node.id});
  return operations;
 }
 export function entranceCondition(s,id,condition,w=null){if(condition.kind==='record-v1')return entranceRecordEligible(s,id,condition,w);const p=s.entrance?.students[id];if(!p)return false;return condition.kind==='active'?!p.confirmed&&p.intent!=='work':condition.kind==='route'?p.route===condition.value:condition.kind==='gsat-published'?p.gsat?.published===true:condition.kind==='confirmed'?!!p.confirmed:condition.kind==='subject-preparing'?p.route==='subject-preparing':condition.kind==='milestone-completed'?s.entrance.completed?.some(n=>n.id===condition.value)===true:condition.kind==='stars-nominated'?!!p.stars:condition.kind==='application-screened'?p.applications?.some(a=>a.status==='screened'||a.reviewedAt):condition.kind==='application-reviewed'?p.applications?.some(a=>!!a.reviewedAt):condition.kind==='application-accepted'?p.offers?.some(o=>['regular','allocated','confirmed'].includes(o.status)&&['application','technical'].includes(o.route)):false;}

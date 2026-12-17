@@ -1,3 +1,4 @@
+import {listeningForAdmissions} from '../academics/listening.js';
 import {ORDINARY_FINAL_POLICY} from '../academics/ordinary-campus-entry.js';
 import {CAMPUS_PREFERENCE_POLICY} from '../academics/campus-preferences.js';
 import {CAMPUS_ADMISSION_POLICY} from '../academics/campus-admissions.js';
@@ -79,7 +80,7 @@ export function projectSummerIntake({anchor,completion,academic,eligibilityRecei
    'registered candidate lacks required academic records');
   if(p.confirmed){unresolved.push({personId:id,reason:'prior-confirmation-not-cleared'});continue;}
   candidates.push({personId:id,credential,credentialReceiptId:eligibilityReceiptId,graduationFlow:'education',confirmed:false,
-   registration:{receiptId:r.receiptId,date:r.date,subjects:r.subjects,...(e.fictionalProgrammePolicy?{programmeBindings:r.programmeBindings??{}}:{})},gsat:{published:true,subjects:p.gsat.results},listening:p.listening,
+   registration:{receiptId:r.receiptId,date:r.date,subjects:r.subjects,...(e.fictionalProgrammePolicy?{programmeBindings:r.programmeBindings??{}}:{})},gsat:{published:true,subjects:p.gsat.results},listening:listeningForAdmissions(p),
    ...(Number.isInteger(p.group)?{group:p.group}:{}),...(Number.isInteger(p.secondaryGroup)?{secondaryGroup:p.secondaryGroup}:{}),
    ...(e.fictionalProgrammePolicy&&!campus?{schoolCatalogue:fictionalProgrammeBindings(e.flowSeed)}:{}),academic:academic.students[id],preparation:p.preparation});
  }

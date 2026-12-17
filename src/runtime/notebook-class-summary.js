@@ -6,7 +6,7 @@ import {POST_GRADUATION_MILESTONES} from '../calendar/post-graduation.js';
 import {GSAT_SUBJECTS} from '../academics/gsat-score.js';
 import {completeGsatResults,ORIGINAL_SCHOOL_GSAT_POLICY} from '../academics/gsat-journal.js';
 import {AST_SUBJECTS} from '../academics/ast-score.js';
-import {ranking} from '../academics/learning.js';
+import {ranking,publishedExamRows} from '../academics/learning.js';
 import {FICTIONAL_UNIVERSITIES} from '../academics/fictional-programmes.js';
 import {EIGHT_CAMPUS_POLICY,competitionForBinding} from '../academics/campus-competition.js';
 import {seatNumbers} from './seats.js';
@@ -38,9 +38,9 @@ export function projectClassSummary({world,academic,students,summer}){
  for(const t of terms){
   const policy=assessmentCalendar(t.termId,t.grade,calendarVersion);
   for(const p of [...policy.examPublications,{round:'semester',date:policy.publicationDate??addDays(policy.ordinaryAssessmentDates.at(-1),1)}]){
-   const semester=p.round==='semester',data=semester?(t.closed&&(!t.assessmentPolicy||t.publishedAt)?t.results:null):t.assessments.find(a=>a.round===p.round)?.marks;
+   const semester=p.round==='semester',data=semester?(t.closed&&(!t.assessmentPolicy||t.publishedAt)?t.results:null):t.assessments.some(a=>a.round===p.round)?publishedExamRows(t,p.round):null;
    const published=!!data&&now>=(semester&&t.publishedAt?t.publishedAt:p.date);
-   const ranks=published?new Map(ranking(t,p.round).map(row=>[row.id,row])):null;
+   const ranks=published?new Map(ranking(t,p.round,null,{published:true}).map(row=>[row.id,row])):null;
    const records=published?data.filter(row=>row.classId===classId).map(row=>{
     const official=ranks.get(row.id);
     return {id:row.id,marks:marks(row),average:row.average,classRank:official?.classRank,gradeRank:official?.gradeRank};

@@ -839,7 +839,7 @@ function showGame(){pauseOrdinary();screen='game';const archived=currentArchive(
   }
   return;
  }
- const failed=!!failureResult(w),activeStory=currentStory(w),plan=w.extensions['teacher-hell/world'].plan,n=w.numeric.evolution.world,day=runtimeCalendarDay(w),panel=careerPanelForDisplay(w),completion=careerResult(w),done=!!completion,grade=gradeAt(w.position.date,plan.startYear),period=periodLabel(w.position.date,day),aftercare=aftercareWindow(w),aftercarePhase=!!aftercare&&w.position.date>=aftercare.startDate,slotText=slotDisplayName(w.position.slotId);
+ const failed=!!failureResult(w),activeStory=currentStory(w),plan=w.extensions['teacher-hell/world'].plan,n=w.numeric.evolution.world,day=runtimeCalendarDay(w),panel=careerPanelForDisplay(w),completion=careerResult(w),done=!!completion,grade=gradeAt(w.position.date,plan.startYear),period=periodLabel(w.position.date,day),aftercare=aftercareWindow(w),aftercarePhase=!!aftercare&&w.position.date>=aftercare.startDate,slotText=slotDisplayName(w.position.slotId,day);
 const sceneContext=systemSceneContext(day,w.position.slotId,{opening:openingPage>0,completed:done,failed,aftercare:aftercarePhase,grade});
 const visibleStory=!done&&!failed&&!openingPage?activeStory:null;
 const mayShowP=!visibleStory&&!done&&!failed&&!openingPage;
@@ -1012,7 +1012,7 @@ function ordinaryAcademicStop(w,day){
  if(term&&!term.camp){
   const policy=assessmentCalendar(term.id,day.grade,plan.calendarVersion);
   if([policy.publicationDate,policy.marksCloseDate,policy.studyCompletionDate,
-      policy.ordinaryAssessmentDates?.at(-1),...policy.exams.map(x=>x.dates.at(-1))].includes(date))return true;
+      policy.ordinaryAssessmentDates?.at(-1),...policy.exams.map(x=>x.dates.at(-1)),...policy.examPublications.map(x=>x.date)].includes(date))return true;
  }
  if(slot===day.slots.at(-1)?.id&&(academicSupportDueForWorld(w)||
      entranceCalendarEnabled(w)&&nextEntranceOperations(w,academicState(w)).length))return true;
@@ -1032,7 +1032,6 @@ function ordinaryStep(w,next,day){
  // review, rescue or other required stop before anything can advance.
  const academicEdge=slotId===day.slots.at(-1)?.id&&ordinaryAcademicStop(w,day);
  const dayRows=day.activities.length?zeroDayRows(w,date,'date'):[];
- if(ordinaryCalendarAdmission({day,slotId,category,poolRef,dayRows,attemptId}))return null;
  const ceremony=aftercareWindow(w);
  if(date===ceremony?.ceremonyDate){
   const summary=w.extensions['teacher-hell/world'].facts.findLast(f=>f.data.graduationSummary)?.data.graduationSummary;
@@ -1043,12 +1042,19 @@ function ordinaryStep(w,next,day){
    nextPosition(position,plan.startYear,planMode(plan),plan.calendarVersion).date===date;
  const complete=!!firstJournalRow(w,plan.cursor,h=>h.type==='slot-complete'&&h.attemptId===attemptId,'cursor');
  const command=ordinaryCommand({next,position,plan,day,boundary,slotComplete:complete,consumed:tg.consumed||pCareerConsumesSlot(w),sameDay});
- if(!command)return null;
+ if(!command||ordinaryCalendarAdmission({day,slotId,category,poolRef,dayRows,attemptId,
+    formalCommand:command.kind==='formal'}))return null;
  // An unplanned long vacation is a real scheduling choice. Keep its
  // configurator available before completing the slot (the engine closes it
  // afterwards). Daily departure is offered via the same boundary command.
  if(p2DepartureBoundary(w,next,day))return null;
  const {request}=command;
+ if(command.kind==='formal'){
+  // Preserve the existing planner transaction on the same date. At a boundary,
+  // only the finish portion is allowed; the separate day/week button owns advance.
+  const finish=finishAtBoundary(w,day,request);
+  return {request:finish===request?request:{...finish,id:createId('operation',[request.id,'before-formal-day-boundary'])}};
+ }
  const occurrence=currentPCareerOccurrence(w);
  if(category==='P5'&&command.kind==='routine'&&slotId==='p8'){
   const activity=day.activities.find(a=>a.id===poolRef);

@@ -42,6 +42,6 @@ export function projectArchivedSlot(w){
   calendar:{startYear:plan.startYear,calendarVersion:plan.calendarVersion,seenSlotsByDate},
   scene:systemSceneContext(day,position.slotId,{completed:true,aftercare,grade}),
   period:aftercare?'六月教師善後':periodLabel(position.date,day),
-  slotText:aftercare?'週進度':slotDisplayName(position.slotId),
+  slotText:aftercare?'週進度':slotDisplayName(position.slotId,day),
   canReplayEnding:isIntegratedDirectCareer(w)&&completion.years===3&&position.date==='2029-06-29'};
 }

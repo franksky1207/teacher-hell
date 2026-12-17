@@ -19,7 +19,8 @@ import { restoreRandom } from '../numeric/random.js';
 import { canonicalData } from '../changes/settlement.js';
 import { assessmentCalendar,semester,teachingTerm,latestPreparedSemester,calendarDay,gradeAt,SENIOR_CALENDAR_VERSION } from '../calendar/calendar.js';
 import { need,score,rulesFor,standard,graduation,creditIdentity,curriculum } from '../academics/rules.js';
-import { INITIAL_ACADEMIC_KEY,INITIAL_ACADEMIC_LEVEL,MASTERY_PAPER,emptyAcademics,openTerm,assess,closeTerm,ranking,academicMark,createLearner,GENERAL_HIGH_SCHOOL_PATHS,FIXED_ANONYMOUS_TERM,STABLE_ANONYMOUS_COHORT } from '../academics/learning.js';
+import {MAIN_SUBJECT_EXAMS, NON_PAPER_COURSEWORK} from '../academics/exam-subjects.js';
+import { INITIAL_ACADEMIC_KEY,INITIAL_ACADEMIC_LEVEL,MASTERY_PAPER,emptyAcademics,openTerm,assess,closeTerm,ranking,publishedExamRows,academicMark,createLearner,GENERAL_HIGH_SCHOOL_PATHS,FIXED_ANONYMOUS_TERM,STABLE_ANONYMOUS_COHORT } from '../academics/learning.js';
 
 export const admissionProgrammeLabel=id=>programmeById(id)?.label??id;
 export const earlierAdmissionLabel=(programmeId,route)=>route==='special'&&/^group[4-8]-/.test(programmeId)?
@@ -261,11 +262,11 @@ export function academicInput(w,op){
   need(t,'open academic term first');input.activeIds=registry.enrollments.filter(e=>e.until===null&&t.rows.some(row=>row.id===e.personId&&row.enrollmentId===e.id)).map(e=>e.personId);
   if(t.completeRecords)checkAssessmentRoster(w,t,input.activeIds);
   if(action==='assess'){
-   if(academicVersion(w)===2&&isIntegratedDirectCareer(w)&&op.round!==0)input.paperPolicy=MASTERY_PAPER;
+   if(academicVersion(w)===2&&isIntegratedDirectCareer(w)&&op.round!==0){input.paperPolicy=MASTERY_PAPER;input.examScope=MAIN_SUBJECT_EXAMS;}
    const policy=assessmentCalendar(termId,t.grade,r.plan.calendarVersion),dates=op.round===0?policy.ordinaryAssessmentDates:policy.exams.find(e=>e.round===op.round)?.dates;
    need(dates&&(!policy.assessmentPolicy||isSeniorTerm(t)),'assessment round unavailable in calendar policy');
    need(w.position.date===dates.at(-1)&&['p8','dinner','study1','study2','study3','private'].includes(w.position.slotId),'assessment must run after the last exam session on its actual final day');
-  }else {const policy=assessmentCalendar(termId,t.grade,r.plan.calendarVersion);need(!policy.assessmentPolicy||isSeniorTerm(t),'senior assessment policy must be journaled');need(w.position.date>=(policy.marksCloseDate??meta.end),'semester marks not ready to close');}
+  }else {if(t.mainExamRounds?.length)input.courseworkPolicy=NON_PAPER_COURSEWORK;const policy=assessmentCalendar(termId,t.grade,r.plan.calendarVersion);need(!policy.assessmentPolicy||isSeniorTerm(t),'senior assessment policy must be journaled');need(w.position.date>=(policy.marksCloseDate??meta.end),'semester marks not ready to close');}
  }
  if(['conduct','supplement-plan','recognize','attendance','influence','standard','direction','participation','size'].includes(action)){
   const f=r.facts.find(f=>f.id===op.basisFactId);need(f&&(op.personId?f.subjectIds.includes(op.personId):f.subjectIds.includes(w.identity.playerId)),'objective causal source required');
@@ -455,7 +456,7 @@ export function validateAcademicHistory(w,capture=false){
   }
   lastAcademic=index;
   const d=h.data;assertShape(d,['version','operation','input','result','randomBefore','randomAfter']);need(Object.entries(d.operation).filter(([k])=>k!=='type').every(([k,v])=>equal(d.input[k],v)),'academic operation/input differs');need([1,2].includes(d.version)&&d.version===version&&d.input.action===d.operation.action&&d.input.date===h.at.date,'academic version/action/date');
-  if(d.input.action==='entrance'){const past={...w,position:{...w.position,...h.at},extensions:{...w.extensions,'teacher-hell/world':{...r,history:r.history.slice(0,h.order-1)}}};need(equal(entranceInput(past,d.operation,s,{historicalInit:d.input.node==='init'&&!Object.hasOwn(d.input,'studentFlowPolicy'),useFictionalCatalogue:Object.hasOwn(d.input,'fictionalProgrammePolicy'),useNamedCampus:Object.hasOwn(d.input,'campusAdmissionPolicy'),useIndividualCampusPreferences:Object.hasOwn(d.input,'campusPreferencePolicy'),useOrdinaryFinal:Object.hasOwn(d.input,'ordinaryFinalPolicy'),useCampusTierFit:Object.hasOwn(d.input,'campusTierFitPolicy'),useEightCampus:Object.hasOwn(d.input,'campusCompetitionPolicy'),useFormalGsatRoster:Object.hasOwn(d.input,'gsatRosterPolicy')}),d.input),'entrance source/calendar changed');}
+  if(d.input.action==='entrance'){const past={...w,position:{...w.position,...h.at},extensions:{...w.extensions,'teacher-hell/world':{...r,history:r.history.slice(0,h.order-1)}}};need(equal(entranceInput(past,d.operation,s,{historicalInit:d.input.node==='init'&&!Object.hasOwn(d.input,'studentFlowPolicy'),useFictionalCatalogue:Object.hasOwn(d.input,'fictionalProgrammePolicy'),useNamedCampus:Object.hasOwn(d.input,'campusAdmissionPolicy'),useIndividualCampusPreferences:Object.hasOwn(d.input,'campusPreferencePolicy'),useOrdinaryFinal:Object.hasOwn(d.input,'ordinaryFinalPolicy'),useCampusTierFit:Object.hasOwn(d.input,'campusTierFitPolicy'),useEightCampus:Object.hasOwn(d.input,'campusCompetitionPolicy'),useFormalGsatRoster:Object.hasOwn(d.input,'gsatRosterPolicy'),useSecondListening:Object.hasOwn(d.input,'listeningPolicy')}),d.input),'entrance source/calendar changed');}
   if(d.input.action==='recognize'&&Object.hasOwn(d.input,'transferReceiptId')){
    const prior={...w,position:{...w.position,...h.at},extensions:{...w.extensions,'teacher-hell/world':{...r,history:r.history.slice(0,h.order-1)}}};
    need(completeRecords===COMPLETE_RECORDS&&equal(transferRecognitionInput(prior,d.operation),d.input)&&
@@ -468,6 +469,12 @@ export function validateAcademicHistory(w,capture=false){
     (d.input.anonymousPolicy!==STABLE_ANONYMOUS_COHORT||Object.values(s.terms).every(t=>t.anonymousPolicy===STABLE_ANONYMOUS_COHORT)),'invalid anonymous cohort policy marker');
   if(d.input.action==='open'&&Object.values(s.terms).some(t=>t.anonymousPolicy===STABLE_ANONYMOUS_COHORT))
    need(d.input.anonymousPolicy===STABLE_ANONYMOUS_COHORT,'anonymous cohort policy cannot change during replay');
+  if(Object.hasOwn(d.input,'examScope'))need(d.input.action==='assess'&&d.input.round!==0&&d.version===2&&
+   isIntegratedDirectCareer(w)&&d.input.examScope===MAIN_SUBJECT_EXAMS,'invalid official written exam scope');
+  if(d.input.action==='assess'&&d.input.round!==0&&Object.values(s.terms).some(t=>t.mainExamRounds?.length))
+   need(d.input.examScope===MAIN_SUBJECT_EXAMS,'cannot revert official written exam policy during replay');
+  if(Object.hasOwn(d.input,'courseworkPolicy'))need(d.input.action==='close'&&d.input.courseworkPolicy===NON_PAPER_COURSEWORK&&
+   d.version===2&&isIntegratedDirectCareer(w),'invalid official semester coursework policy');
   if(Object.hasOwn(d.input,'paperPolicy'))need(d.input.action==='assess'&&d.input.round!==0&&d.input.paperPolicy===MASTERY_PAPER&&d.version===2&&isIntegratedDirectCareer(w),'invalid mastery paper policy marker');
   if(d.input.action==='assess'&&d.input.round!==0&&s.terms[d.input.termId]?.anonymousPolicy===STABLE_ANONYMOUS_COHORT)
    need(d.input.paperPolicy===MASTERY_PAPER,'new formal cohort assessment requires mastery paper policy');
@@ -521,7 +528,7 @@ export function readGradesFromProjection(w,personId,termId,academic){
  const visible=round=>round===0&&t.completeRecords?semesterMarksVisible(w,t):version!==SENIOR_CALENDAR_VERSION||
   now>=(policy.examPublications.find(p=>p.round===round)?.date??'0000-01-01');
  return structuredClone({termId,personId,courses:row.courses,
-  assessments:t.assessments.filter(a=>visible(a.round)).map(a=>({round:a.round,marks:a.marks.find(m=>m.id===personId)?.marks??null})),
+  assessments:t.assessments.filter(a=>visible(a.round)).map(a=>({round:a.round,marks:publishedExamRows(t,a.round).find(m=>m.id===personId)?.marks??null})),
   semester:semesterMarksVisible(w,t)?t.results?.find(r=>r.id===personId)??null:null});
 }
 export function readRankings(w,termId,round='semester',{population='recorded'}={}){
@@ -534,7 +541,7 @@ export function readRankings(w,termId,round='semester',{population='recorded'}={
  const version=runtime(w).plan.calendarVersion,publish=assessmentCalendar(termId,t.grade,version).examPublications.find(p=>p.round===round)?.date;
  if(version===SENIOR_CALENDAR_VERSION&&publish&&w.position.date<publish)return [];
  const active=population==='current'?w.numeric.evolution.world.registry.enrollments.filter(e=>e.until===null&&t.rows.some(row=>row.id===e.personId&&row.enrollmentId===e.id)).map(e=>e.personId):null;
- return ranking(t,round,active);
+ return ranking(t,round,active,{published:true});
 }
 export function readAcademicQualification(w,personId,projection=null){
  const s=projection??academicState(w),registry=w.numeric.evolution.world.registry,enrollments=registry.enrollments.filter(e=>e.personId===personId),cohort=registry.classes[enrollments.at(-1)?.classId]?.cohortStart;

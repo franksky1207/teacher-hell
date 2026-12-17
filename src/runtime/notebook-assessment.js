@@ -1,7 +1,7 @@
 /** Public summaries of recorded academic results. No learner generation or RNG. */
 import {assessmentCalendar} from '../calendar/calendar.js';
 import {addDays} from '../calendar/civil.js';
-import {ranking} from '../academics/learning.js';
+import {ranking,publishedExamRows} from '../academics/learning.js';
 import {ranks} from '../academics/rules.js';
 const average=items=>items.length?items.reduce((a,b)=>a+b,0)/items.length:null;
 const valid=Number.isFinite;
@@ -16,10 +16,10 @@ export function projectPublishedAssessments(world,academic,students,selectedId=n
   const datePolicy=assessmentCalendar(t.termId,t.grade,version);
   for(const sample of [...t.assessments.filter(a=>a.round!==0).map(a=>{
    const e=datePolicy.examPublications.find(e=>e.round===a.round);
-   return {round:a.round,date:e?.date,rows:a.marks,label:a.round===2&&t.assessmentPolicy?'畢業考':({1:'一段',2:'二段',3:'三段'})[a.round]};
+   return {round:a.round,date:e?.date,rows:publishedExamRows(t,a.round),label:a.round===2&&t.assessmentPolicy?'畢業考':({1:'一段',2:'二段',3:'三段'})[a.round]};
   }),...(t.closed&&t.results?[{round:'semester',date:t.publishedAt??(!t.assessmentPolicy?addDays(datePolicy.ordinaryAssessmentDates.at(-1),1):null),rows:t.results,label:'學期成績'}]:[])]){
    if(!sample.date||sample.date>now)continue;
-   const all=ranking(t,sample.round);
+   const all=ranking(t,sample.round,null,{published:true});
    const ranked=new Map(all.map(row=>[row.id,row]));
    const records=sample.rows.filter(m=>m.classId===classId);
    const homeroom=new Map(records.map(m=>[m.id,m]));

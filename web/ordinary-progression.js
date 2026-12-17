@@ -121,14 +121,28 @@ export function ordinaryJournal(w,prior=null){
 // verified slot; whole-day labels are never proof that an activity finished.
 const ordinaryIds=new Set(['early','lunch','noon','dinner','study1','study2','study3','private',
  'morning','afternoon','evening','festival-day','vacation-day']);
-export function ordinaryCalendarAdmission({day,slotId,category,dayRows=[],attemptId}){
+const formalKinds=new Set(['activity','exam','assembly','class-meeting','travel-day']);
+const formalActivities=new Set(['parents','mock-gsat','mock-subject','formal-gsat','teachers-day','halloween',
+ 'christmas','sports','japan-visit','anniversary','english-song','field-trip','clubs','fair','graduation-trip-1',
+ 'graduation-trip-2','graduation-trip-3','graduation','university-fair','class-song']);
+// Calendar scope and exact planner shape are separate proofs. Unknown, disputed
+// or multiple overlapping activity owners retain the existing manual path.
+// The game controller separately owns ceremony interaction and acknowledgement.
+function safeFormalCalendarSlot(day,slot){
+ if(!slot.protected&&!slot.activityIds.length&&['exam','assembly','class-meeting'].includes(slot.kind))
+  return /^p[1-8]$/.test(slot.id)&&(slot.kind!=='exam'||day.exam===true);
+ return slot.protected&&['activity','travel-day'].includes(slot.kind)&&slot.activityIds.length===1&&
+  day.activities?.some(a=>a.id===slot.activityIds[0]&&formalActivities.has(a.kind));
+}
+export function ordinaryCalendarAdmission({day,slotId,category,dayRows=[],attemptId,formalCommand=false}){
  const index=day.slots.findIndex(s=>s.id===slotId),s=day.slots[index];
  if(!s)return 'unknown-slot';
  if(['H4','P6'].includes(category)||day.kind==='aftercare')return 'owned-week';
  if(!['TG','P1','P2','P3','P4','P5'].includes(category))return 'unknown-day';
- if(s.protected||s.activityIds.length||['activity','exam','assembly','class-meeting','travel-day'].includes(s.kind))return 'formal-slot';
+ const formal=s.protected||s.activityIds.length||formalKinds.has(s.kind);
+ if(formal&&!(formalCommand&&['TG','P4','P5'].includes(category)&&safeFormalCalendarSlot(day,s)))return 'formal-slot';
  if(day.annualBoundary&&index===day.slots.length-1)return 'annual-boundary';
- if(s.kind!=='period'&&(!ordinaryIds.has(s.id)||s.kind!==s.id))return 'unknown-slot';
+ if(!formal&&s.kind!=='period'&&(!ordinaryIds.has(s.id)||s.kind!==s.id))return 'unknown-slot';
  // Grant only where all earlier scheduled activities actually left their slot
  // receipt. Future activities do not occupy this slot and remain planner stops.
  for(const earlier of day.slots.slice(0,index))if(earlier.activityIds.length&&
@@ -150,6 +164,17 @@ export function ordinaryCommand({next,position,plan,day,boundary,slotComplete,co
     plan.validation!=='fixed-calendar-v2'||plan.vacation||request?.calendarContext?.kind!=='routine'||!ops)return null;
  const s=day.slots.find(s=>s.id===position.slotId);
  if(!s||!op)return null;
+ if(s.protected||s.activityIds.length||formalKinds.has(s.kind)){
+  // A completed P4/P5 story can share a protected slot. This does not
+  // consume its still-required campus operation; the planner proves it.
+  if(!safeFormalCalendarSlot(day,s))return null;
+  if(ops.length===1&&Object.keys(op).length===2&&op.type==='school-action'&&op.activity==='automatic'&&
+     next.activities?.length===1&&next.activities[0]==='automatic'&&!slotComplete&&(sameDay||boundary))
+   return {kind:'formal',request};
+  if(ops.length===1&&Object.keys(op).length===3&&op.type==='advance-time'&&op.steps===1&&
+     op.planId===plan.id&&slotComplete&&sameDay&&!boundary)return {kind:'formal',request};
+  return null;
+ }
  if(op.type==='school-action'&&ops.length===1&&neutral.has(op.activity)&&!slotComplete&&
     (sameDay||boundary))return {kind:'routine',request};
  // The pre-camp calendar sometimes offers this exact finish-only sequence

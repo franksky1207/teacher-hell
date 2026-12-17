@@ -127,43 +127,58 @@ function eclipse(c,im,t,w,h,[x,y,r]){
  bloom(c,x,y,r*2.2,r*2.2,'#957779',.19*b);
 }
 const patchCanvases=new WeakMap();
-function droplet(c,im,t,w,h,[x,y,r,d]){
- const [xx,yy,sx,sy]=d,X=xx*w,Y=yy*h;
- const collect=step(t,.41,1.88),fall=step(t,1.87,2.59),rip=step(t,2.53,4.31);
- const U=x+(X-x)*fall,V=y+(Y-y)*fall;
- const RX=r*(w>h?.194:.147),RY=r*(w>h?.221:.189);
- if(fall>.001){
-  let patch=patchCanvases.get(c);
-  if(!patch){
-   patch=typeof OffscreenCanvas==='function'?new OffscreenCanvas(132,144):c.canvas.ownerDocument.createElement('canvas');
-   patch.width=132;patch.height=144;patchCanvases.set(c,patch);
-  }
-  const g=patch.getContext('2d');
-  g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,132,144);
-  const PW=RX*3.42,PH=RY*2.73,H0=y-RY*.78;
-  g.drawImage(im,sx*w-PW*.55,sy*h-PH*.47,PW,PH,0,0,132,144);
-  g.globalCompositeOperation='destination-in';
-  const f=g.createRadialGradient(66,76,0,66,76,67);
-  f.addColorStop(0,'#000');f.addColorStop(.85,'#000');f.addColorStop(1,'transparent');
-  g.fillStyle=f;g.fillRect(0,0,132,144);
-  c.save();c.globalAlpha=step(t,1.88,2.06);c.drawImage(patch,x-PW*.5,H0,PW,PH);c.restore();
+function droplet(c,im,t,w,h){
+ const p=w<h;
+ const [x,y,rX,rY,X,Y,rx,ry]=p?[451,752,47,57,452,1105,405,128]:[812,484,39,44,820,639,553,93];
+ const dropStart=1.75, impactAt=2.22, phase=gate((t-dropStart)/(impactAt-dropStart)), fall=phase**2;
+ // Clear the photographed concentric rings before the drop arrives, using
+ // neighboring water at matching distances from the camera.
+ const cache=patchCanvases.get(im)??{};
+ function patch(key,dx,dy,pw,ph,sx,sy,f=.74,sourceHeight=ph){
+   let mask=cache[key];
+   if(!mask){
+     mask=typeof OffscreenCanvas==='function'?new OffscreenCanvas(pw,ph):c.canvas.ownerDocument.createElement('canvas');
+     mask.width=pw;mask.height=ph;
+     const g=mask.getContext('2d');
+     g.drawImage(im,sx,sy,pw,sourceHeight,0,0,pw,ph);
+     g.globalCompositeOperation='destination-in';
+     g.translate(pw/2,ph/2);g.scale(pw/2,ph/2);
+     const alpha=g.createRadialGradient(0,0,f,0,0,1);
+     alpha.addColorStop(0,'#000');alpha.addColorStop(1,'transparent');
+     g.fillStyle=alpha;g.fillRect(-1,-1,2,2);
+     cache[key]=mask;patchCanvases.set(im,cache);
+   }
+   c.drawImage(mask,dx,dy);
  }
- if(fall>0&&rip===0){
-  const k=1-.32*fall;
-  c.save();c.translate(U,V);c.scale(k,k*(1+.26*Math.sin(Math.PI*fall)));
-  c.beginPath();c.moveTo(0,-RY*.67);
-  c.bezierCurveTo(-RX*.21,-RY*.52,-RX*.78,-RY*.07,-RX*.71,RY*.42);
-  c.bezierCurveTo(-RX*.54,RY*.86,RX*.57,RY*.89,RX*.72,RY*.31);
-  c.bezierCurveTo(RX*.76,-RY*.03,RX*.16,-RY*.55,0,-RY*.67);c.clip();
-  c.globalAlpha=step(t,1.88,2.06);c.drawImage(im,x-RX,y-RY,RX*2,RY*2,-RX,-RY,RX*2,RY*2);
-  c.restore();
- }else if(rip>0){
-  c.save();for(let j=0;j<3;j++){
-   const a=Math.max(0,rip-j*.16);if(a<=0)continue;
-   oval(c,X,Y,a*r*.85,a*r*.24);c.lineWidth=r*.017;
-   c.strokeStyle=`rgba(214,236,224,${(1-a)*.42})`;c.stroke();
-  }c.restore();
- }else bloom(c,x,y,RX*.52,RY*.57,'#d6ecdf',collect*.23);
+ patch('water',X-rx,Y-ry,2*rx,2*ry,X-rx,p?928:559,.72,p?87:44);
+ if(t<dropStart)return;
+ // Replace the baked drop only below its point of contact, leaving the leaf anchored.
+ c.save();c.beginPath();c.moveTo(x-19,y-(p?58:45));c.bezierCurveTo(x-10,y-1,x-39,y+7,x-52,y+43);
+ c.lineTo(x-52,y+rY+13);c.lineTo(x+60,y+rY+13);c.lineTo(x+58,y+4);
+ c.quadraticCurveTo(x+24,y-38,x+17,y-(p?57:43));c.closePath();c.clip();
+ patch('release',x-rX-19,y-rY-20,rX*2+38,rY*2+40,x+rX+12,y-rY-20,.87);
+ c.restore();
+ if(phase<1){
+   const k=1-.46*Math.min(1,phase*2);
+   c.save();c.translate(x+(X-x)*fall,y+(Y-y-rY*k*.75)*fall);
+   c.scale(k*(1+.17*Math.sin(Math.PI*phase)),k*(1-.15*Math.sin(Math.PI*phase)));
+   c.beginPath();c.moveTo(0,-rY*.68);
+   c.bezierCurveTo(-rX*.46,-rY*.36,-rX*.92,rY*.27,-rX*.46,rY*.64);
+   c.bezierCurveTo(-rX*.13,rY*.99,rX*.56,rY*.93,rX*.81,rY*.40);
+   c.bezierCurveTo(rX*.99,-rY*.10,rX*.31,-rY*.56,0,-rY*.68);c.clip();
+   c.drawImage(im,x-rX,y-rY,rX*2,rY*2,-rX,-rY,rX*2,rY*2);
+   c.restore();
+ }else{
+   const age=t-impactAt;
+   for(let j=0;j<4;j++){
+     const q=gate((age-j*.14)/1.62);
+     if(q===0||q===1)continue;
+     const radius=3+(p?228:260)*(1-(1-q)**1.45);
+     oval(c,X,Y,radius,radius*(p?.20:.16));
+     c.lineWidth=1.8*(1-q)+.8;
+     c.strokeStyle=`rgba(215,238,231,${.62*(1-q)*Math.min(1,q/.05)})`;c.stroke();
+   }
+ }
 }
 function forest(c,im,t,w,h,[x,y,r,d]){
  const a=step(t,.2,3.8);

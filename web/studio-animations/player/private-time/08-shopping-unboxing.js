@@ -112,23 +112,31 @@ function earbuds(c,img,t,w,h,[u,v,r,ex,ey]){
  lamp(c,X,Y,s*.27,s*.21,'#7dddba',.62*a);
 }
 function organizer(c,img,t,w,h,coords,plate){
- const p=w<h, k=time(t,.61,2.42), drop=time(t,2.23,2.96), cast=Math.sin(Math.PI*time(t,2.69,4.2));
- if(plate?.complete&&plate.naturalWidth&&k>0){
-  c.save();c.globalAlpha=time(t,.6,.88);
-  c.drawImage(plate,0,0,w,h);c.restore();
-  c.save();
-  const x=(p?.56:.58)*w,y=(p?.59:.67)*h;
-  const z=1-k*(p?.29:.23);
-  c.translate(x+(p?-.110:-.184)*w*k,y-(p?.20:.20)*h*k+.031*h*drop);
-  c.scale(z,z);c.translate(-x,-y);
-  c.beginPath();
-  for(let i=0;i<coords.length;i++)c[i?'lineTo':'moveTo'](coords[i][0]*w,coords[i][1]*h);
-  c.closePath();c.clip();
-  c.globalAlpha=(.8+.2*Math.cos(k*Math.PI/2))*(1-.38*drop);
-  c.drawImage(img,0,0,w,h);
-  c.restore();
+ if(!plate?.complete||!plate.naturalWidth)return;
+ const P=w<h,k=time(t,.61,2.46),fall=time(t,2.46,2.95);
+ // Hold the outer box in world space. Remove only the divider tray and
+ // reconstruct its transmissive walls as strokes, rather than moving table pixels.
+ const poly=points=>{c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x*w,y*h):c.moveTo(x*w,y*h));c.closePath()};
+ c.drawImage(plate,0,0,w,h);
+ const base=P?[[.263,.528],[.635,.478],[.878,.551],[.548,.628]]:[[.322,.591],[.677,.43],[.860,.554],[.461,.727]];
+ const dest=P?[[.092,.333],[.587,.280],[.736,.325],[.226,.403]]:[[.18,.374],[.535,.292],[.622,.341],[.263,.446]];
+ const points=base.map(([x,y],i)=>[x+(dest[i][0]-x)*k,y+(dest[i][1]-y)*k+.025*fall]);
+ const side=P?.045:.068;
+ const lerp=(a,b,f)=>a.map((x,i)=>x+(b[i]-x)*f);
+ function edge(a,b,ink,n){
+  c.beginPath();c.moveTo(a[0]*w,a[1]*h);c.lineTo(b[0]*w,b[1]*h);c.strokeStyle=ink;c.lineWidth=n;c.stroke()
  }
- lamp(c,w*(p?.46:.39),h*(p?.425:.51),w*.144,h*.10,'#c5eee0',.54*cast);
+ c.save();
+ for(let j=0;j<4;j++){
+  const a=points[j],b=points[(j+1)%4],A=[a[0],a[1]+side],B=[b[0],b[1]+side];
+  poly([a,b,B,A]);c.fillStyle=j>=2?'#f2fbff18':'#b8e9ff0d';c.fill();
+  edge(A,B,'#fff1cf88',3);edge(a,A,'#f2fcffbf',2);edge(a,b,'#fff6deee',2.8);
+ }
+ for(const q of [.25,.5,.75]){
+  edge(lerp(points[0],points[1],q),lerp(points[3],points[2],q),'#f1faff9c',2);
+  edge(lerp(points[0],points[3],q),lerp(points[1],points[2],q),'#f1faff82',2);
+ }
+ c.restore();
 }function flowers(c,img,t,w,h,coords){
  const k=time(t,.49,3.68);
  for(const [i,[u,v,r]] of coords.entries()){

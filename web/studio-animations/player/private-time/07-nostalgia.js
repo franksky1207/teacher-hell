@@ -65,14 +65,16 @@ function staticTV(c,img,t,w,h,[u,v,a,b]){
  for(let i=0;i<22;i++)box(c,x,y+i*hh/22,ww,Math.max(1,hh*.008),'#090f242d');
  c.restore();
 }
-function marbles(c,img,t,w,h,data){
- for(const [i,[u,v,r,ex,ey,ux,uy]] of data.entries()){
-  const a=show(t,.47+i*.16,2.33+i*.28),s=r*Math.min(w,h),X=u*w,Y=v*h;
-  if(a<=0)continue;
-  crop(c,img,ux*w,uy*h,s,s*.88,X,Y,1,0,show(t,.46+i*.16,.68+i*.2));
-  const nx=X+(ex*w-X)*a,ny=Y+(ey*h-Y)*a;
-  crop(c,img,X,Y,s,s,nx,ny,.91+.10*a,a*(i+1)*1.33,1);
-  halo(c,nx-s*.31,ny-s*.19,s*.68,s*.42,'#daedfa',.22*(1+.5*Math.sin(t*8+i)));
+function marbles(c,img,t,w,h,_data,plate){
+ if(!plate?.complete||!plate.naturalWidth)return;
+ const D=w>h?[[1034,537,53,-87,58],[1183,584,56,-41,72],[1287,511,52,93,51]]:[[540,949,58,-80,76],[667,882,48,-38,104],[797,832,48,18,89]];
+ c.drawImage(plate,0,0,w,h);
+ for(const [i,[X,Y,R,dx,dy]] of D.entries()){
+  const q=show(t,.49+i*.28,2.9+i*.22),x=X+dx*q,y=Y+dy*q;
+  halo(c,x+R*.12,y+R*.86,R*1.15,R*.44,'#23141a',.72,'multiply');
+  c.save();c.beginPath();c.arc(x,y,R,0,2*Math.PI);c.clip();
+  c.translate(x,y);c.rotate(Math.hypot(dx,dy)*q/R);c.drawImage(img,X-R,Y-R,2*R,2*R,-R,-R,2*R,2*R);c.restore();
+  halo(c,x-R*.35,y-R*.36,R*.32,R*.21,'#ffedc8',.28);
  }
 }
 function floppy(c,img,t,w,h,[u,v,ww,hh,dx,dy]){
@@ -147,7 +149,14 @@ function train(c,img,t,w,h,data){
  const {shape:mask,wheels,path,head}=data;
  const [px,py,angle]=path;
  const minX=Math.min(...mask.map(x=>x[0])),maxX=Math.max(...mask.map(x=>x[0])),minY=Math.min(...mask.map(x=>x[1])),maxY=Math.max(...mask.map(x=>x[1]));
- const k=show(t,.65,3.21),shift=w*px*k,rise=h*py*k;
+ const k=show(t,.65,3.21),portrait=w<h;
+ // Route follows the tangents at the existing front wheels on each plate.
+ const route=portrait?[[0,0],[-18,7],[-40,17],[-67,32]]:[[0,0],[67,16],[139,27],[206,32]];
+ const U=1-k;
+ const bez=j=>U**3*route[0][j]+3*U*U*k*route[1][j]+3*U*k*k*route[2][j]+k**3*route[3][j];
+ const tan=j=>U*U*(route[1][j]-route[0][j])+2*U*k*(route[2][j]-route[1][j])+k*k*(route[3][j]-route[2][j]);
+ const shift=bez(0),rise=bez(1);
+ const rotation=(Math.atan(tan(1)/tan(0))-Math.atan(route[1][1]/route[1][0]))*(portrait?1:.56);
  const plate=trainPlates[h>w?'mobile':'desktop'];
  const emit=show(t,.53,.83)*(1-show(t,3.30,3.86));
  if(plate&&k>.001){
@@ -173,14 +182,14 @@ function train(c,img,t,w,h,data){
  try{
   if(plate&&k>.001){
    const pivot=(maxX+minX)*w*.5,pivotY=maxY*h;
-   c.translate(pivot+shift,pivotY+rise);c.rotate(k*angle);c.translate(-pivot,-pivotY);
+   c.translate(pivot+shift,pivotY+rise);c.rotate(rotation);c.translate(-pivot,-pivotY);
    c.beginPath();
    for(const [j,[u,v]] of mask.entries()){if(j)c.lineTo(u*w,v*h);else c.moveTo(u*w,v*h)}
    c.closePath();c.clip();c.drawImage(img,0,0,w,h);
   }
   for(const[u,v,r] of wheels){
     const x=u*w,y=v*h,s=r*Math.min(w,h);
-    crop(c,img,x,y,s*.83,s,x,y,1,k*Math.PI*3.5,emit*.93);
+    crop(c,img,x,y,s*.83,s,x,y,1,Math.hypot(shift,rise)/s,emit*.93);
   }
  }finally{c.restore()}
  const [hx,hy]=head;
@@ -201,19 +210,25 @@ function calendar(c,img,t,w,h,[x,y,rx,ry,flip]){
  }
  c.restore();
 }
-function flower(c,img,t,w,h,[u,v,r,ex,ey]){
- const k=show(t,.84,2.95),x=u*w,y=v*h,R=r*Math.min(w,h);
- const X=x+(ex*w-x)*k,Y=y+(ey*h-y)*k;
- crop(c,img,x,y,R,R*.63,X,Y,.90+.10*k,.34*k,k*.76);
- halo(c,X,Y,R*1.75,R*.77,'#ffcf9d',.26*k);
+function flower(c,img,t,w,h){
+ const P=w<h;
+ // Only the loose outer petal leaves; the stalk and attached flowers stay pressed.
+ const [u,v,rx,ry,tx,ty,donor]=P?[.607,.531,28,23,.647,.646,55]:[.538,.617,37,16,.583,.740,-108];
+ const X=u*w,Y=v*h,f=show(t,.82,2.78),x=X+(tx*w-X)*f+Math.sin(f*7)*Math.sin(f*Math.PI)*12,y=Y+(ty*h-Y)*f*f;
+ const shape=(x,y)=>{c.beginPath();c.moveTo(x-rx,y+ry*.32);c.bezierCurveTo(x-rx*.63,y-ry*1.23,x+rx*.72,y-ry,x+rx,y);c.bezierCurveTo(x+rx*.49,y+ry,x-rx*.28,y+ry,x-rx,y+ry*.32);c.closePath()};
+ if(f<=0)return;
+ c.save();shape(X,Y);c.clip();c.drawImage(img,X-rx+donor,Y-ry,rx*2,ry*2,X-rx,Y-ry,rx*2,ry*2);c.restore();
+ halo(c,x+2,y+5,rx*1.03,ry*.61,'#442629',.43*show(f,.84,1),'multiply');
+ c.save();c.translate(x,y);c.rotate((P?-.62:.01)+Math.sin(f*7)*.39);c.rotate(P?.62:0);shape(0,0);c.clip();
+ c.drawImage(img,X-rx,Y-ry,rx*2,ry*2,-rx,-ry,rx*2,ry*2);c.restore();
 }
 const sig=[cassette,staticTV,marbles,floppy,ticket,album,arcade,train,calendar,flower];
 const cam=[[.009,-.015,.054],[.004,-.007,.057],[-.021,.015,.039],[.014,-.010,.045],[.027,.013,.052],[-.015,.015,.032],[.010,-.014,.064],[-.021,.001,.049],[.013,.002,.046],[.016,.005,.050]];
-function frame(c,img,t,item,i,p,a){
+function frame(c,img,t,item,i,p,a,plate){
  const w=p?900:1600,h=p?1600:900,[dx,dy,dz]=cam[i],k=show(t,0,5),z=1.046+dz*k;
  c.save();try{
   c.resetTransform();c.save();
-  try{c.translate(w/2+w*dx*(k-.5),h/2+h*dy*(k-.5));c.scale(z,z);c.translate(-w/2,-h/2);c.drawImage(img,0,0,w,h);sig[i](c,img,t,w,h,a);}finally{c.restore();}
+  try{c.translate(w/2+w*dx*(k-.5),h/2+h*dy*(k-.5));c.scale(z,z);c.translate(-w/2,-h/2);c.drawImage(img,0,0,w,h);sig[i](c,img,t,w,h,a,plate);}finally{c.restore();}
   const q=show(t,[2.74,2.63,2.51,2.88,2.53,2.67,2.76,2.82,2.76,2.77][i],3.77);
   if(q>0){
    const g=c.createLinearGradient(0,h*.72,0,h);g.addColorStop(0,'transparent');g.addColorStop(1,'#130915e0');
@@ -227,7 +242,14 @@ export const nostalgia=shots.flatMap((row,i)=>{
  if(!row)return [];
  const [id,title,caption,desktop,mobile]=row,item={id,title,caption,seconds:5};
  for(const[l,a] of Object.entries({desktop,mobile})){
-  item[l]={src:new URL(`../../../assets/private-time/${l}/07-nostalgia/${id.toLowerCase()}.webp`,import.meta.url).href,paint(c,img,t){frame(c,img,5* Math.max(0,Math.min(t/5,1)),item,i,l==='mobile',a);}};
+  let plate=null;
+  const ensure=()=>{
+    if(i===2&&!plate&&typeof Image==='function'){
+      plate=new Image();plate.src=new URL(`../../../assets/private-time/${l}/07-nostalgia/layers/marbles-clean.webp`,import.meta.url).href;
+    }
+    return plate;
+  };
+  item[l]={...(i===2?{prepare:async()=>{await ensure()?.decode()}}:{}),src:new URL(`../../../assets/private-time/${l}/07-nostalgia/${id.toLowerCase()}.webp`,import.meta.url).href,paint(c,img,t){frame(c,img,5* Math.max(0,Math.min(t/5,1)),item,i,l==='mobile',a,ensure());}};
  }
  return [item];
 });

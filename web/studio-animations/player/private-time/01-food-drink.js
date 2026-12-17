@@ -108,6 +108,130 @@ export const foodDrink = [
   }
   return item;
 });
+const butterPhotos=new WeakMap();
+function paintFoodDetail(c, im, t, n, portrait) {
+  const P=portrait, tau=2*Math.PI;
+  const clamp=x=>Math.max(0,Math.min(1,x));
+  const smooth=x=>clamp(x)**2*(3-2*clamp(x));
+  const oval=(x,y,rx,ry,fill)=>{c.beginPath();c.ellipse(x,y,rx,ry,0,0,tau);c.fillStyle=fill;c.fill();};
+  if(n===2){
+    const [x,y,rx,ry]=P?[445,700,421,375]:[820,466,407,146];
+    const lift=smooth((t-.19)/.89), take=smooth((t-.77)/1.22);
+    if(take<1){
+      c.save();
+      c.translate(x-take*(x+rx+70),y-lift*(P?230:140)-take*(P?520:390));
+      c.rotate(-.18*lift-.42*take);
+      c.scale(1,1-.67*lift);
+      const steel=c.createLinearGradient(-rx,-ry,rx,ry);
+      [[0,'#302e2a'],[.22,'#77624f'],[.38,'#bfa184'],[.48,'#e6c9a6'],[.51,'#a48a73'],[.73,'#4b3f36'],[1,'#231d1a']].forEach(([p,v])=>steel.addColorStop(p,v));
+      oval(0,12,rx,ry,'#241c19');
+      oval(0,5,rx,ry,'#ba9d83');
+      oval(0,0,rx*.989,ry*.978,steel);
+      c.beginPath();c.ellipse(0,0,rx*.95,ry*.87,0,3.32,5.7);
+      c.strokeStyle='#eed2af72';c.lineWidth=4;c.stroke();
+      const handle=c.createLinearGradient(0,-55,0,15);
+      handle.addColorStop(0,'#89705b');handle.addColorStop(.42,'#42352c');handle.addColorStop(1,'#1d1815');
+      oval(0,4,55,23,'#211914ad');oval(0,-18,42,26,handle);
+      c.restore();
+    }
+    // Vapor starts at the exposed dumplings and drifts upward after the lid clears.
+    for(let i=0;i<12;i++){
+      const age=((Math.max(0,t-.54)*.88+i*.157)%1);
+      const u=x+(i%6-2.5)*(P?69:87)+24*Math.sin(i+age*2);
+      const v=y+(P?90:38)-age*(P?302:190);
+      const g=c.createRadialGradient(u,v,0,u,v,29+age*45);
+      g.addColorStop(0,`rgba(255,230,199,${.16*lift*Math.sin(Math.PI*age)})`);
+      g.addColorStop(1,'transparent');oval(u,v,29+age*45,29+age*45,g);
+    }
+  }else if(n===3){
+    // Contract the existing photographic head inside the glass, retaining the one
+    // photographed lip and the same beer/foam interface throughout the motion.
+    const [left,right,lip,base,limit]=P?[268,586,574,711,790]:[730,899,305,362,421];
+    const shift=(P?28:19)*smooth((t-.35)/3.3);
+    c.save();
+    c.beginPath();
+    if(P){
+      c.moveTo(271,533);c.bezierCurveTo(268,607,315,623,433,623);
+      c.bezierCurveTo(545,622,574,581,588,531);c.lineTo(561,794);
+      c.lineTo(300,793);c.closePath();
+    }else{
+      c.moveTo(730,306);c.lineTo(900,305);c.lineTo(891,423);c.lineTo(738,423);c.closePath();
+    }
+    c.clip();
+    c.drawImage(im,left,lip,right-left,base-lip,left,lip,right-left,base-lip-shift);
+    c.drawImage(im,left,base,right-left,limit-base,left,base-shift,right-left,limit-base+shift);
+    c.restore();
+    const [cx,cy,ww,hh]=P?[426,810,226,214]:[815,470,137,145];
+    c.save();c.beginPath();c.rect(cx-ww/2,cy-hh/2,ww,hh);c.clip();
+    for(let i=0;i<30;i++){
+      const p=(t*(.29+(i%6)*.044)+i*.377)%1;
+      const a=cx+((Math.sin(i*58.71)+1)/2-.5)*ww;
+      const b=cy+hh*.5-p*hh;
+      oval(a+.9*Math.sin(p*7+i),b,1.1+(i%4)*.34,1.6,`rgba(255,228,170,${.63*Math.sin(Math.PI*p)})`);
+    }
+    c.restore();
+  }else if(n===5){
+    // Highlights travel down the photographed water column from its real spout.
+    const [sx,sy,mx,my,tx,ty]=P?[611,331,515,419,460,641]:[1099,142,1019,165,978,306];
+    const point=q=>[(1-q)**2*sx+2*(1-q)*q*mx+q*q*tx,(1-q)**2*sy+2*(1-q)*q*my+q*q*ty];
+    for(let i=0;i<8;i++){
+      const q=(t*1.38+i*.133)%1,a=point(q),b=point(Math.min(1,q+.093));
+      c.beginPath();c.moveTo(...a);c.lineTo(...b);
+      c.strokeStyle=`rgba(255,246,217,${.7*Math.sin(Math.PI*q)})`;c.lineWidth=i%3===0?3.3:1.8;
+      c.lineCap='round';c.stroke();
+    }
+    for(let i=0;i<4;i++){
+      const q=(t*.92+i*.25)%1;
+      c.beginPath();c.ellipse(tx-1,ty,4+q*(P?45:25),2+q*(P?14:8),-.09,Math.PI*.14,Math.PI*1.12);
+      c.strokeStyle=`rgba(251,192,124,${.3*Math.sin(Math.PI*q)*(1-q)})`;c.lineWidth=2.1;c.stroke();
+    }
+  }else{
+    // Refraction stays in the hot air just above the fixed toast and oven rack.
+    const [x,y,w,h]=P?[274,570,390,206]:[822,346,390,131];
+    c.save();
+    c.beginPath();c.ellipse(x+w/2,y+h/2,w*.50,h*.51,0,0,tau);c.clip();
+    for(let j=0;j<h;j+=2){
+      const v=j/h,d=Math.sin(Math.PI*v)**2*(1+Math.sin(t*7+j*.16))*2.3;
+      c.globalAlpha=.46*Math.sin(Math.PI*v);
+      c.drawImage(im,x,y+j,w,2,x+d*Math.sin(t*8+j*.31),y+j,w,2.15);
+    }
+    c.restore();
+    const [bx,by,bw,bh,sx,sy]=P?[363,687,183,151,358,846]:[915,412,143,77,824,431];
+    const q=smooth((t-.48)/3.82);
+    const meltBase=by+bh*(P?.94:.80);
+    if(q>0){
+      const cache=butterPhotos.get(im)??{};
+      if(!cache.patch){
+        const cv=(w,h)=>{const a=c.canvas.ownerDocument?.createElement('canvas')??new OffscreenCanvas(w,h);a.width=w;a.height=h;return a;};
+        cache.patch=cv(bw+26,bh+28);
+        const g=cache.patch.getContext('2d');
+        g.drawImage(im,sx,sy,bw,bh*.62,0,0,bw+26,bh+28);
+        g.globalCompositeOperation='destination-in';
+        g.translate((bw+26)/2,(bh+28)/2);g.scale((bw+26)/2,(bh+28)/2);
+        const f=g.createRadialGradient(0,0,.67,0,0,1);
+        f.addColorStop(0,'#000');f.addColorStop(1,'transparent');
+        g.fillStyle=f;g.fillRect(-1,-1,2,2);
+        butterPhotos.set(im,cache);
+      }
+      // Restore only the newly exposed top fringe as the pat visibly slumps.
+      const outline=P?[[455,690],[475,699],[533,739],[548,762],[538,783],[463,836],[441,838],[374,800],[367,779],[377,751],[438,699]]:
+        [[926,432],[951,421],[996,412],[1022,420],[1047,429],[1045,455],[1029,467],[976,484],[920,472],[913,460],[918,439]];
+      const path=()=>{c.beginPath();outline.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();};
+      c.save();path();c.clip();
+      c.drawImage(cache.patch,bx-13,by-14);
+      c.restore();
+      c.save();
+      c.translate(0,meltBase);c.scale(1,1-.35*q);c.translate(0,-meltBase);
+      path();c.clip();
+      c.drawImage(im,bx-13,by-14,bw+26,bh+28,bx-13,by-14,bw+26,bh+28);
+      c.restore();
+      const [gx,gy]=P?[455,840]:[985,474];
+      const g=c.createRadialGradient(gx,gy,1,gx,gy,(P?78:58)+q*22);
+      g.addColorStop(0,`rgba(255,196,69,${.28*q})`);g.addColorStop(.65,`rgba(255,198,77,${.19*q})`);g.addColorStop(1,'transparent');
+      oval(gx,gy,(P?102:83)+q*41,(P?18:9)+q*(P?37:18),g);
+    }
+  }
+}
 function paintFrame(c, im, t, item, n, P, anchor) {
   const W = P ? 900 : 1600,
     H = P ? 1600 : 900,
@@ -144,6 +268,14 @@ function paintFrame(c, im, t, item, n, P, anchor) {
   try {
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.drawImage(im, 0, 0, W, H);
+    if ([2,3,5,8].includes(n)) {
+      c.save();
+      const z=1+0.033*ease(t/5);
+      c.translate(W/2,H/2);c.scale(z,z);c.translate(-W/2,-H/2);
+      c.drawImage(im,0,0,W,H);
+      paintFoodDetail(c,im,t,n,P);
+      c.restore();
+    } else {
     c.save();
     try {
       const scale = P ? 0.9 : 1.2;
@@ -329,6 +461,7 @@ function paintFrame(c, im, t, item, n, P, anchor) {
       c.globalCompositeOperation = "source-over";
     } finally {
       c.restore();
+    }
     }
     const shade = c.createLinearGradient(0, 0, 0, H);
     shade.addColorStop(0, "#100a0933");

@@ -210,21 +210,79 @@ function neon(c,img,t,w,h,arches){
   }
  }
 }
-function cascade(c,img,t,w,h,[u,v,levels]){
- const k=step(t,.51,3.18),x=u*w,y=v*h;
- for(let i=0;i<levels.length;i++){
-  const [u,v]=levels[i],f=t2a(k,i/11);
-  if(f<=0)continue;
-  const xx=u*w,yy=v*h;
-  c.save();c.globalAlpha=.46*f;stroke(c,x,y,xx,yy,1.5,'#ffc78b');c.restore();
-  for(let j=0;j<9;j++){
-   const p=(t*(.74+seed(i*8+j)*.40)+seed(j*8+i))%1;
-   glow(c,x+(xx-x)*p, y+(yy-y)*p, 2+f*4,3+f*4,'#ffd9a4',f*.71)
+// Bowl mouths traced on the two original plates: [y, half-width, ...x].
+const champagneBowls={
+ desktop:[[140,52,804],[248,43,707,807,903],[361,44,615,713,804,894,985],
+ [475,43,505,593,709,804,899,1007,1099],[595,43,366,477,578,689,804,910,1019,1116,1195]],
+ mobile:[[415,53,452],[536,43,382,452,524],[647,46,315,381,450,512,571],
+ [770,42,229,305,388,452,530,594,663],[899,42,151,241,343,452,546,673,755],
+ [1020,39,94,181,295,404,525,632,752,811]],
+};
+function cascade(c,img,t,w,h){
+ const rows=champagneBowls[w<h?'mobile':'desktop'];
+ const arrival=[.56,1.22,1.90,2.54,3.18,3.80];
+ const pour=step(t,.27,.69)*(1-step(t,3.79,4.26));
+ function thread(sx,sy,x,y,alpha,idx){
+  if(alpha<.003)return;
+  // Flow starts at a bowl's lip, mostly falls under gravity, and enters
+  // only the adjacent level. A darker core gives the translucent stream mass.
+  const dx=x-sx,dy=y-sy;
+  c.save();c.globalAlpha=alpha;c.lineCap='round';
+  const trace=()=>{c.beginPath(); c.moveTo(sx,sy);c.bezierCurveTo(sx+dx*.65,sy+dy*.08,x-dx*.06,y-dy*.39,x,y);};
+  trace(); c.strokeStyle='#ab672db8';c.lineWidth=w<h?4.0:4.5;c.stroke();
+  trace();c.strokeStyle='#f4c58eeb';c.lineWidth=w<h?1.75:2.1;c.stroke();
+  for(let j=0;j<4;j++){
+   const q=((t*(1.58+j*.24)+seed(idx*32+j))%1);
+   const ly=sy+dy*q*q,lx=sx+dx*(1-(1-q)**2);
+   c.fillStyle=j%2?'#e4b77dcc':'#ffe7ade0';
+   c.beginPath();c.ellipse(lx,ly,1.05+j*.12,1.8+j*.38,0,0,tau);c.fill();
   }
+  c.restore();
  }
- glow(c,x,y,w*.11,h*.10,'#f6c27d',.54*step(t,.41,1.34))
+ const [topY,topWidth,topX]=rows[0];
+ thread(topX-3,topY-(w<h?110:66),topX+2,topY+11,pour*.74,0);
+ const wet=[[true]];
+ for(let level=1;level<rows.length;level++){
+  const [sy,sr,...parents]=rows[level-1], [y,r,...xs]=rows[level];
+  wet[level]=xs.map((x,j)=>{
+   // A ray from an actual lip must reach the neighboring bowl opening.
+   // Unreachable edge cups remain clear instead of getting airborne arcs.
+   const reachable=parents.flatMap((sx,index)=>wet[level-1][index]?
+    [-1,0,1].map(d=>sx+d*sr*.91):[]).sort((a,b)=>Math.abs(a-x)-Math.abs(b-x));
+   const sx=reachable[0];
+   if(sx===undefined||Math.abs(sx-x)>r+9)return false;
+   const dest=Math.max(x-r*.91,Math.min(x+r*.91,sx));
+   const begin=arrival[level]-.19+(j%3)*.031;
+   const gate=step(t,begin,begin+.18)*(1-step(t,4.06+level*.049,4.47+level*.055));
+   thread(sx,sy+5,dest,y+6,gate*.66,level*14+j);
+   return true;
+  });
+ }
+ for(let level=0;level<rows.length;level++){
+  const [y,r,...xs]=rows[level];
+  xs.forEach((x,j)=>{
+   const fill=wet[level][j]?step(t,arrival[level]+(j%3)*.027,arrival[level]+.49):0;
+   if(fill<=0)return;
+   c.save();
+   // The fill and bubbles are bounded by the coupe's bowl.
+   c.beginPath();c.moveTo(x-r,y);c.quadraticCurveTo(x-r*.64,y+39,x,y+36);
+   c.quadraticCurveTo(x+r*.64,y+39,x+r,y);c.closePath();c.clip();
+   const height=y+26-19*fill;
+   const g=c.createLinearGradient(0,height,0,y+36);
+   g.addColorStop(0,'#e3a65f9e');g.addColorStop(.65,'#de98536e');g.addColorStop(1,'#84431d20');
+   c.fillStyle=g;c.fillRect(x-r,height,r*2,31);
+   c.strokeStyle='#fadbab91';c.lineWidth=1.4;
+   c.beginPath();c.ellipse(x,height,r*(.57+.21*fill),3.5,0,0,Math.PI);c.stroke();
+   const fizz=1-step(t,4.45,4.83);
+   c.fillStyle='#ffefbbb0';c.globalAlpha=fizz*.72;
+   for(let m=0;m<5;m++){
+    const f=((t*(.90+.05*m)+seed(j*13+m+level*11))%1);
+    c.beginPath();c.arc(x+(seed(m+level*20)-.5)*r*1.3,y+29-f*(y+28-height),.8+seed(m+2)*.95,0,tau);c.fill();
+   }
+   c.restore();
+  });
+ }
 }
-const t2a=(t,x)=>ease((t-x)*6);
 const tracks=[jazz,disco,karaoke,festival,countdown,party,bass,fireworks,neon,cascade];
 function frame(c,img,t,r,i,p,a){
  const w=p?900:1600,h=p?1600:900,k=step(t,0,5),z=1.047+k*(i===6?.076:.056);

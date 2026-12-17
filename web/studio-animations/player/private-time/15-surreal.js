@@ -142,16 +142,82 @@ function fish(c,img,t,w,h,animals){
   }
  }
 }
-function floatRoom(c,img,t,w,h,objects,alt){
- const lift=p(t,.56,2.18)*(1-p(t,3.08,4.30));
- if(ready(alt))plate(c,alt,w,h,p(lift,.02,.37));
- for(let i=0;i<objects.length;i++){
-  const [u,v,rx,ry]=objects[i],x=u*w,y=v*h,a=rx*w,b=ry*h,q=lift*(.85+rand(i+3)*.33),rot=.16*Math.sin(t+i*1.42)*q;
-  c.save();c.translate(x+w*Math.sin(t*1.55+i*2)*.078*q,y-h*.19*q);c.rotate(rot);
-  c.globalAlpha=ready(alt)?p(lift,.02,.32):p(lift,.12,.40);
-  ell(c,0,0,a,b);c.clip();c.drawImage(img,x-a,y-b,a*2,b*2,-a,-b,a*2,b*2);c.restore();
+// Native-pixel foreground silhouettes. The mug's handle is a real cutout:
+// negative space in the handle reveals the *new* background during travel.
+const floatSilhouettes={
+ desktop:[
+  {center:[616,684],bounds:[405,583,409,213],points:[[444,637],[466,621],[648,604],[783,689],[777,699],[773,735],[785,739],[781,746],[586,768],[555,762],[492,724],[444,691],[436,668]]},
+  {center:[1362,606],bounds:[1273,527,210,177],points:[[1303,552],[1321,547],[1394,549],[1420,559],[1418,576],[1431,572],[1448,574],[1458,594],[1454,613],[1443,628],[1414,645],[1403,666],[1369,674],[1334,670],[1315,661],[1306,635]],
+   hole:[[1417,584],[1436,583],[1445,590],[1447,605],[1438,621],[1416,636]]},
+  {center:[882,384],bounds:[744,275,273,200],points:[[777,299],[800,301],[833,309],[901,309],[966,300],[980,303],[973,340],[971,385],[979,423],[994,461],[978,468],[935,463],[860,468],[788,463],[772,464],[781,424],[786,381],[783,337]]},
+ ],
+ mobile:[
+  {center:[358,864],bounds:[222,803,286,141],points:[[255,868],[323,828],[374,822],[472,834],[479,840],[471,844],[469,863],[474,871],[400,915],[260,900],[251,892]]},
+  {center:[775,865],bounds:[690,807,154,126],points:[[738,831],[752,824],[784,824],[796,831],[797,845],[805,840],[821,845],[825,857],[821,870],[797,891],[794,899],[773,903],[751,900],[738,892]],
+   hole:[[798,851],[806,847],[816,851],[816,861],[812,870],[797,883]]},
+  {center:[647,650],bounds:[524,555,260,209],points:[[586,573],[619,577],[650,590],[706,590],[758,578],[766,580],[755,619],[744,655],[725,692],[721,708],[727,735],[719,742],[671,734],[625,721],[585,723],[548,719],[547,710],[560,676],[573,643]]},
+ ],
+};
+function floatOutline(c,points){
+ const last=points.at(-1);c.moveTo((last[0]+points[0][0])/2,(last[1]+points[0][1])/2);
+ for(let i=0;i<points.length;i++){
+  const [x,y]=points[i],[X,Y]=points[(i+1)%points.length];
+  c.quadraticCurveTo(x,y,(x+X)/2,(y+Y)/2);
+ }c.closePath();
+}
+const floatRepairs=new WeakMap();
+function floatBackplate(alt,objs){
+ let cached=floatRepairs.get(alt);if(cached)return cached;
+ const feather=(c,x,y,x2,y2,len,edge)=>{
+  const g=c.createLinearGradient(x,y,x2,y2);
+  g.addColorStop(0,'transparent');g.addColorStop(edge/len,'#000');
+  g.addColorStop(1-edge/len,'#000');g.addColorStop(1,'transparent');return g;
+ };
+ cached=objs.map(({bounds:[x,y,w,h]})=>{
+  const scratch=typeof OffscreenCanvas==='function'?new OffscreenCanvas(w,h):document.createElement('canvas');scratch.width=w;scratch.height=h;
+  const c=scratch.getContext('2d');
+  c.drawImage(alt,x,y,w,h,0,0,w,h);
+  c.globalCompositeOperation='destination-in';
+  c.fillStyle=feather(c,0,0,w,0,w,14);c.fillRect(0,0,w,h);
+  c.fillStyle=feather(c,0,0,0,h,h,10);c.fillRect(0,0,w,h);
+  return [scratch,x,y];
+ });
+ floatRepairs.set(alt,cached);return cached;
+}
+function floatRoom(c,img,t,w,h,_objects,alt){
+ if(!ready(alt))return;
+ const mobile=w<h, objs=floatSilhouettes[mobile?'mobile':'desktop'];
+ // Near pickup/landing, fade only the stationary repair window at the exact
+ // rest pose; in between, the room and clean patches never move with the props.
+ const reveal=p(t,.48,.62)*(1-p(t,4.26,4.44));
+ if(reveal<=0)return;
+ c.save();c.globalAlpha=reveal;
+ for(const [patch,x,y] of floatBackplate(alt,objs))c.drawImage(patch,x,y);
+ c.restore();
+ for(let i=0;i<objs.length;i++){
+  const {center:[x,y],points,hole}=objs[i], delay=i*.105;
+  const up=p(t,.62+delay,1.98+delay),down=p(t,2.78+delay,4.08+delay);
+  const lift=up*(1-down);
+  const X=x+w*[.035,-.055,.086][i]*lift*(.55+.45*Math.sin(Math.PI*(t-.4)*.51+i));
+  const Y=y-h*(mobile?[.151,.130,.120][i]:[.235,.198,.161][i])*lift;
+  const roll=[-.105,.064,-.096][i]*Math.sin(t*1.84+i*.65)*lift;
+  c.save();
+  // Contact shadow widens/softens as the object separates from its surface.
+  c.translate(x+lift*w*.012,y+[(mobile?42:67),(mobile?39:58),47][i]);
+  c.scale((mobile?.55:.68)*(objs[i].bounds[2])*(.78+.33*lift),5+9*lift);
+  const g=c.createRadialGradient(0,0,0,0,0,1);
+  g.addColorStop(0,'#0d081ba5');g.addColorStop(1,'transparent');
+  c.globalAlpha=reveal*(.69-.48*lift);c.fillStyle=g;ell(c,0,0,1,1);c.fill();c.restore();
+  c.save();c.globalAlpha=reveal;c.translate(X,Y);c.rotate(roll);c.translate(-x,-y);
+  c.beginPath(); floatOutline(c,points);if(hole)floatOutline(c,hole);
+  c.clip('evenodd');c.drawImage(img,0,0,w,h);c.restore();
  }
- light(c,w*.50,h*.43,w*.33,h*.22,'#a8c2e9',lift*.30)
+ // The luminous motes belong to the room's spell, not a transported crop.
+ const lift=p(t,.71,1.42)*(1-p(t,3.34,4.24));
+ for(let j=0;j<12;j++){
+  const a=t*.55+j*tau/12;
+  star(c,w*.51+Math.cos(a)*w*.19,h*.45+Math.sin(a)*h*.085,2.1+rand(j)*2,lift*(.28+rand(j+75)*.27),'#c3d6f7',j);
+ }
 }
 function seasons(c,img,t,w,h,boxes){
  const phases=[.26,1.15,2.04,2.95];

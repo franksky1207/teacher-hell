@@ -160,42 +160,106 @@ function claw(c,img,t,w,h,_unused,plate){
  clawSteel(c,wx,wy,unit,gripAt,true);
  c.restore();
 }
-function capsule(c,img,t,w,h,[pts,r,u,v],plate){
- const k=step(t,.1,2.03),[x,y]=path(k,pts),s=r*Math.min(w,h);
- c.save();c.translate(x*w,y*h);c.rotate(k*17);c.globalAlpha=step(t,.2,.45)*(1-step(t,1.94,2.23));
- ball(c,0,0,s,['#fff8f3','#f98ee6','#b037c5','#492372']);
- c.beginPath();c.ellipse(0,0,s,s*.19,0,0,tau);c.strokeStyle='#674575bb';c.lineWidth=s*.095;c.stroke();
- c.restore();
- const b=step(t,2.31,4.04);
- if(plate?.complete&&plate.naturalWidth){
-  const p=step(t,1.98,2.38);c.save();c.globalAlpha=p;
-  c.drawImage(plate,0,0,w,h);c.restore();
+
+// Timed cubic track; controls are measured in each source plate, not copied across layouts.
+function challengeTrack(t,segments){
+ const [a,b,P,Q,R,S]=segments.find(seg=>t<=seg[1])??segments.at(-1);
+ const u=clamp((t-a)/(b-a)),v=1-u;
+ return P.map((p,k)=>v*v*v*p+3*v*v*u*Q[k]+3*v*u*u*R[k]+u*u*u*S[k]);
+}
+const capsuleRoutes={
+ desktop:[
+  [.19,.61,[704,181],[728,193],[673,211],[606,230]],
+  [.61,.99,[606,230],[535,251],[522,277],[589,285]],
+  [.99,1.38,[589,285],[653,300],[781,312],[790,330]],
+  [1.38,1.82,[790,330],[806,364],[627,376],[564,394]],
+  [1.82,2.14,[564,394],[522,420],[624,431],[688,445]],
+  [2.14,2.48,[688,445],[724,452],[784,466],[775,501]],
+ ],
+ mobile:[
+  [.19,.58,[627,369],[657,386],[633,409],[587,421]],
+  [.58,.94,[587,421],[522,439],[429,451],[438,478]],
+  [.94,1.37,[438,478],[450,509],[660,522],[696,544]],
+  [1.37,1.77,[696,544],[734,574],[636,594],[557,616]],
+  [1.77,2.14,[557,616],[496,635],[401,660],[422,683]],
+  [2.14,2.48,[422,683],[446,716],[721,719],[700,792]],
+ ],
+};
+function capsule(c,img,t,w,h,_unused,plate){
+ if(!plate?.naturalWidth)return;
+ const p=w<h, route=capsuleRoutes[p?'mobile':'desktop'];
+ if(t>=2.53){
+  // Intentional match cut from the delivery slot to the opened capsule.
+  c.drawImage(plate,0,0,w,h);
+  return;
  }
- light(c,u*w,v*h,s*2.8,s*1.5,'#8ae3ff',Math.sin(Math.PI*b)*.84);
- for(let i=0;i<6;i++){
-  const f=2.58+i*.108,z=step(t,f,f+.43),a=i*.91;
-  light(c,u*w+Math.cos(a)*s*(1+z),v*h+Math.sin(a)*s*(1+z),11,10,'#f4bbf0',Math.sin(Math.PI*z)*.72);
+ if(t<route[0][0])return;
+ const [X,Y]=challengeTrack(t,route),r=(p?28:33)*(1+.085*Math.sin(t*2.95));
+ c.save();
+ // At entry and exit the cabinet masks the sphere instead of dissolving it.
+ c.beginPath();c.rect(p?388:500,p?374:183,p?337:319,p?420:313);c.clip();
+ c.translate(X,Y);
+ ball(c,0,0,r,['#fff1e5','#fb97d2','#b240a8','#52266e']);
+ c.rotate(t*5.6-.7);
+ c.beginPath();c.ellipse(0,0,r*.96,r*.27,0,0,tau);
+ c.lineWidth=r*.073;c.strokeStyle='#52244da6';c.stroke();
+ c.beginPath();c.ellipse(0,-r*.046,r*.94,r*.22,0,0,Math.PI);
+ c.lineWidth=r*.021;c.strokeStyle='#ffdca0b4';c.stroke();c.restore();
+ // Glints on the near track edge help separate the clear material and sphere.
+ // Keep the far side of the loop untouched and out of the sphere mask.
+ c.save();
+ const lower=2*Math.sin(t*5.1);ellipse(c,X,Y+r*.76,r*.84,r*.14);c.clip();
+ c.globalAlpha=.22;c.drawImage(img,-lower,0,w,h);c.restore();
+}
+
+
+const bowlingGeometry={
+ desktop:{center:[590,581,93],pin:[789,429,20],patch:[468,464,710,873]},
+ mobile:{center:[281,884,93],pin:[485,650,22],patch:[147,762,398,1126]},
+};
+const bowlingPatches=new WeakMap;
+function bowlingLanePatch(plate,rect){
+ let a=bowlingPatches.get(plate);if(a)return a;
+ const [x,y,x1,y1]=rect,w=x1-x,h=y1-y;
+ a=poolCanvas(w,h);const c=a.getContext('2d');
+ c.drawImage(plate,x,y,w,h,0,0,w,h);
+ c.globalCompositeOperation='destination-in';c.translate(w/2,h/2);c.scale(w/2,h/2);
+ const g=c.createRadialGradient(0,0,0,0,0,1);
+ g.addColorStop(0,'#fff');g.addColorStop(.82,'#fff');g.addColorStop(1,'#fff0');
+ c.fillStyle=g;ellipse(c,0,0,1,1);c.fill();
+ bowlingPatches.set(plate,a);return a;
+}
+function bowling(c,img,t,w,h,_unused,plate){
+ if(!plate?.naturalWidth)return;
+ const p=w<h,{center,pin,patch}=bowlingGeometry[p?'mobile':'desktop'];
+ const hit=2.34;
+ if(t>=hit+.065){
+  // Cut on impact, not a sheet of standing pins dissolving through falling ones.
+  c.drawImage(plate,0,0,w,h);
+  light(c,pin[0],pin[1],p?97:103,p?45:39,'#ffe4be',
+    .42*(1-step(t,hit+.08,hit+.32)));
+  return;
+ }
+ const q=clamp((t-.32)/(hit-.32)),k=q*(1.37-.37*q);
+ const x=mix(center[0],pin[0],k)-(p?10:16)*Math.sin(k*Math.PI);
+ const y=mix(center[1],pin[1],k);
+ const r=mix(center[2],pin[2],k);
+ c.drawImage(bowlingLanePatch(plate,patch),patch[0],patch[1]);
+ // The reflections travel with the ball and don't leave a static dark hole.
+ c.save();c.globalAlpha=.23;c.translate(x,y+r*.93);c.scale(1,-.59);
+ poolSprite(c,img,center,0,r*.99,r);c.restore();
+ c.save();c.translate(x,y);c.rotate(-q*3.9);
+ poolSprite(c,img,center,0,0,r);c.restore();
+ if(t>=hit){
+  const r=pin[2];
+  // Cue the leading strike at exact contact before the existing impact plate.
+  const f=step(t,hit,hit+.055);
+  c.save();c.globalAlpha=f*.58;
+  light(c,pin[0]+r*.32,pin[1]-r*.08,r*2.1,r*1.38,'#ffdfa4');
+  c.restore();
  }
 }
-function bowling(c,img,t,w,h,[x0,y0,x1,y1,r],plate){
- const k=step(t,.30,2.40),s=r*Math.min(w,h),X=mix(x0,x1,k)*w,Y=mix(y0,y1,k)*h;
- const ok=plate?.complete&&plate.naturalWidth;
- if(ok){
-  c.save();c.globalAlpha=step(t,2.27,2.63);c.drawImage(plate,0,0,w,h);c.restore();
-  if(k<1){
-   const R=s*(1-k*.77);
-   sampleCover(c,img,w,h,x0,y0,r*1.20,r*1.14,-.072,.082,step(k,.019,.16));
-   c.save();c.fillStyle='#0b101755';ellipse(c,X,Y+R*.84,R*1.22,R*.28);c.fill();c.restore();
-   moveArt(c,img,w,h,[x0,y0,r*.84,r*.82],X/w,Y/h,1-k*.77,k*5.25,step(k,.017,.18));
-  }
- }else if(k<1){
-  const R=s*(1-k*.77);c.save();c.globalAlpha=step(t,.32,.55);
-  c.fillStyle='#0b101755';ellipse(c,X,Y+R*.87,R*1.41,R*.34);c.fill();
-  ball(c,X,Y,R,['#f6acd9','#bc307f','#451a60','#191023']);c.restore();
- }
- const j=step(t,2.30,2.93);
- light(c,x1*w,y1*h,s*3.7,s*1.5,'#ffe0ad',Math.sin(Math.PI*j)*.72);
-}
+
 function dart(c,img,t,w,h,[u,v,r,fromX,fromY]){
  const X=u*w,Y=v*h,s=r*Math.min(w,h),j=step(t,1.21,1.74),flash=step(t,1.70,2.10);
  const x=mix(fromX*w,X,j),y=mix(fromY*h,Y,j);
@@ -314,28 +378,147 @@ function pool(c,img,t,w,h){
   if(exposed>0)poolSprite(c,img,red,redX,redY,redR,exposed);
  }
 }
-function pinball(c,img,t,w,h,[pts,r,u,v]){
- const k=step(t,.36,3.21),[x,y]=path(k,pts),R=r*Math.min(w,h);
- if(k<1){c.save();c.globalAlpha=step(t,.28,.51);ball(c,x*w,y*h,R,['#fff3de','#d4f4ff','#718a9d','#303b56']);c.restore()}
- pts.slice(1,-1).forEach(([p,X,Y])=>{const a=clamp(1-Math.abs(k-p)*14);light(c,X*w,Y*h,R*6,R*4.4,'#fba1dd',a)});
- const a=step(t,3.18,3.61);
- light(c,u*w,v*h,w*.11,h*.07,'#ffca86',a*.70);
-}
-function basket(c,img,t,w,h,[u,v,r,sx,sy]){
- const k=step(t,.53,2.34),R=r*Math.min(w,h);
- const px=(w<h?.503:.437)*w,py=(w<h?.128:.141)*h;
- const seconds=t<2.32?'01':'00';
- c.save();c.globalAlpha=step(t,.15,.51);c.font=(w<h?'700 37px':'700 32px')+' monospace';c.textAlign='center';c.textBaseline='middle';
- c.fillStyle='#180d18';c.fillRect(px-w*.032,py-h*.022,w*.064,h*.044);c.fillStyle=t<2.32?'#ffc076':'#d4f1a6';c.shadowColor=c.fillStyle;c.shadowBlur=5;c.fillText(seconds,px,py,h*.061);c.restore();
- const x=mix(sx,u,k)*w,y=(mix(sy,v,k)-Math.sin(Math.PI*k)*.24)*h;
- if(k<1){
-  c.save();c.globalAlpha=step(t,.49,.74);
-  ball(c,x,y,R,['#ffdeaa','#df8d40','#a55c27','#512d26']);
-  c.translate(x,y);c.rotate(t*4.7);c.beginPath();c.ellipse(0,0,R*.4,R*.98,0,0,tau);c.strokeStyle='#482b24';c.lineWidth=R*.07;c.stroke();
-  stroke(c,-R*.9,0,R*.9,0,R*.062,'#482b24');c.restore();
+
+const pinRoutes={
+ desktop:{
+  source:[858,700,34],repair:[817,657,905,760],donor:[-85,-82],gate:[580,125],lip:155,
+  route:[
+   [.33,.87,[858,700],[840,615],[719,517],[689,434]],
+   [.87,1.20,[689,434],[641,471],[532,446],[482,370]],
+   [1.20,1.64,[482,370],[468,333],[456,294],[475,254]],
+   [1.64,2.06,[475,254],[496,220],[544,201],[559,175]],
+   [2.06,2.76,[559,175],[571,156],[579,143],[581,126]],
+  ],
+  beats:[[.87,686,422],[1.20,468,376],[1.64,477,250],[2.72,580,125]],
+ },
+ mobile:{
+  source:[418,1091,32],repair:[375,1046,462,1144],donor:[-34,-77],gate:[480,322],lip:366,
+  route:[
+   [.33,.94,[418,1091],[401,948],[373,799],[379,698]],
+   [.94,1.25,[379,698],[294,690],[253,628],[276,570]],
+   [1.25,1.78,[276,570],[285,538],[276,483],[319,418]],
+   [1.78,2.14,[319,418],[354,378],[441,402],[466,367]],
+   [2.14,2.76,[466,367],[481,346],[480,337],[480,319]],
+  ],
+  beats:[[.94,396,687],[1.25,263,565],[1.78,329,414],[2.72,480,322]],
+ },
+};
+function pinball(c,img,t,w,h){
+ const G=pinRoutes[w<h?'mobile':'desktop'];
+ // Reuse the local felt-patch engine, this time for one stationary artwork ball.
+ // The machine's inactive spring/launcher hardware is kept.
+ c.drawImage(pinClean(img,w,h,G),0,0,w,h);
+ const [X,Y]=challengeTrack(t,G.route),k=clamp((t-.33)/2.43);
+ const r=G.source[2]*(1-.52*k);
+ if(t<=2.82){
+  c.save();
+  if(t>2.21){
+   // The metal gate holds the ball until it is behind the upper sill.
+   const back=mix(G.lip-r*2,G.lip+r,step(t,2.22,2.79));
+   c.beginPath();c.rect(0,back,w,h-back);c.clip();
+  }
+  c.fillStyle='#1a101a6a';ellipse(c,X+2,Y+r*.78,r*.89,r*.23);c.fill();
+  poolSprite(c,img,G.source,X,Y,r);c.restore();
  }
- light(c,u*w,v*h,R*3,R*2.2,'#c4f1a9',Math.sin(Math.PI*step(t,2.19,3.25))*.90);
+ for(const [at,x,y] of G.beats){
+  const a=t<at?0:Math.exp(-(t-at)*11)*step(t,at,at+.029);
+  light(c,x,y,36,27,'#ffdf98',a*.69);
+ }
 }
+const pinSurfaces=new WeakMap;
+function pinClean(img,w,h,G){
+ let out=pinSurfaces.get(img);if(out)return out;
+ out=poolCanvas(w,h);const c=out.getContext('2d');
+ c.drawImage(img,0,0,w,h);
+ const [x,y,ex,ey]=G.repair,W=ex-x,H=ey-y,[dx,dy]=G.donor;
+ const [sx,sy,r]=G.source,patch=c.getImageData(x,y,W,H);
+ const p=patch.data,under=p.slice(),texture=c.getImageData(x+dx-3,y+dy-3,W+6,H+6).data;
+ const j=(x,y,k)=>(y*W+x)*4+k, q=(x,y,k)=>((y+3)*(W+6)+x+3)*4+k;
+ for(let row=1;row<H-1;row++)for(let col=1;col<W-1;col++){
+  const ax=col+x-sx,ay=row+y-sy;
+  const b=Math.hypot(ax,ay),sh=Math.hypot(ax*.90,(ay-r*.97)*1.64);
+  const pick=1-smooth(Math.min(b,sh)/(r*.14)-8.1);
+  if(pick<=0)continue;
+  const u=col/(W-1),v=row/(H-1);
+  const edge=smooth(Math.min(col,row,W-1-col,H-1-row)/6);
+  for(let k=0;k<3;k++){
+   const hor=mix(under[j(0,row,k)],under[j(W-1,row,k)],u);
+   const ver=mix(under[j(col,0,k)],under[j(col,H-1,k)],v);
+   const corners=mix(mix(under[j(0,0,k)],under[j(W-1,0,k)],u),
+    mix(under[j(0,H-1,k)],under[j(W-1,H-1,k)],u),v);
+   const micro=texture[q(col,row,k)]-(texture[q(col-2,row,k)]+texture[q(col+2,row,k)]
+    +texture[q(col,row-2,k)]+texture[q(col,row+2,k)])*.25;
+   p[j(col,row,k)]=mix(under[j(col,row,k)],clamp(hor+ver-corners+micro*.66,0,255),edge*pick);
+  }
+ }
+ c.putImageData(patch,x,y);
+ pinSurfaces.set(img,out);return out;
+}
+
+
+const basketRim={
+ desktop:{score:[798,96,145,56],rim:800,approach:[
+  [.48,1.17,[925,998],[918,584],[859,224],[840,206]],
+  [1.17,1.98,[840,206],[809,198],[793,252],[800,308]],
+  [1.98,2.28,[800,308],[799,344],[800,400],[801,459]],
+  [2.28,2.66,[801,459],[800,492],[793,536],[807,581]],
+  [2.66,2.99,[807,581],[810,548],[833,534],[845,618]],
+  [2.99,3.53,[845,618],[852,649],[863,769],[885,981]],
+ ],front:[[716,302,746,321,856,327,883,301],[734,316,745,350,765,392,786,421],[761,322,774,361,810,408,826,424],[840,321,836,359,801,407,781,424],[869,313,860,354,835,408,816,425]],gate:847,land:581},
+ mobile:{score:[452,288,143,42],rim:453,approach:[
+  [.48,1.16,[399,1720],[482,1080],[519,433],[493,377]],
+  [1.16,1.98,[493,377],[461,365],[445,451],[453,523]],
+  [1.98,2.31,[453,523],[453,565],[450,635],[453,714]],
+  [2.31,2.76,[453,714],[453,775],[454,854],[455,899]],
+  [2.76,3.05,[455,899],[460,848],[477,829],[489,958]],
+  [3.05,3.74,[489,958],[502,1052],[517,1228],[544,1694]],
+ ],front:[[340,514,372,542,530,548,565,512],[352,525,365,576,393,644,433,687],[395,535,409,583,471,668,492,686],[511,531,502,580,432,664,410,685],[551,518,536,580,504,658,467,686]],gate:1334,land:899},
+};
+const basketForeground=new WeakMap;
+function basket(c,img,t,w,h){
+ const p=w<h,G=basketRim[p?'mobile':'desktop'],[sx,sy,sw,sh]=G.score;
+ c.save();c.font=(p?'700 54px':'700 47px')+' monospace';
+ c.textAlign='center';c.textBaseline='middle';
+ c.fillStyle=t>=2.29?'#c8f4a7':'#ffb879';c.shadowColor=c.fillStyle;c.shadowBlur=4;
+ c.fillText(t>=2.29?'00  +2':'01',sx,sy,sw*2);c.restore();
+ if(t<.48||t>G.approach.at(-1)[1])return;
+ const [x,y]=challengeTrack(t,G.approach);
+ const hit=p?2.76:2.66;
+ const R=mix(p?83:61,p?52:39,step(t,.48,1.98))+mix(0,p?32:30,step(t,2.31,3.74));
+ c.save();
+ if(t>2.57){
+  c.beginPath();c.rect(0,0,w,G.gate);c.clip();
+  const close=step(t,2.54,hit),d=step(t,hit,hit+.17);
+  c.fillStyle='rgba(34,13,20,'+(.3*close-.1*d)+')';
+  ellipse(c,x+1,Math.max(y+R,G.land+R),R*.92,R*.24);c.fill();
+ }
+ c.translate(x,y);c.rotate(t*4.5);
+ ball(c,0,0,R,['#ffe0ac','#df9146','#ae612e','#573126']);
+ c.beginPath();c.ellipse(0,0,R*.46,R*.99,0,0,tau);c.strokeStyle='#482a25';c.lineWidth=R*.069;c.stroke();
+ stroke(c,-R*.966,R*.11,R*.99,R*.11,R*.062,'#482a25');
+ c.restore();
+ if(t>=1.81&&t<=2.46){
+  // Repaint only the foreground strands and front rim from the plate.
+  // Back rim remains behind the ball; it can continue through the net.
+  let fg=basketForeground.get(img);
+  if(!fg){
+   fg=poolCanvas(w,h);const fc=fg.getContext('2d');
+   fc.drawImage(img,0,0,w,h);fc.globalCompositeOperation='destination-in';
+   fc.beginPath();
+   for(const [ax,ay,bx,by,cx,cy,dx,dy] of G.front){
+    fc.moveTo(ax,ay);fc.bezierCurveTo(bx,by,cx,cy,dx,dy);
+   }
+   fc.lineWidth=p?7:5;fc.strokeStyle='#fff';fc.stroke();basketForeground.set(img,fg);
+  }
+  c.drawImage(fg,0,0);
+ }
+ if(p&&t>3.16){
+  // The two nearest tubular rails are in front of the returning ball.
+  c.drawImage(img,75,1190,741,27,75,1190,741,27);
+  c.drawImage(img,72,1261,755,25,72,1261,755,25);
+ }
+}
+
 function downhill(c,img,t,w,h,[u,v]){
  const k=step(t,1.21,2.75);
  if(k>0&&k<1){

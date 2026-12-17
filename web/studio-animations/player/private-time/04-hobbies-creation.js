@@ -43,20 +43,103 @@ function cropPatch(c,im,q,r,[x,y],[X,Y],amount,rot=0){
   sample(c,im,x-r,y-q,r*2,q*2,-r,-q,r*2,q*2,amount);
   c.restore();
 }
-function fitPart(c,im,t,w,h,[x,y,r,d]){
-  const [sx,sy,ratio]=d;const X=sx*w,Y=sy*h;
-  const a=segment(t,.66,2.26),ring=segment(t,2.17,2.37)*(1-segment(t,2.40,3.19));
-  const xx=X+(x-X)*a,yy=Y+(y-Y)*a-20*Math.sin(Math.PI*a);
-  if(a>0){
-    const [,,,,,cleanX,cleanY,targetScale]=d;
-    cropPatch(c,im,r*ratio,r,[cleanX?w*cleanX:X+r*2.5,cleanY?h*cleanY:Y+r*.13],[X,Y],segment(t,.68,.87));
-    const scale=1-(1-(targetScale??1))*a;
-    if(scale===1)cropPatch(c,im,r*ratio,r,[X,Y],[xx,yy],.98,Math.sin(Math.PI*a)*.14);
-    else{c.save();c.translate(xx,yy);c.scale(scale,scale);cropPatch(c,im,r*ratio,r,[X,Y],[0,0],.98,Math.sin(Math.PI*a)*.14);c.restore();}
-    light(c,xx,yy,r*2,'#d7853d',a*(1-a)*.40);
+// Native art coordinates: trace the part, its cast shadow on the work surface,
+ // and the receiving aperture separately. The donor plate never travels.
+const hobbyParts={
+ model:[
+  [[1042,657],'M1002 646 Q1006 640 1018 647 Q1022 626 1043 627 Q1068 628 1069 663 Q1088 663 1087 676 Q1088 687 1067 680 Q1048 696 1018 681 L1017 667 Q997 664 1002 646Z',[994,622,98,78],[119,13],[263,497],'M249 487 Q259 476 269 486 Q279 500 268 511 Q256 516 249 503Z',[.37,.52],-12],
+  [[614,1231],'M574 1247 Q566 1227 585 1210 Q608 1191 628 1198 Q643 1201 650 1201 Q667 1201 657 1217 L648 1227 Q670 1224 667 1240 Q654 1249 645 1244 Q627 1265 594 1259 Q580 1275 571 1268 Q566 1261 574 1247Z',[560,1192,121,89],[108,16],[318,743],'M297 726 Q309 714 327 720 Q344 728 345 745 Q344 763 330 771 Q310 777 294 762 Q286 744 297 726Z',[.68,.88],-31]
+ ],
+ cottage:[
+  [[1020,785],'M973 795 L1001 763 L1025 757 Q1022 748 1036 747 Q1049 747 1051 754 L1051 761 L1065 763 L1067 794 L1010 810 L973 802Z',[968,743,114,77],[128,14],[992,350],'M968 333 L977 326 L1023 351 L1010 371 L982 360 L964 346Z',[.79,.70],25],
+  [[423,1306],'M340 1317 L350 1300 L407 1265 Q422 1254 434 1257 Q466 1254 492 1278 Q509 1291 508 1309 L433 1350 L407 1353 L342 1343Z',[330,1250,205,119],[-193,112],[647,817],'M578 800 Q589 799 599 789 Q615 783 632 797 Q645 801 654 795 Q670 783 685 789 Q698 793 702 804 L706 844 L580 850Z',[.82,.68],30]
+ ],
+ puzzle:[
+  [[1121,823],'M1064 797 Q1067 784 1084 793 L1090 800 L1109 786 L1131 798 Q1141 804 1146 800 Q1147 796 1140 793 Q1141 786 1150 790 Q1166 793 1157 802 L1153 806 L1183 822 L1168 836 Q1169 841 1177 840 Q1184 844 1179 850 Q1171 859 1156 848 L1140 862 L1107 849 Q1105 861 1095 859 Q1082 856 1088 846 Q1094 846 1094 841 L1063 828 Q1060 825 1064 822 L1077 809 Q1085 804 1078 804 Q1067 811 1064 797Z',[1056,781,136,94],[10,100],[998,751],'M960 733 L981 735 Q989 735 988 729 Q993 720 1004 723 Q1012 726 1006 732 L1009 735 L1031 733 L1033 747 Q1036 749 1043 746 Q1054 746 1053 755 Q1051 762 1044 756 Q1036 755 1036 763 L1041 774 L1010 776 Q1006 774 1010 769 Q1017 762 1004 760 Q984 759 991 771 Q995 775 988 776 L963 776 L959 756 Q980 765 980 754 Q978 747 968 751 L959 750Z',[.76,.68],-23],
+  [[593,1400],'M521 1397 L528 1374 Q531 1368 544 1371 Q559 1378 571 1371 Q574 1368 574 1357 Q573 1346 586 1346 Q607 1345 614 1358 L610 1368 Q609 1378 627 1376 Q638 1372 634 1368 Q632 1362 639 1363 L663 1371 Q673 1372 667 1384 L640 1457 L633 1471 L519 1453 L515 1447 L519 1429 Q522 1420 532 1424 Q545 1426 547 1414 Q549 1402 536 1405 Q523 1406 521 1397Z',[504,1338,178,152],[181,7],[524,1294],'M481 1274 L501 1272 Q511 1273 507 1268 Q496 1261 507 1256 Q524 1249 532 1258 Q535 1263 530 1269 Q529 1275 539 1275 L560 1270 L569 1279 Q586 1269 589 1286 Q592 1295 581 1295 Q573 1293 574 1302 L584 1322 L497 1335 L490 1314 Q487 1304 483 1306 Q473 1313 469 1304 Q465 1295 475 1293 Q484 1297 489 1293Z',[.80,.68],-17]
+ ]
+};
+const hobbyRests=new WeakMap();
+function hobbyPatch(c,im,rect,offset,key,edge=6,trace=null){
+ let saved=hobbyRests.get(im);
+ if(!saved)hobbyRests.set(im,saved=new Map());
+ if(!saved.has(key)){
+  const [x,y,w,h]=rect,[dx,dy]=offset;
+  const layer=typeof OffscreenCanvas==='function'?new OffscreenCanvas(w,h):document.createElement('canvas');
+  layer.width=w;layer.height=h;
+  const p=layer.getContext('2d');
+  p.drawImage(im,x+dx,y+dy,w,h,0,0,w,h);
+  // The portrait puzzle lies across the edge of the lamp's reflection.
+  // Match the donor's low-frequency illumination to the visible tabletop
+  // on each side of the cut; preserve its actual wood grain.
+  if(key==='puzzle'&&w>150){
+   const patch=p.getImageData(0,0,w,h);
+   p.drawImage(im,x,y,w,h,0,0,w,h);
+   const original=p.getImageData(0,0,w,h).data;
+   const delta=(xx,yy,ch)=>{
+    let sum=0,n=0;
+    for(let row=Math.max(0,yy-8);row<=Math.min(h-1,yy+8);row++)
+     for(let col=xx;col<xx+5;col++){
+      const k=(row*w+col)*4+ch;sum+=original[k]-patch.data[k];n++;
+     }
+    return Math.min(65,Math.max(-65,sum/n));
+   };
+   const matched=new ImageData(new Uint8ClampedArray(patch.data),w,h);
+   for(let yy=0;yy<h;yy++)for(let ch=0;ch<3;ch++){
+    const left=delta(2,yy,ch),right=delta(w-7,yy,ch);
+    for(let xx=0;xx<w;xx++){
+     const k=(yy*w+xx)*4+ch;
+     matched.data[k]=patch.data[k]+left+(right-left)*xx/(w-1);
+    }
+   }
+   p.putImageData(matched,0,0);
   }
-  light(c,x,y,r*5,'#ffd39f',ring*.68);
+  p.globalCompositeOperation='destination-in';
+  if(trace){
+   p.translate(-x,-y);p.filter='blur(1.3px)';p.lineWidth=edge;p.lineJoin='round';
+   p.fill(trace);p.stroke(trace);
+  }else{
+   for(const [a,b,d,e] of [[0,0,edge,0,w],[w,0,w-edge,0,w],[0,0,0,edge,h],[0,h,0,h-edge,h]]){
+    const g=p.createLinearGradient(a,b,d,e);g.addColorStop(0,'transparent');g.addColorStop(1,'black');
+    p.fillStyle=g;p.fillRect(0,0,w,h);
+   }
+  }
+  saved.set(key,layer);
+ }
+ c.drawImage(saved.get(key),rect[0],rect[1]);
 }
+function hobbyInstall(c,im,t,w,h,kind){
+ if(t<=.58)return;
+ const [[sx,sy],part,rect,offset,[x,y],aperture,[ax,ay],turn]=hobbyParts[kind][w===900?1:0];
+ const lift=segment(t,.58,.94),reach=segment(t,.86,2.03),seat=segment(t,2.04,2.41);
+ const rise=kind==='model'?(w===900?72:75):kind==='puzzle'?27:42;
+ const arc=kind==='model'?Math.sin(Math.PI*reach)*(w===900?-109:-83):0;
+ const px=sx+(x-sx)*reach,py=sy+(y-sy)*reach-rise*lift*(1-seat)+arc;
+ const angle=turn*Math.PI/180*reach;
+ const surface=kind==='puzzle'?5:8;
+ c.save();c.globalAlpha=segment(t,.58,.67);
+ hobbyPatch(c,im,rect,offset,kind,kind==='puzzle'&&w===900?10:6);
+ c.restore();
+ if(reach<.96){
+  c.save();c.globalAlpha=.24*(1-reach)*lift;
+  shape(c,px+4,sy+5,rect[2]*.34,surface,'#26170e');
+  c.restore();
+ }
+ // Drop no farther than the same opening the painted part is about to cover.
+ if(seat>.75){c.save();c.clip(new Path2D(aperture));}
+ c.save();
+ c.translate(px,py);c.rotate(angle);
+ c.scale(1+(ax-1)*reach,1+(ay-1)*reach);c.translate(-sx,-sy);
+ c.clip(new Path2D(part));c.drawImage(im,0,0,w,h);c.restore();
+ if(seat>.75){
+  // Fill the exact receiver silhouette with that same piece's face, not the donor board.
+  c.globalAlpha=segment(t,2.29,2.41);
+  const rcv=kind==='puzzle'?(w===900?[465,1247,130,91]:[954,719,103,61]):kind==='model'?(w===900?[287,714,60,62]:[247,475,28,42]):(w===900?[574,780,136,75]:[962,323,64,50]);
+  const crop=kind==='model'?(w===900?[581,1205,59,39]:[1025,636,34,31]):kind==='puzzle'?(w===900?[548,1383,86,52]:[1094,809,51,28]):(w===900?[386,1281,69,40]:[995,765,38,24]);
+  c.drawImage(im,...crop,...rcv);c.restore();
+ }
+}
+function fitPart(c,im,t,w,h){hobbyInstall(c,im,t,w,h,'model');}
 function watercolor(c,im,t,w,h,[x,y,r,d]){
   const k=segment(t,.30,3.34);
   if(k<.005)return;
@@ -134,7 +217,7 @@ function pottery(c,im,t,w,h,[x,y,r,d]){
   }
 }
 function cottage(c,im,t,w,h,d){
-  fitPart(c,im,t,w,h,d);
+  hobbyInstall(c,im,t,w,h,'cottage');
   const [x,y,r,aux]=d,[,,,vx,vy]=aux;
   const a=segment(t,2.12,2.83);
   light(c,(vx??x/w)*w,(vy??(y+r)/h)*h,r*5,'#ffae56',a*.8);
@@ -151,24 +234,63 @@ function ink(c,im,t,w,h,[x,y,r,d]){
   for(let i=0;i<3;i++)shape(c,-r*.83,r*.80+i*.19*r,.31*r,.065*r,['#143b59','#374d7e','#258089'][i]);
   c.restore();
 }
-function puzzle(c,im,t,w,h,d){
-  fitPart(c,im,t,w,h,d);
-  const [x,y,r]=d;
-  const a=segment(t,2.11,2.78);
-  const xx=x+(a-.35)*r*4;
-  light(c,xx,y,r*4,'#eed9ba',.27*Math.sin(Math.PI*a));
-}
-function bonsai(c,im,t,w,h,[x,y,r,d]){
-  const a=segment(t,1.34,2.68),[u,v,bx,by,radius]=d;
-  if(bx&&radius){cropPatch(c,im,r*radius*.62,r*radius,[bx*w,by*h],[x,y],a*.92);}
-  c.save();c.globalAlpha=a;
-  for(let i=0;i<15;i++){
-    const p=segment(t,.95+noise(i)*.65,2.72+noise(i)*.43);
-    const xx=x+(noise(63+i)-.45)*r+p*r*.29,yy=y+p*p*r*.86;
-    c.save();c.translate(xx,yy);c.rotate(p*7+i);shape(c,0,0,r*.016,r*.044,'#47693cbd');c.restore();
+function puzzle(c,im,t,w,h){hobbyInstall(c,im,t,w,h,'puzzle');}
+const hobbyTwigs=[
+ [[1203,199],[1198,136,92,72],[0,83]],
+ [[739,558],[734,514,51,56],[5,-66]]
+];
+function hobbyTwigLayers(im,rect,clone,pivot){
+ let saved=hobbyRests.get(im);
+ if(!saved)hobbyRests.set(im,saved=new Map());
+ if(saved.has('trim'))return saved.get('trim');
+ const [x,y,w,h]=rect,[dx,dy]=clone;const layers=[];
+ for(let j=0;j<2;j++){
+  const layer=typeof OffscreenCanvas==='function'?new OffscreenCanvas(w,h):document.createElement('canvas');
+  layer.width=w;layer.height=h;layers.push(layer);
+ }
+ const fg=layers[0].getContext('2d',{willReadFrequently:true}),bg=layers[1].getContext('2d',{willReadFrequently:true});
+ fg.drawImage(im,x,y,w,h,0,0,w,h);bg.drawImage(im,x+dx,y+dy,w,h,0,0,w,h);
+ const fgPixels=fg.getImageData(0,0,w,h),bgPixels=bg.getImageData(0,0,w,h),alphas=new Uint8Array(w*h);
+ for(let i=0;i<w*h;i++){
+  const j=i*4,[r,g,b]=fgPixels.data.subarray(j,j+3);
+  const px=x+i%w,py=y+Math.floor(i/w);
+  const cutoff=pivot[0]+(py-pivot[1])*.36;
+  const corridor=px>=cutoff&&!(w<60&&py<527&&px>775);
+  alphas[i]=corridor?Math.round(255*ease((Math.min(g-b,r-b+14)-4)/44)):0;
+  fgPixels.data[j+3]=alphas[i];
+ }
+ for(let iy=0;iy<h;iy++)for(let ix=0;ix<w;ix++){
+  let alpha=0;
+  for(let yy=-2;yy<=2;yy++)for(let xx=-2;xx<=2;xx++){
+   if(ix+xx<0||ix+xx>=w||iy+yy<0||iy+yy>=h)continue;
+   alpha=Math.max(alpha,alphas[(iy+yy)*w+ix+xx]*(1-.08*(Math.abs(xx)+Math.abs(yy))));
   }
+  bgPixels.data[(iy*w+ix)*4+3]=Math.min(255,Math.round(alpha*1.33));
+ }
+ fg.putImageData(fgPixels,0,0);bg.putImageData(bgPixels,0,0);
+ saved.set('trim',layers);
+ return layers;
+}
+function bonsai(c,im,t,w,h){
+ const elapsed=t-1.54;
+ if(elapsed<=0)return;
+ const [pivot,rect,clone]=hobbyTwigs[w===900?1:0],[x,y]=pivot;
+ const [twig,patched]=hobbyTwigLayers(im,rect,clone,pivot),q=Math.min(1,elapsed/1.1);
+ c.drawImage(patched,rect[0],rect[1]);
+ if(q>=1)return;
+ c.save();
+ c.translate(x+28*q,y+q*q*(w===900?530:386));c.rotate(q*(w===900?.82:1.02));
+ c.translate(-x,-y);
+ c.globalAlpha=1-segment(q,.78,1);c.drawImage(twig,rect[0],rect[1]);c.restore();
+ for(let i=0;i<5;i++){
+  const a=Math.min(1,Math.max(0,(elapsed-i*.043)/1.05));
+  if(a===0)continue;
+  c.save();
+  c.translate(x+i*3+(i-2)*5*a,y+11*a+352*a*a);
+  c.rotate(i+5*a);c.globalAlpha=(1-a)*.85;
+  stroke(c,[[0,0],[i*.7+4,-2]],1.35,'#789453');
   c.restore();
-  light(c,u*w,v*h,r*1.20,'#dcca80',a*.32);
+ }
 }
 function sampleAudio(c,im,t,w,h,[x,y,r,d]){
   const [xm,ym,ww,hh]=d;const a=segment(t,.23,3.32),chunk=segment(t,2.07,2.48);

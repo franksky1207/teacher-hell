@@ -137,14 +137,36 @@ function schedule(c,img,t,w,h,a){
   round(c,(.082-.162*k)*x,(.130-.226*k)*y,x*.128,y*.165,y*.017,'#55606d');
  });
 }
-function tote(c,img,t,w,h,[u,v,rx,ry,rot=0]){
- const x=u*w,y=v*h,a=rx*w,b=ry*h;
- for(let i=0;i<3;i++){
-  const k=step(t,1.15+.45*i,1.63+.43*i);
-  if(!k)continue;
-  c.save();c.translate(x+a*.036*i,y-b*(.06+i*.12)*k);c.rotate(rot+i*.065);c.globalAlpha=k;
-  c.shadowColor='#140f21af';c.shadowBlur=7; c.shadowOffsetY=4;
-  c.drawImage(img,x-a*.44,y-b*.33,a*.88,b*.57,-a*.44,-b*.33,a*.88,b*.57);c.restore();
+function tote(c,img,t,w,h){
+ const p=w<h, X=(p?.45:.80)*w, Y=(p?.515:.475)*h, S=Math.min(w,h);
+ const papers=[
+  {x:-.008,y:.012,a:.150,b:.038,tilt:.139,face:'#baa385',edge:'#e5ceb0'},
+  {x:.006,y:-.013,a:.149,b:.036,tilt:.122,face:'#857f73',edge:'#decda8'},
+  {x:.020,y:-.039,a:.150,b:.036,tilt:.102,face:'#aa8a70',edge:'#eed7b2'},
+ ];
+ // A fixed slit around the opening reveals just the suspended paper above the bag lip.
+ c.save();c.translate(X,Y);c.scale(S,S);
+ const lip=p?[[ -.10,.025],[-.054,.038],[.060,.030],[.115,.009]]:[[-.11,.009],[-.044,.036],[.056,.046],[.115,.032]];
+ c.beginPath();c.moveTo(-.13,-1.15);c.lineTo(.16,-1.15);c.lineTo(lip[3][0],lip[3][1]);
+ for(let i=2;i>=0;i--) c.lineTo(...lip[i]);c.closePath();c.clip();
+ for(const [i,f] of papers.entries()){
+  const start=.60+i*.60;if(t<start)continue;
+  const q=cap((t-start)/.64), settle=step(t,start+.36,start+.64);
+  c.save();c.translate(f.x-.018*(1-q),f.y-(p?1.03:.65)*(1-q*q)+.010*Math.sin(settle*Math.PI));
+  c.rotate((p?-.13:f.tilt)+.17*(1-q));c.shadowColor='#29201688';c.shadowBlur=3;c.shadowOffsetY=1.3;
+  const g=c.createLinearGradient(0,-f.b,0,f.b);g.addColorStop(0,f.edge);g.addColorStop(.34,f.face);g.addColorStop(1,'#786856');
+  c.fillStyle=g;c.beginPath();c.moveTo(-f.a/2,-f.b/2);c.lineTo(f.a/2,-f.b/2);c.lineTo(f.a/2+.004,f.b/2);c.lineTo(-f.a/2,f.b/2);c.closePath();c.fill();
+  c.shadowColor='transparent';c.strokeStyle=f.edge;c.lineWidth=.0013;
+  for(let j=0;j<3;j++){c.beginPath();c.moveTo(-f.a*.47,-f.b*(.39-j*.10));c.lineTo(f.a*.46,-f.b*(.39-j*.10));c.stroke();}
+  c.restore();
+ }
+ c.restore();
+ // Redraw the foreground handle along its original contour; it never follows the paper.
+ if(p){
+  c.save(); c.beginPath();c.moveTo(.255*w,.535*h);c.bezierCurveTo(.318*w,.483*h,.468*w,.383*h,.528*w,.379*h);
+  c.bezierCurveTo(.569*w,.38*h,.580*w,.432*h,.568*w,.470*h);c.lineTo(.548*w,.480*h);
+  c.bezierCurveTo(.552*w,.436*h,.555*w,.395*h,.529*w,.397*h);
+  c.bezierCurveTo(.458*w,.404*h,.347*w,.488*h,.286*w,.544*h);c.closePath();c.clip();c.drawImage(img,0,0,w,h);c.restore();
  }
 }
 function mental(c,img,t,w,h,[u,v,rx,ry,ro=0]){

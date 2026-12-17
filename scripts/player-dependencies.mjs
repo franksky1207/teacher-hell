@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {parse} from 'acorn';
 import {posix} from 'node:path';
+import {PRIVATE_TIME_MODULE_FILES} from '../web/private-time-assets.js';
 
 // Only these URL producers/consumers have a corresponding catalog resolver,
 // device selector or storage protocol in the player. Match the expression too,
@@ -9,7 +10,7 @@ const dynamic = new Map(Object.entries({
  'background-scenes.js': ["'./web/assets/backgrounds/'+(orientation==='mobile'?'mobile':'desktop')+'/'+entry.filename"],
  'career-guide.js': ["'./web/assets/backgrounds/'+variant+'/school-gate-day.webp'"],
  'transition-narration.js':['url'],
- 'game.js': ['location.href', "'./web/assets/backgrounds/'+gameDevice.profile.background+'/school-gate-day.webp'"],
+ 'game.js': ['location.href','location.href', "'./web/assets/backgrounds/'+gameDevice.profile.background+'/school-gate-day.webp'"],
  'full-sheet-preview.js': ['fullSheetAssetUrl(id,wear,document.baseURI,`${Date.now()}-${token}`)', '`./web/assets/characters/students/${id}/${id}-full-sheet-${wear}.png`'],
  'npc-silhouette-preview.js': ["'./web/assets/characters/adults/'+id+'.png'"],
  'p-career-view.js': ['`content/events-v1/P/${id.slice(0,2)}/${id}.json`','url'],
@@ -25,12 +26,30 @@ const dynamic = new Map(Object.entries({
  'loading-overlay.js': ['url','local'],
  'player-download-ui.js': ['location.href',"'preview/player-resource-sw.js'","'player-resource-sw.js'","'preview/release.json'",'url'],
  'player-resource-settings.js': ['location.href'],
- 'player-resource-store.js': ["'.player-cache/sha256/' + digest","'.player-cache/' + key","manifestPath + '.sha256'",'manifestPath','row.path','projectRoot']
+ 'player-resource-store.js': ["'.player-cache/sha256/' + digest","'.player-cache/' + key","manifestPath + '.sha256'",'manifestPath','row.path','row.path','projectRoot','projectRoot']
 }).map(([file,args])=>['preview/web/'+file,args]));
+
+// These expressions produce logical keys only. Actual images are resolved
+// through the closed, content-addressed P-23 table in the common release seal.
+const privateTimeURL=new Map(PRIVATE_TIME_MODULE_FILES.map((path,index)=>{
+ const folder=posix.basename(path,'.js');
+ const prefix='../../../assets/private-time/';
+ const layout=index===0?'name':index<4?'layout':'l';
+ const image=index===0?'p23-00-01.webp':'${id.toLowerCase()}.webp';
+ const main=index===1
+  ? '"../../../assets/private-time/" +\n          layout +\n          "/01-food-drink/" +\n          item.id.toLowerCase() +\n          ".webp"'
+  : '`'+prefix+'${'+layout+'}/'+folder+'/'+image+'`';
+ const urls=[main];
+ if(index===4)urls.push("'"+prefix+"desktop/04-hobbies-creation/layers/darkroom-print.webp'");
+ if([7,8,9,11,12,14,15].includes(index))
+  urls.push('`'+prefix+'${l}/'+folder+'/layers/${'+(index>=14?'file':'asset')+'}.webp`');
+ return ['preview/'+path,urls];
+}));
 
 export function playerAssets(owner,source){
  const result=new Set();
  const registered=dynamic.get(owner)?.slice()??[];
+ const logicalP23=privateTimeURL.get(owner)?.slice()??[];
  const fail=ref=>assert.fail(owner+': unregistered player dependency '+ref);
  const resolve=(ref,base)=>{
   if(/^(?:data:|#)/i.test(ref)) return;
@@ -84,6 +103,13 @@ export function playerAssets(owner,source){
    const target=src?n.right:attr?n.arguments[1]:arg;
    const index=target?registered.indexOf(text(target)):-1;
    if(index!==-1) registered.splice(index,1);
+   else if(moduleURL(n)&&logicalP23.includes(text(target))) {
+    logicalP23.splice(logicalP23.indexOf(text(target)),1);
+   }
+   else if(src&&(owner==='preview/web/private-time-assets.js'&&text(n)==='image.src=objectUrl'||
+     owner==='preview/web/private-time-layer.js'&&text(n)==='image.src=layer')) {
+    // Scoped verified Blob URL, or standalone (not mounted by a sealed host).
+   }
    else if(owner==='preview/web/player-resource-store.js'&&isURL(n)&&
      (text(n)==='new URL(path,root)'||text(n)==='new URL(input)')){
     // Manifest member/pack request or a Studio cache-only lookup. The former
@@ -103,6 +129,7 @@ export function playerAssets(owner,source){
   for(const child of Object.values(n)) Array.isArray(child)?child.forEach(walk):walk(child);
  }
  walk(parse(source,{ecmaVersion:'latest',sourceType:'module'}));
+ if(logicalP23.length)fail('missing declared P-23 logical URL '+logicalP23.join(', '));
  return [...result];
 }
 

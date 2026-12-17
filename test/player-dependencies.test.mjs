@@ -114,3 +114,20 @@ test('canonical root-only closure does not require preview HTML',()=>{
  verifyClosure({missing:[],files:[entry,module]});
  assert.throws(()=>verifyClosure({missing:[],files:[module]}),/Missing player root/);
 });
+
+test('P-23 exact logical URLs are not raw downloads and unexpected requests fail closed',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const {PRIVATE_TIME_ASSET_FILES,PRIVATE_TIME_MODULE_FILES}=await import('../web/private-time-assets.js');
+ assert.equal(PRIVATE_TIME_ASSET_FILES.length,339);
+ assert.equal(PRIVATE_TIME_MODULE_FILES.length,16);
+ for(const path of PRIVATE_TIME_MODULE_FILES){
+  const source=readFileSync(path,'utf8'),owner='preview/'+path;
+  assert.deepEqual(playerAssets(owner,source),[],path);
+  assert.throws(()=>playerAssets(owner,source+'\nnew URL(outside,import.meta.url);'),/unregistered/,path);
+ }
+ const path=PRIVATE_TIME_MODULE_FILES[0], source=readFileSync(path,'utf8');
+ assert.throws(()=>playerAssets('preview/'+path,source.replace('p23-00-01.webp','p23-00-02.webp')),/unregistered/);
+ const loader=readFileSync('web/private-time-assets.js','utf8');
+ assert.deepEqual(playerAssets('preview/web/private-time-assets.js',loader),[]);
+ assert.throws(()=>playerAssets('preview/web/private-time-assets.js',loader+'\nimage.src=arbitrary;'),/unregistered/);
+});

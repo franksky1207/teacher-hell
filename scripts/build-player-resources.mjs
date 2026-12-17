@@ -7,6 +7,7 @@ import {registerMedia,registerStories} from './player-catalogs.mjs';
 import {playerAssets,verifyClosure,playerDeltaBaseline,transitionNarrationPaths} from './player-dependencies.mjs';
 import {resourcesFor,compareResources} from './player-resources.mjs';
 
+import {PRIVATE_TIME_MODULE_FILES,PRIVATE_TIME_ASSET_FILES} from '../web/private-time-assets.js';
 import {buildPlayerPacks} from './player-download-packs.mjs';
 
 const [stage,candidate,legacy]=process.argv.slice(2);
@@ -103,6 +104,30 @@ if(animation){
  // official device-aware catalogs. No demo records or gallery control are copied.
 }
 registerMedia(register,asset);
+const privateTimeOwner='preview/web/private-time-assets.js';
+const privateTimeSeal=common.privateTimeAssets;
+if(rows.has(paths[privateTimeOwner])){
+ const shotModules=PRIVATE_TIME_MODULE_FILES.map(p=>'preview/'+p).sort();
+ assert.deepEqual([...(edges[privateTimeOwner]??[])].filter(p=>p.startsWith('preview/web/studio-animations/player/private-time/')).sort(),
+  shotModules,'P-23 literal import graph must contain exactly the sixteen declared modules');
+ for(const logical of shotModules)assert(rows.has(paths[logical]),'Missing P-23 module '+logical);
+ assert.deepEqual(Object.keys(privateTimeSeal??{}).sort(),[...PRIVATE_TIME_ASSET_FILES].sort(),'P-23 seal must match the exact source image inventory');
+ const used=new Set();
+ for(const logical of PRIVATE_TIME_ASSET_FILES){
+  const descriptor=privateTimeSeal[logical];
+  assert(descriptor&&typeof descriptor==='object',logical);
+  const {path,sha256,size}=descriptor;
+  assert.match(sha256,/^[a-f0-9]{64}$/,logical);
+  assert.equal(path,'preview/private-time/'+sha256+'.webp',logical);
+  assert(Number.isSafeInteger(size)&&size>0,logical);
+  if(!used.has(path)){
+   const bytes=add(path,'asset',[],sha256);
+   assert.equal(bytes.length,size,logical);
+   used.add(path);
+  }else assert.equal(rows.get(path).size,size,logical);
+ }
+ register(privateTimeOwner.slice('preview/'.length),[...used]);
+}else assert.equal(privateTimeSeal,undefined,'P-23 seal has no player owner');
 const records=JSON.parse(add(old,'index',[],common.tgBaseIndexSHA256,readFileSync(legacy))).stories;
 const delta=JSON.parse(add(tg,'index',[old],common.tgIndexSHA256));
 const pIndex=JSON.parse(add(pi,'index',[],common.pIndexSHA256));
@@ -125,7 +150,12 @@ for(const [path,owner] of media){
 for(const file of readdirSync(join(candidate,'preview/web/assets'),{recursive:true,withFileTypes:true})){
  if(!file.isFile() || ['README.md','.gitkeep'].includes(file.name)) continue;
  const path=relative(candidate,join(file.parentPath,file.name)).split(sep).join('/');
- assert(rows.has(path),'Unregistered media '+path);
+ const privateTime=common.privateTimeAssets?.[path.slice('preview/'.length)];
+ if(privateTime){
+  const staged=rows.get(privateTime.path);
+  assert(staged?.sha256===privateTime.sha256&&staged.size===privateTime.size,
+   'P-23 source asset has no verified published content address '+path);
+ }else assert(rows.has(path),'Unregistered media '+path);
 }
 const files=[...rows.keys()].sort().map(p=>rows.get(p));
 for(const row of files) row.dependencies=[...new Set(row.dependencies)].sort();

@@ -29,6 +29,14 @@ export async function verifiedCatalog(root, manifestPath, release, {signal, fetc
     ['stories/formal-data/index.json', release.tgIndexSHA256],
     ['stories/p-data/index.json', release.pIndexSHA256],
   ]) if (!digest || rows.get(path)?.sha256 !== digest) throw Error('資源清單索引與發布不符');
+  if(Object.hasOwn(release,'privateTimeAssets')){
+    const media=privateTimeRows(release),scripts=release.privateTimeModules;
+    if(!media||!Array.isArray(scripts)||scripts.length!==16||new Set(scripts).size!==16||
+       scripts.some(path=>rows.get(path)?.category!=='module')||
+       [...media.values()].some(row=>rows.get(row.path)?.sha256!==row.sha256||
+        rows.get(row.path)?.size!==row.size||rows.get(row.path)?.background!=='all'))
+      throw Error('私人時間動畫清單與共同封印不符');
+  }
   return manifest;
 }
 
@@ -367,4 +375,81 @@ export function withResourceMutation(root, task, locks = globalThis.navigator?.l
 export function sameResourceSelection(record, selection) {
   return !!record?.paths && Object.keys(record.paths).length === selection.files.length &&
     selection.files.every(row => Object.hasOwn(record.paths,row.path) && record.paths[row.path]===row.sha256);
+}
+
+// P23 reads take their media identity from the already verified three-page
+// seal. Cache lookup is read-only and uses that release, not "active" (which
+// may have switched in another tab). An uninstalled Studio may read the same
+// immutable, hash-checked public bytes; a player never bypasses installation.
+const privateTimeLogical=/^web\/assets\/private-time\/(?:desktop|mobile)\/(?:0[0-9]|1[0-5])-[a-z-]+\/(?:layers\/)?[a-z0-9-]+\.webp$/;
+function privateTimeRows(release){
+ const rows=release?.privateTimeAssets;
+ if(!rows||typeof rows!=='object'||Array.isArray(rows)||Object.keys(rows).length!==339)return null;
+ const copies=new Map();
+ for(const [logical,row] of Object.entries(rows)){
+  if(!privateTimeLogical.test(logical)||!row||Object.keys(row).sort().join(',')!=='path,sha256,size'||
+     !/^[a-f0-9]{64}$/.test(row.sha256)||row.path!=='preview/private-time/'+row.sha256+'.webp'||
+     !Number.isSafeInteger(row.size)||row.size<12||row.size>1_000_000)return null;
+  copies.set(logical,Object.freeze({...row}));
+ }
+ return copies;
+}
+export function createSealedPrivateTimeAssetReader({projectRoot,sealedRelease,fromCacheOnly=true,
+ storage=globalThis.caches,fetcher=fetch,origin=globalThis.location?.origin}){
+ const denied=async()=>null;
+ let root;
+ try{root=new URL(projectRoot);}catch{return denied;}
+ if(!/^https?:$/.test(root.protocol)||root.username||root.password||root.search||root.hash||
+    !root.pathname.endsWith('/')||(origin&&root.origin!==origin))return denied;
+ const release=sealedRelease?.releaseId,sourceCommit=sealedRelease?.sourceCommit,seal=sealedRelease?.commonSHA256;
+ const paths=privateTimeRows(sealedRelease);
+ if(!paths||!/^[a-f0-9]{64}$/.test(release??'')||!/^[a-f0-9]{40}$/.test(sourceCommit??'')||!/^[a-f0-9]{64}$/.test(seal??''))return denied;
+ const mediaBase=new URL('preview/',root);
+ const match=async key=>typeof storage?.match==='function'?storage.match(key,{cacheName:CACHE}):
+  storage&&await storage.has(CACHE)?(await storage.open(CACHE)).match(key):null;
+ let pending;
+ async function installed(){
+  try{
+   const pin=await match(markerKey(root,'release/'+release));
+   const record=await pin?.json(),m=record?.manifest;
+   if(m?.releaseId!==release||m.sourceCommit!==sourceCommit||!record.paths)return null;
+   const members=new Map(validateManifest(m).files.map(row=>[row.path,row]));
+   if(members.get('three-page-release.json')?.sha256!==seal)return null;
+   for(const row of paths.values())if(record.paths[row.path]!==row.sha256||
+      members.get(row.path)?.sha256!==row.sha256||members.get(row.path)?.size!==row.size)return null;
+   return record;
+  }catch{return null;}
+ }
+ const exactInstall=()=>pending??=(installed().finally(()=>{pending=null;}));
+ async function verifiedBody(response,row,signal){
+  if(!response?.ok)return null;
+  const bytes=await response.arrayBuffer();stopped(signal);
+  if(bytes.byteLength!==row.size||await sha256(bytes)!==row.sha256)return null;
+  stopped(signal);
+  return new Blob([bytes],{type:'image/webp'});
+ }
+ return async (input,{signal}={})=>{
+  stopped(signal);
+  let url;
+  try{url=new URL(input);}catch{return null;}
+  if(url.origin!==root.origin||url.username||url.password||url.hash||url.search||
+     !url.pathname.startsWith(mediaBase.pathname))return null;
+  const row=paths.get(url.pathname.slice(mediaBase.pathname.length));
+  if(!row)return null;
+  if(await exactInstall()){
+   const resource=await match(resourceKey(root,row.sha256));
+   const verified=await verifiedBody(resource,row,signal);
+   if(verified)return verified;
+  }
+  if(fromCacheOnly)return null;
+  // Only the content address committed in this release is fetched. Never
+  // use the source image URL or write this optional preview to a cache.
+  const response=await fetcher(new URL(row.path,root),{signal,redirect:'error',cache:'force-cache'});
+  return verifiedBody(response,row,signal);
+ };
+}
+
+export function pinStudioPrivateTime(releaseId,worker=globalThis.navigator?.serviceWorker?.controller){
+ if(!worker||!/^[a-f0-9]{64}$/.test(releaseId??''))return;
+ worker.postMessage({type:'pin-studio-private-time',releaseId});
 }

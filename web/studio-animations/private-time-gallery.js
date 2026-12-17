@@ -116,8 +116,8 @@ export function mountPrivateTimeGallery(panel,{initial,trusted=false,onSelection
   load:request=>loadPrivateTimeScene({...request,readAsset:(url,options)=>{
    // Published Studio loader must bind this reader to its sealed release. Do
    // not retry against any ordinary / current URL if that reader rejects.
-   if(typeof doc.studioAnimationAsset!=='function')throw Error('缺少已驗證的動畫資源讀取器');
-   return doc.studioAnimationAsset(url,options);
+   if(typeof doc.privateTimeAsset!=='function')throw Error('缺少已驗證的動畫資源讀取器');
+   return doc.privateTimeAsset(url,options);
   }}),
   settings:prefs,allowed:()=>!signal.aborted&&isActive(),
   onState:updateState,

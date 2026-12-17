@@ -40,6 +40,77 @@ assert sha(legacy.read_bytes()) == common['tgBaseIndexSHA256']
 assert json.loads(read_index)['sourceBranch'] == 'main'
 assert json.loads(read_index)['sourceCommit'] == common['sourceCommit']
 
+# The approved inventory, including its registry, must come from the exact
+# source commit. Logical URLs are addresses inside the painter contract only:
+# every released WebP is instead published once under its content digest.
+private_time_owner = 'preview/web/private-time-assets.js'
+private_time_asset_root = 'web/assets/private-time/'
+private_time_module_root = 'web/studio-animations/player/private-time/'
+private_time_gallery = 'private-time-gallery.js'
+private_time_enabled = (candidate/private_time_owner).is_file()
+private_time_code = set()
+private_time_media = {}
+if private_time_enabled:
+    assert root_player and common.get('runtimePinned') is True, 'P-23 requires a pinned root-player runtime'
+    assert 'privateTimeAssets' not in common and 'privateTimeModules' not in common, 'P-23 authority belongs to this sealed overlay'
+    assert not any(p.startswith('preview/'+private_time_asset_root) for p in before), 'unexpected published raw P-23 asset'
+    source_rows = subprocess.check_output(['git','ls-tree','-r','-z',common['sourceCommit'],'--',
+        private_time_owner.removeprefix('preview/'),private_time_asset_root,private_time_module_root])
+    source_pins = {}
+    for row in source_rows.decode().split('\0'):
+        if row:
+            pin = re.fullmatch(r'100(?:644|755) blob ([a-f0-9]{40})\t([^\n]+)',row)
+            assert pin, ('invalid P-23 source tree entry', row)
+            source_pins[pin[2]] = pin[1]
+
+    def pinned_source(logical):
+        source = candidate/'preview'/logical
+        assert source.is_file() and not source.is_symlink(), ('missing P-23 input',logical)
+        data = source.read_bytes()
+        assert source_pins.get(logical) == blob(data), ('P-23 asset does not match pinned source bytes',logical)
+        return data
+
+    pinned_source(private_time_owner.removeprefix('preview/'))
+    inventory = json.loads(subprocess.check_output([
+        'node','--input-type=module','-e',
+        'import {pathToFileURL} from "node:url";'
+        'const m=await import(pathToFileURL(process.argv[1]));'
+        'console.log(JSON.stringify({media:m.PRIVATE_TIME_ASSET_FILES,modules:m.PRIVATE_TIME_MODULE_FILES}));',
+        str((candidate/private_time_owner).resolve())]))
+    media, modules = inventory['media'], inventory['modules']
+    assert len(media) == len(set(media)) == 339, 'P-23 inventory must contain 302 primary images and 37 layers'
+    assert len(modules) == len(set(modules)) == 16, 'P-23 must declare all sixteen painter modules'
+    module_name = re.compile(r'web/studio-animations/player/private-time/((?:0[0-9]|1[0-5]))-[a-z-]+\.js')
+    module_ids = [module_name.fullmatch(p) for p in modules]
+    assert all(module_ids) and sorted(m[1] for m in module_ids) == [f'{i:02d}' for i in range(16)]
+    media_name = re.compile(r'web/assets/private-time/(?:desktop|mobile)/(?:0[0-9]|1[0-5])-[a-z-]+/(?:layers/)?[a-z0-9-]+\.webp')
+    assert all(media_name.fullmatch(p) for p in media) and sum('/layers/' in p for p in media) == 37
+    for logical_root, exact in [(private_time_asset_root, set(media)),(private_time_module_root, set(modules))]:
+        source_root = candidate/'preview'/logical_root
+        actual = set()
+        for f in source_root.rglob('*'):
+            assert not f.is_symlink(), ('symbolic link in pinned P-23 inputs', f)
+            if f.is_file() and f != source_root/'README.md':
+                actual.add(f.relative_to(candidate/'preview').as_posix())
+        assert actual == exact, ('P-23 source inventory mismatch', sorted(exact-actual),sorted(actual-exact))
+    source_notes = {private_time_asset_root+p for p in ('README.md','desktop/.gitkeep','mobile/.gitkeep')}
+    assert {p for p in source_pins if p.startswith(private_time_asset_root) and p not in source_notes} == set(media)
+    assert {p for p in source_pins if p.startswith(private_time_module_root) and p != private_time_module_root+'README.md'} == set(modules)
+    for p in modules:
+        pinned_source(p)
+        private_time_code.add('preview/'+p)
+    private_time_descriptors = {}
+    for p in sorted(media):
+        b = pinned_source(p)
+        assert 12 <= len(b) <= 1_000_000 and b[:4] == b'RIFF' and b[8:12] == b'WEBP', ('invalid P-23 WebP',p)
+        digest = sha(b)
+        address = 'preview/private-time/'+digest+'.webp'
+        if address in before:
+            assert before[address]['sha'] == blob(b) and before[address]['size'] == len(b), ('P-23 content-address collision',address)
+        assert private_time_media.setdefault(address,b) == b, ('P-23 digest collision',address)
+        private_time_descriptors[p] = {'path':address,'sha256':digest,'size':len(b)}
+    common['privateTimeAssets'] = private_time_descriptors
+
 # Leave the previous module graph intact. Publish changed modules and all
 # importers that refer to them as immutable siblings. This keeps relative asset
 # / data base URLs, and lets cache keep the old bytes under the old paths.
@@ -57,7 +128,7 @@ for directory in ('preview/src','preview/web','stories'):
         p = f.relative_to(candidate).as_posix()
         if p.startswith(('preview/web/assets/','stories/data/','stories/p-data/')) or f.name in ('candidate-entry.js','health.js','health.css','player-resource-sw.js'):
             continue
-        if p.startswith(gallery_source):
+        if p.startswith(gallery_source) and p not in private_time_code:
             gallery_files[p.removeprefix(gallery_source)] = f.read_bytes()
         else:
             code[p] = f.read_bytes()
@@ -174,6 +245,23 @@ def release_path(p):
 
 staged = {release_path(p): render_module(p,release_path) for p in sorted(code)}
 assert len(staged) == len(code)
+if private_time_enabled:
+    assert private_time_code <= set(code) and private_time_owner in code
+    painters = [release_path(p) for p in sorted(private_time_code)]
+    assert all(re.fullmatch(r'preview/web/studio-animations/player/private-time/(?:0[0-9]|1[0-5])-[a-z-]+\.r-[a-f0-9]{16}\.js',p)
+               and p in staged for p in painters)
+    common['privateTimeModules'] = painters
+    assert private_time_gallery in gallery_files
+    # Keep the one animation core and registry in preview's immutable ESM
+    # graph. The studio adapter imports exactly those two shared instances.
+    raw = gallery_files[private_time_gallery]
+    for module in ('private-time-assets.js','private-time-player.js'):
+        source = f"'../{module}'".encode()
+        assert raw.count(source) == 1, ('missing/ambiguous P-23 Studio import',module)
+        path = release_path('preview/web/'+module)
+        assert path in staged
+        raw = raw.replace(source, json.dumps('../../'+path).encode())
+    gallery_files[private_time_gallery] = raw
 
 # Pin the live workshop directory to this inventory. No independent asset update.
 gallery_link = 'src="./web/studio-animations/gallery.js"'
@@ -185,8 +273,13 @@ if gallery_files or gallery_roots:
     gallery_root = gallery_roots[0]
     published = {p:before[p]['sha'] for p in before if p.startswith(gallery_root)}
     gallery = {gallery_root+p:b for p,b in gallery_files.items()}
+    if private_time_enabled:
+        expected = set(published) | {gallery_root+private_time_gallery}
+        editable = {gallery_root+p for p in ('gallery.js','gallery.css',private_time_gallery)}
+        assert set(gallery) == expected, 'unexpected addition/removal in Studio package'
+        assert all(published[p] == blob(gallery[p]) for p in set(published)-editable), 'legacy studio animation package changed'
     if {p:blob(b) for p,b in gallery.items()} != published:
-        if not root_player or set(gallery) != set(published):
+        if not root_player or (not private_time_enabled and set(gallery) != set(published)):
             raise ValueError('Studio gallery differs from published files; review separately')
         # The 25-B player shares the animation engine with the workshop. Keep the
         # old workshop package intact; stage a new content-pinned sibling only.
@@ -210,6 +303,8 @@ if root_canonical:
     common['playerEntryPolicy'] = 'canonical-root'
 commonbytes = dump(common)
 staged[manifest_path] = manifest
+assert not set(private_time_media) & staged.keys()
+staged.update(private_time_media)
 staged['three-page-release.json'] = commonbytes
 replaceable = {'three-page-release.json','preview/preview-release.json',
                'stories/formal-data/index.json','stories/p-data/index.json','preview/player-resource-sw.js'}
@@ -245,18 +340,27 @@ for page in pages:
     manifest_url = '../' + manifest_path
     s = s.replace(anchor,
        f' if(r.moduleManifest!=={json.dumps(manifest_path)}||await hex(await (await load({json.dumps(manifest_url)})).arrayBuffer())!==r.moduleManifestSHA256)throw Error("程式清冊與發布不符");\n'+anchor)
+    p23_gate = ''
+    if page in ('preview','studio'):
+        store = './' + release_path('preview/web/player-resource-store.js').removeprefix('preview/')
+        if private_time_enabled:
+            cache_only = 'true' if page == 'preview' else 'false'
+            p23_gate = (
+                f' const privateTimeStore=await import(new URL({json.dumps(store)},document.baseURI).href);\n'
+                f' document.privateTimeAsset=privateTimeStore.createSealedPrivateTimeAssetReader({{projectRoot:new URL("../",document.baseURI),'
+                f'sealedRelease:{{...r,commonSHA256:meta.commonSHA256}},fromCacheOnly:{cache_only}}});\n')
     if page == 'studio':
         # The gallery scripts are classic iframe scripts. Pass them a lazy
         # reader tied to the already verified release, not a second manifest.
-        store = './' + release_path('preview/web/player-resource-store.js').removeprefix('preview/')
-        s = s.replace(anchor,
+        s = s.replace(anchor, p23_gate+
+            (' void privateTimeStore.pinStudioPrivateTime(r.releaseId);\n' if p23_gate else '')+
             f' let studioReader; document.studioAnimationAsset = async (url,options) => (await '
             f'(studioReader ??= import(new URL({json.dumps(store)},document.baseURI).href).then(m=>m.createSharedAssetReader({{'
             f'projectRoot:new URL("../",document.baseURI),sealedRelease:{{...r,commonSHA256:meta.commonSHA256}}}}))))(url,options);\n'+anchor)
     if page == 'preview':
         launcher = './' + release_path('preview/web/player-download-ui.js').removeprefix('preview/')
         s = s.replace(anchor,
-            f' await (await import({json.dumps(launcher)})).preparePlayerResources(r,meta);\n'+anchor)
+            f' await (await import({json.dumps(launcher)})).preparePlayerResources(r,meta);\n'+p23_gate+anchor)
         failure_anchor = "target.textContent='發布版本驗證未通過，請重新整理：'+e.message;"
         assert s.count(failure_anchor) == 1
         s = s.replace(failure_anchor, failure_anchor +
@@ -298,6 +402,8 @@ for pattern in ('preview/web/assets/**/*','preview/content/events-v1/**/*','stor
     for f in (candidate).glob(pattern):
         if f.is_file():
             p = f.relative_to(candidate).as_posix()
+            if private_time_enabled and p.startswith('preview/'+private_time_asset_root):
+                continue  # validation above; never put logical source paths in the overlay
             b = f.read_bytes()
             if before.get(p,{}).get('sha') != blob(b):
                 if narration and p in narration and p not in before:
@@ -355,7 +461,7 @@ for p,b in sorted(staged.items()):
         reused.append(p)
         continue
     is_versioned = p in {release_path(x) for x in versioned} or p in (manifest_path, player_path, player_path + '.sha256') or p in {f'{page}/release-entry-{rid[:16]}.js' for page in pages}
-    is_versioned |= p in generated_pack_paths
+    is_versioned |= p in generated_pack_paths or p in private_time_media
     is_versioned |= narration is not None and p in narration
     is_versioned |= p in player_animation_pack or bool(root_player and p.startswith(f'studio/animations-r-{rid[:16]}/'))
     assert p in replaceable or (is_versioned and prev is None), ('unapproved path or immutable collision',p)
@@ -367,7 +473,7 @@ end = sum(x['size'] for x in after.values())
 if end >= 1_000_000_000:
     raise ValueError('Pages must stay below 1,000,000,000 bytes')
 assert all(x in after and after[x]['sha'] == before[x]['sha'] for x in before
-           if x.startswith(('preview-p/','preview/web/assets/','studio/v-')))
+           if x.startswith(('preview-p/','preview/web/assets/','preview/private-time/','studio/v-')))
 for c in changes:
     f=out/c['path']
     f.parent.mkdir(parents=True,exist_ok=True)

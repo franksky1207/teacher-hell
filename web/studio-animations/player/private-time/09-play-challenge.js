@@ -261,11 +261,12 @@ function bowling(c,img,t,w,h,_unused,plate){
 }
 
 function dart(c,img,t,w,h,[u,v,r,fromX,fromY]){
- const X=u*w,Y=v*h,s=r*Math.min(w,h),j=step(t,1.21,1.74),flash=step(t,1.70,2.10);
- const x=mix(fromX*w,X,j),y=mix(fromY*h,Y,j);
+ const X=u*w,Y=v*h,s=r*Math.min(w,h),j=step(t,1.21,1.74),flash=step(t,1.74,2.10);
+ const x=mix(fromX*w,X,1.39*j-.39),y=mix(fromY*h,Y,1.39*j-.39);
+ const dt=t-1.74,flex=dt>0?Math.sin(dt*42)*.15*Math.exp(-dt*11):0;
  const dx=(fromX-u)*w,dy=(fromY-v)*h,a=Math.atan2(dy,dx);
- if(t>1.12){
-  c.save();c.translate(x,y);c.rotate(a+Math.sin((t-1.70)*37)*.11*(1-step(t,1.70,2.16)));
+ if(t>=1.21){
+  c.save();c.translate(x,y);c.rotate(a+flex);
   stroke(c,0,0,s*.93,0,s*.036,'#f4ddb2');
   stroke(c,s*.17,s*.013,s*.50,s*.013,s*.069,'#44374f');
   c.beginPath();c.moveTo(s*.64,0);c.lineTo(s*.86,-s*.109);c.lineTo(s*1.05,0);c.lineTo(s*.78,s*.11);c.closePath();c.fillStyle='#bb4d63';c.fill();c.restore();
@@ -520,32 +521,59 @@ function basket(c,img,t,w,h){
 }
 
 function downhill(c,img,t,w,h,[u,v]){
- const k=step(t,1.21,2.75);
- if(k>0&&k<1){
-  c.save();c.globalAlpha=Math.sin(k*Math.PI)*.34;
-  for(let i=0;i<11;i++){
-   const phi=(i*.654+t*.025)%tau,x=Math.cos(phi)*w,y=Math.sin(phi)*h;
-   stroke(c,u*w+x*.25,v*h+y*.25,u*w+x*(.29+k*.11),v*h+y*(.29+k*.11),1.25,'#ffe1b8');}
-  c.restore();
+ const p=w<h,k=step(t,1.16,3.13);
+ const burst=Math.sin(Math.PI*k)**1.7;
+ if(burst<=0)return;
+ const chute=p?[[.492,.45],[.54,.60],[.82,.814],[.14,.814],[.46,.60]]
+              :[[.477,.46],[.54,.61],[.83,.99],[.16,.99],[.43,.62]];
+ c.save();c.beginPath();
+ chute.forEach(([x,y],i)=>i?c.lineTo(x*w,y*h):c.moveTo(x*w,y*h));c.closePath();c.clip();
+ // Near ties and specular highlights move toward the viewer along the rails.
+ for(let i=0;i<15;i++){
+  const k0=(k*2+(i%5)/5)%1, depth=k0**2.12,side=((i%3)-1)*.99;
+  const xx=w*(u+side*(.015+.31*depth)),yy=h*(v-.105+.54*depth);
+  const len=(3+36*depth)*burst, a=.26*burst*Math.sin(k0*Math.PI);
+  if(len>0) stroke(c,xx,yy,xx+(xx-u*w)*.14*burst,yy+len,1.15+1.22*depth,`rgba(255,222,170,${a})`);
  }
+ c.restore();
 }
 function lock(c,img,t,w,h,[u,v,r,ix,iy],plate){
- const R=r*Math.min(w,h),a=step(t,.43,2.76);
- if(plate?.complete&&plate.naturalWidth){
-  const p=step(t,2.58,3.06);c.save();c.globalAlpha=p;c.drawImage(plate,0,0,w,h);c.restore();
- }
- for(let i=0;i<3;i++){
-  const rt=step(t,.49+i*.39,1.68+i*.43), rr=R*(.47+i*.22);
-  c.save();c.globalAlpha=step(t,.32,.64)*(.55-rt*.15)*(1-step(t,2.58,3.05));
-  for(let n=0;n<9;n++){
-   const theta=n*tau/9+rt*(i%2?-1.08:1.27)+i;
-   const x=u*w+rr*Math.cos(theta),y=v*h+rr*Math.sin(theta);
-   stroke(c,x,y,x+R*.05*Math.cos(theta),y+R*.05*Math.sin(theta),R*.023,'#e9b272');
+ const R=r*Math.min(w,h),mobile=w<h;
+ // Three engraved drums: active texture is confined to the metal cylinders.
+ const rings=mobile
+  ?[[[558,556,631],[631,524,605],[706,509,592],[779,516,597],[833,538,618]],
+    [[559,665,746],[631,628,719],[707,612,702],[780,621,712],[844,640,734]],
+    [[558,779,859],[631,750,841],[707,732,828],[779,737,824],[847,758,831]]]
+  :[[[255,820,927],[322,796,914],[396,791,902],[461,798,909],[534,821,933]],
+    [[256,946,1057],[321,925,1044],[395,920,1033],[462,928,1041],[536,949,1060]],
+    [[255,1074,1186],[324,1055,1176],[395,1048,1169],[465,1057,1166],[538,1080,1182]]];
+ const edges=(rows,y)=>{
+  const i=rows.findIndex(r=>r[0]>=y),j=Math.max(1,i<0?rows.length-1:i);
+  const [y0,a,b]=rows[j-1],[y1,c,d]=rows[j],p=clamp((y-y0)/(y1-y0),0,1);
+  return [mix(a,c,p),mix(b,d,p)];
+ };
+ rings.forEach((rows,i)=>{
+  const k=step(t,.44+i*.37,1.57+i*.43),first=rows[0][0],drum=rows.at(-1)[0]-first,d=(1-k)*(i===1?-.19:.20);
+  if(Math.abs(d)<.0006)return;
+  c.save();c.beginPath();
+  rows.forEach(([y,x],j)=>j?c.lineTo(x,y):c.moveTo(x,y));
+  for(const [y,,x] of [...rows].reverse())c.lineTo(x,y);
+  c.closePath();c.clip();
+  // Project engraved strips onto each measured curved drum without shifting the housing.
+  const strips=48,slice=drum/strips;
+  for(let j=0;j<strips;j++){
+   const f=(j+.50)/strips,weight=Math.sin(f*Math.PI)**.8;
+   const srcY=first+clamp(f-d*weight,0,1)*drum-slice*.5,destY=first+j*slice;
+   const [s0,s1]=edges(rows,srcY+slice*.5),[d0,d1]=edges(rows,destY+slice*.5);
+   c.drawImage(img,s0,srcY,s1-s0,slice,d0,destY,d1-d0,slice+.4);
   }
   c.restore();
+ });
+ // Last resin mark seats at 2.43 before the separate dark-compartment reveal.
+ if(plate?.complete&&plate.naturalWidth){
+  const p=step(t,2.62,3.10);c.save();c.globalAlpha=p;c.drawImage(plate,0,0,w,h);c.restore();
  }
- light(c,ix*w,iy*h,R*.84,R*.63,'#a7e5ad',step(t,2.78,3.32)*(.55+.13*Math.sin(t*4)));
- light(c,u*w,v*h,R*1.4,R*1.17,'#e7aa55',Math.sin(Math.PI*a)*.40);
+ light(c,ix*w,iy*h,R*.84,R*.63,'#a7e5ad',step(t,2.84,3.34)*(.55+.13*Math.sin(t*4)));
 }
 function toss(c,img,t,w,h,[cx,rim,shoulder,r,fx,fy,outline]){
  // One thrown ring. The back half sits behind the traced glass, never
@@ -600,8 +628,8 @@ const effects=[claw,capsule,bowling,dart,pool,pinball,basket,downhill,lock,toss]
 const startCaption=[3.71,3.69,3.53,3.53,3.51,3.59,3.49,3.71,3.58,3.66];
 function frame(c,img,t,item,i,p,a,plate){
  const w=p?900:1600,h=p?1600:900,k=step(t,0,5);
- const dive=i===7?step(t,1.16,3.06):0, z=1.045+.055*k+.38*dive;
- const dx=((i%3)-1)*w*.019*(k-.5),dy=h*(.008*k-(dive*.12));
+ const dive=i===7?step(t,1.16,3.06):0, z=1.045+.055*k+.135*dive;
+ const dx=((i%3)-1)*w*.019*(k-.5),dy=h*(.008*k-(dive*.039));
  c.save();
  try{
   c.resetTransform();c.save();

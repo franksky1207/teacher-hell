@@ -78,28 +78,71 @@ function air(c,im,t,w,h,[x,y,s],p,detail){
   }
   c.restore();
 }
+// Warp an interior textile region while its seam, piping, and nearby furniture
+// stay anchored. Adjacent tiles share the same destination vertices; each tile
+// has a slight raster overlap to avoid hairline gaps at the mesh edges.
+function textile(c,im,[x,y,w,h],outline,field){
+ const cols=10,rows=10,dx=w/cols,dy=h/rows;
+ c.save();c.beginPath();outline.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.clip();
+ function v(j,i){
+   const u=i/cols,n=j/rows,e=Math.sin(Math.PI*u)*Math.sin(Math.PI*n);
+   const [vx,vy]=field(u,n);
+   return [x+dx*i,y+dy*j,vx*e,vy*e];
+ }
+ function triangle(a,b,d){
+   const X=a[0],Y=a[1];
+   const ux=b[0]-X,uy=b[1]-Y,vx=d[0]-X,vy=d[1]-Y;
+   const Ux=ux+b[2]-a[2],Uy=uy+b[3]-a[3],Vx=vx+d[2]-a[2],Vy=vy+d[3]-a[3];
+   const z=ux*vy-uy*vx;
+   const ax=(Ux*vy-Vx*uy)/z, bx=(Uy*vy-Vy*uy)/z, cx=(Vx*ux-Ux*vx)/z, ex=(Vy*ux-Uy*vx)/z;
+   c.save();
+   c.transform(ax,bx,cx,ex,X+a[2]-ax*X-cx*Y,Y+a[3]-bx*X-ex*Y);
+   const mx=(a[0]+b[0]+d[0])/3,my=(a[1]+b[1]+d[1])/3;
+   c.beginPath();[a,b,d].forEach(([x,y],i)=>{const k=.035; (i?c.lineTo:c.moveTo).call(c,x+(x-mx)*k,y+(y-my)*k);});c.closePath();c.clip();
+   const l=Math.min(a[0],b[0],d[0])-2,k=Math.min(a[1],b[1],d[1])-2;
+   c.drawImage(im,l,k,dx+4,dy+4,l,k,dx+4,dy+4);
+   c.restore();
+ }
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+   const a=v(j,i),b=v(j,i+1),d=v(j+1,i),f=v(j+1,i+1);
+   triangle(a,b,d);triangle(f,d,b);
+ }
+ c.restore();
+}
 function linen(c,im,t,w,h,[x,y,s],p){
-  const a=phase(t,.3,2.1),lamp=phase(t,1.9,2.47);
-  const bw=Math.min(w-x+s*1.2,s*2.3),bh=Math.min(h-y+s*.55,s*1.12);
-  softenRegion(c,im,Math.max(0,x-s*1.2),Math.max(0,y-s*.55),bw,bh,v=>[Math.sin(v*Math.PI)*s*.04*Math.sin(12*v)*(1-a),Math.sin(v*Math.PI)*s*.058*(1-a)]);
-  wash(c,w*(p?.54:.68),h*(p?.37:.30),s*1.55,s*1.27,'#ffb36d',.30*lamp);
-  c.save();c.translate(x+s*(a-.55),y);c.rotate(-.39);
-  c.globalCompositeOperation='screen';soft(c,0,0,s*.65,s*.31,'#ffdbb3',.20*lamp);c.restore();
+ const settle=phase(t,.05,2.28), b=1-settle, lamp=phase(t,1.90,2.47);
+ const box=p?[159,863,740,675]:[285,522,1311,368];
+ const cloth=p?[[166,975],[348,906],[651,909],[895,928],[895,1533],[240,1513],[166,1280]]:
+   [[297,607],[450,553],[676,549],[994,531],[1267,542],[1594,612],[1594,892],[375,886]];
+ // A shallow settling wave travels away from the headboard; linen mesh and its
+ // falloff never include the headboard, pillows, dark throw, or mattress edge.
+ if(b>.001)textile(c,im,box,cloth,(u,v)=>{
+   const wave=Math.exp(-24*(v-settle*.79-.13)**2);
+   return [(p?4.5:5.8)*b*wave*Math.sin(u*8.9-v*3.3), (p?13:9)*b*wave*Math.sin(6.7*u-4.3*v)];
+ });
+ wash(c,w*(p?.54:.68),h*(p?.37:.30),s*1.55,s*1.27,'#ffb36d',.30*lamp);
 }
 function bath(c,im,t,w,h,[x,y,s],p){
-  const a=phase(t,.38,1.65),b=phase(t,2.95,4.52);
-  wash(c,x,y,s*1.12,s*1.47,'#d9e4e4',.37*a*(1-.67*b));
-  c.save();c.globalAlpha=a*(1-.80*b);
-  for(let i=1;i<=31;i++){
-    const q=(.09*t+rand(i+72))%1;
-    const X=x+(rand(i*4)-.5)*s*1.6,Y=y+(q-.45)*s*1.55;
-    const r=(1.4+rand(i*3)*3.5)*w/1000;
-    stroke(c,X,Y-r*(2+q*6),X,Y,'#edf8ff58',r*.38);
-    oval(c,X,Y,r*.53,r*.80,'#d8eeef9c');
-    oval(c,X-r*.16,Y-r*.26,r*.13,r*.23,'#f4ffffb0');
-  }
-  c.restore();
-  wash(c,w*(p?.75:.86),h*(p?.55:.23),s*.88,s*.47,'#ffd88e',.33*b);
+ const on=phase(t,.29,1.61),b=phase(t,2.83,4.62);
+ const pane=p?[[129,227],[445,226],[445,1119],[121,1119]]:[[397,21],[728,20],[728,717],[397,716]];
+ const [sx,sy,sw,sh]=p?[130,227,310,873]:[398,20,328,691];
+ c.save();c.beginPath();pane.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.clip();
+ // Back of the glass: large, slowly diffusing vapor. Foreground beads ride
+ // on this plane only and accelerate when they join a streak.
+ for(let i=0;i<11;i++){
+   const q=(rand(i+31)+t*.115)%1, X=sx+sw*(.2+.6*rand(i+88))+(q-.5)*42,Y=sy+sh*.96-q*sh*.88;
+   soft(c,X,Y,sw*(.20+.30*q),sh*(.08+.12*q),'#e6e8dc',.18*on*Math.sin(Math.PI*q)*(1-b*.57));
+ }
+ for(let i=1;i<=(p?12:15);i++){
+   const q=(rand(i+142)+t*(.053+.078*rand(i+304)))%1,q2=q*q;
+   const X=sx+sw*(.10+.81*rand(i+72))+Math.sin(i+q*3)*1.9;
+   const Y=sy+sh*(.1+.71*rand(i+143))+q2*sh*.20,r=.9+rand(i*3)*1.9;
+   const vis=Math.sin(Math.PI*q)*on*(1-.48*b);
+   stroke(c,X,Y-r*(1.7+q*4.6),X,Y,`rgba(222,232,228,${vis*.26})`,r*.58);
+   oval(c,X,Y,r*.68,r*(.8+q*.49),`rgba(223,233,229,${vis*.63})`);
+ }
+ c.restore();
+ wash(c,w*(p?.75:.86),h*(p?.55:.23),s*.88,s*.47,'#ffd88e',.27*b);
 }
 function heater(c,im,t,w,h,[x,y,s],p,detail){
   const on=phase(t,.40,2.65);
@@ -131,13 +174,16 @@ function clock(c,im,t,w,h,[x,y,s],p){
   wash(c,x,y,s*1.4,s*.73,'#e8a269',.087*(1-phase(t,2.1,3.72)));
 }
 function chaise(c,im,t,w,h,[x,y,s],p){
-  const a=phase(t,.66,1.74),settle=Math.exp(-Math.max(0,t-1.72)*2.6);
-  softenRegion(c,im,Math.max(0,x-s),Math.max(0,y-s*.42),Math.min(w-x+s,s*2),Math.min(h-y+s*.42,s*.93),v=>{
-    const d=Math.sin(Math.PI*v)**2;
-    return [0,d*s*.026*(a+a*.33*settle*Math.sin(8*t))];
-  });
-  c.save();c.translate(x+s*.20*phase(t,.4,4.7),y);c.rotate(-.45);
-  c.globalCompositeOperation='screen';soft(c,0,0,s*.55,s*1.2,'#ffd290',.18);c.restore();
+ const q=phase(t,.53,2.23), k=Math.exp(-Math.max(0,t-1.22)*3.8);
+ const box=p?[225,877,387,125]:[598,550,526,116];
+ // Only the visible green cushion face is compressible; the piping, oak
+ // section, throw, and its tassels are deliberately out of the polygon.
+ const mask=p?[[238,970],[244,929],[317,906],[430,885],[523,883],[608,881],[594,925],[574,991],[242,998]]:
+   [[622,632],[632,596],[756,574],[919,557],[1115,558],[1085,602],[1063,659],[659,659]];
+ const a=(p?9:8)*q*(1+.15*k*Math.sin(12*t));
+ if(a>.01)textile(c,im,box,mask,(u,v)=>[.22*a*Math.sin(2*Math.PI*u),a*(1-.30*v)]);
+ c.save();c.translate(x+s*.20*phase(t,.4,4.7),y);c.rotate(-.45);
+ c.globalCompositeOperation='screen';soft(c,0,0,s*.55,s*1.2,'#ffd290',.18);c.restore();
 }
 function footbath(c,im,t,w,h,[x,y,s],p,ratio){
   const a=phase(t,.45,2.62),quiet=1-phase(t,2.68,4.13);
@@ -172,11 +218,19 @@ function lamps(c,im,t,w,h,[x,y,s],p){
   wash(c,w*(p?.73:.79),h*.52,w*.45,h*.54,'#e3a370',two*.24);
 }
 function balcony(c,im,t,w,h,[x,y,s],p){
-  const a=phase(t,.45,1.2);
-  const bw=Math.min(w-x+s*.46,s*.92),bh=Math.min(h-y+s*.55,s*1.52);
-  softenRegion(c,im,Math.max(0,x-s*.46),Math.max(0,y-s*.55),bw,bh,v=>[s*.095*a*Math.sin(t*3.1+1.7*v)*Math.sin(Math.PI*v)**2,0]);
-  softenRegion(c,im,.02*w,h*.16,w*.27,h*.72,v=>[w*.014*a*Math.sin(t*3+6*v)*Math.sin(Math.PI*v)**2,0]);
-  wash(c,x+s*.11*Math.sin(t*3.1),y+s*.34,s*.36,s*.58,'#c1d9ff',.18*a);
+ const a=phase(t,.39,1.31);
+ const curtain=p?[[5,641],[25,766],[52,908],[94,1063],[139,1211],[193,1353],[220,1495],[171,1546],[82,1591],[5,1591]]:
+   [[12,13],[229,10],[214,126],[198,237],[172,356],[139,476],[106,598],[82,712],[50,818],[8,849]];
+ const box=p?[2,640,217,954]:[11,11,221,850];
+ // Sway is greater in the hanging lower cloth; hook and pane remain stationary.
+ if(a>.001)textile(c,im,box,curtain,(u,v)=>{
+   const gust=Math.sin(3.3*t-3.7*v)+.23*Math.sin(7.6*t-4.3*v);
+   return [(p?18:16)*a*v*gust,(p?3.5:2.2)*a*v*Math.sin(3.3*t-4*v)];
+ });
+ const leaves=p?[[270,445],[370,473],[441,515],[458,559],[429,631],[378,606],[336,552],[280,562]]:
+   [[826,529],[925,514],[1027,549],[1050,610],[1000,637],[936,615],[869,596]];
+ const leafBox=p?[266,442,196,194]:[825,513,228,127];
+ if(a>.001)textile(c,im,leafBox,leaves,(u,v)=>[(p?7:9)*a*Math.sin(t*4.15-4*v),2*a*Math.sin(t*3.75+3*u)]);
 }
 function phone(c,im,t,w,h,[x,y,s],p){
   const lit=phase(t,.52,.9)*(1-phase(t,1.86,2.51));

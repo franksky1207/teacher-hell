@@ -44,14 +44,20 @@ function market(c,img,t,w,h,anchor){
 }
 function bridge(c,img,t,w,h,anchor){
  for(const [i,[u,v,r,refv]] of anchor.entries()){
-  const s=r*Math.min(w,h),x=u*w,y=v*h,ph=Math.min(2,Math.floor(Math.max(0,t-.2)*.49));
-  const k=pulse(t,.31+i*.18,.95+i*.18),color=['#ccd6fb','#c293e3','#87d5ed'][ph];
+  const s=r*Math.min(w,h),x=u*w,y=v*h;
+  const rgb=(at)=>{
+   const palette=[[204,214,251],[194,147,227],[135,213,237]];
+   const first=pulse(at,2.09,2.39),second=pulse(at,4.11,4.45);
+   const value=palette[0].map((x,j)=>Math.round(x+(palette[1][j]-x)*first+(palette[2][j]-palette[1][j])*second));
+   return `rgb(${value.join(' ')})`;
+  };
+  const k=pulse(t,.31+i*.18,.95+i*.18),color=rgb(t);
   gradient(c,x,y,s*.77,s*.55,color,.64*k);
   for(let j=0;j<23;j++){
    const q=rand(j+33*i),xx=x+s*(rand(j+i*99)-.5)*(.9+q*1.2)+Math.sin(j*6.7+t*4.8)*s*.12;
-   const yy=refv*h+q*s*2.6;
+   const yy=refv*h+q*s*2.6+Math.sin(j*2.45+t*2.9)*s*.039;
    c.save();c.globalCompositeOperation='screen';c.globalAlpha=k*(.08+.14*rand(j+55));
-   line(c,[[xx-s*(.08+q*.13),yy],[xx+s*(.05+q*.16),yy]],color,s*.023);c.restore();
+   line(c,[[xx-s*(.08+q*.13),yy],[xx+s*(.05+q*.16),yy]],rgb(t-.08-q*.10),s*.023);c.restore();
   }
  }
 }
@@ -104,27 +110,37 @@ function books(c,img,t,w,h,anchors){
  }
 }
 function washers(c,img,t,w,h,a){
- for(const [i,[u,v,s,q=1]] of a.entries()){
-  const x=u*w,y=v*h,r=s*Math.min(w,h),ry=r*q;
-  c.save();shape(c,x,y,r,ry);c.clip();
-  for(let j=0;j<4;j++){
-   const ph=t*(1.5+i*.37)*(i%2?-1:1)+j*1.49;
-   const xx=x+Math.cos(ph)*r*.55,yy=y+Math.sin(ph)*ry*.50;
-   gradient(c,xx,yy,r*.74,ry*.60,tone[(i+j+1)%5],.21+pulse(t,.4,1.1)*.1);
-  }
+ const portrait=w===900;
+ const centers=portrait?[[450,807,29,53],[565,797,38,62],[693,784,46,68],[840,771,55,75],[951,759,59,82]]:
+  [[932,451,25,42],[997,445,31,47],[1071,440,35,55],[1149,434,39,58],[1253,429,43,64],[1385,423,46,67],[1521,415,50,69]];
+ for(const [i,[x,y,rx,ry]] of centers.entries()){
+  if(x-rx>=w)continue;
+  const p=t*(1.02+(i%3)*.19);
+  // Only the deeper gasket opening rotates. The door face, bolts and
+  // glazing reflection remain from the fixed base exposure.
+  c.save();shape(c,x,y,rx*.78,ry*.76);c.clip();
+  const sx=rx*.90,sy=ry*.92;
+  c.translate(x,y);c.scale(1,ry/rx);c.rotate(p);c.scale(1,rx/ry);
+  c.drawImage(img,x-sx,y-sy,sx*2,sy*2,-sx,-sy,sx*2,sy*2);
   c.restore();
+  c.save();shape(c,x,y,rx*.79,ry*.77);c.clip();
+  const reflection=c.createLinearGradient(x-rx,y-ry,x+rx,y+ry);
+  reflection.addColorStop(0,'#bce1f44a');reflection.addColorStop(.42,'transparent');
+  reflection.addColorStop(.87,'#99d0ee28');reflection.addColorStop(1,'transparent');
+  solid(c,x-rx,y-ry,rx*2,ry*2,reflection);c.restore();
  }
  for(let i=0;i<7;i++)gradient(c,w*(.04+i*.16),h*(.76+rand(i)*.16),w*.09,h*.037,tone[i%5],.045+.04*Math.sin(t*4+i)**2);
 }
 function fountain(c,img,t,w,h,[[x,y,s]]){
- const k=pulse(t,.39,1.23)*(1-pulse(t,4.47,4.96)),cx=x*w,cy=y*h,r=s*Math.min(w,h);
+ const k=pulse(t,.39,1.23)*(1-pulse(t,4.32,4.95)),cx=x*w,cy=y*h,r=s*Math.min(w,h);
  for(let i=0;i<11;i++){
-  const dx=(i-5)*r*.18,height=r*k*(.79+.31*Math.sin(t*3.2-.47*i))*Math.cos((i-5)*.16),x1=cx+dx,y1=cy+i*r*.012;
+  const dx=(i-5)*r*.18,height=r*(.46+.54*k)*(.79+.13*Math.sin(t*3.2-.47*i))*Math.cos((i-5)*.16),x1=cx+dx,y1=cy+i*r*.012;
   const color=tone[(i+Math.floor(t*1.4))%5];
-  c.save();c.globalCompositeOperation='screen';c.globalAlpha=k*.74;
+  c.save();c.globalCompositeOperation='screen';c.globalAlpha=.28+k*.42;
   const pts=Array.from({length:24},(_,j)=>{let f=j/23;return [x1+.19*r*f*Math.sin(t*2+i),y1-height*Math.sin(Math.PI*f)]});
-  line(c,pts,color,2.4);
-  for(let j=0;j<12;j++){const q=(t*.75+rand(j+9*i))%1;shape(c,x1+.26*r*q*Math.sin(t*2+i)+rand(j+i)*r*.032,y1-height*Math.sin(Math.PI*q),r*.009,r*.014,color);}
+  line(c,pts,'#c1dbef',2.15);
+  if(k>0){c.save();c.globalAlpha*=k;line(c,pts,color,1.5);c.restore();}
+  for(let j=0;j<12;j++){const q=(t*.75+rand(j+9*i))%1;shape(c,x1+.26*r*q*Math.sin(t*2+i)+rand(j+i)*r*.032,y1-height*Math.sin(Math.PI*q),r*.006,r*.010,'#c1dbef');}
   c.restore();
   gradient(c,x1,y1,r*.45,r*.16,color,k*.37);
  }

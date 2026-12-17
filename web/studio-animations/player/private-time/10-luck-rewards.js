@@ -132,16 +132,19 @@ function booking(c,img,t,w,h,a){
  });
 }
 function voucher(c,img,t,w,h,[u,v,rx,ry,rot]){
- const p=s(t,.48,2.10),k=s(t,1.74,3.01),a=rx*w,b=ry*h;c.save();c.translate(u*w,v*h);c.rotate(rot);
+ const p=s(t,.49,1.62),k=s(t,1.72,2.80),portrait=w<h;
+ const points=portrait?[[.307,.542],[.747,.434],[.802,.502],[.354,.592]]:[[.424,.504],[.649,.352],[.675,.497],[.449,.566]];
+ const [a,b,f,e]=points.map(([u,v])=>[w*u,h*v]);
+ const mix=(a,b,q)=>[a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q];
  if(p<1){
-  const d=1-p*.98;c.beginPath();c.moveTo(-a*.58,-b*.22);c.lineTo(a*.47,-b*.22);c.lineTo(a*.53,b*.28*d);c.lineTo(-a*.57,b*.36*d);c.closePath();
-  const g=c.createLinearGradient(0,-b*.22,0,b*.33*d);g.addColorStop(0,'#ccab83');g.addColorStop(.75,'#e6c698');g.addColorStop(1,'#98765f');
-  c.save();c.clip();c.globalAlpha=1-s(p,.58,1);
-  c.fillStyle=g;c.fillRect(-a*.58,-b*.24,a*1.18,b*.67);
-  c.globalAlpha*=.89;c.drawImage(img,u*w-a*.68,v*h-b*.30,a*.55,b*.39,-a*.62,-b*.27,a*1.15,b*(.33+d*.31));
-  c.restore();
+  // The envelope seam, the hinge axis, stays on the card; the lip cannot cross the drawer front.
+  const d=Math.cos(Math.PI*.5*p),far=mix(b,f,d),near=mix(a,e,d);
+  c.save();c.beginPath();c.moveTo(...a);c.lineTo(...b);c.lineTo(...far);c.lineTo(...near);c.closePath();
+  const g=c.createLinearGradient(...mix(a,b,.55),...mix(near,far,.55));
+  g.addColorStop(0,'#bc9974');g.addColorStop(.43,'#dfbc8c');g.addColorStop(.91,'#c6a077');g.addColorStop(1,'#9c7553');
+  c.fillStyle=g;c.fill(); c.restore();
  }
- light(c,a*(k-.55),0,a*.71,b*.69,'#efbe76',Math.sin(Math.PI*k)*.67);c.restore();
+ light(c,w*(portrait?.553:.568),h*(portrait?.509:.484),rx*w*.62,ry*h*.56,'#efbe76',Math.sin(Math.PI*k)*.40);
 }
 function letter(c,img,t,w,h,a){
  panel(c,w,h,a,(x,y)=>{

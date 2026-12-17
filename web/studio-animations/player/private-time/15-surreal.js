@@ -56,13 +56,13 @@ function bottle(c,img,t,w,h,[u,v,rx,ry,nx,ny]){
 }
 function book(c,img,t,w,h,[u,v,rx,ry]){
  const k=p(t,.54,3.12),x=u*w,y=v*h,a=rx*w,b=ry*h;
- c.save(); c.beginPath();c.rect(x-a,y-b,a*2,b*2);c.clip();
+ // Every wisp has its own soft falloff rather than sharing a hard rectangular mask.
  for(let i=0;i<31;i++){
   const q=rand(i*4+2),s=((t*(.26+q*.18)+rand(i+4))%1);
-  light(c,x+a*(rand(i*7+3)-.56)+s*a*.53,y+b*(.25-.98*s)+Math.sin(i+t*.61)*b*.13,
-   a*(.16+.24*q),b*(.053+.096*q),'#b0c9d5',Math.sin(s*Math.PI)*k*.24)
+  const X=.76*(rand(i*7+3)-.56)+s*.49,Y=.21-1.22*s+Math.sin(i+t*.61)*.13;
+  const edge=p(1-Math.hypot(X,Y),0,.30);
+  light(c,x+a*X,y+b*Y,a*(.135+.23*q),b*(.047+.083*q),'#b0c9d5',edge*Math.sin(s*Math.PI)*k*.31);
  }
- c.restore();
  star(c,x+a*.59,y-b*.29,7,.72*Math.sin(Math.PI*p(t,1.65,4.2)),'#d6e6db',0);
 }
 function sky(c,img,t,w,h,[u,v,rx,ry],alt){
@@ -78,22 +78,55 @@ function sky(c,img,t,w,h,[u,v,rx,ry],alt){
   }
  }
 }
+// Extract luminous objects from the actual source. The original position is
+// filled by interpolation across the surrounding scene; only the extra light travels.
+const luminous=new WeakMap();
+function luminousLayers(img,w,h,objects,litThreshold=85){
+ if(luminous.has(img))return luminous.get(img);
+ const clean=document.createElement('canvas');clean.width=w;clean.height=h;
+ const ctx=clean.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,w,h);
+ const items=objects.map(([u,v,rx,ry])=>{
+  const a=Math.round(rx*w),b=Math.round(ry*h),x=Math.round(u*w)-a,y=Math.round(v*h)-b;
+  const ink=ctx.getImageData(x,y,2*a,2*b),{data:src}=ink;
+  const paper=ctx.createImageData(2*a,2*b),emission=ctx.createImageData(2*a,2*b),layer=document.createElement('canvas');
+  layer.width=2*a;layer.height=2*b;
+  for(let j=0;j<2*b;j++)for(let i=0;i<2*a;i++){
+   const r=Math.hypot((i-a)/a,(j-b)/b),mask=1-p(r,.63,.99),k=(j*2*a+i)*4;
+   const L=2*a-1,T=2*b-1,row=j*2*a,v=j/T,u=i/L;
+   const dx=Math.min(u,1-u),dy=Math.min(v,1-v);
+   const blend=dy/(dx+dy||1);
+   const baseline=n=>{
+    const top=src[i*4+n],bottom=src[(T*2*a+i)*4+n];
+    const left=src[row*4+n],right=src[(row+L)*4+n];
+    return ((top*(1-v)+bottom*v)*(1-blend)+(left*(1-u)+right*u)*blend);
+   };
+   // Preserve darker sky/room details exactly; replace only the excess luminance.
+   const excess=src[k+1]-baseline(1);
+   const strength=mask*p(excess,5,29)*p(src[k+1],litThreshold,litThreshold+33);
+   for(let n=0;n<3;n++){
+    const bare=src[k+n]-Math.max(0,src[k+n]-baseline(n))*strength;
+    paper.data[k+n]=bare;
+    emission.data[k+n]=Math.max(0,src[k+n]-bare)*255/Math.max(1,255-bare);
+   }
+   paper.data[k+3]=emission.data[k+3]=255;
+  }
+  ctx.putImageData(paper,x,y);
+  layer.getContext('2d').putImageData(emission,0,0);
+  return {layer,x:x+a,y:y+b,a,b};
+ });
+ const out={clean,items};luminous.set(img,out);return out;
+}
 function boat(c,img,t,w,h,[u,v,rx,ry,bx,by],alt){
- const A=p(t,.76,2.47),x=u*w,y=v*h,a=rx*w,b=ry*h;
- plate(c,alt,w,h,A);
- const k=p(t,2.55,4.49);
- if(ready(alt)&&k>0){
-  const sx=bx*w,sy=by*h,dx=(w<h?.065:.095)*w*k,dy=-h*.024*k;
-  const W=w*(w<h?.063:.062),H=h*(w<h?.026:.041);
-  const weight=p(k,.02,.25);
-  c.save();
-  c.globalAlpha=weight;
-  ell(c,sx,sy,W*1.12,H*1.16);c.clip();
-  c.drawImage(alt,sx-W,sy-H*3.72,W*2,H*2.4,sx-W*1.13,sy-H*1.21,W*2.26,H*2.42);
-  c.restore();
-  c.save();c.translate(sx+dx,sy+dy);c.rotate(k*.14);c.globalCompositeOperation='screen';c.globalAlpha=weight;
-  ell(c,0,0,W,H);c.clip();c.drawImage(alt,sx-W,sy-H,W*2,H*2,-W,-H,W*2,H*2);
-  c.restore();
+ const A=p(t,.76,2.47),x=u*w,y=v*h,a=rx*w,b=ry*h,k=p(t,2.55,4.49);
+ if(ready(alt)&&A>0){
+  if(k===0)plate(c,alt,w,h,A);
+  else{
+   const {clean,items:[boat]}=luminousLayers(alt,w,h,[[w<h?.580:.630,w<h?.186:.197,w<h?.115:.099,w<h?.049:.073]],43);
+   const {layer,x:sx,y:sy,a:W,b:H}=boat;
+   c.drawImage(clean,0,0,w,h);
+   c.save();c.translate(sx+k*w*(w<h?.060:.095),sy-h*.024*k);c.rotate(k*.14);
+   c.globalCompositeOperation='screen';c.drawImage(layer,-W,-H);c.restore();
+  }
  }
  light(c,x+(k-.37)*a*.66,y-b*.31,a*.91,b*.76,'#cebeeb',Math.sin(Math.PI*A)*.60);
  for(let i=0;i<34;i++){
@@ -102,46 +135,85 @@ function boat(c,img,t,w,h,[u,v,rx,ry,bx,by],alt){
  }
 }
 function water(c,img,t,w,h,[u,v,rx,ry]){
- const x=u*w,y=v*h,a=rx*w,b=ry*h,k=p(t,.41,2.22);
- c.save();ell(c,x,y,a,b);c.clip();
- const n=12;
- for(let j=0;j<n;j++){
-  const y0=y-b+j*2*b/n,off=(t*.9+j*.036)%1,ys=y0+(off-.5)*b*.16;
-  c.save();c.globalAlpha=k*.37;
-  c.drawImage(img,x-a,ys,a*2,2*b/n,x-a,y0,a*2,2*b/n);
-  c.restore();
- }
- c.restore();
- for(let j=0;j<66;j++){
-  const ph=j*tau/66+t*.91,sh=rand(j*3+1),q=seeded(t,j);
-  const ring=p(t,1.58,3.29),Y=y+b*(.27-q*1.14)*(1-ring)-b*.39*ring+Math.sin(ph)*b*.19*ring;
-  const X=x+(sh-.46)*a*(1-ring)+Math.cos(ph)*a*(.97+.19*sh)*ring;
-  light(c,X,Y,a*.04+a*.036*sh,b*.031+sh*b*.032,'#cde1e7',Math.sin(Math.PI*q)*k*.65);
+ const x=u*w,y=v*h,a=rx*w,b=ry*h,k=p(t,.41,2.22),ring=p(t,1.58,3.29);
+ // Taper each continuous stream from the splash pool up through the existing falls.
+ // Cycles take place off-opacity, so no horizontal image-copy seams are possible.
+ for(let j=0;j<54;j++){
+  const q=seeded(t,j),f=rand(j*7+13),side=rand(j*17+27)-.5;
+  const Y=y+b*(.91-1.88*q),X=x+a*(side*(1.38-.46*q)+.10*Math.sin(q*5+j));
+  const len=b*(.041+f*.13)*(.62+q*.38),alpha=Math.sin(Math.PI*q)*k*(.27+f*.44);
+  c.save();c.globalCompositeOperation='screen';
+  const g=c.createLinearGradient(X,Y+len,X,Y-len);g.addColorStop(0,'transparent');g.addColorStop(.76,'#d4e6ff');g.addColorStop(1,'transparent');
+  c.globalAlpha=alpha;c.fillStyle=g;c.beginPath();c.ellipse(X,Y,a*(.007+f*.021),len,side*.12,0,tau);c.fill();c.restore();
+  const d=p(q,.64,1)*ring;
+  light(c,X+(x+Math.cos(j*.72+t*.63)*a*.89-X)*d,Y+Math.sin(j*.72+t*.63)*b*.11*d,
+   a*.033,b*.029,'#cde1e7',Math.sin(Math.PI*q)*k*.67);
  }
 }
 const seeded=(t,j)=>(t*(.43+rand(j*5+8)*.4)+rand(j*6+34))%1;
 function folds(c,img,t,w,h,[u,v,rx,ry,turn],alt){
- const A=p(t,.82,2.58),a=rx*w,b=ry*h,x=u*w,y=v*h,slim=1-.84*Math.sin(A*Math.PI);
- if(ready(alt)&&A>.5)plate(c,alt,w,h,p(A,.51,.87));
- c.save();c.translate(x,y);c.rotate(turn);c.scale(slim,1);c.globalAlpha=Math.sin(A*Math.PI)*.86;
- c.beginPath();c.moveTo(-a*.53,-b*.43);c.lineTo(a*.49,-b*.51);c.lineTo(a*.54,b*.50);c.lineTo(-a*.50,b*.46);c.closePath();c.clip();
- const q=A<.5||!ready(alt)?img:alt;
- c.drawImage(q,x-a*.5,y-b*.5,a,b,-a*.5,-b*.5,a,b);
- const g=c.createLinearGradient(-a*.53,0,a*.49,0);g.addColorStop(0,'#201a34c0');g.addColorStop(.49,'#f1bd8f8a');g.addColorStop(1,'#281723a0');fill(c,-a*.54,-b*.54,a*1.08,b*1.08,g);c.restore();
+ if(!ready(alt))return;
+ const A=p(t,.82,2.58);
+ if(A===0)return;
+ if(A===1){c.drawImage(alt,0,0,w,h);return;}
+ const peak=Math.sin(A*Math.PI),from=p(A,.41,.59);
+ const mobile=w<h,left=(mobile?.085:.111)*w,right=(mobile?.995:.915)*w;
+ const seam=(mobile?.43:.515)*w,top=(mobile?.165:.02)*h,bottom=(mobile?.74:.82)*h;
+ // Warp the original opaque artwork itself. Anchors at both outer edges
+ // leave the desk and window stationary; the two facets meet at the central crease.
+ const n=90;
+ const warp=f=>{
+  const x=left+(right-left)*f,s=x<seam?-1:1;
+  const q=x<seam?(x-left)/(seam-left):(right-x)/(right-seam);
+  return [x+s*peak*(right-left)*.22*q*(1-q),peak*q*(s>0?.074:-.046)*h];
+ };
+ c.save();c.beginPath();c.rect(left,top,right-left,bottom-top);c.clip();
+ for(let j=0;j<n;j++){
+  const f=j/n,g=(j+1)/n,[X,Y]=warp(f),[R,V]=warp(g);
+  const S=left+(right-left)*f,W=(right-left)/n;
+  c.save();
+  const h0=bottom-top,d=(R-X)+.46;
+  for(let k=0;k<2;k++){
+   const a=top+h0*k/2,b=a+h0/2;
+   const window=h0/2,offset=(Y+V)*.5;
+   const y0=a+(k===0?0:offset),y1=b+(k===0?offset:0);
+   c.drawImage(img,S,a,W,window,X,y0,d,y1-y0+.40);
+   c.globalAlpha=from;c.drawImage(alt,S,a,W,window,X,y0,d,y1-y0+.40);
+   c.globalAlpha=1;
+  }
+  c.restore();
+ }
+ const shadow=c.createLinearGradient(seam-w*.12,0,seam+w*.10,0);
+ shadow.addColorStop(0,'transparent');shadow.addColorStop(.49,'#251932c2');shadow.addColorStop(.50,'#f9cb8e80');shadow.addColorStop(1,'transparent');
+ c.globalAlpha=peak*.69;fill(c,seam-w*.12,top,w*.22,bottom-top,shadow);c.restore();
+ // Match the surrounding composition by the time the fold opens fully.
+ c.save();c.globalAlpha=p(A,.72,1);c.drawImage(alt,0,0,w,h);c.restore();
 }
-function fish(c,img,t,w,h,animals){
- for(let i=0;i<animals.length;i++){
-  const [u,v,rx,ry]=animals[i],k=p(t,.45+i*.11,3.38+i*.09),s=p(t,3.17+i*.07,4.15);
-  const x=u*w,y=v*h,a=w*rx,b=h*ry,rr=Math.sin(Math.PI*k);
-  c.save();c.translate(x+w*k*(.08+.014*i),y-h*.10*k+h*.018*Math.sin(i+t*2));c.scale(1+k*.16,1+k*.12);c.rotate(.15*Math.sin(t*2.2+i));
-  c.globalCompositeOperation='screen';c.globalAlpha=.65*rr*(1-s);ell(c,0,0,a,b);c.clip();
-  c.drawImage(img,x-a,y-b,a*2,b*2,-a,-b,a*2,b*2);c.restore();
+// Conservative native-frame envelopes for each painted silhouette, including
+// the smaller stragglers. Flecks with no fish shape remain part of the room.
+const fishSilhouettes={
+ desktop:[[500,308,53,25],[553,343,51,25],[644,349,110,58],[826,250,152,64],
+  [782,434,88,52],[907,398,70,34],[996,345,89,29]],
+ mobile:[[462,646,28,17],[521,682,50,23],[627,731,67,34],[724,774,65,21],
+  [850,770,42,17],[525,858,56,54],[717,860,121,96],[388,971,67,39]],
+};
+function fish(c,img,t,w,h){
+ if(t<.28)return;
+ const coords=fishSilhouettes[w<h?'mobile':'desktop'].map(([x,y,a,b])=>[x/w,y/h,a/w,b/h]);
+ const {clean,items}=luminousLayers(img,w,h,coords);
+ c.save();c.globalAlpha=p(t,.28,.45);c.drawImage(clean,0,0,w,h);c.restore();
+ for(let i=0;i<items.length;i++){
+  const {layer,x,y,a,b}=items[i];
+  const k=p(t,.45+i*.11,3.38+i*.09),s=p(t,3.17+i*.07,4.15),X=x+w*k*(.061+.010*(i%5)),Y=y-h*.10*k+h*.026*Math.sin(i*.8+k*Math.PI)*k;
+  c.save();c.translate(X,Y);c.scale(1+k*.16,1+k*.12);c.rotate(.25*Math.sin(k*Math.PI));
+  c.globalCompositeOperation='screen';c.globalAlpha=p(t,.28,.45)*(1-s);c.drawImage(layer,-a,-b);c.restore();
   for(let j=0;j<12;j++){
    const r=rand(i*41+j),th=j*.57+i*.19;
-   star(c,x+w*k*.10+Math.cos(th)*w*.14*s*r,y-h*.12*k+Math.sin(th)*h*.16*s*r,2+r*2,Math.sin(Math.PI*s)*.60,colors[(i+j)%5],i+j);
+   star(c,X+Math.cos(th)*w*.14*s*r,Y+Math.sin(th)*h*.16*s*r,2+r*2,Math.sin(Math.PI*s)*.60,colors[(i+j)%5],i+j);
   }
  }
 }
+
 // Native-pixel foreground silhouettes. The mug's handle is a real cutout:
 // negative space in the handle reveals the *new* background during travel.
 const floatSilhouettes={
@@ -236,11 +308,32 @@ function seasons(c,img,t,w,h,boxes){
 }
 function door(c,img,t,w,h,[u,v,rx,ry],alt){
  const k=p(t,.48,2.52),x=u*w,y=v*h,a=rx*w,b=ry*h;
- if(ready(alt)){
-  c.save();c.drawImage(alt,0,0,w,h);
-  c.beginPath();c.moveTo(x-a,y-b);c.lineTo(x-a+2*a*k,y-b+.07*b*(1-k));c.lineTo(x-a+2*a*k,y+b);c.lineTo(x-a,y+b);c.closePath();c.clip();
-  c.drawImage(img,0,0,w,h);c.restore();
-  plate(c,img,w,h,p(k,.70,1));
+ if(ready(alt)&&k<1){
+  const mobile=w<h;
+  const L=(mobile?.300:.353)*w,R=(mobile?.706:.649)*w,top=(mobile?.180:.113)*h,bottom=(mobile?.629:.809)*h;
+  if(k===0)c.drawImage(alt,0,0,w,h);
+  else{
+   // Reveal the portal inside the doorframe. The wood door remains opaque and
+   // rotates around the fixed right-hand edge; no untransformed slab is wiped away.
+   const reveal=p(k,.02,.76);
+   c.drawImage(alt,0,0,w,h);
+   c.save();c.beginPath();c.rect(L,top,R-L,bottom-top);c.clip();c.globalAlpha=reveal;c.drawImage(img,0,0,w,h);c.restore();
+   const angle=k*Math.PI*.71,project=(f)=>{
+    const perspective=1/(1-.29*Math.sin(angle)*f);
+    return [R-(R-L)*Math.cos(angle)*f*perspective,(bottom-top)*perspective];
+   };
+   const n=72;
+   for(let j=0;j<n;j++){
+    const f=j/n,g=(j+1)/n,[X,H]=project(f),[Q,J]=project(g),W=Math.abs(X-Q);
+    if(W<.06)continue;
+    const V=(H+J)*.5,mid=(top+bottom)*.5,xx=Math.min(X,Q),S=R-(R-L)*g;
+    c.save();c.beginPath();
+    c.moveTo(X,mid-H*.5);c.lineTo(Q,mid-J*.5);c.lineTo(Q,mid+J*.5);c.lineTo(X,mid+H*.5);c.closePath();c.clip();
+    c.drawImage(alt,S,top,(R-L)/n,bottom-top,xx,mid-V*.5-2,W+.75,V+4);
+    c.globalAlpha=Math.sin(angle)*.23;fill(c,xx,mid-V*.5-2,W+.75,V+4,'#160716');c.restore();
+   }
+   plate(c,img,w,h,p(k,.80,1));
+  }
  }
  light(c,x,y,a*2.4,b*.76,'#b4a0e8',k*.40);
  light(c,x+.07*w,y+b*.96,a*2.2,b*.43,'#d0b7ec',k*.48);

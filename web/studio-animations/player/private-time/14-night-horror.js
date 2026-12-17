@@ -137,29 +137,114 @@ function hall(c,img,t,w,h,lightPositions){
   glow(c,x,y+.115*h,a*2.2,b*3.4,'#a5bdc6',k*.32);
  }
 }
-function shadow(c,img,t,w,h,[u,v,rx,ry,tilt]){
- const turn=T(t,.68,1.81),late=T(t,1.68,3.01),x=u*w,y=v*h;
- c.save();c.translate(x,y);c.rotate(tilt);
- const a=rx*w,b=ry*h;
- const K=.65*turn+.35*late;
- const g=c.createRadialGradient(a*.44*K,0,b*.04,a*.72*K,0,a);
- g.addColorStop(0,'#22253386');g.addColorStop(1,'#16152b00');c.globalAlpha=.58*Math.sin(Math.PI*late)*turn;
- ell(c,a*.73*K,b*.04,a,b);c.fillStyle=g;c.fill();c.restore();
- glow(c,x+w*(turn-.49)*.22,y,b*2.7,b*2.3,'#e1a976',.43*turn*(1-late*.55));
+function traceHorror(c,points,dx=0,dy=0){
+ c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x+dx,y+dy):c.moveTo(x+dx,y+dy));c.closePath();
 }
-function drawer(c,img,t,w,h,[u,v,rx,ry,turn],alt){
- const open=T(t,.84,1.59)*(1-T(t,2.15,3.13));
- if(alt?.complete&&alt.naturalWidth){c.save();c.globalAlpha=open;c.drawImage(alt,0,0,w,h);c.restore();return}
- const x=u*w,y=v*h,a=rx*w,b=ry*h;
- c.save();c.translate(x,y);c.rotate(turn);c.globalAlpha=open*.8;rect(c,-a*.5,-b*.5,a,b,'#201321');c.restore();
+const shadowWall=new WeakMap();
+const shadowGeometry={
+ desktop:{box:[605,382,342,281],boundary:[[664,391],[726,382],[865,400],[875,410],[856,423],
+  [881,414],[917,421],[936,454],[931,487],[902,546],[877,568],[887,646],[638,650],[618,622],[628,583],[653,512],[682,453],[691,423]]},
+ mobile:{box:[471,666,235,326],boundary:[[484,754],[504,727],[551,706],[615,686],[673,676],[689,689],
+ [657,714],[641,757],[644,819],[601,824],[591,877],[592,985],[499,981],[493,952],[491,924],[490,880],[478,824],[475,779]]},
+};
+function shadowCanvas(w,h){
+ const b=typeof OffscreenCanvas==='function'?new OffscreenCanvas(w,h):document.createElement('canvas');
+ b.width=w;b.height=h;return b;
 }
-function windowLight(c,img,t,w,h,[u,v,rx,ry]){
- const a=rx*w,b=ry*h,x=u*w,y=v*h,k=T(t,1.27,1.62)*(1-T(t,2.51,2.73));
- c.save();c.globalAlpha=k*.96;rect(c,x-a*.5,y-b*.5,a,b,'#f0ac7c');c.restore();
- glow(c,x,y,a*2.9,b*2.1,'#c89974',k*.71);
- if(t>2.65){
-  c.save();c.globalAlpha=T(t,2.65,2.93);c.beginPath();c.rect(x-a*.6,y-b*.63,a*1.2,b*1.26);c.clip();c.drawImage(img,x-a*1.41,y-b*.61,a*1.1,b*1.22,x-a*.62,y-b*.63,a*1.25,b*1.28);c.restore();
+function shadowPlates(img,alt,w,h,G){
+ let saved=shadowWall.get(img);if(saved?.alt===alt)return saved;
+ const [X,Y,W,H]=G.box;
+ const wall=shadowCanvas(W,H),shade=shadowCanvas(W,H),shape=shadowCanvas(W,H);
+ const a=wall.getContext('2d',{willReadFrequently:true}),b=shade.getContext('2d');
+ const mask=shape.getContext('2d',{willReadFrequently:true});
+ mask.fillStyle='#fff';mask.strokeStyle='#fff';mask.lineWidth=18;mask.lineJoin='round';
+ traceHorror(mask,G.boundary,-X,-Y);mask.fill();mask.stroke();
+ const region=mask.getImageData(0,0,W,H).data;
+ a.drawImage(img,X,Y,W,H,0,0,W,H);
+ const orig=a.getImageData(0,0,W,H).data;
+ a.drawImage(alt,X,Y,W,H,0,0,W,H);
+ const rgb=a.getImageData(0,0,W,H),clean=rgb.data,sd=b.createImageData(W,H);
+ for(let yy=0;yy<H;yy++)for(let xx=0;xx<W;xx++){
+  const k=(yy*W+xx)*4;
+  let opacity=(region[k+3]/255)*T(Math.min(xx,yy,W-1-xx,H-1-yy),0,9);
+  const O=.22*orig[k]+.67*orig[k+1]+.11*orig[k+2];
+  const C=.22*clean[k]+.67*clean[k+1]+.11*clean[k+2];
+  const muted=Math.max(0,Math.min(.82,(C-O)/Math.max(12,C-19)));
+  clean[k+3]=opacity*255;
+  sd.data[k]=19;sd.data[k+1]=15;sd.data[k+2]=21;
+  sd.data[k+3]=opacity*muted*255;
  }
+ a.putImageData(rgb,0,0);b.putImageData(sd,0,0);
+ saved={wall,shade,alt};shadowWall.set(img,saved);return saved;
+}
+function shadow(c,img,t,w,h,_geometry,alt){
+ const mobile=w<h,G=shadowGeometry[mobile?'mobile':'desktop'],[x,y,W,H]=G.box;
+ const on=T(t,.68,1.05)*(1-T(t,2.83,3.09));
+ if(on<=0||!alt?.complete||!alt.naturalWidth)return;
+ const late=T(t,1.37,2.09)*(1-T(t,2.40,2.88));
+ const lightTurn=T(t,.69,1.34)*(1-T(t,2.46,2.81));
+ const {wall,shade}=shadowPlates(img,alt,w,h,G);
+ // Reconstruction is for the cast shadow only; pitcher and light fixture
+ // remain in the original frame. The shadow travels a beat after the light.
+ c.save();c.globalAlpha=on;c.drawImage(wall,x,y);c.restore();
+ c.save(); c.globalAlpha=on;traceHorror(c,G.boundary);
+ // Allow only wall pixels, never the table, jar or pitcher's real outline.
+ c.beginPath();c.rect(mobile?478:530,mobile?645:348,mobile?245:445,mobile?177:301);
+ if(mobile)c.rect(497,820,104,165);
+ c.clip();
+ c.drawImage(shade,x+(mobile?22:-34)*late,y-9*late,W,H+9*late);c.restore();
+ glow(c,x+W*(mobile?.98:.18),y+H*.39,W*.72,H*.47,'#e1a976',lightTurn*.21);
+}
+const fronts={
+ desktop:[[87,553],[708,539],[700,788],[94,868]],
+ mobile:[[204,749],[661,725],[659,932],[204,969]],
+};
+function drawer(c,img,t,w,h,_geometry,_alternate){
+ const move=T(t,.84,1.59)*(1-T(t,2.15,3.13));
+ if(move<=0)return;
+ const mobile=w<h,front=fronts[mobile?'mobile':'desktop'],[[x,y],[rx,ry]]=front;
+ const drop=(mobile?19:23)*move,shift=(mobile?-4:5)*move;
+ c.save();c.fillStyle='#140b10';traceHorror(c,front);c.fill();
+ c.beginPath();c.moveTo(x+shift,y+drop);c.lineTo(rx+shift,ry+drop);c.lineTo(rx,ry);c.lineTo(x,y);c.closePath();
+ const dark=c.createLinearGradient(0,y-8,0,y+drop);dark.addColorStop(0,'#1c1217');dark.addColorStop(1,'#321d17');
+ c.fillStyle=dark;c.fill(); c.restore();
+ c.save();c.translate(shift,drop);traceHorror(c,front);c.clip();
+ c.drawImage(img,0,0,w,h);c.restore();
+}
+function windowLight(c,img,t,w,h,_geometry,alt){
+ const mobile=w<h;
+ // Actual window panes; light stops at stone/glass strips, not a solid
+ // rectangular overlay. Wall texture is sampled from the same facade.
+ const box=mobile?[360,698,242,114]:[742,317,236,140];
+ const [x,y,W,H]=box;
+ const k=T(t,1.27,1.60)*(1-T(t,2.51,2.69));
+ if(t>=2.70){
+  const yy=mobile?824:468,strip=mobile?33:37;
+  c.save();c.beginPath();c.roundRect(x,y,W,H,3);c.clip();
+  if(alt?.complete&&alt.naturalWidth)c.drawImage(alt,0,0,w,h);
+  else for(let dy=0;dy<H;dy+=strip){
+   const phase=dy%2===0?0:3;
+   c.drawImage(img,x,yy+phase,W,Math.min(strip,H-dy),x,y+dy,W,Math.min(strip,H-dy));
+  }
+  // Constant tile texture, without panning a patch edge or changing the
+  // adjacent grille. Ambient shading follows the existing wall surface.
+  const dark=c.createLinearGradient(0,y,0,y+H);
+  dark.addColorStop(0,'#111c2b36');dark.addColorStop(.35,'transparent');dark.addColorStop(1,'#06102018');
+  c.fillStyle=dark;c.fillRect(x,y,W,H);c.restore();
+  return;
+ }
+ if(k<=0)return;
+ c.save();c.globalAlpha=k*.85;
+ const panes=mobile?[[401,723,69,63],[476,723,63,63],[545,723,18,63]]:
+  [[752,346,44,102],[831,348,56,100],[896,348,42,100]];
+ for(const [u,v,a,b] of panes){
+  c.beginPath();c.rect(u,v,a,b);c.save();c.clip();
+  const g=c.createRadialGradient(u+a*.57,v+b*.54,4,u+a*.48,v+b*.51,b*.76);
+  g.addColorStop(0,'#ffe2aa');g.addColorStop(.42,'#d49c70');g.addColorStop(1,'#6f4d47');
+  c.fillStyle=g;c.fillRect(u,v,a,b);c.restore();
+ }
+ c.restore();
+ glow(c,x+W*.51,y+H*.47,W*.98,H*1.55,'#a07b62',k*.19);
 }
 function piano(c,img,t,w,h,[u,v,rx,ry,tilt]){
  const k=T(t,1.94,2.08)*(1-T(t,2.57,2.92)),x=u*w,y=v*h,a=rx*w,b=ry*h;
@@ -190,7 +275,7 @@ export const nightHorror=shots.flatMap((r,i)=>{
  const [id,title,caption,desktop,mobile]=r,item={id,title,caption,seconds:5,sound(c,when=c.currentTime,out=c.destination){return sound(c,out,when,i)}};
  for(const [l,a] of Object.entries({desktop,mobile})){
   let photo=null;
-  const file=({2:'empty-hall',7:'drawer-open'})[i];
+  const file=({2:'empty-hall',6:'shadow-wall-clean',7:'drawer-open',8:'window-wall-clean'})[i];
   const ensure=()=>{
    if(file&&typeof Image!=='undefined'&&!photo){photo=new Image;photo.src=new URL(`../../../assets/private-time/${l}/14-night-horror/layers/${file}.webp`,import.meta.url).href}
    return photo;

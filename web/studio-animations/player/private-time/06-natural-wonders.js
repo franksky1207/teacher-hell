@@ -53,6 +53,38 @@ function water(c,im,t,w,h,[x,y,r]){
  }
  c.restore();
 }
+// The neutral shore strip painter remains an independent effect for 06-10.
+function contours(c,w,h,pts){
+ c.moveTo(pts[0][0]*w,pts[0][1]*h);for(const [x,y] of pts.slice(1))c.lineTo(x*w,y*h);c.closePath();
+}
+function drift(c,im,t,w,h,pts,x,y,attenuation=1){
+ const cx=pts.reduce((s,p)=>s+p[0],0)/pts.length, cy=pts.reduce((s,p)=>s+p[1],0)/pts.length;
+ // Nested mattes soften the plate edge without displacing anything beyond it.
+ for(let i=0;i<7;i++){
+   const f=1-i*.018;
+   c.save(); c.beginPath();contours(c,w,h,pts.map(p=>[cx+(p[0]-cx)*f,cy+(p[1]-cy)*f]));c.clip();
+   c.globalAlpha*=attenuation*.34;
+   c.drawImage(im,x,y,w,h);c.restore();
+ }
+}
+function moonWater(c,im,t,w,h,[x,y,r]){
+ const mobile=w<h;
+ const waves=mobile
+  ? [[[.0,.704],[.22,.674],[.42,.681],[.53,.668],[.85,.665],[1,.69],[1,.752],[.68,.752],[.44,.785],[0,.784]],
+     [[0,.85],[.20,.81],[.43,.82],[.59,.8],[1,.785],[1,.89],[.74,.93],[.50,.94],[0,.96]]]
+  : [[[0,.831],[.11,.77],[.32,.81],[.46,.82],[.60,.77],[.77,.75],[1,.78],[1,.87],[.72,.91],[.54,.93],[0,.97]],
+     [[0,.701],[.15,.689],[.33,.726],[.49,.722],[.60,.693],[.82,.649],[1,.65],[1,.728],[.69,.764],[.44,.78],[0,.762]]];
+ waves.forEach((shape,i)=>drift(c,im,t,w,h,shape,3*Math.sin(t*1.28+i),h*.015*Math.sin(t*1.28+i*2),.9));
+ // Crests briefly interrupt the moon path; the low reflections do not travel as a sheet.
+ c.save();c.globalCompositeOperation='screen';
+ for(let j=0;j<18;j++){
+   const p=rnd(j+313),q=rnd(j*23+23),Y=y+(h-y)*(.18+p*.78);
+   const phase=t*2.12-p*12, a=Math.max(0,Math.sin(phase+q*2.3))**3;
+   const X=x+(q-.5)*r*(.24+.83*p), k=r*(.008+.038*p)*(q+.22);
+   trail(c,[[X-k,Y+2*Math.sin(phase)],[X+k,Y+2*Math.sin(phase)]],`rgba(189,225,223,${a*.37})`,1+p*1.8);
+ }
+ c.restore();
+}
 function meteor(c,im,t,w,h,[x,y,r,d]){
  const k=step(t,1.09,2.37),a=step(t,.97,1.26)*(1-step(t,2.03,2.67)),[ex,ey]=d;
  const X=x+(ex*w-x)*k,Y=y+(ey*h-y)*k;
@@ -65,16 +97,18 @@ function meteor(c,im,t,w,h,[x,y,r,d]){
  oval(c,X,Y,r*.015,r*.015,'#ffffec');c.restore();
 }
 function lightning(c,im,t,w,h,[x,y,r,d]){
- const a=step(t,1.35,1.55)*(1-step(t,1.58,2.23));
- const b=step(t,2.29,2.39)*(1-step(t,2.47,3.14));
- const brightness=Math.max(a*.78,b*.48);
- if(brightness<=0)return;
- bloom(c,x,y,r*2.65,r*1.16,'#92abff',brightness*.63);
+ const tau=t-1.53;
+ const strike=tau<0?0:Math.exp(-tau*39);
+ const rear=tau<.23?0:.42*Math.exp(-(tau-.23)*35);
+ const brightness=Math.max(strike,rear);
+ const sky=tau<0?0:.42*Math.exp(-tau*4.8)+(tau<.23?0:.20*Math.exp(-(tau-.23)*5));
+ if(sky>.003)bloom(c,x,y,r*2.56,r*1.04,'#9eafff',sky);
+ if(brightness<.012)return;
  const [tx,ty]=d,dx=tx*w-x,dy=ty*h-y,pts=[];
- for(let i=0;i<=18;i++)pts.push([x+dx*i/18+Math.sin(i*5.3)*r*.11*(i===18?0:1),y+dy*(i/18)]);
- c.save();c.globalAlpha=brightness*.78;c.globalCompositeOperation='screen';
- trail(c,pts,'#839ff9',Math.max(2,r*.023));trail(c,pts,'#d9e7ff',Math.max(1,r*.007));
- for(let j=5;j<=13;j+=4){const [a,b]=pts[j];trail(c,[[a,b],[a+r*(rnd(j)-.3),b+r*.25],[a+r*(rnd(j)-.19),b+r*.45]],'#b3c8f98c',r*.009);}
+ for(let i=0;i<=18;i++)pts.push([x+dx*i/18+Math.sin(i*5.3)*r*.10*Math.sin(i/18*Math.PI),y+dy*(i/18)]);
+ c.save();c.globalAlpha=brightness;c.globalCompositeOperation='screen';
+ trail(c,pts,'#839ff9',Math.max(2,r*.014));trail(c,pts,'#e8efff',Math.max(1,r*.005));
+ for(let j=5;j<=13;j+=4){const [X,Y]=pts[j];trail(c,[[X,Y],[X+r*(rnd(j)-.3),Y+r*.17],[X+r*(rnd(j)-.19),Y+r*.30]],'#b3c8f98c',r*.005);}
  c.restore();
 }
 function fireflies(c,im,t,w,h,[x,y,r]){
@@ -89,26 +123,32 @@ function fireflies(c,im,t,w,h,[x,y,r]){
  }
 }
 function randScale(j){return rnd(j*81)**2;}
-function cloud(c,im,t,w,h,[x,y,r]){
- const a=step(t,.20,4.70);
- for(let i=0;i<24;i++){
-  const u=(rnd(193+i)+t*(.032+rnd(i)*.033))%1;
-  const X=x+(u-.46)*r*3.1,Y=y+r*(.04+i*.007+.24*Math.sin(u*3+i*.35))-u*r*.65;
-  bloom(c,X,Y,r*(.52+.42*rnd(i+11)),r*(.11+.14*rnd(i+60)),'#b4c8dd',.08*Math.sin(u*Math.PI)*(.22+.78*a));
- }
+function cloud(c,im,t,w,h){
+ const mobile=w<h;
+ const valley=mobile
+  ?[[.26,.408],[.47,.365],[.64,.32],[.78,.321],[.64,.38],[.51,.414],[.43,.48],[.54,.516],[.66,.55],[.71,.600],[.91,.703],[.84,.747],[.63,.687],[.45,.60],[.36,.547],[.29,.489]]
+  :[[.33,.453],[.45,.453],[.54,.469],[.62,.50],[.659,.532],[.68,.579],[.74,.64],[.80,.687],[.84,.723],[.82,.784],[.72,.767],[.66,.72],[.60,.664],[.533,.572],[.48,.533],[.36,.51]];
+ const k=step(t,0,5);
+ drift(c,im,t,w,h,valley,w*(mobile?-.009:.012)*k,h*.034*k,.85);
+ // Only the faint high mist crosses the ridge; the nearby trees remain on the still plate.
+ const y=(mobile?.55:.65)*h;
+ bloom(c,w*(mobile?.56:.65),y+h*.05*k,w*.17,h*.07,'#a4bad2',.11*k,'screen');
 }
-function tide(c,im,t,w,h,[x,y,r,d]){
- const [slope=.12]=d??[];
+function tide(c,im,t,w,h){
+ const mobile=w<h;
+ const spine=mobile
+  ?[[.05,.511],[.197,.509],[.322,.493],[.45,.470],[.53,.471],[.62,.481],[.733,.479],[.815,.49]]
+  :[[.28,.599],[.367,.55],[.47,.55],[.58,.546],[.66,.565],[.75,.581],[.87,.604],[.997,.652]];
+ const points=spine.map(([x,y])=>[x*w,y*h]),phase=Math.sin(t*1.8-.64),shift=phase*h*.012;
+ const surf=spine.map(([x,y])=>[x,y-.021]).concat([...spine].reverse().map(([x,y])=>[x,y+.036]));
+ drift(c,im,t,w,h,surf,0,shift,.85);
  c.save();c.globalCompositeOperation='screen';
- for(let wave=0;wave<3;wave++){
-   const a=(t*.42+wave*.33)%1,A=Math.sin(a*Math.PI)**1.7;
-   const pts=Array.from({length:72},(_,j)=>{const q=j/71;return [x+(q-.5)*r*3.1,y+r*((q-.5)*slope+a*.70)+r*.053*Math.sin(q*37+t*4+wave)]});
-   trail(c,pts,`rgba(55,144,254,${A*.35})`,r*.027);
-   trail(c,pts,`rgba(156,223,248,${A*.52})`,r*.008);
-   for(let j=0;j<25;j++){
-    const [X,Y]=pts[Math.floor(rnd(j+108*wave)*72)],p=rnd(j+6);
-    bloom(c,X+(p-.5)*r*.13,Y+p*r*.20,r*(.035+.078*p),r*.07,'#138af5',A*.32);
-   }
+ for(let i=0;i<points.length-1;i++){
+  const [x,y]=points[i], [x1,y1]=points[i+1], strength=(.17+.83*Math.max(0,Math.sin(t*1.8+.72-i*.24))**2);
+  for(let j=0;j<3;j++){
+   const q=(j+.4)/3, px=x+(x1-x)*q, py=y+(y1-y)*q+shift;
+   bloom(c,px,py,w*.032,h*.012,'#0d83dd',strength*.60);
+  }
  }
  c.restore();
 }
@@ -181,15 +221,25 @@ function droplet(c,im,t,w,h){
  }
 }
 function forest(c,im,t,w,h,[x,y,r,d]){
- const a=step(t,.2,3.8);
- for(let j=0;j<23;j++){
-  const q=(t*(.044+rnd(j+94)*.035)+rnd(j+34))%1;
-  const X=x+(q-.52)*r*4.25,Y=y+(.3+rnd(j*15))*r*.91+Math.sin(q*3+j)*r*.086;
-  bloom(c,X,Y,r*(.68+.87*rnd(j)),r*(.14+.13*rnd(j*7)),'#bac5d7',a*.102*Math.sin(q*Math.PI));
+ const mobile=w<h, a=step(t,.2,3.8);
+ // Distant fog is painted between the foreground trunks, not over them.
+ const openings=mobile
+  ? [[[.255,0],[1,0],[1,.58],[.87,.65],[.67,.82],[.24,.72],[.255,.53],[.18,.39]],
+     [[.278,.260],[.339,.262],[.333,.523],[.275,.541]],
+     [[.568,.215],[.630,.225],[.612,.534],[.557,.549],[.547,.506]],
+     [[.824,.250],[.867,.248],[.867,.471],[.822,.493]]]
+  : [[[.22,0],[.85,0],[.82,.36],[.95,.79],[.69,.85],[.55,.79],[.35,.74],[.21,.77],[.25,.43]],
+     [[.39,0],[.45,0],[.473,.35],[.50,.70],[.44,.74],[.42,.43]],
+     [[.843,.018],[.872,.033],[.879,.36],[.913,.615],[.881,.63],[.844,.364]]];
+ c.save();c.beginPath();for(const pts of openings)contours(c,w,h,pts);c.clip('evenodd');
+ for(let j=0;j<12;j++){
+  const q=(t*(.038+rnd(j+94)*.023)+rnd(j+34))%1;
+  const X=x+(q-.52)*r*4.25,Y=y+(.25+rnd(j*15))*r*.82+Math.sin(q*3+j)*r*.086;
+  bloom(c,X,Y,r*(.68+.87*rnd(j)),r*(.14+.13*rnd(j*7)),'#bac5d7',a*.15*Math.sin(q*Math.PI));
  }
- const [ex,ey]=d;const X=ex*w,Y=ey*h;
- c.save();c.translate(X,Y);c.rotate(.53);
- bloom(c,0,0,r*.91,r*2.13,'#95afd4',.23*a);c.restore();
+ const [ex,ey]=d;c.translate(ex*w,ey*h);c.rotate(.53);
+ bloom(c,0,0,r*.91,r*2.13,'#95afd4',.20*a);c.restore();
+ bloom(c,w*(mobile?.59:.59)+r*.15*step(t,0,5),h*.8,r*.88,r*.17,'#9eafbc',a*.085);
 }
 function horizon(c,im,t,w,h,[x,y,r]){
  const a=step(t,.51,4.71);
@@ -198,7 +248,7 @@ function horizon(c,im,t,w,h,[x,y,r]){
  water(c,im,t,w,h,[x,y+r*.14,r*.86]);
  bloom(c,x,y-r*.13,r*2.43,r*.16,'#ffd2a2',a*.18);
 }
-const effects=[water,meteor,lightning,fireflies,cloud,tide,eclipse,droplet,forest,horizon];
+const effects=[moonWater,meteor,lightning,fireflies,cloud,tide,eclipse,droplet,forest,horizon];
 const camera=[[.006,-.006,.045],[-.016,-.002,.025],[.013,-.010,.040],[.017,.004,.048],[-.019,-.017,.032],[0,.012,.063],[.005,-.005,.056],[.010,.010,.065],[-.022,.003,.044],[.005,-.011,.040]];
 function film(c,im,t,item,i,p,point){
  const w=p?900:1600,h=p?1600:900,[ax,ay,r,d]=point,[dx,dy,sz]=camera[i];

@@ -87,13 +87,25 @@ function paper(c,img,t,w,h,[u,v,r,rot],plate){
  const K=step(t,1.95,3.37);
  glow(c,x,y,b*.72,b*.53,'#8e9fc2',Math.sin(Math.PI*K)*.34);
 }
-function printer(c,img,t,w,h,[u,v,rx,ry,eX,eY]){
- const p=step(t,.47,1.89),a=Math.sin(Math.PI*step(t,1.87,3.57));
- c.save();c.globalAlpha=p*(1-step(t,1.76,2.08));round(c,u*w,v*h,rx*w,ry*h,2,'#a7a8a3');c.restore();
- const k=step(t,1.80,2.10);
- glow(c,eX*w,eY*h,w*.093,h*.082,'#f3a070',k*(.43+.34*Math.sin(t*9)**2));
- if(k>.0){c.save();c.globalAlpha=k*.89;label(c,'缺紙',eX*w,eY*h,Math.min(w,h)*.029,'#ffdc9a',w*.092);c.restore()}
- glow(c,u*w+rx*w*.5,v*h,w*.12,h*.08,'#9bacc9',.31*a);
+function printer(c,img,t,w,h){
+ const portrait=w<h,S=Math.min(w,h), feed=step(t,.48,1.59)-.11*step(t,1.68,1.84);
+ const x=(portrait?.338:.431)*w,y=(portrait?.546:.625)*h;
+ const paper=(portrait?.195:.107)*w, run=S*(portrait?.078:.057)*feed;
+ if(feed>0){
+  // Four corners stay attached to the slot; projection brings the leading edge onto the tray.
+  const endX=x-run*(portrait?.50:.37),endY=y+run*(portrait?.39:.53);
+  const g=c.createLinearGradient(x,y,endX-3,endY+3);
+  g.addColorStop(0,'#55504b');g.addColorStop(.55,'#ad9e8e');g.addColorStop(1,'#d0bdab');
+  c.save();c.shadowColor='#23160a9c';c.shadowBlur=2.5;c.shadowOffsetY=2;
+  c.fillStyle=g;c.beginPath();c.moveTo(x,y);c.lineTo(x+paper,y+S*.002);c.lineTo(endX+paper*1.035,endY+S*.007);c.lineTo(endX,endY);c.closePath();c.fill();
+  c.shadowColor='transparent';c.strokeStyle='#eadaca';c.lineWidth=1.0;c.beginPath();c.moveTo(endX,endY);c.lineTo(endX+paper*1.035,endY+S*.007);c.stroke();c.restore();
+ }
+ const k=step(t,1.84,2.15);
+ if(k>0){
+  const ax=(portrait?.678:.640)*w,ay=(portrait?.476:.516)*h;
+  glow(c,ax,ay,S*.027,S*.019,'#f8ad65',k*(.44+.32*Math.sin((t-1.84)*7)**2));
+  c.save();c.globalAlpha=k*.87;label(c,'缺紙',(portrait?.681:.669)*w,(portrait?.443:.477)*h,S*.024,'#ffe1af',S*.105);c.restore();
+ }
 }
 function revision(c,img,t,w,h,a){
  printPanel(c,w,h,a,(x,y)=>{

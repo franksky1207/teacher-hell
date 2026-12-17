@@ -103,10 +103,30 @@ function jazz(c,img,t,w,h,[lights,cup]){
  c.restore();
 }
 function disco(c,img,t,w,h,[u,v,r,floor]){
- const R=r*Math.min(w,h),x=u*w,y=v*h;
+ const R=r*Math.min(w,h),x=u*w,y=(w<h?.171:v)*h;
+ // Only the scale of the mirrored tiles changes with longitude. The
+ // silhouette, cable and fixtures stay put; floor dots use this same angle.
+ const angle=t*.73;
+ const radius=R*(w<h?.94:.925),N=24,M=14;
+ c.save();ell(c,x,y,radius,radius);c.clip();
+ for(let row=0;row<M;row++){
+  const yl=-1+2*row/M,yh=-1+2*(row+1)/M;
+  const d=radius*Math.sqrt(Math.max(0,1-((yl+yh)*.5)**2));
+  const py=y+yl*radius,dh=(yh-yl)*radius;
+  for(let i=0;i<N;i++){
+   const a=-1+2*i/N,b=-1+2*(i+1)/N;
+   const q=(a+b)*.5;
+   // Spherical horizontal flow tapers at the rim. Avoid wrapping a
+   // photographed light hotspot across an artificial longitude seam.
+   const bend=.108*Math.sin(angle+q*1.3)*(1-q*q);
+   const srcX=x+Math.max(-.99,Math.min(.99,q+bend))*d,width=(b-a)*d;
+   c.drawImage(img,srcX-width*.5,py,width,dh,x+a*d,py,width+.55,dh+.45);
+  }
+ }
+ c.restore();
  glow(c,x,y,R*2.5,R*2.3,'#a7a7f5',.45*pulse(t,.04,clockBeat(1)));
  for(let i=0;i<39;i++){
-  const ph=i*.328+t*.84,rad=.18+.40*seed(i*4+3);
+  const ph=i*.328+angle,rad=.18+.40*seed(i*4+3);
   const xx=u+Math.cos(ph)*(rad+.062),yy=floor+Math.sin(ph)*rad*.38;
   glow(c,xx*w,yy*h,R*(.15+seed(i)*.26),R*.111,pal[i%pal.length],.43+.16*Math.sin(i+t*1.9));
  }
@@ -172,10 +192,18 @@ function party(c,img,t,w,h,[u,v]){
 }
 function bass(c,img,t,w,h,[u,v,r,lights]){
  const beta=clockBeat(6),R=r*Math.min(w,h),x=u*w,y=v*h,A=step(t,.35,1.06);
- const k=A*pulse(t,.05,beta);
- c.save();ell(c,x,y,R*.8,R*.81);c.clip();c.translate(x,y);c.scale(1+k*.037,1+k*.037);
- c.drawImage(img,x-R,y-R,R*2,R*2,-R,-R,R*2,R*2);c.restore();
- glow(c,x,y,R*1.9,R*1.4,'#ad8be1',k*.53);
+ // The dust cap flexes in and returns on each audio beat; neither
+ // speaker cabinet nor outer suspension doubles or scales.
+ const phase=((t-.12)%beta+beta)%beta;
+ const k=A*Math.sin(phase/beta*Math.PI*4)*Math.exp(-phase*18);
+ const portrait=w<h,rx=R*(portrait?.285:.318),ry=R*(portrait?.325:.33);
+ const cx=x+(portrait?1:-31),cy=y+(portrait?5:49);
+ const boost=1+k*.064;
+ c.save();ell(c,cx,cy,rx*1.07,ry*1.07);c.clip();
+ c.translate(cx,cy);c.scale(boost,boost);
+ c.drawImage(img,cx-rx*1.20,cy-ry*1.20,rx*2.4,ry*2.4,-rx*1.20,-ry*1.20,rx*2.4,ry*2.4);
+ c.restore();
+ glow(c,x,y,R*1.9,R*1.4,'#ad8be1',Math.max(0,k)*.39);
  for(let j=0;j<lights.length;j++){
   const [u,v]=lights[j],a=pulse(t,j*.11,beta)*step(t,1.22+j*.08,2.62);
   beam(c,u*w,v*h,u*w+w*.11*Math.cos(j+t),h*.09,w*.10,pal[j%5],a*.52);
@@ -187,6 +215,18 @@ function fireworks(c,img,t,w,h,[point1,point2,point3]){
   const x=u*w,y=v*h,R=size*Math.min(w,h),z=t-T;if(z<-.32||z>1.82)continue;
   if(z<0){glow(c,x,y-z*h*.31,4,12,'#ffd19c',.75);continue}
   glow(c,x,y,R*.87,R*.65,pal[mode],Math.exp(-z*5)*.78);
+  // Reflected light arrives on the same burst, broken into horizontal
+  // strips by moving water. It cannot illuminate the railing as a texture.
+  const horizon=w<h?.594:.662;
+  c.save();c.beginPath();c.moveTo(.14*w,(horizon-.001)*h);c.lineTo(w,(horizon-.001)*h);
+  c.lineTo(w,(w<h?.635:.773)*h);c.lineTo(.14*w,(w<h?.618:.710)*h);c.closePath();c.clip();
+  const flash=(1-Math.exp(-z*35))*Math.exp(-z*2.6);
+  for(let i=0;i<15;i++){
+   const X=x+Math.sin(1.8*i+z*8)*R*.32,Y=(horizon+.003+i*(w<h?.0025:.0044))*h;
+   const span=R*(.12+seed(i+mode*14)*.37)*(.7+i*.024);
+   glow(c,X,Y,span,1.3+1.3*seed(i),pal[(mode+i%2)%pal.length],flash*(.28+.39*seed(i+23)));
+  }
+  c.restore();
   for(let j=0;j<72;j++){
    const phi=j/72*tau+seed(mode)*.24,a=seed(j*7+mode),X=Math.cos(phi),Y=Math.sin(phi);
    const scale=(1-Math.exp(-z*2.8))*R*(.52+a*.61);

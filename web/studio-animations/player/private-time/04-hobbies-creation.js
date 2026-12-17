@@ -140,26 +140,33 @@ function hobbyInstall(c,im,t,w,h,kind){
  }
 }
 function fitPart(c,im,t,w,h){hobbyInstall(c,im,t,w,h,'model');}
-function watercolor(c,im,t,w,h,[x,y,r,d]){
-  const k=segment(t,.30,3.34);
-  if(k<.005)return;
-  c.save();
-  try{
-   c.globalCompositeOperation='multiply';
-   for(let pass=0;pass<2;pass++){
-    const direction=pass?-1:1, originX=x-direction*r*.49*(1-.61*k),originY=y+direction*r*.09;
-    for(let j=0;j<24;j++){
-     const theta=pi2*noise(j+pass*95),sz=r*(.045+.175*noise(j+36)),spread=r*(.18+.60*noise(j+63))*k;
-     const xx=originX+Math.cos(theta)*spread,yy=originY+Math.sin(theta)*spread*.46 + .10*r*Math.sin(j*.69+pass);
-     const crest=segment(k,noise(j+122)*.40,.63+noise(j+122)*.37);
-     if(crest===0)continue;
-     const g=c.createRadialGradient(xx,yy,0,xx,yy,sz);
-     g.addColorStop(0,pass?'#456be333':'#de51492b');g.addColorStop(.48,pass?'#6475c920':'#ef6d5c20');g.addColorStop(1,'transparent');
-     c.globalAlpha=crest*.61;
-     shape(c,xx,yy,sz,sz*.74,g);
-    }
+function watercolor(c,im,t,w,h,[x,y,r]){
+ const k=segment(t,.30,3.34);
+ if(k<=0)return;
+ const portrait=w===900;
+ const paper=new Path2D(portrait?'M0 804 L516 640 L915 1241 L207 1489 L0 1220Z':'M292 421 L1074 325 L1295 711 L359 839Z');
+ c.save();c.clip(paper);
+ c.globalCompositeOperation='multiply';
+ for(let bank=0;bank<2;bank++){
+  for(let j=0;j<17;j++){
+   const seed=j+31*bank,delay=noise(seed+11)*.48;
+   const bloom=segment(k,delay,Math.min(1,delay+.56));
+   if(!bloom)continue;
+   const side=bank?1:-1,center=x+side*r*(.36+.54*noise(seed+2)),cy=y+r*(noise(seed+54)-.52)*1.14;
+   const R=r*(.055+noise(seed+6)*.16)*(.24+.76*bloom);
+   const color=c.createRadialGradient(center,cy,R*.04,center,cy,R*1.28);
+   color.addColorStop(0,bank?'#6b82dc4d':'#de645342');
+   color.addColorStop(.54,bank?'#8195de34':'#ed836d32');color.addColorStop(1,'transparent');
+   c.globalAlpha=bloom*.64;c.fillStyle=color;c.beginPath();
+   for(let n=0;n<=36;n++){
+    const theta=n*pi2/36,edge=1+.17*Math.sin(theta*3+seed)+.12*Math.sin(theta*5-seed*.7)+.07*Math.cos(theta*7+seed*.32);
+    const px=center+Math.cos(theta)*R*edge,py=cy+Math.sin(theta)*R*edge*.68;
+    if(n)c.lineTo(px,py);else c.moveTo(px,py);
    }
-  }finally{c.restore();}
+   c.closePath();c.fill();
+  }
+ }
+ c.restore();
 }
 function darkroom(c,im,t,w,h,[x,y,r,d]){
   const a=segment(t,.72,3.34);
@@ -189,32 +196,53 @@ function darkroom(c,im,t,w,h,[x,y,r,d]){
   }
   c.restore();
 }
-function seedling(c,im,t,w,h,[x,y,r,d]){
-  const a=segment(t,.37,3.5),t0=Math.sin(t*3.1);
-  const [lx,ly,rx,ry]=d;
-  cropPatch(c,im,r*.43,r,[lx*w,ly*h],[lx*w-r*.073*a,ly*h-r*.069*a],a*.66,+.105*a);
-  cropPatch(c,im,r*.36,r*.74,[rx*w,ry*h],[rx*w+r*.075*a,ry*h-r*.093*a],a*.58,-.084*a);
-  const tw=segment(t,1.5,3.24);
-  shape(c,x+r*.24*a,y-r*.17*a,r*.035,r*.053,'#cadae2a3');
-  light(c,x+r*.24*a,y-r*.17*a,r*.30,'#d4eced',tw*.44+.05*t0);
+function seedling(c,im,t,w,h){
+ // A small continuous warp in the terminal leaf section instead of an
+ // alpha-blended duplicate. Seam edges, stem and petiole are pinned.
+ const [ax,ay,ww,hh]=w===900?[430,619,451,247]:[879,281,463,224];
+ const a=segment(t,.37,3.5);
+ if(!a)return;
+ const v=(11*a+Math.sin(t*2.8)*a*2.4)*(w===900?.87:1);
+ const n=26,dx=ww/n;
+ const lens=u=>Math.sin(Math.PI*u)**2;
+ for(let i=0;i<n;i++){
+  const x=ax+i*dx,dy=-v*lens((i+.5)/n);
+  if(Math.abs(dy)<.04)continue;
+  c.drawImage(im,x,ay,dx+.22,hh*.61,x,ay,dx+.22,hh*.61+dy);
+  c.drawImage(im,x,ay+hh*.61,dx+.22,hh*.39,x,ay+hh*.61+dy,dx+.22,hh*.39-dy);
+ }
 }
-function pottery(c,im,t,w,h,[x,y,r,d]){
-  const a=segment(t,.45,3.1),wheelY=y+r*.81,spin=.022*Math.sin(t*5)+.14*segment(t,.30,4);
-  c.save();
-  c.beginPath();c.ellipse(x,wheelY,r*.94,r*.245,0,0,pi2);
-  c.ellipse(x,wheelY-r*.12,r*.59,r*.236,0,0,pi2);
-  c.clip('evenodd');
-  c.translate(x,wheelY);c.scale(1,.34);c.rotate(spin);c.scale(1,1/.34);c.translate(-x,-wheelY);
-  c.globalAlpha=.58*segment(t,.30,.76);
-  c.drawImage(im,0,0,w,h);c.restore();
-  c.save();c.beginPath();c.ellipse(x,y,r*.56,r*.68,0,0,pi2);c.clip();
-  c.globalCompositeOperation='color';
-  const g=c.createLinearGradient(x-r,y-r,x+r,y+r);g.addColorStop(0,'#213f4d');g.addColorStop(.57,'#366d72');g.addColorStop(1,'#b08c61');
-  c.globalAlpha=.67*a;box(c,x-r,y-r,r*2,r*2,g);c.restore();
-  for(let j=0;j<6;j++){
-    const phase=(t*.48+j*.164)%1,x1=x+Math.cos(phase*pi2)*r*.56;
-    if(phase<.5)light(c,x1,y+r*.64,r*.22,'#f9d2a0',.21*Math.sin(phase*pi2));
-  }
+function pottery(c,im,t,w,h){
+ const portrait=w===900;
+ const [cx,cy,rx,ry]=portrait?[453,979,425,114]:[805,672,383,87];
+ const a=segment(t,.31,3.64),spin=.21*a;
+ if(!a)return;
+ // Rotate the exposed wheel grain in the wheel's own tilted plane. The
+ // center and stationary silhouette of the clay remain identical.
+ c.save();shape(c,cx,cy,rx*.94,ry*.94);c.clip();
+ const ring=new Path2D(portrait
+  ?'M32 979 H320 Q331 995 363 1005 H540 Q580 995 586 979 H870 V1100 H32Z'
+  :'M449 674 H683 Q688 681 722 682 H886 Q924 682 932 674 H1170 V762 H449Z');
+ c.clip(ring);
+ c.beginPath();c.ellipse(cx,cy,rx*.91,ry*.91,0,.27,Math.PI-.27);
+ c.ellipse(cx,cy,rx*.52,ry*.52,0,Math.PI-.27,.27,true);c.closePath();c.clip();
+ c.translate(cx,cy);c.scale(1,ry/rx);c.rotate(spin);c.scale(1,rx/ry);c.translate(-cx,-cy);
+ c.globalAlpha=.77*segment(t,.31,.68);c.drawImage(im,0,0,w,h);
+ for(let j=0;j<22;j++){
+  const angle=j*.29,radius=rx*(.60+noise(j+81)*.28),len=.07+noise(j+30)*.24;
+  c.globalAlpha=.12*a;
+  c.strokeStyle=j%2?'#ddaf81':'#513b2f';
+  c.lineWidth=.8+noise(j)*1.6;c.beginPath();c.ellipse(cx,cy,radius,radius*ry/rx,0,angle,angle+len);c.stroke();
+ }
+ c.restore();
+ // Preserve terra-cotta; shallow exposure variation follows the turning
+ // surface, not a sudden blue glaze or a copied clay silhouette.
+ const shift=Math.sin(t*2.6)*rx*.048;
+ const highlight=c.createRadialGradient(cx-rx*.11+shift,cy-ry*.48,0,cx-rx*.11+shift,cy-ry*.48,rx*.12);
+ highlight.addColorStop(0,'#eab18336');highlight.addColorStop(1,'transparent');
+ c.save();
+ c.clip(new Path2D(portrait?'M312 789 Q452 737 584 789 L579 935 Q558 987 520 989 H388 Q334 977 318 930Z':'M667 415 Q804 377 943 412 Q941 595 890 653 Q808 688 710 654 Q666 613 667 415Z'));
+ c.globalAlpha=a*.55;box(c,0,0,w,h,highlight);c.restore();
 }
 function cottage(c,im,t,w,h,d){
   hobbyInstall(c,im,t,w,h,'cottage');

@@ -108,20 +108,31 @@ function paper(c,t,aspect){
  if(moment>0&&moment<1)fill(c,0,540*moment,1000,50,`rgba(65,72,66,${.22*scan})`);
 }
 function blocks(c,t){
- fill(c,0,0,1000,600,'#14223b');const colors=['#dcab64','#5a99bb','#9982be','#72b09f','#d07f8b'];
- const y=span(t,.52,2.15),flash=span(t,2.12,2.22)*(1-span(t,2.24,2.59)),gone=span(t,2.3,2.75);
- const sx=290,sy=21,k=42;
+ fill(c,0,0,1000,600,'#14223b');
+ const colors=['#dcab64','#5a99bb','#9982be','#72b09f','#d07f8b'];
+ const sx=290,sy=21,k=42,settled=t>=2.15,stackHeight=[2,3,5,3,2,0,0,3,4,2];
  for(let xx=0;xx<10;xx++)for(let yy=0;yy<13;yy++)fill(c,sx+xx*k,sy+yy*k,k-2,k-2,'#1c2e4a');
- c.save();c.globalAlpha=1-gone;
+ const cell=(xx,yy,color)=>fill(c,sx+xx*k,sy+yy*k,k-3,k-3,color);
+ const fallA=span(t,2.43,2.57),fallB=span(t,2.72,2.86);
  for(let yy=8;yy<=12;yy++)for(let xx=0;xx<10;xx++){
-  if((xx===5||xx===6)||(yy<=10&&seed(yy*20+xx)<.65))continue;
-  fill(c,sx+xx*k,sy+yy*k,k-3,k-3,colors[(xx+yy)%5]);
+  if(yy<=10&&yy<13-stackHeight[xx])continue;
+  if(!settled&&yy>=11&&(xx===5||xx===6))continue;
+  if(yy>=11){
+   const start=yy===12?2.26:2.59,end=yy===12?2.43:2.72;
+   if(t>=end)continue;
+   const flash=span(t,start,start+.05)*(1-span(t,end-.05,end));
+   const color=xx===5||xx===6?'#f2dd82':colors[(xx+yy)%5];
+   cell(xx,yy+(yy===11?fallA:0),color);
+   if(flash){c.save();c.globalAlpha=flash*.89;cell(xx,yy+(yy===11?fallA:0),'#fff0a8');c.restore();}
+  }else cell(xx,yy+fallA+fallB,colors[(xx+yy)%5]);
  }
- const yy=(1+y*10)*k+sy,xx=sx+(3+2*span(t,.42,1.25))*k;
- for(const [a,b] of [[0,0],[1,0],[0,1],[1,1]])fill(c,xx+a*k,yy+b*k,k-3,k-3,'#f2dd82');
- c.restore();
- c.save();c.globalAlpha=flash;fill(c,sx,sy+11*k,420,k*2,'#fff0a8');c.restore();
- label(c,gone>.7?'2640':'2040',840,305,65,'#9cdeeb');label(c,'SCORE',839,239,32,'#7a97b0');
+ if(!settled){
+  // Finish the sideways correction before the piece reaches the stack.
+  const y=1+span(t,.52,2.15)*10,x=3+2*span(t,.42,1.25);
+  for(const [a,b] of [[0,0],[1,0],[0,1],[1,1]])cell(x+a,y+b,'#f2dd82');
+ }
+ label(c,t>=2.72?'2640':t>=2.43?'2340':'2040',840,305,65,'#9cdeeb');
+ label(c,'SCORE',839,239,32,'#7a97b0');
 }
 function album(c,t,aspect){
   fill(c,0,0,1000,600,'#162332');
@@ -164,7 +175,12 @@ function save(c,t){
  label(c,'LOADING',500,395,38,'#adbed1');c.restore();
 }
 function concert(c,t){
- fill(c,0,0,1000,600,`rgba(10,9,31,${.32+.14*Math.sin(t*6)**2})`);
+ // Tame the fixed highlights in the upper screen only. Keep the original
+ // live stage, monitor reflections, casement and keyboard as photographed.
+ const shade=c.createLinearGradient(0,0,0,600);
+ shade.addColorStop(0,'rgba(12,10,31,.90)');shade.addColorStop(.46,'rgba(12,10,31,.78)');
+ shade.addColorStop(.78,'rgba(13,12,32,.26)');shade.addColorStop(1,'transparent');
+ fill(c,0,0,1000,600,shade);
  for(let i=0;i<4;i++){
   const a=t-(.70+i*.94);if(a<0||a>1.16)continue;
   const x=170+seed(i+66)*690,y=95+seed(i+72)*190;
@@ -175,7 +191,7 @@ function concert(c,t){
    path(c,[[x1-Math.cos(theta)*tail,y1-Math.sin(theta)*tail],[x1,y1]],`hsla(${[326,53,192,300][i]+j%9},85%,73%,${Math.sin(Math.PI*a/1.16)*.75})`,3+seed(j)*2);
   }
  }
- for(let i=0;i<28;i++)fill(c,30+i*13,550,9,(10+seed(i+t*5)*26)*-1,'#a2ced1');
+ for(let i=0;i<28;i++)fill(c,30+i*13,550,9,-(10+26*seed(i)*(.42+.58*Math.sin(4*t+i*.64)**2)),'#a2ced1');
 }
 function clearDesktop(c,t){
  const boxes=[[65,70,470,294],[445,146,460,286],[224,261,491,258]];

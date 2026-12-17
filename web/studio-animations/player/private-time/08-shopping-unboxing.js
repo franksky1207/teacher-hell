@@ -32,21 +32,21 @@ function filmPatch(c,img,x,y,a,b,X,Y,zoom,rot,alpha){
  c.drawImage(img,x-a,y-b,a*2,b*2,-a,-b,a*2,b*2);c.restore();
 }
 function parcel(c,img,t,w,h,[u,v,r,angle,source]){
- const x=u*w,y=v*h,s=r*Math.min(w,h), open=time(t,.49,1.94);
+ const x=u*w,y=v*h,s=r*Math.min(w,h);
+ const open=time(t,.52,1.41);
  if(open<1&&source){
-  const [a,b,f,g]=source;
-  const reach=(1-open)**.68;
-  c.save();c.translate(x,y-s*.12);c.rotate(angle-(1-reach)*.13);
+  const [a,b,f,g]=source, reach=Math.cos(open*Math.PI*.5);
+  c.save();c.translate(x,y-s*.15);c.rotate(angle);
   c.beginPath();c.moveTo(-s*.84,-s*.12);c.lineTo(s*.77,-s*.19);
-  c.lineTo(s*.75+s*.16*reach,s*(.11+.78*reach));c.lineTo(-s*.81+s*.13*reach,s*(.16+.75*reach));c.closePath();c.clip();
-  c.globalAlpha=(1-time(open,.67,1))*.995;
-  c.drawImage(img,a*w,b*h,f*w,g*h,-s*.95,-s*.29,s*2.05,s*(.55+.69*reach));
-  const shade=c.createLinearGradient(0,-s*.24,0,s*.92);
-  shade.addColorStop(0,'#8d654534');shade.addColorStop(.54,'#7a50382c');shade.addColorStop(1,'#2017166b');
-  paintBox(c,-s*.95,-s*.29,s*2.05,s*1.37,shade);
+  c.lineTo(s*.77+s*.14*reach,-s*.19+s*.98*reach);c.lineTo(-s*.84+s*.11*reach,-s*.12+s*1.03*reach);c.closePath();c.clip();
+  c.drawImage(img,a*w,b*h,f*w,g*h,-s*.88,-s*.23,s*1.88,s*(.15+reach*1.13));
+  const shade=c.createLinearGradient(0,-s*.24,0,s*.86);
+  shade.addColorStop(0,'#694b343f');shade.addColorStop(1,'#20171655');
+  paintBox(c,-s*.94,-s*.30,s*2.02,s*1.44,shade);
+  line(c,-s*.84+s*.11*reach,-s*.12+s*1.03*reach,s*.77+s*.14*reach,-s*.19+s*.98*reach,s*.009,'#7e5a39');
   c.restore();
  }
- const light=time(t,2.02,2.76);
+ const light=time(t,1.43,2.35);
  lamp(c,x,y+s*.26,s*.88,s*.78,'#f4b77d',.57*light);lamp(c,x,y+s*.71,s*1.15,s*.29,'#e0a46f',.22*light);
 }
 function keys(c,img,t,w,h,[x,y,sx,sy,skew]){
@@ -78,18 +78,17 @@ function glaze(c,img,t,w,h,[u,v,r]){
 }
 function shoes(c,img,t,w,h,coords){
  const flip=time(t,.47,1.63),spot=time(t,1.69,3.58);
- for(const [i,[u,v,r]] of coords.entries()){
+ for(const [u,v,r] of coords){
   const x=u*w,y=v*h,s=r*Math.min(w,h);
   lamp(c,x,y-s*.1,s*1.13,s*.71,'#565061',(1-flip)*.67,'multiply');
   lamp(c,x+(spot-.52)*s*.54,y,s*.80,s*.37,'#f5d2a9',.43*Math.sin(Math.PI*spot)*flip);
  }
- const a=time(t,1.56,2.28)*(1-time(t,3.19,4.32));
- if(a>0){
-   const [u,v]=coords.at(-1),s=time(t,1.63,3.27),z=1.62+s*.18;
-   c.save();c.globalAlpha=a;
-   c.drawImage(img,w*Math.max(0,Math.min(1-1/z,u-.5/z)),h*Math.max(0,Math.min(1-1/z,v-.5/z)),w/z,h/z,0,0,w,h);
-   lamp(c,w*.49,h*.57,w*.35,h*.30,'#f0c78d',.22*Math.sin(Math.PI*s));
-   c.restore();
+ // A cut to a detail, then a cut back: the shoes never occupy two scales in one frame.
+ if(t>=1.57&&t<3.58){
+  const [u,v]=coords.at(-1),s=time(t,1.63,3.27),z=1.49+s*.16;
+  c.save();c.resetTransform();
+  c.drawImage(img,w*Math.max(0,Math.min(1-1/z,u-.5/z)),h*Math.max(0,Math.min(1-1/z,v-.5/z)),w/z,h/z,0,0,w,h);
+  c.restore();
  }
 }
 function stationery(c,img,t,w,h,coords){
@@ -138,12 +137,19 @@ function organizer(c,img,t,w,h,coords,plate){
  }
  c.restore();
 }function flowers(c,img,t,w,h,coords){
- const k=time(t,.49,3.68);
  for(const [i,[u,v,r]] of coords.entries()){
-  const t0=time(t,.53+i*.19,2.72+i*.095),x=u*w,y=v*h,s=r*Math.min(w,h);
-  const scale=1+.10*t0;
-  filmPatch(c,img,x,y,s*.75,s*1.05,x+(u-.5)*s*.12*t0,y-s*.071*t0,scale,.035*Math.sin(i+t)*t0,t0*.68);
-  lamp(c,x,y,s*.77,s*.66,['#eab184','#efafc0','#edcd96'][i%3],Math.sin(Math.PI*k)*.30);
+  const onset=time(t,.62+i*.14,1.42+i*.14),end=time(t,3.35,4.20);
+  const x=u*w,y=v*h,s=r*Math.min(w,h),A=s*.72,B=s*.88;
+  if(!onset||end>=1)continue;
+  // A single local texture warp displaces the painted petal, not an overlaid second bloom.
+  const motion=onset*(1-end)*Math.sin((t-.58)*2+i*.61);
+  c.save();c.beginPath();c.ellipse(x,y,A,B,0,0,tau);c.clip();
+  const dy=Math.max(2,Math.ceil(B/24));
+  for(let j=Math.floor(y-B);j<y+B;j+=dy){
+   const est=(j-y)/B, dx=Math.max(0,1-est*est)*motion*s*.045;
+   c.drawImage(img,x-A-dx,j,A*2,dy,x-A,j,A*2,dy);
+  }
+  c.restore();
  }
 }
 function book(c,img,t,w,h,[u,v,r,flip]){

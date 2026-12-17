@@ -1,0 +1,1042 @@
+import {privateTimeLayer} from "../../../private-time-layer.r-5840387379504759.js";
+// Standalone P-23 time-based shots; no registration or game side effects.
+const shots = [
+  ["P23-08-01", "期待已久的包裹", "總算送到了。", [0.505, 0.531, 0.35, 0.015, [0.327, 0.041, 0.37, 0.352]], [0.483, 0.565, 0.395, -0.042, [0.193, 0.275, 0.521, 0.15]]],
+  ["P23-08-02", "新鍵盤試光", "這錢花得還算值得。", [0.294, 0.503, 0.04, 0.063, -0.018], [0.303, 0.526, 0.039, 0.04, -0.039]],
+  ["P23-08-03", "超市買回的水果", "挑得不錯。", [[0.376, 0.568, 0.116], [0.503, 0.671, 0.107], [0.607, 0.616, 0.111], [0.77, 0.588, 0.094]], [[0.307, 0.537, 0.108], [0.526, 0.662, 0.106], [0.762, 0.638, 0.123], [0.454, 0.542, 0.099]]],
+  ["P23-08-04", "新杯子的釉色", "比照片還好看。", [0.554, 0.593, 0.307], [0.417, 0.575, 0.365]],
+  ["P23-08-05", "鞋盒裡的新鞋", "明天換雙新的。", [[0.579, 0.566, 0.22], [0.529, 0.596, 0.39]], [[0.518, 0.56, 0.259], [0.595, 0.578, 0.412]]],
+  ["P23-08-06", "文具店的戰利品", "本來只想買一支筆。", [[0.336, 0.343, 0.104], [0.507, 0.518, 0.118], [0.772, 0.513, 0.105], [0.573, 0.689, 0.128], [0.649, 0.768, 0.094]], [[0.537, 0.308, 0.114], [0.7, 0.474, 0.098], [0.561, 0.679, 0.111], [0.611, 0.735, 0.105], [0.201, 0.751, 0.09]]],
+  ["P23-08-07", "耳機開箱", "終於不用再忍雜音。", [0.506, 0.557, 0.232, 0.516, 0.681], [0.467, 0.557, 0.286, 0.499, 0.607]],
+  ["P23-08-08", "買到合適的收納盒", "尺寸剛剛好。", [[0.32, 0.59], [0.67, 0.43], [0.86, 0.55], [0.837, 0.746], [0.461, 0.886], [0.293, 0.781]], [[0.256, 0.528], [0.638, 0.479], [0.876, 0.552], [0.888, 0.635], [0.551, 0.701], [0.296, 0.617]]],
+  ["P23-08-09", "新鮮花束", "買花也不必有理由。", [[0.451, 0.39, 0.136], [0.566, 0.232, 0.105], [0.65, 0.41, 0.131], [0.367, 0.284, 0.13]], [[0.459, 0.319, 0.101], [0.639, 0.401, 0.091], [0.339, 0.495, 0.11], [0.649, 0.536, 0.105], [0.79, 0.476, 0.091]]],
+  ["P23-08-10", "二手書的好品相", "比預期保存得好多了。", [0.579, 0.658, 0.388, -0.08], [0.586, 0.588, 0.332, 0.07]],
+];
+const curve=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
+const time=(t,a,b)=>curve((t-a)/(b-a));
+const tau=Math.PI*2;
+const rand=i=>{const z=Math.sin(i*18.673+29.14)*44011.839;return z-Math.floor(z)};
+function paintBox(c,x,y,w,h,fill){c.fillStyle=fill;c.fillRect(x,y,w,h)}
+function ellipse(c,x,y,a,b,fill){if(a<=0||b<=0)return;c.beginPath();c.ellipse(x,y,a,b,0,0,tau);if(fill){c.fillStyle=fill;c.fill()}}
+function lamp(c,x,y,rx,ry,ink,a=1,m='screen'){
+ if(a<=0||rx<=0||ry<=0)return;
+ c.save();c.translate(x,y);c.scale(rx,ry);c.globalAlpha*=a;c.globalCompositeOperation=m;
+ const g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,ink);g.addColorStop(.20,ink);g.addColorStop(1,'transparent');
+ ellipse(c,0,0,1,1,g);c.restore();
+}
+function line(c,x,y,a,b,w,color){
+ c.strokeStyle=color;c.lineWidth=w;c.lineCap='round';c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.stroke();
+}
+function filmPatch(c,img,x,y,a,b,X,Y,zoom,rot,alpha){
+ if(alpha<=0||a<=0||b<=0)return;
+ c.save();c.translate(X,Y);c.rotate(rot);c.scale(zoom,zoom);ellipse(c,0,0,a,b);c.clip();c.globalAlpha*=alpha;
+ c.drawImage(img,x-a,y-b,a*2,b*2,-a,-b,a*2,b*2);c.restore();
+}
+function parcel(c,img,t,w,h,[u,v,r,angle,source]){
+ const x=u*w,y=v*h,s=r*Math.min(w,h);
+ const open=time(t,.52,1.41);
+ if(open<1&&source){
+  const [a,b,f,g]=source, reach=Math.cos(open*Math.PI*.5);
+  c.save();c.translate(x,y-s*.15);c.rotate(angle);
+  c.beginPath();c.moveTo(-s*.84,-s*.12);c.lineTo(s*.77,-s*.19);
+  c.lineTo(s*.77+s*.14*reach,-s*.19+s*.98*reach);c.lineTo(-s*.84+s*.11*reach,-s*.12+s*1.03*reach);c.closePath();c.clip();
+  c.drawImage(img,a*w,b*h,f*w,g*h,-s*.88,-s*.23,s*1.88,s*(.15+reach*1.13));
+  const shade=c.createLinearGradient(0,-s*.24,0,s*.86);
+  shade.addColorStop(0,'#694b343f');shade.addColorStop(1,'#20171655');
+  paintBox(c,-s*.94,-s*.30,s*2.02,s*1.44,shade);
+  line(c,-s*.84+s*.11*reach,-s*.12+s*1.03*reach,s*.77+s*.14*reach,-s*.19+s*.98*reach,s*.009,'#7e5a39');
+  c.restore();
+ }
+ const light=time(t,1.43,2.35);
+ lamp(c,x,y+s*.26,s*.88,s*.78,'#f4b77d',.57*light);lamp(c,x,y+s*.71,s*1.15,s*.29,'#e0a46f',.22*light);
+}
+function keys(c,img,t,w,h,[x,y,sx,sy,skew]){
+ const phase=time(t,.62,3.0);
+ for(let row=0;row<4;row++)for(let i=0;i<13;i++){
+  const a=curve((phase-(i+row*.63)/16)*5);
+  const xx=(x+i*sx+row*skew)*w,yy=(y+row*sy+i*skew*.17)*h;
+  const hue=196+i*3.4+row*4;
+  lamp(c,xx,yy,sx*w*.56,sy*h*.52,`hsl(${hue},58%,62%)`,a*.77);
+ }
+}
+function fruit(c,img,t,w,h,coords){
+ const mix=time(t,.47,3.43);
+ for(const [i,[u,v,r]] of coords.entries()){
+  const a=time(t,.78+i*.19,1.17+i*.32),s=r*Math.min(w,h),x=u*w+(mix-.5)*s*.84,y=v*h;
+  lamp(c,x,y,s*.63,s*.44,['#ffdbc0','#fcda91','#f6c28f','#f2d7ba'][i%4],Math.sin(Math.PI*a)*.74+a*.20);
+  for(let j=0;j<5;j++){
+   const px=x+(rand(j+i*7)-.5)*s*.64,py=y+(rand(j*3+i)-.4)*s*.44;
+   ellipse(c,px,py,s*.014,s*.022,`rgba(247,236,219,${a*.72})`);
+  }
+ }
+}
+function glaze(c,img,t,w,h,[u,v,r]){
+ const x=u*w,y=v*h,s=r*Math.min(w,h),k=time(t,.63,3.74);
+ c.save();ellipse(c,x,y,s*.67,s*.51);c.clip();
+ lamp(c,x+s*(k-.60)*1.23,y,s*.46,s*.64,'#acd7d4',Math.sin(Math.PI*k)*.76);
+ lamp(c,x+s*.41,y+s*.24,s*.22,s*.40,'#ffd185',k*.38);
+ c.restore();
+}
+function shoes(c,img,t,w,h,coords){
+ const flip=time(t,.47,1.63),spot=time(t,1.69,3.58);
+ for(const [u,v,r] of coords){
+  const x=u*w,y=v*h,s=r*Math.min(w,h);
+  lamp(c,x,y-s*.1,s*1.13,s*.71,'#565061',(1-flip)*.67,'multiply');
+  lamp(c,x+(spot-.52)*s*.54,y,s*.80,s*.37,'#f5d2a9',.43*Math.sin(Math.PI*spot)*flip);
+ }
+ // A cut to a detail, then a cut back: the shoes never occupy two scales in one frame.
+ if(t>=1.57&&t<3.58){
+  const [u,v]=coords.at(-1),s=time(t,1.63,3.27),z=1.49+s*.16;
+  c.save();c.resetTransform();
+  c.drawImage(img,w*Math.max(0,Math.min(1-1/z,u-.5/z)),h*Math.max(0,Math.min(1-1/z,v-.5/z)),w/z,h/z,0,0,w,h);
+  c.restore();
+ }
+}
+function stationery(c,img,t,w,h,coords){
+ for(const [i,[u,v,r]] of coords.entries()){
+  const k=time(t,.51+i*.26,1.20+i*.29),x=u*w,y=v*h,s=r*Math.min(w,h);
+  lamp(c,x,y,s*.72,s*.45,'#645262',.43*(1-k),'multiply');
+  lamp(c,x,y,s*.61,s*.27,'#ffdeb0',Math.sin(Math.PI*k)*.72);
+  if(k>.02&&k<.98){
+   const a=Math.sin(Math.PI*k);
+   line(c,x-s*.08,y,x+s*.08,y,1.5,`rgba(255,242,208,${a*.71})`);
+   line(c,x,y-s*.08,x,y+s*.08,1.5,`rgba(255,242,208,${a*.71})`);
+  }
+ }
+}
+function earbuds(c,img,t,w,h,[u,v,r,ex,ey]){
+ const k=time(t,.47,1.42),x=u*w,y=v*h,s=r*Math.min(w,h),a=time(t,1.48,2.07);
+ lamp(c,x,y,s*1.1,s*.78,'#8f85b8',.31*k);
+ const X=ex*w,Y=ey*h;
+ c.save();c.globalAlpha=a;ellipse(c,X,Y,s*.033,s*.020,'#b0e2c9');c.restore();
+ lamp(c,X,Y,s*.27,s*.21,'#7dddba',.62*a);
+}
+function organizer(c,img,t,w,h,coords,plate){
+ if(!plate?.complete||!plate.naturalWidth)return;
+ const P=w<h,k=time(t,.61,2.46),fall=time(t,2.46,2.95);
+ // Hold the outer box in world space. Remove only the divider tray and
+ // reconstruct its transmissive walls as strokes, rather than moving table pixels.
+ const poly=points=>{c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x*w,y*h):c.moveTo(x*w,y*h));c.closePath()};
+ c.drawImage(plate,0,0,w,h);
+ const base=P?[[.263,.528],[.635,.478],[.878,.551],[.548,.628]]:[[.322,.591],[.677,.43],[.860,.554],[.461,.727]];
+ const dest=P?[[.092,.333],[.587,.280],[.736,.325],[.226,.403]]:[[.18,.374],[.535,.292],[.622,.341],[.263,.446]];
+ const points=base.map(([x,y],i)=>[x+(dest[i][0]-x)*k,y+(dest[i][1]-y)*k+.025*fall]);
+ const side=P?.045:.068;
+ const lerp=(a,b,f)=>a.map((x,i)=>x+(b[i]-x)*f);
+ function edge(a,b,ink,n){
+  c.beginPath();c.moveTo(a[0]*w,a[1]*h);c.lineTo(b[0]*w,b[1]*h);c.strokeStyle=ink;c.lineWidth=n;c.stroke()
+ }
+ c.save();
+ for(let j=0;j<4;j++){
+  const a=points[j],b=points[(j+1)%4],A=[a[0],a[1]+side],B=[b[0],b[1]+side];
+  poly([a,b,B,A]);c.fillStyle=j>=2?'#f2fbff18':'#b8e9ff0d';c.fill();
+  edge(A,B,'#fff1cf88',3);edge(a,A,'#f2fcffbf',2);edge(a,b,'#fff6deee',2.8);
+ }
+ for(const q of [.25,.5,.75]){
+  edge(lerp(points[0],points[1],q),lerp(points[3],points[2],q),'#f1faff9c',2);
+  edge(lerp(points[0],points[3],q),lerp(points[1],points[2],q),'#f1faff82',2);
+ }
+ c.restore();
+}function flowers(c,img,t,w,h,coords){
+ for(const [i,[u,v,r]] of coords.entries()){
+  const onset=time(t,.62+i*.14,1.42+i*.14),end=time(t,3.35,4.20);
+  const x=u*w,y=v*h,s=r*Math.min(w,h),A=s*.72,B=s*.88;
+  if(!onset||end>=1)continue;
+  // A single local texture warp displaces the painted petal, not an overlaid second bloom.
+  const motion=onset*(1-end)*Math.sin((t-.58)*2+i*.61);
+  c.save();c.beginPath();c.ellipse(x,y,A,B,0,0,tau);c.clip();
+  const dy=Math.max(2,Math.ceil(B/24));
+  for(let j=Math.floor(y-B);j<y+B;j+=dy){
+   const est=(j-y)/B, dx=Math.max(0,1-est*est)*motion*s*.045;
+   c.drawImage(img,x-A-dx,j,A*2,dy,x-A,j,A*2,dy);
+  }
+  c.restore();
+ }
+}
+function book(c,img,t,w,h,[u,v,r,flip]){
+ const a=time(t,.48,2.24),b=time(t,1.79,3.63),x=u*w,y=v*h,s=r*Math.min(w,h);
+ c.save();c.translate(x,y);c.rotate(flip);
+ if(a<1){
+  const point=s*(1-2*a);
+  const g=c.createLinearGradient(point-s*.31,0,point+s*.29,0);
+  g.addColorStop(0,'#a77a5a26');g.addColorStop(.40,'#e3c9a186');g.addColorStop(.77,'#98755d8a');g.addColorStop(1,'transparent');
+  ellipse(c,point,0,s*.56,s*.77,g);
+ }
+ lamp(c,s*(b-.30),0,s*1.3,s*.54,'#f1c99a',.39*Math.sin(Math.PI*b));
+ c.restore();
+}
+const effect=[parcel,keys,fruit,glaze,shoes,stationery,earbuds,organizer,flowers,book];
+const camera=[[.011,-.006,.044],[-.023,.003,.047],[.017,-.009,.035],[.020,-.013,.055],[.013,-.012,.046],[-.017,.002,.039],[.008,-.010,.061],[.013,-.006,.041],[.018,.014,.039],[-.020,-.009,.049]];
+function frame(c,img,t,item,n,p,a,plate){
+ const w=p?900:1600,h=p?1600:900,[dx,dy,zz]=camera[n],k=time(t,0,5),z=1.047+zz*k;
+ c.save();
+ try{
+  c.resetTransform();c.save();try{c.translate(w/2+dx*w*(k-.5),h/2+dy*h*(k-.5));c.scale(z,z);c.translate(-w/2,-h/2);c.drawImage(img,0,0,w,h);effect[n](c,img,t,w,h,a,plate);}finally{c.restore();}
+  const impact=time(t,[2.76,2.62,2.58,2.87,2.63,2.70,2.75,2.79,2.66,2.72][n],3.67);
+  if(impact>0){
+   const shade=c.createLinearGradient(0,h*.73,0,h);shade.addColorStop(0,'transparent');shade.addColorStop(1,'#10091be2');
+   c.globalAlpha=impact*.8;paintBox(c,0,h*.73,w,h*.27,shade);
+   c.globalAlpha=impact;c.textAlign='center';c.textBaseline='middle';c.shadowColor='#110a18';c.shadowBlur=7;c.shadowOffsetY=3;c.fillStyle='#fff5e6';
+   c.font=(p?41:38)+'px "Songti TC","Noto Serif CJK TC",serif';c.fillText(item.caption,w/2,h*.878+7*(1-impact),w*.94);
+  }
+ }finally{c.restore();}
+}
+export const shoppingUnboxing=shots.flatMap((r,i)=>{
+ if(!r)return [];
+ const [id,title,caption,desktop,mobile]=r,item={id,title,caption,seconds:5};
+ for(const[l,a] of Object.entries({desktop,mobile})){
+  const asset=i===7?'storage-clean':null;
+  const src=new URL(`../../../assets/private-time/${l}/08-shopping-unboxing/${id.toLowerCase()}.webp`,import.meta.url).href;
+  const drawShot=(c,img,t,plate)=>frame(c,img,Math.max(0,Math.min(t,5)),item,i,l==='mobile',a,plate);
+  item[l]=asset?privateTimeLayer(src,new URL(`../../../assets/private-time/${l}/08-shopping-unboxing/layers/${asset}.webp`,import.meta.url).href,drawShot):{src,paint:drawShot};
+ }
+ return [item];
+});
+// Standalone P-23 time-based shots; no registration or game side effects.
+const shots = [
+  ["P23-10-01", "洗衣口袋的小錢", "意外多了一點零用錢。", [0.411, 0.454, 0.088, 0.192], [0.402, 0.52, 0.088, -0.168]],
+  ["P23-10-02", "發票對中", "咦，居然中了。", [[0.437, 0.327], [0.506, 0.308], [0.679, 0.567], [0.579, 0.615]], [[0.296, 0.342], [0.482, 0.317], [0.784, 0.54], [0.573, 0.59]]],
+  ["P23-10-03", "取消的預約", "突然多了一個晚上。", [[0.406, 0.242], [0.568, 0.241], [0.586, 0.685], [0.397, 0.687]], [[0.337, 0.316], [0.621, 0.311], [0.696, 0.611], [0.364, 0.621]]],
+  ["P23-10-04", "雨停的空檔", "剛好可以出門了。", [0.622, 0.579, 0.307, 0.32], [0.573, 0.457, 0.339, 0.315]],
+  ["P23-10-05", "失物回來了", "還好找回來了。", [0.532, 0.529, 0.247, 0.125, 0.62, 0.585], [0.55, 0.489, 0.293, 0.125, 0.557, 0.592]],
+  ["P23-10-06", "免費升級", "今天居然有這種好事。", [[0.309, 0.376], [0.694, 0.367], [0.713, 0.581], [0.299, 0.591]], [[0.19, 0.455], [0.81, 0.421], [0.844, 0.557], [0.204, 0.589]]],
+  ["P23-10-07", "等待名額釋出", "終於輪到了。", [[0.447, 0.156], [0.57, 0.165], [0.579, 0.674], [0.443, 0.677]], [[0.352, 0.265], [0.667, 0.269], [0.67, 0.598], [0.36, 0.601]]],
+  ["P23-10-08", "抽屜裡的未用禮券", "差點就忘了它。", [0.511, 0.647, 0.312, 0.223, 0.12], [0.538, 0.552, 0.573, 0.214, -0.37]],
+  ["P23-10-09", "好消息的來信", "等了這麼久，總算有消息。", [[0.475, 0.327], [0.789, 0.321], [0.792, 0.584], [0.464, 0.601]], [[0.233, 0.335], [0.778, 0.331], [0.797, 0.558], [0.2, 0.56]]],
+  ["P23-10-10", "買一送一的意外", "剛好省下一筆。", [[0.578, 0.479], [0.683, 0.474], [0.689, 0.549], [0.574, 0.55]], [[0.716, 0.443], [0.888, 0.437], [0.893, 0.492], [0.713, 0.497]]],
+];
+const clamp=(x)=>Math.max(0,Math.min(1,x));
+const ease=(x)=>{x=clamp(x);return x*x*(3-2*x)};
+const s=(t,a,b)=>ease((t-a)/(b-a));
+const tau=Math.PI*2;
+const hash=(i)=>{const x=Math.sin(i*10.38+.51)*43578.529;return x-Math.floor(x)};
+function ell(c,x,y,rx,ry){c.beginPath();c.ellipse(x,y,rx,ry,0,0,tau)}
+function light(c,x,y,rx,ry,color,a){
+ if(a<=0)return;c.save();c.translate(x,y);c.scale(rx,ry);c.globalCompositeOperation='screen';c.globalAlpha*=a;
+ const g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,color);g.addColorStop(.2,color);g.addColorStop(1,'transparent');
+ ell(c,0,0,1,1);c.fillStyle=g;c.fill();c.restore()
+}
+function line(c,x,y,X,Y,color,width){c.strokeStyle=color;c.lineWidth=width;c.lineCap='round';c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()}
+function match(c,x,y,r,alpha,ink='#fee09d'){
+ c.save();c.globalAlpha*=alpha;
+ line(c,x-r*.54,y,x-r*.16,y+r*.39,ink,r*.17);line(c,x-r*.16,y+r*.39,x+r*.58,y-r*.44,ink,r*.17);c.restore();
+}
+function gleam(c,x,y,r,k,ink='#ffe0a7'){
+ if(k<=0)return;const alpha=Math.min(.92,k);light(c,x,y,r*.90,r*.47,ink,alpha);
+ c.save();c.globalAlpha*=alpha;
+ line(c,x-r*.21,y,x+r*.21,y,'#fff1ce',r*.023);
+ line(c,x,y-r*.31,x,y+r*.31,'#fff1ce',r*.018);c.restore();
+}
+function label(c,str,x,y,size,color,max){
+ c.font=`600 ${size}px "Noto Sans CJK TC",sans-serif`;c.fillStyle=color;c.textBaseline='middle';c.textAlign='center';
+ c.fillText(str,x,y,max);
+}
+function panel(c,w,h,box,draw){
+ c.save();
+ if(Array.isArray(box[0])){
+   const [A,B,C,D]=box.map(([u,v])=>[u*w,v*h]);
+   c.beginPath();c.moveTo(...A);c.lineTo(...B);c.lineTo(...C);c.lineTo(...D);c.closePath();c.clip();
+   const x1=((B[0]-A[0])+(C[0]-D[0]))/2,y1=((B[1]-A[1])+(C[1]-D[1]))/2;
+   const x2=((D[0]-A[0])+(C[0]-B[0]))/2,y2=((D[1]-A[1])+(C[1]-B[1]))/2;
+   const a=Math.hypot(x1,y1),b=Math.hypot(x2,y2),x=(A[0]+B[0]+C[0]+D[0])/4,y=(A[1]+B[1]+C[1]+D[1])/4;
+   c.fillStyle='#14242e';c.fillRect(0,0,w,h);
+   c.transform(x1/a,y1/a,x2/b,y2/b,x,y);
+   try{draw(a,b)}finally{c.restore()}
+   return;
+ }
+ const [u,v,rx,ry,rot]=box,a=rx*w,b=ry*h;c.translate(u*w,v*h);c.rotate(rot);
+ c.beginPath();c.roundRect(-a/2,-b/2,a,b,Math.min(a,b)*.065);c.clip();
+ try{draw(a,b)}finally{c.restore()}
+}
+function strip(c,x,y,w,h,color){
+ c.fillStyle=color;c.beginPath();c.roundRect(x,y,w,h,Math.min(w,h)*.18);c.fill()
+}
+function coin(c,img,t,w,h,[u,v,r,turn]){
+ const z=s(t,.53,2.79),disp=s(t,1.07,2.60),a=r*Math.min(w,h),x=u*w,y=v*h;
+ c.save();c.translate(x,y);c.rotate(turn);
+ const k=Math.sin(Math.PI*z),g=c.createLinearGradient(-a*.39,0,a*.67,0);
+ g.addColorStop(0,'transparent');g.addColorStop(.48,'#ffe9bbab');g.addColorStop(1,'transparent');
+ ell(c,0,0,a,a*.56);c.clip();c.globalCompositeOperation='screen';c.fillStyle=g;c.globalAlpha=k;
+ c.fillRect(a*(disp-1.2),-a,a*.83,a*2);c.restore();
+ gleam(c,x+a*.38,y-a*.25,a*.83,Math.sin(Math.PI*s(t,2.12,3.18))*.76);
+}
+function receipt(c,img,t,w,h,a){
+ panel(c,w,h,a,(x,y)=>{
+  const k=s(t,.59,1.65),win=s(t,2.25,2.79);
+  c.fillStyle='#101e26';c.fillRect(-x/2,-y/2,x,y);
+  for(let i=0;i<2;i++){
+   const Y=(i-.5)*y*.48;
+   strip(c,-x*.37,Y-y*.12,x*.74,y*.31,i===0?'#253746':'#31454d');
+   c.save();c.globalAlpha=i===0?1:k;label(c,'407',0,Y+y*.033,Math.min(x,y)*.25,i?'#f5e39b':'#ecddd0',x*.65);c.restore();
+  }
+  if(win>0){c.globalAlpha=win;match(c,x*.33,y*.35,Math.min(x,y)*.12,win);c.globalAlpha=1}
+ });light(c,a[0]*w,a[1]*h,w*.16,h*.15,'#efc47f',Math.sin(Math.PI*s(t,2.21,3.02))*.40);
+}
+function vacancy(c,img,t,w,h,a){
+ panel(c,w,h,a,(x,y)=>{
+  c.fillStyle='#19242f';c.fillRect(-x/2,-y/2,x,y);
+  const k=s(t,.67,2.07);
+  for(let i=0;i<4;i++){
+   const u=(-.30+i*.195)*x;
+   line(c,u,-y*.32,u,y*.32,'#8b9f9b40',Math.max(1,x*.016));
+  }
+  for(let j=0;j<3;j++){const yy=(j-1)*y*.22;line(c,-x*.37,yy,x*.37,yy,'#879ea548',Math.max(1,x*.012))}
+  c.globalAlpha=1-k;strip(c,-x*.31,-y*.08,x*.63,y*.16,'#b86e61');
+  c.globalAlpha=k;strip(c,-x*.31,-y*.08,x*.63,y*.16,'#759f85');
+  c.globalAlpha=k;label(c,'空檔',0,0,Math.min(x,y)*.12,'#fff4de',x*.61);c.globalAlpha=1;
+ });
+}
+function weather(c,img,t,w,h,[u,v,rx,ry]){
+ const dry=s(t,1.22,3.57),x=u*w,y=v*h;
+ c.save();c.globalAlpha=.58*(1-dry);c.beginPath();c.rect(x-rx*w,y-ry*h,rx*w*2,ry*h*2);c.clip();
+ for(let i=0;i<68;i++){
+  const X=x+(hash(i)-.5)*rx*w*2,Y=y+((hash(i*9+7)+t*(.58+hash(i*7+2)*.8))%1-.5)*ry*h*2;
+  line(c,X,Y,X-w*.009,Y+h*.029,'#c6dce0a8',.8+hash(i*4+2)*1.3)
+ }
+ c.restore();
+ light(c,x+rx*w*.35,y-ry*h*.13,w*.34,h*.29,'#f4bb8b',.32*dry);
+ const p=s(t,2.43,3.87);
+ light(c,x,y+h*.15,rx*w*.71,ry*h*.29,'#e1b687',.54*p)
+}
+function found(c,img,t,w,h,[u,v,rx,ry,ux,uy]){
+ const k=s(t,.46,2.39),x=u*w,y=v*h,z=Math.min(w,h);
+ c.save();ell(c,x,y,rx*w,ry*h);c.clip();
+ light(c,x+rx*w*(k-.55),y,rx*w*.92,ry*h*.83,'#facb8e',Math.sin(Math.PI*k)*.64);c.restore();
+ const a=s(t,2.26,3.04);
+ if(a>0){c.save();c.globalAlpha=a*.76;match(c,ux*w,uy*h,z*.031,a,'#7d8b62');c.restore()}
+}
+function upgrade(c,img,t,w,h,a){
+ panel(c,w,h,a,(x,y)=>{
+  const k=s(t,1.21,2.4),g=c.createLinearGradient(-x/2,-y/2,x/2,y/2);
+  g.addColorStop(0,'#1e322a');g.addColorStop(1,'#122e2b');c.fillStyle=g;c.fillRect(-x/2,-y/2,x,y);
+  c.lineWidth=Math.min(x,y)*.023;c.strokeStyle='#bf9651';
+  c.strokeRect(-x*.34*k,-y*.30,x*.68*k,y*.60);
+  c.globalAlpha=k;label(c,'已升級',0,0,Math.min(x,y)*.25,'#ffdda2',x*.62);c.globalAlpha=1;
+ });gleam(c,(Array.isArray(a[0])?a[1][0]:a[0]+a[2]*.29)*w,(Array.isArray(a[0])?a[1][1]:a[1]-a[3]*.24)*h,Math.min(w,h)*.085,Math.sin(Math.PI*s(t,2.32,3.21))*.84)
+}
+function booking(c,img,t,w,h,a){
+ panel(c,w,h,a,(x,y)=>{
+  c.fillStyle='#263148';c.fillRect(-x/2,-y/2,x,y);
+  for(let i=0;i<4;i++){
+   const yy=(i/4-.395)*y,p=s(t,1.40+i*.19,2.42+i*.19);
+   strip(c,-x*.35,yy,x*.70,y*.18,'#354159');
+   if(i<3){strip(c,-x*.29,yy+y*.046,x*.43,y*.071,'#6f7b81');continue}
+   c.globalAlpha=p;strip(c,-x*.35,yy,x*.70,y*.18,'#558575');label(c,'可預約',0,yy+y*.093,Math.min(x,y)*.13,'#fff0d4',x*.59);c.globalAlpha=1;
+  }
+ });
+}
+function voucher(c,img,t,w,h,[u,v,rx,ry,rot]){
+ const p=s(t,.49,1.62),k=s(t,1.72,2.80),portrait=w<h;
+ const points=portrait?[[.307,.542],[.747,.434],[.802,.502],[.354,.592]]:[[.424,.504],[.649,.352],[.675,.497],[.449,.566]];
+ const [a,b,f,e]=points.map(([u,v])=>[w*u,h*v]);
+ const mix=(a,b,q)=>[a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q];
+ if(p<1){
+  // The envelope seam, the hinge axis, stays on the card; the lip cannot cross the drawer front.
+  const d=Math.cos(Math.PI*.5*p),far=mix(b,f,d),near=mix(a,e,d);
+  c.save();c.beginPath();c.moveTo(...a);c.lineTo(...b);c.lineTo(...far);c.lineTo(...near);c.closePath();
+  const g=c.createLinearGradient(...mix(a,b,.55),...mix(near,far,.55));
+  g.addColorStop(0,'#bc9974');g.addColorStop(.43,'#dfbc8c');g.addColorStop(.91,'#c6a077');g.addColorStop(1,'#9c7553');
+  c.fillStyle=g;c.fill(); c.restore();
+ }
+ light(c,w*(portrait?.553:.568),h*(portrait?.509:.484),rx*w*.62,ry*h*.56,'#efbe76',Math.sin(Math.PI*k)*.40);
+}
+function letter(c,img,t,w,h,a){
+ panel(c,w,h,a,(x,y)=>{
+  const d=s(t,.77,1.94),r=Math.min(x,y);
+  c.fillStyle='#243043';c.fillRect(-x/2,-y/2,x,y);
+  const g=c.createLinearGradient(0,-y*.38,0,y*.26);g.addColorStop(0,'#dfc29a');g.addColorStop(1,'#a98671');
+  c.fillStyle=g;c.beginPath();c.roundRect(-x*.27,-y*.12,x*.54,y*.33,r*.03);c.fill();
+  c.beginPath();c.moveTo(-x*.27,-y*.12);c.lineTo(0,-y*.12+y*.18*(1-d*2));c.lineTo(x*.27,-y*.12);c.closePath();
+  c.fillStyle='#f4d8ab';c.fill();
+  const paper=s(t,1.86,2.55);c.globalAlpha=paper;strip(c,-x*.23,-y*.115-y*.18*paper,x*.46,y*.28,'#e3dbbb');
+  label(c,'已通過',0,-y*.17*paper,Math.min(x,y)*.145,'#3b5949',x*.40);c.globalAlpha=1;
+ });
+}
+function savings(c,img,t,w,h,a){
+ panel(c,w,h,a,(x,y)=>{
+  const k=s(t,1.14,2.44);
+  c.fillStyle='#e4d7b1';c.fillRect(-x/2,-y/2,x,y);
+  strip(c,-x*.35,-y*.28,x*.65,y*.107,'#7d8173');
+  c.globalAlpha=k;strip(c,-x*.39,-y*.02,x*.77,y*.26,'#77987b');
+  label(c,'第二件折抵',0,y*.11,Math.min(x,y)*.15,'#102c2a',x*.69);c.globalAlpha=1;
+ }); 
+}
+const effects=[coin,receipt,vacancy,weather,found,upgrade,booking,voucher,letter,savings];
+function frame(c,img,t,r,i,p,a){
+ const w=p?900:1600,h=p?1600:900,k=s(t,0,5),wide=1.045+k*(i===0?.072:.045);
+ const z=wide+(i===9?.62*s(t,1.16,2.62):0);
+ const panelX=i===9?(Array.isArray(a[0])?(a[0][0]+a[2][0])*.5:a[0]):.5;
+ const panelY=i===9?(Array.isArray(a[0])?(a[0][1]+a[2][1])*.5:a[1]):.5;
+ c.save();try{
+  c.resetTransform();c.save();
+  try{c.translate(w/2+w*(k-.5)*((i%3)-1)*.016,h/2+k*h*.009);c.scale(z,z);const travel=i===9?s(t,1.16,2.62)*.75:0;c.translate(-w*(.5+(panelX-.5)*travel),-h*(.5+(panelY-.5)*travel));c.drawImage(img,0,0,w,h);effects[i](c,img,t,w,h,a)}
+  finally{c.restore()}
+  const A=s(t,3.35,4.12);
+  if(A>0){
+   const g=c.createLinearGradient(0,h*.70,0,h);g.addColorStop(0,'transparent');g.addColorStop(1,'#120e17e7');
+   c.globalAlpha=.86*A;c.fillStyle=g;c.fillRect(0,h*.70,w,h*.30);
+   c.globalAlpha=A;c.fillStyle='#fff3de';c.shadowColor='#160c1a';c.shadowBlur=7;c.shadowOffsetY=3;
+   c.font=(p?41:38)+'px "Songti TC","Noto Serif CJK TC",serif';c.textAlign='center';c.textBaseline='middle';
+   c.fillText(r.caption,w*.5,h*.879+6*(1-A),w*.94);
+  }
+ }finally{c.restore()}
+}
+export const luckRewards=shots.flatMap((r,i)=>{
+ if(!r)return [];
+ const [id,title,caption,desktop,mobile]=r,item={id,title,caption,seconds:5};
+ for(const [l,a] of Object.entries({desktop,mobile})){
+  item[l]={src:new URL(`../../../assets/private-time/${l}/10-luck-rewards/${id.toLowerCase()}.webp`,import.meta.url).href,
+    paint(c,img,t){frame(c,img,Math.max(0,Math.min(t,5)),item,i,l==='mobile',a)}};
+ }
+ return [item];
+});
+import {privateTimeLayer} from "../../../private-time-layer.r-5840387379504759.js";
+// Standalone P-23 time-based shots; no registration or game side effects.
+const shots = [
+  ["P23-11-01", "家長訊息又亮了", "我不是已經下班了嗎？", [[0.591, 0.286], [0.698, 0.293], [0.705, 0.761], [0.597, 0.759]], [[0.35, 0.329], [0.624, 0.33], [0.624, 0.686], [0.349, 0.682]]],
+  ["P23-11-02", "明早交的表單", "又是明天早上。", [[0.501, 0.324], [0.775, 0.326], [0.795, 0.67], [0.486, 0.667]], [[0.311, 0.324], [0.769, 0.329], [0.794, 0.616], [0.305, 0.621]]],
+  ["P23-11-03", "改不完的考卷", "到底還有幾張？", [0.453, 0.645, 0.356, 0.173, -0.048], [0.508, 0.576, 0.336, 0.124, 0.045]],
+  ["P23-11-04", "印表機偏偏缺紙", "連它都不想加班。", [0.44, 0.635, 0.183, 0.037, 0.587, 0.555], [0.368, 0.557, 0.235, 0.028, 0.623, 0.519]],
+  ["P23-11-05", "備課檔案的第七版", "最後一版，真的。", [[0.328, 0.327], [0.677, 0.331], [0.676, 0.69], [0.327, 0.692]], [[0.267, 0.408], [0.708, 0.404], [0.728, 0.595], [0.27, 0.589]]],
+  ["P23-11-06", "凌晨前的校務信", "怎麼現在才寄？", [[0.374, 0.441], [0.64, 0.421], [0.665, 0.746], [0.408, 0.772]], [[0.384, 0.443], [0.745, 0.435], [0.75, 0.595], [0.326, 0.608]]],
+  ["P23-11-07", "臨時調課", "明天的節奏又變了。", [[0.291, 0.402], [0.589, 0.408], [0.625, 0.725], [0.306, 0.734]], [[0.273, 0.434], [0.685, 0.441], [0.716, 0.636], [0.258, 0.633]]],
+  ["P23-11-08", "書包比下班前還重", "怎麼又帶回來了。", [0.791, 0.521, 0.178, 0.138, -0.083], [0.42, 0.5, 0.258, 0.124, -0.068]],
+  ["P23-11-09", "職業病的算式", "連吃飯都在算。", [0.603, 0.702, 0.221, 0.094, -0.362], [0.521, 0.664, 0.303, 0.145, -0.489]],
+  ["P23-11-10", "會議通知改時間", "至少先讓我吃完飯吧。", [[0.664, 0.299], [0.806, 0.306], [0.812, 0.784], [0.652, 0.785]], [[0.363, 0.359], [0.744, 0.367], [0.758, 0.582], [0.382, 0.582]]],
+];
+const cap=(x)=>Math.max(0,Math.min(1,x));
+const ease=x=>{x=cap(x);return x*x*(3-2*x)};
+const step=(t,a,b)=>ease((t-a)/(b-a));
+function shade(c,x,y,w,h,color){
+ c.fillStyle=color;c.fillRect(x,y,w,h)
+}
+function round(c,x,y,w,h,r,color){
+ c.fillStyle=color;c.beginPath();c.roundRect(x,y,w,h,Math.min(w/2,h/2,r));c.fill();
+}
+function glow(c,x,y,a,b,color,k){
+ if(k<=0)return;c.save();c.translate(x,y);c.scale(a,b);c.globalCompositeOperation='screen';c.globalAlpha=k;
+ const g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,color);g.addColorStop(1,'transparent');
+ c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore();
+}
+function label(c,str,x,y,sz,col,max){
+ c.font=`600 ${sz}px "Noto Sans CJK TC",sans-serif`;c.fillStyle=col;c.textAlign='center';c.textBaseline='middle';c.fillText(str,x,y,max);
+}
+function printPanel(c,w,h,box,render){
+ c.save();
+ if(Array.isArray(box[0])){
+  const [a,b,d,e]=box.map(([x,y])=>[x*w,y*h]);
+  c.beginPath();c.moveTo(...a);c.lineTo(...b);c.lineTo(...d);c.lineTo(...e);c.closePath();c.clip();
+  const dx=(b[0]-a[0]+d[0]-e[0])/2,dy=(b[1]-a[1]+d[1]-e[1])/2,ex=(d[0]-b[0]+e[0]-a[0])/2,ey=(d[1]-b[1]+e[1]-a[1])/2;
+  const u=Math.hypot(dx,dy),v=Math.hypot(ex,ey),X=(a[0]+b[0]+d[0]+e[0])/4,Y=(a[1]+b[1]+d[1]+e[1])/4;
+  shade(c,0,0,w,h,'#182333');c.transform(dx/u,dy/u,ex/v,ey/v,X,Y);
+  try{render(u,v)}finally{c.restore()}
+ }else{
+  const [u,v,rx,ry,rot=0]=box,x=rx*w,y=ry*h;c.translate(u*w,v*h);c.rotate(rot);
+  c.beginPath();c.roundRect(-x*.5,-y*.5,x,y,Math.min(x,y)*.065);c.clip();
+  try{render(x,y)}finally{c.restore()}
+ }
+}
+function tone(c,w,h,a,n){
+ const [u,v]=Array.isArray(a[0])?a[0]:a;
+ glow(c,u*w,v*h,w*.54,h*.44,'#697bb4',n);
+}
+function messages(c,img,t,w,h,a){
+ const times=[.62,1.10,1.72,2.48],a1=step(t,.51,1.18);
+ tone(c,w,h,a,.35*a1);printPanel(c,w,h,a,(x,y)=>{
+  shade(c,-x/2,-y/2,x,y,'#162331');const r=Math.min(x,y)*.053;
+  for(let i=0;i<4;i++){
+   const k=step(t,times[i],times[i]+.32),Y=(i*.185-.336)*y+(1-k)*y*.044;
+   c.globalAlpha=k;round(c,-x*.40,Y,x*.80,y*.126,r,'#42516b');
+   c.fillStyle='#adc9d1';c.beginPath();c.arc(-x*.28,Y+y*.061,r*.65,0,Math.PI*2);c.fill();
+   round(c,-x*.17,Y+y*.033,x*(i%2?.44:.46),y*.013,r,'#d3e4d1');
+   round(c,-x*.17,Y+y*.071,x*(i%2?.31:.50),y*.010,r,'#96aab8');
+  }
+  c.globalAlpha=1;
+ });
+}
+function due(c,img,t,w,h,a){
+ printPanel(c,w,h,a,(x,y)=>{
+  shade(c,-x/2,-y/2,x,y,'#2b3548');const k=step(t,.42,1.14);
+  c.globalAlpha=k;round(c,-x*.44,-y*.35,x*.88,y*.18,y*.026,'#745263');
+  label(c,'明早截止',0,-y*.26,Math.min(x,y)*.146,'#ffe1bd',x*.85);
+  for(let i=0;i<5;i++){
+   const Y=(i*.109-.098)*y,A=step(t,.92+i*.22,1.52+i*.23);
+   c.globalAlpha=A;round(c,-x*.4,Y,x*.80,y*.073,y*.009,'#43556b');
+   round(c,-x*.365,Y+y*.025,x*.186,y*.016,y*.008,'#b9bea8');
+  }
+  c.globalAlpha=1;
+ });
+}
+function paper(c,img,t,w,h,[u,v,r,rot],plate){
+ const x=u*w,y=v*h,b=r*Math.min(w,h),p=[.74,1.38,2.03].filter(k=>t>k).length;
+ if(!p)return;
+ if(p>=3&&plate?.complete&&plate.naturalWidth){c.drawImage(plate,0,0,w,h);return}
+ for(let i=1;i<=p;i++){
+  const k=i*.032; c.save();c.translate(x+b*k,y-b*k);c.rotate(rot+i*.033);
+  c.shadowColor='#14101691';c.shadowBlur=b*.052;c.shadowOffsetY=b*.034;
+  c.drawImage(img,x-b*.58,y-b*.37,b*1.09,b*.73,-b*.58,-b*.37,b*1.09,b*.73);
+  c.restore();
+ }
+ const K=step(t,1.95,3.37);
+ glow(c,x,y,b*.72,b*.53,'#8e9fc2',Math.sin(Math.PI*K)*.34);
+}
+function printer(c,img,t,w,h){
+ const portrait=w<h,S=Math.min(w,h), feed=step(t,.48,1.59)-.11*step(t,1.68,1.84);
+ const x=(portrait?.338:.431)*w,y=(portrait?.546:.625)*h;
+ const paper=(portrait?.195:.107)*w, run=S*(portrait?.078:.057)*feed;
+ if(feed>0){
+  // Four corners stay attached to the slot; projection brings the leading edge onto the tray.
+  const endX=x-run*(portrait?.50:.37),endY=y+run*(portrait?.39:.53);
+  const g=c.createLinearGradient(x,y,endX-3,endY+3);
+  g.addColorStop(0,'#55504b');g.addColorStop(.55,'#ad9e8e');g.addColorStop(1,'#d0bdab');
+  c.save();c.shadowColor='#23160a9c';c.shadowBlur=2.5;c.shadowOffsetY=2;
+  c.fillStyle=g;c.beginPath();c.moveTo(x,y);c.lineTo(x+paper,y+S*.002);c.lineTo(endX+paper*1.035,endY+S*.007);c.lineTo(endX,endY);c.closePath();c.fill();
+  c.shadowColor='transparent';c.strokeStyle='#eadaca';c.lineWidth=1.0;c.beginPath();c.moveTo(endX,endY);c.lineTo(endX+paper*1.035,endY+S*.007);c.stroke();c.restore();
+ }
+ const k=step(t,1.84,2.15);
+ if(k>0){
+  const ax=(portrait?.678:.640)*w,ay=(portrait?.476:.516)*h;
+  glow(c,ax,ay,S*.027,S*.019,'#f8ad65',k*(.44+.32*Math.sin((t-1.84)*7)**2));
+  c.save();c.globalAlpha=k*.87;label(c,'缺紙',(portrait?.681:.669)*w,(portrait?.443:.477)*h,S*.024,'#ffe1af',S*.105);c.restore();
+ }
+}
+function revision(c,img,t,w,h,a){
+ printPanel(c,w,h,a,(x,y)=>{
+  shade(c,-x*.5,-y*.5,x,y,'#29354a');
+  const j=1+Math.min(6,Math.floor(Math.max(0,t-.44)*2.33)),hy=y*.081;
+  const tone=['#a89583','#b6a7a0','#918a76','#9fa7a0','#a098ba','#8c83ac','#954b63'];
+  for(let i=0;i<3;i++)for(let s=0;s<2;s++){
+   const X=(i*.252-.383)*x,Y=(s*.235-.267)*y;
+   round(c,X,Y,x*.205,y*.181,hy*.18,tone[(i+s+j-1)%7]);
+   if(i+j+s===9)glow(c,X+x*.09,Y+y*.088,x*.16,y*.128,'#e7bba8',.31);
+   round(c,X+x*.029,Y+y*.046,x*.11,y*.017,hy*.14,'#e9dfca99');
+   round(c,X+x*.029,Y+y*.089,x*.155,y*.013,hy*.13,'#685e6b9c');
+  }
+  label(c,`final_${j}`,0,y*.332,Math.min(x,y)*.178,'#f4d4bd',x*.66);
+ });
+}
+function mail(c,img,t,w,h,a){
+ const k=step(t,.75,1.47);
+ tone(c,w,h,a,k*.26);
+ printPanel(c,w,h,a,(x,y)=>{
+  shade(c,-x/2,-y/2,x,y,'#202d3e');
+  for(let i=0;i<3;i++){
+   const Y=(i*.19-.35)*y+k*.162*y;
+   round(c,-x*.35,Y,x*.70,y*.121,y*.014,'#3d4e60');
+   round(c,-x*.29,Y+y*.05,x*.42,y*.019,y*.005,'#9fa9a46d');
+  }
+  c.globalAlpha=k;round(c,-x*.38,-y*.375,x*.76,y*.150,y*.022,'#627c82');
+  label(c,'請協助確認',0,-y*.298,Math.min(x,y)*.139,'#f7e8cf',x*.67);c.globalAlpha=1;
+ });
+}
+function schedule(c,img,t,w,h,a){
+ const k=step(t,.63,2.14);
+ printPanel(c,w,h,a,(x,y)=>{
+  shade(c,-x*.5,-y*.5,x,y,'#222d40');
+  const palette=['#87667c','#618c90','#b28d66','#524c68','#9c8f70'];
+  for(let i=0;i<5;i++)for(let j=0;j<3;j++){
+   if((i===2&&j===1)||(i===3&&j===2))continue;
+   round(c,(i*.162-.404)*x,(j*.224-.32)*y,x*.128,y*.165,y*.017,palette[(i+j*2)%5]);
+  }
+  round(c,(-.08+.162*k)*x,(-.096+.226*k)*y,x*.128,y*.165,y*.017,'#ca9ca1');
+  round(c,(.082-.162*k)*x,(.130-.226*k)*y,x*.128,y*.165,y*.017,'#55606d');
+ });
+}
+function tote(c,img,t,w,h){
+ const p=w<h, X=(p?.45:.80)*w, Y=(p?.515:.475)*h, S=Math.min(w,h);
+ const papers=[
+  {x:-.008,y:.012,a:.150,b:.038,tilt:.139,face:'#baa385',edge:'#e5ceb0'},
+  {x:.006,y:-.013,a:.149,b:.036,tilt:.122,face:'#857f73',edge:'#decda8'},
+  {x:.020,y:-.039,a:.150,b:.036,tilt:.102,face:'#aa8a70',edge:'#eed7b2'},
+ ];
+ // A fixed slit around the opening reveals just the suspended paper above the bag lip.
+ c.save();c.translate(X,Y);c.scale(S,S);
+ const lip=p?[[ -.10,.025],[-.054,.038],[.060,.030],[.115,.009]]:[[-.11,.009],[-.044,.036],[.056,.046],[.115,.032]];
+ c.beginPath();c.moveTo(-.13,-1.15);c.lineTo(.16,-1.15);c.lineTo(lip[3][0],lip[3][1]);
+ for(let i=2;i>=0;i--) c.lineTo(...lip[i]);c.closePath();c.clip();
+ for(const [i,f] of papers.entries()){
+  const start=.60+i*.60;if(t<start)continue;
+  const q=cap((t-start)/.64), settle=step(t,start+.36,start+.64);
+  c.save();c.translate(f.x-.018*(1-q),f.y-(p?1.03:.65)*(1-q*q)+.010*Math.sin(settle*Math.PI));
+  c.rotate((p?-.13:f.tilt)+.17*(1-q));c.shadowColor='#29201688';c.shadowBlur=3;c.shadowOffsetY=1.3;
+  const g=c.createLinearGradient(0,-f.b,0,f.b);g.addColorStop(0,f.edge);g.addColorStop(.34,f.face);g.addColorStop(1,'#786856');
+  c.fillStyle=g;c.beginPath();c.moveTo(-f.a/2,-f.b/2);c.lineTo(f.a/2,-f.b/2);c.lineTo(f.a/2+.004,f.b/2);c.lineTo(-f.a/2,f.b/2);c.closePath();c.fill();
+  c.shadowColor='transparent';c.strokeStyle=f.edge;c.lineWidth=.0013;
+  for(let j=0;j<3;j++){c.beginPath();c.moveTo(-f.a*.47,-f.b*(.39-j*.10));c.lineTo(f.a*.46,-f.b*(.39-j*.10));c.stroke();}
+  c.restore();
+ }
+ c.restore();
+ // Redraw the foreground handle along its original contour; it never follows the paper.
+ if(p){
+  c.save(); c.beginPath();c.moveTo(.255*w,.535*h);c.bezierCurveTo(.318*w,.483*h,.468*w,.383*h,.528*w,.379*h);
+  c.bezierCurveTo(.569*w,.38*h,.580*w,.432*h,.568*w,.470*h);c.lineTo(.548*w,.480*h);
+  c.bezierCurveTo(.552*w,.436*h,.555*w,.395*h,.529*w,.397*h);
+  c.bezierCurveTo(.458*w,.404*h,.347*w,.488*h,.286*w,.544*h);c.closePath();c.clip();c.drawImage(img,0,0,w,h);c.restore();
+ }
+}
+function mental(c,img,t,w,h,[u,v,rx,ry,ro=0]){
+ const k=step(t,.68,1.69)*(1-step(t,2.64,3.88));
+ c.save();c.globalAlpha=k;c.translate(u*w,v*h);c.rotate(ro);
+ const a=Math.min(rx*w,ry*h);
+ label(c,'175 ＋ 65',0,0,a*.68,'#e1c8a8',rx*w);
+ label(c,'240 ÷ 2',rx*w*.12,ry*h*.78,a*.53,'#ecdfbac9',rx*w);
+ c.restore();
+}
+function meetings(c,img,t,w,h,a){
+ printPanel(c,w,h,a,(x,y)=>{
+  shade(c,-x*.5,-y*.5,x,y,'#283141');
+  const n1=step(t,.75,1.61),n2=step(t,1.84,2.75);
+  for(let i=0;i<4;i++){
+   const Y=(i*.186-.351)*y;
+   round(c,-x*.36,Y,x*.72,y*.104,y*.014,'#414e64');
+  }
+  round(c,-x*.36,(-.351+n1*.186+n2*.186)*y,x*.72,y*.104,y*.014,'#ad878c');
+  label(c,n2>.45?'20:20':n1>.45?'19:40':'19:10',0,(-.296+n1*.186+n2*.186)*y,Math.min(x,y)*.126,'#f6e8d9',x*.59);
+ });
+}
+const effects=[messages,due,paper,printer,revision,mail,schedule,tote,mental,meetings];
+function draw(c,img,t,item,i,p,a,plate){
+ const w=p?900:1600,h=p?1600:900,k=step(t,0,5),z=1.046+.052*k;
+ c.save();try{
+  c.resetTransform();c.save();
+  try{c.translate(w/2+w*(k-.5)*((i%3)-1)*.015,h/2-h*k*.008);c.scale(z,z);c.translate(-w/2,-h/2);c.drawImage(img,0,0,w,h);effects[i](c,img,t,w,h,a,plate)}
+  finally{c.restore()}
+  const b=step(t,3.47,4.16);
+  if(b>0){
+   const g=c.createLinearGradient(0,h*.72,0,h);g.addColorStop(0,'transparent');g.addColorStop(1,'#0b0a19ed');c.globalAlpha=b*.84;shade(c,0,h*.72,w,h*.28,g);
+   c.globalAlpha=b;c.fillStyle='#f9e7d7';c.shadowColor='#071020';c.shadowBlur=7;c.shadowOffsetY=3;
+   c.textAlign='center';c.textBaseline='middle';c.font=(p?41:38)+'px "Songti TC","Noto Serif CJK TC",serif';
+   c.fillText(item.caption,w/2,h*.881+7*(1-b),w*.94);
+  }
+ }finally{c.restore()}
+}
+export const workIntrusion=shots.flatMap((r,i)=>{
+ if(!r)return [];
+ const [id,title,caption,desktop,mobile]=r,item={id,title,caption,seconds:5};
+ for(const [l,a] of Object.entries({desktop,mobile})){
+  const asset=i===2?'exam-stack':null;
+  const src=new URL(`../../../assets/private-time/${l}/11-work-intrusion/${id.toLowerCase()}.webp`,import.meta.url).href;
+  const drawShot=(c,img,t,plate)=>draw(c,img,Math.max(0,Math.min(t,5)),item,i,l==='mobile',a,plate);
+  item[l]=asset?privateTimeLayer(src,new URL(`../../../assets/private-time/${l}/11-work-intrusion/layers/${asset}.webp`,import.meta.url).href,drawShot):{src,paint:drawShot};
+ }
+ return [item];
+});
+// This discoverability gesture is not authentication. It only reveals public links
+// within this page's lifetime; it has no persistent storage or game privileges.
+let unlocked=false;
+const links=[['演出工作室','../studio/'],['故事資料館','../stories/']];
+export function mountStudioEntry(dialog,{base=dialog?.ownerDocument.baseURI,now=()=>performance.now()}={}){
+ const title=dialog?.querySelector('header h2');
+ if(!title)return;
+ const body=dialog.ownerDocument.createElement('section');
+ body.className='studio-entry';
+ body.hidden=true;
+ dialog.append(body);
+ const showLinks=()=>{
+  body.hidden=false;
+  body.replaceChildren(...links.map(([label,path])=>{
+   const link=dialog.ownerDocument.createElement('a');
+   link.textContent=label;link.href=new URL(path,base).href;
+   link.target='_blank';link.rel='noopener noreferrer';
+   return link;
+  }));
+ };
+ if(unlocked){showLinks();return;}
+ let clicks=0,previous=-Infinity;
+ dialog.addEventListener('click',event=>{
+  if(!title.contains(event.target)){clicks=0;return;}
+  const timestamp=now();
+  clicks=timestamp-previous<=1200?clicks+1:1;previous=timestamp;
+  if(clicks!==3||!body.hidden)return;
+  body.hidden=false;
+  body.innerHTML='<form><label>工具入口密碼 <input type="password" required autocomplete="off" autocapitalize="none" spellcheck="false"></label> <button type="submit">解鎖</button><p role="status"></p></form>';
+  const field=body.querySelector('input');
+  body.querySelector('form').addEventListener('submit',event=>{
+   event.preventDefault();
+   if(field.value==='franksky'){unlocked=true;showLinks();body.querySelector('a').focus();}
+   else{field.value='';body.querySelector('[role=status]').textContent='密碼不正確，遊戲不受影響。';field.focus();}
+  });
+  field.focus();
+ });
+}
+// Ephemeral tool-page URLs. The underlying reader never changes installed data.
+export async function studioMediaSource(url, readAsset, signal) {
+ let blob;
+ try { blob = await readAsset?.(url, {signal}); } catch { /* normal URL fallback */ }
+ if (signal?.aborted) return null;
+ if (!blob) return {url, release() {}};
+ const local = URL.createObjectURL(blob);
+ let released = false;
+ return {url: local, release() {
+  if (!released) { released = true; URL.revokeObjectURL(local); }
+ }};
+}
+
+// Image elements retain decoded pixels after their load event; only CSS and
+// audio callers need to keep the URL live for their full display/play lifetime.
+export function setStudioImageSource(image, url, {readAsset, signal} = {}) {
+ if (signal?.aborted) return;
+ if (!readAsset) { image.src = url; return; }
+ void studioMediaSource(url, readAsset, signal).then(source => {
+  if (!source) return;
+  if (signal?.aborted) { source.release(); return; }
+  const finish = () => {
+   source.release();
+   image.removeEventListener('load', finish);
+   image.removeEventListener('error', finish);
+   signal?.removeEventListener('abort', abort);
+  };
+  const abort = () => { finish(); image.removeAttribute('src'); };
+  image.addEventListener('load', finish);
+  image.addEventListener('error', finish);
+  signal?.addEventListener('abort', abort, {once:true});
+  image.src = source.url;
+ }).catch(() => {
+  if (!signal?.aborted) image.src = url;
+ });
+}
+/** Display only the official game calendar; never claim a scheduled result
+ * was published or a student confirmed just because a date exists. */
+import {POST_GRADUATION_MILESTONES,AUGUST_PREFERENCE_WINDOW} from "../src/calendar/post-graduation.r-5dc4b494a07ab653.js";
+const examDays=POST_GRADUATION_MILESTONES.filter(node=>node.kind==='exam').map(node=>node.date);
+const release=POST_GRADUATION_MILESTONES.find(node=>node.kind==='publication').date;
+const allocation=POST_GRADUATION_MILESTONES.find(node=>node.kind==='allocation').date;
+const date=value=>'<time datetime="'+value+'">'+value+'</time>';
+export function renderPlannedSummerCalendar(stage){
+ if(!['teacher-frozen','admissions-pending'].includes(stage))return '';
+ return '<details data-summer-admissions-calendar><summary>查看分科與分發時程</summary>'+
+  '<p>以下是遊戲內時程，升學結果尚未封存。</p><dl>'+
+  '<dt>分科測驗</dt><dd>'+date(examDays[0])+'～'+date(examDays[1])+'</dd>'+
+  '<dt>分科成績公布</dt><dd>'+date(release)+'</dd>'+
+  '<dt>登記分發志願</dt><dd>'+date(AUGUST_PREFERENCE_WINDOW.start)+'～'+date(AUGUST_PREFERENCE_WINDOW.end)+'</dd>'+
+  '<dt>分發放榜</dt><dd>'+date(allocation)+'</dd>'+
+  '</dl><p>放榜與確認錄取是不同階段。</p></details>';
+}
+/** Pure calendar presentation shared by routine game and studio. Neither a
+ * selected studio date nor its background requests a progression operation. */
+import {slotActivityKinds} from "./music-context.r-2e067b9b1711157f.js";
+import {STATE_NAMES} from '../src/player/panel.js';
+import {playerValueComparison} from './phase20-panel-format.js';
+import {scheduledPhase} from "./presentation.r-2e067b9b1711157f.js";
+import {studySlotLabel} from "./ui-label.r-2e067b9b1711157f.js";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+export const slotDisplayName=id=>({early:'早自習',lunch:'午餐',noon:'午休',private:'私人時間',morning:'上午',afternoon:'下午',evening:'晚間',dinner:'晚餐','vacation-day':'假期','festival-day':'春節'})[id]??studySlotLabel(id)??(id?.startsWith('p')?`第 ${id.slice(1)} 節`:id);
+export function systemSceneContext(day,slotId,{opening=false,completed=false,failed=false,aftercare=false,grade=day.grade}={}){
+ return {opening,completed,failed,aftercare,slotId,dayKind:day.kind,activityKinds:slotActivityKinds(day,slotId),grade,termId:day.term?.id??day.courseSemesterId};
+}
+export const routineNotice=(phase)=>phase==='aftercare'?'學生已離校，導師繼續處理六月善後。':phase==='graduation'?'畢業典禮依正式校曆進行。':'依正式校曆處理課程、校務及事件。';
+export const renderScheduledNotice=(day,slotId)=>{
+ const label=scheduledPhase(day,slotId);
+ return label?'<p>'+esc(label)+'</p>':'';
+};
+const button=(label,action,disabled=false)=>'<button type="button" data-action="'+action+'"'+(disabled?' disabled':'')+'>'+label+'</button>';
+export function ceremonyNarrativePages(summary,personName){
+ return [summary?.description??'畢業典禮依正式校曆進行；資格與錄取仍以當時正式紀錄為準。',
+  ...(summary?.representatives??[]).map(p=>(personName(p.personId)??p.personId)+'：'+p.interaction)];
+}
+export function renderCeremonyNarrative(pages,page,{readOnly=false}={}){
+ return `<p>${esc(pages[page])}</p>${!readOnly&&pages.length>1?`<nav aria-label="畢典敘事分頁">${button('上一頁','ceremony-page:-1',page===0)} ${page+1}／${pages.length} ${button('下一頁','ceremony-page:1',page===pages.length-1)}</nav>`:''}`;
+}
+export function renderAftercareSummary(state){
+ const last=state.weeks.at(-1);
+ return `<p>${esc(state.adoption?.notice??'從目前日期接續六月教師善後，保留先前歷史。')}</p>${last?`<p>${esc(last.startDate)}～${esc(last.endDate)}：${esc(last.summary)}</p>`:''}${state.next.status==='boundary'?'<p>已到六月教師結算邊界。</p>':''}`;
+}
+export function renderVacationPlanner({readOnly=false}={}){
+ const action=(label,id)=>readOnly?'<button type="button" disabled>'+label+'</button>':button(label,id);
+ return `<p>快轉會停下來等你讀完本週的 P2 故事，也不會越過目前假期。</p>
+ <label>週數 <input type="number" data-vacation-weeks min="1" max="52" step="1" value="1" required${readOnly?' disabled':''}></label>
+ <p>${action('休息','p-vacation-start:rest')} ${action('私人生活','p-vacation-start:private-life')}</p>`;
+}
+
+// A routine menu is meaningful only where the controller actually offered a
+// choice. A reserved story, fixed lesson or zero-day closing line owns its turn.
+export function routineChoices(next,slotId,zeroLine){
+ if(next.request?.operations[0]?.type!=='school-action'||zeroLine)return [];
+ const options=slotId==='early'?[['routine','維持日常'],['classwork','處理班務'],['class-talk','與全班交流']]:
+  ['private','morning','afternoon','evening'].includes(slotId)?[['rest','休息'],['private-life','私人生活']]:[];
+ const available=options.filter(([id])=>next.activities?.includes(id));
+ return available.length>1?available:[];
+}
+
+// Only committed records between this task's plan and summary belong here.
+// A P2 already read before the task started is not part of this fast-forward.
+export function renderVacationSummary(history,taskId,metadata){
+ const end=history.findLastIndex(h=>h.type==='vacation-summary'&&h.data.id===taskId);
+ if(end<0)return '';
+ const start=history.findLastIndex(h=>h.type==='vacation-plan'&&h.data.id===taskId);
+ if(start<0||start>=end)return '';
+ const {startDate,endDate,direction,before,after}=history[end].data;
+ const events=history.slice(start+1,end).filter(h=>h.type==='p-career-complete'&&h.data.storyId?.startsWith('P2-'))
+  .map(h=>'<li>'+esc(h.at.date)+'　'+esc(metadata(h.data.storyId)?.title??h.data.storyId)+'</li>').join('');
+ const changes=STATE_NAMES.map(name=>{
+  const values=playerValueComparison(name,before[name],after[name]);
+  return '<li>'+name+'　'+values.start+' → '+values.end+'（'+values.delta+'）</li>';
+ }).join('');
+ return `<section data-vacation-summary><p>${esc(startDate)} ～ ${esc(endDate)}　${direction==='rest'?'休息':'私人生活'}</p>
+  ${events?'<h3>假期記事</h3><ul>'+events+'</ul>':''}
+  <h3>教師狀態變化</h3><ul>${changes}</ul>${button('繼續日程','close')}</section>`;
+}
+/** Read-only formal career adapter. It never chooses a result or writes a save. */
+import {loadTGCareerManuscript,tgCareerStory} from '../src/runtime/tg-career-catalog.js';
+import {readStoryMetadata,parseReaderStory} from '../src/runtime/story-manuscript.js';
+import {compileStoryPreview} from '../src/runtime/story-preview-content.js';
+import {TG_ACTIVE_QUALIFICATIONS} from "../src/runtime/tg-eligibility.r-2e067b9b1711157f.js";
+import {tgInteractionPage} from "../src/runtime/tg-interaction-page.r-2e067b9b1711157f.js";
+import {runtimeCalendarDay} from "../src/runtime/aftercare-calendar.r-2e067b9b1711157f.js";
+import {selectScene} from './scene-context.js';
+import {projectStoryScene} from "./story-scene.r-2e067b9b1711157f.js";
+import {stableAdultArt} from "./story-art-context.r-2e067b9b1711157f.js";
+import {contextMusic,eventMusic,slotActivityKinds} from "./music-context.r-2e067b9b1711157f.js";
+
+const need=(x,m)=>{if(!x)throw new RangeError(m);};
+const sha256=async bytes=>Array.from(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
+export function compileTGCareerAvg(source,meta){
+ const entry=readStoryMetadata(source,meta.id,meta.sourcePath);
+ need(entry.declaredId===meta.id&&entry.type===meta.type&&entry.seedId===meta.seedId,'正式故事基本資料不符');
+ const detail=parseReaderStory(source,entry);
+ const acting=compileStoryPreview(detail);
+ need(detail.fourCodes.join('|')===meta.fourCodes.join('|'),'正式故事四碼與版本目錄不符');
+ need(acting.pages.length&&acting.resultPages.every(group=>group.length),'正式故事 AVG 不完整');
+ return {detail,...acting,sourceSha256:meta.sha256};
+}
+export async function loadTGCareerAvg(base,reservation,{fetcher=globalThis.fetch}={}){
+ const meta=tgCareerStory(reservation?.storyId);
+ need(meta&&meta.sha256===reservation.sourceSha256&&meta.type===reservation.type,'未找到已鎖版本的正式故事');
+ const source=await loadTGCareerManuscript(meta.id,{
+  sha256,async readBytes(path){
+   const url=new URL(path,base);
+   url.searchParams.set('sha256',meta.sha256);
+   const response=await fetcher(url,{mode:'same-origin',redirect:'error'});
+   if(!response.ok)throw new Error('無法讀取 T/G 正式原稿（'+response.status+'）');
+   return new Uint8Array(await response.arrayBuffer());
+  }
+ });
+ return compileTGCareerAvg(source,meta);
+}
+const defaultLabels={student:'學生',guardian:'家長',staff:'校內外人員'};
+const caregiverLabels={father:'父親',mother:'母親',grandfather:'祖父',grandmother:'祖母',guardian:'照顧者'};
+const formalLabel=/^(?:本班|同年級|本校|正式|合法|現任|當次|當時|該|由|任課)*(?:(數學|國文|英文|生物|物理|化學|歷史|地理|公民)(?:科)?(?:任課|科任)?教師|(科任教師|校護|主任|組長|行政人員|教官|教師|老師|家長|祖父|祖母|兄長|姊姊|學生|同學|監護人))/;
+function localLabel(meta,role,acting,kind){
+ const actor=acting.visualActors[role];
+ if(actor)return actor.label;
+ const qualification=meta.roleSlots.find(s=>s.key===role)?.qualification??'';
+ const found=qualification.match(formalLabel);
+ if(found)return found[1]?found[1]+'教師':found[2];
+ if(role.startsWith('subject_teacher')||qualification.includes('任課教師'))return '任課教師';
+ const staff=qualification.match(/(?:教務|學務|總務)處|輔導室|校護|主任|組長|承辦人/);
+ return staff?.[0]??defaultLabels[kind]??'對話人物';
+}
+export function tgCareerPresentationKey(world,reservation){
+ return JSON.stringify([world.identity.attemptId,reservation.date,reservation.slotId,reservation.storyId,reservation.sourceSha256,reservation.bindings]);
+}
+
+function bindActors(world,acting,reservation){
+ const meta=tgCareerStory(reservation.storyId),n=world.numeric.evolution.world;
+ const rule=TG_ACTIVE_QUALIFICATIONS[meta.id];
+ need(meta.sha256===acting.sourceSha256&&meta.sha256===reservation.sourceSha256&&
+  world.position.date===reservation.date&&world.position.slotId===reservation.slotId&&meta.type===reservation.type,'正式 AVG 與目前預約不符');
+ need(rule.roles.length===Object.keys(reservation.bindings).length&&
+  new Set(Object.values(reservation.bindings)).size===rule.roles.length,'正式場景角色綁定缺漏或重複');
+ const actors=new Map([['teacher',{id:world.identity.playerId,name:'老師',kind:'teacher'}]]);
+ for(const r of rule.roles){
+  const id=reservation.bindings[r.key],profile=n.registry.profiles[id];
+  if(r.kind==='npc'){
+   need(id===`tg-local:${meta.id}:${r.key}`,'情境角色槽位不符');
+   const kind=acting.slots.get(r.key),name=localLabel(meta,r.key,acting,kind);
+   actors.set(r.key,{id,name,kind:'local',youth:kind==='student'});
+  }else if(r.kind==='player'){
+   need(id===world.identity.playerId,'不能更換已鎖的導師');
+   actors.set(r.key,actors.get('teacher'));
+  }else{
+   need(n.people[id]?.kind===r.kind&&profile?.displayName,'正式故事角色不是已鎖的本班人物');
+   const family=caregiverLabels[profile.familyRole];
+   const name=r.kind==='caregiver'&&family?`${profile.displayName}（${family}）`:profile.displayName;
+   actors.set(r.key,{id,name,kind:r.kind});
+  }
+ }
+ for(const [role,actor] of Object.entries(acting.visualActors)){
+  actors.set(role,{id:`tg-local:${meta.id}:${role}`,name:actor.label,kind:'local',youth:actor.kind==='student'});
+ }
+ need([...acting.slots.keys()].every(key=>actors.has(key)),'正式演出存在未宣告角色');
+ return actors;
+}
+
+export function projectTGCareerAvg(world,acting,reservation,state={},confirmed=null){
+ const actors=bindActors(world,acting,reservation);
+ const detail=acting.detail;
+ let group=acting.pages,branch='opening';
+ if(confirmed){
+  const oi=detail.options.findIndex(x=>x.id===confirmed.optionId),ri=detail.results.findIndex(x=>x.id===confirmed.resultId);
+  need(confirmed.reservationKey===tgCareerPresentationKey(world,reservation)&&oi>=0&&ri>=0&&
+   (reservation.type==='G'?ri===oi:detail.matrix[confirmed.optionId][ri]>0),'已確認的故事結果不合契約');
+  branch=confirmed.resultId;group=acting.resultPages[ri];
+ }
+ const index=state.page??0;
+ need(Number.isInteger(index)&&index>=0&&index<group.length,'正式 AVG 頁碼不合契約');
+ const page=group[index],last=index===group.length-1;
+ const subject=world.extensions['teacher-hell/world'].plan.subject;
+ const display=text=>text.replace(/\{\{\s*([a-z][a-z0-9_]*)\.name\s*\}\}/g,(token,role)=>actors.get(role)?.name??token)
+  .replace(/\{\{\s*teacher\.subject\s*\}\}/g,()=>subject??'本科');
+ const bound={...page,text:display(page.text),speaker:actors.get(page.speaker)?.id??null,
+  cast:page.cast.map(entry=>({...entry,actorId:actors.get(entry.role)?.id}))};
+ need(bound.cast.length<=2&&bound.cast.every(a=>a.actorId),'正式 AVG 人物鏡頭不合契約');
+ // Add names only in a detached visual projection. No NPC is added to the world model.
+ const scene=projectStoryScene(world,{page:bound});
+ for(const a of scene.cast){
+  const role=bound.cast.find(x=>x.actorId===a.id).role,actor=actors.get(role);
+  a.name=actor.name;
+  if(actor.kind==='local'){
+   a.kind=actor.youth?'student':'adult';
+   const female=/^(?:女|媽媽|母親|外?祖母|阿嬤|姊姊)/.test(actor.name);
+   const male=/^(?:男|爸爸|父親|外?祖父|阿公|哥哥)/.test(actor.name);
+   const senior=/^(?:外?祖[父母]|阿公|阿嬤)/.test(actor.name);
+   a.artId=stableAdultArt(actor.id,{gender:female?'female':male?'male':null},actor.youth?'young':senior?'senior':'adult');
+  }
+ }
+ scene.speaker=actors.get(page.speaker)?.name??(page.label&&!confirmed?display(page.label):'旁白');
+ const day=runtimeCalendarDay(world),{slotId}=world.position;
+ const context={slotId,dayKind:day.kind,grade:day.grade,termId:day.term?.id??day.courseSemesterId,activityKinds:slotActivityKinds(day,slotId)};
+ let chatMessages;
+ if(page.presentation==='chat'){
+  let first=index;
+  while(first>0&&group[first-1].presentation==='chat')first--;
+  chatMessages=group.slice(first,index+1).map(p=>({speaker:actors.get(p.speaker)?.name??'訊息',text:display(p.text),own:p.speaker==='teacher'}));
+ }
+ const choice=!confirmed&&last?detail.options.find(o=>o.id===state.selection):null;
+ const evidence=tgInteractionPage(page,actors.get(page.speaker),reservation,branch,index);
+ return {entry:selectScene({...context,sceneTag:page.scene,presentation:page.presentation}),music:eventMusic(acting.music,contextMusic(context)),evidence,
+  view:{page:bound,sceneView:scene,chatMessages,pageIndex:index,pageCount:group.length,
+   canPrevious:index>0&&!choice,canNext:!last,canFinish:!!confirmed&&last,
+   choices:!confirmed&&last&&!choice?detail.options.map(o=>({...o,text:display(o.text)})):[],
+   confirmation:choice?{optionId:choice.id,text:display(choice.text)}:null}};
+}
+
+export function tgCareerAvgAction(state,action,view,optionId){
+ const current={...state};
+ if(action==='next'&&view.canNext)current.page=view.pageIndex+1;
+ else if(action==='previous'&&view.canPrevious)current.page=view.pageIndex-1;
+ else if(action==='select'&&view.choices.some(o=>o.id===optionId))current.selection=optionId;
+ else if(action==='cancel'&&view.confirmation)current.selection=null;
+ return current;
+}
+
+/** Prepare the presentation evidence for the owned transaction. Recompile every presented-page claim rather than
+ * trusting DOM events, student IDs or counts supplied by a caller. No save. */
+export function tgCareerInteractionHandoff(world,acting,reservation,presented,{confirmed=null}={}){
+ const students=new Map();
+ for(const candidate of presented){
+  if(!candidate||candidate.branch!==(confirmed?.resultId??'opening')||!Number.isInteger(candidate.page))continue;
+  const match=projectTGCareerAvg(world,acting,reservation,{page:candidate.page},confirmed).evidence;
+  if(!match||!Object.keys(match).every(key=>match[key]===candidate[key])||students.has(match.id))continue;
+  students.set(match.id,match);
+ }
+ return {reservationKey:tgCareerPresentationKey(world,reservation),teacherWitnessId:world.identity.playerId,
+  storyId:reservation.storyId,sourceSha256:reservation.sourceSha256,date:reservation.date,slotId:reservation.slotId,
+  pages:[...students.values()]};
+}
+import {transitionNarrationCount,narrationDuration} from "./ordinary-progression.r-f665ae4b5758bcef.js";
+
+// Exact reviewed source bytes. These relative URLs are also static leaves
+// in the existing player resource graph and its sealed offline cache.
+const sources={
+ weekday:[new URL('./assets/narration/transitions/weekday.json',import.meta.url),'f1067c6189baba54e44c99d7a729600800c4a4e50b72125f31d1ecbdd0f60f4d'],
+ 'holiday-morning':[new URL('./assets/narration/transitions/holiday-morning.json',import.meta.url),'74695aceb4737810b3bf999fcb0d5213286b07429f154c7c44b345403d9c66b1'],
+ 'holiday-afternoon':[new URL('./assets/narration/transitions/holiday-afternoon.json',import.meta.url),'240a016c189236a6f599b12edb8a20fb32118375279df9ab0b4627008644d4fa'],
+ 'holiday-evening':[new URL('./assets/narration/transitions/holiday-evening.json',import.meta.url),'f7530f84929d8596ecaa6d3fde72e19855acdc90e55f434af7d433940dbf30a1'],
+ 'p5-teachers-day':[new URL('./assets/narration/transitions/p5/teachers-day.json',import.meta.url),'68eb8e74738c704598dde417943a7650ea88d18fe2b512b5307067827a5fa5e8', 'teachers-day'],
+ 'p5-halloween':[new URL('./assets/narration/transitions/p5/halloween.json',import.meta.url),'762e60a5f3d913cffdc6ab7e0de7aa554171dedac3b0b5ac2fa52d8d6e51e0ad', 'halloween'],
+ 'p5-clubs':[new URL('./assets/narration/transitions/p5/clubs.json',import.meta.url),'51afa305445c742857e598708fb4335fd5ef28f197344f5519fe7f5c9ea657c9', 'clubs'],
+ 'p5-university-fair':[new URL('./assets/narration/transitions/p5/university-fair.json',import.meta.url),'514e291c4bf79283fdc8f83077f9da9b136a08958da2eefea9a8d0f42691b2c1', 'university-fair'],
+ 'p5-class-song':[new URL('./assets/narration/transitions/p5/class-song.json',import.meta.url),'7c04c140ce70dd68cda1a871f0d0ddea9a4a8a3246068ba2c6c90a063bee5138', 'class-song'],
+ 'p5-english-song':[new URL('./assets/narration/transitions/p5/english-song.json',import.meta.url),'3c5f036eb25ed87c56aca7c3b732ff1cf40ca3fb9bdebe95e3a5582bcdcc76c3', 'english-song']
+};
+const pending=new Map();
+export function loadTransitionNarration(id){
+ if(!Object.hasOwn(sources,id))throw new Error('不明的旁白池。');
+ if(!pending.has(id))pending.set(id,(async()=>{
+  const [url,expected,activity]=sources[id];
+  const response=await fetch(url);
+  if(!response.ok)throw Error('本機旁白資源缺漏。');
+  const bytes=await response.arrayBuffer();
+  const actual=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
+  if(expected!==actual)throw Error('旁白版本不符，請重新檢查遊戲資源。');
+  const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+  // Preserve the exact approved P5 draft bytes. Adapt source metadata here;
+  // the signed allowlist, not an editable 'status' field, grants installation.
+  const validHeader=activity?
+   data.schema==='p5-transition-narration-draft-v1'&&data.status==='draft-not-integrated'&&data.activity===activity:
+   data.id===id&&data.version===1&&data.lineCount===transitionNarrationCount(id)&&
+    data.selection?.mode==='sequential-cycle'&&data.selection.random===false&&data.selection.shuffle===false;
+  if(!validHeader||!Array.isArray(data.lines)||data.lines.length!==transitionNarrationCount(id)||
+   !data.lines.every(line=>typeof line==='string'&&narrationDuration(line)!==null))throw Error('旁白格式錯誤。');
+  return Object.freeze(data.lines);
+ })().catch(error=>{pending.delete(id);throw error;}));
+ return pending.get(id);
+}
+/** Group compact UI text by meaning; descriptions remain free to wrap normally. */
+const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export function labelParts(...parts){
+ return '<span class="ui-label-parts">'+parts.filter(p=>p!==null&&p!==undefined&&p!=='').map(p=>'<span>'+escape(p)+'</span>').join(' ')+'</span>';
+}
+
+/** Only formal late study IDs; callers retain their own other label fallbacks. */
+export const studySlotLabel=id=>typeof id==='string'&&/^study[1-3]$/.test(id)?'晚自習第 '+id.slice(5)+' 節':null;
+import {playerValueComparison} from './phase20-panel-format.js';
+/** 14-F1: saved annual/failure results only; never infer a grade on failure.
+ * No gameplay writes, no hidden outcome projection or second assessment engine.
+ */
+import {ABILITY_NAMES,STATE_NAMES} from '../src/player/panel.js';
+import {failureResult} from "../src/runtime/homeroom.r-2e067b9b1711157f.js";
+import {readSemesterReviews} from "../src/runtime/reviews.r-2e067b9b1711157f.js";
+import {projectNotebookTasks} from "./notebook-tasks.r-5840387379504759.js";
+
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number.isFinite(n)?String(Math.round(n*100)/100):'—';
+const names=[...ABILITY_NAMES,...STATE_NAMES];
+export function projectYearResult(world){
+ const history=world?.extensions?.['teacher-hell/world']?.history;
+ if(!Array.isArray(history))throw new TypeError('Missing formal world history');
+ const failure=failureResult(world),success=history.findLast(h=>h.type==='annual-success');
+ const record=failure??success;
+ if(!record)return null;
+ const failed=record.type==='annual-failure',data=record.data;
+ const current=world.position.serviceYear===data.year;
+ const rating=failed?null:data.evidence?.rating??null;
+ const reports=readSemesterReviews(world).filter(x=>x.attemptId===record.attemptId&&x.periodId.startsWith(String(world.extensions['teacher-hell/world'].plan.startYear+data.year-1)+':'));
+ const events=[...new Set(reports.flatMap(x=>x.events.map(e=>e.summary).filter(Boolean)))].slice(0,10);
+ const causeIds=failed?new Set(data.sourceHistoryIds??[]):new Set();
+ const causes=failed?history.filter(h=>causeIds.has(h.id)&&h.type==='homeroom-result').map(h=>h.data?.description).filter(Boolean):[];
+ // Pending items are only represented as a count; the independent notebook
+ // remains the authority for details, deadlines and eligible actions.
+ const pending=failed&&current?projectNotebookTasks(world).items.length:null;
+ return {id:record.id,kind:failed?'failure':'success',year:data.year,date:data.at?.date??record.at?.date??'',
+  summary:data.summary??'',grade:rating?.grade??null,score:rating?.score??null,
+  comparison:Object.fromEntries(names.map(name=>[name,data.comparison?.[name]??null])),
+  events,causes:[...new Set(causes)],pending,retryEligible:failed&&current,
+  failureId:failed?record.id:null};
+}
+export function renderYearResult(result,page=0){
+ if(!result||!['failure','success'].includes(result.kind)||!Number.isInteger(page)||page<0||page>3)throw new TypeError('Invalid annual result or page');
+ const failed=result.kind==='failure',title=failed?'本學年導師職務中斷':'本學年正式結算',head='<p class="notebook-hint">遊玩第 '+esc(result.year)+' 學年・'+esc(result.date)+'・第 '+(page+1)+'／4 頁</p>';
+ const summary=result.summary?'<p class="year-result-summary">'+esc(result.summary)+'</p>':'<p>本學年的正式結果已記錄。</p>';
+ const pairs=names.map(name=>{const v=result.comparison[name],{start,end,delta}=playerValueComparison(name,v?.start,v?.end);return '<tr><th scope="row">'+esc(name)+'</th><td>'+start+'</td><td>'+end+'</td><td>'+delta+'</td></tr>';}).join('');
+ const causes=result.causes??[],events=result.events??[];
+ const contents=[
+  '<h3>'+esc(title)+'</h3>'+summary+(failed?'<p>此結果不是年度評級，也不代表相關處分一定合法。</p>':'<p>正式評等：'+esc(result.grade??'未評定')+'・分數 '+fmt(result.score)+'</p>'),
+  '<h3>教師能力與狀態變化</h3><div class="year-result-table-wrap"><table class="year-result-table"><thead><tr><th>項目</th><th>學年初</th><th>結算時</th><th>變化</th></tr></thead><tbody>'+pairs+'</tbody></table></div>',
+  '<h3>本學年已保存的重要紀錄</h3>'+(causes.length?'<h4>導師職務中斷的已知原因</h4><ul>'+causes.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul>':'')+
+   (events.length?'<h4>學期回顧的重要事件</h4><ul>'+events.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul>':'<p>沒有可引用的已保存重要事件摘要。</p>')+
+   (result.pending===null?'':'<p>目前筆記本列有 '+result.pending+' 項未完成的已知待辦，詳情仍以原本筆記本為準。</p>'),
+  '<h3>'+esc(failed?'後續安排':'學年成果已保存')+'</h3>'+(failed?
+   '<p>可以從當前學期的檢查點重新挑戰：上學期從暑輔第一天開始，下學期從上學期期末結算完成後接續。先前學期及學年的成果保留，本次失敗嘗試的變化會撤銷。</p><p>重試需再次確認；不會刪除其他存檔。</p>':
+   '<p>本學年的正式結果已保存。接續遊戲仍依原本校曆與事件流程進行。</p>')+
+   (result.retryEligible?'<p><button type="button" data-action="year-retry">確認重試本學期</button></p>':'')
+ ];
+ return '<section class="year-result" aria-label="'+esc(title)+'">'+head+contents[page]+'<nav class="year-result-nav" aria-label="學年結果分頁">'+
+  '<button type="button" data-action="year-result-page:'+(page-1)+'" '+(page===0?'disabled':'')+'>上一頁</button>'+
+  '<span>'+(page+1)+'／4</span>'+
+  '<button type="button" data-action="year-result-page:'+(page+1)+'" '+(page===3?'disabled':'')+'>下一頁</button>'+
+  '</nav></section>';
+}
+{"schemaVersion":1,"sourceMode":"sha256-pinned-markdown","baseIndexSHA256":"15d7b848da3627a1b8c75b01caf3584d6a6827181894bf1a5e9fcac2a7b2c6ba","catalogPinsSHA256":"b121e1c0197c1a80240558a883fc3b2f74f8d380b4015572697b028a0bedb852","catalogRecordsSHA256":"0fc81e140ef6bb7ab55d21011a2095735359d72c74733d397258b509b047c09a","sourceCommit":"47984e2a5f75ced9f44bb9fec00b6a92dee5c2f7","sourceBranch":"main","warnings":[],"count":2400,"overrides":{"G0904":{"storyId":"G0904","type":"G","topicId":null,"poolId":null,"quotaDate":null,"title":"考完段考天天追問我何時陪跑五圈的學生","tags":["G02","G04"],"summary":{"事件起因":"家境寬裕、跟導師極為親近的本班學生，平時對說出口的約定很有責任感。上次段考前導師隨口激勵他「如果你這次班排或年排進步五名，老師就陪你在操場跑五圈」，考完他確定自己達標後，立刻動用零用錢買好全新運動飲料與護腕，每天下課開心地跑來辦公室催進度：「老師你這週哪天下午有空？我裝備都準備好了喔！」","核心衝突":"導師當初隨口開的熱血支票遇到認真的富足學生，變成每天準時來追討體力債的甜蜜折磨。","導師困境":"硬著頭皮換上運動鞋陪他跑完五圈，以導師最近疲勞的膝蓋跟體力明天大概直接鐵腿；笑著改口請他喝飲料抵掉跑步，又顯得老師自己說話不算話。","故事獨特性":"沒有任何表單或家長贊助，純粹是「家境優渥又親近你的學生」買齊裝備天天來催導師兌現體能承諾。"},"requiredConditions":"普通上課日段考成績正式公布後，已核對可比較的連續兩次段考，班排或年排至少一項進步五名；導師曾與學生口頭約定獎勵；所有分支共同前提：成績達標已核、導師承諾需真實協商履行；跑步須本人健康體能、校規時段場地與必要同意確認，不強迫五圈、不以飲料裝備換特權，必要回覆共同維持；僅限未有本年級考試或固定活動的合法上課日，人物在籍、場地與留校安排須符合本篇前提。","seedId":"S1389","detail":"stories/G0904.json"},"T6-015":{"storyId":"T6-015","type":"T","topicId":"T6-1","poolId":"T6-1:after","quotaDate":"2029-03-02","title":"T6-015｜朋友分數接近想綁同一志願","tags":["G03"],"summary":{"事件起因":"朋友分數接近想綁同一志願，兩人興趣其實不同。","核心衝突":"陪伴安心與個別路徑；不能只為求快或維持表面一致，就略過當事人的實際限制。","導師困境":"先讓兩人各自說出原本目標／帶兩人分開查各自條件／保留一起討論而不綁定志願／指出相近分數不等於相同適合度；不得代作正式決定。","故事獨特性":"本案是兩位好友看到相近的學測成績，約好要填一模一樣的方向，但各自真正喜歡的課程並不相同。根本的教師取捨在「朋友相伴與個別志願選擇」，有其特定成績公布後資訊與權責。"},"requiredConditions":"兩名不同在籍學生皆已實際報考且本人得知正式公布的學測成績；國文、英文、數學A、數學B、社會、自然各科級分差距均不超過2；如涉及家長需有合法親子關係及實際知情；不得預知一階結果，故事獨立且在八個合法日期皆可演出","seedId":"S1372","detail":"stories/T6-015.json"},"T6-144":{"storyId":"T6-144","type":"T","topicId":"T6-5","poolId":"T6-5:before","quotaDate":"2029-05-30","title":"T6-144｜家長問老師三年照顧能否換來確定就讀消息","tags":["G06"],"summary":{"事件起因":"家長問老師三年照顧能否換來確定就讀消息，導師不會透露無權分享的個別資訊。","核心衝突":"關係期待與資訊界線","導師困境":"只說已合法可知程序不提前揭結果","故事獨特性":"家長問老師三年照顧能否換來確定就讀消息；在畢典前仍能核實關係、合法點交或同意的有限時段才有此特定行動，不以一般惜別氣氛冒充T故事。"},"requiredConditions":"T6-5:before九日5/21～25、28～31共用池，5/18園遊會已結束、6/1畢業典禮尚未舉行；限本班在籍學生的合法照顧者，不檢查個別升學進度；談及甄試公告須依實際揭露及合法知情核實，不能把階段資訊當最終就讀。","seedId":"S1774","detail":"stories/T6-144.json"}}}

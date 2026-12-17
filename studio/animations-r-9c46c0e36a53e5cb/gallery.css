@@ -1,0 +1,112 @@
+:is(#animation-gallery,#private-time-gallery) {
+ --edge:#40546c; --gold:#ffda9b;
+ height:calc(100dvh - var(--studio-chrome) - 3px);
+ display:grid; grid-template-columns:minmax(0,1fr) clamp(280px,25vw,380px);
+ gap:12px; padding:12px; color:#f4f5f7; background:#111e30;
+}
+:is(#animation-gallery,#private-time-gallery)[hidden], .studio:has(#animation-gallery:not([hidden])) .music-dock {display:none!important}
+.film-screen,.film-browser {min-width:0;min-height:0;display:grid;overflow:hidden;border-radius:12px;border:1px solid var(--edge);background:#192b42}
+.film-screen {grid-template-rows:minmax(0,1fr) auto}
+.film-browser {grid-template-rows:auto minmax(0,1fr)}
+.film-player {min-height:0;background:#102423}
+.film-player iframe {border:0;display:block;width:100%;height:100%}
+.film-info {padding:12px 16px;max-height:32dvh;overflow:auto}
+.film-caption {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.film-caption strong {font-size:1rem}
+.film-info summary,.film-list span {color:var(--gold)}
+.film-info p,.film-info li,.film-info summary,.film-tools small {font-size:.82rem;line-height:1.65}
+.film-info p,.film-info li,.film-tools small {color:#c0d2e3;margin:5px 0}
+.film-info li {overflow-wrap:anywhere}
+.film-info summary {cursor:pointer}
+.film-info ol {margin:.3rem 0;padding-inline-start:1.6rem}
+.film-tools {display:grid;gap:7px;padding:12px 14px 4px;border-bottom:1px solid var(--edge)}
+.film-tools input {min-width:0;width:100%;border:1px solid #58718b;border-radius:7px;padding:8px 10px;background:#102137;color:white;font:inherit}
+.film-tools input::placeholder {color:#96afc7}
+.film-list {position:relative;overflow:auto;padding:8px;overscroll-behavior:contain}
+.film-list button {width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;text-align:left;background:transparent;color:#eef3fb;border:1px solid transparent;border-radius:8px;padding:11px 8px;min-height:44px;font-size:.88rem}
+.film-list button:hover {background:#28425f}
+.film-list button[aria-pressed=true] {border-color:var(--gold);background:#304862}
+.film-list span,.film-list small {font-variant-numeric:tabular-nums;font-size:.78rem}
+.film-list small {color:#c0d2e3}
+.film-list b {font-weight:500}
+@media(max-width:860px){
+ :is(#animation-gallery,#private-time-gallery) {display:block;height:auto;padding:6px}
+ .film-screen {height:calc(100dvh - var(--studio-chrome) - 16px);min-height:430px}
+ .film-browser {margin-top:8px;max-height:70dvh}
+ .film-info {padding:8px 12px}
+ .film-caption strong {font-size:.9rem}
+ .film-tools input {font-size:16px}
+}
+@media(max-height:520px){
+ .film-screen {height:auto;min-height:0;grid-template-rows:calc(100dvh - var(--studio-chrome) - 16px) auto;overflow:visible}
+ :is(#animation-gallery,#private-time-gallery) {height:auto}
+ .film-browser {max-height:95dvh}
+}
+
+/* Same fitted workshop viewport, independent from the formal dialog and
+ * original iframe styles. UI surrounds the 1600×900 / 900×1600 canvas. */
+.private-time-preview {
+ width:min(96%,1440px);height:100%;margin:auto;min-height:0;
+ display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+ color:#fff7df;background:#102423;font:14px system-ui;
+}
+.private-time-preview__header {
+ display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+ letter-spacing:.14em;padding:9px 0;
+}
+.private-time-preview__header .gallery-step {
+ flex:0 0 100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;
+ letter-spacing:normal;
+}
+.private-time-preview__header .gallery-step button {min-height:40px;padding:6px 4px}
+.private-time-preview__header strong {margin-right:auto}
+.private-time-preview__header strong small {color:#efc886;font-weight:400;margin-left:10px}
+.private-time-preview select,.private-time-preview__status {
+ font:inherit;color:#fff7df;background:#193735;border:1px solid #648381;border-radius:6px;
+}
+.private-time-preview select {padding:8px;min-width:0}
+.private-time-preview__dice {
+ flex:0 0 100%;display:flex;gap:6px;align-items:center;letter-spacing:normal;
+}
+.private-time-preview [hidden] {display:none!important}
+.private-time-preview__stage {
+ position:relative;min-height:0;min-width:0;overflow:hidden;
+ display:grid;place-items:center;grid-template:100%/100%;background:#091918;
+}
+.private-time-preview__stage canvas {
+ width:100%;height:100%;object-fit:contain;min-height:0;min-width:0;
+}
+.private-time-preview__status {position:absolute;max-width:100%;padding:8px 12px}
+.private-time-preview__status p {margin:4px 0}
+.private-time-preview__status div {display:flex;flex-wrap:wrap;gap:4px}
+.private-time-preview__controls {
+ display:flex;border:none;margin:0;padding:10px 0;gap:6px;align-items:center;min-width:0;
+}
+.private-time-preview button {
+ font:inherit;padding:8px 12px;background:transparent;color:inherit;
+ border:1px solid #648381;border-radius:6px;cursor:pointer;
+}
+.private-time-preview button:hover:not(:disabled),.private-time-preview button[aria-pressed=true] {
+ background:#ffe2ac;color:#102423;
+}
+.private-time-preview button:disabled {opacity:.5;cursor:default}
+.private-time-preview__controls input {flex:1;min-width:30px;accent-color:#efc886;cursor:pointer}
+.private-time-preview__controls output,.private-time-preview__dice span {
+ color:#dfbe83;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+@media(max-width:850px) {
+ .private-time-preview__header strong {display:none}
+ .private-time-preview__header .gallery-step button {min-height:44px}
+ .private-time-preview__header > select {flex:1;padding:7px 1px}
+ .private-time-preview__header > select[data-private-scene] {flex:1.5}
+ .private-time-preview__header,.private-time-preview__controls {font-size:13px;gap:4px}
+ .private-time-preview__controls output {font-size:11px}
+}
+@media(max-width:520px) {
+ .private-time-preview button {padding-inline:5px}
+ .private-time-preview__controls {gap:3px}
+}
+@media(max-width:400px) {
+ .private-time-preview__controls output {display:none}
+ .private-time-preview__header,.private-time-preview__controls {font-size:12px}
+}

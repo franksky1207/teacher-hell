@@ -68,6 +68,9 @@ def main():
    (locator.tap if a.handset else locator.click)(timeout=timeout)
   def click(key): activate(action(key))
   def shown(sel):return pg.locator(sel).first.is_visible()
+  def enabled_now(locator):
+   try:return locator.is_enabled(timeout=250)
+   except BrowserTimeout:return False
   def finish_animation():
    layer=pg.locator('.career-animation-layer')
    if not layer.is_visible():return False
@@ -75,7 +78,7 @@ def main():
    # Current renderer hosts the finish/play controls inside the frame.
    for control in ('#continue','#career-watch-silent','#play'):
     item=frame.locator(control)
-    if item.is_visible() and item.is_enabled():activate(item);return True
+    if item.is_visible() and enabled_now(item):activate(item);return True
    return True
   def click_progress(target):
    try:activate(target,timeout=1800)
@@ -88,11 +91,11 @@ def main():
      '[data-phase21d-narration] [data-story-action="next"]','[data-phase21d-narration] [data-story-action="finish"]',
      '[data-action="panel-settlement-close"]','[data-action="rescue-supply-draw"]','[data-rescue-kind] [data-action="rescue-supply-ack"]'):
     n=pg.locator(sel).first
-    if n.is_visible() and n.is_enabled():click_progress(n);return
+    if n.is_visible() and enabled_now(n):click_progress(n);return
    if include_manual:
     for sel in ('[data-tg-career] [data-story-action=confirm]','[data-tg-career] [data-story-action=select]','[data-tg-career] [data-story-action=next]','[data-tg-career] [data-story-action=finish]','[data-action=tg-career-start]','[data-action=progress]'):
      n=pg.locator(sel).first
-     if n.is_visible() and n.is_enabled():click_progress(n);return
+     if n.is_visible() and enabled_now(n):click_progress(n);return
   try:
    assert pg.goto(url,wait_until='domcontentloaded').status==200
    if not a.source:
@@ -263,7 +266,7 @@ def main():
     out('T1-006 heading',text=pg.locator('[data-tg-career="T1-006"]').inner_text()[:90])
     for i in range(180):
      if (pg.evaluate("writes.some(w=>w.type==='tg-career-finish'&&w.id.includes('T1-006'))")
-         and not shown('[data-tg-career="T1-006"] .story-view') and action('notebook').is_enabled()
+         and not shown('[data-tg-career="T1-006"] .story-view') and enabled_now(action('notebook'))
          and not shown('.overlay,.calendar-reveal,[data-story-title-reveal],.game-waiting-stage .wait-layer')):break
      handle_progress(True);pg.wait_for_timeout(170)
     else:raise AssertionError('legal T1-006 did not finish')

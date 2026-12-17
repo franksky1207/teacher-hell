@@ -9,7 +9,9 @@ const shots = [
   ["P23-09-07", "籃球機壓秒", "最後一球，算數！", [0.504, 0.285, 0.062, 0.76, 0.875], [0.5, 0.276, 0.068, 0.72, 0.84]],
   ["P23-09-08", "遊樂園的急墜", "心臟差點留在上面。", [0.466, 0.597], [0.511, 0.588]],
   ["P23-09-09", "密室的最後機關", "原來答案就在這裡。", [0.674, 0.461, 0.236, 0.66, 0.669], [0.639, 0.484, 0.25, 0.621, 0.693]],
-  ["P23-09-10", "投環剛好套中", "這也能中？", [0.481, 0.597, 0.137, 0.752, 0.859], [0.515, 0.586, 0.173, 0.237, 0.831]],
+  ["P23-09-10", "投環剛好套中", "這也能中？",
+    [.485,.462,.602,.068,.86,1.16,[[.468,.462],[.498,.461],[.506,.475],[.502,.493],[.505,.543],[.513,.573],[.521,.595],[.523,.781],[.517,.790],[.460,.794],[.450,.777],[.450,.621],[.455,.593],[.467,.567],[.470,.499],[.467,.481]]],
+    [.532,.442,.538,.074,.115,1.16,[[.506,.442],[.558,.440],[.567,.454],[.564,.475],[.573,.508],[.591,.529],[.607,.551],[.603,.686],[.591,.699],[.481,.705],[.465,.691],[.464,.551],[.480,.532],[.499,.514],[.510,.477],[.503,.461]]]],
 ];
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
@@ -61,28 +63,99 @@ function arcadeRing(c,x,y,s,alpha,ink='#ffbc75'){
   const phi=j/14*tau;light(c,x+Math.cos(phi)*s,y+Math.sin(phi)*s,8,7,ink,Math.min(.8,alpha));
  }
 }
-function claw(c,img,t,w,h,[star,peakX,peakY,chuteX,chuteY],plate){
- const [u,v,rx]=star,s=rx*Math.min(w,h),seek=step(t,.21,1.28),down=step(t,.84,1.80),grab=step(t,1.75,2.09);
- const lift=step(t,2.17,2.70),slide=step(t,2.67,3.33),fall=step(t,3.30,3.95);
- const x=mix(mix(peakX,u,seek),chuteX,slide),y=mix(mix(peakY,v-s*.76/h,down),peakY,lift);
- const X=x*w,Y=y*h;
- const ok=plate?.complete&&plate.naturalWidth;
- if(ok){c.drawImage(plate,0,0,w,h);
-   if(fall<.99){ const u1=mix(u,x,grab),v1=mix(v,mix(y+s*.80/h,chuteY,fall),grab);
-   moveArt(c,img,w,h,star,u1,v1,1-.36*fall,.12*Math.sin((lift+fall)*7)*grab,1); }
+// Each prism has its own measured pickup, guide rail and real prize opening.
+// Coordinates are native image pixels, before the shot's shared camera transform.
+const clawGeometry=Object.freeze({
+ desktop:{home:812,rail:39,pick:[806,542],hang:108,high:250,land:[1169,621],fit:.80,
+  star:[805,420,830,431,866,473,943,495,959,515,953,536,906,587,921,619,923,641,908,656,882,652,806,620,728,652,700,655,687,640,688,617,702,582,660,539,651,521,655,506,677,491,746,474,782,429],
+  mouth:[[1043,545],[1260,545],[1279,735],[1072,735]],floor:731,windowBottom:545,
+  head:[789,121,48,88]},
+ mobile:{home:464,rail:147,pick:[459,811],hang:142,high:293,land:[261,1324],fit:.88,
+  star:[460,663,482,673,514,745,604,761,639,778,644,803,622,827,574,863,591,914,597,941,587,952,556,951,460,912,355,951,331,953,324,939,330,912,345,860,291,822,275,802,277,779,304,762,400,744,437,677],
+  mouth:[[108,1205],[412,1205],[417,1465],[106,1465]],floor:1453,windowBottom:970,
+  head:[426,191,74,119]},
+});
+function clawOutline(c,points){
+ c.beginPath();
+ const end=points.length;
+ const midpoint=(i,j)=>[(points[i]+points[j])*.5,(points[i+1]+points[j+1])*.5];
+ c.moveTo(...midpoint(end-2,0));
+ for(let i=0;i<end;i+=2)c.quadraticCurveTo(points[i],points[i+1],...midpoint(i,(i+2)%end));
+ c.closePath();
+}
+function clawPillow(c,img,g,x,y,scale,angle=0,compression=1){
+ c.save();c.translate(x,y);c.rotate(angle);c.scale(scale,compression);
+ c.translate(-g.pick[0],-g.pick[1]);clawOutline(c,g.star);c.clip();
+ // Clip only the prize silhouette: do not transport glass, bed or other cushions.
+ c.drawImage(img,0,0);c.restore();
+}
+function clawSteel(c,x,y,unit,grip,front){
+ const spoke=(a,b,edge,finger)=>{
+  c.beginPath();c.moveTo(a,y+unit*.22);
+  c.bezierCurveTo(a+b*.53,y+unit*.24,x+b,y+unit*.53,x+finger,y+unit*.82);
+  c.lineCap='round';c.lineJoin='round';
+  c.lineWidth=unit*.077;c.strokeStyle='#33263b';c.stroke();
+  c.lineWidth=unit*.056;c.strokeStyle='#6b687a';c.stroke();
+  c.lineWidth=unit*.021;c.strokeStyle=edge;c.stroke();
+ };
+ if(!front){
+  // The far finger sits behind the prize when the claw is carrying it.
+  spoke(x,unit*.13,'#afa5a4',unit*mix(.10,.032,grip));return;
  }
- c.save();stroke(c,X,0,X,Y-s*.20,s*.057,'#261b32');stroke(c,X-s*.022,0,X-s*.022,Y-s*.21,s*.016,'#efe9d0b0');
- const g=c.createLinearGradient(X-s*.2,Y,X+s*.2,Y);g.addColorStop(0,'#3e3652');g.addColorStop(.47,'#f0d5bf');g.addColorStop(.74,'#8e8aa7');g.addColorStop(1,'#372847');
- c.fillStyle=g;ellipse(c,X,Y-s*.16,s*.20,s*.12);c.fill();
- for(const n of [-1,1]){
-  const spread=s*(.62-.28*grab+.34*step(t,3.24,3.51));
-  c.beginPath();c.moveTo(X+s*.14*n,Y-s*.10);c.quadraticCurveTo(X+n*spread,Y+s*.22,X+n*spread*.61,Y+s*.71);
-  c.strokeStyle='#312641';c.lineWidth=s*.12;c.stroke();
-  c.strokeStyle='#bdb4c6';c.lineWidth=s*.056;c.stroke();
+ const width=unit*mix(.50,.35,grip);
+ for(const side of [-1,1])spoke(x+side*unit*.16,side*width,
+  side<0?'#fcdeab':'#ffeccf',side*unit*mix(.46,.307,grip));
+}
+function claw(c,img,t,w,h,_unused,plate){
+ if(!plate?.complete||!plate.naturalWidth)return; // Intact original, not a duplicate-prize fallback.
+ const g=clawGeometry[w<h?'mobile':'desktop'], mobile=w<h, unit=mobile?212:185;
+ const [u,v]=g.pick,[chute,ground]=g.land;
+ const pickup=step(t,.15,.75),lower=step(t,.74,1.63),grip=step(t,1.65,2.01);
+ const hoist=step(t,2.08,2.62),reach=step(t,2.61,3.34);
+ const released=t>=3.49, drop=clamp((t-3.49)/(mobile?.72:.42));
+ const recover=step(t,3.61,4.4);
+ const wx=mix(mix(g.home,u,pickup),chute,reach);
+ const wy=mix(mix(g.high,v-g.hang,lower),g.high,hoist)-11*reach-18*recover;
+ const releaseY=g.high+g.hang-11;
+ const bx=released?chute:mix(u,wx,hoist),by=released?mix(releaseY,ground,drop*drop):(hoist>0?wy+g.hang:v);
+ const squish=drop===1?Math.sin(Math.PI*step(t,mobile?4.21:3.91,mobile?4.39:4.11))*.085:0;
+ const rock=reach>0&&!released?Math.sin((t-2.61)*Math.PI*3.1)*Math.sin(reach*Math.PI)*.089:0;
+ // Turning the fabric prize toward the opening narrows its silhouette, not its vertical size.
+ const scale=mix(1,g.fit,step(t,2.85,3.30));
+ const gripAt=grip*(1-step(t,3.39,3.58));
+ c.drawImage(plate,0,0,w,h);
+
+ c.save();stroke(c,wx,g.rail,wx,wy-unit*.31,unit*.047,'#282132');
+ stroke(c,wx-1.7,g.rail,wx-1.7,wy-unit*.31,1.25,'#eee1ca');
+ // Keep the mounting hardware on the guide rail, not attached to the moving load.
+ const wheel=c.createLinearGradient(wx-unit*.13,g.rail-12,wx+unit*.1,g.rail+12);
+ wheel.addColorStop(0,'#5b4a44');wheel.addColorStop(.56,'#dcc59d');wheel.addColorStop(1,'#6d4d42');
+ c.fillStyle=wheel;c.beginPath();c.roundRect(wx-unit*.16,g.rail-8,unit*.32,16,5);c.fill();
+ const [hx,hy,hw,hh]=g.head;
+ c.save();c.translate(wx,wy-unit*.05);c.beginPath();
+ c.roundRect(-hw*.5,-hh*.81,hw,hh,hw*.23);c.clip();
+ // Harvest the original metal motor, cropped inside its casing rather than the open glass.
+ c.drawImage(img,hx,hy,hw,hh,-hw*.5,-hh*.81,hw,hh);c.restore();
+ stroke(c,wx,wy+unit*.055,wx,wy+unit*.235,unit*.083,'#544957');
+ stroke(c,wx-unit*.014,wy+unit*.07,wx-unit*.014,wy+unit*.255,unit*.020,'#e2cbb9');
+ clawSteel(c,wx,wy,unit,gripAt,false);
+
+ // The retrieval shelf is in front of the upper glass. A falling prize can be
+ // visible in the upper cabinet or inside the real opening, not through metal.
+ c.save();
+ if(released){
+  c.beginPath();
+  c.rect(0,0,w,g.windowBottom);
+  for(const [i,[x,y]] of g.mouth.entries()) i?c.lineTo(x,y):c.moveTo(x,y);
+  c.closePath();c.clip();
  }
+ if(drop>.85){
+  c.save();c.fillStyle='#35203277';ellipse(c,chute,g.floor-4,unit*.45,unit*.056);c.fill();c.restore();
+ }
+ clawPillow(c,img,g,bx,by+unit*squish*.46,scale,rock,1-squish);
  c.restore();
- if(!ok&&grab>0&&fall<.99)moveArt(c,img,w,h,star,x,mix(y+s*.8/h,chuteY,fall),1.02-.35*fall,.2*Math.sin(lift+fall*12),grab);
- light(c,chuteX*w,chuteY*h,s*1.3,s*.7,'#eea851',.75*Math.sin(Math.PI*step(t,3.45,4.6)));
+ clawSteel(c,wx,wy,unit,gripAt,true);
+ c.restore();
 }
 function capsule(c,img,t,w,h,[pts,r,u,v],plate){
  const k=step(t,.1,2.03),[x,y]=path(k,pts),s=r*Math.min(w,h);
@@ -134,20 +207,109 @@ function dart(c,img,t,w,h,[u,v,r,fromX,fromY]){
  arcadeRing(c,X,Y,s*.91,Math.min(.61,ring)*(.68+.22*Math.sin(t*5)**2),'#eda07d');
  light(c,X,Y,s*.24,s*.24,'#ffd29d',Math.sin(Math.PI*flash)*.78);
 }
-function pool(c,img,t,w,h,[u,v,tx,ty,px,py,r]){
- const R=r*Math.min(w,h),impact=step(t,1.27,1.60),k=step(t,.51,1.44),f=step(t,1.45,2.92);
- const gone=step(t,.48,.73);
- sampleCover(c,img,w,h,u,v,r*1.73,r*1.75,.166,.021,gone);
- sampleCover(c,img,w,h,tx,ty,r*1.76,r*1.67,-.158,.026,step(t,1.42,1.65));
- c.save();c.globalAlpha=gone;
- const bx=mix(u,tx,k*.90),by=mix(v,ty,k*.90);
- moveArt(c,img,w,h,[u,v,r*1.29,r*1.23],bx,by,1,0);
- if(f<1){
-  const x=mix(tx,px,f),y=mix(ty,py,f),b=1-.58*step(t,2.60,2.92);
-  moveArt(c,img,w,h,[tx,ty,r*.97,r*1.07],x,y,b,0);
+// Original plate positions, measured independently for each composition.
+// The correction plates are generated once from surrounding felt (no extra assets).
+const poolGeometry={
+  desktop:{cue:[673,694,38],red:[1007.5,535,31.5],pocket:[1150,443],openingY:454,
+    cloth:[[0,591],[1094,442],[1149,455],[1196,453],[1508,900],[0,900]],
+    repairs:[[620,649,735,755],[956,495,1066,584]],donors:[[-154,19],[-125,24]]},
+  mobile:{cue:[214,986,43],red:[569.5,684,35],pocket:[763,610],openingY:625,
+    cloth:[[0,531],[711,608],[753,625],[772,622],[375,1559],[0,1482]],
+    repairs:[[159,935,273,1059],[520,639,623,735]],donors:[[145,40],[-150,27]]},
+};
+const poolSurfaces=new WeakMap;
+function poolCanvas(w,h){
+ const c=typeof OffscreenCanvas==='function'?new OffscreenCanvas(w,h):document.createElement('canvas');
+ c.width=w;c.height=h;return c;
+}
+function poolFelt(img,w,h,geometry){
+ let clean=poolSurfaces.get(img);
+ if(clean?.width===w&&clean.height===h)return clean;
+ clean=poolCanvas(w,h);
+ const c=clean.getContext('2d',{willReadFrequently:true});
+ c.drawImage(img,0,0,w,h);
+ for(let n=0;n<2;n++){
+  const [x,y,rx,ry]=geometry.repairs[n],pw=rx-x,ph=ry-y;
+  const [dx,dy]=geometry.donors[n];
+  const patch=c.getImageData(x,y,pw,ph),p=patch.data,old=p.slice();
+  const tex=c.getImageData(x+dx-3,y+dy-3,pw+6,ph+6).data;
+  const ii=(j,k,ch)=>(k*pw+j)*4+ch;
+  const tx=(j,k,ch)=>((k+3)*(pw+6)+j+3)*4+ch;
+  for(let row=1;row<ph-1;row++)for(let col=1;col<pw-1;col++){
+   const u=col/(pw-1),v=row/(ph-1);
+   const alpha=smooth(Math.min(col,row,pw-1-col,ph-1-row)/7);
+   for(let ch=0;ch<3;ch++){
+    // Coons interpolation follows both light gradients, then restores the
+    // fine felt detail taken from a nearby unoccupied part of this same table.
+    const horizontal=mix(old[ii(0,row,ch)],old[ii(pw-1,row,ch)],u);
+    const vertical=mix(old[ii(col,0,ch)],old[ii(col,ph-1,ch)],v);
+    const corners=mix(mix(old[ii(0,0,ch)],old[ii(pw-1,0,ch)],u),
+      mix(old[ii(0,ph-1,ch)],old[ii(pw-1,ph-1,ch)],u),v),i=tx(col,row,ch);
+    const lo=(tex[tx(col-2,row,ch)]+tex[tx(col+2,row,ch)]+
+      tex[tx(col,row-2,ch)]+tex[tx(col,row+2,ch)])/4;
+    p[ii(col,row,ch)]=mix(old[ii(col,row,ch)],horizontal+vertical-corners+(tex[i]-lo)*.86,alpha);
+   }
+  }
+  c.putImageData(patch,x,y);
  }
+ poolSurfaces.set(img,clean);
+ return clean;
+}
+function poolClothPath(c,points){
+ c.beginPath();
+ points.forEach(([x,y],i)=>{if(i)c.lineTo(x,y);else c.moveTo(x,y)});
+ c.closePath();
+}
+function poolShadow(c,x,y,r,cloth){
+ const X=x+2,Y=y+r*.96;
+ c.save();poolClothPath(c,cloth);c.clip();
+ c.translate(X,Y);c.scale(r*1.22,r*.37);
+ const g=c.createRadialGradient(0,0,0,0,0,1);
+ g.addColorStop(0,'#071421cc');g.addColorStop(.57,'#0714219c');g.addColorStop(1,'transparent');
+ ellipse(c,0,0,1,1);c.fillStyle=g;c.fill();c.restore();
+}
+function poolSprite(c,img,[ox,oy,sr],x,y,r,band=1){
+ c.save();ellipse(c,x,y,r,r);c.clip();
+ if(band<1){
+  c.beginPath();c.rect(x-r-1,y-r-1,r*2+2,(r*2+1)*band);c.clip();
+ }
+ // Light stays in room coordinates; do not rotate the photographed highlight.
+ c.drawImage(img,ox-sr,oy-sr,sr*2,sr*2,x-r,y-r,r*2,r*2);
  c.restore();
- light(c,px*w,py*h,R*3,R*2.3,'#ffc072',Math.sin(Math.PI*step(t,2.73,3.62))*.65);
+}
+function pool(c,img,t,w,h){
+ const G=poolGeometry[w<h?'mobile':'desktop'],{cue,red,pocket,openingY,cloth}=G;
+ const [rx,ry,r0]=red,[px,py]=pocket;
+ const mag=Math.hypot(px-rx,py-ry),nx=(px-rx)/mag,ny=(py-ry)/mag;
+ // One common center-to-center normal controls contact, impulse, and target path.
+ // At the contact instant the rim-to-rim distance is the sum of the radii.
+ const hitR=mix(cue[2],r0,.75),distance=hitR+r0;
+ const ix=rx-nx*distance,iy=ry-ny*distance;
+ const dx=ix-cue[0],dy=iy-cue[1],vel=Math.hypot(dx,dy);
+ const along=(dx*nx+dy*ny)/vel;
+ const tangX=dx/vel-along*nx,tangY=dy/vel-along*ny;
+ const start=.52,hit=1.60,lip=2.62,fallEnd=2.92;
+ c.drawImage(poolFelt(img,w,h,G),0,0,w,h);
+ const cueT=clamp((t-start)/(hit-start));
+ const approach=1-(1-cueT)*(1-cueT*.43);
+ const drift=1-Math.pow(1-clamp((t-hit)/.79),2);
+ const cueX=mix(cue[0],ix,approach)+tangX*122*drift,cueY=mix(cue[1],iy,approach)+tangY*122*drift;
+ const cueR=mix(cue[2],hitR,approach);
+ const travel=clamp((t-hit)/(lip-hit));
+ const redT=travel*(1.44-.44*travel);
+ const depth=Math.pow(clamp((t-lip)/(fallEnd-lip)),2);
+ const redX=mix(rx,px,redT)+nx*depth*8;
+ const redR=mix(r0,r0*.89,redT);
+ const redY=mix(ry,py,redT)+depth*(redR*2.04+Math.max(0,openingY-py));
+ poolShadow(c,cueX,cueY,cueR,cloth);
+ if(t<lip)poolShadow(c,redX,redY,redR,cloth);
+ poolSprite(c,img,cue,cueX,cueY,cueR);
+ if(t<fallEnd){
+  // Upon crossing the mouth the ball drops at constant apparent size.
+  // The near lip, not an opacity or scale transition, hides it.
+  const exposed=1-clamp((redY+redR-openingY)/(2*redR))*step(t,lip,lip+.070);
+  if(exposed>0)poolSprite(c,img,red,redX,redY,redR,exposed);
+ }
 }
 function pinball(c,img,t,w,h,[pts,r,u,v]){
  const k=step(t,.36,3.21),[x,y]=path(k,pts),R=r*Math.min(w,h);
@@ -199,13 +361,54 @@ function lock(c,img,t,w,h,[u,v,r,ix,iy],plate){
  light(c,ix*w,iy*h,R*.84,R*.63,'#a7e5ad',step(t,2.78,3.32)*(.55+.13*Math.sin(t*4)));
  light(c,u*w,v*h,R*1.4,R*1.17,'#e7aa55',Math.sin(Math.PI*a)*.40);
 }
-function toss(c,img,t,w,h,[u,v,r,fx,fy]){
- const k=step(t,.48,2.25),bounce=t<2.25?0:(Math.abs(Math.sin((t-2.25)*10))*Math.max(0,1-(t-2.25)*1.45))*.058;
- const x=mix(fx,u,k)*w,y=(mix(fy,v,k)-Math.sin(Math.PI*k)*.18-bounce)*h,s=r*Math.min(w,h);
- c.save();c.translate(x,y);c.rotate((1-k)*3.77+bounce);c.globalAlpha=step(t,.39,.62);
- const g=c.createLinearGradient(-s,0,s,s*.36);g.addColorStop(0,'#794449');g.addColorStop(.4,'#ff906b');g.addColorStop(.7,'#d95e40');g.addColorStop(1,'#733746');
- ellipse(c,0,0,s,s*(.27+.37*(1-k)));c.strokeStyle=g;c.lineWidth=s*.18;c.stroke();
- c.restore();light(c,u*w,v*h,s*2.2,s*1.68,'#ffe09d',Math.sin(Math.PI*step(t,2.70,3.72))*.60);
+function toss(c,img,t,w,h,[cx,rim,shoulder,r,fx,fy,outline]){
+ // One thrown ring. The back half sits behind the traced glass, never
+ // painted across it; the front half remains visible on the shoulder.
+ if(t<.38)return;
+ const impact=2.12, flight=clamp((t-.38)/(impact-.38)), dt=Math.max(0,t-impact);
+ let x=mix(fx,cx,1-(1-flight)**2.6)*w;
+ const loft=(fy+shoulder)/2-rim+.115;
+ let y=(mix(fy,shoulder,flight)-loft*4*flight*(1-flight))*h;
+ let skew=(1-flight)*-.44+.10*Math.sin(flight*2*tau)*(1-flight);
+ let tilt=.28+.28*Math.sin(Math.PI*flight)**2;
+ const radius=r*Math.min(w,h)*(1+.38*(1-flight));
+ if(dt>0){
+  // Successive contact arcs start and end at zero height, with an abrupt
+  // change in vertical velocity only at an actual bounce.
+  const bounce=(a,b,height)=>dt>a&&dt<b?height*4*((dt-a)/(b-a))*(1-(dt-a)/(b-a)):0;
+  y=shoulder*h-bounce(0,.25,radius*.28)-bounce(.25,.405,radius*.09);
+  skew=.105*Math.sin(Math.PI*dt/.20)*(1-step(dt,0,.53));
+  tilt=.28+.095*Math.sin(Math.PI*dt/.20)*(1-step(dt,0,.53));
+  x+=(radius*.048)*Math.sin(dt*17)*(1-step(dt,0,.53));
+ }
+ const bottle=new Path2D();
+ outline.forEach(([X,Y],i)=>i?bottle.lineTo(X*w,Y*h):bottle.moveTo(X*w,Y*h));bottle.closePath();
+ const outside=new Path2D();
+ outside.rect(-w,-h,w*3,h*3);outside.addPath(bottle);
+ if(dt>0){
+  c.save();c.clip(bottle);
+  const shade=(1-step(Math.abs(y-shoulder*h),0,radius*.55))*.36;
+  c.fillStyle='#190e21';c.globalAlpha=shade;
+  ellipse(c,x+radius*.10,y+radius*.14,radius*.70,radius*.13);c.fill();
+  c.restore();
+ }
+ function arc(from,to){
+  c.save();c.translate(x,y);c.rotate(skew);
+  const draw=(width,ink,shift=0)=>{
+   c.beginPath();c.ellipse(0,shift,radius,radius*tilt,0,from,to);
+   c.lineCap='butt';c.lineWidth=radius*width;c.strokeStyle=ink;c.stroke();
+  };
+  const lacquer=c.createLinearGradient(-radius,-radius*tilt,radius,radius*tilt);
+  lacquer.addColorStop(0,'#fda957');lacquer.addColorStop(.28,'#df741e');
+  lacquer.addColorStop(.77,'#a34519');lacquer.addColorStop(1,'#e98a35');
+  draw(.193,'#743515',radius*.028);draw(.170,lacquer);
+  const shine=c.createLinearGradient(-radius,0,radius,0);
+  shine.addColorStop(0,'#fff1b1');shine.addColorStop(.52,'#ffba57');shine.addColorStop(1,'#d56b25');
+  draw(.041,shine,-radius*.041);c.restore();
+ }
+ c.save();c.clip(outside,'evenodd');
+ arc(Math.PI-.022,tau+.022);c.restore();
+ arc(-.015,Math.PI+.015);
 }
 const effects=[claw,capsule,bowling,dart,pool,pinball,basket,downhill,lock,toss];
 const startCaption=[3.71,3.69,3.53,3.53,3.51,3.59,3.49,3.71,3.58,3.66];
@@ -220,11 +423,12 @@ function frame(c,img,t,item,i,p,a,plate){
   finally{c.restore()}
   const b=step(t,startCaption[i],4.18);
   if(b>0){
-   const grad=c.createLinearGradient(0,h*.70,0,h);grad.addColorStop(0,'transparent');grad.addColorStop(1,'#0d071be5');
-   c.fillStyle=grad;c.globalAlpha=b*.85;c.fillRect(0,h*.70,w,h*.30);
+   const band=p&&i===0?.852:.70;
+   const grad=c.createLinearGradient(0,h*band,0,h);grad.addColorStop(0,'transparent');grad.addColorStop(1,'#0d071be5');
+   c.fillStyle=grad;c.globalAlpha=b*.85;c.fillRect(0,h*band,w,h*(p&&i===0?.148:.30));
    c.globalAlpha=b;c.fillStyle='#fff0da';c.shadowColor='#160822';c.shadowBlur=8;c.shadowOffsetY=3;
    c.textAlign='center';c.textBaseline='middle';c.font=(p?41:38)+'px "Songti TC","Noto Serif CJK TC",serif';
-   c.fillText(item.caption,w/2,h*.880+7*(1-b),w*.93);
+   c.fillText(item.caption,w/2,h*(p&&i===0?.947:.880)+7*(1-b),w*.93);
   }
  }finally{c.restore()}
 }

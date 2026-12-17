@@ -7,6 +7,9 @@ export function createPrivateTimePlayer({
  const doc=canvas.ownerDocument,win=doc.defaultView;
  const ctx=canvas.getContext('2d',{alpha:false});
  if(!ctx)throw Error('Canvas 2D is unavailable');
+ // Both hosts reuse this element. Keep its layout but never expose an old or
+ // partially drawn bitmap while a verified replacement is loading.
+ canvas.style.visibility='hidden';
  let shot=null,raf=null,closed=false,audio=null,gain=null,voice=null;
  const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
  const time=()=>win.performance.now()/1000;
@@ -97,8 +100,8 @@ export function createPrivateTimePlayer({
   return true;
  }
  function frame(s){
-  raf=null;
   if(!active(s)||s.origin===null)return;
+  raf=null;
   if(!s.intent||!admissible()){hold(s);return;}
   try{
    if(!sound(s)){if(active(s)&&s.origin!==null)hold(s);return;}
@@ -177,7 +180,9 @@ export function createPrivateTimePlayer({
  }
  function stop(){
   const s=shot;shot=null;cancelClock();
+  canvas.style.visibility='hidden';
   if(s){
+   canvas.width=canvas.width; // reset the backing store, including any paint state
    s.controller.abort();
    s.release?.();
   }
@@ -203,6 +208,8 @@ export function createPrivateTimePlayer({
    canvas.width=orientation==='desktop'?1600:900;
    canvas.height=orientation==='desktop'?900:1600;
    s.elapsed=mode==='tail'?scene.seconds:0;paint(s,s.elapsed);
+   if(!active(s))return false;
+   canvas.style.visibility='';
    publish(s,mode==='tail'?'ended':'paused');
    if(active(s))sync();
    return active(s);

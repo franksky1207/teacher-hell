@@ -5,7 +5,7 @@ import {createPrivateTimePlayer} from '../web/private-time-player.js';
 function harness({duration=3,resource=null,withSound=false}={}){
  let current=0,index=0,enabled=true,volume=.55,allow=true;
  const frames=new Map(),paints=[],states=[],ends=[],errors=[],offsets=[],sources=[],volumeValues=[];
- let releases=0,offlineCalls=0,context;
+ let releases=0,offlineCalls=0,context,bitmap=null,width=300;
  const doc=Object.assign(new EventTarget(),{hidden:false});
  const win=Object.assign(new EventTarget(),{
   performance:{now:()=>current*1000},
@@ -28,12 +28,15 @@ function harness({duration=3,resource=null,withSound=false}={}){
   async startRendering(){return {duration:this.duration};}
  };
  const ctx={reset(){}};
- const canvas={ownerDocument:doc,getContext:()=>ctx};
+ const canvas={ownerDocument:doc,getContext:()=>ctx,style:{},
+  get width(){return width;},set width(n){width=n;bitmap=null;},
+  get bitmap(){return bitmap;},set bitmap(v){bitmap=v;}};
  const load=async ({id})=>({scene:{id,seconds:duration,...(withSound?{sound:()=>()=>{}}:{})},
-  image:{id},variant:{paint:(_,image,t)=>paints.push([image.id,t])},release(){releases++;}});
+  image:{id},variant:{paint:(_,image,t)=>{bitmap=[image.id,t];paints.push(bitmap);}},release(){releases++;}});
  const player=createPrivateTimePlayer({canvas,load:resource??load,settings:()=>({enabled,volume}),allowed:()=>allow,
   onState:v=>states.push(v),onEnded:v=>ends.push(v),onError:v=>errors.push(v)});
  return {player,canvas,paints,states,ends,errors,offsets,sources,volumeValues,doc,win,
+  get bitmap(){return bitmap;},get queuedFrames(){return [...frames.values()];},
   get releases(){return releases;},get offlineCalls(){return offlineCalls;},get context(){return context;},
   set enabled(v){enabled=v;},set volume(v){volume=v;},set allowed(v){allow=v;},
   advance(delta){current+=delta;const rows=[...frames];frames.clear();for(const [,fn] of rows)fn(current*1000);},
@@ -92,4 +95,38 @@ test('a genuinely blocked audio start never completes on its own; explicit silen
  h.advance(100);assert.equal(h.ends.length,0);
  p.useSilent();h.advance(3);
  assert.equal(h.ends.length,1);assert.equal(h.offlineCalls,0);assert.deepEqual(h.offsets,[]);
+});
+
+test('a reused canvas hides and resets the old 9-point tail before a deferred first frame, in both directions',async()=>{
+ for(const orientation of ['desktop','mobile']){
+  let finish;
+  const pending=new Promise(resolve=>{finish=resolve;});
+  let block=false,h;
+  const make=(dice,loading)=>({scene:{seconds:3},image:{dice},variant:{paint:(_,image,t)=>{
+   if(loading)assert.equal(h.canvas.style.visibility,'hidden','only publish after the first paint');
+   h.canvas.bitmap=[image.dice.reduce((a,b)=>a+b,0),t];}}});
+  h=harness({resource:({dice})=>block?pending:Promise.resolve(make(dice,false))});
+  assert.equal(h.canvas.style.visibility,'hidden');
+  await h.player.open({...args,orientation,dice:[3,3,3],mode:'tail'});
+  assert.deepEqual(h.bitmap,[9,3]);assert.equal(h.canvas.style.visibility,'');
+  block=true;
+  const draw=h.player.open({...args,orientation,dice:[5,4,4],mode:'paused'});
+  assert.equal(h.canvas.style.visibility,'hidden');assert.equal(h.bitmap,null);
+  finish(make([5,4,4],true));
+  assert.equal(await draw,true);assert.deepEqual(h.bitmap,[13,0]);assert.equal(h.canvas.style.visibility,'');
+  h.player.stop();assert.equal(h.canvas.style.visibility,'hidden');assert.equal(h.bitmap,null);
+ }
+});
+test('obsolete RAF cannot clear the newer shot clock; a failed first paint stays hidden',async()=>{
+ let fail=false;
+ const h=harness({resource:async()=>({scene:{seconds:2},image:{},variant:{paint(){
+  if(fail)throw Error('painter failed');}}})});
+ await h.player.open(args);const obsolete=h.queuedFrames[0];
+ await h.player.open(args);assert.equal(h.queuedFrames.length,1);
+ obsolete();h.player.sync();
+ assert.equal(h.queuedFrames.length,1,'a stale RAF cannot schedule another current frame');
+ h.advance(2);assert.equal(h.ends.length,1);
+ fail=true;
+ assert.equal(await h.player.open(args),false);
+ assert.equal(h.canvas.style.visibility,'hidden');assert.equal(h.errors.at(-1).kind,'resource');
 });

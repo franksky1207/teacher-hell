@@ -8,6 +8,7 @@ const descriptors=Object.freeze({
  finished:['tail',null],
  replay:['play','p23-replay-finish'],
 });
+const sceneOf=state=>state.phase==='dice'||state.phase==='awaiting-confirm'?'P23-00-01':state.sceneId;
 const button=(doc,text,action)=>{
  const node=doc.createElement('button');node.type='button';node.textContent=text;node.dataset.p23Action=action;return node;
 };
@@ -73,7 +74,15 @@ export function createPrivateTimeFlow(app,{music,device,readAsset,allowed,commit
   if(!descriptor){close();return;}
   const nextKey=next.nightId+':'+next.phase;
   if(current&&key===nextKey&&!force){player.sync();return;}
-  current=next;key=nextKey;ready=ended=false;error=failedAction=null;
+  // A confirmed stage can keep the exact tail it just played. A different
+  // night, outcome, scene, retry or newly mounted layer must paint afresh.
+  const previous=current;
+  const sameTail=!force&&ended&&layer.isConnected&&descriptor[0]==='tail'&&
+   previous?.nightId===next.nightId&&sceneOf(previous)===sceneOf(next)&&
+   (previous.phase==='dice'&&next.phase==='awaiting-confirm'||
+    ['scene','replay'].includes(previous.phase)&&next.phase==='finished')&&
+   previous.dice.length===next.dice.length&&previous.dice.every((die,i)=>die===next.dice[i]);
+  current=next;key=nextKey;ready=!!sameTail;ended=false;error=failedAction=null;
   if(!layer.isConnected){
    priorFocus=doc.activeElement;
    siblings=[...app.children].map(node=>[node,node.inert]);
@@ -82,8 +91,7 @@ export function createPrivateTimeFlow(app,{music,device,readAsset,allowed,commit
    app.append(layer);layer.focus({preventScroll:true});
   }
   render();
-  const id=next.phase==='dice'||next.phase==='awaiting-confirm'?'P23-00-01':next.sceneId;
-  await player.open({id,dice:next.dice,orientation:device.background,mode:descriptor[0]});
+  if(!sameTail)await player.open({id:sceneOf(next),dice:next.dice,orientation:device.background,mode:descriptor[0]});
  }
  async function submit(type){
   if(!current||!layer.isConnected||busy||!allowed())return;

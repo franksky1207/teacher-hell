@@ -6,6 +6,7 @@ import {ensure,WorldError} from '../runtime/model.js';
 import {promoteCommittedIndex,primeCommitIndex} from '../runtime/commit-index.js';
 import {split,recordChanges,assemble,createPartitionAssembly} from '../runtime/columns.js';
 import {beginValidation,publishDelta} from '../runtime/recorded-delta.js';
+import {PRIVATE_TIME_LAYOUT,needsPrivateTimeStorage} from './p23-version.js';
 
 const zero=0n, same=(a,b)=>JSON.stringify(a)===JSON.stringify(b), valid=n=>Number.isSafeInteger(n)&&n>=0;
 const encoder=new TextEncoder(), mark=(k,t,x={})=>globalThis.phase26gPerf?.(k,t,x);
@@ -48,8 +49,8 @@ const print=x=>x.toString(16).padStart(64,'0');
 const sameRecord=(a,b)=>a===b||!!a&&!!b&&Object.keys(a).join(',')===Object.keys(b).join(',')&&
  Object.keys(a).length===4&&a.key===b.key&&a.body===b.body&&a.hash===b.hash&&a.bytes===b.bytes;
 const V5_LAYOUT='materialized-v5';
-const owns=h=>h?.layout===V5_LAYOUT;
-const auth=(h,n)=>!h?null:owns(h)?[5,h.nonce,h.last,h.digest,h.count,n]:
+const owns=h=>h?.layout===V5_LAYOUT||h?.layout===PRIVATE_TIME_LAYOUT;
+const auth=(h,n)=>!h?null:owns(h)?[h.layout===PRIVATE_TIME_LAYOUT?PRIVATE_TIME_LAYOUT:5,h.nonce,h.last,h.digest,h.count,n]:
  ['legacy-pages',h.format??null,h.codec??null,h.rawBytes??null,h.sha256??null,h.chunkCount,n];
 const oldPageSame=(a,b)=>typeof a==='string'?a===b:a instanceof Uint8Array&&b instanceof Uint8Array&&
  a.length===b.length&&a.every((value,i)=>value===b[i]);
@@ -230,6 +231,7 @@ export function createMaterializedStorage({factory,namespace,testId,faults={},on
     transactionSource:transactionSource&&!readView,
     retainAcademic:readView&&!transactionSource?'readOnly':(transactionSource&&!readView),
     ...(readView?{onVerifiedSummer:x=>{projectSummer=x;}}:{})});
+   ensure(!needsPrivateTimeStorage(payload),'VERSION','Private-time saves require native materialized storage');
    const token=saveToken({generation:head.token.generation,payload});
    ensure(sameToken(token,head.token),'CORRUPT','Legacy metadata differs from strict V3 world');
    registerWorld(payload.world);
@@ -263,6 +265,7 @@ export function createMaterializedStorage({factory,namespace,testId,faults={},on
    ...(readView?{onVerifiedSummer:x=>{projectSummer=x;}}:{})});
   values=null;
   mark('current-strict-readback',chk,{records:count,journalReplayed:0});
+  ensure(needsPrivateTimeStorage(payload)===(head.layout===PRIVATE_TIME_LAYOUT),'CORRUPT','Slot writer fence differs from its verified V3 state');
   const token=saveToken({generation,payload});ensure(sameToken(token,head.token),'CORRUPT','Identity differs from native head');
   registerWorld(payload.world);
   const record={payload,token,...(readView?{authority:auth(head,generation)}:{}),...(projectSummer?{projectSummer}:{})};
@@ -331,7 +334,7 @@ export function createMaterializedStorage({factory,namespace,testId,faults={},on
    ensure(valid(count)&&count>0&&valid(bytes),'CORRUPT','Invalid fragment manifest');
    const token=saveToken({generation:n,payload}),summary=slotSummary(payload);
    const witnessKey=updates.keys().next().value??o.head.witness;
-   head={layout:V5_LAYOUT,last:n,token,nonce:crypto.randomUUID(),digest:print(total),count,bytes,witness:witnessKey};
+   head={layout:needsPrivateTimeStorage(payload)?PRIVATE_TIME_LAYOUT:V5_LAYOUT,last:n,token,nonce:crypto.randomUUID(),digest:print(total),count,bytes,witness:witnessKey};
    const summaryHash=await slotSummaryDigest(summary,auth(head,n));
    if(summaryHash)head.summary=linkedSlotSummary(token,summary,summaryHash);
    if(!delta&&o?.map){

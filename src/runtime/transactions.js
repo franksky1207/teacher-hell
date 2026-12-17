@@ -1,3 +1,5 @@
+import {canRollPrivateTime,privateTimePending} from './private-time.js';
+import {isPrivateTimeOperation,proposePrivateTime,PRIVATE_TIME_HISTORY,PRIVATE_TIME_VERSION} from './private-time-journal.js';
 import {withCompilerHistory,firstJournalRow,lastJournalRow,indexedReference} from './history-query.js';
 import {COMPLETE_RECORDS,COMPLETE_RECORDS_KEY} from '../academics/complete-records.js';
 import {INITIAL_ACADEMIC_LEVEL,INITIAL_ACADEMIC_KEY} from '../academics/learning.js';
@@ -739,6 +741,22 @@ function prepareDraft(world,request,ownedNumeric=null,tgSource=null,initializing
     if(prior){ensure(prior.request===encoded,'CONFLICT','Operation ID reused with different content');return {world,receipt:clone(prior),duplicate:true};}
     ensure(request.expectedRevision===r.revision,'STALE','World revision changed');ensure(!failureResult(world)||request.operations.length===1&&(['panel-settlement-read'].includes(request.operations[0].type)||isPhase20AvgOperation(request.operations[0])),'YEAR_FAILED','Retry the failed year before further world actions');ensure(!careerResult(world),'CAREER_COMPLETE','The completed career is frozen');preconditions(world,request.preconditions);
     ensure(Array.isArray(request.operations)&&request.operations.length>0,'SCHEMA','Nonempty operations required');
+    const privateTime=request.operations.some(isPrivateTimeOperation);
+    ensure(!privateTimePending(world)||privateTime,'PRIVATE_TIME_PENDING','請先完成已保存的私人時間演出');
+    if(privateTime){
+      ensure(request.operations.length===1&&isPrivateTimeOperation(request.operations[0]),
+        'PRIVATE_TIME','Private time requires a standalone operation');
+      const op=request.operations[0];
+      ensure(op.type==='p23-roll'?canRollPrivateTime(world):privateTimePending(world),
+        'PRIVATE_TIME','Private time is not available for this operation');
+      const record=proposePrivateTime(world,request);
+      r.privateTime={version:PRIVATE_TIME_VERSION};
+      const h=history(world,request,PRIVATE_TIME_HISTORY,null,null,[],record);
+      const receipt={id:request.id,attemptId:request.attemptId,revision:++r.revision,
+        request:encoded,historyIds:[h.id],numericReceiptIds:[],draws:[]};
+      r.commits.push(receipt);
+      return {world,receipt:clone(receipt),duplicate:false,numerical:ownedNumeric};
+    }
     const inventory=rescueCardInventory(world);
     const pendingRescue=inventory?.pendingUse?'rescue-card-ack':inventory?.supply.pending?'rescue-supply-ack':null;
     ensure(!pendingRescue||request.operations.length===1&&request.operations[0].type===pendingRescue,

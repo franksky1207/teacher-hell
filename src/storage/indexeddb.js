@@ -5,6 +5,7 @@ import { consumeVerifiedImport } from './verified-import.js';
 import { linkedSlotSummary, readLinkedSlotSummary, slotSummary, slotSummaryDigest } from './slot-summary.js';
 import { ensure, WorldError } from '../runtime/model.js';
 import {largeSave,portableSaveChunks} from './save-json-chunks.js';
+import {needsPrivateTimeStorage} from './p23-version.js';
 const validatedWorlds=new WeakSet();
 import {createMaterializedStorage} from './materialized.js';
 export function createIndexedDBStorage(opts){
@@ -135,6 +136,7 @@ function createWholeIndexedDBStorage({factory,namespace,testId, faults={},onComm
     });
     ensure(record.counter===undefined||Number.isSafeInteger(record.counter)&&record.counter>=0,'CORRUPT','Unreadable slot generation');
     if(!record.head){ensure(record.pages.length===0,'CORRUPT','Orphan save pages');return {payload:null,token:null};}
+    ensure(record.head.layout===undefined,'VERSION','Legacy page adapter cannot read a native materialized slot');
     ensure(record.counter===undefined||record.counter===record.head.token?.generation,'CORRUPT','Slot generation disagrees with save metadata');
     const authority=(readView||transactionSource)?viewAuthority(record.head,record.counter,record.pages.length):null;
     const canWitness=transactionSource&&!readView&&authority&&record.pages.length*PAGE_BYTES<=MAX_OPENING_WITNESS_BYTES;
@@ -171,6 +173,7 @@ function createWholeIndexedDBStorage({factory,namespace,testId, faults={},onComm
       tx.oncomplete=()=>resolve({head:r.result,counter:generation.result,count:count.result,pages:pages?.result});tx.onabort=()=>reject(tx.error??new WorldError('ABORT','Inspection aborted'));tx.onerror=()=>{};
     });
     const {head,count,counter,pages}=record,generation=counter===undefined?0:counter;
+    ensure(head?.layout===undefined,'VERSION','Legacy page adapter cannot inspect a native materialized slot');
     ensure(Number.isSafeInteger(generation)&&generation>=0,'CORRUPT','Unreadable slot generation');
     if(!head){ensure(count===0,'CORRUPT','Orphan save pages');return {token:null,generation,summary:null};}
     const token=head.token;
@@ -252,6 +255,7 @@ function createWholeIndexedDBStorage({factory,namespace,testId, faults={},onComm
     return writeOwned(slot,consumeVerifiedImport(capsule),expectedToken,expectedGeneration,expectedAuthority,source?.pages,resident&&!!source?.pages);
   }
   async function writeOwned(slot,checked,expectedToken,expectedGeneration,expectedAuthority,witnessPages,retainWitness=false){
+    ensure(!needsPrivateTimeStorage(checked),'VERSION','Private-time saves require native materialized storage');
     const packed=checked?await packStoredPayload(checked):null;
     const summary=packed?.metadata.format===2?slotSummary(checked):null;
     const digest=await slotSummaryDigest(summary,physicalLink(packed?.metadata));
@@ -271,6 +275,7 @@ function createWholeIndexedDBStorage({factory,namespace,testId, faults={},onComm
         try{onCommit?.({slot,namespace:prefix});}catch{/* Notification cannot affect a committed write. */}resolve(result);};tx.onabort=()=>reject(failure??tx.error??new WorldError('ABORT','Write aborted'));tx.onerror=()=>{};
       const r=store.get('save');r.onsuccess=()=>{
         try{
+          ensure(r.result?.layout===undefined,'VERSION','Legacy page adapter cannot replace a native materialized slot');
           ensure(sameToken(r.result?.token??null,expectedToken),'STALE','Slot changed in another tab; reload before writing');
           if(expectedAuthority){
             const physical=physicalLink(r.result);

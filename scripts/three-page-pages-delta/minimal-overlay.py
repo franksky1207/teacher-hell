@@ -443,6 +443,10 @@ with tempfile.TemporaryDirectory(dir=candidate.parent) as directory:
         generated_pack_paths.add(path)
         staged[path] = data
     player_diff = json.loads(diff_path.read_bytes())
+# The canonical deployment uses the preview HTML only to derive the
+# shared entry links. Do not restore the retired preview player entrance.
+if root_canonical:
+    del staged['preview/index.html']
 staged.update(worker_scripts)
 if root_player:
     replaceable |= {'index.html', 'player-resource-sw.js'}
@@ -492,7 +496,7 @@ receipt={'currentPaths':sorted(current), 'reviewOnlyOutsideRelease':sorted(after
     'playerManifest':player_path, 'playerManifestSHA256':sha(staged[player_path]),
     'playerBaseline':previous['releaseId'] if previous else None, 'playerDiff':player_diff,
     'base':inv['sha'], 'sourceCommit':common['sourceCommit'], 'releaseId':rid,
-    'beforeBytes':start,'afterBytes':end,'growthBytes':end-start, 'playerEntries':['/','/preview/'] if root_player else ['/preview/'],
+    'beforeBytes':start,'afterBytes':end,'growthBytes':end-start, 'playerEntries':['/'] if root_canonical else (['/','/preview/'] if root_player else ['/preview/']),
     'add':sum(x['oldSha'] is None for x in changes),'replace':sum(x['oldSha'] is not None for x in changes),'delete':0,
     'reuse':len(reused),'assetReuse':sum(p.startswith('preview/web/assets/') for p in reused),
     'changedByArea':dict(counts),'changes':changes,'reused':reused}

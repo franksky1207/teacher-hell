@@ -1,3 +1,4 @@
+import {privateTimeLayer} from '../../../private-time-layer.js';
 // Standalone P-23 time-based shots; no registration or game side effects.
 const shots = [
   ["P23-12-01", "紙巾抽出整串", "我只需要一張。", [0.573, 0.526, 0.128, 0.179, 0.352], [0.585, 0.411, 0.174, 0.1, 0.423]],
@@ -309,18 +310,10 @@ export const absurdAccidents=shots.flatMap((r,i)=>{
  if(!r)return [];
  const [id,title,caption,desktop,mobile]=r,item={id,title,caption,seconds:5};
  for(const [l,a] of Object.entries({desktop,mobile})){
-  let photo=null;
-  const ensure=()=>{
-   if(i===3&&typeof Image!=='undefined'&&!photo){
-     photo=new Image;photo.src=new URL(`../../../assets/private-time/${l}/12-absurd-accidents/layers/inverted-umbrella.webp`,import.meta.url).href;
-   }
-   return photo;
-  };
-  item[l]={
-   src:new URL(`../../../assets/private-time/${l}/12-absurd-accidents/${id.toLowerCase()}.webp`,import.meta.url).href,
-   prepare:async()=>{await ensure()?.decode()},
-   paint(c,img,t){draw(c,img,Math.max(0,Math.min(t,5)),item,i,l==='mobile',a,ensure())}
-  };
+  const asset=i===3?'inverted-umbrella':null;
+  const src=new URL(`../../../assets/private-time/${l}/12-absurd-accidents/${id.toLowerCase()}.webp`,import.meta.url).href;
+  const drawShot=(c,img,t,plate)=>draw(c,img,Math.max(0,Math.min(t,5)),item,i,l==='mobile',a,plate);
+  item[l]=asset?privateTimeLayer(src,new URL(`../../../assets/private-time/${l}/12-absurd-accidents/layers/${asset}.webp`,import.meta.url).href,drawShot):{src,paint:drawShot};
  }
  return [item];
 });

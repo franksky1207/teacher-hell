@@ -1,3 +1,4 @@
+import {privateTimeLayer} from '../../../private-time-layer.js';
 // Standalone P-23 time-based shots; no registration or game side effects.
 const shots = [
   ["P23-11-01", "家長訊息又亮了", "我不是已經下班了嗎？", [[0.591, 0.286], [0.698, 0.293], [0.705, 0.761], [0.597, 0.759]], [[0.35, 0.329], [0.624, 0.33], [0.624, 0.686], [0.349, 0.682]]],
@@ -221,18 +222,10 @@ export const workIntrusion=shots.flatMap((r,i)=>{
  if(!r)return [];
  const [id,title,caption,desktop,mobile]=r,item={id,title,caption,seconds:5};
  for(const [l,a] of Object.entries({desktop,mobile})){
-  let alt=null;
-  const ensure=()=>{
-   if(i===2&&typeof Image!=='undefined'&&!alt){
-    alt=new Image;alt.src=new URL(`../../../assets/private-time/${l}/11-work-intrusion/layers/exam-stack.webp`,import.meta.url).href;
-   }
-   return alt;
-  };
-  item[l]={
-    prepare:async()=>{await ensure()?.decode()},
-  src:new URL(`../../../assets/private-time/${l}/11-work-intrusion/${id.toLowerCase()}.webp`,import.meta.url).href,
-  paint(c,img,t){draw(c,img,Math.max(0,Math.min(t,5)),item,i,l==='mobile',a,ensure())}
- };
+  const asset=i===2?'exam-stack':null;
+  const src=new URL(`../../../assets/private-time/${l}/11-work-intrusion/${id.toLowerCase()}.webp`,import.meta.url).href;
+  const drawShot=(c,img,t,plate)=>draw(c,img,Math.max(0,Math.min(t,5)),item,i,l==='mobile',a,plate);
+  item[l]=asset?privateTimeLayer(src,new URL(`../../../assets/private-time/${l}/11-work-intrusion/layers/${asset}.webp`,import.meta.url).href,drawShot):{src,paint:drawShot};
  }
  return [item];
 });

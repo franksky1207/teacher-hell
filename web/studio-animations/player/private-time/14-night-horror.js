@@ -1,3 +1,4 @@
+import {privateTimeLayer} from '../../../private-time-layer.js';
 // Standalone P-23 time-based shots; no registration or game side effects.
 const shots = [
   ["P23-14-01", "多出一層", "這棟樓有這一層嗎？", [0.506, 0.162, 0.123, 0.064, -0.013], [0.511, 0.258, 0.207, 0.061, 0.0]],
@@ -274,16 +275,10 @@ export const nightHorror=shots.flatMap((r,i)=>{
  if(!r)return[];
  const [id,title,caption,desktop,mobile]=r,item={id,title,caption,seconds:5,sound(c,when=c.currentTime,out=c.destination){return sound(c,out,when,i)}};
  for(const [l,a] of Object.entries({desktop,mobile})){
-  let photo=null;
   const file=({2:'empty-hall',6:'shadow-wall-clean',7:'drawer-open',8:'window-wall-clean'})[i];
-  const ensure=()=>{
-   if(file&&typeof Image!=='undefined'&&!photo){photo=new Image;photo.src=new URL(`../../../assets/private-time/${l}/14-night-horror/layers/${file}.webp`,import.meta.url).href}
-   return photo;
-  };
-  item[l]={src:new URL(`../../../assets/private-time/${l}/14-night-horror/${id.toLowerCase()}.webp`,import.meta.url).href,
-   prepare:async()=>{await ensure()?.decode()},
-   paint(c,img,t){frame(c,img,Math.max(0,Math.min(t,5)),item,i,l==='mobile',a,ensure())}
-  };
+  const src=new URL(`../../../assets/private-time/${l}/14-night-horror/${id.toLowerCase()}.webp`,import.meta.url).href;
+  const drawShot=(c,img,t,plate)=>frame(c,img,Math.max(0,Math.min(t,5)),item,i,l==='mobile',a,plate);
+  item[l]=file?privateTimeLayer(src,new URL(`../../../assets/private-time/${l}/14-night-horror/layers/${file}.webp`,import.meta.url).href,drawShot):{src,paint:drawShot};
  }
  return [item];
 });

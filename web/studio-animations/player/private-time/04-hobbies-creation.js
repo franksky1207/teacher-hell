@@ -1,3 +1,4 @@
+import {privateTimeLayer} from '../../../private-time-layer.js';
 // Standalone P-23 time-based shots; no registration or game side effects.
 const shots = [
   ["P23-04-01", "模型最後一塊", "總算拼完了。", [0.151, 0.671, 0.038, [0.65, 0.735, 0.87, null, null, 0.728, 0.714, 0.58]], [0.351, 0.461, 0.055, [0.688, 0.77, 1.0, null, null, 0.729, 0.8, 0.55]]],
@@ -15,18 +16,13 @@ const ease=(v)=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
 const segment=(t,a,b)=>ease((t-a)/(b-a));
 const noise=i=>{const p=Math.sin(i*71.99+7.9)*34167.947;return p-Math.floor(p)};
 const pi2=Math.PI*2;
-let darkroomPrint;
-export const darkroomPrintReady=typeof Image==='function' ? (() => {
- const photo=new Image();
- photo.src=new URL('../../../assets/private-time/desktop/04-hobbies-creation/layers/darkroom-print.webp',import.meta.url).href;
- return photo.decode().then(()=>{
-   const filtered=typeof OffscreenCanvas==='function'?new OffscreenCanvas(photo.width,photo.height):document.createElement('canvas');
-   filtered.width=photo.width;filtered.height=photo.height;
-   const ink=filtered.getContext('2d');
-   ink.filter='sepia(.3) contrast(.90) brightness(.88)';ink.drawImage(photo,0,0);
-   darkroomPrint=filtered;return true;
- },()=>false);
-})() : Promise.resolve(false);
+function filterDarkroomPrint(photo){
+ const filtered=typeof OffscreenCanvas==='function'?new OffscreenCanvas(photo.width,photo.height):document.createElement('canvas');
+ filtered.width=photo.width;filtered.height=photo.height;
+ const ink=filtered.getContext('2d');
+ ink.filter='sepia(.3) contrast(.90) brightness(.88)';ink.drawImage(photo,0,0);
+ return filtered;
+}
 function resolved(c,t){c.fillStyle=t}
 function shape(c,x,y,w,h,k){if(w<=0||h<=0)return;c.beginPath();c.ellipse(x,y,w,h,0,0,pi2);if(k){resolved(c,k);c.fill()}}
 function light(c,x,y,r,col,a=1){if(r<=0||a<=0)return;c.save();c.globalAlpha*=a;c.globalCompositeOperation='screen';const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'transparent');shape(c,x,y,r,r,g);c.restore();}
@@ -168,7 +164,7 @@ function watercolor(c,im,t,w,h,[x,y,r]){
  }
  c.restore();
 }
-function darkroom(c,im,t,w,h,[x,y,r,d]){
+function darkroom(c,im,t,w,h,[x,y,r,d],darkroomPrint){
   const a=segment(t,.72,3.34);
   const [x0,y0,x1,y1,x2,y2,x3,y3]=d.map((n,i)=>n*(i%2?h:w));
   c.save();
@@ -338,7 +334,7 @@ function sampleAudio(c,im,t,w,h,[x,y,r,d]){
 }
 const fx=[fitPart,watercolor,darkroom,seedling,pottery,cottage,ink,puzzle,bonsai,sampleAudio];
 const travel=[[-.019,0,.052],[.011,-.013,.047],[-.014,.014,.054],[.026,-.012,.039],[.012,.003,.060],[.025,-.006,.046],[-.014,-.012,.052],[.021,-.014,.075],[-.02,0,.047],[.017,.007,.054]];
-function frame(c,im,t,item,i,p,anchor){
+function frame(c,im,t,item,i,p,anchor,plate){
  const w=p?900:1600,h=p?1600:900,[a,b,q,d]=anchor;
  const [ux,uy,dz]=travel[i],e=segment(t,0,5),z=1.046+dz*e;
  c.save();
@@ -346,7 +342,7 @@ function frame(c,im,t,item,i,p,anchor){
   c.resetTransform();c.save();
   try{
    c.translate(w/2+w*ux*(e-.5),h/2+h*uy*(e-.5));c.scale(z,z);c.translate(-w/2,-h/2);
-   c.drawImage(im,0,0,w,h);fx[i](c,im,t,w,h,[a*w,b*h,q*Math.min(w,h),d]);
+   c.drawImage(im,0,0,w,h);fx[i](c,im,t,w,h,[a*w,b*h,q*Math.min(w,h),d],plate);
   }finally{c.restore();}
   const alpha=segment(t,[2.7,2.64,2.86,2.74,2.69,2.72,2.7,2.59,2.76,2.89][i],3.72);
   if(alpha>0){
@@ -362,7 +358,9 @@ export const hobbiesCreation=shots.flatMap((r,i)=>{
  if(!r)return [];
  const [id,title,caption,desktop,mobile]=r,item={id,title,caption,seconds:5};
  for(const [l,a] of Object.entries({desktop,mobile})){
-  item[l]={src:new URL(`../../../assets/private-time/${l}/04-hobbies-creation/${id.toLowerCase()}.webp`,import.meta.url).href,paint(c,im,t){frame(c,im,Math.max(0,Math.min(t,5)),item,i,l==='mobile',a)}}
+  const src=new URL(`../../../assets/private-time/${l}/04-hobbies-creation/${id.toLowerCase()}.webp`,import.meta.url).href;
+  const drawShot=(c,im,t,plate)=>frame(c,im,Math.max(0,Math.min(t,5)),item,i,l==='mobile',a,plate);
+  item[l]=i===2?privateTimeLayer(src,new URL('../../../assets/private-time/desktop/04-hobbies-creation/layers/darkroom-print.webp',import.meta.url).href,drawShot,filterDarkroomPrint):{src,paint:drawShot};
  }
  return [item];
 });

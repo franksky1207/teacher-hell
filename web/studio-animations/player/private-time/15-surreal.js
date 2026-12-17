@@ -1,3 +1,4 @@
+import {privateTimeLayer} from '../../../private-time-layer.js';
 // Standalone P-23 time-based shots; no registration or game side effects.
 const shots = [
   ["P23-15-01", "星河裝進玻璃瓶", "如果能把夜晚留下來。", [0.532, 0.565, 0.209, 0.321, 0.538, 0.19], [0.471, 0.531, 0.244, 0.264, 0.492, 0.292]],
@@ -362,15 +363,10 @@ export const surreal=shots.flatMap((r,i)=>{
  if(!r)return[];
  const [id,title,caption,desktop,mobile]=r,item={id,title,caption,seconds:5};
  for(const [l,a] of Object.entries({desktop,mobile})){
-  let photo=null;const file=({2:'ordinary-view',3:'silver-boat',5:'folded-skyline',7:'clear-room',9:'closed-door'})[i];
-  const ensure=()=>{
-   if(file&&typeof Image!=='undefined'&&!photo){photo=new Image;photo.src=new URL(`../../../assets/private-time/${l}/15-surreal/layers/${file}.webp`,import.meta.url).href}
-   return photo;
-  };
-  item[l]={src:new URL(`../../../assets/private-time/${l}/15-surreal/${id.toLowerCase()}.webp`,import.meta.url).href,
-   prepare:async()=>{await ensure()?.decode()},
-   paint(c,img,t){frame(c,img,Math.max(0,Math.min(t,5)),item,i,l==='mobile',a,ensure())}
-  };
+  const file=({2:'ordinary-view',3:'silver-boat',5:'folded-skyline',7:'clear-room',9:'closed-door'})[i];
+  const src=new URL(`../../../assets/private-time/${l}/15-surreal/${id.toLowerCase()}.webp`,import.meta.url).href;
+  const drawShot=(c,img,t,plate)=>frame(c,img,Math.max(0,Math.min(t,5)),item,i,l==='mobile',a,plate);
+  item[l]=file?privateTimeLayer(src,new URL(`../../../assets/private-time/${l}/15-surreal/layers/${file}.webp`,import.meta.url).href,drawShot):{src,paint:drawShot};
  }
  return [item];
 });

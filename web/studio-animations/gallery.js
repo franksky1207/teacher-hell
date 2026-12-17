@@ -1,4 +1,5 @@
 // Keep the existing verified studio runtime and its four views intact.
+import {mountPrivateTimeGallery} from './private-time-gallery.js';
 const nav=document.querySelector('.studio-tabs');
 const original=document.querySelector('#studio-panel');
 const tab=document.createElement('button');
@@ -10,6 +11,17 @@ tab.setAttribute('role','tab');
 tab.setAttribute('aria-controls','animation-gallery');
 tab.setAttribute('aria-selected','false');
 tab.tabIndex=-1;
+const privateTab=tab.cloneNode(false);
+privateTab.id='studio-tab-private-time';
+privateTab.textContent='私人時間動畫';
+privateTab.dataset.studioTab='private-time';
+privateTab.setAttribute('aria-controls','private-time-gallery');
+const privatePanel=document.createElement('section');
+privatePanel.id='private-time-gallery';
+privatePanel.hidden=true;
+privatePanel.setAttribute('role','tabpanel');
+privatePanel.setAttribute('aria-labelledby',privateTab.id);
+let privateView=null;
 const panel=document.createElement('section');
 panel.id='animation-gallery';
 panel.hidden=true;
@@ -198,19 +210,58 @@ function closeGallery(){
  if(restoreMusic)dock.querySelector('[data-music-toggle]').click();
  if(location.hash.startsWith('#animations'))history.replaceState(null,'',location.pathname+location.search);
 }
+function privateRoute(){
+ const [section,id,orientation]=location.hash.split('/');
+ return section==='#private-time'?{id,orientation}:undefined;
+}
+function openPrivateTime(trusted=false){
+ const initial=privateRoute();
+ if(privateView){if(initial)privateView.follow(initial);return;}
+ closeGallery();
+ for(const button of nav.querySelectorAll('button')){
+  button.tabIndex=button===privateTab?0:-1;
+  button.setAttribute('aria-selected',String(button===privateTab));
+ }
+ // Unlike the existing 2D gallery, do not hide or toggle the music dock.
+ document.body.dataset.studioTab='private-time';
+ original.hidden=true;privatePanel.hidden=false;
+ privateTab.scrollIntoView({block:'nearest',inline:'nearest'});
+ try{
+  privateView=mountPrivateTimeGallery(privatePanel,{initial,trusted,
+   isActive:()=>!privatePanel.hidden&&document.body.dataset.studioTab==='private-time',
+   onSelection({id,orientation}){
+    const url=new URL(location.href);
+    url.hash='private-time/'+id+'/'+orientation;
+    history.replaceState(null,'',url);
+   }});
+ }catch{
+  privatePanel.textContent='無法開啟私人時間動畫播放器，請稍後再試。';
+ }
+}
+function closePrivateTime(){
+ if(privatePanel.hidden)return;
+ privateView?.dispose();privateView=null;
+ privatePanel.hidden=true;original.hidden=false;
+ if(privateRoute())history.replaceState(null,'',location.pathname+location.search);
+}
 function followHash(){
- if(location.hash.split('/')[0]==='#animations')openGallery();
- else if(frame)document.querySelector('#studio-tab-avg').click();
+ if(location.hash.split('/')[0]==='#animations'){closePrivateTime();openGallery();}
+ else if(privateRoute())openPrivateTime();
+ else if(frame||!privatePanel.hidden)document.querySelector('#studio-tab-avg').click();
 }
 function attach(){
- nav.querySelector('#studio-tab-avg').after(tab);
- original.after(panel);
+ nav.querySelector('#studio-tab-avg').after(tab,privateTab);
+ original.after(panel,privatePanel);
  nav.addEventListener('click',event=>{
   const button=event.target.closest('[data-studio-tab]');
   if(button===tab){
-   event.stopPropagation();
+   event.stopPropagation();closePrivateTime();
    if(!frame)openGallery();
-  }else if(button)closeGallery();
+  }else if(button===privateTab){
+   event.stopPropagation();openPrivateTime(event.isTrusted);
+  }else if(button){
+   closePrivateTime();closeGallery();
+  }
  },true);
  nav.addEventListener('keydown',event=>{
   const buttons=[...nav.querySelectorAll('[role=tab]')];
@@ -218,7 +269,9 @@ function attach(){
   const target={ArrowRight:(i+1)%buttons.length,ArrowLeft:(i+buttons.length-1)%buttons.length,Home:0,End:buttons.length-1}[event.key];
   if(i<0||target===undefined)return;
   event.preventDefault();event.stopImmediatePropagation();
-  buttons[target].click();buttons[target].focus();
+  if(buttons[target]===privateTab)openPrivateTime(event.isTrusted);
+  else buttons[target].click();
+  buttons[target].focus();
  },true);
  window.addEventListener('hashchange',followHash);
  followHash();

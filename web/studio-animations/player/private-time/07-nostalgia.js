@@ -1,3 +1,4 @@
+import {privateTimeLayer} from '../../../private-time-layer.js';
 // Standalone P-23 time-based shots; no registration or game side effects.
 const shots = [
   ["P23-07-01", "卡帶的倒帶聲", "以前要等好久。", [[0.405, 0.453, 0.05], [0.536, 0.453, 0.05]], [[0.35, 0.414, 0.05], [0.573, 0.412, 0.055]]],
@@ -135,13 +136,8 @@ function arcade(c,img,t,w,h,[u,v,a,b,dx,dy]){
  c.fillStyle='#d9c6e9';c.font=`${Math.max(10,hh*.11)}px monospace`;c.textAlign='center';c.fillText('READY',cr,y+hh*.80);
  c.restore();
 }
-const trainPlates={};
-export const trainReady=typeof Image==='function'?Promise.all(['desktop','mobile'].map(async l=>{
- const im=new Image();im.src=new URL(`../../../assets/private-time/${l}/07-nostalgia/layers/train-clean.webp`,import.meta.url).href;
- try{await im.decode();trainPlates[l]=im;return true}catch{return false}
-})).then(xs=>xs.every(Boolean)):Promise.resolve(false);
 const wheelCache=new WeakMap();
-function train(c,img,t,w,h,data){
+function train(c,img,t,w,h,data,plate){
  const {shape:mask,wheels,path,head}=data;
  const [px,py,angle]=path;
  const minX=Math.min(...mask.map(x=>x[0])),maxX=Math.max(...mask.map(x=>x[0])),minY=Math.min(...mask.map(x=>x[1])),maxY=Math.max(...mask.map(x=>x[1]));
@@ -153,7 +149,6 @@ function train(c,img,t,w,h,data){
  const tan=j=>U*U*(route[1][j]-route[0][j])+2*U*k*(route[2][j]-route[1][j])+k*k*(route[3][j]-route[2][j]);
  const shift=bez(0),rise=bez(1);
  const rotation=(Math.atan(tan(1)/tan(0))-Math.atan(route[1][1]/route[1][0]))*(portrait?1:.56);
- const plate=trainPlates[h>w?'mobile':'desktop'];
  const emit=show(t,.53,.83)*(1-show(t,3.30,3.86));
  if(plate&&k>.001){
    // The matching clean plate only replaces the genuinely occluded pixels.
@@ -253,14 +248,10 @@ export const nostalgia=shots.flatMap((row,i)=>{
  if(!row)return [];
  const [id,title,caption,desktop,mobile]=row,item={id,title,caption,seconds:5};
  for(const[l,a] of Object.entries({desktop,mobile})){
-  let plate=null;
-  const ensure=()=>{
-    if(i===2&&!plate&&typeof Image==='function'){
-      plate=new Image();plate.src=new URL(`../../../assets/private-time/${l}/07-nostalgia/layers/marbles-clean.webp`,import.meta.url).href;
-    }
-    return plate;
-  };
-  item[l]={...(i===2?{prepare:async()=>{await ensure()?.decode()}}:{}),src:new URL(`../../../assets/private-time/${l}/07-nostalgia/${id.toLowerCase()}.webp`,import.meta.url).href,paint(c,img,t){frame(c,img,5* Math.max(0,Math.min(t/5,1)),item,i,l==='mobile',a,ensure());}};
+  const asset=({2:'marbles-clean',7:'train-clean'})[i];
+  const src=new URL(`../../../assets/private-time/${l}/07-nostalgia/${id.toLowerCase()}.webp`,import.meta.url).href;
+  const drawShot=(c,img,t,plate)=>frame(c,img,5*Math.max(0,Math.min(t/5,1)),item,i,l==='mobile',a,plate);
+  item[l]=asset?privateTimeLayer(src,new URL(`../../../assets/private-time/${l}/07-nostalgia/layers/${asset}.webp`,import.meta.url).href,drawShot):{src,paint:drawShot};
  }
  return [item];
 });

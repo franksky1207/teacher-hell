@@ -1,3 +1,6 @@
+import {createPrivateTimeFlow} from './private-time-flow.js';
+import {canRollPrivateTime,privateTimePending,privateTimeRequest} from '../src/runtime/private-time.js';
+import {privateTimeState} from '../src/runtime/private-time-journal.js';
 import {boundaryKind,finishBeforeBoundary,calendarRevealDetails,sameDayStoryAdvance} from './calendar-boundary-view.js';
 import {pDay} from '../src/runtime/p-career.js';
 import {p5TransitionAnimationCodes,p5TransitionStep} from './p5-transition.js';
@@ -101,6 +104,7 @@ navigator.serviceWorker?.addEventListener('message',event=>{
  gameWaiting.cancel();
  // A repair nudge must stay above any optional presentation and must
  // never acknowledge or continue its interrupted formal activity.
+ privateTimeFlow.close();
  app.querySelector('.career-animation-layer')?.remove();
  app.inert=true;
  const repair=document.createElement('section');
@@ -157,6 +161,32 @@ function clearPresentationBuffers(){
  clearStoryArtCache();clearSceneImageCache();
 }
 const music=new MusicPlayer();
+const p23ScreenAllowed=()=>!resourceBlocked&&gameDevice.allowed()&&!document.hidden&&document.hasFocus()&&
+ screen==='game'&&!!current&&!currentArchive()&&!checkingView&&!recheckView&&!animationReturn&&
+ !progressWriteBusy&&!storyBusy&&!pVacationRunning;
+const p23AssetReader=(url,options)=>document.privateTimeAsset?.(url,options)??null;
+function repairPrivateTimeResources(){
+ const url=new URL(location.href);url.hash='';url.searchParams.set('repair-player-assets','1');location.assign(url);
+}
+const privateTimeFlow=createPrivateTimeFlow(app,{music,device:gameDevice.profile,readAsset:p23AssetReader,
+ allowed:p23ScreenAllowed,onLeave:showHome,onRepair:repairPrivateTimeResources,
+ commit(type,prior){
+  if(!p23ScreenAllowed())return 'not-submitted';
+  const w=gameData(),state=privateTimeState(w).current;
+  if(!privateTimePending(w)||state.nightId!==prior.nightId||state.phase!==prior.phase)return 'not-submitted';
+  return executeProgress(privateTimeRequest(w,type));
+ }
+});
+function renderPrivateTimeBoundary(w,kind){
+ const original=boundaryButton(kind);
+ if(kind!=='day'||typeof document.privateTimeAsset!=='function'||!canRollPrivateTime(w))return original;
+ return '<div class="p23-day-boundary">'+button('隨機事件','p23-roll')+original+'</div>';
+}
+function mountSavedPrivateTime(w){
+ if(!privateTimePending(w)||resourceBlocked||app.querySelector('.overlay:not(.p23-animation-layer),.rescue-layer,.calendar-reveal,[data-story-title-reveal]'))return false;
+ void privateTimeFlow.show(privateTimeState(w).current);
+ return true;
+}
 function preferenceStorage(){try{return globalThis.localStorage;}catch{return null;}}
 const animationJournal=createAnimationJournal(preferenceStorage());
 const DAILY_ANIMATION_KEY='teacher-hell:daily-animation-enabled:v1';
@@ -758,6 +788,9 @@ function finishDateReveal(){
 }
 
 function showGame(){pauseOrdinary();screen='game';const archived=currentArchive();if(archived){showArchivedGame(archived);return;}const w=gameData();
+ if(privateTimeFlow.active()&&mountSavedPrivateTime(w))return;
+ privateTimeFlow.close();
+
  if(endingPlayback){
   if(careerResult(w)?.id===endingPlayback.sequence.completionId){void paintEndingPlayback().catch(error=>{endingPlayback=null;showGame();alert('無法載入謝幕：'+error.message);});return;}
   endingPlayback=null;
@@ -863,6 +896,7 @@ const evidenceState=careerTGState,owner=current,targetSlot=slot;
  }else markStorySeen();
 if(!openingPage&&!failed&&!done&&!visibleStory&&!pView&&!tgView&&!rescueCardSupplyOpportunity(w)&&!app.querySelector('.overlay,.rescue-layer'))
  showCareerMilestone(w,{allowDaily:dailyAnimationEnabled()});
+if(!openingPage&&!failed&&!done&&!visibleStory&&!pView&&!tgView)mountSavedPrivateTime(w);
 if(done&&current.snapshot().payload.graduationStage==='sealed'){
  const id=completion.id;
  if(animationJournal.state(w.identity.careerId,`C17/${id}`)==='pending')
@@ -1055,6 +1089,8 @@ function ordinaryError(error,world){
  if(screen==='game'&&current&&gameData().identity.attemptId===world.identity.attemptId&&!document.hidden)showGame();
 }
 function resumeBackgroundProgress(){
+ if(privateTimeFlow.active()){privateTimeFlow.sync();return;}
+ if(screen==='game'&&current&&!currentArchive()&&mountSavedPrivateTime(gameData()))return;
  if(animationReturn||storyFinish||screen!=='game'||!current||currentArchive()||storyBusy||
   resourceBlocked||!gameDevice.allowed()||document.hidden||!document.hasFocus()||checkingView||recheckView||
   pVacationRunning||app.querySelector('.overlay,.rescue-layer,.calendar-reveal,[data-story-title-reveal]'))return;
@@ -1104,13 +1140,14 @@ function currentZeroDay(w,next,day=runtimeCalendarDay(w)){
 function progressionControls(w){
  const inv=rescueCardInventory(w);
  if(inv?.pendingUse||inv?.supply.pending)return '<p role="status">請先完成已保存的救命卡提示。</p>';
+ if(privateTimePending(w))return '<p role="status">接續已保存的私人時間…</p>';
  if(rescueCardSupplyOpportunity(w))return '<p>'+button('處理今日的小確幸','rescue-supply-draw')+'</p>';
  const next=nextProgression(w,progressionOptions);if(next.automaticP||next.automaticTG)return schedulePCareerAction(w,next);if(w.extensions['teacher-hell/world'].plan.vacation&&next.status==='action'){const controls=vacationControls(w);if(controls)return controls;}if(next.status==='review-required')return `<p>${button('閱讀學期報告','review-open')}</p>`;
  const day=runtimeCalendarDay(w),dayEnd=currentZeroDay(w,next,day);
  if(ordinaryFailure?.attemptId===w.identity.attemptId)return '<p role="alert">'+esc(ordinaryFailure.message)+'</p>'+button('重新檢查並繼續','retry-ordinary');
- if(dayEnd)return '<section data-tg-career-zero class="daily-line" aria-label="日末旁白"><h3>'+esc(dayEnd.date)+'</h3><p><span data-narration-copy>'+esc(dayEnd.line)+'</span></p>'+boundaryButton('day')+'</section>';
+ if(dayEnd)return '<section data-tg-career-zero class="daily-line" aria-label="日末旁白"><h3>'+esc(dayEnd.date)+'</h3><p><span data-narration-copy>'+esc(dayEnd.line)+'</span></p>'+renderPrivateTimeBoundary(w,'day')+'</section>';
  const boundary=requestedBoundary(w,next.request,day);
- if(boundary&&next.request.operations[0].type==='advance-time')return boundaryButton(boundary);
+ if(boundary&&next.request.operations[0].type==='advance-time')return renderPrivateTimeBoundary(w,boundary);
  const vacationChoice=p2DepartureBoundary(w,next,day);
  if(vacationChoice)return boundaryButton(vacationChoice)+vacationControls(w);
  const step=ordinaryStep(w,next,day);
@@ -1122,7 +1159,7 @@ function progressionControls(w){
  if(choices.length)return '<div class="row">'+choices.map(([id,label])=>
   button(label,id===next.request.operations[0].activity?'progress':'routine:'+id)).join('')+'</div>';
  return next.status==='action'?`<p>${button(next.label,'progress')}</p>`+vacationControls(w):`<p role="status">${esc(next.label??({ 'review-required':'請先閱讀學期報告','attention-required':'請先處理事件','failed':'本次任期已結束',boundary:'已到結算邊界' }[next.status]??''))}</p>`;}
-function forgetCurrentView(){animationViewEpoch++;animationReturn=null;cancelStoryFinish();pauseOrdinary();pendingDateReveal=null;ordinaryWitness=null;ordinaryFailure=null;notebookDisplayCache.clear();dropSlotMenuWorker();dropTransactionWorker();dropProjectionWorker();clearPresentationBuffers();directionDeferred.clear();endingPlayback=null;resetNotebook();current=null;displayedSession=null;displayedWorld=null;displayedToken=null;}
+function forgetCurrentView(){privateTimeFlow.close();animationViewEpoch++;animationReturn=null;cancelStoryFinish();pauseOrdinary();pendingDateReveal=null;ordinaryWitness=null;ordinaryFailure=null;notebookDisplayCache.clear();dropSlotMenuWorker();dropTransactionWorker();dropProjectionWorker();clearPresentationBuffers();directionDeferred.clear();endingPlayback=null;resetNotebook();current=null;displayedSession=null;displayedWorld=null;displayedToken=null;}
 const writesSave=data=>['request','initialize','restart','replaceOpening','import','reviewedImport','delete','retry','summerAdvance','recoveryImport'].some(k=>Object.hasOwn(data,k));
 const makeSaveWorker=()=>new Worker(new URL('./progress-worker.js',import.meta.url),{type:'module'});
 let projectionWorker=null,transactionWorker=null,slotMenuWorker=null,slotMenuTimer=null;
@@ -1760,7 +1797,17 @@ if(cmd==='career-guide-chapter'){
  const host=app.querySelector('[data-career-guide-host]');
  if(host&&/^\d+$/.test(arg))mountCareerGuide(host,Number(arg),{focus:true});
  return;
-}if(cmd==='new'){draftStart(Number(arg));return;}if(cmd==='load'){await load(Number(arg));return;}if(cmd==='difficulty'){if(arg&&Object.hasOwn(labels,arg)){if(draft.difficulty!==arg)draft.abilityDraft=rerollDirectAbilityDraft(draft.abilityDraft,arg);draft.difficulty=arg;proposal=null;showDifficulty();}else showDifficulty();return;}if(cmd==='teacher'){try{makeTeacherProfile(draft.surname,draft.givenName);}catch(e){alert(e.message);return;}await showTeacher();return;}if(cmd==='reroll'){if(screen==='teacher'&&draft){draft.abilityDraft=rerollDirectAbilityDraft(draft.abilityDraft);proposal=null;await showTeacher();}return;}if(cmd==='subjects'){showSubjects();return;}if(cmd==='subject'){draft.subject=arg;proposal=null;showSubjects();return;}if(cmd==='review'){await showReview();return;}if(cmd==='create'){await create();return;}if(cmd==='opening-next'){openingPage=openingPage===1?2:0;if(!openingPage)pendingDateReveal={key:revealKey(gameData())};showGame();return;}if(cmd==='ceremony-page'){ceremonyPage=Math.max(0,ceremonyPage+Number(arg));showGame();return;}if(cmd==='confirm-time-boundary'){
+}if(cmd==='new'){draftStart(Number(arg));return;}if(cmd==='load'){await load(Number(arg));return;}if(cmd==='difficulty'){if(arg&&Object.hasOwn(labels,arg)){if(draft.difficulty!==arg)draft.abilityDraft=rerollDirectAbilityDraft(draft.abilityDraft,arg);draft.difficulty=arg;proposal=null;showDifficulty();}else showDifficulty();return;}if(cmd==='teacher'){try{makeTeacherProfile(draft.surname,draft.givenName);}catch(e){alert(e.message);return;}await showTeacher();return;}if(cmd==='reroll'){if(screen==='teacher'&&draft){draft.abilityDraft=rerollDirectAbilityDraft(draft.abilityDraft);proposal=null;await showTeacher();}return;}if(cmd==='subjects'){showSubjects();return;}if(cmd==='subject'){draft.subject=arg;proposal=null;showSubjects();return;}if(cmd==='review'){await showReview();return;}if(cmd==='create'){await create();return;}if(cmd==='opening-next'){openingPage=openingPage===1?2:0;if(!openingPage)pendingDateReveal={key:revealKey(gameData())};showGame();return;}if(cmd==='ceremony-page'){ceremonyPage=Math.max(0,ceremonyPage+Number(arg));showGame();return;}if(cmd==='p23-roll'){
+ if(!p23ScreenAllowed()||!el.isConnected||openingPage||pendingDateReveal||
+    typeof document.privateTimeAsset!=='function'||
+    app.querySelector('.overlay,.rescue-layer,.calendar-reveal,[data-story-title-reveal],.game--active-dialogue'))return;
+ const w=gameData();
+ if(!canRollPrivateTime(w))return;
+ // Unlock the SFX graph inside the actual gesture, not after the Worker.
+ privateTimeFlow.unlock();
+ await executeProgress(privateTimeRequest(w,'p23-roll'));
+ return;
+}if(cmd==='confirm-time-boundary'){
  if(!current||screen!=='game'||storyBusy||progressWriteBusy||checkingView||recheckView||document.hidden||
     !el.isConnected||app.querySelector('.overlay,.career-animation-layer,.calendar-reveal'))return;
  const w=gameData(),inv=rescueCardInventory(w);

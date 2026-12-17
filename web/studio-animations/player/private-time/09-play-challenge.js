@@ -1,3 +1,4 @@
+import {privateTimeLayer} from '../../../private-time-layer.js';
 // Standalone P-23 time-based shots; no registration or game side effects.
 const shots = [
   ["P23-09-01", "夾娃娃的最後一秒", "這次居然沒鬆手。", [[0.501, 0.624, 0.175, 0.144], 0.26, 0.21, 0.56, 0.813], [[0.495, 0.53, 0.204, 0.164], 0.28, 0.21, 0.287, 0.836]],
@@ -650,16 +651,10 @@ export const playChallenge=shots.flatMap((r,i)=>{
  if(!r)return [];
  const [id,title,caption,desktop,mobile]=r,item={id,title,caption,seconds:5};
  for(const [l,a] of Object.entries({desktop,mobile})){
-  let plate=null;
   const asset=({0:'claw-clean',1:'capsule-reward',2:'strike-end',8:'lock-open'})[i]??null;
-  const ensure=()=>{
-   if(asset&&typeof Image!=='undefined'&&!plate){
-     plate=new Image;plate.src=new URL(`../../../assets/private-time/${l}/09-play-challenge/layers/${asset}.webp`,import.meta.url).href;
-   }
-   return plate;
-  };
-  item[l]={prepare:async()=>{await ensure()?.decode()},src:new URL(`../../../assets/private-time/${l}/09-play-challenge/${id.toLowerCase()}.webp`,import.meta.url).href,
-  paint(c,img,t){frame(c,img,clamp(t,0,5),item,i,l==='mobile',a,ensure())}};
+  const src=new URL(`../../../assets/private-time/${l}/09-play-challenge/${id.toLowerCase()}.webp`,import.meta.url).href;
+  const drawShot=(c,img,t,plate)=>frame(c,img,clamp(t,0,5),item,i,l==='mobile',a,plate);
+  item[l]=asset?privateTimeLayer(src,new URL(`../../../assets/private-time/${l}/09-play-challenge/layers/${asset}.webp`,import.meta.url).href,drawShot):{src,paint:drawShot};
  }
  return [item];
 });

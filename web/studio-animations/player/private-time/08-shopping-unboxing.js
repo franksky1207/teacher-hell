@@ -1,3 +1,4 @@
+import {privateTimeLayer} from '../../../private-time-layer.js';
 // Standalone P-23 time-based shots; no registration or game side effects.
 const shots = [
   ["P23-08-01", "期待已久的包裹", "總算送到了。", [0.505, 0.531, 0.35, 0.015, [0.327, 0.041, 0.37, 0.352]], [0.483, 0.565, 0.395, -0.042, [0.193, 0.275, 0.521, 0.15]]],
@@ -184,13 +185,10 @@ export const shoppingUnboxing=shots.flatMap((r,i)=>{
  if(!r)return [];
  const [id,title,caption,desktop,mobile]=r,item={id,title,caption,seconds:5};
  for(const[l,a] of Object.entries({desktop,mobile})){
-  let plate=null;
-  const prepare=async()=>{
-   if(i!==7||typeof Image==='undefined')return;
-   if(!plate){plate=new Image;plate.src=new URL(`../../../assets/private-time/${l}/08-shopping-unboxing/layers/storage-clean.webp`,import.meta.url).href}
-   await plate.decode();
-  };
-  item[l]={prepare,src:new URL(`../../../assets/private-time/${l}/08-shopping-unboxing/${id.toLowerCase()}.webp`,import.meta.url).href,paint(c,img,t){frame(c,img,Math.max(0,Math.min(t,5)),item,i,l==='mobile',a,plate)}};
+  const asset=i===7?'storage-clean':null;
+  const src=new URL(`../../../assets/private-time/${l}/08-shopping-unboxing/${id.toLowerCase()}.webp`,import.meta.url).href;
+  const drawShot=(c,img,t,plate)=>frame(c,img,Math.max(0,Math.min(t,5)),item,i,l==='mobile',a,plate);
+  item[l]=asset?privateTimeLayer(src,new URL(`../../../assets/private-time/${l}/08-shopping-unboxing/layers/${asset}.webp`,import.meta.url).href,drawShot):{src,paint:drawShot};
  }
  return [item];
 });

@@ -66,7 +66,7 @@ function arcadeRing(c,x,y,s,alpha,ink='#ffbc75'){
 // Each prism has its own measured pickup, guide rail and real prize opening.
 // Coordinates are native image pixels, before the shot's shared camera transform.
 const clawGeometry=Object.freeze({
- desktop:{home:812,rail:39,pick:[806,542],hang:108,high:250,land:[1169,621],fit:.80,
+ desktop:{home:812,rail:39,pick:[806,542],restY:590,hang:88,high:250,land:[1168,666],fit:1,prizeSize:.56,
   star:[805,420,830,431,866,473,943,495,959,515,953,536,906,587,921,619,923,641,908,656,882,652,806,620,728,652,700,655,687,640,688,617,702,582,660,539,651,521,655,506,677,491,746,474,782,429],
   mouth:[[1043,545],[1260,545],[1279,735],[1072,735]],floor:731,windowBottom:545,
   head:[789,121,48,88]},
@@ -109,7 +109,7 @@ function clawSteel(c,x,y,unit,grip,front){
 function claw(c,img,t,w,h,_unused,plate){
  if(!plate?.complete||!plate.naturalWidth)return; // Intact original, not a duplicate-prize fallback.
  const g=clawGeometry[w<h?'mobile':'desktop'], mobile=w<h, unit=mobile?212:185;
- const [u,v]=g.pick,[chute,ground]=g.land;
+ const [u,sourceY]=g.pick,v=g.restY??sourceY,[chute,ground]=g.land;
  const pickup=step(t,.15,.75),lower=step(t,.74,1.63),grip=step(t,1.65,2.01);
  const hoist=step(t,2.08,2.62),reach=step(t,2.61,3.34);
  const released=t>=3.49, drop=clamp((t-3.49)/(mobile?.72:.42));
@@ -120,8 +120,11 @@ function claw(c,img,t,w,h,_unused,plate){
  const bx=released?chute:mix(u,wx,hoist),by=released?mix(releaseY,ground,drop*drop):(hoist>0?wy+g.hang:v);
  const squish=drop===1?Math.sin(Math.PI*step(t,mobile?4.21:3.91,mobile?4.39:4.11))*.085:0;
  const rock=reach>0&&!released?Math.sin((t-2.61)*Math.PI*3.1)*Math.sin(reach*Math.PI)*.089:0;
- // Turning the fabric prize toward the opening narrows its silhouette, not its vertical size.
+ // Desktop has a smaller prize from its first frame, so it clears both
+ // sides of the opening at the exact same scale throughout the shot.
+ // The existing portrait carry retains its perspective turn.
  const scale=mix(1,g.fit,step(t,2.85,3.30));
+ const size=g.prizeSize??1;
  const gripAt=grip*(1-step(t,3.39,3.58));
  c.drawImage(plate,0,0,w,h);
 
@@ -152,7 +155,7 @@ function claw(c,img,t,w,h,_unused,plate){
  if(drop>.85){
   c.save();c.fillStyle='#35203277';ellipse(c,chute,g.floor-4,unit*.45,unit*.056);c.fill();c.restore();
  }
- clawPillow(c,img,g,bx,by+unit*squish*.46,scale,rock,1-squish);
+ clawPillow(c,img,g,bx,by+unit*squish*.46,size*scale,rock,size*(1-squish));
  c.restore();
  clawSteel(c,wx,wy,unit,gripAt,true);
  c.restore();

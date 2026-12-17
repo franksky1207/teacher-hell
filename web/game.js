@@ -37,7 +37,7 @@ import {mountPlayerResourceSettings} from './player-resource-settings.js';
 import {sameToken} from '../src/storage/format.js';
 import {BACKUP_ACCEPT,stagedJSONDownload} from '../src/storage/backup-compression.js';
 import {requestSaveWorker} from './save-worker-request.js';
-import {RELATION_LABELS,renderPhase20PersonDetails,renderPersonNavigation,rosterPeople} from './phase20-people.js';
+import {RELATION_LABELS,renderPhase20PersonDetails,renderPersonNavigation,renderRosterLists,rosterPeople,isRosterCategory,knownPersonDestination} from './phase20-people.js';
 import {displayPlayerValue,playerPanelChanges} from './phase20-panel-format.js';
 import {TEACHER_RANGES} from './notebook-teacher.js';
 import {projectPhase20Avg,requestPhase20Avg,renderPhase20AvgHeading} from './phase20-avg-view.js';
@@ -463,11 +463,11 @@ function drainRosterArt(){
 function clearRosterArt(){
  rosterObserver?.disconnect();rosterObserver=null;rosterJobs=[];
 }
-function connectRosterArt(){
+function connectRosterArt({includeDetail=true}={}){
  clearRosterArt();
- const figure=app.querySelector('.overlay .notebook .notebook-student-portrait:not([hidden])');
+ const figure=includeDetail&&app.querySelector('.overlay .notebook .notebook-student-portrait:not([hidden])');
  if(figure)void mountStoryPortraits(figure);
- const list=app.querySelector('.phase20-roster .roster-list--cards,.phase20-album');
+ const list=app.querySelector('.phase20-roster .notebook-person-list,.phase20-album');
  if(!list||!list.getClientRects().length||typeof IntersectionObserver!=='function')return;
  const observer=new IntersectionObserver(entries=>{
   if(rosterObserver!==observer)return;
@@ -1413,6 +1413,9 @@ async function paintNotebook({initial=false,trigger,prefetched=null}={}){
  const events=notebookTab==='events'?await read('events'):null;
  if(!current||current!==owner||viewData()!==keep||epoch!==notebookActionEpoch||notebookTab!==tab||
   (!initial&&!app.querySelector('.overlay .notebook')))return;
+ if(tab==='people'&&!isRosterCategory(notebookPersonCategory)){
+  notebookPersonCategory='student';notebookPersonId=null;notebookPersonSearch='';
+ }
  const {graduationStage,summer}=current.snapshot().payload;
  const state=careerSlotStage({completed:atCompletion(),graduationStage,summerNextId:summer?.next?.id});
  const html=renderPhase20Notebook({date:w.position.date,readonly:state.readOnly,careerStatus:graduationStage&&!state.readOnly?state.status:null,tab:notebookTab,teacher,teacherMetric,teacherRange,people,
@@ -1990,11 +1993,29 @@ if(['notebook-person-event','notebook-clear-event-filter','notebook-career-mode'
  if(cmd==='notebook-log-month')journalOptions={...journalOptions,date:'',month:arg,eventKey:'',page:1};
  if(cmd==='notebook-log-page')journalOptions={...journalOptions,page:Number(arg)};
  if(cmd==='notebook-known-person'){
-  const target=(await fetchNotebook('people')).people.find(p=>p.id===arg);
+  const target=knownPersonDestination(await fetchNotebook('people'),arg);
   if(!target||!stillOpen())return;
-  notebookTab='people';notebookPersonId=arg;notebookPersonCategory=target.kind;notebookPersonSearch='';rosterOpen=false;
+  // Other known actors remain in the journal, without opening a hidden roster.
+  if(target.tab==='events'){
+   notebookTab='events';journalOptions={...freshJournal(),personId:target.id};
+  }else{
+   notebookTab='people';notebookPersonId=target.id;notebookPersonCategory=target.category;notebookPersonSearch='';rosterOpen=false;
+  }
  }
- if(cmd==='notebook-roster-mode'&&['list','cards'].includes(arg))rosterMode=arg;
+ if(cmd==='notebook-roster-mode'){
+  if(notebookTab!=='people'||!['list','cards'].includes(arg)||rosterMode===arg)return;
+  const available=await fetchNotebook('people');
+  if(!stillOpen())return;
+  const list=existingOverlay.querySelector('.notebook-person-list');
+  if(!list||!isRosterCategory(notebookPersonCategory))return;
+  rememberRoster(list);rosterMode=arg;
+  list.innerHTML=renderRosterLists(available,{selectedId:notebookPersonId,category:notebookPersonCategory,search:notebookPersonSearch,mode:arg});
+  for(const button of existingOverlay.querySelectorAll('[data-action^="notebook-roster-mode:"]'))
+   button.setAttribute('aria-pressed',String(button.dataset.action===action));
+  restoreRoster(list);
+  connectRosterArt({includeDetail:false});
+  return;
+ }
  if(cmd==='notebook-relation-metric'&&Object.hasOwn(RELATION_LABELS,arg))relationMetric=arg;
  if(cmd==='notebook-relation-sort')relationSort=!relationSort;
  if(cmd==='notebook-academic-from-person'){
@@ -2012,16 +2033,18 @@ if(['notebook-person-event','notebook-clear-event-filter','notebook-career-mode'
  }
  if(cmd==='notebook-clear-event-filter')journalOptions={...journalOptions,eventKey:'',page:1};
  if(cmd==='notebook-person-category'){
-   if(notebookTab!=='people'||!['student','caregiver','other'].includes(arg))return;
+   if(notebookTab!=='people'||!isRosterCategory(arg)||arg===notebookPersonCategory)return;
    notebookPersonCategory=arg;notebookPersonId=null;notebookPersonSearch='';rosterOpen=true;
   }
  let personInPlace=false;
   if(cmd==='notebook-person'){
   if(notebookTab!=='people')return;
+  const active=document.activeElement;
   const available=await fetchNotebook('people');
   const target=available.people.find(p=>p.id===arg);
   if(!stillOpen())return;
   if(!target)throw new RangeError('Unknown notebook person');
+  if(!isRosterCategory(target.kind))return;
   const sameRoster=rosterPeople(available,{category:notebookPersonCategory,search:notebookPersonSearch}).ordered.some(p=>p.id===arg);
   // A relation link may point outside the current category or search results.
   if(!sameRoster)notebookPersonSearch='';
@@ -2030,7 +2053,7 @@ if(['notebook-person-event','notebook-clear-event-filter','notebook-career-mode'
   const rosterRoot=app.querySelector('.overlay .notebook .notebook-people');
   const details=sameRoster?rosterRoot?.querySelector('.notebook-person-details'):null;
   if(details&&current&&viewData()===w){
-   const active=document.activeElement,targetAction='notebook-person:'+arg;
+   const targetAction='notebook-person:'+arg;
    for(const btn of rosterRoot.querySelectorAll('[data-action^="notebook-person:"]'))
     btn.setAttribute('aria-pressed',String(btn.dataset.action===targetAction));
    for(const card of rosterRoot.querySelectorAll('.roster-identity-card'))
@@ -2045,6 +2068,7 @@ if(['notebook-person-event','notebook-clear-event-filter','notebook-career-mode'
    if(nav)nav.innerHTML=renderPersonNavigation(available,{selectedId:arg,category:notebookPersonCategory,search:notebookPersonSearch,open:rosterOpen});
    if(step) (nav?.querySelector('[data-person-step="'+step+'"]:not([disabled])')??nav?.querySelector('[data-person-current]'))?.focus({preventScroll:true});
    else if(narrowRoster()||!active?.isConnected)nav?.querySelector('[data-person-current]')?.focus({preventScroll:true});
+   else if(active.matches('button')&&rosterRoot.contains(active)&&document.activeElement===document.body)active.focus({preventScroll:true});
    personInPlace=true;
   }
  }
@@ -2067,7 +2091,10 @@ if(['notebook-person-event','notebook-clear-event-filter','notebook-career-mode'
  if(!personInPlace)await paintNotebook({prefetched});
  if(epoch!==notebookActionEpoch||current!==opened||slot!==activeSlot)return;
  if(cmd==='notebook-tab')app.querySelector('[data-action="notebook-tab:'+notebookTab+'"]')?.focus({preventScroll:true});
- if(cmd==='notebook-known-person'||cmd==='notebook-person'&&narrowRoster()){
+ if(cmd==='notebook-known-person'&&notebookTab==='events'){
+  app.querySelector('.overlay select[data-journal-filter="person"]')?.focus({preventScroll:true});
+ }
+ if((cmd==='notebook-known-person'&&notebookTab==='people')||(cmd==='notebook-person'&&narrowRoster())){
   const panel=app.querySelector('.overlay .phase20-notebook__content');
   if(panel)panel.scrollTop=0;
   if(!el?.dataset.personStep)panel?.querySelector('[data-person-current]')?.focus({preventScroll:true});
@@ -2224,5 +2251,17 @@ app.addEventListener('click',async event=>{
   }
  }
  if(storyBusy||pVacationRunning)return;
- const el=event.target.closest('[data-action]');if(!el)return;const action=el.dataset.action;if(action==='outside'&&event.target!==el)return;try{el.disabled=true;await act(action,el);}catch(error){if(!['STALE','READ_CLOSED'].includes(error.code)){console.error(error);alert(`操作失敗：${error.message}`);}if(screen==='slots')await showSlots();}finally{el.disabled=false;}});
+ const el=event.target.closest('[data-action]');if(!el)return;const action=el.dataset.action;if(action==='outside'&&event.target!==el)return;
+ const restoreRosterFocus=action.startsWith('notebook-person:')&&document.activeElement===el;
+ const expectedNotebookEpoch=notebookActionEpoch+1;
+ try{el.disabled=true;await act(action,el);}
+ catch(error){if(!['STALE','READ_CLOSED'].includes(error.code)){console.error(error);alert(`操作失敗：${error.message}`);}if(screen==='slots')await showSlots();}
+ finally{
+  el.disabled=false;
+  // The shared click lock may blur the focused button. Restore it only
+  // after unlocking, with the original roster still attached and current.
+  if(restoreRosterFocus&&notebookActionEpoch===expectedNotebookEpoch&&el.isConnected&&document.activeElement===document.body)
+   el.focus({preventScroll:true});
+ }
+});
 showHome();

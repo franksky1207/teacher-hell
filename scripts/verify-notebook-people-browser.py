@@ -12,7 +12,7 @@ from pathlib import Path
 from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from threading import Thread
-from playwright.sync_api import sync_playwright,expect
+from playwright.sync_api import sync_playwright,expect,TimeoutError as BrowserTimeout
 
 class Quiet(SimpleHTTPRequestHandler):
  def log_message(self,*_): pass
@@ -46,6 +46,7 @@ def main():
  opts.add_argument('--source',action='store_true')
  opts.add_argument('--story',action='store_true')
  opts.add_argument('--handset',action='store_true',help='390×844 iPhone UA and real CDP touch input, still Chromium')
+ opts.add_argument('--p24',action='store_true',help='verify separated roster controls and in-place display changes')
  opts.add_argument('--reopen',action='store_true',help='verify roster anchor is retained across whole dialog reopen')
  a=opts.parse_args()
  root=Path(a.site).resolve()
@@ -67,16 +68,31 @@ def main():
    (locator.tap if a.handset else locator.click)(timeout=timeout)
   def click(key): activate(action(key))
   def shown(sel):return pg.locator(sel).first.is_visible()
+  def finish_animation():
+   layer=pg.locator('.career-animation-layer')
+   if not layer.is_visible():return False
+   frame=layer.frame_locator('iframe')
+   # Current renderer hosts the finish/play controls inside the frame.
+   for control in ('#continue','#career-watch-silent','#play'):
+    item=frame.locator(control)
+    if item.is_visible() and item.is_enabled():activate(item);return True
+   return True
+  def click_progress(target):
+   try:activate(target,timeout=1800)
+   except BrowserTimeout:
+    blockers=pg.locator('.career-animation-layer,.game-waiting-stage .wait-layer,.calendar-reveal,[data-story-title-reveal]')
+    if not any(b.is_visible() for b in blockers.all()):raise
   def handle_progress(include_manual=False):
-   for sel in ('.career-animation-layer > button','.calendar-reveal',
+   if finish_animation():return
+   for sel in ('.calendar-reveal','[data-story-title-reveal]',
      '[data-phase21d-narration] [data-story-action="next"]','[data-phase21d-narration] [data-story-action="finish"]',
      '[data-action="panel-settlement-close"]','[data-action="rescue-supply-draw"]','[data-rescue-kind] [data-action="rescue-supply-ack"]'):
     n=pg.locator(sel).first
-    if n.is_visible() and n.is_enabled():n.click(timeout=6000);return
+    if n.is_visible() and n.is_enabled():click_progress(n);return
    if include_manual:
     for sel in ('[data-tg-career] [data-story-action=confirm]','[data-tg-career] [data-story-action=select]','[data-tg-career] [data-story-action=next]','[data-tg-career] [data-story-action=finish]','[data-action=tg-career-start]','[data-action=progress]'):
      n=pg.locator(sel).first
-     if n.is_visible() and n.is_enabled():n.click(timeout=6000);return
+     if n.is_visible() and n.is_enabled():click_progress(n);return
   try:
    assert pg.goto(url,wait_until='domcontentloaded').status==200
    if not a.source:
@@ -100,14 +116,59 @@ def main():
     if shown('[data-action="notebook"]') and shown('[data-action="progress"]') and action('progress').inner_text()=='開始今日校務' and not shown('.overlay'):break
     handle_progress();pg.wait_for_timeout(200)
    else:raise AssertionError('could not reach first classroom manual stop')
-   write_start=pg.evaluate('writes.length');click('notebook')
-   if shown('.career-animation-layer > button'):pg.locator('.career-animation-layer > button').click()
+   click('notebook')
+   for _ in range(120):
+    if not finish_animation():break
+    pg.wait_for_timeout(200)
    expect(action('notebook-tab:people')).to_be_visible(timeout=25000)
+   expect(pg.locator('.career-animation-layer')).to_have_count(0,timeout=25000)
+   write_start=pg.evaluate('writes.length')
    click('notebook-tab:people')
    roster=pg.locator('.notebook-person-list');details=pg.locator('.notebook-person-details')
    row=lambda seat:roster.locator('[data-action^="notebook-person:"]').nth(seat-1)
    expect(roster.locator('li.roster-identity-card')).to_have_count(40)
    pg.evaluate("""()=>{window.listSnapshot=document.querySelector('.notebook-person-list');window.canvasSnapshot=[...listSnapshot.querySelectorAll('canvas')];}""")
+   if a.p24:
+    def check_groups():
+     groups=pg.locator('.notebook-roster-settings [role=group]')
+     expect(groups).to_have_count(2)
+     expect(groups.nth(0).get_by_role('button')).to_have_text(['學生','照顧者'])
+     expect(groups.nth(1).get_by_role('button')).to_have_text(['立繪','文字'])
+     assert groups.evaluate_all('(nodes)=>nodes.every(n=>n.scrollWidth<=n.clientWidth+1)')
+    check_groups()
+    activate(row(28))
+    if not roster.is_visible():activate(action('notebook-roster-toggle'))
+    pg.evaluate("window.p24Detail=document.querySelector('.notebook-person-details')")
+    activate(action('notebook-roster-mode:list'))
+    expect(action('notebook-roster-mode:list')).to_have_attribute('aria-pressed','true')
+    expect(row(28)).to_have_attribute('aria-pressed','true')
+    expect(roster.locator('canvas')).to_have_count(0)
+    assert pg.evaluate("p24Detail===document.querySelector('.notebook-person-details')")
+    label=row(28).locator('.seat-name-inline').inner_text()
+    search=pg.locator('[data-notebook-search=people]')
+    search.fill(label);search.blur()
+    expect(roster.locator('li.roster-identity-card')).to_have_count(1)
+    search.fill('');search.blur()
+    expect(roster.locator('li.roster-identity-card')).to_have_count(40)
+    activate(action('notebook-roster-mode:cards'))
+    expect(action('notebook-roster-mode:cards')).to_have_attribute('aria-pressed','true')
+    expect(roster.locator('canvas')).to_have_count(40)
+    activate(action('notebook-person-category:caregiver'))
+    expect(action('notebook-person-category:caregiver')).to_have_attribute('aria-pressed','true')
+    assert roster.locator('li.roster-identity-card').count()>0
+    expect(roster.locator('canvas')).to_have_count(0)
+    activate(action('notebook-person-category:student'))
+    expect(roster.locator('li.roster-identity-card')).to_have_count(40)
+    pg.evaluate("listSnapshot=document.querySelector('.notebook-person-list');canvasSnapshot=[...listSnapshot.querySelectorAll('canvas')]")
+    if not a.handset:
+     for seat in (1,20,28,29,30,31,40):
+      activate(row(seat))
+      expect(row(seat)).to_have_attribute('aria-pressed','true')
+      expect(details.locator('h3').first).to_contain_text(f'{seat}號')
+     assert pg.evaluate('listSnapshot===document.querySelector(".notebook-person-list")')
+    out('P24 category and mode',readOnly=pg.evaluate('writes.length')==write_start)
+   def remember_roster_identity():
+    pg.evaluate("()=>{window.listSnapshot=document.querySelector('.notebook-person-list');window.canvasSnapshot=[...listSnapshot.querySelectorAll('canvas')];}")
    def check_roster_identity():
     assert pg.evaluate("""listSnapshot===document.querySelector('.notebook-person-list')&&canvasSnapshot.every((c,i)=>c===listSnapshot.querySelectorAll('canvas')[i]&&c.isConnected)""")
    def scroll_snapshot():
@@ -129,16 +190,17 @@ def main():
     bottom=roster.evaluate('(n)=>n.scrollTop');assert bottom>0
     pg.wait_for_timeout(400)
     paints=pg.evaluate('rosterPaints')
+    remember_roster_identity()
     b=row(40);b.focus();b.press('Enter');expect(b).to_have_attribute('aria-pressed','true')
     check_roster_identity()
     assert roster.evaluate('(n)=>n.scrollTop')==bottom
-    assert pg.evaluate('document.activeElement?.closest(".notebook-person-list")!==null')
+    expect(b).to_be_focused()
     nav=pg.locator('[data-person-navigation]').filter(visible=True).first
     prev=nav.locator('[data-person-step="prev"]');next_=nav.locator('[data-person-step="next"]')
     expect(next_).to_be_disabled()
     prev.focus();prev.press('Enter');expect(row(39)).to_have_attribute('aria-pressed','true')
     check_roster_identity()
-    assert pg.evaluate('document.activeElement?.dataset.personStep')=='prev'
+    expect(prev).to_be_focused()
     assert pg.evaluate('document.documentElement.scrollWidth<=innerWidth')
     paints_delta=pg.evaluate('rosterPaints')-paints
     # A still-pending visible tile is acceptable; repainting the 40 cards
@@ -158,7 +220,7 @@ def main():
     after=roster.evaluate('(n)=>n.scrollTop')
     assert abs(before-after)<=1,(before,after)
     out('roster survives dialog reopen',before=before,after=after)
-   for width,height in ([(390,844)] if a.handset else [(390,844),(844,390)]):
+   for width,height in ([(390,844)] if a.handset else ([(390,844),(844,390),(320,740)] if a.p24 else [(390,844),(844,390)])):
     pg.set_viewport_size({'width':width,'height':height})
     toggle=action('notebook-roster-toggle')
     expect(toggle).to_be_visible()
@@ -169,6 +231,7 @@ def main():
     expect(nav).to_be_visible()
     activate(toggle);expect(toggle).to_have_attribute('aria-expanded','true')
     expect(roster).to_be_visible()
+    if a.p24:check_groups()
     activate(row(20))
     expect(toggle).to_have_attribute('aria-expanded','false')
     expect(details.locator('h3').first).to_be_visible()
@@ -204,7 +267,9 @@ def main():
     else:raise AssertionError('legal T1-006 did not finish')
     after_story=pg.evaluate('writes.length')
     click('notebook')
-    if shown('.career-animation-layer > button'):pg.locator('.career-animation-layer > button').click()
+    for _ in range(120):
+     if not finish_animation():break
+     pg.wait_for_timeout(200)
     click('notebook-tab:people')
     roster.locator(f'[data-action="notebook-person:{participant}"]').click()
     specific=details.locator('[data-action^="notebook-person-event:"]').filter(has_text='冷氣再冷一點').first

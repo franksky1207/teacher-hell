@@ -146,7 +146,18 @@ export function renderPhase20PersonDetails(data,{selectedId=null,portrait=null,m
  return profile;
 }
 
+const ROSTER_CATEGORIES=Object.freeze([['student','學生'],['caregiver','照顧者']]);
+export const isRosterCategory=kind=>ROSTER_CATEGORIES.some(([id])=>id===kind);
+export const normalizeRosterCategory=kind=>isRosterCategory(kind)?kind:'student';
+// Resolve only an actor already in the authorized notebook projection.
+export function knownPersonDestination(data,id){
+ const target=data?.people.find(p=>p.id===id);
+ if(!target)return null;
+ return isRosterCategory(target.kind)?{tab:'people',id:target.id,category:target.kind}:{tab:'events',id:target.id};
+}
+
 export function rosterPeople(data,{category='student',search=''}={}){
+ category=normalizeRosterCategory(category);
  const filtered=data.people.filter(p=>p.kind===category&&(p.name.includes(search)||p.status.includes(search)||
   (search&&String(p.seat??'').includes(search)))).sort((a,b)=>(a.seat??Infinity)-(b.seat??Infinity));
  const current=filtered.filter(p=>p.status==='已結屆'||!p.ended);
@@ -156,7 +167,7 @@ export function rosterPeople(data,{category='student',search=''}={}){
 
 export function renderPersonNavigation(data,{selectedId=null,category='student',search='',open=false}={}){
  const {ordered}=rosterPeople(data,{category,search});
- const selected=data.people.find(person=>person.id===selectedId);
+ const selected=data.people.find(person=>person.id===selectedId&&isRosterCategory(person.kind));
  const index=ordered.findIndex(person=>person.id===selectedId);
  const step=(label,dir,person)=>'<button type="button" data-person-step="'+dir+'"'+
   (person?' data-action="notebook-person:'+esc(person.id)+'"':' disabled')+'>'+label+'</button>';
@@ -167,38 +178,50 @@ export function renderPersonNavigation(data,{selectedId=null,category='student',
   (open?'收合名冊':'展開名冊')+'</button>';
 }
 
-export function renderPhase20People(data,{selectedId=null,search='',category='student',mode='cards',metric='5-1',portrait=null,sort=false,open=false}={}){
- if(!data)return '<p>正在讀取班級名冊。</p>';
- if(!Object.hasOwn(RELATION_LABELS,metric))metric='5-1';
- const button=(label,action,pressed)=>'<button type="button" data-action="'+esc(action)+'"'+(pressed===undefined?'':' aria-pressed="'+String(pressed)+'"')+'>'+esc(label)+'</button>';
- const link=(p,stacked=false)=>'<button type="button"'+(stacked?' class="roster-card-person"':'')+' data-action="notebook-person:'+esc(p.id)+'" aria-pressed="'+String(p.id===selectedId)+'">'+seatNameMarkup(p.seat,p.name,{stacked})+'</button>';
- const selected=data.people.find(p=>p.id===selectedId);
+const rosterPersonButton=(p,selectedId,stacked=false)=>'<button type="button"'+(stacked?' class="roster-card-person"':'')+' data-action="notebook-person:'+esc(p.id)+'" aria-pressed="'+String(p.id===selectedId)+'">'+seatNameMarkup(p.seat,p.name,{stacked})+'</button>';
+
+export function renderRosterLists(data,{selectedId=null,search='',category='student',mode='cards'}={}){
  const {current,former}=rosterPeople(data,{category,search});
- const selectedValue=p=>p.values?.[metric]?.current;
- const order=sort?[...current].sort((a,b)=>(selectedValue(b)??-1)-(selectedValue(a)??-1)):current;
+ mode=mode==='list'?'list':'cards';
  const rows=rows=>rows.map(p=>{
   const portrait=mode==='cards'&&approvedArt(p.art)?
    '<canvas data-phase20-lazy-portrait data-story-portrait="'+esc(p.art)+'" data-expression="calm" data-story-wear="'+(portraitWear(data.season))+'" width="240" height="240" aria-hidden="true"></canvas>':'';
-  const label=link(p,mode==='cards');
-  return '<li class="roster-identity-card"'+(selected?.id===p.id?' data-selected="true"':'')+'>'+portrait+label+'<small>'+esc(p.status)+(p.primary?'・主要聯絡人':'')+'</small></li>';
+  const label=rosterPersonButton(p,selectedId,mode==='cards');
+  return '<li class="roster-identity-card"'+(selectedId===p.id?' data-selected="true"':'')+'>'+portrait+label+'<small>'+esc(p.status)+(p.primary?'・主要聯絡人':'')+'</small></li>';
  }).join('');
+ return '<ul class="roster-list roster-list--'+mode+'" aria-label="人物名單">'+(rows(current)||'<li>尚無可查閱人物。</li>')+'</ul>'+
+  (former.length?'<h4>曾經的班級成員</h4><ul class="roster-list roster-list--'+mode+'">'+rows(former)+'</ul>':'');
+}
+
+export function renderPhase20People(data,{selectedId=null,search='',category='student',mode='cards',metric='5-1',portrait=null,sort=false,open=false}={}){
+ if(!data)return '<p>正在讀取班級名冊。</p>';
+ if(!isRosterCategory(category)){category=normalizeRosterCategory(category);selectedId=null;search='';}
+ if(!Object.hasOwn(RELATION_LABELS,metric))metric='5-1';
+ mode=mode==='list'?'list':'cards';
+ const button=(label,action,pressed)=>'<button type="button" data-action="'+esc(action)+'"'+(pressed===undefined?'':' aria-pressed="'+String(pressed)+'"')+'>'+esc(label)+'</button>';
+ const link=(p,stacked=false)=>rosterPersonButton(p,selectedId,stacked);
+ const {current}=rosterPeople(data,{category,search});
+ const selectedValue=p=>p.values?.[metric]?.current;
+ const order=sort?[...current].sort((a,b)=>(selectedValue(b)??-1)-(selectedValue(a)??-1)):current;
  const profile=renderPhase20PersonDetails(data,{selectedId,portrait,metric});
- const matrix=category!=='other'?'<details class="roster-heat"><summary>班級關係熱力圖與數值表</summary><p>選擇關係項目；數字與底色一起呈現。— 代表無資料。</p><div class="roster-controls">'+TOWARD_TEACHER_CODES.map(code=>button(RELATION_LABELS[code],'notebook-relation-metric:'+code,metric===code)).join('')+'</div><div class="roster-heat__cells">'+current.map(p=>{
+ const matrix='<details class="roster-heat"><summary>班級關係熱力圖與數值表</summary><p>選擇關係項目；數字與底色一起呈現。— 代表無資料。</p><div class="roster-controls">'+TOWARD_TEACHER_CODES.map(code=>button(RELATION_LABELS[code],'notebook-relation-metric:'+code,metric===code)).join('')+'</div><div class="roster-heat__cells">'+current.map(p=>{
   const v=selectedValue(p);
   return '<div class="roster-heat__cell" style="--relation-intensity:'+(Number.isFinite(v)?Math.min(68,Math.max(0,v*.68)):0)+'%">'+link(p,true)+'<strong>'+fmt(v)+'</strong></div>';
  }).join('')+'</div>'+button(sort?'按座號排序':'按數值排序','notebook-relation-sort',sort)+
- '<table class="roster-values"><thead><tr><th scope="col">人物</th><th scope="col">'+esc(RELATION_LABELS[metric])+'</th></tr></thead><tbody>'+order.map(p=>'<tr><th scope="row">'+link(p)+'</th><td>'+fmt(selectedValue(p))+'</td></tr>').join('')+'</tbody></table></details>':'';
+ '<table class="roster-values"><thead><tr><th scope="col">人物</th><th scope="col">'+esc(RELATION_LABELS[metric])+'</th></tr></thead><tbody>'+order.map(p=>'<tr><th scope="row">'+link(p)+'</th><td>'+fmt(selectedValue(p))+'</td></tr>').join('')+'</tbody></table></details>';
  return '<section class="phase20-roster notebook-people"'+(open?' data-roster-open':'')+
   '><h3>'+esc(data.className)+'｜班級人物</h3><div class="roster-controls notebook-person-navigation" data-person-navigation>'+
   renderPersonNavigation(data,{selectedId,category,search,open})+'</div>'+
   '<div class="roster-layout"><div class="notebook-roster-chooser" id="notebook-roster-chooser" aria-label="選擇人物">'+
-  '<div class="roster-controls">'+
-  [['student','學生'],['caregiver','照顧者'],['other','其他人物']].map(([id,label])=>button(label,'notebook-person-category:'+id,id===category)).join('')+
-  button('文字名冊','notebook-roster-mode:list',mode==='list')+button('立繪名冊','notebook-roster-mode:cards',mode==='cards')+
-  '</div><label>搜尋人物 <input type="search" data-notebook-search="people" aria-label="搜尋人物姓名" value="'+esc(search)+'"></label>'+
+  '<div class="notebook-roster-settings">'+
+  '<div class="notebook-roster-group" role="group" aria-labelledby="notebook-category-label"><strong id="notebook-category-label">人物分類</strong><div class="roster-controls">'+
+  ROSTER_CATEGORIES.map(([id,label])=>button(label,'notebook-person-category:'+id,id===category)).join('')+
+  '</div></div><div class="notebook-roster-group" role="group" aria-labelledby="notebook-mode-label"><strong id="notebook-mode-label">名冊顯示方式</strong><div class="roster-controls">'+
+  button('立繪','notebook-roster-mode:cards',mode==='cards')+button('文字','notebook-roster-mode:list',mode==='list')+
+  '</div></div></div><label>搜尋人物 <input type="search" data-notebook-search="people" aria-label="搜尋人物姓名" value="'+esc(search)+'"></label>'+
   (category==='student'&&data.vacancies.length?'<p>保留空號：'+data.vacancies.join('、')+'</p>':'')+
-  '<div class="notebook-person-list" data-roster-category="'+esc(category)+'" tabindex="0" role="region" aria-label="人物名單捲動區"><ul class="roster-list roster-list--'+mode+'" aria-label="人物名單">'+(rows(current)||'<li>尚無可查閱人物。</li>')+'</ul>'+
-  (former.length?'<h4>曾經的班級成員</h4><ul class="roster-list">'+rows(former)+'</ul>':'')+'</div></div>'+
+  '<div class="notebook-person-list" data-roster-category="'+esc(category)+'" tabindex="0" role="region" aria-label="人物名單捲動區">'+
+  renderRosterLists(data,{selectedId,search,category,mode})+'</div></div>'+
   '<article class="notebook-person-details" tabindex="0" aria-label="人物詳細資料">'+profile+'</article></div>'+matrix+'</section>';
 }
 function portraitWear(season){return season==='winter'?'uniform-winter':'uniform-summer';}

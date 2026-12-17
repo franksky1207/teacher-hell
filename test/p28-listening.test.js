@@ -146,3 +146,40 @@ test('runtime bridge requires the exact day-completion receipt, and reconstructs
  applyEntrance(s,receipt);
  assert.ok(!nextEntranceOperations(published,s).some(op=>op.node==='listening-release-second'));
 });
+
+test('no published listening is not a prerequisite for a group-1 programme',()=>{
+ const s=fixture(),people=['both','first-only','second-only','neither'],p=s.entrance.students.both;
+ const gsatMarks=Object.fromEntries(['國文','英文','數學A','數學B','社會','自然']
+  .map(name=>[name,{grade15:15,grade60:60,raw:100,rawMax:100,status:'present'}]));
+ Object.assign(p,{intent:'university',group:1,secondaryGroup:1,continuous:true,
+  gsat:{registered:true,published:true,score:100,results:gsatMarks},listeningSecond:{published:false,sealedScore:100}});
+ for(const [i,termId] of ['2026:autumn','2027:spring','2027:autumn','2028:spring','2028:autumn'].entries()){
+  s.terms[termId]={termId,year:2026+Math.floor(i/2),grade:1+Math.floor(i/2),closed:true,
+   results:people.map((id,j)=>({id,average:100-j*10}))};
+ }
+ assert.equal(listeningForAdmissions(p),undefined);
+ const stars=structuredClone(s);
+ applyEntrance(stars,input('stars-nominate','2029-03-09',people,50));
+ assert.equal(stars.entrance.students.both.stars?.group,1);
+ applyEntrance(s,input('application-register','2029-03-23',people,55));
+ assert.ok(p.applications.some(a=>a.programmeId.startsWith('group1')));
+ assert.ok(distributionPrequalification('group1-tier0',{
+  gsat:{published:true,subjects:gsatMarks},listening:listeningForAdmissions(p),
+ }));
+});
+
+test('second listening eligibility excludes a work-bound or already-confirmed pupil without replacing first results',()=>{
+ const s=fixture(),people=['both','first-only','second-only','neither'];
+ applyEntrance(s,input('listening-exam','2028-10-21',people,10));
+ applyEntrance(s,input('listening-release',firstDate,people,20));
+ const profiles=s.entrance.students;
+ profiles['first-only'].intent='work';
+ profiles.neither.confirmed={route:'special'};
+ const old=Object.fromEntries(people.map(id=>[id,structuredClone(profiles[id].listening)]));
+ const receipt=applyEntrance(s,input('listening-exam-second',SECOND_LISTENING_DATE,people,30,SECOND_LISTENING_POLICY));
+ assert.deepEqual([...receipt.participation.listening].sort(),['both','second-only']);
+ assert.equal(profiles['first-only'].listeningSecond,undefined);
+ assert.equal(profiles.neither.listeningSecond,undefined);
+ applyEntrance(s,input('listening-release-second',SECOND_LISTENING_RELEASE,people,40,SECOND_LISTENING_POLICY));
+ assert.deepEqual(Object.fromEntries(people.map(id=>[id,profiles[id].listening])),old);
+});

@@ -11,6 +11,12 @@ function entryPath(value) {
   if (pathname === root.pathname + 'preview/' || pathname === root.pathname + 'preview/index.html') return 'preview/index.html';
   return null;
 }
+function studioEntry(value){
+ if(!value)return false;
+ const {origin,pathname}=new URL(value);
+ return origin===root.origin&&[root.pathname+'studio/',root.pathname+'studio/index.html'].includes(pathname);
+}
+const p23Painter=/^preview\/web\/studio-animations\/player\/private-time\/(?:0[0-9]|1[0-5])-[a-z-]+\.r-[a-f0-9]{16}\.js$/;
 const marker = path => new URL('.player-cache/' + path, root).href;
 const pinCache = new Map();
 function remember(id, pin) {
@@ -86,6 +92,11 @@ async function reclaimRetired(cache) {
   if (previous) keep.add((await previous.json()).releaseId);
   const clients = await self.clients.matchAll({type:'all',includeUncontrolled:true});
   const scoped = clients.filter(client => client.type === 'window' && entryPath(client.url));
+  const studios=clients.filter(client=>client.type==='window'&&studioEntry(client.url));
+  for(const client of studios){
+    const pin=await findPin(cache,client.id);
+    if(pin?.studioPrivateTime)keep.add(pin.manifest.releaseId);
+  }
   for (const client of scoped) {
     const pin = await findPin(cache,client.id);
     // Another tab is still deciding which release to launch. Don't prune yet.
@@ -98,7 +109,7 @@ async function reclaimRetired(cache) {
     if (!record) return;
     for (const digest of Object.values(record.paths)) digests.add(digest);
   }
-  const live = new Set(clients.filter(client=>entryPath(client.url)||nestedAnimationClient(client)).map(client=>client.id));
+  const live = new Set(clients.filter(client=>entryPath(client.url)||studioEntry(client.url)||nestedAnimationClient(client)).map(client=>client.id));
   const files = await cache.keys();
   const drop = files.filter(({url})=>{
     if (url.startsWith(marker('sha256/'))) return !digests.has(url.slice(marker('sha256/').length));
@@ -115,6 +126,16 @@ async function reclaimRetired(cache) {
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
 self.addEventListener('message', event => {
+  if(event.data?.type==='pin-studio-private-time'){
+    if(entryMode!=='root'||!studioEntry(event.source?.url)||!event.source.id)return;
+    event.waitUntil((async()=>{
+      const cache=await caches.open(CACHE);
+      const record=await loadRecord(cache,event.data.releaseId);
+      if(!record||record.manifest.files.filter(f=>f.category==='module'&&p23Painter.test(f.path)).length!==16)return;
+      await putPin(cache,event.source.id,record,{owner:event.source.id,studioPrivateTime:true});
+    })().catch(()=>{}));
+    return;
+  }
   if (!event.source?.id || !entryPath(event.source.url)) return;
   if (event.data?.type === 'describe-player-navigation') {
     event.ports[0]?.postMessage({mode:entryMode});
@@ -182,10 +203,10 @@ async function findPin(cache, id) {
   if (pinCache.has(id)) return pinCache.get(id);
   const reference = await cache.match(marker('client/' + id));
   if (!reference) return null;
-  const {releaseId,owner,offline} = await reference.json();
+  const {releaseId,owner,offline,studioPrivateTime} = await reference.json();
   const record = await loadRecord(cache,releaseId);
   if (!record) throw Error('資源指標已損毀');
-  const pin = {...record,owner,offline};
+  const pin = {...record,owner,offline,studioPrivateTime};
   remember(id,pin);
   return pin;
 }
@@ -221,6 +242,14 @@ self.addEventListener('fetch', event => {
     // Bookkeeping/immutable response rewriting is for player clients and their
     // workers only. A project-scope controller must pass tool requests to HTTP.
     const client = await self.clients.get(event.clientId);
+    if(client?.type==='window'&&studioEntry(client.url)){
+      const path=url.pathname.slice(root.pathname.length);
+      if(entryMode!=='root'||url.search||request.destination!=='script'||!p23Painter.test(path))return fetch(request);
+      const cache=await caches.open(CACHE),pin=await findPin(cache,event.clientId);
+      if(!pin?.studioPrivateTime)return fetch(request);
+      const digest=Object.hasOwn(pin.paths,path)?pin.paths[path]:null;
+      return digest&&await cache.match(marker('sha256/'+digest))||unavailable();
+    }
     if (client?.type === 'window' && !entryPath(client.url) && !nestedAnimationClient(client)) return fetch(request);
     const cache = await caches.open(CACHE);
     const pin = await findPin(cache, event.clientId) ?? await bindAnimationFrame(cache,event,client,url);

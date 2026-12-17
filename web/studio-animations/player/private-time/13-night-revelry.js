@@ -250,76 +250,111 @@ function neon(c,img,t,w,h,arches){
   }
  }
 }
-// Bowl mouths traced on the two original plates: [y, half-width, ...x].
-const champagneBowls={
- desktop:[[140,52,804],[248,43,707,807,903],[361,44,615,713,804,894,985],
- [475,43,505,593,709,804,899,1007,1099],[595,43,366,477,578,689,804,910,1019,1116,1195]],
- mobile:[[415,53,452],[536,43,382,452,524],[647,46,315,381,450,512,571],
- [770,42,229,305,388,452,530,594,663],[899,42,151,241,343,452,546,673,755],
- [1020,39,94,181,295,404,525,632,752,811]],
+// Native coordinates of the visible front coupes, not a nearest-cup search.
+// Each run starts on the outside lip and lands just inside the next open
+// ellipse. The stacked center coupes are not connected through their stems.
+const champagneTowers={
+ desktop:{
+  feed:[801,74,804,146], crown:[804,137,57],
+  left:[
+   [747,139,738,246,709,247,55],
+   [655,248,639,360,620,360,53],
+   [567,362,549,472,509,474,55],
+   [454,473,443,595,465,594,48],
+  ],
+  right:[
+   [861,139,873,246,902,246,54],
+   [954,247,966,360,987,360,53],
+   [1036,361,1061,473,1093,474,53],
+   [1144,474,1160,594,1186,595,43],
+  ],
+ },
+ mobile:{
+  feed:[448,304,452,418], crown:[451,414,61],
+  left:[
+   [390,415,382,535,385,535,51],
+   [335,536,319,648,318,647,52],
+   [266,648,252,773,233,773,50],
+   [184,774,171,898,154,899,50],
+   [103,900,100,1017,97,1016,53],
+  ],
+  right:[
+   [512,415,521,535,520,535,51],
+   [572,536,584,648,577,647,52],
+   [630,649,644,774,661,774,50],
+   [709,775,719,899,756,899,49],
+   [803,898,806,1028,804,1027,48],
+  ],
+ },
 };
 function cascade(c,img,t,w,h){
- const rows=champagneBowls[w<h?'mobile':'desktop'];
- const arrival=[.56,1.22,1.90,2.54,3.18,3.80];
+ const tower=champagneTowers[w<h?'mobile':'desktop'];
  const pour=step(t,.27,.69)*(1-step(t,3.79,4.26));
- function thread(sx,sy,x,y,alpha,idx){
-  if(alpha<.003)return;
-  // Flow starts at a bowl's lip, mostly falls under gravity, and enters
-  // only the adjacent level. A darker core gives the translucent stream mass.
+ function thread([sx,sy,x,y],alpha,idx,head=1,tail=0){
+  if(alpha<.003||head<=tail)return;
   const dx=x-sx,dy=y-sy;
+  // A small release arc at the lip, then gravity. Glints are sampled on
+  // exactly the same bezier as the stream, never along an independent ray.
+  const ax=sx+.72*dx,ay=sy+.02*dy,bx=x-.04*dx,by=y-.37*dy;
+  const at=q=>{
+   const k=1-q;
+   return [k*k*k*sx+3*k*k*q*ax+3*k*q*q*bx+q*q*q*x,
+           k*k*k*sy+3*k*k*q*ay+3*k*q*q*by+q*q*q*y];
+  };
   c.save();c.globalAlpha=alpha;c.lineCap='round';
-  const trace=()=>{c.beginPath(); c.moveTo(sx,sy);c.bezierCurveTo(sx+dx*.65,sy+dy*.08,x-dx*.06,y-dy*.39,x,y);};
-  trace(); c.strokeStyle='#ab672db8';c.lineWidth=w<h?4.0:4.5;c.stroke();
-  trace();c.strokeStyle='#f4c58eeb';c.lineWidth=w<h?1.75:2.1;c.stroke();
+  c.beginPath();c.moveTo(...at(tail));
+  for(let j=1;j<=24;j++)c.lineTo(...at(tail+(head-tail)*j/24));
+  c.strokeStyle='#ab672db8';c.lineWidth=w<h?4:4.5;c.stroke();
+  c.strokeStyle='#f4c58eeb';c.lineWidth=w<h?1.75:2.1;c.stroke();
   for(let j=0;j<4;j++){
-   const q=((t*(1.58+j*.24)+seed(idx*32+j))%1);
-   const ly=sy+dy*q*q,lx=sx+dx*(1-(1-q)**2);
+   const q=((t*(1.58+j*.24)+seed(idx*32+j))%1)**1.65;
+   if(q<=tail||q>=head)continue;
+   const [lx,ly]=at(q);
    c.fillStyle=j%2?'#e4b77dcc':'#ffe7ade0';
-   c.beginPath();c.ellipse(lx,ly,1.05+j*.12,1.8+j*.38,0,0,tau);c.fill();
+   c.beginPath();c.ellipse(lx,ly,1.05+j*.12,1.6+j*.28,0,0,tau);c.fill();
   }
   c.restore();
  }
- const [topY,topWidth,topX]=rows[0];
- thread(topX-3,topY-(w<h?110:66),topX+2,topY+11,pour*.74,0);
- const wet=[[true]];
- for(let level=1;level<rows.length;level++){
-  const [sy,sr,...parents]=rows[level-1], [y,r,...xs]=rows[level];
-  wet[level]=xs.map((x,j)=>{
-   // A ray from an actual lip must reach the neighboring bowl opening.
-   // Unreachable edge cups remain clear instead of getting airborne arcs.
-   const reachable=parents.flatMap((sx,index)=>wet[level-1][index]?
-    [-1,0,1].map(d=>sx+d*sr*.91):[]).sort((a,b)=>Math.abs(a-x)-Math.abs(b-x));
-   const sx=reachable[0];
-   if(sx===undefined||Math.abs(sx-x)>r+9)return false;
-   const dest=Math.max(x-r*.91,Math.min(x+r*.91,sx));
-   const begin=arrival[level]-.19+(j%3)*.031;
-   const gate=step(t,begin,begin+.18)*(1-step(t,4.06+level*.049,4.47+level*.055));
-   thread(sx,sy+5,dest,y+6,gate*.66,level*14+j);
-   return true;
-  });
+ function bowl(x,y,r,start,idx){
+  const fill=step(t,start,start+.49);
+  if(fill<=0)return;
+  c.save();
+  c.beginPath();c.moveTo(x-r,y);c.quadraticCurveTo(x-r*.64,y+39,x,y+36);
+  c.quadraticCurveTo(x+r*.64,y+39,x+r,y);c.closePath();c.clip();
+  const height=y+27-17*fill;
+  const g=c.createLinearGradient(0,height,0,y+36);
+  g.addColorStop(0,'#e3a65f9e');g.addColorStop(.65,'#de98536e');g.addColorStop(1,'#84431d20');
+  c.fillStyle=g;c.fillRect(x-r,height,r*2,31);
+  c.strokeStyle='#fadbab91';c.lineWidth=1.4;
+  c.beginPath();c.ellipse(x,height,r*(.56+.19*fill),3.5,0,0,Math.PI);c.stroke();
+  c.fillStyle='#ffefbbb0';c.globalAlpha=(1-step(t,4.45,4.83))*.72;
+  for(let m=0;m<5;m++){
+   const f=((t*(.90+.05*m)+seed(idx*13+m))%1);
+   c.beginPath();c.arc(x+(seed(m+idx*20)-.5)*r*1.3,y+29-f*(y+28-height),.8+seed(m+2)*.95,0,tau);c.fill();
+  }
+  c.restore();
  }
- for(let level=0;level<rows.length;level++){
-  const [y,r,...xs]=rows[level];
-  xs.forEach((x,j)=>{
-   const fill=wet[level][j]?step(t,arrival[level]+(j%3)*.027,arrival[level]+.49):0;
-   if(fill<=0)return;
-   c.save();
-   // The fill and bubbles are bounded by the coupe's bowl.
-   c.beginPath();c.moveTo(x-r,y);c.quadraticCurveTo(x-r*.64,y+39,x,y+36);
-   c.quadraticCurveTo(x+r*.64,y+39,x+r,y);c.closePath();c.clip();
-   const height=y+26-19*fill;
-   const g=c.createLinearGradient(0,height,0,y+36);
-   g.addColorStop(0,'#e3a65f9e');g.addColorStop(.65,'#de98536e');g.addColorStop(1,'#84431d20');
-   c.fillStyle=g;c.fillRect(x-r,height,r*2,31);
-   c.strokeStyle='#fadbab91';c.lineWidth=1.4;
-   c.beginPath();c.ellipse(x,height,r*(.57+.21*fill),3.5,0,0,Math.PI);c.stroke();
-   const fizz=1-step(t,4.45,4.83);
-   c.fillStyle='#ffefbbb0';c.globalAlpha=fizz*.72;
-   for(let m=0;m<5;m++){
-    const f=((t*(.90+.05*m)+seed(j*13+m+level*11))%1);
-    c.beginPath();c.arc(x+(seed(m+level*20)-.5)*r*1.3,y+29-f*(y+28-height),.8+seed(m+2)*.95,0,tau);c.fill();
+ thread(tower.feed,pour*.74,0);
+ bowl(...tower.crown,.56,0);
+ for(const [side,legs] of [tower.left,tower.right].entries()){
+  legs.forEach((leg,index)=>{
+   const [,,hitX,hitY,x,y,r]=leg;
+   const start=1.17+index*.64+side*.036;
+   const end=4.10+index*.055;
+   const travel=.20;
+   const head=Math.min(1,Math.max(0,(t-start)/travel))**2;
+   const tail=Math.min(1,Math.max(0,(t-end)/travel))**2;
+   const gate=step(t,start,start+.07);
+   thread(leg,gate*.76,1+side*6+index,head,tail);
+   bowl(x,y,r,start+travel,1+side*6+index);
+   // The small landing ripple lives inside the receiving mouth ellipse.
+   const impact=step(t,start+travel,start+travel+.10)*(1-step(t,end,end+travel));
+   if(impact>0){
+    c.save();c.beginPath();c.ellipse(x,y,r-2,9,0,0,tau);c.clip();
+    const ring=2+3*((t-start)*3%1);
+    c.beginPath();c.ellipse(hitX,hitY,ring,ring*.33,0,0,tau);
+    c.strokeStyle='#f8d5a8';c.lineWidth=1;c.globalAlpha=impact*.47;c.stroke();c.restore();
    }
-   c.restore();
   });
  }
 }

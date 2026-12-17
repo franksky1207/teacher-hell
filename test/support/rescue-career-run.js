@@ -20,7 +20,9 @@ import {ack,apply,lowFixture,n,op,opened,readUse,use} from './rescue-cards.js';
 import {ackSupply,supplyRequest} from './rescue-supply.js';
 
 export async function playLocked(w,lock,{deplete=false,failState=null}={}){
- for(const slot of lock.selected){
+ const slotOrder=new Map(formalSlot(w).day.slots.map((slot,index)=>[slot.id,index]));
+ assert.ok(lock.selected.every(row=>slotOrder.has(row.slotId)));
+ for(const slot of [...lock.selected].sort((a,b)=>slotOrder.get(a.slotId)-slotOrder.get(b.slotId))){
   w=academicAt(w,w.position.date,slot.slotId);
   const row=tgCurrentCareerReservation(w);
   const source=await loadTgCareerResultSource(row,p=>readFile(new URL('../../'+p,import.meta.url)));
@@ -48,8 +50,8 @@ export function closeDay(w){
  const actions=schoolActions(w),activity=['rest','automatic','private-life','routine'].find(x=>actions.includes(x));
  return ack(apply(w,[...(activity&&!pCareerConsumesSlot(w)?[{type:'campus',activity}]:[]),{type:'finish-slot',completedActivityIds:formalSlot(w).slot.activityIds}]));
 }
-export async function drainAndFind({log=()=>{},beforeSupply=null,goal=false}={}){
- const {w:base,opening}=opened('21-b-supply-41');
+export async function drainAndFind({log=()=>{},beforeSupply=null,goal=false,careerKey=goal?'21-b-supply-20':'21-b-supply-3'}={}){
+ const {w:base,opening}=opened(careerKey);
  const zero=[],trace=[];let fullDays=0;
  let w=lowFixture(base,{精神:.2,熱忱:.2,情緒:.2,掌控:.2});
  w=apply(academicAt(w,'2026-07-25'),[{type:'p-draw'}],'formal-event');
@@ -65,7 +67,7 @@ export async function drainAndFind({log=()=>{},beforeSupply=null,goal=false}={})
   const count=rescueCardInventory(w).count;
   // The success branch exercises an ordinary candidate-shortage day before
   // depletion and conserves the formal draw stream by isolating its later slots.
-  if(goal&&(count>0&&lock.selected.length===5||count===0&&lock.selected.length>1&&lock.selected.length<5)){
+  if(count>0&&lock.selected.length===5||count===0&&lock.selected.length>1&&lock.selected.length<5){
    const late=academicAt(w,date,count===0?'private':'p8');
    const narrower=tgDrawRecord(late);
    if(narrower.selected.length<5){candidate=late;lock=narrower;}

@@ -154,8 +154,14 @@ test('21-C an actual five-target thin day and an actual four-of-five completion 
  w=apply(academicAt(w,'2026-07-25'),[{type:'p-draw'}],'formal-event');
  w=closeDay(w);w=readUse(prepareWorldOperation(w,use(w)).world);
  assert.equal(rescueCardInventory(w).count,19);
- const at=academicAt(w,'2026-09-01');
+ // The new full-day allocator can legally fit all 5 in the former early
+ // fixture. Use the existing date-isolated late slot to verify true capacity
+ // shortage instead: the actual planner then has just four legal carriers.
+ const at=academicAt(w,'2026-09-01','p5');
  const lock=tgDrawRecord(at);assert.equal(lock.target,5);assert.equal(lock.selected.length,4);
+ assert.deepEqual(lock.selected.map(row=>row.slotId).sort(),['p5','p6','p7','p8']);
+ assert.equal(lock.unfilled.length,1);
+ assert.equal(lock.unfilled[0].reason,'maximal-allocation-capacity');
  const thin=closeDay(await playLocked(apply(at,[{type:'tg-career-draw'}],'formal-event'),lock));
  assert.equal(rescueCardSupplyOpportunity(thin),null);assert.throws(()=>prepareWorldOperation(thin,supplyRequest(thin)),{code:'RESCUE_CARD'});
  const unfinished=(await fiveEventDay({limit:4})).early;

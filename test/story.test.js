@@ -23,7 +23,61 @@ test('story: empty ready assets, missing versions and engineering publication re
 test('story: speaker/cast/order/presentation and numeric/history references checked',()=>{invalid(c=>c.stages[0].pages[0].speaker='unknown');invalid(c=>c.stages[0].pages[1].cast.push(clone(c.stages[0].pages[1].cast[0])));invalid(c=>c.stages[0].pages[0].order=2);invalid(c=>c.stages[0].pages[0].presentation='video');invalid(c=>c.stages[0].choices[0].outcome.changes[0].code='99-1');invalid(c=>c.stages[0].choices[0].outcome.historyCodes=['bad']);});
 test('story: resources immutable and hidden output fields rejected',()=>{assert.throws(()=>{DEMO_STORY.version='changed';});invalid(c=>c.stages[0].pages[0].hidden={npc:100});});
 test('story: restored stage and outcome tampering rejected',()=>{const {world,eventId}=beginDemo();const w=clone(world);w.events[0].stageId='stage:illegal';assert.throws(()=>restoreWorldState(w));const t=clone(world);runtimeOf(t).history.find(h=>h.type==='story').data.state.page=99;assert.throws(()=>restoreWorldState(t));assert.ok(eventId);});
-test('story: two complete branches, distinct outcomes, NPC subjectivity and public deltas',()=>{const a=completeRoute('listen'),b=completeRoute('angry');for(const v of [a,b]){assert.ok(v.report.final.ended&&v.report.restored);assert.equal(v.world.events.find(e=>e.id===v.eventId).results.flatMap(r=>r.effectIds).length,2);assert.equal(v.report.stages.length,2);assert.notEqual(v.report.stages[0].date,v.report.stages[1].date);assert.equal(runtimeOf(v.world).facts[1].causeIds[0],runtimeOf(v.world).facts[0].id);const publicView=readPlayerView(v.world);assert.equal(publicView.claims.length,2);assert.equal(runtimeOf(v.world).knowledge.filter(k=>v.world.events.find(e=>e.id===v.eventId).facts.some(f=>f.id===k.factId)&&[v.world.identity.playerId,v.world.events.find(e=>e.id===v.eventId).participantIds[0]].includes(k.actorId)).length,4);assert.equal(JSON.stringify(readStory(v.world,v.eventId)).includes('老師願意聽我說'),false);assert.throws(()=>apply(v.world,[storyAction(v.eventId,'select','plan')]));}assert.notDeepEqual(a.report.final.teacherDelta,b.report.final.teacherDelta);assert.notDeepEqual(a.report.final.result,b.report.final.result);});
+test('story: two complete branches preserve authored hidden effects and truthful public deltas',()=>{
+ const a=completeRoute('listen'),b=completeRoute('angry'),opening=beginDemo(),start=opening.world.numeric.evolution.world;
+ const player=opening.world.identity.playerId,student=opening.world.events.find(e=>e.id===opening.eventId).participantIds[0],edge=JSON.stringify([student,player]);
+ const field=(n,target,code)=>target==='teacher'?n.player.current.person[code]:n.people[student].values[code];
+ const paths=[
+  [a,'listen','listen',[-2,-3],'老師願意聽我說，但我還不敢全說。'],
+  [b,'angry','boundary',[3,1],'老師很急，我不知道要怎麼回答。']
+ ];
+ for(const [v,choice,followup,deltas,privateClaim] of paths){
+  const rt=runtimeOf(v.world),event=v.world.events.find(e=>e.id===v.eventId);
+  assert.equal(v.eventId,opening.eventId);
+  assert.ok(v.report.final.ended&&v.report.restored);
+  assert.deepEqual(v.report.choices,[choice,'plan']);
+  assert.deepEqual(v.report.stages.map(row=>row.stage),['opening',followup]);
+  assert.notEqual(v.report.stages[0].date,v.report.stages[1].date);
+  assert.equal(rt.facts[1].causeIds[0],rt.facts[0].id);
+  const facts=rt.facts.filter(f=>f.eventId===v.eventId&&f.data?.type==='story-action');
+  assert.deepEqual(facts.map(f=>f.data.optionId),[choice,'plan']);
+  assert.deepEqual(facts[1].causeIds,[facts[0].id]);
+  const effectIds=event.results.flatMap(r=>r.effectIds);
+  assert.equal(effectIds.length,2);
+  assert.equal(new Set(effectIds).size,2);
+  assert.deepEqual(v.world.numeric.receipts.filter(r=>effectIds.includes(r.id)).map(r=>r.changes),deltas.map(delta=>[
+   {target:{kind:'player-person',id:player},code:'2-1',delta},
+   {target:{kind:'person',id:student},code:'1-3',delta:-delta}
+  ]));
+  const publicView=readPlayerView(v.world);
+  assert.equal(publicView.claims.length,2);
+  assert.equal(rt.knowledge.filter(k=>event.facts.some(f=>f.id===k.factId)&&[player,student].includes(k.actorId)).length,4);
+  assert.ok(rt.claims.some(c=>c.statement===privateClaim));
+  assert.equal(JSON.stringify({story:readStory(v.world,v.eventId),player:publicView}).includes(privateClaim),false);
+  assert.deepEqual(v.report.final.teacherDelta,Object.fromEntries(Object.keys(readStory(opening.world,opening.eventId).teacherDelta).map(k=>[k,0])));
+  const n=v.world.numeric.evolution.world;
+  assert.ok(deltas[0]<0?field(n,'teacher','2-1')<field(start,'teacher','2-1'):field(n,'teacher','2-1')>field(start,'teacher','2-1'));
+  const cold=restoreWorldState(JSON.stringify(v.world));
+  assert.deepEqual(cold,v.world);
+  assert.deepEqual(readStory(cold,v.eventId),v.report.final);
+  const confirmed=rt.history.findLast(h=>h.type==='story'&&h.data.action.action==='confirm');
+  const request=JSON.parse(rt.commits.find(c=>c.id===confirmed.operationId).request);
+  const duplicate=prepareWorldOperation(cold,request);
+  assert.equal(duplicate.duplicate,true);
+  assert.deepEqual(duplicate.world,cold);
+  const saved=clone(cold);
+  assert.throws(()=>apply(cold,[storyAction(v.eventId,'select','plan')]));
+  assert.throws(()=>apply(cold,[storyAction(v.eventId,'confirm')]));
+  assert.deepEqual(cold,saved);
+ }
+ const listen=a.world.numeric.evolution.world,angry=b.world.numeric.evolution.world;
+ assert.equal(field(angry,'teacher','2-1')-field(listen,'teacher','2-1'),9);
+ assert.equal(field(listen,'student','1-3')-field(angry,'student','1-3'),9);
+ assert.equal(listen.relationships[edge].values['5-1'],start.relationships[edge].values['5-1']);
+ assert.ok(angry.relationships[edge].values['5-1']<listen.relationships[edge].values['5-1']);
+ assert.ok(angry.relationships[edge].values['5-4']>listen.relationships[edge].values['5-4']);
+ assert.notDeepEqual(a.report.final.result,b.report.final.result);
+});
 test('story: single-stage completion uses the same engine',async()=>{const {SHORT_STORY}=await import('../src/runtime/story-content.js');let {world:w,eventId}=beginDemo(1,SHORT_STORY);while(readStory(w,eventId).canNext)w=apply(w,[storyAction(eventId,'next')]);w=decide(w,eventId,'listen');w=apply(w,[storyAction(eventId,'finish')]);assert.ok(readStory(w,eventId).ended);assert.equal(runtimeOf(w).stages.filter(s=>s.eventId===eventId).length,1);});
 test('story: immediate stages merge without new admission or clock',async()=>{const {IMMEDIATE_STORY}=await import('../src/runtime/story-content.js');let {world:w,eventId}=beginDemo(1,IMMEDIATE_STORY);while(readStory(w,eventId).canNext)w=apply(w,[storyAction(eventId,'next')]);w=decide(w,eventId,'angry');const cursor=runtimeOf(w).plan.cursor;w=apply(w,[storyAction(eventId,'finish')]);assert.equal(storyState(w,eventId).stage,'listen');assert.equal(runtimeOf(w).plan.cursor,cursor);assert.equal(runtimeOf(w).history.filter(h=>h.type==='stage').length,2);assert.equal(runtimeOf(w).history.filter(h=>h.data.calendarAdmission).length,1);});
 test('story: immutable resource digest and transaction selection evidence reject save tampering',()=>{const {world:w}=beginDemo();let bad=clone(w);runtimeOf(bad).history.find(h=>h.type==='story').data.state.contentDigest='bad';assert.throws(()=>restoreWorldState(bad));bad=clone(w);const s=runtimeOf(bad).history.find(h=>h.type==='event-selection').data.selected[0];s.content.version='999';assert.throws(()=>restoreWorldState(bad));bad=clone(w);delete runtimeOf(bad).commits.find(c=>c.draws.some(d=>d.candidate)).draws.find(d=>d.candidate).candidate;assert.throws(()=>restoreWorldState(bad));});

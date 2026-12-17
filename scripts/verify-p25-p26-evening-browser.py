@@ -1,6 +1,12 @@
 """Open a legal V3 via the real game, read a locked evening G story, and cross day.
 See verify-p25-p26-browser.py for common P25_SITE/CHROMIUM_BIN settings.
-Use P25_EVENT_V3 pointing at an unchanged study1 or study2 checkpoint.
+Use P25_EVENT_V3 pointing at the lawful seed 25025 study2 checkpoint.
+To generate it with the project's formal planner/reducer:
+  P25_ACTIVITY_DATE=2026-10-01 P25_CHECKPOINT=study2 P25_SEED=25025 \
+    node scripts/p25-p26-fixture.mjs event /tmp/study2.v3.json
+Optional final argument: an earlier compatible lawful V3 checkpoint.
+Set CHROMIUM_BIN and P25_SITE (materialized game bundle), then run this script.
+The sandbox profile is disposable; never point this at a production save.
 """
 import json
 import os
@@ -24,11 +30,14 @@ INIT="""(()=>{
  localStorage.setItem('teacher-hell:daily-animation-enabled:v1','false');
  localStorage.setItem('teacher-hell:music:v1','{"enabled":false,"volume":0.6}');
  window.nativeP25Worker=Worker;
- window.p25Requests=[];
+ window.p25Requests=[]; window.p25Sends=[];
  window.Worker=class extends window.nativeP25Worker{
   constructor(url,opts){super(url,opts);if(String(url).includes('progress-worker'))window.p25WorkerUrl=String(url);}
   postMessage(data,...args){
-   if(data?.request)window.p25Requests.push(data.request.operations.map(op=>op.type));
+   if(data?.request){
+    window.p25Requests.push(data.request.operations.map(op=>op.type));
+    window.p25Sends.push({slot:data.slot,request:data.request,expectedToken:data.expectedToken});
+   }
    return super.postMessage(data,...args);
   }
  };
@@ -108,9 +117,31 @@ try:
   story=p.locator('[data-tg-career="G0168"]')
   expect(story.locator('[data-story-action="next"]')).to_be_visible(timeout=60000)
   p.locator('[data-story-title-reveal]').wait_for(state='hidden',timeout=15000)
+  expect(p.locator('main.game.game--story.game--active-dialogue')).to_have_count(1)
+  expect(p.locator('main.game .top')).to_contain_text('2026-10-01')
+  expect(p.locator('main.game .top')).to_contain_text('晚自習第 2 節')
+  assert p.evaluate("Array.from(document.styleSheets).some(sheet=>/[/]story-view(?:[.]r-[a-f0-9]+)?[.]css$/.test(new URL(sheet.href ?? location.href).pathname))")
   hit(story.locator('[data-story-action="next"]'))
   started=p.evaluate(READ,1)
   assert started['revision']==first['revision']+1
+  expect(p.locator('main.game')).to_have_attribute('data-revision',str(started['revision']))
+  # Make a NEW operation ID but retain the exact old CAS token from the
+  # genuine start. The independent native Worker must reject it as stale.
+  rejected=p.evaluate("""async () => {
+   const sent = p25Sends.find(x=>x.request.operations.some(op=>op.type==='tg-career-start'));
+   if(!sent || !sent.expectedToken)throw Error('no authoritative token sent on story entry');
+   const worker=new nativeP25Worker(p25WorkerUrl,{type:'module'});
+   let timeout;
+   try{return await new Promise((resolve,reject)=>{
+    timeout=setTimeout(()=>reject(Error('stale reply was not received')),60000);
+    worker.onmessage=e=>resolve(e.data);worker.onerror=reject;
+    worker.postMessage({...sent,storySourceBase:document.baseURI,
+     request:{...sent.request,id:'operation:["p25-real-stale-regression"]'}});
+   });}
+   finally{clearTimeout(timeout);worker.terminate();}
+  }""")
+  assert not rejected['ok'] and rejected['code']=='STALE',rejected
+  assert p.evaluate(READ,1)==started
   reopen()
   expect(story).to_be_visible(timeout=90000)
   assert p.evaluate(READ,1)==started

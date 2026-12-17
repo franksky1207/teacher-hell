@@ -24,7 +24,12 @@ export async function fiveEventDay({spend=true,limit=5,careerKey='21-b-supply-41
  const lock=tgDrawRecord(w);
  assert.equal(lock.target,5);assert.equal(lock.selected.length,5);
  w=apply(w,[{type:'tg-career-draw'}],'formal-event');
- for(const slot of lock.selected.slice(0,limit)){
+ // Day-lock selection order is not the calendar order. Keep the saved lock
+ // untouched and visit its carriers chronologically in this isolated fixture.
+ const slotOrder=new Map(formalSlot(w).day.slots.map((slot,index)=>[slot.id,index]));
+ assert.ok(lock.selected.every(row=>slotOrder.has(row.slotId)));
+ const chronological=[...lock.selected].sort((a,b)=>slotOrder.get(a.slotId)-slotOrder.get(b.slotId));
+ for(const slot of chronological.slice(0,limit)){
   w=academicAt(w,w.position.date,slot.slotId);
   const row=tgCurrentCareerReservation(w);
   const source=await loadTgCareerResultSource(row,p=>readFile(new URL('../../'+p,import.meta.url)));

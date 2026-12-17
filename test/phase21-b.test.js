@@ -14,6 +14,7 @@ import {renderRescueOptions,renderRescueUse,renderRescueSupply} from '../web/res
 import {apply,memory,ready,use,readUse,options,ack,n} from './support/rescue-cards.js';
 import {fiveEventDay,ackSupply,supplyRequest} from './support/rescue-supply.js';
 import {academicAt} from './support/senior-academic.js';
+import {formalSlot} from '../src/runtime/schedule.js';
 
 test('formal prose matches all 10 groups of three passages and four card quotes exactly',async()=>{
  const spec=await readFile(new URL('../docs/21-教師救命卡與今日的小確幸完整規格及10組旁白-20261209.md',import.meta.url),'utf8');
@@ -160,7 +161,9 @@ test('real state-zero retry restores the opening and rewinds supply RNG, rotatio
   w=academicAt(w,date);
   const lock=tgDrawRecord(w);
   w=apply(w,[{type:'tg-career-draw'}],'formal-event');
-  for(const row of lock.selected){
+  const slotOrder=new Map(formalSlot(w).day.slots.map((slot,index)=>[slot.id,index]));
+  assert.ok(lock.selected.every(row=>slotOrder.has(row.slotId)));
+  for(const row of [...lock.selected].sort((a,b)=>slotOrder.get(a.slotId)-slotOrder.get(b.slotId))){
    w=academicAt(w,date,row.slotId);
    const r=tgCurrentCareerReservation(w);
    const source=await loadTgCareerResultSource(r,p=>readFile(new URL('../'+p,import.meta.url)));

@@ -6,9 +6,11 @@ import {createSave,restoreSave} from '../src/storage/format.js';
 import {projectNotebookTeacher,renderNotebookTeacher} from '../web/notebook-teacher.js';
 import {projectPhase20Journal,renderPhase20Journal} from '../web/phase20-journal.js';
 import {projectRescueHistory} from '../web/notebook-rescue.js';
-import {daily,options,readUse,use} from './support/rescue-cards.js';
-import {fiveEventDay,ackSupply,supplyRequest} from './support/rescue-supply.js';
-import {annualRescueAward,openingRescueCards,RESCUE_CARD_KEY} from '../src/runtime/rescue-card-state.js';
+import {daily,op,options,readUse,use} from './support/rescue-cards.js';
+import {fiveEventDay,supplyRequest} from './support/rescue-supply.js';
+import {annualRescueAward,openingRescueCards,RESCUE_CARD_KEY,rescueCardInventory} from '../src/runtime/rescue-card-state.js';
+import {formalSlot} from '../src/runtime/schedule.js';
+import {academicAt} from './support/senior-academic.js';
 
 test('teacher and journal read each acknowledged card once and close the day at its saved value',()=>{
  const {opening,closed}=daily(4,1,false);
@@ -33,19 +35,32 @@ test('teacher and journal read each acknowledged card once and close the day at 
 });
 
 test('supply reveal protects both count and journal, with no draw metadata or writes',async()=>{
- const {closed}=await fiveEventDay();
- const pending=prepareWorldOperation(closed,supplyRequest(closed)).world;
+ const {opening,early,closed}=await fiveEventDay();
+ assert.throws(()=>academicAt(early,early.position.date,formalSlot(early).day.slots[0].id),{code:'TIME'});
+ const cold=w=>restoreSave(JSON.stringify(createSave(w,opening))).world;
+ const draw=supplyRequest(closed);
+ const pending=cold(prepareWorldOperation(closed,draw).world);
+ const retry=(w,command)=>{
+  const result=prepareWorldOperation(w,command);
+  assert.equal(result.duplicate,true);
+  assert.deepEqual(result.world,w);
+ };
+ retry(pending,draw);
  const cards=projectRescueHistory(pending);
  assert.equal(cards.count,19);
  assert.equal(cards.received,0);
  const search=w=>renderPhase20Journal(projectPhase20Journal(w),{search:'小確幸'});
  assert.doesNotMatch(search(pending),/今日的小確幸/);
- const w=ackSupply(pending),before=JSON.stringify(w);
+ const ack=op(pending,[{type:'rescue-supply-ack',resultId:rescueCardInventory(pending).supply.pending.resultId}]);
+ const w=cold(prepareWorldOperation(pending,ack).world),before=JSON.stringify(w);
+ retry(w,ack);
+ retry(w,draw);
  const d=projectNotebookTeacher(w);
  assert.equal(d.rescue.received,1);
  assert.equal(d.rescue.count,20);
  assert.match(search(w),/獲得救命卡 1 張/);
  assert.doesNotMatch(JSON.stringify(d.rescue),/random|rotation|receiptId|resultId|finishIds/);
+ assert.equal(d.rescue.entries.filter(e=>e.title==='今日的小確幸').length,1);
  assert.equal(JSON.stringify(w),before);
 });
 

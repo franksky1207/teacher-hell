@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { annualOpening,runAnnual } from './support/annual-scenario.js';
 import { annualEvidence,ANNUAL_KEY } from '../src/runtime/annual.js';
+import { readPlayerView } from '../src/runtime/views.js';
+import { visiblePanelChanges } from '../src/player/panel-display.js';
 import { prepareWorldOperation,prepareWorldSequence,forkWorldAttempt } from '../src/runtime/transactions.js';
 import { runtimeOf,restoreWorldState,ATTEMPT_LINEAGE_KEY } from '../src/runtime/model.js';
 import { createSave,restoreSave } from '../src/storage/format.js';
@@ -100,27 +102,78 @@ test('annual: import cannot erase retired attempts by stripping both derived lin
 });
 
 test('annual: real choices in the same admitted story create different official snapshot evidence',async()=>{
+ const date='2026-07-20',slotId='p7',storyId='G1307';
+ const sha='164f67fbc975373cf18891b4270db92f4c2c604104818d088e0ca5ca81ec5eaa';
  const raw=path=>readFile(new URL('../'+path,import.meta.url));
- let base=annualOpening({seed:74,events:false,difficulty:'normal'});
- let started=null,source=null,storyId=null;
- for(let step=0;step<60;step++){
+ let opening,base=annualOpening({seed:74,events:false,difficulty:'normal',onOpening:w=>opening=w});
+ let started,source,expectedLock;
+ const draws=w=>runtimeOf(w).history.filter(h=>h.type==='tg-career-draw');
+ const operation=(w,tag,op,tgSource)=>prepareWorldOperation(w,{
+  ...request(w,tag,[op]),calendarContext:{kind:'formal-event'}
+ },{tgSource});
+ const start=(w,reservation,handle)=>operation(w,'tg-start-'+reservation.storyId,{type:'tg-career-start',storyId:reservation.storyId},handle).world;
+ const conclude=(w,reservation,handle,optionId)=>{
+  const id=reservation.storyId;
+  const confirmed=operation(w,'tg-confirm-'+id+'-'+optionId,{type:'tg-career-confirm',storyId:id,optionId,pages:[]},handle).world;
+  const finish={type:'tg-career-finish',storyId:id,pages:[]},tag='tg-finish-'+id+'-'+optionId;
+  return operation(confirmed,tag,finish,handle).world;
+ };
+ // Use only the planner's real first-day lock and legal lifecycle. The bound
+ // guards a broken test driver; it is not the precondition for an event draw.
+ for(let steps=0;base.position.date===date&&steps<64;steps++){
+  if(!expectedLock&&draws(base).length){
+   expectedLock=structuredClone(draws(base)[0]);
+   assert.equal(expectedLock.at.date,date);
+   assert.deepEqual(expectedLock.data.selected.map(({storyId,slotId})=>[storyId,slotId]).sort(),
+    [['G1307','p7'],['T1-014','p3'],['T1-022','p2']]);
+  }
   const p=nextProgression(base,{enableTGCareer:true});
   if(p.request){base=prepareWorldOperation(base,p.request).world;continue;}
-  const locked=tgCurrentCareerReservation(base);
-  const handle=await loadTgCareerResultSource(locked,raw);
-  const wStart=prepareWorldOperation(base,{...request(base,'tg-start-'+step,[{type:'tg-career-start',storyId:locked.storyId}]),calendarContext:{kind:'formal-event'}},{tgSource:handle}).world;
-  if(locked.storyId==='T1-017'){started=wStart;source=handle;storyId=locked.storyId;break;}
-  let next=prepareWorldOperation(wStart,{...request(wStart,'tg-confirm-a-'+step,[{type:'tg-career-confirm',storyId:locked.storyId,optionId:'A',pages:[]}]),calendarContext:{kind:'formal-event'}},{tgSource:handle}).world;
-  base=prepareWorldOperation(next,{...request(next,'tg-finish-a-'+step,[{type:'tg-career-finish',storyId:locked.storyId,pages:[]}]),calendarContext:{kind:'formal-event'}},{tgSource:handle}).world;
+  const reservation=tgCurrentCareerReservation(base);
+  assert.ok(reservation,'legal planner must yield a request or a current reservation at '+base.position.slotId);
+  const handle=await loadTgCareerResultSource(reservation,raw);
+  const active=start(base,reservation,handle);
+  if(reservation.storyId===storyId){
+   assert.deepEqual([reservation.date,reservation.slotId,reservation.sourceSha256],[date,slotId,sha]);
+   started=active;source=handle;break;
+  }
+  base=conclude(active,reservation,handle,'A');
  }
- const pick=optionId=>{
-  const confirmed=prepareWorldOperation(started,{...request(started,'tg-confirm-'+optionId,[{type:'tg-career-confirm',storyId,optionId,pages:[]}]),calendarContext:{kind:'formal-event'}},{tgSource:source}).world;
-  return prepareWorldOperation(confirmed,{...request(confirmed,'tg-finish-'+optionId,[{type:'tg-career-finish',storyId,pages:[]}]),calendarContext:{kind:'formal-event'}},{tgSource:source}).world;
- };
- const a=pick('A'),b=pick('B');
- assert.notDeepEqual(annualEvidence(a).records.find(row=>row.kind==='snapshot'&&row.id.endsWith(':end')),annualEvidence(b).records.find(row=>row.kind==='snapshot'&&row.id.endsWith(':end')));
- assert.notDeepEqual(runtimeOf(a).history.filter(h=>h.type==='tg-career-confirm').map(h=>h.data.optionId),runtimeOf(b).history.filter(h=>h.type==='tg-career-confirm').map(h=>h.data.optionId));
- assert.equal(annualEvidence(a).rating.status,'insufficient');assert.equal(annualEvidence(b).rating.status,'insufficient');
+ assert.ok(started&&source&&expectedLock,'seed-74 legal first-day G1307 snapshot prerequisite not reached');
+ const unchanged=structuredClone(started),outputs={},publicChanges={};
+ const publicBefore=readPlayerView(started).panel;
+ for(const [optionId,resultId,expectedStates] of [['A','R1',[97,98]],['B','R2',[98,97]]]){
+  const world=conclude(started,{storyId},source,optionId);
+  assert.deepEqual(draws(world),[expectedLock]);
+  const history=runtimeOf(world).history,branchRows=history.slice(runtimeOf(started).history.length);
+  const confirms=branchRows.filter(h=>h.type==='tg-career-confirm'),finishes=branchRows.filter(h=>h.type==='tg-career-finish');
+  assert.equal(confirms.length,1);assert.equal(finishes.length,1);
+  const [confirmed]=confirms,[finished]=finishes;
+  assert.deepEqual([confirmed.data.storyId,confirmed.data.optionId,confirmed.data.resultId,confirmed.data.sourceSha256],[storyId,optionId,resultId,sha]);
+  assert.deepEqual([finished.eventId,finished.data.storyId,finished.data.resultId,finished.data.sourceSha256],[confirmed.eventId,storyId,resultId,sha]);
+  assert.ok(finished.data.receiptId);
+  const committed=runtimeOf(world).commits.at(-1);
+  assert.equal(committed.id,finished.operationId);
+  assert.equal(prepareWorldOperation(world,JSON.parse(committed.request),{tgSource:source}).duplicate,true);
+  const evidence=annualEvidence(world),snapshot=evidence.records.find(row=>row.kind==='snapshot'&&row.id.endsWith(':end'));
+  assert.ok(snapshot);assert.equal(evidence.rating.status,'insufficient');
+  assert.deepEqual([snapshot.states.熱忱,snapshot.states.掌控],expectedStates);
+  const cold=restoreSave(JSON.stringify(createSave(world,opening))).world;
+  assert.deepEqual(cold,world);assert.deepEqual(annualEvidence(cold),evidence);
+  const publicAfter=readPlayerView(cold).panel;
+  for(const name of Object.keys(snapshot.states)){
+   assert.equal(publicAfter[name],snapshot.states[name]);
+   assert.equal(finished.data.after[name],publicAfter[name]);
+   assert.equal(finished.data.before[name],publicBefore[name]);
+  }
+  publicChanges[optionId]=visiblePanelChanges(finished.data.before,finished.data.after);
+  assert.deepEqual(publicChanges[optionId],visiblePanelChanges(publicBefore,publicAfter));
+  assert.ok(publicChanges[optionId].length);
+  outputs[optionId]=snapshot;
+ }
+ assert.deepEqual(started,unchanged);
+ assert.notDeepEqual(outputs.A,outputs.B);
+ assert.notDeepEqual(publicChanges.A,publicChanges.B);
 });
 
 test('annual: batched real school day equals individual commands including NPC, academic, N4 and N6',()=>{

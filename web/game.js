@@ -45,7 +45,7 @@ import {TEACHER_RANGES} from './notebook-teacher.js';
 import {projectPhase20Avg,requestPhase20Avg,renderPhase20AvgHeading} from './phase20-avg-view.js';
 import {retrySemester} from '../src/runtime/retry-checkpoint.js';
 import {pendingPanelSettlement} from '../src/runtime/panel-settlement.js';
-import {renderPanelSettlement} from './panel-settlement-view.js';
+import {renderPanelSettlement,animatePanelValues,createPanelMotionSession} from './panel-settlement-view.js';
 import {tgCareerProgress} from '../src/runtime/tg-career-state.js';
 import {createCalendarView,mountCalendarView} from './calendar-view.js';
 import {pAvgAction} from './p-story-avg.js';
@@ -283,6 +283,7 @@ const mountGameScene=(entry)=>mountSceneBackground(app,entry,{device:gameDevice.
 // its existing separate development IndexedDB namespace.
 const progressionOptions={enablePCareer:true,enableTGCareer:true,enableP6:true,confirmAftercareBoundary:true};
 const storage=createIndexedDBStorage({factory:indexedDB,namespace:'test',testId:'preview-no-events'});
+const panelMotion=createPanelMotionSession();
 let current=null,slot=0,draft=null,proposal=null,screen='home',openingPage=0,storyBusy=false;
 let endingPlayback=null,unconfirmedSlotWrite=null;
 let ceremonyPage=0,pCareerReplay=null,pAutoFailure=null,pVacationRunning=false;
@@ -655,6 +656,7 @@ function selectRecoveryBackup(target){
  input.click();
 }
 async function load(i){
+ panelMotion.clear();
  screen='loading';pCareerReplay=null;dropTransactionWorker();dropProjectionWorker();clearPresentationBuffers();resetNotebook();slot=i;
  set('<main class="screen"><p role="status">正在讀取並驗證存檔…</p></main>');
  const endWait=gameWaiting.begin();
@@ -1384,7 +1386,7 @@ function progressionControls(w){
  if(choices.length)return '<div class="row">'+choices.map(([id,label])=>
   button(label,id===next.request.operations[0].activity?'progress':'routine:'+id)).join('')+'</div>';
  return next.status==='action'?`<p>${button(next.label,'progress')}</p>`+vacationControls(w):`<p role="status">${esc(next.label??({ 'review-required':'請先閱讀學期報告','attention-required':'請先處理事件','failed':'本次任期已結束',boundary:'已到結算邊界' }[next.status]??''))}</p>`;}
-function forgetCurrentView(){suspendStudentAppearance({forget:true});pCareerReplay=null;privateTimeFlow.close();animationViewEpoch++;animationReturn=null;cancelStoryFinish();pauseOrdinary();pendingDateReveal=null;ordinaryWitness=null;ordinaryFailure=null;notebookDisplayCache.clear();dropSlotMenuWorker();dropTransactionWorker();dropProjectionWorker();clearPresentationBuffers();directionDeferred.clear();endingPlayback=null;resetNotebook();current=null;displayedSession=null;displayedWorld=null;displayedToken=null;}
+function forgetCurrentView(){panelMotion.clear();suspendStudentAppearance({forget:true});pCareerReplay=null;privateTimeFlow.close();animationViewEpoch++;animationReturn=null;cancelStoryFinish();pauseOrdinary();pendingDateReveal=null;ordinaryWitness=null;ordinaryFailure=null;notebookDisplayCache.clear();dropSlotMenuWorker();dropTransactionWorker();dropProjectionWorker();clearPresentationBuffers();directionDeferred.clear();endingPlayback=null;resetNotebook();current=null;displayedSession=null;displayedWorld=null;displayedToken=null;}
 const writesSave=data=>['request','initialize','restart','replaceOpening','import','reviewedImport','delete','retry','summerAdvance','recoveryImport'].some(k=>Object.hasOwn(data,k));
 const makeSaveWorker=()=>new Worker(new URL('./progress-worker.js',import.meta.url),{type:'module'});
 let projectionWorker=null,transactionWorker=null,slotMenuWorker=null,slotMenuTimer=null;
@@ -1730,7 +1732,7 @@ async function executeProgress(request,{automaticP=false,ordinary=false,firstRev
   if(!record?.payload?.world||record.token?.attemptId!==token?.attemptId||
       record.payload.world.extensions['teacher-hell/world'].revision!==request.expectedRevision+1)
    throw Object.assign(Error('尚未確認交易結果，請重新檢查存檔。'),{code:'UNKNOWN'});
-  if(!appearance)observeCommittedStory(previousWorld,record.payload.world,request);
+  if(!appearance){panelMotion.noteCommit(previousWorld,record.payload.world);observeCommittedStory(previousWorld,record.payload.world,request);}
   current={snapshot:()=>record};
   if(appearance){refreshAppearanceRevision();return 'confirmed';}
   queueReveal(record);showGame();
@@ -1753,6 +1755,7 @@ async function executeProgress(request,{automaticP=false,ordinary=false,firstRev
       if(ordinary)ordinaryFailure=null;
       if(automaticP)pAutoFailure=null;
       if(appearance){refreshAppearanceRevision();return 'confirmed';}
+      panelMotion.noteCommit(previousWorld,record.payload.world);
       observeCommittedStory(previousWorld,record.payload.world,request);
       queueReveal(record);showGame();return 'confirmed';
      }
@@ -1779,6 +1782,8 @@ function showPendingReview(){
  dialog('學期總結｜必須閱讀後才能繼續',renderNotebookReviews(d,d.pendingId,true));
  app.querySelector('.overlay .dialog')?.classList.add('phase20-review');
  showCareerMilestone(gameData(),{review:pendingSemesterReview(gameData())});
+ animatePanelValues(app.querySelector('.overlay [data-panel-values]'),{fresh:panelMotion.take(gameData(),'review',d.pendingId),
+  ready:()=>gameDevice.allowed()&&!document.hidden&&!app.querySelector('.career-animation-layer')});
 }
 async function acknowledgeReview(id){
  const w=gameData(),pending=pendingSemesterReview(w);
@@ -1806,11 +1811,12 @@ function currentSettlementForDisplay(world){
  const h=world.extensions['teacher-hell/world'].history.findLast(e=>e.data?.receiptId===pending.receiptId&&e.type!=='panel-settlement-read');
  const p=h?.type==='p-career-complete'?world.numeric.receipts.find(r=>r.id===pending.receiptId)?.pTeacherState:null;
  const before=p?.before??h?.data.before,after=p?.after??h?.data.after;
- return before&&after?{...pending,changes:playerPanelChanges(before,after)}:pending;
+ return before&&after?{...pending,changes:playerPanelChanges(before,after).map(row=>({...row,before:before[row.name],after:after[row.name]}))}:pending;
 }
 function showPanelSettlement(world){
  if(app.querySelector('.overlay'))return;
- const content=renderPanelSettlement(currentSettlementForDisplay(world));
+ const receipt=currentSettlementForDisplay(world);
+ const content=renderPanelSettlement(receipt,{formal:true});
  if(!content)return;
  dialog('教師數值結算',content);
  const layer=app.querySelector('.overlay');
@@ -1821,6 +1827,7 @@ function showPanelSettlement(world){
   if(event.key==='Escape'){event.preventDefault();dismiss.click();}
   else if(event.key==='Tab'){event.preventDefault();(document.activeElement===cross?dismiss:cross).focus();}
  });
+ animatePanelValues(layer.querySelector('[data-panel-values]'),{fresh:panelMotion.take(world,'settlement',receipt.receiptId),ready:()=>gameDevice.allowed()&&!document.hidden});
  dismiss.focus();
 }
 async function closePanelSettlement(){

@@ -1,5 +1,6 @@
 import {labelParts} from './ui-label.js';
 import {playerValueComparison} from './phase20-panel-format.js';
+import {renderPanelValues} from './panel-settlement-view.js';
 import {projectSeniorSummary,renderSeniorSummary} from './senior-summary.js';
 /** Formal, already saved summaries only: no time advancement or simulation. */
 import {readSemesterReviews,pendingSemesterReview} from '../src/runtime/reviews.js';
@@ -22,8 +23,13 @@ export function renderNotebookReviews(d,selected=null,ack=false){
  if(selected!==null&&!d.semesters.some(s=>s.id===selected))throw new RangeError('Unknown review');
  const active=d.semesters.find(s=>s.id===selected)??d.semesters.at(-1);
  const buttons=d.semesters.map(s=>`<button type="button" data-action="notebook-review:${esc(s.id)}" aria-pressed="${active?.id===s.id}">${labelParts(period(s.periodId),s.date,s.status==='unread'?'未閱讀':null)}</button>`).join('');
- const summary=active?`<article class="notebook-review-details"><h3>${esc(period(active.periodId))}</h3><p>${esc(active.summary)}</p><h4>六項長期能力變化</h4><div class="notebook-review-scores">${Object.entries(active.abilities).map(([k,v])=>{const {start,end,delta}=playerValueComparison(k,v.start,v.end);return `<p>${esc(k)}：${start} → ${end}（${delta}）</p>`;}).join('')}</div><h4>重要事件</h4>${active.events.length?`<ul>${active.events.map(e=>`<li>${esc(e.summary)}</li>`).join('')}</ul>`:'<p>沒有達到回顧門檻的已知重要事件。</p>'}${ack&&active.id===d.pendingId?`<button type="button" data-action="review-ack:${esc(active.id)}">已閱讀學期總結，繼續</button>`:''}</article>`:'<p>目前尚無已完成的學期總結。</p>';
- return `<section class="notebook-reviews" aria-label="學期及學年回顧"><p class="notebook-hint">以下僅顯示正式保存的教師回顧，不會提前公開學生的成績及學分。</p><div class="notebook-review-picker">${buttons}</div>${summary}${ack?'':`<h3>學年結算紀錄</h3>${d.years.length?d.years.map(y=>`<article class="notebook-annual-card"><h4>遊玩第 ${fmt(y.year)} 學年</h4><p>${esc(y.summary??'')}</p><p>結算日期：${esc(y.date??'未標示')}</p></article>`).join(''):'<p>目前尚無學年結算紀錄。</p>'}`}</section>`;
+ const formal=ack&&active&&active.id===d.pendingId;
+ const abilityHtml=active?(formal?renderPanelValues(Object.entries(active.abilities).map(([name,v])=>({name,before:v.start,after:v.end})),{semester:true}):`<div class="notebook-review-scores">${Object.entries(active.abilities).map(([k,v])=>{const {start,end,delta}=playerValueComparison(k,v.start,v.end);return `<p>${esc(k)}：${start} → ${end}（${delta}）</p>`;}).join('')}</div>`):'';
+ const confirm=formal?`<button type="button" data-action="review-ack:${esc(active.id)}">已閱讀學期總結，繼續</button>`:'';
+ const summary=active?`<article class="notebook-review-details"><h3>${esc(period(active.periodId))}</h3><p>${esc(active.summary)}</p><h4>六項長期能力變化</h4>${abilityHtml}<h4>重要事件</h4>${active.events.length?`<ul>${active.events.map(e=>`<li>${esc(e.summary)}</li>`).join('')}</ul>`:'<p>沒有達到回顧門檻的已知重要事件。</p>'}</article>`:'<p>目前尚無已完成的學期總結。</p>';
+ const body=`<p class="notebook-hint">以下僅顯示正式保存的教師回顧，不會提前公開學生的成績及學分。</p><div class="notebook-review-picker">${buttons}</div>${summary}`;
+ if(formal)return `<section class="notebook-reviews" data-formal-review aria-label="學期及學年回顧"><div class="panel-value-scroll">${body}</div><div class="panel-value-footer">${confirm}</div></section>`;
+ return `<section class="notebook-reviews" aria-label="學期及學年回顧">${body}${ack?'':`<h3>學年結算紀錄</h3>${d.years.length?d.years.map(y=>`<article class="notebook-annual-card"><h4>遊玩第 ${fmt(y.year)} 學年</h4><p>${esc(y.summary??'')}</p><p>結算日期：${esc(y.date??'未標示')}</p></article>`).join(''):'<p>目前尚無學年結算紀錄。</p>'}`}</section>`;
 }
 export function renderNotebookCareer(d){
  if(!d||typeof d.completed!=='boolean')throw new TypeError('Invalid career projection');

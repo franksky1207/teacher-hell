@@ -341,3 +341,101 @@
 #app > .ui4-setup :is(.ui4-difficulty-card,.ui4-subject-card):disabled :is(strong,small,span) {
   color: inherit;
 }
+
+/* P-30: only the actual game settlement and pending semester report.
+   The studio mock, notebook history and other result views keep their styles. */
+.dialog:has(.panel-settlement--formal),
+.dialog:has([data-formal-review]) {
+  height: auto;
+  max-height: min(92dvh, calc(100dvh - 2rem));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.dialog:has(.panel-settlement--formal) { width: min(100%, 560px); }
+.dialog:has(.panel-settlement--formal) > header,
+.dialog:has([data-formal-review]) > header { flex: none; }
+.panel-settlement--formal,
+[data-formal-review] {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.panel-settlement--formal .panel-value-scroll,
+[data-formal-review] .panel-value-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 .2rem .25rem;
+}
+.panel-value-footer {
+  flex: none;
+  padding-top: .65rem;
+  display: flex;
+  justify-content: flex-end;
+}
+.panel-value-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .8rem;
+}
+.panel-value-group { display: grid; gap: .6rem; min-width: 0; }
+.panel-value-group h4 { font-size: .9rem; margin: .1rem 0; opacity: .9; }
+.panel-value-row { --panel-motion: 0; min-width: 0; }
+.panel-value-label { display: flex; align-items: baseline; justify-content: space-between; gap: .3rem .6rem; flex-wrap: wrap; }
+.panel-value-numbers { display: inline-flex; align-items: baseline; gap: .35rem; white-space: nowrap; font-size: .93rem; }
+.panel-value-delta { min-width: 3.6em; text-align: right; display: inline-block; transform-origin: right center; }
+.panel-value-track {
+  position: relative;
+  height: .7rem;
+  margin-top: .25rem;
+  border-radius: .28rem;
+  background: #8e97943b;
+  box-shadow: inset 0 0 0 1px #8e97946d;
+  overflow: visible;
+}
+.panel-value-base, .panel-value-change {
+  position: absolute; top: 0; bottom: 0;
+  border-radius: .16rem;
+}
+.panel-value-base { left: 0; background: #89929b; }
+.panel-value-change { background: #338b5d; }
+[data-direction="loss"] .panel-value-change {
+  background: repeating-linear-gradient(135deg,#ba3d46 0 3px,#e4a0a0 3px 5px);
+}
+[data-direction="zero"] .panel-value-change { background: none; }
+.panel-settlement--formal [data-direction="gain"] .panel-value-delta { color: #8edbb2; }
+.panel-settlement--formal [data-direction="loss"] .panel-value-delta { color: #ffadb0; }
+ .dialog:has([data-formal-review]) [data-formal-review] [data-direction="gain"] .panel-value-delta { color: #17633d; }
+ .dialog:has([data-formal-review]) [data-formal-review] [data-direction="loss"] .panel-value-delta { color: #a32e37; }
+.dialog:has([data-formal-review]) [data-formal-review] .panel-value-footer button { background: #324760; color: #fff; border-color: #bda17a; }
+.dialog:has([data-formal-review]) [data-formal-review] .panel-value-footer button:hover:not(:disabled) { background: #465e79; }
+.panel-value-glow {
+  position: absolute;
+  top: 50%;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  color: #71efa4;
+  box-shadow: 0 0 8px 5px currentColor;
+  pointer-events: none;
+}
+[data-direction="loss"] .panel-value-glow { color: #ff777c; }
+[data-panel-moving] .panel-value-glow { opacity: var(--panel-motion); }
+[data-panel-moving] .panel-value-delta { transform: scale(calc(1 + .12 * var(--panel-motion))); }
+@media (max-width: 650px) {
+  .dialog:has(.panel-settlement--formal),
+  .dialog:has([data-formal-review]) {
+    width: calc(100% - 1rem);
+    max-height: calc(100dvh - 1rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    padding: .8rem;
+    border-radius: .6rem;
+  }
+  .panel-value-footer button { width: 100%; }
+  .panel-value-group { gap: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-panel-moving] .panel-value-glow { opacity: 0; }
+  [data-panel-moving] .panel-value-delta { transform: none; }
+}

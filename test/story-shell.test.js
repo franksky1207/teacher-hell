@@ -79,7 +79,7 @@ test('13-G: real transaction route and style entry are connected',async()=>{
   const context={URL,moduleURL:endpoint.href,Worker:WorkerHost,AbortController,queueMicrotask,setTimeout,clearTimeout,
    current:{snapshot:()=>before},slot:1,displayedToken:token,screen:'game',document:{hidden:false,
     baseURI:'https://test.invalid/',querySelector:()=>null},
-   resourceBlocked:false,progressWriteBusy:false,storyBusy:false,gameDevice:{allowed:()=>true},
+   resourceBlocked:false,progressWriteBusy:false,storyBusy:false,appearanceRun:null,gameDevice:{allowed:()=>true},
    transactionWorker:null,TRANSACTION_WORKER_IDLE_MS:5,changeClient:'13-g',localSaveWrites:0,recheckView:false,
    requestedBoundary:()=>false,lockControls:()=>()=>{},dropProjectionWorker:()=>{},
    dropTransactionWorker:()=>{context.transactionWorker=null;},sameToken,
@@ -89,6 +89,9 @@ test('13-G: real transaction route and style entry are connected',async()=>{
   const run=runInNewContext(readSource+';const makeSaveWorker='+factorySource+';'+executeSource+';executeProgress',context);
   return {run,opened,sent,renders,observers,context};
  };
+ const held=setup();held.context.appearanceRun={};
+ assert.equal(await held.run(request),'not-submitted','active P29 ownership must block an underlying story transaction');
+ assert.equal(held.sent.length,0);
  const {run,opened,sent,renders,observers}=setup();
  const committed=run(request);
  assert.equal(await run(request),'not-submitted','second quick operation must not send');
@@ -123,7 +126,7 @@ test('13-G: real transaction route and style entry are connected',async()=>{
  let overlay=false;
  const click=runInNewContext('('+source.slice(listener.start,listener.end)+')',{
   current:{},screen:'game',app:{querySelector:()=>null},document:{querySelector:()=>overlay?{}:null},
-  animationReturn:false,resourceBlocked:false,gameDevice:{allowed:()=>true},storyBusy:false,pVacationRunning:false,
+  animationReturn:false,resourceBlocked:false,gameDevice:{allowed:()=>true},storyBusy:false,pVacationRunning:false,appearanceRun:null,
   endingPlayback:null,currentArchive:()=>null,gameData:()=>world(1360),currentStory:()=>({eventId:'story'}),
   makeStoryRequest:(_w,id,action)=>({id,action}),executeProgress:async command=>deliveries.push(command),
  });

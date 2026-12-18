@@ -1,7 +1,7 @@
 {
   "studentId": "student-021",
   "narrationPath": "web/assets/characters/students/student-021/student-021-narrations.json",
-  "contentSha256": "b86dbb1909b0b7549c516ddf312046af1eb0a94ced66043716dcfefcddc3e5c2",
+  "contentSha256": "f64b839cbdcb6bb287b30de97fb25bc2ff147426afd7655c45f0f32d80937dc4",
   "sourceSheets": [
     {
       "outfit": "uniform-summer",
@@ -431,12 +431,13 @@
       "sentenceCount": 2
     }
   ],
+  "stage1ContentSha256": "b86dbb1909b0b7549c516ddf312046af1eb0a94ced66043716dcfefcddc3e5c2",
   "secondStage": {
     "version": "P29-stage2-20261218",
     "sourceHead": "77c8174bda7a02a42d65f8e98d230d77be40beb6",
     "sourceNarrationSha256": "b86dbb1909b0b7549c516ddf312046af1eb0a94ced66043716dcfefcddc3e5c2",
     "sourceReviewSha256": "273505375ab77005fbd4583d830f072522d59386c28f8c9e6e25c7b1c4b9344d",
-    "draftNarrationSha256": "1c2c39b78d700a85dfbab04e24ddaaa3e8c4985fc0acda010fe25812d25ec21c",
+    "finalNarrationSha256": "f64b839cbdcb6bb287b30de97fb25bc2ff147426afd7655c45f0f32d80937dc4",
     "sourceSheets": [
       {
         "outfit": "uniform-summer",
@@ -475,7 +476,31 @@
         "reopenedPng": true,
         "observation": "斜身、長髮落肩、柔和平視",
         "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規",
-        "hanCount": 50
+        "hanCount": 50,
+        "finalText": "她這樣側著身子，給人的感覺很安靜，卻也不會顯得拒人於千里之外。柔順的長髮下露出一張略有笑意的臉，看著相當親切。",
+        "finalHanCount": 50,
+        "revisionEvents": [
+          {
+            "stage": "first",
+            "grade": "B",
+            "before": "身子側著站，長長的頭髮順在背後，也有幾綹落在肩前。她的神情很安穩，有點笑意的眼神望著這邊，看起來是很自然的姿態。",
+            "after": "她這樣側著身子，給人的感覺很安靜，卻也不會顯得拒人於千里之外。柔順的長髮下露出一張略有笑意的臉，看著相當親切。",
+            "reason": "髮肩身眼列舉",
+            "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規"
+          }
+        ],
+        "reverse": {
+          "key": "021/uniform-winter/calm",
+          "grade": "D",
+          "reason": "側身安靜不冷，長髮與笑，合理。",
+          "before": "她這樣側著身子，給人的感覺很安靜，卻也不會顯得拒人於千里之外。柔順的長髮下露出一張略有笑意的臉，看著相當親切。",
+          "after": "她這樣側著身子，給人的感覺很安靜，卻也不會顯得拒人於千里之外。柔順的長髮下露出一張略有笑意的臉，看著相當親切。",
+          "reopenedPng": true,
+          "observation": "側身、垂臂、長直髮小笑",
+          "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，50漢字、2–3句，未引入具體事件、衣著或姓名。",
+          "structureAfter": "impression>detail"
+        },
+        "crossReview": null
       },
       {
         "blindId": "02",
@@ -490,7 +515,43 @@
         "reopenedPng": true,
         "observation": "叉腰、怒容直瞪",
         "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規",
-        "hanCount": 53
+        "hanCount": 53,
+        "finalText": "單手叉腰的她，站在眼前頗有一股不服氣的味道。那雙直直瞪過來的眼睛格外醒目，襯著自然垂在兩旁的長髮，這個神情確實很有份量。",
+        "finalHanCount": 55,
+        "revisionEvents": [
+          {
+            "stage": "first",
+            "grade": "B",
+            "before": "一隻手叉在腰上，那雙眼睛直直朝這裡瞪過來，還真有些氣勢。她眉頭擠得很緊，嘴巴張著，也難免想知道為什麼會這麼生氣。",
+            "after": "不曉得這孩子對什麼事不滿，眼前這個叉腰的架勢看起來可不像是開玩笑。尤其是那雙直直瞪過來的眼睛，真是很有自己的氣勢。",
+            "reason": "叉腰眼眉嘴清單及猜原因模板",
+            "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規"
+          },
+          {
+            "stage": "reverse",
+            "key": "021/uniform-winter/angry",
+            "grade": "C",
+            "reason": "『不曉得對什麼事』和『不像玩笑』高頻模板。",
+            "before": "不曉得這孩子對什麼事不滿，眼前這個叉腰的架勢看起來可不像是開玩笑。尤其是那雙直直瞪過來的眼睛，真是很有自己的氣勢。",
+            "after": "單手叉腰的她，站在眼前頗有一股不服氣的味道。那雙直直瞪過來的眼睛格外醒目，襯著自然垂在兩旁的長髮，這個神情確實很有份量。",
+            "reopenedPng": true,
+            "observation": "叉腰、怒眉開口直視",
+            "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，55漢字、2–3句，未引入具體事件、衣著或姓名。",
+            "structureAfter": "integrated"
+          }
+        ],
+        "reverse": {
+          "key": "021/uniform-winter/angry",
+          "grade": "C",
+          "reason": "『不曉得對什麼事』和『不像玩笑』高頻模板。",
+          "before": "不曉得這孩子對什麼事不滿，眼前這個叉腰的架勢看起來可不像是開玩笑。尤其是那雙直直瞪過來的眼睛，真是很有自己的氣勢。",
+          "after": "單手叉腰的她，站在眼前頗有一股不服氣的味道。那雙直直瞪過來的眼睛格外醒目，襯著自然垂在兩旁的長髮，這個神情確實很有份量。",
+          "reopenedPng": true,
+          "observation": "叉腰、怒眉開口直視",
+          "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，55漢字、2–3句，未引入具體事件、衣著或姓名。",
+          "structureAfter": "integrated"
+        },
+        "crossReview": null
       },
       {
         "blindId": "03",
@@ -505,7 +566,65 @@
         "reopenedPng": true,
         "observation": "扶臂、低垂臉",
         "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規",
-        "hanCount": 52
+        "hanCount": 52,
+        "finalText": "她扶著自己的手臂，頭低低地偏向一旁，看上去有種沒什麼精神的感覺。前額的髮絲遮了部分眉眼，沒有笑容的這張臉顯得有些落寞。",
+        "finalHanCount": 54,
+        "revisionEvents": [
+          {
+            "stage": "first",
+            "grade": "B",
+            "before": "她一手扶著自己的另一條手臂，長髮垂在臉頰旁，頭也低低的。那副悶悶的神情像有心事，不曉得是不是真有什麼難過的事。",
+            "after": "她這樣低著頭扶著自己的手臂，站得很安靜，幾乎沒什麼存在感。只是長髮旁露出的那張臉看起來實在不大開心，很難不多留意。",
+            "reason": "手臂髮頭清單再心理猜測",
+            "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規"
+          },
+          {
+            "stage": "cross/read",
+            "key": "021/sports-summer/sad",
+            "grade": "B",
+            "before": "她這樣低著頭扶著自己的手臂，站得很安靜，幾乎沒什麼存在感。只是長髮旁露出的那張臉看起來實在不大開心，很難不多留意。",
+            "after": "她低著頭，雙手靠得很近，整張臉沒有太多表情。長直髮圍住的眉眼乍看還算柔和，眼神卻有些暗，也許現在真的不怎麼好受。",
+            "reason": "「幾乎沒什麼存在感」貶化、與024同模板。",
+            "observation": "長直髮，低眼，一手抱另一臂",
+            "reopenedPng": true,
+            "recheck": "原PNG對應格實看並核對來源Git blob；同生24段比對，改稿純讀無新增事件、衣著或無依據動作，50漢字。",
+            "structureAfter": "integrated"
+          },
+          {
+            "stage": "reverse",
+            "key": "021/sports-summer/sad",
+            "grade": "A",
+            "reason": "原稿模糊『雙手靠近』實際是一手扶握另一手臂，且『眼神暗』難核對，重整。",
+            "before": "她低著頭，雙手靠得很近，整張臉沒有太多表情。長直髮圍住的眉眼乍看還算柔和，眼神卻有些暗，也許現在真的不怎麼好受。",
+            "after": "她扶著自己的手臂，頭低低地偏向一旁，看上去有種沒什麼精神的感覺。前額的髮絲遮了部分眉眼，沒有笑容的這張臉顯得有些落寞。",
+            "reopenedPng": true,
+            "observation": "一手扶臂、低側頭、長直髮",
+            "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，54漢字、2–3句，未引入具體事件、衣著或姓名。",
+            "structureAfter": "integrated"
+          }
+        ],
+        "reverse": {
+          "key": "021/sports-summer/sad",
+          "grade": "A",
+          "reason": "原稿模糊『雙手靠近』實際是一手扶握另一手臂，且『眼神暗』難核對，重整。",
+          "before": "她低著頭，雙手靠得很近，整張臉沒有太多表情。長直髮圍住的眉眼乍看還算柔和，眼神卻有些暗，也許現在真的不怎麼好受。",
+          "after": "她扶著自己的手臂，頭低低地偏向一旁，看上去有種沒什麼精神的感覺。前額的髮絲遮了部分眉眼，沒有笑容的這張臉顯得有些落寞。",
+          "reopenedPng": true,
+          "observation": "一手扶臂、低側頭、長直髮",
+          "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，54漢字、2–3句，未引入具體事件、衣著或姓名。",
+          "structureAfter": "integrated"
+        },
+        "crossReview": {
+          "key": "021/sports-summer/sad",
+          "grade": "B",
+          "before": "她這樣低著頭扶著自己的手臂，站得很安靜，幾乎沒什麼存在感。只是長髮旁露出的那張臉看起來實在不大開心，很難不多留意。",
+          "after": "她低著頭，雙手靠得很近，整張臉沒有太多表情。長直髮圍住的眉眼乍看還算柔和，眼神卻有些暗，也許現在真的不怎麼好受。",
+          "reason": "「幾乎沒什麼存在感」貶化、與024同模板。",
+          "observation": "長直髮，低眼，一手抱另一臂",
+          "reopenedPng": true,
+          "recheck": "原PNG對應格實看並核對來源Git blob；同生24段比對，改稿純讀無新增事件、衣著或無依據動作，50漢字。",
+          "structureAfter": "integrated"
+        }
       },
       {
         "blindId": "04",
@@ -520,7 +639,31 @@
         "reopenedPng": true,
         "observation": "指近眼角、另一手收胸、低頭眼紅",
         "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規",
-        "hanCount": 51
+        "hanCount": 51,
+        "finalText": "看這孩子手靠在眼角，不知道是不是正在忍著眼淚，心裡也有些不捨。另一隻手還收在胸前，連那張臉都低低垂著，模樣很難過。",
+        "finalHanCount": 51,
+        "revisionEvents": [
+          {
+            "stage": "first",
+            "grade": "C",
+            "before": "一手靠在眼角，另一隻手緊緊收在胸前，她低著頭，眼眶似乎有些濕潤。那副難過卻又有點忍著的神情，看了確實有些心疼。",
+            "after": "看這孩子手靠在眼角，不知道是不是正在忍著眼淚，心裡也有些不捨。另一隻手還收在胸前，連那張臉都低低垂著，模樣很難過。",
+            "reason": "難過整體可讀，但左右手與眼眶報告",
+            "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規"
+          }
+        ],
+        "reverse": {
+          "key": "021/uniform-summer/sad",
+          "grade": "D",
+          "reason": "手近眼角與另一胸前，推測忍淚保留，具體。",
+          "before": "看這孩子手靠在眼角，不知道是不是正在忍著眼淚，心裡也有些不捨。另一隻手還收在胸前，連那張臉都低低垂著，模樣很難過。",
+          "after": "看這孩子手靠在眼角，不知道是不是正在忍著眼淚，心裡也有些不捨。另一隻手還收在胸前，連那張臉都低低垂著，模樣很難過。",
+          "reopenedPng": true,
+          "observation": "一手眼角一手胸前、低垂臉",
+          "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，51漢字、2–3句，未引入具體事件、衣著或姓名。",
+          "structureAfter": "integrated"
+        },
+        "crossReview": null
       },
       {
         "blindId": "05",
@@ -535,7 +678,53 @@
         "reopenedPng": true,
         "observation": "歪頭大笑、攤掌",
         "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規",
-        "hanCount": 50
+        "hanCount": 50,
+        "finalText": "她側身笑著，手掌就朝旁邊鬆鬆地攤著，倒像不經意地露出了這個笑容。那一頭長髮順著背後垂下，讓她笑成彎線的眉眼特別醒目。",
+        "finalHanCount": 53,
+        "revisionEvents": [
+          {
+            "stage": "first",
+            "grade": "B",
+            "before": "她站得有些側著，歪著頭笑，旁邊那隻手也很隨意地攤著。那副開懷大笑的表情倒有幾分俏皮，不必說什麼也看得出相當高興。",
+            "after": "她笑起來挺俏皮的，尤其那隻輕鬆攤開的手，很像對什麼有趣的事有自己的看法。頭也偏向一旁，這樣灑脫的模樣真有精神。",
+            "reason": "連列身頭手臉，同義開心",
+            "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規"
+          },
+          {
+            "stage": "cross/read",
+            "key": "021/sports-summer/happy",
+            "grade": "B",
+            "before": "她笑起來挺俏皮的，尤其那隻輕鬆攤開的手，很像對什麼有趣的事有自己的看法。頭也偏向一旁，這樣灑脫的模樣真有精神。",
+            "after": "她側身笑著，手掌就朝旁邊鬆鬆地攤著，倒像不經意地露出了這個笑容。那一頭長髮順著背後垂下，讓她笑成彎線的眉眼特別醒目。",
+            "reason": "其他表情組抽樣旗標指出攤掌推測有自己的看法過於牽強，回歸圖面，保留長直髮及側身攤掌。",
+            "observation": "長直深色髮垂背後、側身、手掌朝旁攤開、閉眼露齒笑。",
+            "reopenedPng": true,
+            "recheck": "已核對原PNG git blob SHA與來源 review一致，重新單格開圖，與021的24段（含本輪改寫制服冬）複讀確認沒有衣著／事件／姓名；53漢字、2句。",
+            "structureAfter": "integrated"
+          }
+        ],
+        "reverse": {
+          "key": "021/sports-summer/happy",
+          "grade": "D",
+          "reason": "跨組修稿原側身攤掌與長髮，具體可保留。",
+          "before": "她側身笑著，手掌就朝旁邊鬆鬆地攤著，倒像不經意地露出了這個笑容。那一頭長髮順著背後垂下，讓她笑成彎線的眉眼特別醒目。",
+          "after": "她側身笑著，手掌就朝旁邊鬆鬆地攤著，倒像不經意地露出了這個笑容。那一頭長髮順著背後垂下，讓她笑成彎線的眉眼特別醒目。",
+          "reopenedPng": true,
+          "observation": "側身、低攤掌、閉眼笑",
+          "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，53漢字、2–3句，未引入具體事件、衣著或姓名。",
+          "structureAfter": "integrated"
+        },
+        "crossReview": {
+          "key": "021/sports-summer/happy",
+          "grade": "B",
+          "before": "她笑起來挺俏皮的，尤其那隻輕鬆攤開的手，很像對什麼有趣的事有自己的看法。頭也偏向一旁，這樣灑脫的模樣真有精神。",
+          "after": "她側身笑著，手掌就朝旁邊鬆鬆地攤著，倒像不經意地露出了這個笑容。那一頭長髮順著背後垂下，讓她笑成彎線的眉眼特別醒目。",
+          "reason": "其他表情組抽樣旗標指出攤掌推測有自己的看法過於牽強，回歸圖面，保留長直髮及側身攤掌。",
+          "observation": "長直深色髮垂背後、側身、手掌朝旁攤開、閉眼露齒笑。",
+          "reopenedPng": true,
+          "recheck": "已核對原PNG git blob SHA與來源 review一致，重新單格開圖，與021的24段（含本輪改寫制服冬）複讀確認沒有衣著／事件／姓名；53漢字、2句。",
+          "structureAfter": "integrated"
+        }
       },
       {
         "blindId": "06",
@@ -550,7 +739,65 @@
         "reopenedPng": true,
         "observation": "後傾、雙手張、圓眼張口",
         "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規",
-        "hanCount": 49
+        "hanCount": 49,
+        "finalText": "她兩手半舉在身前，目光直直望過來，身體還有些偏向一側。平整的長髮底下是張睜大眼睛的臉，樣子挺像一下子還沒想好怎麼反應。",
+        "finalHanCount": 54,
+        "revisionEvents": [
+          {
+            "stage": "first",
+            "grade": "B",
+            "before": "她的身體略向後傾，兩隻手都張在身前，眼睛瞪得圓圓的。這副一臉不敢置信的表情十分直接，嘴巴也忘記合起來似的。",
+            "after": "兩隻手都半舉在身前，看起來好像連自己都還沒弄明白該如何反應。她睜著眼睛大吃一驚的模樣，倒讓人一眼就能察覺。",
+            "reason": "身手眼嘴逐一報告",
+            "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規"
+          },
+          {
+            "stage": "cross/read",
+            "key": "021/uniform-winter/surprised",
+            "grade": "B",
+            "before": "兩隻手都半舉在身前，看起來好像連自己都還沒弄明白該如何反應。她睜著眼睛大吃一驚的模樣，倒讓人一眼就能察覺。",
+            "after": "她一雙眼睛直直地望著這邊，長髮落在身側，顯得格外安靜。偏偏兩手都抬在前面，像是冷不防碰到了什麼稀奇又令人意外的事。",
+            "reason": "與001及023的未弄明白如何反應重疊，改長髮與手距的姿態",
+            "observation": "深色直長髮、側身雙手胸前略張、圓眼張口",
+            "reopenedPng": true,
+            "recheck": "對應正式PNG實際重開下中格，原Git blob 0bcd0acc23d78818a8472dbc970dec2bf8b13639核對一致；本生24段重讀、避免直接複製與同義重述，無衣著、名座號、虛構事件；52漢字。",
+            "structureAfter": "impression>detail"
+          },
+          {
+            "stage": "reverse",
+            "key": "021/uniform-winter/surprised",
+            "grade": "B",
+            "reason": "臉與雙手驚訝，但『顯得格外安靜』與圖不合語意。",
+            "before": "她一雙眼睛直直地望著這邊，長髮落在身側，顯得格外安靜。偏偏兩手都抬在前面，像是冷不防碰到了什麼稀奇又令人意外的事。",
+            "after": "她兩手半舉在身前，目光直直望過來，身體還有些偏向一側。平整的長髮底下是張睜大眼睛的臉，樣子挺像一下子還沒想好怎麼反應。",
+            "reopenedPng": true,
+            "observation": "雙手半舉、側身圓眼張嘴",
+            "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，54漢字、2–3句，未引入具體事件、衣著或姓名。",
+            "structureAfter": "integrated"
+          }
+        ],
+        "reverse": {
+          "key": "021/uniform-winter/surprised",
+          "grade": "B",
+          "reason": "臉與雙手驚訝，但『顯得格外安靜』與圖不合語意。",
+          "before": "她一雙眼睛直直地望著這邊，長髮落在身側，顯得格外安靜。偏偏兩手都抬在前面，像是冷不防碰到了什麼稀奇又令人意外的事。",
+          "after": "她兩手半舉在身前，目光直直望過來，身體還有些偏向一側。平整的長髮底下是張睜大眼睛的臉，樣子挺像一下子還沒想好怎麼反應。",
+          "reopenedPng": true,
+          "observation": "雙手半舉、側身圓眼張嘴",
+          "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，54漢字、2–3句，未引入具體事件、衣著或姓名。",
+          "structureAfter": "integrated"
+        },
+        "crossReview": {
+          "key": "021/uniform-winter/surprised",
+          "grade": "B",
+          "before": "兩隻手都半舉在身前，看起來好像連自己都還沒弄明白該如何反應。她睜著眼睛大吃一驚的模樣，倒讓人一眼就能察覺。",
+          "after": "她一雙眼睛直直地望著這邊，長髮落在身側，顯得格外安靜。偏偏兩手都抬在前面，像是冷不防碰到了什麼稀奇又令人意外的事。",
+          "reason": "與001及023的未弄明白如何反應重疊，改長髮與手距的姿態",
+          "observation": "深色直長髮、側身雙手胸前略張、圓眼張口",
+          "reopenedPng": true,
+          "recheck": "對應正式PNG實際重開下中格，原Git blob 0bcd0acc23d78818a8472dbc970dec2bf8b13639核對一致；本生24段重讀、避免直接複製與同義重述，無衣著、名座號、虛構事件；52漢字。",
+          "structureAfter": "impression>detail"
+        }
       },
       {
         "blindId": "07",
@@ -565,7 +812,43 @@
         "reopenedPng": true,
         "observation": "側身抱雙臂、直瞪",
         "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規",
-        "hanCount": 50
+        "hanCount": 50,
+        "finalText": "她側著身子抱住雙手，原本像是很隨意的姿勢，可那雙眼睛實在很有氣勢。長髮順順落在臉旁，也遮不住她那張明顯不高興的臉。",
+        "finalHanCount": 52,
+        "revisionEvents": [
+          {
+            "stage": "first",
+            "grade": "B",
+            "before": "她側著身子抱住雙臂，眼睛並沒有跟著偏開，而是直瞪著這邊。眉頭皺得很緊，那種不太願意退讓的神情倒是相當明顯。",
+            "after": "她身子側著，眼神倒毫不客氣地正對過來，抱著手的架勢確實很有意見。這樣一臉不服氣的樣子，看起來也不是單純的嚴肅。",
+            "reason": "身臂眼眉逐項",
+            "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規"
+          },
+          {
+            "stage": "reverse",
+            "key": "021/sports-winter/angry",
+            "grade": "C",
+            "reason": "『有意見/不服氣/嚴肅』同義結論反覆。",
+            "before": "她身子側著，眼神倒毫不客氣地正對過來，抱著手的架勢確實很有意見。這樣一臉不服氣的樣子，看起來也不是單純的嚴肅。",
+            "after": "她側著身子抱住雙手，原本像是很隨意的姿勢，可那雙眼睛實在很有氣勢。長髮順順落在臉旁，也遮不住她那張明顯不高興的臉。",
+            "reopenedPng": true,
+            "observation": "側身抱臂、怒眉張嘴",
+            "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，52漢字、2–3句，未引入具體事件、衣著或姓名。",
+            "structureAfter": "integrated"
+          }
+        ],
+        "reverse": {
+          "key": "021/sports-winter/angry",
+          "grade": "C",
+          "reason": "『有意見/不服氣/嚴肅』同義結論反覆。",
+          "before": "她身子側著，眼神倒毫不客氣地正對過來，抱著手的架勢確實很有意見。這樣一臉不服氣的樣子，看起來也不是單純的嚴肅。",
+          "after": "她側著身子抱住雙手，原本像是很隨意的姿勢，可那雙眼睛實在很有氣勢。長髮順順落在臉旁，也遮不住她那張明顯不高興的臉。",
+          "reopenedPng": true,
+          "observation": "側身抱臂、怒眉張嘴",
+          "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，52漢字、2–3句，未引入具體事件、衣著或姓名。",
+          "structureAfter": "integrated"
+        },
+        "crossReview": null
       },
       {
         "blindId": "08",
@@ -580,7 +863,65 @@
         "reopenedPng": true,
         "observation": "面前抱臂、皺眉張嘴",
         "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規",
-        "hanCount": 53
+        "hanCount": 53,
+        "finalText": "深色的直髮把那一張小小的臉襯得很醒目，此刻眉眼裡的不滿也非常明顯。她雙臂抱得很緊，站得倒十分穩，這個神情真有幾分氣勢。",
+        "finalHanCount": 54,
+        "revisionEvents": [
+          {
+            "stage": "first",
+            "grade": "C",
+            "before": "她抱著雙手，臉上的不高興十分明顯，眼睛直直瞪過來。這種有些火氣的神情倒不用多猜，只是還不知道她究竟在生什麼氣。",
+            "after": "她抱著手站在那裡，模樣頗像個對什麼事十分不滿的小大人。這張臉可不是悶悶不樂而已，皺著眉頭的神情看起來真的有些生氣。",
+            "reason": "情緒清楚但不知原因模板",
+            "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規"
+          },
+          {
+            "stage": "cross/read",
+            "key": "021/uniform-summer/angry",
+            "grade": "B",
+            "before": "她抱著手站在那裡，模樣頗像個對什麼事十分不滿的小大人。這張臉可不是悶悶不樂而已，皺著眉頭的神情看起來真的有些生氣。",
+            "after": "垂在肩前的長髮把那一張小小的臉襯得很醒目，眼裡的怒氣也毫不掩飾。她把兩條手臂抱得牢牢的，模樣倒不像肯輕易退讓。",
+            "reason": "與024小大人模板；重寫而非同義置換",
+            "observation": "長直髮、抱臂正面、皺眉張口",
+            "reopenedPng": true,
+            "recheck": "實際裁開原PNG上排右格並逐張核對原gitBlobSha；重讀該生24段，檢查字數與靜態情緒、姿勢相符，再純讀修正段。",
+            "structureAfter": "impression>detail"
+          },
+          {
+            "stage": "reverse",
+            "key": "021/uniform-summer/angry",
+            "grade": "C",
+            "reason": "不肯退讓意圖過強。",
+            "before": "垂在肩前的長髮把那一張小小的臉襯得很醒目，眼裡的怒氣也毫不掩飾。她把兩條手臂抱得牢牢的，模樣倒不像肯輕易退讓。",
+            "after": "深色的直髮把那一張小小的臉襯得很醒目，此刻眉眼裡的不滿也非常明顯。她雙臂抱得很緊，站得倒十分穩，這個神情真有幾分氣勢。",
+            "reopenedPng": true,
+            "observation": "抱臂、直眼皺眉張嘴",
+            "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，54漢字、2–3句，未引入具體事件、衣著或姓名。",
+            "structureAfter": "integrated"
+          }
+        ],
+        "reverse": {
+          "key": "021/uniform-summer/angry",
+          "grade": "C",
+          "reason": "不肯退讓意圖過強。",
+          "before": "垂在肩前的長髮把那一張小小的臉襯得很醒目，眼裡的怒氣也毫不掩飾。她把兩條手臂抱得牢牢的，模樣倒不像肯輕易退讓。",
+          "after": "深色的直髮把那一張小小的臉襯得很醒目，此刻眉眼裡的不滿也非常明顯。她雙臂抱得很緊，站得倒十分穩，這個神情真有幾分氣勢。",
+          "reopenedPng": true,
+          "observation": "抱臂、直眼皺眉張嘴",
+          "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，54漢字、2–3句，未引入具體事件、衣著或姓名。",
+          "structureAfter": "integrated"
+        },
+        "crossReview": {
+          "key": "021/uniform-summer/angry",
+          "grade": "B",
+          "before": "她抱著手站在那裡，模樣頗像個對什麼事十分不滿的小大人。這張臉可不是悶悶不樂而已，皺著眉頭的神情看起來真的有些生氣。",
+          "after": "垂在肩前的長髮把那一張小小的臉襯得很醒目，眼裡的怒氣也毫不掩飾。她把兩條手臂抱得牢牢的，模樣倒不像肯輕易退讓。",
+          "reason": "與024小大人模板；重寫而非同義置換",
+          "observation": "長直髮、抱臂正面、皺眉張口",
+          "reopenedPng": true,
+          "recheck": "實際裁開原PNG上排右格並逐張核對原gitBlobSha；重讀該生24段，檢查字數與靜態情緒、姿勢相符，再純讀修正段。",
+          "structureAfter": "impression>detail"
+        }
       },
       {
         "blindId": "09",
@@ -595,7 +936,65 @@
         "reopenedPng": true,
         "observation": "側身歪頭、舉掌、閉眼大笑",
         "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規",
-        "hanCount": 52
+        "hanCount": 52,
+        "finalText": "她彎著身子笑得相當開懷，一隻手張在臉旁，另一隻自然垂著。整整齊齊的黑髮就落在肩後，看這副模樣倒像是個很親切的招呼。",
+        "finalHanCount": 52,
+        "revisionEvents": [
+          {
+            "stage": "first",
+            "grade": "B",
+            "before": "她歪著頭往這邊站，一隻手在臉旁張開，笑得像是在打招呼。那個開朗的笑容和稍微側著的身子，整個人看起來都很有精神。",
+            "after": "她現在的笑容真的很爽朗，偏著頭的模樣還有些俏皮。那隻在臉旁大方張開的手也毫不拘束，這副開懷大笑的樣子挺有朝氣的。",
+            "reason": "頭手笑身子列舉",
+            "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規"
+          },
+          {
+            "stage": "cross/read",
+            "key": "021/uniform-winter/happy",
+            "grade": "B",
+            "before": "她現在的笑容真的很爽朗，偏著頭的模樣還有些俏皮。那隻在臉旁大方張開的手也毫不拘束，這副開懷大笑的樣子挺有朝氣的。",
+            "after": "她這麼笑著稍稍往前靠的模樣，倒比單純舉起手來更有意思。長髮整整齊齊地垂著，底下卻是張笑成一團的臉，有種很自然的親切感。",
+            "reason": "兩個候選都以爽朗俏皮、毫不拘束、朝氣循環；本格偏身微前傾、長髮整齊，改以笑得彎身的整體印象。",
+            "observation": "側身略前傾、長直髮、正面舉掌、閉眼大笑",
+            "reopenedPng": true,
+            "recheck": "核對本地正式原 PNG 對應格和來源 review 的 git blob SHA 一致，實際重新開圖觀察；完整讀對應學生24段並以新文檢查其餘三個happy。54個中文字、2句，無服裝與既定事件。",
+            "structureAfter": "integrated"
+          },
+          {
+            "stage": "reverse",
+            "key": "021/uniform-winter/happy",
+            "grade": "B",
+            "reason": "root所指比單純舉手更有意思牽強且抽象。",
+            "before": "她這麼笑著稍稍往前靠的模樣，倒比單純舉起手來更有意思。長髮整整齊齊地垂著，底下卻是張笑成一團的臉，有種很自然的親切感。",
+            "after": "她彎著身子笑得相當開懷，一隻手張在臉旁，另一隻自然垂著。整整齊齊的黑髮就落在肩後，看這副模樣倒像是個很親切的招呼。",
+            "reopenedPng": true,
+            "observation": "偏前傾長髮、舉掌、閉眼大笑",
+            "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，52漢字、2–3句，未引入具體事件、衣著或姓名。",
+            "structureAfter": "integrated"
+          }
+        ],
+        "reverse": {
+          "key": "021/uniform-winter/happy",
+          "grade": "B",
+          "reason": "root所指比單純舉手更有意思牽強且抽象。",
+          "before": "她這麼笑著稍稍往前靠的模樣，倒比單純舉起手來更有意思。長髮整整齊齊地垂著，底下卻是張笑成一團的臉，有種很自然的親切感。",
+          "after": "她彎著身子笑得相當開懷，一隻手張在臉旁，另一隻自然垂著。整整齊齊的黑髮就落在肩後，看這副模樣倒像是個很親切的招呼。",
+          "reopenedPng": true,
+          "observation": "偏前傾長髮、舉掌、閉眼大笑",
+          "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，52漢字、2–3句，未引入具體事件、衣著或姓名。",
+          "structureAfter": "integrated"
+        },
+        "crossReview": {
+          "key": "021/uniform-winter/happy",
+          "grade": "B",
+          "before": "她現在的笑容真的很爽朗，偏著頭的模樣還有些俏皮。那隻在臉旁大方張開的手也毫不拘束，這副開懷大笑的樣子挺有朝氣的。",
+          "after": "她這麼笑著稍稍往前靠的模樣，倒比單純舉起手來更有意思。長髮整整齊齊地垂著，底下卻是張笑成一團的臉，有種很自然的親切感。",
+          "reason": "兩個候選都以爽朗俏皮、毫不拘束、朝氣循環；本格偏身微前傾、長髮整齊，改以笑得彎身的整體印象。",
+          "observation": "側身略前傾、長直髮、正面舉掌、閉眼大笑",
+          "reopenedPng": true,
+          "recheck": "核對本地正式原 PNG 對應格和來源 review 的 git blob SHA 一致，實際重新開圖觀察；完整讀對應學生24段並以新文檢查其餘三個happy。54個中文字、2句，無服裝與既定事件。",
+          "structureAfter": "integrated"
+        }
       },
       {
         "blindId": "10",
@@ -610,7 +1009,43 @@
         "reopenedPng": true,
         "observation": "胸前雙拳收攏、紅頰側視",
         "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規",
-        "hanCount": 52
+        "hanCount": 52,
+        "finalText": "她的兩隻小拳頭幾乎靠成一團，身子也有些收縮的感覺。眼睛望向一側，整張臉透出紅暈，害羞的模樣不用太多想就能察覺。",
+        "finalHanCount": 50,
+        "revisionEvents": [
+          {
+            "stage": "first",
+            "grade": "B",
+            "before": "長長的黑髮分在肩膀兩側，她稍微縮著身子，握著的兩隻手靠在胸前。視線沒有朝這邊來，那副很拘謹的神情像是有些難為情。",
+            "after": "她那張朝一旁望的臉看起來有些難為情，紅通通的也很明顯。兩隻手握得小小的收在胸前，整個人都站得有些拘謹，確實挺靦腆。",
+            "reason": "髮身手視線清單",
+            "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規"
+          },
+          {
+            "stage": "reverse",
+            "key": "021/uniform-summer/embarrassed",
+            "grade": "C",
+            "reason": "難為情與靦腆同義重述。",
+            "before": "她那張朝一旁望的臉看起來有些難為情，紅通通的也很明顯。兩隻手握得小小的收在胸前，整個人都站得有些拘謹，確實挺靦腆。",
+            "after": "她的兩隻小拳頭幾乎靠成一團，身子也有些收縮的感覺。眼睛望向一側，整張臉透出紅暈，害羞的模樣不用太多想就能察覺。",
+            "reopenedPng": true,
+            "observation": "拳胸前、肩內收、紅臉側低眼",
+            "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，50漢字、2–3句，未引入具體事件、衣著或姓名。",
+            "structureAfter": "integrated"
+          }
+        ],
+        "reverse": {
+          "key": "021/uniform-summer/embarrassed",
+          "grade": "C",
+          "reason": "難為情與靦腆同義重述。",
+          "before": "她那張朝一旁望的臉看起來有些難為情，紅通通的也很明顯。兩隻手握得小小的收在胸前，整個人都站得有些拘謹，確實挺靦腆。",
+          "after": "她的兩隻小拳頭幾乎靠成一團，身子也有些收縮的感覺。眼睛望向一側，整張臉透出紅暈，害羞的模樣不用太多想就能察覺。",
+          "reopenedPng": true,
+          "observation": "拳胸前、肩內收、紅臉側低眼",
+          "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，50漢字、2–3句，未引入具體事件、衣著或姓名。",
+          "structureAfter": "integrated"
+        },
+        "crossReview": null
       },
       {
         "blindId": "11",
@@ -625,7 +1060,43 @@
         "reopenedPng": true,
         "observation": "背手偏頭、大笑",
         "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規",
-        "hanCount": 51
+        "hanCount": 51,
+        "finalText": "她笑得一臉歡喜，長髮順著身旁垂下，額前的瀏海也沒有遮住笑彎的眉眼。手背在身後，身子稍微往前靠著，這個笑容顯得十分輕鬆。",
+        "finalHanCount": 53,
+        "revisionEvents": [
+          {
+            "stage": "first",
+            "grade": "C",
+            "before": "她雙手背在身後，頭偏向一邊，閉著眼睛笑得很開懷。雖然沒有特別大的手勢，那股好心情卻很自然地寫在臉上，頗有感染力。",
+            "after": "她笑得連眼睛都快找不見了，偏著頭的神情相當活潑。雙手就安安分分地放在身後，這麼毫不含蓄的笑容倒讓她顯得很自在。",
+            "reason": "背手偏頭笑自然但感染力泛評",
+            "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規"
+          },
+          {
+            "stage": "reverse",
+            "key": "021/sports-winter/happy",
+            "grade": "C",
+            "reason": "與其他多位雙手背後大笑的反差公式太近。",
+            "before": "她笑得連眼睛都快找不見了，偏著頭的神情相當活潑。雙手就安安分分地放在身後，這麼毫不含蓄的笑容倒讓她顯得很自在。",
+            "after": "她笑得一臉歡喜，長髮順著身旁垂下，額前的瀏海也沒有遮住笑彎的眉眼。手背在身後，身子稍微往前靠著，這個笑容顯得十分輕鬆。",
+            "reopenedPng": true,
+            "observation": "背雙手、略前傾、歪頭閉眼笑",
+            "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，53漢字、2–3句，未引入具體事件、衣著或姓名。",
+            "structureAfter": "integrated"
+          }
+        ],
+        "reverse": {
+          "key": "021/sports-winter/happy",
+          "grade": "C",
+          "reason": "與其他多位雙手背後大笑的反差公式太近。",
+          "before": "她笑得連眼睛都快找不見了，偏著頭的神情相當活潑。雙手就安安分分地放在身後，這麼毫不含蓄的笑容倒讓她顯得很自在。",
+          "after": "她笑得一臉歡喜，長髮順著身旁垂下，額前的瀏海也沒有遮住笑彎的眉眼。手背在身後，身子稍微往前靠著，這個笑容顯得十分輕鬆。",
+          "reopenedPng": true,
+          "observation": "背雙手、略前傾、歪頭閉眼笑",
+          "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，53漢字、2–3句，未引入具體事件、衣著或姓名。",
+          "structureAfter": "integrated"
+        },
+        "crossReview": null
       },
       {
         "blindId": "12",
@@ -640,7 +1111,43 @@
         "reopenedPng": true,
         "observation": "高舉張掌、抬臉眼斜上口張",
         "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規",
-        "hanCount": 51
+        "hanCount": 51,
+        "finalText": "她的手掌在肩旁張得大大的，目光倒朝斜上方望著，像是弄不懂眼前的狀況。那個圓張的嘴和一雙睜大的眼睛，確實把驚訝表現得很生動。",
+        "finalHanCount": 56,
+        "revisionEvents": [
+          {
+            "stage": "first",
+            "grade": "B",
+            "before": "她仰著臉，眼睛朝斜上方望去，一隻手也舉在肩膀旁邊。那張嘴張得小小的，配上睜圓的雙眼，看來這孩子確實相當意外。",
+            "after": "這孩子一臉訝異地朝斜上方望著，也不知是不是有什麼令她很意外。肩膀旁的那隻手停在半空，配上圓睜的眼睛，模樣頗生動。",
+            "reason": "臉眼手嘴眼重複",
+            "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規"
+          },
+          {
+            "stage": "reverse",
+            "key": "021/sports-winter/surprised",
+            "grade": "C",
+            "reason": "『一臉訝異不知是否意外』循環。",
+            "before": "這孩子一臉訝異地朝斜上方望著，也不知是不是有什麼令她很意外。肩膀旁的那隻手停在半空，配上圓睜的眼睛，模樣頗生動。",
+            "after": "她的手掌在肩旁張得大大的，目光倒朝斜上方望著，像是弄不懂眼前的狀況。那個圓張的嘴和一雙睜大的眼睛，確實把驚訝表現得很生動。",
+            "reopenedPng": true,
+            "observation": "舉掌肩旁、斜上望、圓眼張嘴",
+            "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，56漢字、2–3句，未引入具體事件、衣著或姓名。",
+            "structureAfter": "integrated"
+          }
+        ],
+        "reverse": {
+          "key": "021/sports-winter/surprised",
+          "grade": "C",
+          "reason": "『一臉訝異不知是否意外』循環。",
+          "before": "這孩子一臉訝異地朝斜上方望著，也不知是不是有什麼令她很意外。肩膀旁的那隻手停在半空，配上圓睜的眼睛，模樣頗生動。",
+          "after": "她的手掌在肩旁張得大大的，目光倒朝斜上方望著，像是弄不懂眼前的狀況。那個圓張的嘴和一雙睜大的眼睛，確實把驚訝表現得很生動。",
+          "reopenedPng": true,
+          "observation": "舉掌肩旁、斜上望、圓眼張嘴",
+          "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，56漢字、2–3句，未引入具體事件、衣著或姓名。",
+          "structureAfter": "integrated"
+        },
+        "crossReview": null
       },
       {
         "blindId": "13",
@@ -655,7 +1162,43 @@
         "reopenedPng": true,
         "observation": "指尖靠耳髮、偏臉紅頰",
         "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規",
-        "hanCount": 51
+        "hanCount": 51,
+        "finalText": "一隻手停在耳旁的髮絲上，看起來只是個很小的姿勢，臉色卻紅得明顯。她的眼睛低低望向別處，連嘴邊也沒有多少笑意。",
+        "finalHanCount": 49,
+        "revisionEvents": [
+          {
+            "stage": "first",
+            "grade": "B",
+            "before": "手靠著耳旁的那幾綹長髮，臉卻有些偏向另外一邊。她眼神低低的，兩頰紅紅的模樣很明顯，像是不太敢坦然地看過來。",
+            "after": "她這樣紅著臉，把手放在耳朵旁的頭髮上，整個人顯得怪不好意思的。視線也有些閃躲，乍看好像連該往哪裡看都拿不定主意。",
+            "reason": "手髮臉眼紅逐項",
+            "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規"
+          },
+          {
+            "stage": "reverse",
+            "key": "021/uniform-winter/embarrassed",
+            "grade": "C",
+            "reason": "不知道怎麼往哪裡看重述害羞。",
+            "before": "她這樣紅著臉，把手放在耳朵旁的頭髮上，整個人顯得怪不好意思的。視線也有些閃躲，乍看好像連該往哪裡看都拿不定主意。",
+            "after": "一隻手停在耳旁的髮絲上，看起來只是個很小的姿勢，臉色卻紅得明顯。她的眼睛低低望向別處，連嘴邊也沒有多少笑意。",
+            "reopenedPng": true,
+            "observation": "手靠耳鬢、紅頰低側眼抿嘴",
+            "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，49漢字、2–3句，未引入具體事件、衣著或姓名。",
+            "structureAfter": "integrated"
+          }
+        ],
+        "reverse": {
+          "key": "021/uniform-winter/embarrassed",
+          "grade": "C",
+          "reason": "不知道怎麼往哪裡看重述害羞。",
+          "before": "她這樣紅著臉，把手放在耳朵旁的頭髮上，整個人顯得怪不好意思的。視線也有些閃躲，乍看好像連該往哪裡看都拿不定主意。",
+          "after": "一隻手停在耳旁的髮絲上，看起來只是個很小的姿勢，臉色卻紅得明顯。她的眼睛低低望向別處，連嘴邊也沒有多少笑意。",
+          "reopenedPng": true,
+          "observation": "手靠耳鬢、紅頰低側眼抿嘴",
+          "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，49漢字、2–3句，未引入具體事件、衣著或姓名。",
+          "structureAfter": "integrated"
+        },
+        "crossReview": null
       },
       {
         "blindId": "14",
@@ -670,7 +1213,31 @@
         "reopenedPng": true,
         "observation": "低頭交握雙手",
         "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規",
-        "hanCount": 54
+        "hanCount": 54,
+        "finalText": "有些學生難過時就是這樣安安靜靜，未必非得哭出來才看得出來。她低垂著臉，手交握在身前，看這孩子沒精神的樣子多少有些心疼。",
+        "finalHanCount": 54,
+        "revisionEvents": [
+          {
+            "stage": "first",
+            "grade": "B",
+            "before": "她兩手交握，頭朝下方低著，臉上也看不出什麼精神。這樣安安靜靜的難過有時不是很容易察覺，卻總是教人想多留意一下。",
+            "after": "有些學生難過時就是這樣安安靜靜，未必非得哭出來才看得出來。她低垂著臉，手交握在身前，看這孩子沒精神的樣子多少有些心疼。",
+            "reason": "手頭臉後評論模板",
+            "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規"
+          }
+        ],
+        "reverse": {
+          "key": "021/uniform-winter/sad",
+          "grade": "D",
+          "reason": "安靜的難過不同哭，導師心疼自然。",
+          "before": "有些學生難過時就是這樣安安靜靜，未必非得哭出來才看得出來。她低垂著臉，手交握在身前，看這孩子沒精神的樣子多少有些心疼。",
+          "after": "有些學生難過時就是這樣安安靜靜，未必非得哭出來才看得出來。她低垂著臉，手交握在身前，看這孩子沒精神的樣子多少有些心疼。",
+          "reopenedPng": true,
+          "observation": "低頭、交握手、低眉無笑",
+          "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，54漢字、2–3句，未引入具體事件、衣著或姓名。",
+          "structureAfter": "impression>detail"
+        },
+        "crossReview": null
       },
       {
         "blindId": "15",
@@ -685,7 +1252,31 @@
         "reopenedPng": true,
         "observation": "側身淺笑，長髮肩前",
         "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規",
-        "hanCount": 49
+        "hanCount": 49,
+        "finalText": "這孩子的眼神看起來很專注，神情卻沒有一點拘謹感。齊整的瀏海和垂在肩前的長髮，把那個小小的笑容襯得相當親切。",
+        "finalHanCount": 49,
+        "revisionEvents": [
+          {
+            "stage": "first",
+            "grade": "C",
+            "before": "齊瀏海下的那雙眼睛看得很專注，有點像是在聆聽的神情。她身子斜站著，長髮有幾綹搭在肩前，臉上的小笑容也很親切。",
+            "after": "這孩子的眼神看起來很專注，神情卻沒有一點拘謹感。齊整的瀏海和垂在肩前的長髮，把那個小小的笑容襯得相當親切。",
+            "reason": "專注神情自然但後面列髮身笑",
+            "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規"
+          }
+        ],
+        "reverse": {
+          "key": "021/sports-winter/calm",
+          "grade": "D",
+          "reason": "髮瀏海與眼神，沒有明顯清單感。",
+          "before": "這孩子的眼神看起來很專注，神情卻沒有一點拘謹感。齊整的瀏海和垂在肩前的長髮，把那個小小的笑容襯得相當親切。",
+          "after": "這孩子的眼神看起來很專注，神情卻沒有一點拘謹感。齊整的瀏海和垂在肩前的長髮，把那個小小的笑容襯得相當親切。",
+          "reopenedPng": true,
+          "observation": "側身、一手收前、長髮小笑",
+          "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，49漢字、2–3句，未引入具體事件、衣著或姓名。",
+          "structureAfter": "impression>detail"
+        },
+        "crossReview": null
       },
       {
         "blindId": "16",
@@ -700,7 +1291,31 @@
         "reopenedPng": true,
         "observation": "交握手、紅頰低望微笑",
         "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規",
-        "hanCount": 50
+        "hanCount": 50,
+        "finalText": "她看上去並不難過，反而還留著一點笑意，只是臉頰紅通通的，顯得相當不好意思。雙手交握著安安靜靜站著，這模樣挺自然。",
+        "finalHanCount": 50,
+        "revisionEvents": [
+          {
+            "stage": "first",
+            "grade": "B",
+            "before": "她臉頰紅得很明顯，雙手交握在前面，眼睛也朝下方看。嘴角卻藏著一個小小的笑容，這神情似乎介於高興和不好意思之間。",
+            "after": "她看上去並不難過，反而還留著一點笑意，只是臉頰紅通通的，顯得相當不好意思。雙手交握著安安靜靜站著，這模樣挺自然。",
+            "reason": "臉手眼嘴四項清單",
+            "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規"
+          }
+        ],
+        "reverse": {
+          "key": "021/sports-summer/embarrassed",
+          "grade": "D",
+          "reason": "紅臉小笑與交手，圖文吻合。",
+          "before": "她看上去並不難過，反而還留著一點笑意，只是臉頰紅通通的，顯得相當不好意思。雙手交握著安安靜靜站著，這模樣挺自然。",
+          "after": "她看上去並不難過，反而還留著一點笑意，只是臉頰紅通通的，顯得相當不好意思。雙手交握著安安靜靜站著，這模樣挺自然。",
+          "reopenedPng": true,
+          "observation": "雙手身前交握、紅頰低眼小笑",
+          "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，50漢字、2–3句，未引入具體事件、衣著或姓名。",
+          "structureAfter": "contrast"
+        },
+        "crossReview": null
       },
       {
         "blindId": "17",
@@ -715,7 +1330,65 @@
         "reopenedPng": true,
         "observation": "長髮、正站交手、柔和淺笑",
         "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規",
-        "hanCount": 48
+        "hanCount": 48,
+        "finalText": "長長的黑髮順順垂在臉頰旁，那雙眼睛又很安然地望向前方。她雙手輕輕交握在身前，一臉文靜的模樣，也沒有特別要擠出笑容。",
+        "finalHanCount": 52,
+        "revisionEvents": [
+          {
+            "stage": "first",
+            "grade": "B",
+            "before": "兩手交握在前面，一頭長髮從肩膀旁一路垂下來，她站得安安靜靜的。眼神柔和，嘴角那個不太明顯的笑容看著挺自然。",
+            "after": "她給人的眼前的印象很平和，垂在兩旁的長髮整整齊齊的。雙手也規規矩矩地交握著，就這麼安靜地站著，模樣很自然。",
+            "reason": "手髮眼嘴列舉",
+            "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規"
+          },
+          {
+            "stage": "cross/read",
+            "key": "021/uniform-summer/calm",
+            "grade": "B",
+            "before": "她給人的眼前的印象很平和，垂在兩旁的長髮整整齊齊的。雙手也規規矩矩地交握著，就這麼安靜地站著，模樣很自然。",
+            "after": "有些學生的笑不太顯眼，這張臉就是那樣，不過那雙眼睛很有精神。她雙手合在前頭，長髮垂在身旁，看上去十分文靜。",
+            "reason": "「她給人的眼前的印象」語病；原文再列長髮、握手和自然感，不利口吻。",
+            "observation": "正面，直長髮、齊瀏海，眼睛直視，低位交握雙手，小幅微笑。",
+            "reopenedPng": true,
+            "recheck": "重查來源PNG及全生24段；47漢字，無服裝描寫、無虛構動作或心理事實。",
+            "structureAfter": "impression>detail"
+          },
+          {
+            "stage": "reverse",
+            "key": "021/uniform-summer/calm",
+            "grade": "C",
+            "reason": "開頭『有些學生』泛論，改具體人物。",
+            "before": "有些學生的笑不太顯眼，這張臉就是那樣，不過那雙眼睛很有精神。她雙手合在前頭，長髮垂在身旁，看上去十分文靜。",
+            "after": "長長的黑髮順順垂在臉頰旁，那雙眼睛又很安然地望向前方。她雙手輕輕交握在身前，一臉文靜的模樣，也沒有特別要擠出笑容。",
+            "reopenedPng": true,
+            "observation": "黑長髮齊瀏海、手交握、小笑",
+            "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，52漢字、2–3句，未引入具體事件、衣著或姓名。",
+            "structureAfter": "integrated"
+          }
+        ],
+        "reverse": {
+          "key": "021/uniform-summer/calm",
+          "grade": "C",
+          "reason": "開頭『有些學生』泛論，改具體人物。",
+          "before": "有些學生的笑不太顯眼，這張臉就是那樣，不過那雙眼睛很有精神。她雙手合在前頭，長髮垂在身旁，看上去十分文靜。",
+          "after": "長長的黑髮順順垂在臉頰旁，那雙眼睛又很安然地望向前方。她雙手輕輕交握在身前，一臉文靜的模樣，也沒有特別要擠出笑容。",
+          "reopenedPng": true,
+          "observation": "黑長髮齊瀏海、手交握、小笑",
+          "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，52漢字、2–3句，未引入具體事件、衣著或姓名。",
+          "structureAfter": "integrated"
+        },
+        "crossReview": {
+          "key": "021/uniform-summer/calm",
+          "grade": "B",
+          "before": "她給人的眼前的印象很平和，垂在兩旁的長髮整整齊齊的。雙手也規規矩矩地交握著，就這麼安靜地站著，模樣很自然。",
+          "after": "有些學生的笑不太顯眼，這張臉就是那樣，不過那雙眼睛很有精神。她雙手合在前頭，長髮垂在身旁，看上去十分文靜。",
+          "reason": "「她給人的眼前的印象」語病；原文再列長髮、握手和自然感，不利口吻。",
+          "observation": "正面，直長髮、齊瀏海，眼睛直視，低位交握雙手，小幅微笑。",
+          "reopenedPng": true,
+          "recheck": "重查來源PNG及全生24段；47漢字，無服裝描寫、無虛構動作或心理事實。",
+          "structureAfter": "impression>detail"
+        }
       },
       {
         "blindId": "18",
@@ -730,7 +1403,65 @@
         "reopenedPng": true,
         "observation": "手停嘴邊、另一手張、圓眼",
         "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規",
-        "hanCount": 51
+        "hanCount": 51,
+        "finalText": "她一隻手靠著嘴邊，另一手向著外側張開，站著的樣子有些不知所措。眼睛從齊瀏海下睜得那麼圓，吃驚的神情格外生動。",
+        "finalHanCount": 49,
+        "revisionEvents": [
+          {
+            "stage": "first",
+            "grade": "B",
+            "before": "她一手停在嘴邊，另一隻手也在身前張開著，睜大眼睛看向前方。嘴巴合不起來似的，這麼不知所措的樣子倒挺讓人意外。",
+            "after": "大吃一驚的模樣真是藏都藏不住，她的手還停在嘴邊呢。眼睛睜得好大，一副格外吃驚的神情，好像連要怎麼回應都還沒主意。",
+            "reason": "雙手眼嘴逐項",
+            "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規"
+          },
+          {
+            "stage": "cross/read",
+            "key": "021/uniform-summer/surprised",
+            "grade": "B",
+            "before": "大吃一驚的模樣真是藏都藏不住，她的手還停在嘴邊呢。眼睛睜得好大，一副格外吃驚的神情，好像連要怎麼回應都還沒主意。",
+            "after": "她把手靠到嘴邊，長髮垂在身側，一雙眼睛倒是睜得格外大。這一刻沒有笑容，手也沒有完全收起來，彷彿很希望眼前不是自己弄錯了。",
+            "reason": "大吃一驚重複兩次，末尾沒主意通用",
+            "observation": "黑直長髮、手靠嘴巴、另一掌朝外、張口睜眼",
+            "reopenedPng": true,
+            "recheck": "對應正式PNG實際重開下中格，原Git blob 149193c5a8d5a065e8b081699cb3a572985a112a核對一致；本生24段重讀、避免直接複製與同義重述，無衣著、名座號、虛構事件；54漢字。",
+            "structureAfter": "impression>detail"
+          },
+          {
+            "stage": "reverse",
+            "key": "021/uniform-summer/surprised",
+            "grade": "B",
+            "reason": "希望眼前不是自己弄錯了心理無據、另一手未寫。",
+            "before": "她把手靠到嘴邊，長髮垂在身側，一雙眼睛倒是睜得格外大。這一刻沒有笑容，手也沒有完全收起來，彷彿很希望眼前不是自己弄錯了。",
+            "after": "她一隻手靠著嘴邊，另一手向著外側張開，站著的樣子有些不知所措。眼睛從齊瀏海下睜得那麼圓，吃驚的神情格外生動。",
+            "reopenedPng": true,
+            "observation": "一手掩嘴、另手張開、圓眼",
+            "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，49漢字、2–3句，未引入具體事件、衣著或姓名。",
+            "structureAfter": "integrated"
+          }
+        ],
+        "reverse": {
+          "key": "021/uniform-summer/surprised",
+          "grade": "B",
+          "reason": "希望眼前不是自己弄錯了心理無據、另一手未寫。",
+          "before": "她把手靠到嘴邊，長髮垂在身側，一雙眼睛倒是睜得格外大。這一刻沒有笑容，手也沒有完全收起來，彷彿很希望眼前不是自己弄錯了。",
+          "after": "她一隻手靠著嘴邊，另一手向著外側張開，站著的樣子有些不知所措。眼睛從齊瀏海下睜得那麼圓，吃驚的神情格外生動。",
+          "reopenedPng": true,
+          "observation": "一手掩嘴、另手張開、圓眼",
+          "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，49漢字、2–3句，未引入具體事件、衣著或姓名。",
+          "structureAfter": "integrated"
+        },
+        "crossReview": {
+          "key": "021/uniform-summer/surprised",
+          "grade": "B",
+          "before": "大吃一驚的模樣真是藏都藏不住，她的手還停在嘴邊呢。眼睛睜得好大，一副格外吃驚的神情，好像連要怎麼回應都還沒主意。",
+          "after": "她把手靠到嘴邊，長髮垂在身側，一雙眼睛倒是睜得格外大。這一刻沒有笑容，手也沒有完全收起來，彷彿很希望眼前不是自己弄錯了。",
+          "reason": "大吃一驚重複兩次，末尾沒主意通用",
+          "observation": "黑直長髮、手靠嘴巴、另一掌朝外、張口睜眼",
+          "reopenedPng": true,
+          "recheck": "對應正式PNG實際重開下中格，原Git blob 149193c5a8d5a065e8b081699cb3a572985a112a核對一致；本生24段重讀、避免直接複製與同義重述，無衣著、名座號、虛構事件；54漢字。",
+          "structureAfter": "impression>detail"
+        }
       },
       {
         "blindId": "19",
@@ -745,7 +1476,31 @@
         "reopenedPng": true,
         "observation": "一手握另一腕、偏臉紅",
         "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規",
-        "hanCount": 51
+        "hanCount": 51,
+        "finalText": "這個有些內縮的站姿，配上她臉頰那片明顯的紅暈，看起來相當害羞。握著自己另一隻手的模樣頗拘謹，臉上倒還有一點笑意。",
+        "finalHanCount": 51,
+        "revisionEvents": [
+          {
+            "stage": "first",
+            "grade": "B",
+            "before": "一手握在另一側的手腕附近，肩膀略向內靠著，她有點不好意思地往旁邊看。滿臉的紅暈配上嘴角的小小笑意，倒也不太沉重。",
+            "after": "這個有些內縮的站姿，配上她臉頰那片明顯的紅暈，看起來相當害羞。握著自己另一隻手的模樣頗拘謹，臉上倒還有一點笑意。",
+            "reason": "手腕位置肩膀靠攏人體報告",
+            "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規"
+          }
+        ],
+        "reverse": {
+          "key": "021/sports-winter/embarrassed",
+          "grade": "D",
+          "reason": "握手、內縮、紅臉小笑，圖文符合。",
+          "before": "這個有些內縮的站姿，配上她臉頰那片明顯的紅暈，看起來相當害羞。握著自己另一隻手的模樣頗拘謹，臉上倒還有一點笑意。",
+          "after": "這個有些內縮的站姿，配上她臉頰那片明顯的紅暈，看起來相當害羞。握著自己另一隻手的模樣頗拘謹，臉上倒還有一點笑意。",
+          "reopenedPng": true,
+          "observation": "握另一手腕、肩收、紅頰側眼微笑",
+          "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，51漢字、2–3句，未引入具體事件、衣著或姓名。",
+          "structureAfter": "impression>detail"
+        },
+        "crossReview": null
       },
       {
         "blindId": "20",
@@ -760,7 +1515,43 @@
         "reopenedPng": true,
         "observation": "握另一腕、低頭目光下",
         "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規",
-        "hanCount": 52
+        "hanCount": 52,
+        "finalText": "她把頭低低垂著，兩手收在身前，握著另一邊手腕的模樣有些拘謹。雖然沒有任何過大的表情，這安靜的臉仍看得出份落寞。",
+        "finalHanCount": 50,
+        "revisionEvents": [
+          {
+            "stage": "first",
+            "grade": "C",
+            "before": "她握著自己的手腕，低低望著前方地面，長髮垂在兩邊肩旁。那個不怎麼有精神的神情看起來很低落，先讓她靜一會兒也好。",
+            "after": "她的頭垂得低低的，站得還算規矩，卻實在看不出來有什麼精神。手握著另一邊手腕的模樣有些落寞，不曉得是不是有什麼心事。",
+            "reason": "握腕低望自然，髮旁無關且先讓她靜會兒硬加",
+            "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規"
+          },
+          {
+            "stage": "reverse",
+            "key": "021/sports-winter/sad",
+            "grade": "C",
+            "reason": "想猜心事不必，與扶臂難過近。",
+            "before": "她的頭垂得低低的，站得還算規矩，卻實在看不出來有什麼精神。手握著另一邊手腕的模樣有些落寞，不曉得是不是有什麼心事。",
+            "after": "她把頭低低垂著，兩手收在身前，握著另一邊手腕的模樣有些拘謹。雖然沒有任何過大的表情，這安靜的臉仍看得出份落寞。",
+            "reopenedPng": true,
+            "observation": "低頭握腕、長髮垂眼",
+            "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，50漢字、2–3句，未引入具體事件、衣著或姓名。",
+            "structureAfter": "integrated"
+          }
+        ],
+        "reverse": {
+          "key": "021/sports-winter/sad",
+          "grade": "C",
+          "reason": "想猜心事不必，與扶臂難過近。",
+          "before": "她的頭垂得低低的，站得還算規矩，卻實在看不出來有什麼精神。手握著另一邊手腕的模樣有些落寞，不曉得是不是有什麼心事。",
+          "after": "她把頭低低垂著，兩手收在身前，握著另一邊手腕的模樣有些拘謹。雖然沒有任何過大的表情，這安靜的臉仍看得出份落寞。",
+          "reopenedPng": true,
+          "observation": "低頭握腕、長髮垂眼",
+          "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，50漢字、2–3句，未引入具體事件、衣著或姓名。",
+          "structureAfter": "integrated"
+        },
+        "crossReview": null
       },
       {
         "blindId": "21",
@@ -775,7 +1566,43 @@
         "reopenedPng": true,
         "observation": "背手正站、長髮順垂、淺笑",
         "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規",
-        "hanCount": 53
+        "hanCount": 53,
+        "finalText": "她背著雙手站著，眼神相當坦然，沒有顯出什麼緊張的樣子。長髮柔順地垂在身體兩側，嘴角一點點的笑意正好襯著這張安靜的臉。",
+        "finalHanCount": 53,
+        "revisionEvents": [
+          {
+            "stage": "first",
+            "grade": "B",
+            "before": "她雙手背在身後，站得很端正，長髮順著肩膀兩側垂下來。看不到太誇張的表情，只有一點淺笑和安穩的目光，神情很自在。",
+            "after": "不必特地擺出個認真的架勢，她現在這副安靜自在的模樣就挺討喜的。長髮垂在兩旁，眼神很和氣，臉上也有那麼一點小小的笑意。",
+            "reason": "雙手站髮眼表情清單",
+            "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規"
+          },
+          {
+            "stage": "reverse",
+            "key": "021/sports-summer/calm",
+            "grade": "C",
+            "reason": "『不必擺出認真架勢』『小小笑意』抽象。",
+            "before": "不必特地擺出個認真的架勢，她現在這副安靜自在的模樣就挺討喜的。長髮垂在兩旁，眼神很和氣，臉上也有那麼一點小小的笑意。",
+            "after": "她背著雙手站著，眼神相當坦然，沒有顯出什麼緊張的樣子。長髮柔順地垂在身體兩側，嘴角一點點的笑意正好襯著這張安靜的臉。",
+            "reopenedPng": true,
+            "observation": "背雙手、長直髮正眼小笑",
+            "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，53漢字、2–3句，未引入具體事件、衣著或姓名。",
+            "structureAfter": "integrated"
+          }
+        ],
+        "reverse": {
+          "key": "021/sports-summer/calm",
+          "grade": "C",
+          "reason": "『不必擺出認真架勢』『小小笑意』抽象。",
+          "before": "不必特地擺出個認真的架勢，她現在這副安靜自在的模樣就挺討喜的。長髮垂在兩旁，眼神很和氣，臉上也有那麼一點小小的笑意。",
+          "after": "她背著雙手站著，眼神相當坦然，沒有顯出什麼緊張的樣子。長髮柔順地垂在身體兩側，嘴角一點點的笑意正好襯著這張安靜的臉。",
+          "reopenedPng": true,
+          "observation": "背雙手、長直髮正眼小笑",
+          "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，53漢字、2–3句，未引入具體事件、衣著或姓名。",
+          "structureAfter": "integrated"
+        },
+        "crossReview": null
       },
       {
         "blindId": "22",
@@ -790,7 +1617,31 @@
         "reopenedPng": true,
         "observation": "手胸口，另一手身側張開",
         "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規",
-        "hanCount": 49
+        "hanCount": 49,
+        "finalText": "她一手貼在胸口，就這麼側身站著，一臉還有些茫然的模樣。那副圓睜著眼的表情實在很好懂，吃驚之外大概也有一點慌。",
+        "finalHanCount": 49,
+        "revisionEvents": [
+          {
+            "stage": "first",
+            "grade": "B",
+            "before": "她按著胸口，另一手也張在身子旁，像是先要穩住自己。圓瞪的眼睛旁還透著些許紅色，看來不只是覺得意外，說不定也有點慌。",
+            "after": "她一手貼在胸口，就這麼側身站著，一臉還有些茫然的模樣。那副圓睜著眼的表情實在很好懂，吃驚之外大概也有一點慌。",
+            "reason": "兩手眼旁顏色及猜想疊床架屋",
+            "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規"
+          }
+        ],
+        "reverse": {
+          "key": "021/sports-summer/surprised",
+          "grade": "D",
+          "reason": "手貼胸口、睜眼茫然、吃驚帶點慌，圖文吻合。",
+          "before": "她一手貼在胸口，就這麼側身站著，一臉還有些茫然的模樣。那副圓睜著眼的表情實在很好懂，吃驚之外大概也有一點慌。",
+          "after": "她一手貼在胸口，就這麼側身站著，一臉還有些茫然的模樣。那副圓睜著眼的表情實在很好懂，吃驚之外大概也有一點慌。",
+          "reopenedPng": true,
+          "observation": "一手按胸、另手張開身側、側身圓眼開嘴",
+          "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，49漢字、2–3句，未引入具體事件、衣著或姓名。",
+          "structureAfter": "integrated"
+        },
+        "crossReview": null
       },
       {
         "blindId": "23",
@@ -805,7 +1656,43 @@
         "reopenedPng": true,
         "observation": "雙拳下垂、眉深鎖瞪前",
         "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規",
-        "hanCount": 51
+        "hanCount": 51,
+        "finalText": "這孩子把兩個拳頭低低地握在身旁，神情倒有股不服氣的味道。她瞪著眼睛望向前方，眉間的那股火氣比站姿更容易引人注意。",
+        "finalHanCount": 52,
+        "revisionEvents": [
+          {
+            "stage": "first",
+            "grade": "B",
+            "before": "她兩隻手都握成拳頭垂在身旁，眉頭深鎖，眼睛直直盯著前方。看得出情緒有些激動，不知道事情的原委，還不能先下判斷。",
+            "after": "明明只是好好地站在那裡，這孩子的氣勢卻不小，尤其那兩隻握緊的拳頭相當醒目。眉間的怒氣這麼直接，看來真的很不高興。",
+            "reason": "兩拳眉眼逐列加不知原因",
+            "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規"
+          },
+          {
+            "stage": "reverse",
+            "key": "021/sports-summer/angry",
+            "grade": "C",
+            "reason": "此圖特點雙拳垂，以小臉與拳頭氣勢反差自然化。",
+            "before": "明明只是好好地站在那裡，這孩子的氣勢卻不小，尤其那兩隻握緊的拳頭相當醒目。眉間的怒氣這麼直接，看來真的很不高興。",
+            "after": "這孩子把兩個拳頭低低地握在身旁，神情倒有股不服氣的味道。她瞪著眼睛望向前方，眉間的那股火氣比站姿更容易引人注意。",
+            "reopenedPng": true,
+            "observation": "雙拳垂、怒眉開口",
+            "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，52漢字、2–3句，未引入具體事件、衣著或姓名。",
+            "structureAfter": "integrated"
+          }
+        ],
+        "reverse": {
+          "key": "021/sports-summer/angry",
+          "grade": "C",
+          "reason": "此圖特點雙拳垂，以小臉與拳頭氣勢反差自然化。",
+          "before": "明明只是好好地站在那裡，這孩子的氣勢卻不小，尤其那兩隻握緊的拳頭相當醒目。眉間的怒氣這麼直接，看來真的很不高興。",
+          "after": "這孩子把兩個拳頭低低地握在身旁，神情倒有股不服氣的味道。她瞪著眼睛望向前方，眉間的那股火氣比站姿更容易引人注意。",
+          "reopenedPng": true,
+          "observation": "雙拳垂、怒眉開口",
+          "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，52漢字、2–3句，未引入具體事件、衣著或姓名。",
+          "structureAfter": "integrated"
+        },
+        "crossReview": null
       },
       {
         "blindId": "24",
@@ -820,7 +1707,43 @@
         "reopenedPng": true,
         "observation": "雙拳胸前歪頭、閉眼笑",
         "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規",
-        "hanCount": 51
+        "hanCount": 51,
+        "finalText": "她笑得很開心，連兩個握起的小拳頭都快靠到自己的臉旁了。那頭長直髮垂在肩後，這個笑容看起來頗有種十足的孩子氣。",
+        "finalHanCount": 50,
+        "revisionEvents": [
+          {
+            "stage": "first",
+            "grade": "C",
+            "before": "兩隻拳頭靠在胸前，她頭歪向一旁，笑得眼睛都快看不見了。那麼開懷的模樣頗有活力，看著這孩子一臉高興，心情也輕鬆了些。",
+            "after": "她笑得眼睛都快看不見了，連收在胸前的兩隻拳頭也顯得很有精神。這樣一副開懷大笑的樣子，看著也覺得心裡輕快了不少。",
+            "reason": "拳頭和笑自然但結尾常見感染",
+            "recheck": "四圖對應格重新核實；純讀及單人縱向核對、字數句數合規"
+          },
+          {
+            "stage": "reverse",
+            "key": "021/uniform-summer/happy",
+            "grade": "B",
+            "reason": "活力和心情輕快空評反覆。",
+            "before": "她笑得眼睛都快看不見了，連收在胸前的兩隻拳頭也顯得很有精神。這樣一副開懷大笑的樣子，看著也覺得心裡輕快了不少。",
+            "after": "她笑得很開心，連兩個握起的小拳頭都快靠到自己的臉旁了。那頭長直髮垂在肩後，這個笑容看起來頗有種十足的孩子氣。",
+            "reopenedPng": true,
+            "observation": "雙拳胸肩前、歪頭閉眼笑",
+            "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，50漢字、2–3句，未引入具體事件、衣著或姓名。",
+            "structureAfter": "integrated"
+          }
+        ],
+        "reverse": {
+          "key": "021/uniform-summer/happy",
+          "grade": "B",
+          "reason": "活力和心情輕快空評反覆。",
+          "before": "她笑得眼睛都快看不見了，連收在胸前的兩隻拳頭也顯得很有精神。這樣一副開懷大笑的樣子，看著也覺得心裡輕快了不少。",
+          "after": "她笑得很開心，連兩個握起的小拳頭都快靠到自己的臉旁了。那頭長直髮垂在肩後，這個笑容看起來頗有種十足的孩子氣。",
+          "reopenedPng": true,
+          "observation": "雙拳胸肩前、歪頭閉眼笑",
+          "recheck": "實際觀察來源圖集相應格，原PNG與review之git blob SHA一致；全24段再次純讀，50漢字、2–3句，未引入具體事件、衣著或姓名。",
+          "structureAfter": "integrated"
+        },
+        "crossReview": null
       }
     ],
     "verticalFindings": [
@@ -828,7 +1751,14 @@
       "四套笑容原稿多用感染力評語，改以雙拳、舉掌、攤掌、背手開懷的各自姿態；驚訝則嘴邊、雙手胸前、胸側、仰望張掌區分。",
       "圖像逐一確認；害羞僅推測難為情，無外加事件，悲傷眼角手指僅表達可能含淚不寫擦淚過程；全R4純讀改稿去除機械式評論。"
     ],
+    "reverseFindings": [
+      "實際四圖重新確認夏運動sad為一手抓握另一臂，不只是雙手靠近；判A級姿勢不清，改精確描述。",
+      "root旗標制服冬happy比單純舉手有意思牽強，按圖改微前傾招呼與長髮。運動夏happy跨組修稿自然可保留，運動冬背手大笑模板改。",
+      "兩組抱臂怒、叉腰怒和雙拳怒區分；四驚訝位置不同，制服夏手掩嘴另手張開；制服冬雙手半舉；運動夏按胸；運動冬手掌肩前朝上看，無虛構起因。全部24段純讀後保留合理D。"
+    ],
+    "reviewedAll24AfterCross": true,
+    "reverseReviewer": "batch01_02-independent",
     "unresolved": [],
-    "status": "draft-pass1-pending-cross-reading-and-independent-review; official narration unchanged"
+    "status": "second-stage-content-reviewed"
   }
 }

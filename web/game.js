@@ -1085,8 +1085,9 @@ function appearanceSaveFailed(run,error){
  appearanceStatus(run,'無法確認學生剪影的保存結果。請重新檢查存檔後繼續。',true);
 }
 async function appearanceWrite(run,type,reason){
- if(appearanceRun!==run||run.ended||!run.locked||!current||
-    appearanceKey(gameData(),run.unitKey)!==run.key)return false;
+ while(!appearancePlayable(run)){
+  if(!await waitAppearancePlayable(run)){if(appearanceRun===run)suspendStudentAppearance();return false;}
+ }
  const w=gameData();
  const pending=executeProgress(studentAppearanceRequest(w,type,{reason}),{appearance:true});
  run.pending=pending;

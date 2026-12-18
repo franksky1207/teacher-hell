@@ -1,7 +1,7 @@
 {
   "studentId": "student-029",
   "narrationPath": "web/assets/characters/students/student-029/student-029-narrations.json",
-  "contentSha256": "3a84e4f819a45b2d5e5f09f7da8dd5a3ee1e5bde32d3fdc399d7c6da5ff0547a",
+  "contentSha256": "65cf0492cb0244ef59a7ac86a34745ebebabdb67ed63b392cac915738ca80e41",
   "sourceSheets": [
     {
       "outfit": "uniform-summer",
@@ -112,12 +112,12 @@
     {
       "outfit": "uniform-winter",
       "expression": "angry",
-      "observation": "叉腰垂拳、張口瞪眼。",
-      "hanCount": 50,
+      "observation": "核圖：深棕翹短髮、右手叉腰、左拳下垂、側身頭朝前張嘴。",
+      "hanCount": 54,
       "sentenceCount": 2,
-      "round1": "pass",
-      "round2": "pass",
-      "round4": "pass"
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "uniform-winter",
@@ -373,9 +373,32 @@
       "before": "手都收在腰側，她站著把頭偏向一邊，笑得兩隻眼睛只剩一條線。沒有特別大動作的姿勢，看來還真的很有精神。不知道她在樂什麼。",
       "after": "雙手都收在腰側，頭偏向一邊，臉上笑得眼睛都彎成兩道線。她沒有什麼誇張的手勢，可那股高興勁兒真是一點也沒藏起來。",
       "recheck": "重新核對圖像、靜態語句字數，及同表情相似度"
+    },
+    {
+      "grade": "B",
+      "outfit": "uniform-winter",
+      "expression": "angry",
+      "description": "與024、022、037多段同語意，改以短髮及斜姿取材。",
+      "before": "她一手叉腰，另一隻手握著拳垂在身側，眉頭皺在一塊兒。站得雖然很直，臉上的不高興卻毫不掩飾，不知她正對什麼有意見。",
+      "after": "短短的棕髮好幾撮向外翹著，她側身站在眼前，一手就叉在腰旁。這孩子看起來頗有自己的意見，另一隻拳頭握著，臉上也沒半點笑容。",
+      "recheck": "重新開啟原PNG對應格，原圖git hash-object與單人review的遠端gitBlobSha相符；重讀該生全24段，圖示姿勢、臺灣語氣、與同表情跨服裝的差異及兩句、54中文字符合規格。",
+      "round": 5
     }
   ],
   "unresolved": [],
-  "finalStatus": "rounds1-4-pass",
-  "scope": "全體橫向與模擬閱讀待第5、6輪"
+  "finalStatus": "rounds-1-4-pass-after-round5-changes",
+  "scope": "全體橫向與模擬閱讀待第5、6輪",
+  "crossStudentChanges": [
+    {
+      "key": "029/uniform-winter/angry",
+      "grade": "B",
+      "before": "她一手叉腰，另一隻手握著拳垂在身側，眉頭皺在一塊兒。站得雖然很直，臉上的不高興卻毫不掩飾，不知她正對什麼有意見。",
+      "after": "短短的棕髮好幾撮向外翹著，她側身站在眼前，一手就叉在腰旁。這孩子看起來頗有自己的意見，另一隻拳頭握著，臉上也沒半點笑容。",
+      "reason": "與024、022、037多段同語意，改以短髮及斜姿取材。",
+      "observation": "核圖：深棕翹短髮、右手叉腰、左拳下垂、側身頭朝前張嘴。",
+      "recheck": "重新開啟原PNG對應格，原圖git hash-object與單人review的遠端gitBlobSha相符；重讀該生全24段，圖示姿勢、臺灣語氣、與同表情跨服裝的差異及兩句、54中文字符合規格。",
+      "hanCount": 54,
+      "sentenceCount": 2
+    }
+  ]
 }

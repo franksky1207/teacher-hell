@@ -1,7 +1,7 @@
 {
   "studentId": "student-012",
   "narrationPath": "web/assets/characters/students/student-012/student-012-narrations.json",
-  "contentSha256": "55f5af6027fe99b11fc21542d31b12ec654df53aa7c65840e81480f2b73dfc3a",
+  "contentSha256": "7d86fd5f72c99882c74d728211594798ae8b5184aca83044db64e6947252cf88",
   "sourceSheets": [
     {
       "outfit": "uniform-summer",
@@ -226,11 +226,11 @@
     {
       "outfit": "sports-winter",
       "expression": "surprised",
-      "observation": "單手按胸、另一手半舉腰前、睜眼張口",
-      "hanCount": 48,
-      "round1": "pass",
-      "round2": "pass",
-      "round4": "pass"
+      "observation": "淺棕捲髮、一手胸口、另手腰前、圓眼張口",
+      "hanCount": 51,
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "sports-winter",
@@ -324,8 +324,31 @@
       "recheck": "逐圖再核對，兩句、字數合規且保留自然觀察",
       "outfit": "sports-winter",
       "expression": "calm"
+    },
+    {
+      "grade": "B",
+      "outfit": "sports-winter",
+      "expression": "surprised",
+      "description": "原稿「那張臉睜著兩個圓圓的大眼睛」擬物且人體描述機械。",
+      "before": "一手貼著胸前，另一隻手也半舉在腰附近，那張臉睜著兩個圓圓的大眼睛。感覺像是有點嚇到了，連嘴巴也沒有合起來。",
+      "after": "額前幾撮捲髮翹著，嘴小小張開，神情倒很容易懂。他胸前貼著一隻手，眼睛睜得這麼大，真有幾分像是被什麼嚇了一跳的孩子。",
+      "recheck": "對應 main blob SHA 核對、原PNG驚訝格實際重開；讀過同生24段及其他三套驚訝，文字依畫面、無衣著姓名座號、保留語氣，不虛構事件；51中文字、2句",
+      "round": 5
     }
   ],
   "unresolved": [],
-  "finalStatus": "pass-rounds-1-4-pending-cross-review"
+  "finalStatus": "rounds-1-4-pass-after-round5-changes",
+  "crossStudentChanges": [
+    {
+      "key": "012/sports-winter/surprised",
+      "grade": "B",
+      "before": "一手貼著胸前，另一隻手也半舉在腰附近，那張臉睜著兩個圓圓的大眼睛。感覺像是有點嚇到了，連嘴巴也沒有合起來。",
+      "after": "額前幾撮捲髮翹著，嘴小小張開，神情倒很容易懂。他胸前貼著一隻手，眼睛睜得這麼大，真有幾分像是被什麼嚇了一跳的孩子。",
+      "reason": "原稿「那張臉睜著兩個圓圓的大眼睛」擬物且人體描述機械。",
+      "observation": "淺棕捲髮、一手胸口、另手腰前、圓眼張口",
+      "recheck": "對應 main blob SHA 核對、原PNG驚訝格實際重開；讀過同生24段及其他三套驚訝，文字依畫面、無衣著姓名座號、保留語氣，不虛構事件；51中文字、2句",
+      "hanCount": 51,
+      "sentenceCount": 2
+    }
+  ]
 }

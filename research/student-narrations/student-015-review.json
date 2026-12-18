@@ -1,7 +1,7 @@
 {
   "studentId": "student-015",
   "narrationPath": "web/assets/characters/students/student-015/student-015-narrations.json",
-  "contentSha256": "cc0322fd8dae5c4791e5b40f4186fcd0cec271e96b1a598f612a227f75884283",
+  "contentSha256": "b03af260db0452ab3d9240b2d3dbbddf0b57342077e4070c5311c20e51cf9995",
   "sourceSheets": [
     {
       "outfit": "uniform-summer",
@@ -100,11 +100,11 @@
     {
       "outfit": "uniform-winter",
       "expression": "angry",
-      "observation": "腰前單拳、另手垂下、皺眉張嘴",
-      "hanCount": 51,
-      "round1": "pass",
-      "round2": "pass",
-      "round4": "pass"
+      "observation": "核圖：黑髮蓋額、腰前單拳、另手垂放、正面張嘴。",
+      "hanCount": 53,
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "uniform-winter",
@@ -163,11 +163,11 @@
     {
       "outfit": "sports-summer",
       "expression": "sad",
-      "observation": "扶另一前臂、低頭垂眼、抿嘴",
-      "hanCount": 52,
-      "round1": "pass",
-      "round2": "pass",
-      "round4": "pass"
+      "observation": "黑瀏海遮部分眉眼，一手扶另一側前臂、側低頭垂眼閉嘴。",
+      "hanCount": 49,
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "sports-summer",
@@ -315,8 +315,52 @@
       "recheck": "核對原圖，保留靜態姿勢及自然口吻，通過字數；不再虛構或誇大。",
       "outfit": "sports-winter",
       "expression": "embarrassed"
+    },
+    {
+      "grade": "B",
+      "outfit": "uniform-winter",
+      "expression": "angry",
+      "description": "原段與017、020高度相似並使用『不明原因』收尾；低握單拳、瀏海及神情改寫。",
+      "before": "一隻拳頭握在腰前，另一隻手還垂在身旁，他眉頭深鎖，嘴巴也張開了。不高興倒是明明白白的，至於他究竟在想什麼還很難說。",
+      "after": "黑黑的瀏海幾乎遮到眼睛，上面卻隱約可見皺緊的眉。他張著嘴，腰前只有一個拳頭握著，整個人看來像是急著把話講清楚的樣子。",
+      "recheck": "重新開啟原PNG對應格，原圖git hash-object與單人review的遠端gitBlobSha相符；重讀該生全24段，圖示姿勢、臺灣語氣、與同表情跨服裝的差異及兩句、53中文字符合規格。",
+      "round": 5
+    },
+    {
+      "grade": "C",
+      "outfit": "sports-summer",
+      "expression": "sad",
+      "description": "「不清楚情況也好」語意不通，原尾句掛念高頻，改保留觀察者不急追問的態度。",
+      "before": "看著斜下方的他，一手扶住另一條手臂，嘴唇抿得很平。孩子有難過起來不太說話的時候，不清楚情況也好，心裡難免多掛念一點。",
+      "after": "濃密的黑髮下露出一雙低垂的眼睛，他的一隻手扶著另一條手臂。這孩子看起來若有所思，或許想先有一點安靜的時間。",
+      "recheck": "以來源審查JSON所記Git blob SHA核對本機正式PNG相同；實際放大下排左格。重讀該生24段和同表情對比；49個中文字，2句，無服裝、姓名或虛構事件。",
+      "round": 5
     }
   ],
   "unresolved": [],
-  "finalStatus": "pass-rounds-1-4-pending-cross-review"
+  "finalStatus": "rounds-1-4-pass-after-round5-changes",
+  "crossStudentChanges": [
+    {
+      "key": "015/uniform-winter/angry",
+      "grade": "B",
+      "before": "一隻拳頭握在腰前，另一隻手還垂在身旁，他眉頭深鎖，嘴巴也張開了。不高興倒是明明白白的，至於他究竟在想什麼還很難說。",
+      "after": "黑黑的瀏海幾乎遮到眼睛，上面卻隱約可見皺緊的眉。他張著嘴，腰前只有一個拳頭握著，整個人看來像是急著把話講清楚的樣子。",
+      "reason": "原段與017、020高度相似並使用『不明原因』收尾；低握單拳、瀏海及神情改寫。",
+      "observation": "核圖：黑髮蓋額、腰前單拳、另手垂放、正面張嘴。",
+      "recheck": "重新開啟原PNG對應格，原圖git hash-object與單人review的遠端gitBlobSha相符；重讀該生全24段，圖示姿勢、臺灣語氣、與同表情跨服裝的差異及兩句、53中文字符合規格。",
+      "hanCount": 53,
+      "sentenceCount": 2
+    },
+    {
+      "key": "015/sports-summer/sad",
+      "grade": "C",
+      "before": "看著斜下方的他，一手扶住另一條手臂，嘴唇抿得很平。孩子有難過起來不太說話的時候，不清楚情況也好，心裡難免多掛念一點。",
+      "after": "濃密的黑髮下露出一雙低垂的眼睛，他的一隻手扶著另一條手臂。這孩子看起來若有所思，或許想先有一點安靜的時間。",
+      "reason": "「不清楚情況也好」語意不通，原尾句掛念高頻，改保留觀察者不急追問的態度。",
+      "observation": "黑瀏海遮部分眉眼，一手扶另一側前臂、側低頭垂眼閉嘴。",
+      "recheck": "以來源審查JSON所記Git blob SHA核對本機正式PNG相同；實際放大下排左格。重讀該生24段和同表情對比；49個中文字，2句，無服裝、姓名或虛構事件。",
+      "hanCount": 49,
+      "sentenceCount": 2
+    }
+  ]
 }

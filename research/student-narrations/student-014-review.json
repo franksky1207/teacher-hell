@@ -1,7 +1,7 @@
 {
   "studentId": "student-014",
   "narrationPath": "web/assets/characters/students/student-014/student-014-narrations.json",
-  "contentSha256": "61c87f7f87899512acf79ca3fa821db5138858c113bfe9159694b2627348ac5c",
+  "contentSha256": "1141e50afd5f0139bd558a4dc943d9e34435f862c07bae72c515d525d2ee40bb",
   "sourceSheets": [
     {
       "outfit": "uniform-summer",
@@ -137,10 +137,10 @@
       "outfit": "sports-summer",
       "expression": "calm",
       "observation": "棕色蓬翹短髮、斜身、一手腰側、微笑",
-      "hanCount": 53,
-      "round1": "pass",
-      "round2": "pass",
-      "round4": "pass"
+      "hanCount": 52,
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "sports-summer",
@@ -181,11 +181,11 @@
     {
       "outfit": "sports-summer",
       "expression": "embarrassed",
-      "observation": "後頸單手、另一手垂下、偏頭、臉紅露齒",
-      "hanCount": 50,
-      "round1": "pass",
-      "round2": "pass",
-      "round4": "pass"
+      "observation": "棕色翹髮、眼睛朝斜低處、露齒笑、臉紅、手靠後頸另一手垂下。",
+      "hanCount": 49,
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "sports-winter",
@@ -315,8 +315,57 @@
       "recheck": "重新核圖、確認兩句與中文字數",
       "outfit": "sports-summer",
       "expression": "angry"
+    },
+    {
+      "grade": "B",
+      "outfit": "sports-summer",
+      "expression": "calm",
+      "description": "夏制服、冬制服、夏運動服同生皆輪流排列蓬翹短髮、歪頭側站、嘴角淺笑與自在總結；新稿由導師感到少年朝氣切入，不重覆眼神平和。",
+      "before": "他身子站得有些側斜，一手在腰側，一頭棕色髮絲蓬蓬翹起。眼光望過來時，嘴邊有一絲笑意，隨性的模樣還帶點高中生特有的輕快。",
+      "after": "那幾撮翹得不太整齊的頭髮配上歪著的腦袋，乍看還挺有少年氣息。嘴角留著笑意，他一手收在腰側，站得這麼隨性也頗為親切。",
+      "recheck": "重開正式 PNG 左上 calm 格核實、讀取該生 24 段（24）與其他表情比對，修稿 52 中文字，未與其餘23段重複；無虛構情節、無服裝描述。",
+      "round": 5
+    },
+    {
+      "grade": "B",
+      "outfit": "sports-summer",
+      "expression": "embarrassed",
+      "description": "最終重掃：012冬制服與014夏運雙雙使用後頸手、低頭側視、紅臉露齒及勉強笑的判斷，語義0.90233；014改用固定髮型特色、斜眼、露齒笑及導師不多追問的當下念頭，不列舉相同手勢。",
+      "before": "他一手貼著後頸，頭低低地側向一邊，露著牙齒笑得有幾分勉強。兩頰很明顯的紅，有點像是其實不好意思卻又忍不住想笑。",
+      "after": "額前那幾撮亂翹的棕髮下，他斜著眼望向低處，笑得露出一整排牙齒。臉頰有點紅，這樣略帶彆扭的笑，倒不必特地去追問。",
+      "recheck": "重新裁切逐圖開啟原圖右下格；git blob SHA bff335af364aff97fc7f0e5a6316fc529ef1f798與main觀察證據完全一致，重讀014原24段；49中文字、2句、無虛構、無服裝或身份資料。",
+      "round": 5
     }
   ],
   "unresolved": [],
-  "finalStatus": "pass-rounds-1-4-pending-cross-review"
+  "finalStatus": "rounds-1-4-pass-after-round5-changes",
+  "crossStudentChanges": [
+    {
+      "key": "014/sports-summer/calm",
+      "grade": "B",
+      "before": "他身子站得有些側斜，一手在腰側，一頭棕色髮絲蓬蓬翹起。眼光望過來時，嘴邊有一絲笑意，隨性的模樣還帶點高中生特有的輕快。",
+      "after": "那幾撮翹得不太整齊的頭髮配上歪著的腦袋，乍看還挺有少年氣息。嘴角留著笑意，他一手收在腰側，站得這麼隨性也頗為親切。",
+      "reason": "夏制服、冬制服、夏運動服同生皆輪流排列蓬翹短髮、歪頭側站、嘴角淺笑與自在總結；新稿由導師感到少年朝氣切入，不重覆眼神平和。",
+      "observation": "棕色蓬翹短髮、斜身、一手腰側、微笑",
+      "sourceSheet": {
+        "outfit": "sports-summer",
+        "path": "web/assets/characters/students/student-014/student-014-full-sheet-sports-summer.png",
+        "gitBlobSha": "bff335af364aff97fc7f0e5a6316fc529ef1f798"
+      },
+      "recheck": "重開正式 PNG 左上 calm 格核實、讀取該生 24 段（24）與其他表情比對，修稿 52 中文字，未與其餘23段重複；無虛構情節、無服裝描述。",
+      "hanCount": 52,
+      "sentenceCount": 2
+    },
+    {
+      "key": "014/sports-summer/embarrassed",
+      "grade": "B",
+      "before": "他一手貼著後頸，頭低低地側向一邊，露著牙齒笑得有幾分勉強。兩頰很明顯的紅，有點像是其實不好意思卻又忍不住想笑。",
+      "after": "額前那幾撮亂翹的棕髮下，他斜著眼望向低處，笑得露出一整排牙齒。臉頰有點紅，這樣略帶彆扭的笑，倒不必特地去追問。",
+      "reason": "最終重掃：012冬制服與014夏運雙雙使用後頸手、低頭側視、紅臉露齒及勉強笑的判斷，語義0.90233；014改用固定髮型特色、斜眼、露齒笑及導師不多追問的當下念頭，不列舉相同手勢。",
+      "observation": "棕色翹髮、眼睛朝斜低處、露齒笑、臉紅、手靠後頸另一手垂下。",
+      "recheck": "重新裁切逐圖開啟原圖右下格；git blob SHA bff335af364aff97fc7f0e5a6316fc529ef1f798與main觀察證據完全一致，重讀014原24段；49中文字、2句、無虛構、無服裝或身份資料。",
+      "hanCount": 49,
+      "sentenceCount": 2
+    }
+  ]
 }

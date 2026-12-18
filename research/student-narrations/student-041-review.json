@@ -1,7 +1,7 @@
 {
   "studentId": "student-041",
   "narrationPath": "web/assets/characters/students/student-041/student-041-narrations.json",
-  "contentSha256": "442344647f47ee53b3189ded9f59fe4f2e48192960d4b81d2087963562824277",
+  "contentSha256": "1d9317e0d237733234fcc94270d67a0b7d7a5eb7693eae32785cca0f40bd5ba0",
   "sourceSheets": [
     {
       "outfit": "uniform-summer",
@@ -37,11 +37,11 @@
     {
       "outfit": "uniform-summer",
       "expression": "happy",
-      "observation": "閉眼露齒笑、單手舉於肩旁。",
-      "hanCount": 56,
-      "round1": "pass",
-      "round2": "pass",
-      "round4": "pass"
+      "observation": "棕褐鬆髮、單手高舉張掌、另一臂垂、閉眼露齒笑",
+      "hanCount": 51,
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "uniform-summer",
@@ -83,10 +83,10 @@
       "outfit": "uniform-winter",
       "expression": "calm",
       "observation": "正身站立、雙臂下垂、平視、唇閉合。",
-      "hanCount": 50,
-      "round1": "pass",
-      "round2": "pass",
-      "round4": "pass"
+      "hanCount": 51,
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "uniform-winter",
@@ -127,11 +127,11 @@
     {
       "outfit": "uniform-winter",
       "expression": "embarrassed",
-      "observation": "身體朝前、頭側轉、臉紅、嘴角平。",
-      "hanCount": 51,
-      "round1": "pass",
-      "round2": "pass",
-      "round4": "pass"
+      "observation": "一手垂、另一手腰側、蓬鬆褐髮、側視、紅頰閉嘴。",
+      "hanCount": 50,
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "sports-summer",
@@ -154,11 +154,11 @@
     {
       "outfit": "sports-summer",
       "expression": "angry",
-      "observation": "雙拳垂於兩側、皺眉直視、嘴微張。",
-      "hanCount": 50,
-      "round1": "pass",
-      "round2": "pass",
-      "round4": "pass"
+      "observation": "核圖：褐髮、正站雙拳側垂、嘴微張、皺眉。",
+      "hanCount": 52,
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "sports-summer",
@@ -363,8 +363,99 @@
       "recheck": "重新對照該格及前後文，自然度及字數確認。",
       "outfit": "sports-winter",
       "expression": "surprised"
+    },
+    {
+      "grade": "C",
+      "outfit": "uniform-winter",
+      "expression": "calm",
+      "description": "與037夏制服共同使用『不像在生氣』否定句，非同義複製，但自己夏制服結尾也以沒有不悅收束，選擇改善評論重複。",
+      "before": "蓬鬆的短髮底下，那雙眼睛正望著這邊，兩條手臂自然垂著。嘴角沒有特別的笑意，倒也不像在生氣，就是很安靜地站在眼前。",
+      "after": "蓬鬆的短髮就這麼覆在額前，抿著嘴的臉顯得很正經。他站得直，目光卻不兇，倒像只是安安靜靜等著，不必急著猜他在想什麼。",
+      "recheck": "重開正式 PNG 左上 calm 格核實、讀取該生 24 段（24）與其他表情比對，修稿 51 中文字，未與其餘23段重複；無虛構情節、無服裝描述。",
+      "round": 5
+    },
+    {
+      "grade": "B",
+      "outfit": "uniform-summer",
+      "expression": "happy",
+      "description": "原文用『原來的嚴肅模樣』假定比較前態，且招呼句型重複，去除。",
+      "before": "這孩子笑起來跟板著臉的時候差別可大了，眼睛彎彎的，還舉著一隻手。那模樣像是在打招呼，整張臉開朗得幾乎認不出原來的嚴肅模樣。",
+      "after": "棕褐短髮鬆鬆地蓋著額頭，他一手舉在肩旁，另一手順著身子垂下。沒有刻意擺什麼複雜的姿態，眉眼那份開心倒是十分直接。",
+      "recheck": "取本地正式原PNG中對應格重新觀看，git hash-object 與保存的遠端原圖 blob SHA相同。已完整重讀該生24段，以新段替代，兩至三句、中文字數51，姿態及表情吻合，與同表情其餘三段區分，無衣著、姓名或事件。待 root 套用全部修正後統一全體再掃。",
+      "round": 5
+    },
+    {
+      "grade": "B",
+      "outfit": "sports-summer",
+      "expression": "angry",
+      "description": "與020冬制服雙拳垂側高語意且開頭同構。改成挺立與眉間神情而非宣告火氣。",
+      "before": "兩隻拳頭握得緊緊的，就垂在身體兩側，眉眼間顯然一點笑意都沒有。張著嘴瞪向正面這個模樣，看起來像是滿肚子的火氣。",
+      "after": "他規規矩矩地站在面前，可臉上的表情不算輕鬆。下巴繃著，兩個拳頭也收得很緊，褐色髮絲下的目光讓人有種不好接近的感覺。",
+      "recheck": "重新開啟原PNG對應格，原圖git hash-object與單人review的遠端gitBlobSha相符；重讀該生全24段，圖示姿勢、臺灣語氣、與同表情跨服裝的差異及兩句、52中文字符合規格。",
+      "round": 5
+    },
+    {
+      "grade": "C",
+      "outfit": "uniform-winter",
+      "expression": "embarrassed",
+      "description": "原『難得露出』假定平日頻率；改成當下神情與較隨意的單手姿勢。",
+      "before": "他的身體還面向前方，臉和目光卻都偏往旁邊。難得露出這麼明顯的紅暈，配上那條平平的嘴角，乍看還有幾分不自在的感覺。",
+      "after": "他站得很端正，一手自然垂在身旁，臉卻朝另一邊偏著。那張沒有笑意的臉頰上紅了一點，眉眼也避著前方，看來是有些靦腆。",
+      "recheck": "重新裁切開啟 SHA 逐張與 main 原圖一致的對應右下格；核讀該生24段；詞句靜態圖像吻合，不述衣著、不虛構原因、50中文字、無同段複製。",
+      "round": 5
     }
   ],
   "unresolved": [],
-  "finalStatus": "pass-rounds-1-4"
+  "finalStatus": "rounds-1-4-pass-after-round5-changes",
+  "crossStudentChanges": [
+    {
+      "key": "041/uniform-winter/calm",
+      "grade": "C",
+      "before": "蓬鬆的短髮底下，那雙眼睛正望著這邊，兩條手臂自然垂著。嘴角沒有特別的笑意，倒也不像在生氣，就是很安靜地站在眼前。",
+      "after": "蓬鬆的短髮就這麼覆在額前，抿著嘴的臉顯得很正經。他站得直，目光卻不兇，倒像只是安安靜靜等著，不必急著猜他在想什麼。",
+      "reason": "與037夏制服共同使用『不像在生氣』否定句，非同義複製，但自己夏制服結尾也以沒有不悅收束，選擇改善評論重複。",
+      "observation": "正身站立、雙臂下垂、平視、唇閉合。",
+      "sourceSheet": {
+        "outfit": "uniform-winter",
+        "path": "web/assets/characters/students/student-041/student-041-full-sheet-uniform-winter.png",
+        "gitBlobSha": "bd7fdbb17fdf50cbd188b8684e53be4b461d92dc"
+      },
+      "recheck": "重開正式 PNG 左上 calm 格核實、讀取該生 24 段（24）與其他表情比對，修稿 51 中文字，未與其餘23段重複；無虛構情節、無服裝描述。",
+      "hanCount": 51,
+      "sentenceCount": 2
+    },
+    {
+      "key": "041/uniform-summer/happy",
+      "grade": "B",
+      "before": "這孩子笑起來跟板著臉的時候差別可大了，眼睛彎彎的，還舉著一隻手。那模樣像是在打招呼，整張臉開朗得幾乎認不出原來的嚴肅模樣。",
+      "after": "棕褐短髮鬆鬆地蓋著額頭，他一手舉在肩旁，另一手順著身子垂下。沒有刻意擺什麼複雜的姿態，眉眼那份開心倒是十分直接。",
+      "reason": "原文用『原來的嚴肅模樣』假定比較前態，且招呼句型重複，去除。",
+      "observation": "棕褐鬆髮、單手高舉張掌、另一臂垂、閉眼露齒笑",
+      "recheck": "取本地正式原PNG中對應格重新觀看，git hash-object 與保存的遠端原圖 blob SHA相同。已完整重讀該生24段，以新段替代，兩至三句、中文字數51，姿態及表情吻合，與同表情其餘三段區分，無衣著、姓名或事件。待 root 套用全部修正後統一全體再掃。",
+      "hanCount": 51,
+      "sentenceCount": 2
+    },
+    {
+      "key": "041/sports-summer/angry",
+      "grade": "B",
+      "before": "兩隻拳頭握得緊緊的，就垂在身體兩側，眉眼間顯然一點笑意都沒有。張著嘴瞪向正面這個模樣，看起來像是滿肚子的火氣。",
+      "after": "他規規矩矩地站在面前，可臉上的表情不算輕鬆。下巴繃著，兩個拳頭也收得很緊，褐色髮絲下的目光讓人有種不好接近的感覺。",
+      "reason": "與020冬制服雙拳垂側高語意且開頭同構。改成挺立與眉間神情而非宣告火氣。",
+      "observation": "核圖：褐髮、正站雙拳側垂、嘴微張、皺眉。",
+      "recheck": "重新開啟原PNG對應格，原圖git hash-object與單人review的遠端gitBlobSha相符；重讀該生全24段，圖示姿勢、臺灣語氣、與同表情跨服裝的差異及兩句、52中文字符合規格。",
+      "hanCount": 52,
+      "sentenceCount": 2
+    },
+    {
+      "key": "041/uniform-winter/embarrassed",
+      "grade": "C",
+      "before": "他的身體還面向前方，臉和目光卻都偏往旁邊。難得露出這麼明顯的紅暈，配上那條平平的嘴角，乍看還有幾分不自在的感覺。",
+      "after": "他站得很端正，一手自然垂在身旁，臉卻朝另一邊偏著。那張沒有笑意的臉頰上紅了一點，眉眼也避著前方，看來是有些靦腆。",
+      "reason": "原『難得露出』假定平日頻率；改成當下神情與較隨意的單手姿勢。",
+      "observation": "一手垂、另一手腰側、蓬鬆褐髮、側視、紅頰閉嘴。",
+      "recheck": "重新裁切開啟 SHA 逐張與 main 原圖一致的對應右下格；核讀該生24段；詞句靜態圖像吻合，不述衣著、不虛構原因、50中文字、無同段複製。",
+      "hanCount": 50,
+      "sentenceCount": 2
+    }
+  ]
 }

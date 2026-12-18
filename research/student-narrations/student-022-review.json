@@ -1,7 +1,7 @@
 {
   "studentId": "student-022",
   "narrationPath": "web/assets/characters/students/student-022/student-022-narrations.json",
-  "contentSha256": "432ed0ef9ba9cc9643209b97f3bcfc6943242e5c835c2ea8f81725586df4160b",
+  "contentSha256": "9bfd82155830a6d566e63fe57b812d29ac1e1d72b5a0cd6eb2d45a65ef9cf0b2",
   "sourceSheets": [
     {
       "outfit": "uniform-summer",
@@ -145,11 +145,11 @@
     {
       "outfit": "sports-summer",
       "expression": "happy",
-      "observation": "背身回望、手自然垂、閉眼大笑",
+      "observation": "背身側站、頭朝這側、長捲髮披背、兩手低垂、閉眼大笑",
       "hanCount": 48,
-      "round1": "通過：逐格看圖核對敘述",
-      "round2": "通過：單段自然閱讀並核對是否虛構",
-      "round4": "通過：段落結構及字數合規，無衣著或固定姓名座號"
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "sports-summer",
@@ -199,11 +199,11 @@
     {
       "outfit": "sports-winter",
       "expression": "happy",
-      "observation": "背手歪頭閉眼大笑",
-      "hanCount": 49,
-      "round1": "通過：逐格看圖核對敘述",
-      "round2": "通過：單段自然閱讀並核對是否虛構",
-      "round4": "通過：段落結構及字數合規，無衣著或固定姓名座號"
+      "observation": "長捲髮偏一側、雙手身後、歪頭閉眼大笑",
+      "hanCount": 51,
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "sports-winter",
@@ -327,8 +327,52 @@
       "before": "她手靠著後頸一側，頭低低偏向旁邊，臉上的紅暈很是清楚。那抿在嘴角的小小笑容倒不算為難，像是有點難為情而已。",
       "after": "她的手停在頸側，頭偏向旁邊，長長的頭髮有些被遮在手後。那紅紅的臉頰上還留著笑意，看來倒是有點放不開的樣子。",
       "recheck": "再核對圖、逐段朗讀及字數檢查"
+    },
+    {
+      "grade": "B",
+      "outfit": "sports-winter",
+      "expression": "happy",
+      "description": "與021相同背手偏頭、沒有誇張手勢→開心，改捲髮與自然略側笑臉。",
+      "before": "雙手背在身後，頭偏向一旁，她臉上是一個十分開朗的笑容。沒有什麼特別誇張的手勢，那雙笑彎的眼睛已經足夠有精神。",
+      "after": "那頭長捲髮沿著一側肩膀散下，她雙手背在身後，頭也稍微偏著。整個人平平靜靜地站著，臉上卻笑得格外開心，倒是有點俏皮。",
+      "recheck": "取本地正式原PNG中對應格重新觀看，git hash-object 與保存的遠端原圖 blob SHA相同。已完整重讀該生24段，以新段替代，兩至三句、中文字數51，姿態及表情吻合，與同表情其餘三段區分，無衣著、姓名或事件。待 root 套用全部修正後統一全體再掃。",
+      "round": 5
+    },
+    {
+      "grade": "A",
+      "outfit": "sports-summer",
+      "expression": "happy",
+      "description": "原文『望著這邊』易誤讀為開眼，立繪為背身、頭朝側後方但閉眼；以身體定向替代視線。",
+      "before": "她從肩膀那頭望著這邊，長捲髮披在背後，笑得眉眼都彎了。兩隻手自然垂著，整個人很大方，臉上的開心也一點不遮掩。",
+      "after": "她身子朝向另一邊，臉朝這側笑著，長長的捲髮在背後很醒目。兩隻手只是自然垂著，閉眼的笑容倒有些俏皮，相當自在。",
+      "recheck": "取本地正式原PNG中對應格重新觀看，git hash-object 與保存的遠端原圖 blob SHA相同。已完整重讀該生24段，以新段替代，兩至三句、中文字數48，姿態及表情吻合，與同表情其餘三段區分，無衣著、姓名或事件。待 root 套用全部修正後統一全體再掃。",
+      "round": 5
     }
   ],
   "unresolved": [],
-  "finalStatus": "rounds-1-4-passed; pending cross-student and simulation"
+  "finalStatus": "rounds-1-4-pass-after-round5-changes",
+  "crossStudentChanges": [
+    {
+      "key": "022/sports-winter/happy",
+      "grade": "B",
+      "before": "雙手背在身後，頭偏向一旁，她臉上是一個十分開朗的笑容。沒有什麼特別誇張的手勢，那雙笑彎的眼睛已經足夠有精神。",
+      "after": "那頭長捲髮沿著一側肩膀散下，她雙手背在身後，頭也稍微偏著。整個人平平靜靜地站著，臉上卻笑得格外開心，倒是有點俏皮。",
+      "reason": "與021相同背手偏頭、沒有誇張手勢→開心，改捲髮與自然略側笑臉。",
+      "observation": "長捲髮偏一側、雙手身後、歪頭閉眼大笑",
+      "recheck": "取本地正式原PNG中對應格重新觀看，git hash-object 與保存的遠端原圖 blob SHA相同。已完整重讀該生24段，以新段替代，兩至三句、中文字數51，姿態及表情吻合，與同表情其餘三段區分，無衣著、姓名或事件。待 root 套用全部修正後統一全體再掃。",
+      "hanCount": 51,
+      "sentenceCount": 2
+    },
+    {
+      "key": "022/sports-summer/happy",
+      "grade": "A",
+      "before": "她從肩膀那頭望著這邊，長捲髮披在背後，笑得眉眼都彎了。兩隻手自然垂著，整個人很大方，臉上的開心也一點不遮掩。",
+      "after": "她身子朝向另一邊，臉朝這側笑著，長長的捲髮在背後很醒目。兩隻手只是自然垂著，閉眼的笑容倒有些俏皮，相當自在。",
+      "reason": "原文『望著這邊』易誤讀為開眼，立繪為背身、頭朝側後方但閉眼；以身體定向替代視線。",
+      "observation": "背身側站、頭朝這側、長捲髮披背、兩手低垂、閉眼大笑",
+      "recheck": "取本地正式原PNG中對應格重新觀看，git hash-object 與保存的遠端原圖 blob SHA相同。已完整重讀該生24段，以新段替代，兩至三句、中文字數48，姿態及表情吻合，與同表情其餘三段區分，無衣著、姓名或事件。待 root 套用全部修正後統一全體再掃。",
+      "hanCount": 48,
+      "sentenceCount": 2
+    }
+  ]
 }

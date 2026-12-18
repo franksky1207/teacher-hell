@@ -1,7 +1,7 @@
 {
   "studentId": "student-005",
   "narrationPath": "web/assets/characters/students/student-005/student-005-narrations.json",
-  "contentSha256": "725d398ab3e5233242652ce37a364dc3814ddc23d17d75a88cc1e3b39da638fa",
+  "contentSha256": "f33795a9ea124a26416c8148f822f67a3799ca2e7d85cbb77b439ad3d0bffd32",
   "sourceSheets": [
     {
       "outfit": "uniform-summer",
@@ -191,10 +191,10 @@
       "outfit": "sports-winter",
       "expression": "calm",
       "observation": "側身、雙手腰側藏、開眼淺笑",
-      "hanCount": 53,
-      "round1": "pass",
-      "round2": "pass",
-      "round4": "pass"
+      "hanCount": 51,
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "sports-winter",
@@ -326,9 +326,37 @@
       "before": "兩手一高一低地張在身前，人也偏向一旁，嘴巴張著。他本就醒目的棕色髮型下，那雙眼睛更睜得圓圓的，一副完全沒預料到的樣子。",
       "after": "他一臉訝異，嘴張得很大，深棕色的頭髮襯出一雙圓睜的眼睛。胸前的手半曲著，腰旁的另一隻手也張開，彷彿有話還不知道怎麼說。",
       "recheck": "複核對應格及純讀；同表情差異保留。"
+    },
+    {
+      "grade": "B",
+      "outfit": "sports-winter",
+      "expression": "calm",
+      "description": "同生夏制服同為棕髮外翹、雙手腰側、笑容與放鬆的流水順序，保留髮型與雙手腰旁差異，用兩句有反差的起伏。",
+      "before": "棕色頭髮亂翹在額頭上方，他略側著身，兩手都收在腰旁。雖然沒露出多熱烈的笑容，那嘴角一點弧度和清楚的眼神看起來挺舒服。",
+      "after": "他那頭髮幾乎沒一撮肯服貼，額前翹得格外有精神。人倒是輕鬆極了，雙手收在腰旁，還露著一個不用開口就能明白的小笑容。",
+      "recheck": "重開正式 PNG 左上 calm 格核實、讀取該生 24 段（24）與其他表情比對，修稿 51 中文字，未與其餘23段重複；無虛構情節、無服裝描述。",
+      "round": 5
     }
   ],
   "unresolved": [],
-  "finalStatus": "individual-rounds-1-to-4-pass",
-  "crossStudentAndSimulation": "pending root whole corpus rounds 5–6"
+  "finalStatus": "rounds-1-4-pass-after-round5-changes",
+  "crossStudentAndSimulation": "pending root whole corpus rounds 5–6",
+  "crossStudentChanges": [
+    {
+      "key": "005/sports-winter/calm",
+      "grade": "B",
+      "before": "棕色頭髮亂翹在額頭上方，他略側著身，兩手都收在腰旁。雖然沒露出多熱烈的笑容，那嘴角一點弧度和清楚的眼神看起來挺舒服。",
+      "after": "他那頭髮幾乎沒一撮肯服貼，額前翹得格外有精神。人倒是輕鬆極了，雙手收在腰旁，還露著一個不用開口就能明白的小笑容。",
+      "reason": "同生夏制服同為棕髮外翹、雙手腰側、笑容與放鬆的流水順序，保留髮型與雙手腰旁差異，用兩句有反差的起伏。",
+      "observation": "側身、雙手腰側藏、開眼淺笑",
+      "sourceSheet": {
+        "outfit": "sports-winter",
+        "path": "web/assets/characters/students/student-005/student-005-full-sheet-sports-winter.png",
+        "gitBlobSha": "25db76104957b3717837f9ae08aae79e9cab9bb1"
+      },
+      "recheck": "重開正式 PNG 左上 calm 格核實、讀取該生 24 段（24）與其他表情比對，修稿 51 中文字，未與其餘23段重複；無虛構情節、無服裝描述。",
+      "hanCount": 51,
+      "sentenceCount": 2
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "studentId": "student-011",
   "narrationPath": "web/assets/characters/students/student-011/student-011-narrations.json",
-  "contentSha256": "dbc8f932adc16b978a1a81179b713b72142c59f367e4515a24c61bba3356dc17",
+  "contentSha256": "ecb32bb2824db6e3513c2bff3071c3a4a568cd89888bfb0169f515e6b4b56acc",
   "sourceSheets": [
     {
       "outfit": "uniform-summer",
@@ -191,10 +191,10 @@
       "outfit": "sports-winter",
       "expression": "calm",
       "observation": "長髮落肩、雙臂下垂、閉嘴",
-      "hanCount": 53,
-      "round1": "pass",
-      "round2": "pass",
-      "round4": "pass"
+      "hanCount": 47,
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "sports-winter",
@@ -226,20 +226,20 @@
     {
       "outfit": "sports-winter",
       "expression": "surprised",
-      "observation": "一手貼胸、另一手半舉腰側、圓眼張嘴",
-      "hanCount": 52,
-      "round1": "pass",
-      "round2": "pass",
-      "round4": "pass"
+      "observation": "長髮、胸口貼手、另手腰前半收，睜眼張口",
+      "hanCount": 53,
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "sports-winter",
       "expression": "embarrassed",
-      "observation": "一手在另一側腕附近、頭偏、側視、臉紅微笑",
-      "hanCount": 51,
-      "round1": "pass",
-      "round2": "pass",
-      "round4": "pass"
+      "observation": "及肩深髮遮眉、扶著另一手腕附近、側視紅頰微笑。",
+      "hanCount": 50,
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     }
   ],
   "rounds": [
@@ -315,8 +315,78 @@
       "recheck": "核對原圖及句意，確認仍具體且語氣自然。",
       "outfit": "sports-winter",
       "expression": "happy"
+    },
+    {
+      "grade": "B",
+      "outfit": "sports-winter",
+      "expression": "calm",
+      "description": "同生冬制服與冬運動服以長髮、垂手、安靜視線、無誇張表情與自然隨意反覆；改為髮型印象與無笑的對照。",
+      "before": "他那頭長髮自然搭在肩上，有幾綹還落在額前，雙臂放得很鬆。目光沒有躲閃，也不見太多起伏，站在這裡看起來像是很隨意的一刻。",
+      "after": "這孩子的頭髮留得相當長，幾綹散在臉頰周圍，乍看有點漫不經心。他直直站著，既沒皺眉也沒在笑，那神情倒很平穩。",
+      "recheck": "重開正式 PNG 左上 calm 格核實、讀取該生 24 段（24）與其他表情比對，修稿 47 中文字，未與其餘23段重複；無虛構情節、無服裝描述。",
+      "round": 5
+    },
+    {
+      "grade": "B",
+      "outfit": "sports-winter",
+      "expression": "surprised",
+      "description": "第六輪初樣旗標及自然度問題「眼睛放得好大」。",
+      "before": "一手按在胸前，另一手也半收著，眼睛放得好大。他張著嘴望向這邊的樣子，讓人感覺彷彿此刻還有什麼情況不在他的預料之內。",
+      "after": "長髮從兩旁垂下，一眼看去，他滿臉都是錯愕。一手就貼在胸口，另一手也收得很近，彷彿有些事情連他自己都還不知道該怎麼理解。",
+      "recheck": "對應 main blob SHA 核對、原PNG驚訝格實際重開；讀過同生24段及其他三套驚訝，文字依畫面、無衣著姓名座號、保留語氣，不虛構事件；53中文字、2句",
+      "round": 5
+    },
+    {
+      "grade": "B",
+      "outfit": "sports-winter",
+      "expression": "embarrassed",
+      "description": "和021冬運扶腕紅頰笑意高詞組相似；改以髮絲與不同的姿態描述重心。",
+      "before": "他兩手收在身前，一手握著自己的另一側手腕，頭微偏向下方。兩頰的紅暈配上嘴角那抹小小的笑意，看來多少有點不好意思。",
+      "after": "臉旁的長髮遮住了些眉眼，仍看得出他望向一邊，笑得有些含蓄。兩隻手緊靠在身前，那個拘謹的姿勢看起來頗有些難為情。",
+      "recheck": "重新裁切開啟 SHA 逐張與 main 原圖一致的對應右下格；核讀該生24段；詞句靜態圖像吻合，不述衣著、不虛構原因、50中文字、無同段複製。",
+      "round": 5
     }
   ],
   "unresolved": [],
-  "finalStatus": "pass-rounds-1-4-pending-cross-review"
+  "finalStatus": "rounds-1-4-pass-after-round5-changes",
+  "crossStudentChanges": [
+    {
+      "key": "011/sports-winter/calm",
+      "grade": "B",
+      "before": "他那頭長髮自然搭在肩上，有幾綹還落在額前，雙臂放得很鬆。目光沒有躲閃，也不見太多起伏，站在這裡看起來像是很隨意的一刻。",
+      "after": "這孩子的頭髮留得相當長，幾綹散在臉頰周圍，乍看有點漫不經心。他直直站著，既沒皺眉也沒在笑，那神情倒很平穩。",
+      "reason": "同生冬制服與冬運動服以長髮、垂手、安靜視線、無誇張表情與自然隨意反覆；改為髮型印象與無笑的對照。",
+      "observation": "長髮落肩、雙臂下垂、閉嘴",
+      "sourceSheet": {
+        "outfit": "sports-winter",
+        "path": "web/assets/characters/students/student-011/student-011-full-sheet-sports-winter.png",
+        "gitBlobSha": "26be6c85d97efac96e60fa6e8974b4324f4c507e"
+      },
+      "recheck": "重開正式 PNG 左上 calm 格核實、讀取該生 24 段（24）與其他表情比對，修稿 47 中文字，未與其餘23段重複；無虛構情節、無服裝描述。",
+      "hanCount": 47,
+      "sentenceCount": 2
+    },
+    {
+      "key": "011/sports-winter/surprised",
+      "grade": "B",
+      "before": "一手按在胸前，另一手也半收著，眼睛放得好大。他張著嘴望向這邊的樣子，讓人感覺彷彿此刻還有什麼情況不在他的預料之內。",
+      "after": "長髮從兩旁垂下，一眼看去，他滿臉都是錯愕。一手就貼在胸口，另一手也收得很近，彷彿有些事情連他自己都還不知道該怎麼理解。",
+      "reason": "第六輪初樣旗標及自然度問題「眼睛放得好大」。",
+      "observation": "長髮、胸口貼手、另手腰前半收，睜眼張口",
+      "recheck": "對應 main blob SHA 核對、原PNG驚訝格實際重開；讀過同生24段及其他三套驚訝，文字依畫面、無衣著姓名座號、保留語氣，不虛構事件；53中文字、2句",
+      "hanCount": 53,
+      "sentenceCount": 2
+    },
+    {
+      "key": "011/sports-winter/embarrassed",
+      "grade": "B",
+      "before": "他兩手收在身前，一手握著自己的另一側手腕，頭微偏向下方。兩頰的紅暈配上嘴角那抹小小的笑意，看來多少有點不好意思。",
+      "after": "臉旁的長髮遮住了些眉眼，仍看得出他望向一邊，笑得有些含蓄。兩隻手緊靠在身前，那個拘謹的姿勢看起來頗有些難為情。",
+      "reason": "和021冬運扶腕紅頰笑意高詞組相似；改以髮絲與不同的姿態描述重心。",
+      "observation": "及肩深髮遮眉、扶著另一手腕附近、側視紅頰微笑。",
+      "recheck": "重新裁切開啟 SHA 逐張與 main 原圖一致的對應右下格；核讀該生24段；詞句靜態圖像吻合，不述衣著、不虛構原因、50中文字、無同段複製。",
+      "hanCount": 50,
+      "sentenceCount": 2
+    }
+  ]
 }

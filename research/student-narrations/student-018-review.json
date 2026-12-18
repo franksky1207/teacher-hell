@@ -1,7 +1,7 @@
 {
   "studentId": "student-018",
   "narrationPath": "web/assets/characters/students/student-018/student-018-narrations.json",
-  "contentSha256": "de6174a060ec9a7bace62d7036e0284ea5a42e07972ff7062daa0511800303af",
+  "contentSha256": "6b5cad76c419f4307a6216428a8dceac2849c8f152d0c04e386b6e51df701619",
   "sourceSheets": [
     {
       "outfit": "uniform-summer",
@@ -163,11 +163,11 @@
     {
       "outfit": "sports-summer",
       "expression": "sad",
-      "observation": "低頭、雙手前交、抿嘴",
-      "hanCount": 51,
-      "round1": "通過：逐格看圖核對敘述",
-      "round2": "通過：單段自然閱讀並核對是否虛構",
-      "round4": "通過：段落結構及字數合規，無衣著或固定姓名座號"
+      "observation": "雙手在低處交握，肩微前收，深褐蓬鬆髮、雀斑、眉眼垂下閉嘴。",
+      "hanCount": 47,
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "sports-summer",
@@ -327,8 +327,31 @@
       "before": "捲曲的短髮鬆鬆地垂在額前，鼻子兩旁的雀斑也是很好辨認的地方。他單手自然靠在腰旁，眼睛平視著，神情並沒有很大的起伏。",
       "after": "他站得相當自在，一隻手靠在腰前，另一隻手自然垂著。臉頰上有些小雀斑，目光沒什麼起伏，咧得不大的笑容看起來很溫和。",
       "recheck": "重讀觀察記錄並對應該格；自然度與字數複查"
+    },
+    {
+      "grade": "B",
+      "outfit": "sports-summer",
+      "expression": "sad",
+      "description": "和同人夏制服同形三項細節、神情委屈及未知原因相似；改以交握手的拘謹印象切入、減少髮臉描述。",
+      "before": "他雙手交握在身前，頭偏低，蓬鬆的捲髮遮了部分眉眼。嘴角看起來有些委屈，也不知道那副沒精打采的神情究竟是怎麼回事。",
+      "after": "他低低交握著兩手，肩膀也收著，和那一頭蓬鬆的捲髮形成了不小的反差。站得這麼安靜，倒像有些說不出口的委屈。",
+      "recheck": "以來源審查JSON所記Git blob SHA核對本機正式PNG相同；實際放大下排左格。重讀該生24段和同表情對比；47個中文字，2句，無服裝、姓名或虛構事件。",
+      "round": 5
     }
   ],
   "unresolved": [],
-  "finalStatus": "rounds-1-4-passed; pending cross-student and simulation"
+  "finalStatus": "rounds-1-4-pass-after-round5-changes",
+  "crossStudentChanges": [
+    {
+      "key": "018/sports-summer/sad",
+      "grade": "B",
+      "before": "他雙手交握在身前，頭偏低，蓬鬆的捲髮遮了部分眉眼。嘴角看起來有些委屈，也不知道那副沒精打采的神情究竟是怎麼回事。",
+      "after": "他低低交握著兩手，肩膀也收著，和那一頭蓬鬆的捲髮形成了不小的反差。站得這麼安靜，倒像有些說不出口的委屈。",
+      "reason": "和同人夏制服同形三項細節、神情委屈及未知原因相似；改以交握手的拘謹印象切入、減少髮臉描述。",
+      "observation": "雙手在低處交握，肩微前收，深褐蓬鬆髮、雀斑、眉眼垂下閉嘴。",
+      "recheck": "以來源審查JSON所記Git blob SHA核對本機正式PNG相同；實際放大下排左格。重讀該生24段和同表情對比；47個中文字，2句，無服裝、姓名或虛構事件。",
+      "hanCount": 47,
+      "sentenceCount": 2
+    }
+  ]
 }

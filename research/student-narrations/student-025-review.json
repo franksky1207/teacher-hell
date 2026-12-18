@@ -1,7 +1,7 @@
 {
   "studentId": "student-025",
   "narrationPath": "web/assets/characters/students/student-025/student-025-narrations.json",
-  "contentSha256": "7b8589ddd2760fb6432b4bf00620527a9a628c99fc5a6863e3874f6dfd25aa9d",
+  "contentSha256": "69af2bff809ea636de7d6d7bc77b1af3bc86ab090ad5916f63c104c01e01286c",
   "sourceSheets": [
     {
       "outfit": "uniform-summer",
@@ -98,12 +98,12 @@
     {
       "outfit": "uniform-winter",
       "expression": "happy",
-      "observation": "叉腰、單手手掌在臉旁、閉眼笑。",
-      "hanCount": 49,
+      "observation": "側身一手叉腰、另一掌高舉、棕色及肩捲髮、閉眼開嘴紅頰笑",
+      "hanCount": 53,
       "sentenceCount": 2,
-      "round1": "pass",
-      "round2": "pass",
-      "round4": "pass"
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "uniform-winter",
@@ -369,9 +369,32 @@
       "before": "她低著頭，身子有些收著，左手與右手在身前一握一垂。眼下的小小淚滴看得很清楚，臉上那一點愁容倒是更叫人難忘。",
       "after": "她低著頭，身子有些收著，一手握著另一側的手腕。眼下的小小淚滴還看得見，嘴角往下彎，安安靜靜的愁容讓人有點不捨。",
       "recheck": "重新比對原圖與同表情四套，字數及自然語句確認"
+    },
+    {
+      "grade": "B",
+      "outfit": "uniform-winter",
+      "expression": "happy",
+      "description": "與023叉腰招呼同句架構；從棕捲髮襯笑紅及架勢切入。",
+      "before": "一手叉腰，另一手高舉在臉旁，笑起來倒像在熱情地打招呼。她眼睛都閉上了，嘴巴大大笑開的樣子，有好幾分活潑的氣息。",
+      "after": "腰間那隻手叉得挺大方，另一隻手則張在臉旁，彎彎的捲髮襯著一張紅撲撲的笑臉。這孩子開心得如此直接，倒不必急著問些什麼。",
+      "recheck": "取本地正式原PNG中對應格重新觀看，git hash-object 與保存的遠端原圖 blob SHA相同。已完整重讀該生24段，以新段替代，兩至三句、中文字數53，姿態及表情吻合，與同表情其餘三段區分，無衣著、姓名或事件。待 root 套用全部修正後統一全體再掃。",
+      "round": 5
     }
   ],
   "unresolved": [],
-  "finalStatus": "rounds1-4-pass",
-  "scope": "全體橫向與模擬閱讀待第5、6輪"
+  "finalStatus": "rounds-1-4-pass-after-round5-changes",
+  "scope": "全體橫向與模擬閱讀待第5、6輪",
+  "crossStudentChanges": [
+    {
+      "key": "025/uniform-winter/happy",
+      "grade": "B",
+      "before": "一手叉腰，另一手高舉在臉旁，笑起來倒像在熱情地打招呼。她眼睛都閉上了，嘴巴大大笑開的樣子，有好幾分活潑的氣息。",
+      "after": "腰間那隻手叉得挺大方，另一隻手則張在臉旁，彎彎的捲髮襯著一張紅撲撲的笑臉。這孩子開心得如此直接，倒不必急著問些什麼。",
+      "reason": "與023叉腰招呼同句架構；從棕捲髮襯笑紅及架勢切入。",
+      "observation": "側身一手叉腰、另一掌高舉、棕色及肩捲髮、閉眼開嘴紅頰笑",
+      "recheck": "取本地正式原PNG中對應格重新觀看，git hash-object 與保存的遠端原圖 blob SHA相同。已完整重讀該生24段，以新段替代，兩至三句、中文字數53，姿態及表情吻合，與同表情其餘三段區分，無衣著、姓名或事件。待 root 套用全部修正後統一全體再掃。",
+      "hanCount": 53,
+      "sentenceCount": 2
+    }
+  ]
 }

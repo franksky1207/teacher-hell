@@ -1,7 +1,7 @@
 {
   "studentId": "student-013",
   "narrationPath": "web/assets/characters/students/student-013/student-013-narrations.json",
-  "contentSha256": "6998484a33a6389d31fe7908a4af14fbc3a0c89dbb3fffa0cbcfefb8c6df85af",
+  "contentSha256": "d83b4140973c5496176f59cf0d28149db24a65b0bfeefdc74632d9272c6b6c4d",
   "sourceSheets": [
     {
       "outfit": "uniform-summer",
@@ -64,11 +64,11 @@
     {
       "outfit": "uniform-summer",
       "expression": "surprised",
-      "observation": "半舉單手、後傾、瞪圓眼張嘴汗滴",
-      "hanCount": 56,
-      "round1": "pass",
-      "round2": "pass",
-      "round4": "pass"
+      "observation": "深短髮、身體後傾、一手胸前半舉、臉側汗滴",
+      "hanCount": 52,
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "uniform-summer",
@@ -109,11 +109,11 @@
     {
       "outfit": "uniform-winter",
       "expression": "sad",
-      "observation": "低頭垂目、兩臂自然下垂、抿嘴",
-      "hanCount": 56,
-      "round1": "pass",
-      "round2": "pass",
-      "round4": "pass"
+      "observation": "雙臂自然垂，頭偏下側，黑髮分邊、眉眼朝低處、閉嘴。",
+      "hanCount": 52,
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "uniform-winter",
@@ -324,8 +324,52 @@
       "recheck": "再看原圖，逐字複核具體靜態及口語自然性",
       "outfit": "sports-winter",
       "expression": "embarrassed"
+    },
+    {
+      "grade": "C",
+      "outfit": "uniform-winter",
+      "expression": "sad",
+      "description": "「可沒有聽他說以前」語序翻譯感，改句意與其他同人難過區隔。",
+      "before": "兩臂放鬆地垂在身側，他的頭微向一邊，眉眼都朝著下方。這孩子看著像不太想開口的樣子，可沒有聽他說以前，也不好先認定究竟怎麼了。",
+      "after": "他站得挺直，兩手都自然垂著，臉卻偏向低處。這不是什麼很激烈的情緒表現，只是那個低著眉眼的神情，看了也不太能放下心來。",
+      "recheck": "以來源審查JSON所記Git blob SHA核對本機正式PNG相同；實際放大下排左格。重讀該生24段和同表情對比；52個中文字，2句，無服裝、姓名或虛構事件。",
+      "round": 5
+    },
+    {
+      "grade": "C",
+      "outfit": "uniform-summer",
+      "expression": "surprised",
+      "description": "「半停」與「反應看來是十分意外」略拗口；改用姿勢及汗滴。",
+      "before": "一隻手半停在胸口前，他眼睛直直瞪圓，嘴唇也分開，臉側有一點汗。這種反應看來是十分意外，也許此刻還需要一點時間才懂發生了什麼。",
+      "after": "他那一對睜大的眼睛，看起來比嚴肅的站姿生動得多，頗有些錯愕。看他身子向後斜著，一手停在胸口前，額角旁竟還有一小滴汗。",
+      "recheck": "對應 main blob SHA 核對、原PNG驚訝格實際重開；讀過同生24段及其他三套驚訝，文字依畫面、無衣著姓名座號、保留語氣，不虛構事件；52中文字、2句",
+      "round": 5
     }
   ],
   "unresolved": [],
-  "finalStatus": "pass-rounds-1-4-pending-cross-review"
+  "finalStatus": "rounds-1-4-pass-after-round5-changes",
+  "crossStudentChanges": [
+    {
+      "key": "013/uniform-winter/sad",
+      "grade": "C",
+      "before": "兩臂放鬆地垂在身側，他的頭微向一邊，眉眼都朝著下方。這孩子看著像不太想開口的樣子，可沒有聽他說以前，也不好先認定究竟怎麼了。",
+      "after": "他站得挺直，兩手都自然垂著，臉卻偏向低處。這不是什麼很激烈的情緒表現，只是那個低著眉眼的神情，看了也不太能放下心來。",
+      "reason": "「可沒有聽他說以前」語序翻譯感，改句意與其他同人難過區隔。",
+      "observation": "雙臂自然垂，頭偏下側，黑髮分邊、眉眼朝低處、閉嘴。",
+      "recheck": "以來源審查JSON所記Git blob SHA核對本機正式PNG相同；實際放大下排左格。重讀該生24段和同表情對比；52個中文字，2句，無服裝、姓名或虛構事件。",
+      "hanCount": 52,
+      "sentenceCount": 2
+    },
+    {
+      "key": "013/uniform-summer/surprised",
+      "grade": "C",
+      "before": "一隻手半停在胸口前，他眼睛直直瞪圓，嘴唇也分開，臉側有一點汗。這種反應看來是十分意外，也許此刻還需要一點時間才懂發生了什麼。",
+      "after": "他那一對睜大的眼睛，看起來比嚴肅的站姿生動得多，頗有些錯愕。看他身子向後斜著，一手停在胸口前，額角旁竟還有一小滴汗。",
+      "reason": "「半停」與「反應看來是十分意外」略拗口；改用姿勢及汗滴。",
+      "observation": "深短髮、身體後傾、一手胸前半舉、臉側汗滴",
+      "recheck": "對應 main blob SHA 核對、原PNG驚訝格實際重開；讀過同生24段及其他三套驚訝，文字依畫面、無衣著姓名座號、保留語氣，不虛構事件；52中文字、2句",
+      "hanCount": 52,
+      "sentenceCount": 2
+    }
+  ]
 }

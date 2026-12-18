@@ -1,7 +1,7 @@
 {
   "studentId": "student-006",
   "narrationPath": "web/assets/characters/students/student-006/student-006-narrations.json",
-  "contentSha256": "ca4cd06067468f36884e3e09ae664c4df0814bfdf6af9733f5aa672733052c21",
+  "contentSha256": "b7346e00853fb74ca143483d5f45258abfa4633f46cea397808bc251bc07a32d",
   "sourceSheets": [
     {
       "outfit": "uniform-summer",
@@ -191,10 +191,10 @@
       "outfit": "sports-winter",
       "expression": "calm",
       "observation": "側身、雙手垂側、圓鏡微笑",
-      "hanCount": 51,
-      "round1": "pass",
-      "round2": "pass",
-      "round4": "pass"
+      "hanCount": 55,
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "sports-winter",
@@ -335,9 +335,37 @@
       "before": "他的臉朝控不到笑意的方向偏著，兩手都鬆鬆地放在身旁，眼睛朝側邊望。雙頰那片明顯的紅暈，配上嘴角一點笑，有些不好意思。",
       "after": "兩隻手就鬆鬆地垂在身旁，他把臉偏向一邊，眼睛也沒直接看過來。臉頰透著紅，隔著那副圓眼鏡看去，還留著一個有點害羞的笑容。",
       "recheck": "重讀相關段及回看PNG，符合圖畫與自然語氣。"
+    },
+    {
+      "grade": "B",
+      "outfit": "sports-winter",
+      "expression": "calm",
+      "description": "同生冬制服皆側身垂手、鏡後平和眼睛、淺笑自然，改從笑臉與平常校園印象起筆。",
+      "before": "他側著身站得挺直，雙手自然地垂在身側，臉還是朝這邊看過來。圓框眼鏡配上嘴角一點笑意，神情相當柔和，倒沒什麼拘束感。",
+      "after": "圓框眼鏡襯出一張溫和的笑臉，他人雖然側著，目光卻正朝這邊。沒有特別大的招呼動作，這個笑容倒很像在校園裡平常碰面時的模樣。",
+      "recheck": "重開正式 PNG 左上 calm 格核實、讀取該生 24 段（24）與其他表情比對，修稿 55 中文字，未與其餘23段重複；無虛構情節、無服裝描述。",
+      "round": 5
     }
   ],
   "unresolved": [],
-  "finalStatus": "individual-rounds-1-to-4-pass",
-  "crossStudentAndSimulation": "pending root whole corpus rounds 5–6"
+  "finalStatus": "rounds-1-4-pass-after-round5-changes",
+  "crossStudentAndSimulation": "pending root whole corpus rounds 5–6",
+  "crossStudentChanges": [
+    {
+      "key": "006/sports-winter/calm",
+      "grade": "B",
+      "before": "他側著身站得挺直，雙手自然地垂在身側，臉還是朝這邊看過來。圓框眼鏡配上嘴角一點笑意，神情相當柔和，倒沒什麼拘束感。",
+      "after": "圓框眼鏡襯出一張溫和的笑臉，他人雖然側著，目光卻正朝這邊。沒有特別大的招呼動作，這個笑容倒很像在校園裡平常碰面時的模樣。",
+      "reason": "同生冬制服皆側身垂手、鏡後平和眼睛、淺笑自然，改從笑臉與平常校園印象起筆。",
+      "observation": "側身、雙手垂側、圓鏡微笑",
+      "sourceSheet": {
+        "outfit": "sports-winter",
+        "path": "web/assets/characters/students/student-006/student-006-full-sheet-sports-winter.png",
+        "gitBlobSha": "0464490075ac006eb4f44e9ef4bd814d5b53fca5"
+      },
+      "recheck": "重開正式 PNG 左上 calm 格核實、讀取該生 24 段（24）與其他表情比對，修稿 55 中文字，未與其餘23段重複；無虛構情節、無服裝描述。",
+      "hanCount": 55,
+      "sentenceCount": 2
+    }
+  ]
 }

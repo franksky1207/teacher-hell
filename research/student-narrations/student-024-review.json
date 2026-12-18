@@ -1,7 +1,7 @@
 {
   "studentId": "student-024",
   "narrationPath": "web/assets/characters/students/student-024/student-024-narrations.json",
-  "contentSha256": "d3511bd305d8774641018ebd85fb65e2f7019639056db7c9242ccb4dad9bcde1",
+  "contentSha256": "1dec524b13f6481c962ad60326578176a3ffd200359442fc1a566cf36d464ef1",
   "sourceSheets": [
     {
       "outfit": "uniform-summer",
@@ -46,11 +46,11 @@
     {
       "outfit": "uniform-summer",
       "expression": "angry",
-      "observation": "叉腰另拳垂、皺眉瞪眼張嘴",
-      "hanCount": 50,
-      "round1": "通過：逐格看圖核對敘述",
-      "round2": "通過：單段自然閱讀並核對是否虛構",
-      "round4": "通過：段落結構及字數合規，無衣著或固定姓名座號"
+      "observation": "核圖：深色短髮，偏側叉腰、另一拳垂、正視張嘴。",
+      "hanCount": 54,
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "uniform-summer",
@@ -109,11 +109,11 @@
     {
       "outfit": "uniform-winter",
       "expression": "sad",
-      "observation": "雙手前垂交疊、低頭垂目",
+      "observation": "雙手低處交疊垂放，短髮側分，頭偏低、垂目眉頭略皺、閉嘴。",
       "hanCount": 49,
-      "round1": "通過：逐格看圖核對敘述",
-      "round2": "通過：單段自然閱讀並核對是否虛構",
-      "round4": "通過：段落結構及字數合規，無衣著或固定姓名座號"
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "uniform-winter",
@@ -191,10 +191,10 @@
       "outfit": "sports-winter",
       "expression": "calm",
       "observation": "側身手腰側、短鮑伯淺笑",
-      "hanCount": 49,
-      "round1": "通過：逐格看圖核對敘述",
-      "round2": "通過：單段自然閱讀並核對是否虛構",
-      "round4": "通過：段落結構及字數合規，無衣著或固定姓名座號"
+      "hanCount": 51,
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "sports-winter",
@@ -336,8 +336,78 @@
       "before": "側著身子抱住雙臂，她的視線也朝斜前方看，眉頭皺得很緊。那種看起來急著想說些什麼的表情，與相當沉穩的站姿有點反差。",
       "after": "她雙臂交抱，身子側著，皺眉的臉還是朝斜前方看。這孩子的站姿倒是穩穩的，那張帶著火氣的臉卻很明顯，兩者很不一樣。",
       "recheck": "重查對應圖、自然語言和字數複查"
+    },
+    {
+      "grade": "B",
+      "outfit": "sports-winter",
+      "expression": "calm",
+      "description": "原稿與021及039姿態及末句收束高度近似，保留窄眼與短髮特點，改由眉眼印象切入。",
+      "before": "一手自然收在腰側，另一手垂著，她站得有些側向一邊。略長的前髮落在眉旁，平靜的眼神朝著這裡，嘴角還掛著一點笑意。",
+      "after": "只看眉眼，這孩子的神情略顯正經，偏偏嘴邊有個小笑容。她留著一頭整齊的短髮，隨意側著身子站在眼前，有幾分灑脫的味道。",
+      "recheck": "重開正式 PNG 左上 calm 格核實、讀取該生 24 段（24）與其他表情比對，修稿 51 中文字，未與其餘23段重複；無虛構情節、無服裝描述。",
+      "round": 5
+    },
+    {
+      "grade": "B",
+      "outfit": "uniform-summer",
+      "expression": "angry",
+      "description": "原句為叉腰垂拳＋不知原因的高頻模板；明確呈現短髮、側身角度和臉頰。",
+      "before": "她一手叉著腰，另一隻手握成拳頭垂在身旁，眼睛正瞪過來。那張臉看來相當不高興，不過光是這樣也不能知道她在氣什麼。",
+      "after": "一頭深色短髮貼在臉旁，她身子明明斜向一邊，臉卻正朝向這裡。拳頭握在身側，張口的樣子很認真，好像非把自己的意見說清楚不可。",
+      "recheck": "重新開啟原PNG對應格，原圖git hash-object與單人review的遠端gitBlobSha相符；重讀該生全24段，圖示姿勢、臺灣語氣、與同表情跨服裝的差異及兩句、54中文字符合規格。",
+      "round": 5
+    },
+    {
+      "grade": "B",
+      "outfit": "uniform-winter",
+      "expression": "sad",
+      "description": "與同人夏制服同為低頭短髮目光無神，並以關切結尾；改手交叉與肩姿態，以及保留可觀察的反應。",
+      "before": "她偏低著頭，兩手在身前交疊，目光有些沉沉的。臉旁的短髮遮了一部分眉眼，那種沒什麼精神的感覺，有點讓人放心不下。",
+      "after": "她低低地交疊著手，並沒有握得很緊，臉則偏向低處。短髮垂在臉旁，從瀏海後面露出的眼神相當沉，沒有一點自在的笑意。",
+      "recheck": "以來源審查JSON所記Git blob SHA核對本機正式PNG相同；實際放大下排左格。重讀該生24段和同表情對比；49個中文字，2句，無服裝、姓名或虛構事件。",
+      "round": 5
     }
   ],
   "unresolved": [],
-  "finalStatus": "rounds-1-4-passed; pending cross-student and simulation"
+  "finalStatus": "rounds-1-4-pass-after-round5-changes",
+  "crossStudentChanges": [
+    {
+      "key": "024/sports-winter/calm",
+      "grade": "B",
+      "before": "一手自然收在腰側，另一手垂著，她站得有些側向一邊。略長的前髮落在眉旁，平靜的眼神朝著這裡，嘴角還掛著一點笑意。",
+      "after": "只看眉眼，這孩子的神情略顯正經，偏偏嘴邊有個小笑容。她留著一頭整齊的短髮，隨意側著身子站在眼前，有幾分灑脫的味道。",
+      "reason": "原稿與021及039姿態及末句收束高度近似，保留窄眼與短髮特點，改由眉眼印象切入。",
+      "observation": "側身手腰側、短鮑伯淺笑",
+      "sourceSheet": {
+        "outfit": "sports-winter",
+        "path": "web/assets/characters/students/student-024/student-024-full-sheet-sports-winter.png",
+        "gitBlobSha": "c6b3c15e534c6c6bda7ebe23c48db66447163b53"
+      },
+      "recheck": "重開正式 PNG 左上 calm 格核實、讀取該生 24 段（24）與其他表情比對，修稿 51 中文字，未與其餘23段重複；無虛構情節、無服裝描述。",
+      "hanCount": 51,
+      "sentenceCount": 2
+    },
+    {
+      "key": "024/uniform-summer/angry",
+      "grade": "B",
+      "before": "她一手叉著腰，另一隻手握成拳頭垂在身旁，眼睛正瞪過來。那張臉看來相當不高興，不過光是這樣也不能知道她在氣什麼。",
+      "after": "一頭深色短髮貼在臉旁，她身子明明斜向一邊，臉卻正朝向這裡。拳頭握在身側，張口的樣子很認真，好像非把自己的意見說清楚不可。",
+      "reason": "原句為叉腰垂拳＋不知原因的高頻模板；明確呈現短髮、側身角度和臉頰。",
+      "observation": "核圖：深色短髮，偏側叉腰、另一拳垂、正視張嘴。",
+      "recheck": "重新開啟原PNG對應格，原圖git hash-object與單人review的遠端gitBlobSha相符；重讀該生全24段，圖示姿勢、臺灣語氣、與同表情跨服裝的差異及兩句、54中文字符合規格。",
+      "hanCount": 54,
+      "sentenceCount": 2
+    },
+    {
+      "key": "024/uniform-winter/sad",
+      "grade": "B",
+      "before": "她偏低著頭，兩手在身前交疊，目光有些沉沉的。臉旁的短髮遮了一部分眉眼，那種沒什麼精神的感覺，有點讓人放心不下。",
+      "after": "她低低地交疊著手，並沒有握得很緊，臉則偏向低處。短髮垂在臉旁，從瀏海後面露出的眼神相當沉，沒有一點自在的笑意。",
+      "reason": "與同人夏制服同為低頭短髮目光無神，並以關切結尾；改手交叉與肩姿態，以及保留可觀察的反應。",
+      "observation": "雙手低處交疊垂放，短髮側分，頭偏低、垂目眉頭略皺、閉嘴。",
+      "recheck": "以來源審查JSON所記Git blob SHA核對本機正式PNG相同；實際放大下排左格。重讀該生24段和同表情對比；49個中文字，2句，無服裝、姓名或虛構事件。",
+      "hanCount": 49,
+      "sentenceCount": 2
+    }
+  ]
 }

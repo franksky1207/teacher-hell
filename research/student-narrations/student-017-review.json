@@ -1,7 +1,7 @@
 {
   "studentId": "student-017",
   "narrationPath": "web/assets/characters/students/student-017/student-017-narrations.json",
-  "contentSha256": "a4e3f02b5385d925ec7b3e35ca8231c195efe2c329e17050643a1ca6d32e9931",
+  "contentSha256": "c5480449c5ffb7828bd65b996c3ec7e82060af22c43f3954caa4471640860216",
   "sourceSheets": [
     {
       "outfit": "uniform-summer",
@@ -145,11 +145,11 @@
     {
       "outfit": "sports-summer",
       "expression": "happy",
-      "observation": "單手比讚、瞇眼大笑",
-      "hanCount": 49,
-      "round1": "通過：逐格看圖核對敘述",
-      "round2": "通過：單段自然閱讀並核對是否虛構",
-      "round4": "通過：段落結構及字數合規，無衣著或固定姓名座號"
+      "observation": "肩前單手比讚、另一手垂、棕髮、閉眼大笑",
+      "hanCount": 50,
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "sports-summer",
@@ -192,9 +192,9 @@
       "expression": "calm",
       "observation": "略側身，一手腰側、灰黑眼淺笑",
       "hanCount": 47,
-      "round1": "通過：逐格看圖核對敘述",
-      "round2": "通過：單段自然閱讀並核對是否虛構",
-      "round4": "通過：段落結構及字數合規，無衣著或固定姓名座號"
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "sports-winter",
@@ -235,11 +235,11 @@
     {
       "outfit": "sports-winter",
       "expression": "embarrassed",
-      "observation": "手後頸，另一手腰側，側視紅暈淺笑",
-      "hanCount": 48,
-      "round1": "通過：逐格看圖核對敘述",
-      "round2": "通過：單段自然閱讀並核對是否虛構",
-      "round4": "通過：段落結構及字數合規，無衣著或固定姓名座號"
+      "observation": "蓬鬆短髮、手後頸、他手收腰、側視紅頰淺笑。",
+      "hanCount": 50,
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     }
   ],
   "rounds": [
@@ -336,8 +336,78 @@
       "before": "錯愕的神情很直接，一雙眼睛圓睜，嘴巴還張得小小的。他的手就貼在胸口前方，整體反應倒像是在確認是否真的聽懂了什麼。",
       "after": "錯愕的神情很直接，一雙眼睛圓睜，嘴巴還張得小小的。他的手就貼在胸口前方，站在那裡像是還沒有弄清楚眼前的狀況。",
       "recheck": "核對手在胸前、嘴和眼，不再假定話語"
+    },
+    {
+      "grade": "B",
+      "outfit": "sports-winter",
+      "expression": "calm",
+      "description": "同生夏運動服與冬運動服都是側肩、眼神安穩、嘴角笑意、無拘束，改以翹髮與神情的反差區分。",
+      "before": "他有點側身站著，一手自然放在腰側，臉上的表情十分平和。那雙灰黑色的眼睛朝著前方，嘴角掛著笑，看起來很自在。",
+      "after": "他一手收在腰側，肩膀斜斜的，站得沒什麼拘束。眼睛正望過來，笑容不大，倒比額前稍微亂翹的那幾撮頭髮沉靜許多。",
+      "recheck": "重開正式 PNG 左上 calm 格核實、讀取該生 24 段（24）與其他表情比對，修稿 47 中文字，未與其餘23段重複；無虛構情節、無服裝描述。",
+      "round": 5
+    },
+    {
+      "grade": "B",
+      "outfit": "sports-summer",
+      "expression": "happy",
+      "description": "與011豎拇指＋開懷笑＋語意真好高度相近，改於肩旁讚、姿勢穩定及正向感受。",
+      "before": "豎起的大拇指配上那張笑臉，看起來格外有精神。他笑到只瞧得見兩道彎彎的眼睛，這種簡單的快樂有時也挺有感染力。",
+      "after": "比讚的手就在肩膀前方，另外一隻倒是很自然地垂著。他眼睛笑彎了，嘴巴也張著，簡單的姿態好像已經足夠表達一份肯定。",
+      "recheck": "取本地正式原PNG中對應格重新觀看，git hash-object 與保存的遠端原圖 blob SHA相同。已完整重讀該生24段，以新段替代，兩至三句、中文字數50，姿態及表情吻合，與同表情其餘三段區分，無衣著、姓名或事件。待 root 套用全部修正後統一全體再掃。",
+      "round": 5
+    },
+    {
+      "grade": "B",
+      "outfit": "sports-winter",
+      "expression": "embarrassed",
+      "description": "與同人夏運手後頸紅臉笑及側視句式高度重合；改以站姿與髮型、眼神反差。",
+      "before": "他一手放在後頸，身體還是站得相當輕鬆，臉卻紅了好一片。那個往旁邊看的眼神和含著笑的嘴角，很有幾分不好意思。",
+      "after": "頭髮散得有些蓬鬆，他的手擱在頸後，站得像是沒什麼特別拘束的樣子。可是朝一旁望的眼睛加上那個笑，倒有幾分難為情。",
+      "recheck": "重新裁切開啟 SHA 逐張與 main 原圖一致的對應右下格；核讀該生24段；詞句靜態圖像吻合，不述衣著、不虛構原因、50中文字、無同段複製。",
+      "round": 5
     }
   ],
   "unresolved": [],
-  "finalStatus": "rounds-1-4-passed; pending cross-student and simulation"
+  "finalStatus": "rounds-1-4-pass-after-round5-changes",
+  "crossStudentChanges": [
+    {
+      "key": "017/sports-winter/calm",
+      "grade": "B",
+      "before": "他有點側身站著，一手自然放在腰側，臉上的表情十分平和。那雙灰黑色的眼睛朝著前方，嘴角掛著笑，看起來很自在。",
+      "after": "他一手收在腰側，肩膀斜斜的，站得沒什麼拘束。眼睛正望過來，笑容不大，倒比額前稍微亂翹的那幾撮頭髮沉靜許多。",
+      "reason": "同生夏運動服與冬運動服都是側肩、眼神安穩、嘴角笑意、無拘束，改以翹髮與神情的反差區分。",
+      "observation": "略側身，一手腰側、灰黑眼淺笑",
+      "sourceSheet": {
+        "outfit": "sports-winter",
+        "path": "web/assets/characters/students/student-017/student-017-full-sheet-sports-winter.png",
+        "gitBlobSha": "84f26fb5aa6ca17e4209e5c52e3aebbd4aeb178a"
+      },
+      "recheck": "重開正式 PNG 左上 calm 格核實、讀取該生 24 段（24）與其他表情比對，修稿 47 中文字，未與其餘23段重複；無虛構情節、無服裝描述。",
+      "hanCount": 47,
+      "sentenceCount": 2
+    },
+    {
+      "key": "017/sports-summer/happy",
+      "grade": "B",
+      "before": "豎起的大拇指配上那張笑臉，看起來格外有精神。他笑到只瞧得見兩道彎彎的眼睛，這種簡單的快樂有時也挺有感染力。",
+      "after": "比讚的手就在肩膀前方，另外一隻倒是很自然地垂著。他眼睛笑彎了，嘴巴也張著，簡單的姿態好像已經足夠表達一份肯定。",
+      "reason": "與011豎拇指＋開懷笑＋語意真好高度相近，改於肩旁讚、姿勢穩定及正向感受。",
+      "observation": "肩前單手比讚、另一手垂、棕髮、閉眼大笑",
+      "recheck": "取本地正式原PNG中對應格重新觀看，git hash-object 與保存的遠端原圖 blob SHA相同。已完整重讀該生24段，以新段替代，兩至三句、中文字數50，姿態及表情吻合，與同表情其餘三段區分，無衣著、姓名或事件。待 root 套用全部修正後統一全體再掃。",
+      "hanCount": 50,
+      "sentenceCount": 2
+    },
+    {
+      "key": "017/sports-winter/embarrassed",
+      "grade": "B",
+      "before": "他一手放在後頸，身體還是站得相當輕鬆，臉卻紅了好一片。那個往旁邊看的眼神和含著笑的嘴角，很有幾分不好意思。",
+      "after": "頭髮散得有些蓬鬆，他的手擱在頸後，站得像是沒什麼特別拘束的樣子。可是朝一旁望的眼睛加上那個笑，倒有幾分難為情。",
+      "reason": "與同人夏運手後頸紅臉笑及側視句式高度重合；改以站姿與髮型、眼神反差。",
+      "observation": "蓬鬆短髮、手後頸、他手收腰、側視紅頰淺笑。",
+      "recheck": "重新裁切開啟 SHA 逐張與 main 原圖一致的對應右下格；核讀該生24段；詞句靜態圖像吻合，不述衣著、不虛構原因、50中文字、無同段複製。",
+      "hanCount": 50,
+      "sentenceCount": 2
+    }
+  ]
 }

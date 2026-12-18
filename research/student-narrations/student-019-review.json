@@ -1,7 +1,7 @@
 {
   "studentId": "student-019",
   "narrationPath": "web/assets/characters/students/student-019/student-019-narrations.json",
-  "contentSha256": "262c6eaabc232ecfd39b06f0141c106a2c802e3cd0b544eb80ebaaa0f6660f4b",
+  "contentSha256": "029bd0cd27feb97a7f549ec28724ebc74045d4d588c5edfdc9768046c8aea8f6",
   "sourceSheets": [
     {
       "outfit": "uniform-summer",
@@ -127,11 +127,11 @@
     {
       "outfit": "uniform-winter",
       "expression": "embarrassed",
-      "observation": "扶鏡角、另一手腰側、側暈笑",
-      "hanCount": 49,
-      "round1": "通過：逐格看圖核對敘述",
-      "round2": "通過：單段自然閱讀並核對是否虛構",
-      "round4": "通過：段落結構及字數合規，無衣著或固定姓名座號"
+      "observation": "手碰黑框、他手收腰、濃眉、側視臉紅含笑。",
+      "hanCount": 51,
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "sports-summer",
@@ -327,8 +327,31 @@
       "before": "他一隻手停在後頸，頭歪向旁邊，眼睛也沒有直接望過來。臉紅得很明顯，卻還留著一個小小的笑，似乎是有點害羞的樣子。",
       "after": "泛紅的臉頰和望向一旁的眼睛，看起來格外不知所措。他的手停在後頸一側，頭稍偏著，露在嘴角的笑意倒是很溫和。",
       "recheck": "重核對該格目光、手勢與神情，逐段閱讀及字數複查"
+    },
+    {
+      "grade": "B",
+      "outfit": "uniform-winter",
+      "expression": "embarrassed",
+      "description": "同人夏制服與冬制服幾乎同一表情次序與前句；改用另一手放鬆與濃眉對比。",
+      "before": "他指尖碰著鏡框，臉偏向一旁，目光也朝側邊看去。這孩子笑得有點拘謹，兩頰卻紅得挺明顯，倒是很有幾分難為情的樣子。",
+      "after": "這孩子一手碰著自己的鏡框，另一隻手倒安安穩穩地收在腰側。濃眉下面的視線偏往一旁，那片藏不住的紅暈頗有幾分靦腆。",
+      "recheck": "重新裁切開啟 SHA 逐張與 main 原圖一致的對應右下格；核讀該生24段；詞句靜態圖像吻合，不述衣著、不虛構原因、51中文字、無同段複製。",
+      "round": 5
     }
   ],
   "unresolved": [],
-  "finalStatus": "rounds-1-4-passed; pending cross-student and simulation"
+  "finalStatus": "rounds-1-4-pass-after-round5-changes",
+  "crossStudentChanges": [
+    {
+      "key": "019/uniform-winter/embarrassed",
+      "grade": "B",
+      "before": "他指尖碰著鏡框，臉偏向一旁，目光也朝側邊看去。這孩子笑得有點拘謹，兩頰卻紅得挺明顯，倒是很有幾分難為情的樣子。",
+      "after": "這孩子一手碰著自己的鏡框，另一隻手倒安安穩穩地收在腰側。濃眉下面的視線偏往一旁，那片藏不住的紅暈頗有幾分靦腆。",
+      "reason": "同人夏制服與冬制服幾乎同一表情次序與前句；改用另一手放鬆與濃眉對比。",
+      "observation": "手碰黑框、他手收腰、濃眉、側視臉紅含笑。",
+      "recheck": "重新裁切開啟 SHA 逐張與 main 原圖一致的對應右下格；核讀該生24段；詞句靜態圖像吻合，不述衣著、不虛構原因、51中文字、無同段複製。",
+      "hanCount": 51,
+      "sentenceCount": 2
+    }
+  ]
 }

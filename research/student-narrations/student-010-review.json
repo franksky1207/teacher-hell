@@ -1,7 +1,7 @@
 {
   "studentId": "student-010",
   "narrationPath": "web/assets/characters/students/student-010/student-010-narrations.json",
-  "contentSha256": "265dc4d1b71162f8368c9c004189e8cdcffa79f945a630bd8788a01ed8d7d9fb",
+  "contentSha256": "7388116ac85c8949d56ae20112459eea67b9c7c67af88fc9cb0363427f767311",
   "sourceSheets": [
     {
       "outfit": "uniform-summer",
@@ -235,11 +235,11 @@
     {
       "outfit": "sports-winter",
       "expression": "embarrassed",
-      "observation": "兩手腰側、垂眼低頭、臉紅淺笑汗滴",
-      "hanCount": 49,
-      "round1": "pass",
-      "round2": "pass",
-      "round4": "pass"
+      "observation": "兩手腰側、濃眉、垂眼、紅臉淺笑汗滴。",
+      "hanCount": 47,
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     }
   ],
   "rounds": [
@@ -315,8 +315,31 @@
       "recheck": "重新對照原格並朗讀，無不實動作及衣著描述",
       "outfit": "sports-winter",
       "expression": "surprised"
+    },
+    {
+      "grade": "C",
+      "outfit": "sports-winter",
+      "expression": "embarrassed",
+      "description": "原『原先顯得有些正經』容易被讀作沒有畫面的事件前情；改用濃眉和眼神的即時對比。",
+      "before": "兩隻手收在腰側，他低著頭，嘴角帶點微笑，臉頰卻泛紅。原先顯得有些正經的眉眼，配在這張不太自在的笑臉上，頗有意思。",
+      "after": "他低著臉，眉毛十分俐落，眼神卻沒那麼銳利。兩手安穩地收在腰側，嘴角含著點笑，臉紅又有一滴汗，倒像有些難為情。",
+      "recheck": "重新裁切開啟 SHA 逐張與 main 原圖一致的對應右下格；核讀該生24段；詞句靜態圖像吻合，不述衣著、不虛構原因、47中文字、無同段複製。",
+      "round": 5
     }
   ],
   "unresolved": [],
-  "finalStatus": "pass-rounds-1-4-pending-cross-review"
+  "finalStatus": "rounds-1-4-pass-after-round5-changes",
+  "crossStudentChanges": [
+    {
+      "key": "010/sports-winter/embarrassed",
+      "grade": "C",
+      "before": "兩隻手收在腰側，他低著頭，嘴角帶點微笑，臉頰卻泛紅。原先顯得有些正經的眉眼，配在這張不太自在的笑臉上，頗有意思。",
+      "after": "他低著臉，眉毛十分俐落，眼神卻沒那麼銳利。兩手安穩地收在腰側，嘴角含著點笑，臉紅又有一滴汗，倒像有些難為情。",
+      "reason": "原『原先顯得有些正經』容易被讀作沒有畫面的事件前情；改用濃眉和眼神的即時對比。",
+      "observation": "兩手腰側、濃眉、垂眼、紅臉淺笑汗滴。",
+      "recheck": "重新裁切開啟 SHA 逐張與 main 原圖一致的對應右下格；核讀該生24段；詞句靜態圖像吻合，不述衣著、不虛構原因、47中文字、無同段複製。",
+      "hanCount": 47,
+      "sentenceCount": 2
+    }
+  ]
 }

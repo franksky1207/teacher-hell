@@ -1,7 +1,7 @@
 {
   "studentId": "student-020",
   "narrationPath": "web/assets/characters/students/student-020/student-020-narrations.json",
-  "contentSha256": "798635cd5c5deb8250ddd15405aa85da6d7bf9f5475bf6ad90cc1e54e51389b6",
+  "contentSha256": "f3bae5f77726120349818d6ae597da6be033e5c7fe288070de48ad0e164474e4",
   "sourceSheets": [
     {
       "outfit": "uniform-summer",
@@ -46,11 +46,11 @@
     {
       "outfit": "uniform-summer",
       "expression": "angry",
-      "observation": "胸前握拳、瞪眼濃眉、張嘴",
-      "hanCount": 50,
-      "round1": "通過：逐格看圖核對敘述",
-      "round2": "通過：單段自然閱讀並核對是否虛構",
-      "round4": "通過：段落結構及字數合規，無衣著或固定姓名座號"
+      "observation": "核圖：黑色短捲髮、濃眉、拳靠胸前、另側拳下垂、張嘴。",
+      "hanCount": 54,
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "uniform-summer",
@@ -318,8 +318,31 @@
       "before": "兩手都收在腰側，他低著頭站在那裡，眉頭皺著，眼睛不往前看。這不像故意做出來的表情，倒是一種很安靜的低落。",
       "after": "雙手都收在腰側，他低著頭站在那裡，眉頭皺著，眼睛不往前看。那種默默低落的感覺不該只靠猜測，倒希望能多了解一些。",
       "recheck": "與該格圖像重核對，語氣與字數重查"
+    },
+    {
+      "grade": "B",
+      "outfit": "uniform-summer",
+      "expression": "angry",
+      "description": "與003、004、015拳靠胸前多組高相似，改用髮與濃眉、胸前拳力道。",
+      "before": "他胸前握著一隻拳頭，另一隻手還垂在身旁，眉間擠得很緊。看來是相當不高興，不過這樣直瞪過來的眼神也讓人有些意外。",
+      "after": "額角那幾撮捲髮底下，兩道濃眉幾乎壓到眼睛邊上。他拳頭就握在胸前，嘴又張著，真怕這孩子現在太急，把想說的話一股腦都倒出來。",
+      "recheck": "重新開啟原PNG對應格，原圖git hash-object與單人review的遠端gitBlobSha相符；重讀該生全24段，圖示姿勢、臺灣語氣、與同表情跨服裝的差異及兩句、54中文字符合規格。",
+      "round": 5
     }
   ],
   "unresolved": [],
-  "finalStatus": "rounds-1-4-passed; pending cross-student and simulation"
+  "finalStatus": "rounds-1-4-pass-after-round5-changes",
+  "crossStudentChanges": [
+    {
+      "key": "020/uniform-summer/angry",
+      "grade": "B",
+      "before": "他胸前握著一隻拳頭，另一隻手還垂在身旁，眉間擠得很緊。看來是相當不高興，不過這樣直瞪過來的眼神也讓人有些意外。",
+      "after": "額角那幾撮捲髮底下，兩道濃眉幾乎壓到眼睛邊上。他拳頭就握在胸前，嘴又張著，真怕這孩子現在太急，把想說的話一股腦都倒出來。",
+      "reason": "與003、004、015拳靠胸前多組高相似，改用髮與濃眉、胸前拳力道。",
+      "observation": "核圖：黑色短捲髮、濃眉、拳靠胸前、另側拳下垂、張嘴。",
+      "recheck": "重新開啟原PNG對應格，原圖git hash-object與單人review的遠端gitBlobSha相符；重讀該生全24段，圖示姿勢、臺灣語氣、與同表情跨服裝的差異及兩句、54中文字符合規格。",
+      "hanCount": 54,
+      "sentenceCount": 2
+    }
+  ]
 }

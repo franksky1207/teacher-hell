@@ -1,7 +1,7 @@
 {
   "studentId": "student-032",
   "narrationPath": "web/assets/characters/students/student-032/student-032-narrations.json",
-  "contentSha256": "4f2167fbbfde2b6d1b2e94433850c093e457d0b3c50c3cf92b09cad74ad42f63",
+  "contentSha256": "5935e641a7bbc2356a112afeae589da7778d720a6c036cb6d633d417c7ce4d50",
   "sourceSheets": [
     {
       "outfit": "uniform-summer",
@@ -222,12 +222,12 @@
     {
       "outfit": "sports-winter",
       "expression": "happy",
-      "observation": "叉腰、比讚，歪頭閉眼大笑。",
-      "hanCount": 51,
+      "observation": "長髮垂背、側身偏頭、叉腰、單手讚、閉眼露齒笑",
+      "hanCount": 53,
       "sentenceCount": 2,
-      "round1": "pass",
-      "round2": "pass",
-      "round4": "pass"
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "sports-winter",
@@ -373,9 +373,32 @@
       "before": "她的雙手都放在身後，低頭側望，臉頰泛着紅色，肩邊的長髮也很醒目。嘴唇沒什麼笑意，像是有些不好意思而不太願意直視前方。",
       "after": "她的雙手都放在身後，低頭側望，臉頰泛著紅色，肩邊的長髮也很醒目。嘴唇沒什麼笑意，像是有些不好意思而不太願意直視前方。",
       "recheck": "重核圖文、自然語言、繁中字數與表情差異"
+    },
+    {
+      "grade": "B",
+      "outfit": "sports-winter",
+      "expression": "happy",
+      "description": "與027叉腰比讚、肯定之描述高度相近，改用長髮、側身與拇指感受，避免同詞替換。",
+      "before": "她一手叉腰，另一手大大方方比著拇指，眼睛也笑彎了。這樣的笑很不含糊，甚至有幾分肯定的爽快感，光瞧神情就能感受得到。",
+      "after": "長髮幾乎垂到腰下，她一手叉腰，身子稍偏，另一手比出一個讚。那個笑容倒有幾分爽快的味道，好像只消一個手勢就足夠表達意思。",
+      "recheck": "取本地正式原PNG中對應格重新觀看，git hash-object 與保存的遠端原圖 blob SHA相同。已完整重讀該生24段，以新段替代，兩至三句、中文字數53，姿態及表情吻合，與同表情其餘三段區分，無衣著、姓名或事件。待 root 套用全部修正後統一全體再掃。",
+      "round": 5
     }
   ],
   "unresolved": [],
-  "finalStatus": "rounds1-4-pass",
-  "scope": "全體橫向與模擬閱讀待第5、6輪"
+  "finalStatus": "rounds-1-4-pass-after-round5-changes",
+  "scope": "全體橫向與模擬閱讀待第5、6輪",
+  "crossStudentChanges": [
+    {
+      "key": "032/sports-winter/happy",
+      "grade": "B",
+      "before": "她一手叉腰，另一手大大方方比著拇指，眼睛也笑彎了。這樣的笑很不含糊，甚至有幾分肯定的爽快感，光瞧神情就能感受得到。",
+      "after": "長髮幾乎垂到腰下，她一手叉腰，身子稍偏，另一手比出一個讚。那個笑容倒有幾分爽快的味道，好像只消一個手勢就足夠表達意思。",
+      "reason": "與027叉腰比讚、肯定之描述高度相近，改用長髮、側身與拇指感受，避免同詞替換。",
+      "observation": "長髮垂背、側身偏頭、叉腰、單手讚、閉眼露齒笑",
+      "recheck": "取本地正式原PNG中對應格重新觀看，git hash-object 與保存的遠端原圖 blob SHA相同。已完整重讀該生24段，以新段替代，兩至三句、中文字數53，姿態及表情吻合，與同表情其餘三段區分，無衣著、姓名或事件。待 root 套用全部修正後統一全體再掃。",
+      "hanCount": 53,
+      "sentenceCount": 2
+    }
+  ]
 }

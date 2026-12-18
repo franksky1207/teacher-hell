@@ -1,7 +1,7 @@
 {
   "studentId": "student-044",
   "narrationPath": "web/assets/characters/students/student-044/student-044-narrations.json",
-  "contentSha256": "d704cb17087d1605728f2d3777ee20eb3d19af71b1e15e2e5f98c4784c31c266",
+  "contentSha256": "8c7c45870aa8da5c3bedfb5a76417f21cfcdc503fbfd246e00c24eaf1890d8e4",
   "sourceSheets": [
     {
       "outfit": "uniform-summer",
@@ -37,11 +37,11 @@
     {
       "outfit": "uniform-summer",
       "expression": "happy",
-      "observation": "手舉於胸肩旁、另一手低垂、睜眼微笑露齒。",
+      "observation": "短灰褐髮、細框眼鏡、開眼露齒小笑、一手張於身側、另一手放低",
       "hanCount": 51,
-      "round1": "pass",
-      "round2": "pass",
-      "round4": "pass"
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "uniform-summer",
@@ -64,11 +64,11 @@
     {
       "outfit": "uniform-summer",
       "expression": "surprised",
-      "observation": "單手收在胸前、嘴張、眼大、眉稍抬。",
-      "hanCount": 54,
-      "round1": "pass",
-      "round2": "pass",
-      "round4": "pass"
+      "observation": "灰褐短髮、細框眼鏡、單手胸前靠近頸、微張嘴、圓眼",
+      "hanCount": 52,
+      "round1": "第5輪修後重新逐圖核對：通過",
+      "round2": "第5輪修後重新自然純讀：通過",
+      "round4": "第5輪修後字數、句數及JSON再次驗證：通過"
     },
     {
       "outfit": "uniform-summer",
@@ -444,8 +444,52 @@
       "recheck": "依該格 PNG 審讀修正文，重算中文字數且未新增情境。",
       "outfit": "sports-winter",
       "expression": "embarrassed"
+    },
+    {
+      "grade": "B",
+      "outfit": "uniform-summer",
+      "expression": "happy",
+      "description": "與043同為睜眼單手舉起，但原句兩句都走『招呼→有朝氣』套路，另以眼鏡與小幅笑為主。",
+      "before": "她一隻手舉在身旁，臉上掛著自然的笑容，模樣像是在打招呼。笑意不算誇張，但那雙透過眼鏡望過來的眼睛顯得格外有朝氣。",
+      "after": "灰褐色短髮圍在臉旁，她露著牙齒笑，舉著的那隻手也放得很自然。透過細框眼鏡看過去，眼睛還是睜著的，整張臉有股親切感。",
+      "recheck": "取本地正式原PNG中對應格重新觀看，git hash-object 與保存的遠端原圖 blob SHA相同。已完整重讀該生24段，以新段替代，兩至三句、中文字數51，姿態及表情吻合，與同表情其餘三段區分，無衣著、姓名或事件。待 root 套用全部修正後統一全體再掃。",
+      "round": 5
+    },
+    {
+      "grade": "B",
+      "outfit": "uniform-summer",
+      "expression": "surprised",
+      "description": "與043冬制服候選 lexical 0.2259 以及043夏制服「微張、手胸前近頸、發愣、不知如何反應」高度雷同，換眼鏡與內斂疑惑。",
+      "before": "她微張著嘴，一隻手收在胸前靠近頸部，望過來的神情有些發愣。那雙眼睛從鏡片後方睜得挺圓，看起來像是一時之間不知如何反應。",
+      "after": "隔著細細的鏡框，眼睛睜得圓滾滾的，她一隻手還收在頸下附近。眼前這個有些怔住的孩子，倒不像慌得失去分寸，只是一臉疑惑。",
+      "recheck": "對應 main blob SHA 核對、原PNG驚訝格實際重開；讀過同生24段及其他三套驚訝，文字依畫面、無衣著姓名座號、保留語氣，不虛構事件；52中文字、2句",
+      "round": 5
     }
   ],
   "unresolved": [],
-  "finalStatus": "pass-rounds-1-4"
+  "finalStatus": "rounds-1-4-pass-after-round5-changes",
+  "crossStudentChanges": [
+    {
+      "key": "044/uniform-summer/happy",
+      "grade": "B",
+      "before": "她一隻手舉在身旁，臉上掛著自然的笑容，模樣像是在打招呼。笑意不算誇張，但那雙透過眼鏡望過來的眼睛顯得格外有朝氣。",
+      "after": "灰褐色短髮圍在臉旁，她露著牙齒笑，舉著的那隻手也放得很自然。透過細框眼鏡看過去，眼睛還是睜著的，整張臉有股親切感。",
+      "reason": "與043同為睜眼單手舉起，但原句兩句都走『招呼→有朝氣』套路，另以眼鏡與小幅笑為主。",
+      "observation": "短灰褐髮、細框眼鏡、開眼露齒小笑、一手張於身側、另一手放低",
+      "recheck": "取本地正式原PNG中對應格重新觀看，git hash-object 與保存的遠端原圖 blob SHA相同。已完整重讀該生24段，以新段替代，兩至三句、中文字數51，姿態及表情吻合，與同表情其餘三段區分，無衣著、姓名或事件。待 root 套用全部修正後統一全體再掃。",
+      "hanCount": 51,
+      "sentenceCount": 2
+    },
+    {
+      "key": "044/uniform-summer/surprised",
+      "grade": "B",
+      "before": "她微張著嘴，一隻手收在胸前靠近頸部，望過來的神情有些發愣。那雙眼睛從鏡片後方睜得挺圓，看起來像是一時之間不知如何反應。",
+      "after": "隔著細細的鏡框，眼睛睜得圓滾滾的，她一隻手還收在頸下附近。眼前這個有些怔住的孩子，倒不像慌得失去分寸，只是一臉疑惑。",
+      "reason": "與043冬制服候選 lexical 0.2259 以及043夏制服「微張、手胸前近頸、發愣、不知如何反應」高度雷同，換眼鏡與內斂疑惑。",
+      "observation": "灰褐短髮、細框眼鏡、單手胸前靠近頸、微張嘴、圓眼",
+      "recheck": "對應 main blob SHA 核對、原PNG驚訝格實際重開；讀過同生24段及其他三套驚訝，文字依畫面、無衣著姓名座號、保留語氣，不虛構事件；52中文字、2句",
+      "hanCount": 52,
+      "sentenceCount": 2
+    }
+  ]
 }

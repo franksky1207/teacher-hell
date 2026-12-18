@@ -31,6 +31,9 @@ export function appearanceCombinationIndex(choice){
 export const countAppearanceHan=text=>(String(text).match(/\p{Script=Han}/gu)??[]).length;
 export const appearanceReadingMs=text=>countAppearanceHan(text)*1000/6.5;
 export const APPEARANCE_FADE_MS=400;
+// A slow foreground frame may make progress but never catch up arbitrarily.
+// Browser blur/visibility and owner pause reset the anchor, not the read time.
+export const appearanceFrameDelta=(previous,now,allowed)=>allowed&&previous!==null?Math.max(0,Math.min(250,now-previous)):0;
 export function studentAppearanceNarrationUrl(id,base=document.baseURI){
  if(!appearanceIds.has(id))throw new RangeError('無效的學生立繪');
  return new URL('./web/assets/characters/students/'+id+'/'+id+'-narrations.json',base).href;
@@ -166,12 +169,38 @@ export function createStudentAppearanceView(host,{
  const media=win.matchMedia('(prefers-reduced-motion: reduce)');
  const current=r=>!disposed&&run===r&&r.serial===serial&&!r.abort.signal.aborted&&host.isConnected;
  const permitted=()=>!doc.hidden&&doc.hasFocus()&&playable();
+ const resetAnchor=()=>{if(run)run.last=null;};
+ doc.addEventListener('visibilitychange',resetAnchor);
+ win.addEventListener('blur',resetAnchor);
+ win.addEventListener('focus',resetAnchor);
+ win.addEventListener('pagehide',resetAnchor);
+ win.addEventListener('pageshow',resetAnchor);
  const activeControls=r=>current(r)&&r.ready&&!r.finished&&!r.finishing;
  const canInteract=r=>activeControls(r)&&permitted();
+ // The same owner-scoped clock drives every phase. Native foreground WebKit
+ // can temporarily cease delivering rAF even with visible/focused state. A
+ // bounded watchdog competes for the same scheduled tick; the loser is
+ // canceled and its token invalidated. There is never a second reading clock.
+ function cancelTick(r){
+  r.ticket=(r.ticket??0)+1;
+  win.cancelAnimationFrame(r.frame);win.clearTimeout(r.watchdog);
+  r.frame=0;r.watchdog=0;
+ }
+ function scheduleTick(r){
+  cancelTick(r);
+  const ticket=r.ticket;
+  const advance=()=>{
+   if(!current(r)||r.ticket!==ticket)return;
+   cancelTick(r);
+   tick(r,win.performance.now());
+  };
+  r.frame=win.requestAnimationFrame(advance);
+  r.watchdog=win.setTimeout(advance,125);
+ }
  const releaseActors=()=>{for(const canvas of actorStage.querySelectorAll('canvas')){canvas.width=0;canvas.height=0;}actorStage.replaceChildren();};
  const stop=()=>{
   ++serial;const old=run;run=null;
-  if(old){old.abort.abort();win.cancelAnimationFrame(old.frame);}
+  if(old){old.abort.abort();cancelTick(old);}
   preloadJob?.abort();preloadJob=null;
   releaseActors();background.style.removeProperty('--game-scene-art');
   background.style.removeProperty('--appearance-bg-desktop');background.style.removeProperty('--appearance-bg-mobile');
@@ -195,7 +224,7 @@ export function createStudentAppearanceView(host,{
  function render(r,alpha){content.style.opacity=String(clamp(alpha,0,1));controls(r);}
  async function finish(r,outcome){
   if(!current(r)||r.finishing||r.finished)return;
-  r.finishing=true;r.finished=true;r.phase='ended';win.cancelAnimationFrame(r.frame);
+  r.finishing=true;r.finished=true;r.phase='ended';cancelTick(r);
   render(r,0);content.hidden=true;
   try{
    await onComplete({choice:r.choice,outcome});
@@ -216,7 +245,7 @@ export function createStudentAppearanceView(host,{
  function tick(r,now){
   if(!current(r)){if(run===r)stop();return;}
   const ok=permitted()&&!r.paused;
-  const delta=ok&&r.last!==null&&now-r.last<200?now-r.last:0;
+  const delta=appearanceFrameDelta(r.last,now,ok);
   r.last=ok?now:null;
   if(ok){
    const fadeDuration=media.matches?0:APPEARANCE_FADE_MS;
@@ -234,7 +263,7 @@ export function createStudentAppearanceView(host,{
     if(r.fadeMs>=fadeDuration){r.finishing=false;void finish(r,r.outcome);return;}
    }
   }
-  r.frame=win.requestAnimationFrame(t=>tick(r,t));
+  scheduleTick(r);
  }
  async function prepare(r){
   // One connected, hidden target; the formal renderer uses isConnected guards.
@@ -267,7 +296,7 @@ export function createStudentAppearanceView(host,{
  async function show(choice,options={}){
   choice=validChoice(choice);if(disposed)return null;
   stop();
-  const r={choice,serial:++serial,abort:new AbortController(),frame:0,ready:false,finishing:false,finished:false,
+  const r={choice,serial:++serial,abort:new AbortController(),frame:0,watchdog:0,ticket:0,ready:false,finishing:false,finished:false,
    phase:'loading',paused:!!options.paused,auto:options.auto??preferredAuto,fadeMs:0,elapsedMs:0,last:null,duration:0};
   run=r;stage.hidden=false;status.hidden=false;content.hidden=true;stage.dataset.phase='loading';
   stage.dataset.background=choice.campus?'campus':'neutral';controls(r);
@@ -295,7 +324,7 @@ export function createStudentAppearanceView(host,{
   r.phase=r.paused?'reading':'fade-in';
   render(r,r.paused||media.matches?1:0);
   onReady(choice);
-  if(current(r))r.frame=win.requestAnimationFrame(t=>tick(r,t));
+  if(current(r))scheduleTick(r);
   return true;
  }
  function pause(){if(run&&activeControls(run)){run.paused=true;run.last=null;controls(run);}}
@@ -325,5 +354,11 @@ export function createStudentAppearanceView(host,{
  });
  return {show,pause,resume,skip,finish:manualFinish,stop,setAuto,preload,
   snapshot:()=>run?{phase:run.phase,elapsedMs:run.elapsedMs,paused:run.paused,auto:run.auto}:null,
-  dispose(){if(disposed)return;stop();disposed=true;narration.clear();stage.remove();}};
+  dispose(){if(disposed)return;stop();disposed=true;narration.clear();
+   doc.removeEventListener('visibilitychange',resetAnchor);
+   win.removeEventListener('blur',resetAnchor);
+   win.removeEventListener('focus',resetAnchor);
+   win.removeEventListener('pagehide',resetAnchor);
+   win.removeEventListener('pageshow',resetAnchor);
+   stage.remove();}};
 }

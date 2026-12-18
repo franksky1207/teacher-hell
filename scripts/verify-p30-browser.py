@@ -1,7 +1,7 @@
 """Isolated real browser renderer plus optional actual V3 game flow.
 P30_BUILD=dist P30_FIXTURE=/path/unread-semester.v3.json CHROMIUM_BIN=/usr/bin/chromium python scripts/verify-p30-browser.py
 The component cases use no data-store; the optional fixture is opened through the normal game import and Worker."""
-import os, json, threading
+import os, json, threading, time
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -53,6 +53,29 @@ with sync_playwright() as pw:
     if semester:assert result['scroll']
     page.screenshot(path=str(out/f'{engine}-{w}-{semester}.png'))
     print(engine,w,h,'semester' if semester else 'settlement',result,flush=True)
+   # A real viewport resize keeps the already mounted clock; the original
+   # button remains operable before completion, and removing its DOM stops the clock.
+   page.evaluate(SETUP,dict(semester=False,animate=True,count=1))
+   assert page.locator('.panel-value-footer button').is_enabled()
+   page.evaluate("window.initialPanel=document.querySelector('[data-panel-values]')")
+   page.set_viewport_size({'width':h,'height':w})
+   assert page.evaluate("window.initialPanel===document.querySelector('[data-panel-values]')")
+   page.wait_for_timeout(1200)
+   expect(page.locator('[data-panel-moving]')).to_have_count(0)
+   expect(page.locator('[data-panel-end]')).to_have_text('50.01')
+   page.set_viewport_size({'width':w,'height':h})
+   if engine=='chromium':
+    page.evaluate(SETUP,dict(semester=False,animate=True,count=1))
+    cdp=page.context.new_cdp_session(page);cdp.send('Page.setWebLifecycleState',{'state':'frozen'})
+    time.sleep(1.2);cdp.send('Page.setWebLifecycleState',{'state':'active'})
+    expect(page.locator('[data-panel-moving]')).to_have_count(0)
+    expect(page.locator('[data-panel-end]')).to_have_text('50.01')
+    cdp.detach()
+   page.evaluate(SETUP,dict(semester=False,animate=True,count=1))
+   page.evaluate('''()=>{window.clicked=0;document.querySelector('.panel-value-footer button').addEventListener('click',()=>{window.clicked++;document.querySelector('#app').replaceChildren()});}''')
+   page.locator('.panel-value-footer button').click()
+   assert page.evaluate('window.clicked')==1 and page.locator('[data-panel-values]').count()==0
+   print(engine,w,h,'rotation/background/early confirmation',flush=True)
    page.emulate_media(reduced_motion='reduce')
    result=page.evaluate(SETUP,dict(semester=False,animate=True,count=1));assert result=={'initial':'50.01','moving':False},result
    assert not errors,errors

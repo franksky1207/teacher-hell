@@ -8,6 +8,7 @@ import {playerAssets,verifyClosure,playerDeltaBaseline,transitionNarrationPaths}
 import {resourcesFor,compareResources} from './player-resources.mjs';
 
 import {PRIVATE_TIME_MODULE_FILES,PRIVATE_TIME_ASSET_FILES} from '../web/private-time-assets.js';
+import {studentAppearanceNarrationRows} from '../web/player-resource-store.js';
 import {buildPlayerPacks} from './player-download-packs.mjs';
 
 const [stage,candidate,legacy]=process.argv.slice(2);
@@ -128,6 +129,19 @@ if(rows.has(paths[privateTimeOwner])){
  }
  register(privateTimeOwner.slice('preview/'.length),[...used]);
 }else assert.equal(privateTimeSeal,undefined,'P-23 seal has no player owner');
+const appearanceOwner='preview/web/student-appearance-view.js';
+if(rows.has(paths[appearanceOwner])){
+ const appearance=studentAppearanceNarrationRows(common);
+ assert(appearance,'Invalid student appearance narration seal');
+ const used=[];
+ for(const [logical,row] of appearance){
+  const bytes=add(row.path,'narration',[],row.sha256);
+  assert.equal(bytes.length,row.size,logical);
+  assert.deepEqual(bytes,readFileSync(join(candidate,'preview',logical)),logical);
+  used.push(row.path);
+ }
+ register(appearanceOwner.slice('preview/'.length),used);
+}else assert.equal(common.studentAppearanceNarrations,undefined,'Student appearance seal has no player owner');
 const records=JSON.parse(add(old,'index',[],common.tgBaseIndexSHA256,readFileSync(legacy))).stories;
 const delta=JSON.parse(add(tg,'index',[old],common.tgIndexSHA256));
 const pIndex=JSON.parse(add(pi,'index',[],common.pIndexSHA256));
@@ -155,6 +169,9 @@ for(const file of readdirSync(join(candidate,'preview/web/assets'),{recursive:tr
   const staged=rows.get(privateTime.path);
   assert(staged?.sha256===privateTime.sha256&&staged.size===privateTime.size,
    'P-23 source asset has no verified published content address '+path);
+ }else if(common.studentAppearanceNarrations?.[path.slice('preview/'.length)]){
+  const descriptor=common.studentAppearanceNarrations[path.slice('preview/'.length)],staged=rows.get(descriptor.path);
+  assert(staged?.sha256===descriptor.sha256&&staged.size===descriptor.size,'Missing sealed appearance narration '+path);
  }else assert(rows.has(path),'Unregistered media '+path);
 }
 const files=[...rows.keys()].sort().map(p=>rows.get(p));

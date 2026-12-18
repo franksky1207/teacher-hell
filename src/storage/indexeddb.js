@@ -5,7 +5,7 @@ import { consumeVerifiedImport } from './verified-import.js';
 import { linkedSlotSummary, readLinkedSlotSummary, slotSummary, slotSummaryDigest } from './slot-summary.js';
 import { ensure, WorldError } from '../runtime/model.js';
 import {largeSave,portableSaveChunks} from './save-json-chunks.js';
-import {needsPrivateTimeStorage} from './p23-version.js';
+import {playbackStorageLayout} from './p23-version.js';
 const validatedWorlds=new WeakSet();
 import {createMaterializedStorage} from './materialized.js';
 export function createIndexedDBStorage(opts){
@@ -255,7 +255,7 @@ function createWholeIndexedDBStorage({factory,namespace,testId, faults={},onComm
     return writeOwned(slot,consumeVerifiedImport(capsule),expectedToken,expectedGeneration,expectedAuthority,source?.pages,resident&&!!source?.pages);
   }
   async function writeOwned(slot,checked,expectedToken,expectedGeneration,expectedAuthority,witnessPages,retainWitness=false){
-    ensure(!needsPrivateTimeStorage(checked),'VERSION','Private-time saves require native materialized storage');
+    ensure(!playbackStorageLayout(checked),'VERSION','Presentation-journal saves require native materialized storage');
     const packed=checked?await packStoredPayload(checked):null;
     const summary=packed?.metadata.format===2?slotSummary(checked):null;
     const digest=await slotSummaryDigest(summary,physicalLink(packed?.metadata));

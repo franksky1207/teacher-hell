@@ -1,3 +1,4 @@
+import {STUDENT_APPEARANCE_OPS} from '../runtime/student-appearance-journal.js';
 import {PRIVATE_TIME_OPS} from '../runtime/private-time-journal.js';
 import {publishCompilerHistory} from '../runtime/history-query.js';
 import {promoteStoredAcademicProjection} from '../runtime/academics.js';
@@ -6,7 +7,7 @@ import {prepareVerifiedCommit,prepareVerifiedStoredCommit} from './verified-impo
 import {summerState,advanceSummer} from './summer.js';
 import {isDirectCareer,isIntegratedDirectCareer} from '../runtime/phase20-rules.js';
 import { semesterRetry,captureRetryCheckpoint,validateRetryCheckpoint } from '../runtime/retry-checkpoint.js';
-const PHASE20_PLAYER_OPS=new Set([...PRIVATE_TIME_OPS,'academic','advance-time','admit-event','aftercare-week','campus','finish-slot',
+const PHASE20_PLAYER_OPS=new Set([...PRIVATE_TIME_OPS,...STUDENT_APPEARANCE_OPS,'academic','advance-time','admit-event','aftercare-week','campus','finish-slot',
  'p-adopt','p-complete','p-draw','p-page','panel-settlement-read','phase20-avg-finish','phase20-avg-page','phase21d-narration-page','plan-vacation',
  'read-semester-review','rescue-card-use','rescue-card-ack','rescue-reminder-defer','rescue-supply-draw','rescue-supply-ack','register-event-catalogue','school-action','settle-school-year','story','tg-career-confirm',
  'tg-career-draw','tg-career-finish','tg-career-start','transition-school-year']);

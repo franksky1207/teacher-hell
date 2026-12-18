@@ -86,3 +86,24 @@ body.studio{--studio-chrome:calc(3.2rem + env(safe-area-inset-top));background:#
 .system-preview__context {font-size:.9em;color:#f7f1dc;}
 .system-preview__body>.phase22-ending-sheet {position:static;max-width:52rem;max-height:none;margin:0 auto;}
 .system-preview__body .phase20-career,.system-preview__body .summer-admissions {max-width:52rem;margin:0 auto;padding:1rem;overflow-wrap:anywhere;background:#172741e8;border-radius:.65rem;}
+
+/* Student appearance uses the shared game renderer, not another story or
+   animation iframe. These styles are only the workbench's browsing chrome. */
+.studio .appearance-studio-workbench{height:calc(100svh - var(--studio-chrome));min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);position:relative;background:#18263c;overflow:hidden}
+.studio .appearance-studio-tools{display:flex;align-items:center;justify-content:center;gap:.5rem;flex-wrap:wrap;z-index:3;padding:.35rem max(.45rem,env(safe-area-inset-right)) .35rem max(3.1rem,calc(env(safe-area-inset-left) + 2.9rem));min-width:0;background:#15263b;color:#eef4fd}
+.studio .appearance-studio-tools button,.studio .appearance-studio-actions button,.studio .appearance-studio-stepper button{min-height:44px}
+.studio .appearance-studio-tools output{font-variant-numeric:tabular-nums;font-size:.9rem}
+.studio .appearance-studio-stage{position:relative;min-width:0;min-height:0;overflow:hidden}
+.studio .appearance-studio-stepper{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.3rem}
+.studio .appearance-studio-stepper select{width:100%}
+.studio .appearance-studio-stepper button{min-width:44px}
+.studio .appearance-studio-actions{display:flex;gap:.35rem;flex-wrap:wrap}
+.studio .appearance-studio-actions button{min-width:4rem}
+@media(max-width:460px){
+ .studio .appearance-studio-tools{gap:.25rem}
+ .studio .appearance-studio-tools button{padding:.35rem .6rem}
+ .studio .appearance-studio-tools output[data-appearance-studio-range-progress]{flex:0 0 100%;text-align:center}
+}
+
+/* Native Safari/WPE controls retain a readable foreground in the new mode. */
+.studio .appearance-studio-settings [data-avg-mode]{background:#f2f2f2;color:#18263c}

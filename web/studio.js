@@ -17,6 +17,7 @@ import {carryStudioPortraits,mountStoryPortraits} from './story-portraits.js';
 import {renderArtPreview,mountArtPreview} from './art-preview.js';
 import {ABILITY_NAMES,STATE_NAMES} from '../src/player/panel.js';
 import {BACKGROUND_GROUPS,BACKGROUND_ENTRIES,backgroundVariantLabel} from './background-scenes.js';
+import {appearanceStudioMarkup,mountAppearanceStudio,makeAppearanceStudioState} from './student-appearance-studio.js';
 
 const app=document.querySelector('#app'), stage=document.querySelector('#studio-stage');
 const drawer=document.querySelector('#studio-drawer'), handle=document.querySelector('#studio-open');
@@ -27,9 +28,10 @@ const music=new MusicPlayer({store:null,readAsset});
 let screen='',tab='art',drawerOpen=true;
 let waitingScope;
 const stopWaiting=()=>{waitingScope?.abort();waitingScope=null;};
-addEventListener('pagehide',()=>waitingScope?.abort());
+addEventListener('pagehide',()=>{waitingScope?.abort();stopAppearanceStudio();});
 addEventListener('pageshow',event=>{
  if(event.persisted&&tab==='special'&&ui4PreviewCase==='loading') showUi4Preview();
+ if(event.persisted&&tab==='avg'&&lastMode==='student'&&document.body.dataset.studioTab==='avg')openAvgMode('student');
 });
 // Only shorten the drawer's visible scroll area while the keyboard is open.
 const resizeDrawer=()=>{
@@ -40,16 +42,25 @@ const resizeDrawer=()=>{
 };
 window.visualViewport?.addEventListener('resize',resizeDrawer);
 window.visualViewport?.addEventListener('scroll',resizeDrawer);
-const firstMode={formal:true,free:true},expanded={formal:true,free:true};
+const firstMode={formal:true,free:true,student:true},expanded={formal:true,free:true,student:true};
 const musicPreferences=(()=>{try{return globalThis.localStorage;}catch{return null;}})();
 setAvgTextSize(document.documentElement,readAvgTextSize(musicPreferences),null);
 let musicPreviewMood='school';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const button=(text,action,extra='')=>`<button type="button" data-action="${action}" ${extra}>${text}</button>`;
 
-let disposeArt,mediaScope;
+let disposeArt,mediaScope,appearanceStudio;
+const appearanceStudioState=makeAppearanceStudioState();
+function stopAppearanceStudio(){
+ appearanceStudio?.dispose();appearanceStudio=null;
+}
+// The two existing galleries claim their tabs in a capture-phase listener.
+// Observe their ownership signal too, not just the original four setTab calls.
+new MutationObserver(()=>{
+ if(document.body.dataset.studioTab!=='avg')stopAppearanceStudio();
+}).observe(document.body,{attributes:true,attributeFilter:['data-studio-tab']});
 const mediaOptions=()=>({readAsset,signal:mediaScope?.signal});
-function set(html,track='school',{reusePortraits=false}={}){stopWaiting();
+function set(html,track='school',{reusePortraits=false,preserveMusic=false}={}){stopWaiting();stopAppearanceStudio();
  disposeArt?.();disposeArt=null;mediaScope?.abort();mediaScope=readAsset?new AbortController():null;
  if(reusePortraits){
   const template=document.createElement('template');
@@ -57,7 +68,7 @@ function set(html,track='school',{reusePortraits=false}={}){stopWaiting();
   carryStudioPortraits(stage,template.content);
   stage.replaceChildren(template.content);
  }else stage.innerHTML=html;
- music.sync();music.select(track);
+ if(!preserveMusic){music.sync();music.select(track);}
 }
 function syncDrawer({focus=false}={}){
  const avg=tab==='avg';
@@ -71,7 +82,7 @@ function syncDrawer({focus=false}={}){
 function toggleDrawer(value){
  if(tab!=='avg')return;
  drawerOpen=value;
- expanded[screen==='avg-formal'?'formal':'free']=value;
+ expanded[lastMode]=value;
  syncDrawer({focus:value});
  if(!value)handle.focus({preventScroll:true});
 }
@@ -79,7 +90,7 @@ let ui2PreviewState=makeUi2PreviewState();
 let ui4PreviewCase='phone',ui4PreviewPage=0;
 let scenePreviewCase='opening',scenePreviewCast='two',scenePreviewWear='auto';
 
-const AVG_MODES=[['formal','正式故事演出'],['free','自由演出']];
+const AVG_MODES=[['formal','正式故事演出'],['free','自由演出'],['student','學生剪影']];
 let freeKind='scene',freeMusic='',freeNarration='',freeGroup='',freePlace='',freeVariant='';
 const avgPreview={index:[],base:null,storyId:null,indexSourceCommit:null,isolated:isIsolatedBatchPreview(document.baseURI),updateAvailable:null,indexLoading:false,indexError:'',preview:null,castSelection:{},costumeContext:{...DEFAULT_G_COSTUME_CONTEXT},page:0,resultPage:0,selected:null,showingResult:false,resultId:'R1',loading:false,error:'',pStory:null,pEnded:false};
 let lastUpdateCheckAt=0;
@@ -442,6 +453,7 @@ function setTab(id){
 }
 let lastMode='formal';
 function openAvgMode(mode){
+ if(!AVG_MODES.some(([id])=>id===mode))return;
  lastMode=mode;
  drawerOpen=firstMode[mode]||expanded[mode];
  firstMode[mode]=false;
@@ -449,7 +461,24 @@ function openAvgMode(mode){
   if(!avgDraft)initializeAvgDraft();
   showFormalPreview();drawerContent.innerHTML=avgSettingsContent();
   void loadAvgIndex();void checkAvgPreviewUpdate({force:true});
- }else{renderFreeControls();showFreePreview();}
+ }else if(mode==='free'){renderFreeControls();showFreePreview();}
+ else{
+  screen='avg-student';
+  if(!appearanceStudio){
+   // Enter once, without a track selection or music sync. Every combination
+   // change is then local to the shared student appearance stage and controller.
+   set(appearanceStudioMarkup(),undefined,{preserveMusic:true});
+   drawerContent.innerHTML='<div class="avg-settings-body appearance-studio-settings">'+avgModeControl('student')+
+    '<div data-appearance-studio-sidebar></div></div>';
+   appearanceStudio=mountAppearanceStudio(stage.querySelector('.appearance-studio-workbench'),
+    drawerContent.querySelector('[data-appearance-studio-sidebar]'),{
+     state:appearanceStudioState,readAsset,
+     active:()=>tab==='avg'&&lastMode==='student'&&document.body.dataset.studioTab==='avg',
+     playable:()=>!drawerOpen&&document.visibilityState==='visible',
+     onPlay:()=>toggleDrawer(false)
+    });
+  }
+ }
  syncDrawer();
 }
 function freeBackground(){

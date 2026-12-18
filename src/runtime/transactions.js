@@ -1,3 +1,5 @@
+import {studentAppearanceOpportunity,studentAppearancePending,studentAppearanceRequest,studentAppearanceState} from './student-appearance.js';
+import {isStudentAppearanceOperation,proposeStudentAppearance,STUDENT_APPEARANCE_HISTORY,STUDENT_APPEARANCE_VERSION,STUDENT_APPEARANCE_OPS} from './student-appearance-journal.js';
 import {canRollPrivateTime,privateTimePending} from './private-time.js';
 import {isPrivateTimeOperation,proposePrivateTime,PRIVATE_TIME_HISTORY,PRIVATE_TIME_VERSION} from './private-time-journal.js';
 import {withCompilerHistory,firstJournalRow,lastJournalRow,indexedReference} from './history-query.js';
@@ -741,6 +743,20 @@ function prepareDraft(world,request,ownedNumeric=null,tgSource=null,initializing
     if(prior){ensure(prior.request===encoded,'CONFLICT','Operation ID reused with different content');return {world,receipt:clone(prior),duplicate:true};}
     ensure(request.expectedRevision===r.revision,'STALE','World revision changed');ensure(!failureResult(world)||request.operations.length===1&&(['panel-settlement-read'].includes(request.operations[0].type)||isPhase20AvgOperation(request.operations[0])),'YEAR_FAILED','Retry the failed year before further world actions');ensure(!careerResult(world),'CAREER_COMPLETE','The completed career is frozen');preconditions(world,request.preconditions);
     ensure(Array.isArray(request.operations)&&request.operations.length>0,'SCHEMA','Nonempty operations required');
+    const appearance=request.operations.some(isStudentAppearanceOperation);
+    ensure(!studentAppearancePending(world)||appearance,'STUDENT_APPEARANCE_PENDING','請先完成已保存的學生亮相');
+    ensure(!privateTimePending(world)||!appearance,'PRIVATE_TIME_PENDING','請先完成已保存的私人時間演出');
+    if(appearance){
+      ensure(request.operations.length===1&&isStudentAppearanceOperation(request.operations[0]),'STUDENT_APPEARANCE','Appearance must be standalone');
+      const op=request.operations[0];
+      ensure(op.type==='p29-reserve'?!studentAppearancePending(world)&&studentAppearanceOpportunity(world):studentAppearancePending(world),'STUDENT_APPEARANCE','No legal appearance operation');
+      const record=proposeStudentAppearance(world,request);
+      r.studentAppearance={version:STUDENT_APPEARANCE_VERSION};
+      const h=history(world,request,STUDENT_APPEARANCE_HISTORY,null,null,[],record);
+      const receipt={id:request.id,attemptId:request.attemptId,revision:++r.revision,request:encoded,historyIds:[h.id],numericReceiptIds:[],draws:[]};
+      r.commits.push(receipt);
+      return {world,receipt:clone(receipt),duplicate:false,numerical:ownedNumeric};
+    }
     const privateTime=request.operations.some(isPrivateTimeOperation);
     ensure(!privateTimePending(world)||privateTime,'PRIVATE_TIME_PENDING','請先完成已保存的私人時間演出');
     if(privateTime){
@@ -848,7 +864,7 @@ export function consumeExperimentalSuccessor(world,prior) {
   if(issued!==prior||!beginValidation(world,prior)||!certifyExperimentalTransition(world,prior))return false;
   certifiedForTransport.set(world,new WeakRef(prior));return true;
 }
-const ledgerAppendOperations=new Set(['school-action','advance-time','academic','tg-career-draw','tg-career-start',
+const ledgerAppendOperations=new Set([...STUDENT_APPEARANCE_OPS,'school-action','advance-time','academic','tg-career-draw','tg-career-start',
   'tg-career-confirm','tg-career-finish','p-adopt','p-draw','p-page','p-complete','phase21d-narration-page',
   'phase20-avg-page','phase20-avg-finish','panel-settlement-read','read-semester-review','finish-slot','plan-vacation']);
 export function prepareWorldDraftForStoredCommit(saved,request,{tgSource=null,shareLedger=false}={}){
@@ -928,7 +944,12 @@ export async function prepareWorldSequenceWithStories(saved,next,{limit=1000,pro
    const context=progressionContext(world,progressionOptions);
    const reservation=context.tg?.blocked?tgCurrentCareerReservation(world):null;
    const rescue=headless?rescueCardInventory(world):null;
+   const appearanceOpportunity=headless&&progressionOptions.enableP29?studentAppearanceOpportunity(world):null;
+   const appearance=appearanceOpportunity?{opportunity:appearanceOpportunity,current:studentAppearanceState(world).current,
+    request:studentAppearanceRequest(world,studentAppearancePending(world)?
+      appearanceOpportunity.phase==='reserved'?'p29-displayed':'p29-complete':'p29-reserve')}:null;
    const projected=headless?{
+    ...(progressionOptions.enableP29?{appearance}:{}),
     tgStatus:reservation?tgCareerStatus(world,reservation):null, pendingSchool:context.pStory?.category==='P6'&&pendingSchoolEvent(world),
     panelReceiptId:pendingPanelSettlement(world)?.receiptId??null, rescue,
     states:world.numeric.evolution.world.teacherStates, abilities:world.numeric.evolution.world.player.abilities,

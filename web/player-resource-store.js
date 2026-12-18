@@ -37,6 +37,12 @@ export async function verifiedCatalog(root, manifestPath, release, {signal, fetc
         rows.get(row.path)?.size!==row.size||rows.get(row.path)?.background!=='all'))
       throw Error('私人時間動畫清單與共同封印不符');
   }
+  if(Object.hasOwn(release,'studentAppearanceNarrations')){
+    const narrations=studentAppearanceNarrationRows(release);
+    if(!narrations||[...narrations.values()].some(row=>rows.get(row.path)?.sha256!==row.sha256||
+      rows.get(row.path)?.size!==row.size||rows.get(row.path)?.category!=='narration'||rows.get(row.path)?.background!=='all'))
+      throw Error('學生剪影文字清冊與共同封印不符');
+  }
   return manifest;
 }
 
@@ -446,6 +452,73 @@ export function createSealedPrivateTimeAssetReader({projectRoot,sealedRelease,fr
   // use the source image URL or write this optional preview to a cache.
   const response=await fetcher(new URL(row.path,root),{signal,redirect:'error',cache:'force-cache'});
   return verifiedBody(response,row,signal);
+ };
+}
+
+// An immutable release address is authoritative, never the raw source URL.
+export function studentAppearanceNarrationRows(release){
+ const table=release?.studentAppearanceNarrations,rid=release?.releaseId;
+ if(!table||typeof table!=='object'||Array.isArray(table)||Object.keys(table).length!==44||!/^[a-f0-9]{64}$/.test(rid??''))return null;
+ const paths=new Map();
+ for(let i=1;i<=44;i++){
+  const id='student-'+String(i).padStart(3,'0'),logical='web/assets/characters/students/'+id+'/'+id+'-narrations.json',row=table[logical];
+  if(!row||Object.keys(row).sort().join(',')!=='path,sha256,size'||!/^[a-f0-9]{64}$/.test(row.sha256)||
+     row.path!=='preview/releases/'+rid+'/student-narrations/'+id+'.'+row.sha256+'.json'||
+     !Number.isSafeInteger(row.size)||row.size<1||row.size>16384)return null;
+  paths.set(logical,Object.freeze({...row}));
+ }
+ return paths;
+}
+export function createSealedStudentAppearanceAssetReader({projectRoot,sealedRelease,fromCacheOnly=true,
+ storage=globalThis.caches,fetcher=fetch,origin=globalThis.location?.origin}){
+ const denied=async()=>null;
+ let root;
+ try{root=new URL(projectRoot);}catch{return denied;}
+ if(!/^https?:$/.test(root.protocol)||root.username||root.password||root.search||root.hash||
+    !root.pathname.endsWith('/')||(origin&&root.origin!==origin))return denied;
+ const release=sealedRelease?.releaseId,sourceCommit=sealedRelease?.sourceCommit,seal=sealedRelease?.commonSHA256;
+ const paths=studentAppearanceNarrationRows(sealedRelease);
+ if(!paths||!/^[a-f0-9]{40}$/.test(sourceCommit??'')||!/^[a-f0-9]{64}$/.test(seal??''))return denied;
+ const mediaBase=new URL('preview/',root);
+ const match=async key=>typeof storage?.match==='function'?storage.match(key,{cacheName:CACHE}):
+  storage&&await storage.has(CACHE)?(await storage.open(CACHE)).match(key):null;
+ let pending;
+ async function installed(){
+  try{
+   const pin=await match(markerKey(root,'release/'+release)),record=await pin?.json(),m=record?.manifest;
+   if(m?.releaseId!==release||m.sourceCommit!==sourceCommit||!record.paths)return false;
+   const members=new Map(validateManifest(m).files.map(row=>[row.path,row]));
+   if(members.get('three-page-release.json')?.sha256!==seal)return false;
+   for(const row of paths.values()){
+    const member=members.get(row.path);
+    if(record.paths[row.path]!==row.sha256||member?.sha256!==row.sha256||member?.size!==row.size||member.category!=='narration')return false;
+   }
+   return true;
+  }catch{return false;}
+ }
+ const exactInstall=()=>pending??=(installed().finally(()=>{pending=null;}));
+ async function verifiedBody(response,row,signal){
+  if(!response?.ok)return null;
+  const bytes=await response.arrayBuffer();stopped(signal);
+  if(bytes.byteLength!==row.size||await sha256(bytes)!==row.sha256)return null;
+  stopped(signal);
+  return new Blob([bytes],{type:'application/json'});
+ }
+ return async(input,{signal}={})=>{
+  stopped(signal);
+  let url;
+  try{url=new URL(input);}catch{return null;}
+  if(url.origin!==root.origin||url.username||url.password||url.hash||url.search||
+     !url.pathname.startsWith(mediaBase.pathname))return null;
+  const row=paths.get(url.pathname.slice(mediaBase.pathname.length));
+  if(!row)return null;
+  if(await exactInstall()){
+   const verified=await verifiedBody(await match(resourceKey(root,row.sha256)),row,signal);
+   if(verified)return verified;
+  }
+  if(fromCacheOnly)return null;
+  stopped(signal);
+  return verifiedBody(await fetcher(new URL(row.path,root),{signal,redirect:'error',cache:'force-cache'}),row,signal);
  };
 }
 

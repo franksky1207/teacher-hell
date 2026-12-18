@@ -13,35 +13,40 @@ let imageLimit=10;
 let protectedImages=new Set();
 const images=new Map();
 const adultLayouts=new Map();
-function cachedImage(key,url,readAsset){
+function cachedImage(key,url,readAsset,signal){
+ if(signal?.aborted)return Promise.reject(new DOMException("Aborted","AbortError"));
  if(images.has(key)){
   const cached=images.get(key);images.delete(key);images.set(key,cached);return cached;
  }
  const image=new Image();
  const task=new Promise((resolve,reject)=>{
-  image.onload=()=>resolve(image);
-  image.onerror=()=>{images.delete(key);reject(new Error('Art unavailable'));};
+  const cleanup=()=>signal?.removeEventListener('abort',abort);
+  const discard=()=>{if(images.get(key)===task)images.delete(key);};
+  const abort=()=>{cleanup();discard();image.removeAttribute('src');reject(new DOMException('Aborted','AbortError'));};
+  image.onload=()=>{cleanup();resolve(image);};
+  image.onerror=()=>{cleanup();discard();reject(new Error('Art unavailable'));};
+  signal?.addEventListener('abort',abort,{once:true});
  });
  images.set(key,task);
  evictPresentationCache(images,imageLimit,protectedImages);
- setStudioImageSource(image,url,{readAsset});
+ setStudioImageSource(image,url,{readAsset,signal});
  return task;
 }
 export function clearStoryArtCache(){images.clear();adultLayouts.clear();protectedImages.clear();keepRevision++;}
 const artKey = (id,wear,entry) => 'student/'+id+'/'+wear+'/'+entry.sha256;
-async function actorAsset(actor){
+async function actorAsset(actor,{readAsset,signal}={}){
  const id=actor.artId,wear=actor.wear??'uniform-summer';
  if(isStudent(id)&&legalWear.has(wear)){
-  const entry=calibrationEntry(await loadPortraitCalibration(),id,wear);
+  const entry=calibrationEntry(await loadPortraitCalibration(document.baseURI,{readAsset,signal}),id,wear);
   return entry?[artKey(id,wear,entry),fullSheetAssetUrl(id,wear,document.baseURI,entry.sha256)]:null;
  }
  if(NPC_SILHOUETTE_IDS.some(row=>row.id===id))
   return ['adult/'+id,npcSilhouetteAssetUrl(id,document.baseURI,'formal')];
  return null;
 }
-export async function preparePlayerActor(actor){
- const asset=await actorAsset(actor);
- if(asset)await cachedImage(...asset);
+export async function preparePlayerActor(actor,options={}){
+ const asset=await actorAsset(actor,options);
+ if(asset&&!options.signal?.aborted)await cachedImage(...asset,options.readAsset,options.signal);
 }
 let keepRevision=0;
 export async function keepPlayerActors(cast,limit){
@@ -133,7 +138,7 @@ export function notebookPortraitCrop(entry,index,sourceWidth,sourceHeight){
  return {sx,sy,sw,sh,dx:(width-sw*scale)/2,dy:height-margin-sh*scale,
   dw:sw*scale,dh:sh*scale,width,height};
 }
-async function paintStudent(canvas,manifest,readAsset,signal){
+async function paintStudent(canvas,manifest,readAsset,signal,abortImageLoad){
  if(signal?.aborted)return;
  const id=canvas.dataset.storyPortrait;
  if(!isStudent(id))return;
@@ -148,7 +153,7 @@ async function paintStudent(canvas,manifest,readAsset,signal){
  if(!entry)return;
  try{
   const image=await cachedImage(artKey(id,wear,entry),
-   fullSheetAssetUrl(id,wear,document.baseURI,entry.sha256),readAsset);
+   fullSheetAssetUrl(id,wear,document.baseURI,entry.sha256),readAsset,abortImageLoad?signal:undefined);
   if(signal?.aborted||!canvas.isConnected)return;
   const tile=canvas.hasAttribute('data-phase20-lazy-portrait');
   const notebook=canvas.closest('.notebook-student-portrait');
@@ -170,6 +175,12 @@ async function paintStudent(canvas,manifest,readAsset,signal){
    ctx.drawImage(image,crop.sx,crop.sy,crop.sw,crop.sh,dest.dx,dest.dy,dest.dw,dest.dh);
   }
   if(canvas.isConnected){
+   if(canvas.classList.contains('student-appearance__portrait')&&layout){
+    // Keep the approved relative body height: fit the largest of this sheet's
+    // six calibrated poses plus a margin, clipping only empty outer pixels.
+    const safeWidth=Math.max(...layout.bounds.map((b,i)=>b.width*layout.scales[i]))+64;
+    canvas.style.setProperty('--appearance-visible-fraction',String(Math.min(1,safeWidth/PORTRAIT_PREVIEW_STAGE.width)));
+   }
    if(tile)canvas.dataset.rosterPainted='true';
    temporaryStudioPortraits.delete(canvas);
    canvas.closest('.story-actor')?.classList.add('story-actor--art-ready');
@@ -209,7 +220,7 @@ async function paintAdult(canvas,readAsset,signal){
   }
  }catch{ /* CSS fallback remains visible. */ }
 }
-export async function mountStoryPortraits(root,{readAsset,signal,reuseReady=false}={}){
+export async function mountStoryPortraits(root,{readAsset,signal,reuseReady=false,abortImageLoad=false}={}){
  const unfinished=c=>!reuseReady||!carriedStudioPortraits.has(c);
  const studentTargets=[...root.querySelectorAll('canvas[data-story-portrait]')].filter(unfinished);
  const adultTargets=[...root.querySelectorAll('canvas[data-story-adult]')].filter(unfinished);
@@ -218,7 +229,7 @@ export async function mountStoryPortraits(root,{readAsset,signal,reuseReady=fals
  const jobs=adultTargets.map(c=>paintAdult(c,readAsset,signal));
  if(studentTargets.length){
   jobs.push(loadPortraitCalibration(document.baseURI,{readAsset,signal}).then(manifest=>
-   Promise.all(studentTargets.map(c=>paintStudent(c,manifest,readAsset,signal)))).catch(()=>{}));
+   Promise.all(studentTargets.map(c=>paintStudent(c,manifest,readAsset,signal,abortImageLoad)))).catch(()=>{}));
  }
  await Promise.allSettled(jobs);
  if(reuseReady&&!signal?.aborted){

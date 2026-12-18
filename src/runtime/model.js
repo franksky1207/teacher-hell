@@ -1,3 +1,4 @@
+import {validateStudentAppearanceHistory} from './student-appearance-journal.js';
 import {validatePrivateTimeHistory} from './private-time-journal.js';
 import {indexedReference} from './history-query.js';
 import {BALANCE_21D,BALANCE_21D_KEY,hasBalance21D} from '../player/phase21d-balance.js';
@@ -317,7 +318,7 @@ function validateWorldStateInternal(world,onVerified,prefix=null) {
     for(const record of [...school.enrollments,...school.assignments])ensure(record.from<=world.position.date&&(record.until===null||record.until<=world.position.date),'TIME','School history extends into the future');
     for(const t of school.transfers)ensure(t.createdAt<=world.position.date&&(t.completedAt===null||t.completedAt<=world.position.date),'TIME','Transfer result extends into the future');
   }
-  assertShape(r,['version','revision','plan','facts','claims','knowledge','disclosures','history','commits','stages','effects','numericArchives',...(Object.hasOwn(r,'privateTime')?['privateTime']:[])]);
+  assertShape(r,['version','revision','plan','facts','claims','knowledge','disclosures','history','commits','stages','effects','numericArchives',...(Object.hasOwn(r,'privateTime')?['privateTime']:[]),...(Object.hasOwn(r,'studentAppearance')?['studentAppearance']:[])]);
   ensure(r.version===1&&Number.isSafeInteger(r.revision)&&r.revision>=0,'VERSION','Unknown world runtime version/revision');
   validatePlan(r.plan);if(r.plan.validation==='fixed-calendar-v2')ensure(world.numeric.evolution.world.player.year===world.position.serviceYear,'TIME','Three-year numeric play year differs from calendar');if(isFormal(r.plan))ensure(!Object.hasOwn(world.random,'schedule'),'RANDOM','Obsolete random stream');ensure(same(world.position,planPosition(r.plan)),'TIME','Position is not the plan cursor');
   for(const name of ['facts','claims','knowledge','disclosures','history','commits','stages','effects','numericArchives'])ensure(Array.isArray(r[name]),'SCHEMA',`${name} must be an array`);
@@ -479,6 +480,7 @@ function validateWorldStateInternal(world,onVerified,prefix=null) {
   }
   unique(resultKeys,k=>k,'semantic result keys');
   validatePrivateTimeHistory(world,commits);
+  validateStudentAppearanceHistory(world,commits,receipts);
   validateTgCareerHistory(world,commits);
   const pReceipts=validatePCareerHistory(world,commits,receipts),stateReceipts=validateTeacherStateHistory(world,commits,receipts);
   validatePanelSettlementReads(world,commits,receipts);

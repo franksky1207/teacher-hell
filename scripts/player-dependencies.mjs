@@ -26,7 +26,8 @@ const dynamic = new Map(Object.entries({
  'loading-overlay.js': ['url','local'],
  'player-download-ui.js': ['location.href',"'preview/player-resource-sw.js'","'player-resource-sw.js'","'preview/release.json'",'url'],
  'player-resource-settings.js': ['location.href'],
- 'player-resource-store.js': ["'.player-cache/sha256/' + digest","'.player-cache/' + key","manifestPath + '.sha256'",'manifestPath','row.path','row.path','projectRoot','projectRoot']
+ 'player-resource-store.js': ["'.player-cache/sha256/' + digest","'.player-cache/' + key","manifestPath + '.sha256'",'manifestPath','row.path','row.path','row.path','projectRoot','projectRoot','projectRoot'],
+ 'student-appearance-view.js': ["'./web/assets/characters/students/'+id+'/'+id+'-narrations.json'",'url']
 }).map(([file,args])=>['preview/web/'+file,args]));
 
 // These expressions produce logical keys only. Actual images are resolved

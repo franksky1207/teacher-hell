@@ -111,6 +111,50 @@ if private_time_enabled:
         private_time_descriptors[p] = {'path':address,'sha256':digest,'size':len(b)}
     common['privateTimeAssets'] = private_time_descriptors
 
+# P-29 narration bytes are pinned to the source commit and separately published
+# at immutable, release-scoped addresses. Existing approved PNGs stay in place.
+student_appearance_enabled = (candidate/'preview/web/student-appearance-view.js').is_file()
+student_appearance_media = {}
+student_appearance_descriptors = {}
+if student_appearance_enabled:
+    assert root_player and common.get('runtimePinned') is True
+    assert 'studentAppearanceNarrations' not in common
+    source_rows = subprocess.check_output(['git','ls-tree','-r','-z',common['sourceCommit'],'--','web/assets/characters/students'])
+    source_pins = {m[2]:m[1] for row in source_rows.decode().split('\0') if row
+                   for m in [re.fullmatch(r'100(?:644|755) blob ([a-f0-9]{40})\t([^\n]+)',row)] if m}
+    wear = {'uniform-summer','uniform-winter','sports-summer','sports-winter'}
+    expressions = {'calm','happy','angry','sad','surprised','embarrassed'}
+    all_narrations = set()
+    for n in range(1,45):
+        ident = f'student-{n:03d}'
+        logical = f'web/assets/characters/students/{ident}/{ident}-narrations.json'
+        source = candidate/'preview'/logical
+        assert source.is_file() and not source.is_symlink(), logical
+        b = source.read_bytes()
+        assert source_pins.get(logical) == blob(b) and 1 <= len(b) <= 16384, ('P-29 source pin mismatch',logical)
+        data = json.loads(b)
+        assert set(data) == {'studentId','narrations'} and data['studentId'] == ident, logical
+        assert set(data['narrations']) == wear, logical
+        for group in data['narrations'].values():
+            assert set(group) == expressions and all(isinstance(t,str) and 45 <= len(re.findall(r'[\u3400-\u9fff]',t)) <= 65 for t in group.values()), logical
+        for group in data['narrations'].values():
+            for line in group.values():
+                assert line not in all_narrations, ('duplicate P-29 narration',logical)
+                all_narrations.add(line)
+        for outfit in wear:
+            png = f'preview/web/assets/characters/students/{ident}/{ident}-full-sheet-{outfit}.png'
+            image = candidate/png
+            assert image.is_file() and not image.is_symlink(), png
+            assert source_pins.get(png.removeprefix('preview/')) == blob(image.read_bytes()) == before[png]['sha'], ('P-29 approved PNG changed',png)
+        digest = sha(b)
+        address = f'preview/releases/{rid}/student-narrations/{ident}.{digest}.json'
+        assert address not in student_appearance_media and 'preview/'+logical not in before, logical
+        student_appearance_media[address] = b
+        student_appearance_descriptors[logical] = {'path':address,'sha256':digest,'size':len(b)}
+    assert len(all_narrations) == 1056
+    assert {p for p in source_pins if p.endswith('-narrations.json')} == set(student_appearance_descriptors)
+    common['studentAppearanceNarrations'] = student_appearance_descriptors
+
 # Leave the previous module graph intact. Publish changed modules and all
 # importers that refer to them as immutable siblings. This keeps relative asset
 # / data base URLs, and lets cache keep the old bytes under the old paths.
@@ -305,6 +349,8 @@ commonbytes = dump(common)
 staged[manifest_path] = manifest
 assert not set(private_time_media) & staged.keys()
 staged.update(private_time_media)
+assert not set(student_appearance_media) & staged.keys()
+staged.update(student_appearance_media)
 staged['three-page-release.json'] = commonbytes
 replaceable = {'three-page-release.json','preview/preview-release.json',
                'stories/formal-data/index.json','stories/p-data/index.json','preview/player-resource-sw.js'}
@@ -341,6 +387,7 @@ for page in pages:
     s = s.replace(anchor,
        f' if(r.moduleManifest!=={json.dumps(manifest_path)}||await hex(await (await load({json.dumps(manifest_url)})).arrayBuffer())!==r.moduleManifestSHA256)throw Error("程式清冊與發布不符");\n'+anchor)
     p23_gate = ''
+    p29_gate = ''
     if page in ('preview','studio'):
         store = './' + release_path('preview/web/player-resource-store.js').removeprefix('preview/')
         if private_time_enabled:
@@ -349,10 +396,16 @@ for page in pages:
                 f' const privateTimeStore=await import(new URL({json.dumps(store)},document.baseURI).href);\n'
                 f' document.privateTimeAsset=privateTimeStore.createSealedPrivateTimeAssetReader({{projectRoot:new URL("../",document.baseURI),'
                 f'sealedRelease:{{...r,commonSHA256:meta.commonSHA256}},fromCacheOnly:{cache_only}}});\n')
+        if student_appearance_enabled:
+            cache_only = 'true' if page == 'preview' else 'false'
+            p29_gate = (
+                f' const studentAppearanceStore=await import(new URL({json.dumps(store)},document.baseURI).href);\n'
+                f' document.studentAppearanceAsset=studentAppearanceStore.createSealedStudentAppearanceAssetReader({{projectRoot:new URL("../",document.baseURI),'
+                f'sealedRelease:{{...r,commonSHA256:meta.commonSHA256}},fromCacheOnly:{cache_only}}});\n')
     if page == 'studio':
         # The gallery scripts are classic iframe scripts. Pass them a lazy
         # reader tied to the already verified release, not a second manifest.
-        s = s.replace(anchor, p23_gate+
+        s = s.replace(anchor, p23_gate+p29_gate+
             (' void privateTimeStore.pinStudioPrivateTime(r.releaseId);\n' if p23_gate else '')+
             f' let studioReader; document.studioAnimationAsset = async (url,options) => (await '
             f'(studioReader ??= import(new URL({json.dumps(store)},document.baseURI).href).then(m=>m.createSharedAssetReader({{'
@@ -360,7 +413,7 @@ for page in pages:
     if page == 'preview':
         launcher = './' + release_path('preview/web/player-download-ui.js').removeprefix('preview/')
         s = s.replace(anchor,
-            f' await (await import({json.dumps(launcher)})).preparePlayerResources(r,meta);\n'+p23_gate+anchor)
+            f' await (await import({json.dumps(launcher)})).preparePlayerResources(r,meta);\n'+p23_gate+p29_gate+anchor)
         failure_anchor = "target.textContent='發布版本驗證未通過，請重新整理：'+e.message;"
         assert s.count(failure_anchor) == 1
         s = s.replace(failure_anchor, failure_anchor +
@@ -404,6 +457,8 @@ for pattern in ('preview/web/assets/**/*','preview/content/events-v1/**/*','stor
             p = f.relative_to(candidate).as_posix()
             if private_time_enabled and p.startswith('preview/'+private_time_asset_root):
                 continue  # validation above; never put logical source paths in the overlay
+            if p.removeprefix('preview/') in student_appearance_descriptors:
+                continue  # only immutable narration addresses may be published
             b = f.read_bytes()
             if before.get(p,{}).get('sha') != blob(b):
                 if narration and p in narration and p not in before:
@@ -465,7 +520,7 @@ for p,b in sorted(staged.items()):
         reused.append(p)
         continue
     is_versioned = p in {release_path(x) for x in versioned} or p in (manifest_path, player_path, player_path + '.sha256') or p in {f'{page}/release-entry-{rid[:16]}.js' for page in pages}
-    is_versioned |= p in generated_pack_paths or p in private_time_media
+    is_versioned |= p in generated_pack_paths or p in private_time_media or p in student_appearance_media
     is_versioned |= narration is not None and p in narration
     is_versioned |= p in player_animation_pack or bool(root_player and p.startswith(f'studio/animations-r-{rid[:16]}/'))
     assert p in replaceable or (is_versioned and prev is None), ('unapproved path or immutable collision',p)

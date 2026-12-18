@@ -848,3 +848,12 @@ button:active:not(:disabled){transform:translateY(0)}
 .p23-animation-controls button {padding-inline:16px}
 .p23-day-boundary button[data-action=p23-roll] {background:#234457;color:#fff}
 html[data-game-interface=phone] .p23-day-boundary {flex-direction:column}
+
+/* Optional pupil vignette is a stable local stage, not a new global scene.
+ * The date header and navigation remain reachable; original routine controls
+ * are retained below and restored without reselecting the music. */
+main.game[data-student-appearance]{grid-template-rows:auto auto minmax(0,1fr);background:#233748}
+main.game[data-student-appearance] > .states,
+main.game[data-student-appearance] > .story{display:none}
+.game .student-appearance-host{min-height:0;min-width:0;height:100%;width:100%;position:relative;overflow:hidden}
+.student-appearance-host > .student-appearance-wait{margin:1rem auto;max-width:35rem;padding:1rem;color:#ebdfce;background:#182838e8;border-radius:.7rem;text-align:center}

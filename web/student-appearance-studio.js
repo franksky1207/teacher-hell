@@ -6,10 +6,10 @@ import {
 
 export const APPEARANCE_STUDIO_COUNT=STUDENT_APPEARANCE_IDS.length*STUDENT_APPEARANCE_OUTFITS.length*STUDENT_APPEARANCE_EXPRESSIONS.length;
 const oneStudent=STUDENT_APPEARANCE_OUTFITS.length*STUDENT_APPEARANCE_EXPRESSIONS.length;
-const modes=[['specific','指定展示'],['random','隨機展示'],['continuous','連續展示']];
+const modes=[['specific','指定展示'],['random','隨機連續展示'],['continuous','依序連續展示']];
 const ranges=[['student','目前學生的全部24種組合'],['wear','全部學生的指定服裝（264組）'],['expression','全部學生的指定表情（176組）'],['all','全部1,056種組合']];
 export function makeAppearanceStudioState(){
- return {index:0,mode:'specific',range:'student',campus:true,auto:true};
+ return {index:0,mode:'specific',range:'student',campus:true};
 }
 export function appearanceStudioRange(index,range){
  const choice=appearanceCombination(index);
@@ -39,12 +39,17 @@ export function appearanceStudioStudentNeighbor(index,direction){
  const next=Math.floor(index/oneStudent)+Math.sign(direction);
  return next>=0&&next<STUDENT_APPEARANCE_IDS.length?next*oneStudent+(index%oneStudent):index;
 }
-export function randomAppearanceStudioIndex(random=Math.random){
- // The injected source here is presentation-only; normal Studio uses its own
- // browser random stream, never a live game's world state or journal.
- const value=random();
- if(!Number.isFinite(value)||value<0||value>=1)throw RangeError('展示亂數超出範圍');
- return Math.floor(value*APPEARANCE_STUDIO_COUNT);
+export function appearanceStudioQueue(index,range,mode,random=Math.random){
+ if(mode==='specific')return [index];
+ if(mode!=='random'&&mode!=='continuous')throw RangeError('無效的展示方式');
+ const queue=appearanceStudioRange(index,range);
+ if(mode==='random')for(let i=queue.length-1;i>0;i--){
+  const value=random();
+  if(!Number.isFinite(value)||value<0||value>=1)throw RangeError('展示亂數超出範圍');
+  const j=Math.floor(value*(i+1));
+  [queue[i],queue[j]]=[queue[j],queue[i]];
+ }
+ return queue;
 }
 const optionRows=rows=>rows.map(([id,label])=>'<option value="'+id+'">'+label+'</option>').join('');
 const field=(label,key,rows)=>'<label>'+label+' <select data-appearance-studio-field="'+key+'">'+optionRows(rows)+'</select></label>';
@@ -59,65 +64,59 @@ export function appearanceStudioMarkup(){
   '<nav class="appearance-studio-tools" aria-label="瀏覽學生組合">'+action('上一組','previous')+
   '<output data-appearance-studio-position aria-live="polite"></output>'+action('下一組','next')+
   '<output data-appearance-studio-range-progress hidden></output>'+
-  '</nav><div class="appearance-studio-stage" data-appearance-studio-stage></div></main>';
+  '</nav><div class="appearance-studio-stage" data-appearance-studio-stage><p data-appearance-studio-stage-error role="alert" hidden></p></div></main>';
 }
 function sidebarMarkup(){
- return '<fieldset><legend>展示方式</legend>'+
- field('模式','mode',modes)+
- '<div data-appearance-studio-random hidden>'+action('隨機抽選','random')+'</div>'+
- '<div data-appearance-studio-continuous hidden>'+field('播放範圍','range',ranges)+
- '<p data-appearance-studio-range-description></p></div></fieldset>'+
+ return '<fieldset><legend>展示方式</legend>'+field('模式','mode',modes)+
+ '<div data-appearance-studio-continuous hidden>'+field('播放範圍','range',ranges)+'</div>'+
+ action('播放','play','class="appearance-studio-play"')+
+ '<p data-appearance-studio-error role="alert" hidden></p></fieldset>'+
  '<fieldset><legend>人物與背景</legend>'+
- '<label>學生 <span class="appearance-studio-stepper">'+action('‹','student-previous','aria-label="上一位學生"')+
+ '<div data-appearance-studio-setting="student"><label>學生 <span class="appearance-studio-stepper">'+action('‹','student-previous','aria-label="上一位學生"')+
  '<select aria-label="選擇學生" data-appearance-studio-field="student">'+optionRows(studentOptions)+'</select>'+
  action('›','student-next','aria-label="下一位學生"')+'</span></label>'+
- '<small>座號與姓名僅供展示，與正式生涯身分無關。</small>'+
- field('服裝','wear',STUDENT_APPEARANCE_OUTFITS)+field('表情','expression',STUDENT_APPEARANCE_EXPRESSIONS)+
- field('背景','background',[['campus','校園背景'],['neutral','中性背景']])+'</fieldset>'+
- '<fieldset><legend>播放控制</legend>'+field('播放方式','auto',[['auto','自動播放'],['manual','手動播放']])+
- '<div class="appearance-studio-actions">'+action('播放','play')+action('暫停','pause')+
- action('繼續','resume')+action('略過','skip')+action('停止','stop')+action('重播','replay')+'</div>'+
- '<p data-appearance-studio-status role="status"></p></fieldset>';
+ '<small>座號與姓名僅供展示，與正式生涯身分無關。</small></div>'+
+ '<div data-appearance-studio-setting="wear">'+field('服裝','wear',STUDENT_APPEARANCE_OUTFITS)+'</div>'+
+ '<div data-appearance-studio-setting="expression">'+field('表情','expression',STUDENT_APPEARANCE_EXPRESSIONS)+'</div>'+
+ field('背景','background',[['campus','校園背景'],['neutral','中性背景']])+'</fieldset>';
 }
-/** The shared renderer owns exactly one stage, reading clock and resource
- * lifecycle. This controller supplies only an independent choice and finite queue. */
+/** One shared renderer, one finite queue. Draft controls never mutate the live
+ * selection; an open drawer gates all phases and any pending queue handoff. */
 export function mountAppearanceStudio(root,sidebar,{state=makeAppearanceStudioState(),readAsset,active=()=>true,
- playable=()=>true,onPlay=()=>{},random=Math.random}={}){
+ playable=()=>true,onPlay=()=>{},random=Math.random,drawerOpen=true}={}){
  const scope=new AbortController(),signal=scope.signal;
  sidebar.innerHTML=sidebarMarkup();
  const stage=root.querySelector('[data-appearance-studio-stage]');
  let disposed=false,epoch=0,pendingNext=null,queue=null,playing=false,loading=false,ready=false;
- let status='',selected;
+ let error='',selected=null,handoff=null,draft={...state};
  const current=()=>!disposed&&active();
  const controls=[root,sidebar];
- const write=(selector,value)=>{for(const host of controls)host.querySelectorAll(selector).forEach(node=>{if(node.textContent!==value)node.textContent=value;});};
- const fieldValue=(key,value)=>{const node=sidebar.querySelector('[data-appearance-studio-field="'+key+'"]');if(node)node.value=value;};
- const disable=(id,value)=>{for(const host of controls)host.querySelectorAll('[data-appearance-studio-action="'+id+'"]').forEach(node=>{node.disabled=!!value;});};
- const visibleRange=()=>state.mode==='continuous'?queue??appearanceStudioRange(state.index,state.range):null;
+ const fieldValue=(key,value)=>{sidebar.querySelector('[data-appearance-studio-field="'+key+'"]').value=value;};
+ const disable=(host,id,value)=>{host.querySelectorAll('[data-appearance-studio-action="'+id+'"]').forEach(node=>{node.disabled=!!value;});};
+ const write=(selector,value)=>{const node=root.querySelector(selector);if(node.textContent!==value)node.textContent=value;};
  function sync(){
   if(disposed)return;
-  const c=appearanceCombination(state.index);
-  fieldValue('mode',state.mode);fieldValue('range',state.range);fieldValue('student',c.artId);
-  fieldValue('wear',c.wear);fieldValue('expression',c.expression);fieldValue('background',state.campus?'campus':'neutral');
-  fieldValue('auto',state.auto?'auto':'manual');
-  sidebar.querySelector('[data-appearance-studio-random]').hidden=state.mode!=='random';
-  sidebar.querySelector('[data-appearance-studio-continuous]').hidden=state.mode!=='continuous';
-  const range=visibleRange(),position=range?.indexOf(state.index)??-1;
+  if(!drawerOpen)draft={...state};
+  const c=appearanceCombination(draft.index),continuous=draft.mode!=='specific';
+  fieldValue('mode',draft.mode);fieldValue('range',draft.range);fieldValue('student',c.artId);
+  fieldValue('wear',c.wear);fieldValue('expression',c.expression);fieldValue('background',draft.campus?'campus':'neutral');
+  sidebar.querySelector('[data-appearance-studio-continuous]').hidden=!continuous;
+  for(const key of ['student','wear','expression'])
+   sidebar.querySelector('[data-appearance-studio-setting="'+key+'"]').hidden=continuous&&draft.range!==key;
+  const position=queue?.indexOf(state.index)??-1;
   write('[data-appearance-studio-position]',(state.index+1)+' / '+APPEARANCE_STUDIO_COUNT);
-  write('[data-appearance-studio-range-progress]',range?'本次範圍 '+(position+1)+' / '+range.length:'');
-  write('[data-appearance-studio-range-description]',range?'本次範圍 '+(position+1)+' / '+range.length:'');
-  root.querySelector('[data-appearance-studio-range-progress]').hidden=!range;
-  write('[data-appearance-studio-status]',status);
-  disable('previous',range?position<=0:state.index===0);
-  disable('next',range?position>=range.length-1:state.index===APPEARANCE_STUDIO_COUNT-1);
-  disable('student-previous',state.index<oneStudent);
-  disable('student-next',state.index>=APPEARANCE_STUDIO_COUNT-oneStudent);
-  disable('pause',!ready||!playing);disable('resume',!ready||!playing);
-  disable('skip',!ready||!playing);disable('stop',!playing&&!loading&&!queue);
-  // Selection/navigation remains available during I/O. Only the newest
-  // epoch may update controls or prefetch its finite queue's next image.
+  write('[data-appearance-studio-range-progress]',queue?'本次播放進度 '+(position+1)+' / '+queue.length:'');
+  root.querySelector('[data-appearance-studio-range-progress]').hidden=!queue;
+  const errorNode=sidebar.querySelector('[data-appearance-studio-error]');
+  errorNode.hidden=!error;errorNode.textContent=error;
+  const stageError=root.querySelector('[data-appearance-studio-stage-error]');
+  stageError.hidden=!error;stageError.textContent=error;
+  disable(root,'previous',queue?position<=0:state.index===0);
+  disable(root,'next',queue?position>=queue.length-1:state.index===APPEARANCE_STUDIO_COUNT-1);
+  disable(sidebar,'student-previous',draft.index<oneStudent);
+  disable(sidebar,'student-next',draft.index>=APPEARANCE_STUDIO_COUNT-oneStudent);
  }
- function cancelNext(){if(pendingNext!==null){clearTimeout(pendingNext);pendingNext=null;}}
+ function cancelNext(){if(pendingNext!==null){clearTimeout(pendingNext);pendingNext=null;}handoff=null;}
  function invalidate(){++epoch;cancelNext();ready=false;loading=false;playing=false;queue=null;view.stop();}
  function preloadNext(owner){
   if(!current()||owner!==epoch||!queue||!playing)return;
@@ -125,103 +124,94 @@ export function mountAppearanceStudio(root,sidebar,{state=makeAppearanceStudioSt
   if(n<=0||n>=queue.length)return;
   const a=appearanceCombination(state.index),b=appearanceCombination(queue[n]);
   if(a.artId===b.artId&&a.wear===b.wear)return;
-  // At most one next combination, and never fetch the same six-cell sheet twice.
   void Promise.resolve(view.preload(choiceFor(queue[n],state.campus))).catch(()=>{});
  }
- const view=createStudentAppearanceView(stage,{readAsset,retainAfterComplete:true,auto:state.auto,
-  playable:()=>current()&&playable(),
+ function scheduleNext(){
+  if(!handoff||drawerOpen||!current()||pendingNext!==null)return;
+  pendingNext=setTimeout(()=>{
+   pendingNext=null;
+   if(!handoff||drawerOpen||!current())return;
+   const {next,owner}=handoff;handoff=null;
+   if(owner!==epoch||!queue)return;
+   state.index=next;void display(true);
+  },0);
+ }
+ const view=createStudentAppearanceView(stage,{readAsset,retainAfterComplete:true,auto:true,
+  playable:()=>current()&&!drawerOpen&&playable(),
   onReady:choice=>{
-   if(!current()||!selected||appearanceCombinationIndex(choice)!==state.index)return;
-   ready=true;loading=false;status=playing?'正在播放':'已載入目前組合';sync();
+   if(!current()||choice.artId!==selected?.artId||appearanceCombinationIndex(choice)!==state.index)return;
+   ready=true;loading=false;sync();
   },
-  onError:(error,choice)=>{
-   if(!current()||!selected||appearanceCombinationIndex(choice)!==state.index)return;
-   playing=false;ready=false;loading=false;queue=null;cancelNext();
-   status='無法載入這組圖文，請重播或選擇其他組合。';sync();
+  onError:(failure,choice)=>{
+   if(!current()||appearanceCombinationIndex(choice)!==state.index)return;
+   playing=false;ready=false;loading=false;cancelNext();
+   error='無法載入這組圖文，請重新播放或選擇其他組合。';sync();
   },
   onComplete:({choice})=>{
    if(!current()||appearanceCombinationIndex(choice)!==state.index)return;
-   playing=false;status='播放完成';sync();
+   playing=false;sync();
    if(!queue)return;
-   const index=queue.indexOf(state.index),next=queue[index+1],owner=epoch;
-   if(index<0||next===undefined){queue=null;status='已完成指定播放範圍';sync();return;}
-   // Defer until the shared renderer has committed its completed/static visual
-   // state. This is the sole scheduled queue callback and is always cancellable.
-   cancelNext();
-   pendingNext=setTimeout(()=>{
-    pendingNext=null;
-    if(!current()||owner!==epoch||!queue)return;
-    state.index=next;void display(true);
-   },0);
+   const next=queue[queue.indexOf(state.index)+1];
+   if(next===undefined)return;
+   handoff={next,owner:epoch};scheduleNext();
   }
  });
  async function display(play){
   if(!current())return;
   cancelNext();const owner=++epoch;ready=false;loading=true;playing=play;
-  selected=choiceFor(state.index,state.campus);status='正在載入圖文…';sync();
+  selected=choiceFor(state.index,state.campus);error='';sync();
   try{
-   const result=await view.show(selected,{auto:state.auto,paused:!play});
+   const result=await view.show(selected,{auto:true,paused:!play});
    if(!current()||owner!==epoch)return;
    loading=false;ready=result===true;
-   if(!ready){playing=false;queue=null;if(result===false)status='無法載入這組圖文，請重播或選擇其他組合。';}
-   else {status=playing?'正在播放':'已載入目前組合';preloadNext(owner);}
+   if(!ready){playing=false;if(result===false)error='無法載入這組圖文，請重新播放或選擇其他組合。';}
+   else preloadNext(owner);
   }catch{
    if(!current()||owner!==epoch)return;
-   loading=false;ready=false;playing=false;queue=null;status='無法載入這組圖文，請重播或選擇其他組合。';
+   loading=false;ready=false;playing=false;error='無法載入這組圖文，請重新播放或選擇其他組合。';
   }
   sync();
  }
- function choose(index){
-  invalidate();state.index=index;void display(false);
- }
- function move(direction,student=false){
-  const range=visibleRange();
-  // For an active continuous range, navigate its fixed original queue;
-  // manually changing the Student field cancels it instead.
-  const result=student?appearanceStudioStudentNeighbor(state.index,direction):
-   range?(range[range.indexOf(state.index)+direction]??state.index):appearanceStudioNeighbor(state.index,null,direction);
+ function move(direction){
+  if(drawerOpen)return;
+  const result=queue?(queue[queue.indexOf(state.index)+direction]??state.index):
+   appearanceStudioNeighbor(state.index,null,direction);
   if(result===state.index)return;
-  if(!student&&queue){++epoch;cancelNext();view.stop();state.index=result;void display(true);}
-  else choose(result);
+  state.index=result;void display(true);
  }
  function setField(key,value){
-  if(key==='auto'){
-   state.auto=value==='auto';
-   if(ready)view.setAuto(state.auto);sync();return;
+  if(!drawerOpen)return;
+  if(key==='mode'){if(!modes.some(([id])=>id===value))return;draft.mode=value;}
+  else if(key==='range'){if(!ranges.some(([id])=>id===value))return;draft.range=value;}
+  else if(key==='background')draft.campus=value==='campus';
+  else{
+   const c=appearanceCombination(draft.index);
+   const updated={...c,...(key==='student'?{artId:value}:key==='wear'?{wear:value}:key==='expression'?{expression:value}:{})};
+   try{draft.index=appearanceCombinationIndex(updated);}catch{return;}
   }
-  if(key==='mode'){
-   if(!modes.some(([id])=>id===value))return;
-   state.mode=value;choose(state.index);return;
-  }
-  if(key==='range'){
-   if(!ranges.some(([id])=>id===value))return;
-   state.range=value;choose(state.index);return;
-  }
-  if(key==='background'){state.campus=value==='campus';choose(state.index);return;}
-  const c=appearanceCombination(state.index);
-  const updated={...c,...(key==='student'?{artId:value}:key==='wear'?{wear:value}:key==='expression'?{expression:value}:{})};
-  let i;try{i=appearanceCombinationIndex(updated);}catch{return;}
-  if(Number.isInteger(i)&&i>=0&&i<APPEARANCE_STUDIO_COUNT)choose(i);
+  sync();
+ }
+ function setDrawerOpen(open){
+  open=!!open;if(disposed||open===drawerOpen)return;
+  drawerOpen=open;draft={...state};
+  view.resetClock();
+  if(open&&pendingNext!==null){clearTimeout(pendingNext);pendingNext=null;}
+  sync();if(!open)scheduleNext();
  }
  function actionEvent(id){
   if(!current())return;
   if(id==='next'||id==='previous'){move(id==='next'?1:-1);return;}
-  if(id==='student-next'||id==='student-previous'){move(id==='student-next'?1:-1,true);return;}
-  if(id==='random'){choose(randomAppearanceStudioIndex(random));return;}
-  if(id==='stop'){invalidate();void display(false);return;}
+  if(!drawerOpen)return;
+  if(id==='student-next'||id==='student-previous'){
+   draft.index=appearanceStudioStudentNeighbor(draft.index,id==='student-next'?1:-1);sync();return;
+  }
   if(id==='play'){
-   invalidate();
-   if(state.mode==='continuous'){
-    queue=appearanceStudioRange(state.index,state.range);state.index=queue[0];
-   }
-   onPlay();void display(true);return;
+   const settings={...draft};
+   const nextQueue=appearanceStudioQueue(settings.index,settings.range,settings.mode,random);
+   invalidate();Object.assign(state,settings);
+   queue=settings.mode==='specific'?null:nextQueue;
+   state.index=nextQueue[0];onPlay();setDrawerOpen(false);void display(true);
   }
-  if(id==='replay'){
-   ++epoch;cancelNext();view.stop();onPlay();void display(true);return;
-  }
-  if(id==='pause'){view.pause();status='已暫停';sync();return;}
-  if(id==='resume'){onPlay();view.resume();status='正在播放';sync();return;}
-  if(id==='skip'){onPlay();view.skip();return;}
  }
  for(const host of controls){
   host.addEventListener('click',event=>{
@@ -235,7 +225,6 @@ export function mountAppearanceStudio(root,sidebar,{state=makeAppearanceStudioSt
   if(input)setField(input.dataset.appearanceStudioField,input.value);
  },{signal});
  void display(false);
- return {dispose(){if(disposed)return;disposed=true;++epoch;cancelNext();scope.abort();queue=null;view.dispose();},
-  // Allow test/studio to inspect only this local queue, never a formal save.
-  state:()=>({...state,queueLength:queue?.length??0,playing,loading,ready})};
+ return {setDrawerOpen,dispose(){if(disposed)return;disposed=true;++epoch;cancelNext();scope.abort();queue=null;view.dispose();},
+  state:()=>({...state,draft:{...draft},queueLength:queue?.length??0,playing,loading,ready,drawerOpen})};
 }

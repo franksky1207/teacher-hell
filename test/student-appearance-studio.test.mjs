@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile,stat} from 'node:fs/promises';
 import {
  APPEARANCE_STUDIO_COUNT,appearanceStudioRange,appearanceStudioNeighbor,
- appearanceStudioStudentNeighbor,randomAppearanceStudioIndex
+ appearanceStudioStudentNeighbor,appearanceStudioQueue
 } from '../web/student-appearance-studio.js';
 import {
  appearanceCombination,appearanceCombinationIndex,STUDENT_APPEARANCE_IDS,
@@ -66,10 +66,18 @@ test('navigation crosses expression, outfit, student and transfer-art boundaries
  assert.equal(appearanceCombination(959).artId,'student-040');
  assert.equal(appearanceCombination(960).artId,'student-041');
 });
-test('studio-only random selection covers all 1,056 combinations and permits repeats',()=>{
- for(let i=0;i<1056;i++)assert.equal(randomAppearanceStudioIndex(()=>(i+.5)/1056),i);
- assert.equal(randomAppearanceStudioIndex(()=>0),0);
- assert.equal(randomAppearanceStudioIndex(()=>.99999999),1055);
- assert.equal(randomAppearanceStudioIndex(()=>.5),randomAppearanceStudioIndex(()=>.5));
- assert.throws(()=>randomAppearanceStudioIndex(()=>1));
+test('both continuous modes create exact finite queues; Fisher-Yates visits every selected combination once',()=>{
+ for(const i of [0,23,257,960,1055])for(const range of ['student','wear','expression','all']){
+  const ordered=appearanceStudioRange(i,range);
+  assert.deepEqual(appearanceStudioQueue(i,range,'continuous'),ordered);
+  let seed=42,count=0;
+  const random=()=>{count++;seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2**32;};
+  const shuffled=appearanceStudioQueue(i,range,'random',random);
+  assert.equal(count,ordered.length-1);
+  assert.deepEqual([...shuffled].sort((a,b)=>a-b),ordered);
+  assert.notDeepEqual(shuffled,ordered);
+  assert.deepEqual(appearanceStudioQueue(i,range,'random',()=>.99999999),ordered);
+  assert.throws(()=>appearanceStudioQueue(i,range,'random',()=>1));
+  assert.deepEqual(appearanceStudioQueue(i,range,'specific'),[i]);
+ }
 });

@@ -352,7 +352,7 @@ export function createStudentAppearanceView(host,{
   else if(button.dataset.studentAppearanceControl==='skip')skip();
   else if(button.dataset.studentAppearanceControl==='finish')manualFinish();
  });
- return {show,pause,resume,skip,finish:manualFinish,stop,setAuto,preload,
+ return {show,pause,resume,skip,finish:manualFinish,stop,setAuto,preload,resetClock:resetAnchor,
   snapshot:()=>run?{phase:run.phase,elapsedMs:run.elapsedMs,paused:run.paused,auto:run.auto}:null,
   dispose(){if(disposed)return;stop();disposed=true;narration.clear();
    doc.removeEventListener('visibilitychange',resetAnchor);

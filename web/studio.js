@@ -76,6 +76,7 @@ function syncDrawer({focus=false}={}){
  handle.hidden=!avg||drawerOpen;
  handle.setAttribute('aria-expanded',String(avg&&drawerOpen));
  stage.inert=avg&&drawerOpen;
+ if(avg&&lastMode==='student')appearanceStudio?.setDrawerOpen(drawerOpen);
  if(avg&&drawerOpen)resizeDrawer();
  if(!drawer.hidden&&focus)drawer.querySelector('[data-action=avg-close]').focus({preventScroll:true});
 }
@@ -472,7 +473,7 @@ function openAvgMode(mode){
     '<div data-appearance-studio-sidebar></div></div>';
    appearanceStudio=mountAppearanceStudio(stage.querySelector('.appearance-studio-workbench'),
     drawerContent.querySelector('[data-appearance-studio-sidebar]'),{
-     state:appearanceStudioState,readAsset,
+     state:appearanceStudioState,readAsset,drawerOpen,
      active:()=>tab==='avg'&&lastMode==='student'&&document.body.dataset.studioTab==='avg',
      playable:()=>!drawerOpen&&document.visibilityState==='visible',
      onPlay:()=>toggleDrawer(false)

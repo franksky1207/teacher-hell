@@ -14,6 +14,7 @@ parser.add_argument('--mobile-only',action='store_true')
 parser.add_argument('--desktop-only',action='store_true')
 parser.add_argument('--simulate-headless-focus',action='store_true')
 parser.add_argument('--short',action='store_true')
+parser.add_argument('--race-only',action='store_true')
 args=parser.parse_args()
 expect.set_options(timeout=30000 if args.webkit else 5000)
 args.output.mkdir(parents=True,exist_ok=True)
@@ -106,7 +107,7 @@ try:
             initial_databases=page.evaluate('async()=>typeof indexedDB.databases==="function"?(await indexedDB.databases()).filter(d=>/:slot[1-3]$/.test(d.name)):null')
             click(page.locator('button[data-studio-tab=avg]'))
             expect(page.locator('[data-avg-mode] option')).to_have_text(['正式故事演出','自由演出','學生剪影'])
-            if not args.short:
+            if not args.short and not args.race_only:
                 # Existing formal in-source synthetic fixture and free mode.
                 click(page.locator('[data-action=avg-demo]'))
                 click(page.locator('[data-action=avg-start]'))
@@ -127,115 +128,109 @@ try:
                 before_music=page.evaluate("()=>({count:window.__audio.length,src:window.__audio.at(-1)?.src??null,time:window.__audio.at(-1)?.currentTime??null,muted:window.__audio.at(-1)?.muted??null,volume:window.__audio.at(-1)?.volume??null})")
             assert not any('-narrations.json' in path for path in requests)
             page.locator('[data-avg-mode]').select_option('student')
-            # Mutation-observer sample at the microtask boundary before paint:
-            # a visible prior-character canvas must never accompany a newer
-            # sidebar selection. Hidden/loading states are allowed.
-            page.evaluate("""()=>{window.__appearanceMismatch=[];new MutationObserver(()=>{
-              const c=document.querySelector('.student-appearance__content'),s=document.querySelector('.student-appearance');
-              if(!c||!s||c.hidden||s.hidden)return;
-              const a=c.querySelector('canvas[data-story-portrait]');if(!a)return;
-              const get=key=>document.querySelector('[data-appearance-studio-field="'+key+'"]')?.value;
-              if(a.dataset.storyPortrait!==get('student')||a.dataset.storyWear!==get('wear')||a.dataset.expression!==get('expression'))
-                window.__appearanceMismatch.push([a.dataset.storyPortrait,a.dataset.storyWear,a.dataset.expression,get('student'),get('wear'),get('expression')]);
-            }).observe(document.querySelector('#studio-panel'),{subtree:true,attributes:true,childList:true});}""")
+            if args.race_only:
+                def set_input(key,value):
+                    field(key).evaluate("(e,v)=>{e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}));}",value)
+                def position():return int(page.locator('[data-appearance-studio-position]').inner_text().split('/')[0])-1
+                def progress():return page.locator('.student-appearance__progress').evaluate('e=>e.value')
+                read_actual(0)
+                # Draft then start delayed asset, immediately open drawer while loading.
+                set_input('student','student-042')
+                page.evaluate("""()=>{document.querySelector('[data-appearance-studio-action=play]').click();document.querySelector('#studio-open').click();}""")
+                expect(page.locator('#studio-drawer')).to_be_visible()
+                expect(page.locator('.student-appearance__text')).to_have_text(expected_copy(984))
+                p=progress();page.wait_for_timeout(750);assert progress()==p
+                # Supersede one delayed load and ensure stale artwork cannot appear.
+                set_input('student','student-003')
+                page.evaluate("""()=>{document.querySelector('[data-appearance-studio-action=play]').click();document.querySelector('#studio-open').click();}""")
+                set_input('student','student-044')
+                click_action('play')
+                expect(page.locator('.student-appearance')).to_have_attribute('data-phase','reading')
+                read_actual(1032);page.wait_for_timeout(750);read_actual(1032)
+                drawer(True);set_input('mode','continuous');set_input('range','student');click_action('play')
+                expect(page.locator('.student-appearance')).to_have_attribute('data-phase','reading')
+                # Open the drawer in the same event turn as initiating fade-out.
+                page.evaluate("""()=>{document.querySelector('[data-student-appearance-control=skip]').click();document.querySelector('#studio-open').click();}""")
+                expect(page.locator('.student-appearance')).to_have_attribute('data-phase','fade-out')
+                page.wait_for_timeout(900);assert position()==1032
+                expect(page.locator('.student-appearance')).to_have_attribute('data-phase','fade-out')
+                drawer(False)
+                expect(page.locator('[data-appearance-studio-range-progress]')).to_have_text('本次播放進度 2 / 24')
+                expect(page.locator('.student-appearance')).to_have_attribute('data-phase','reading')
+                read_actual(1033)
+                click(page.locator('button[data-studio-tab=private-time]'))
+                expect(page.locator('.student-appearance')).to_have_count(0)
+                page.wait_for_timeout(750);expect(page.locator('.student-appearance')).to_have_count(0)
+                assert not errors,errors
+                print(f'PASS drawer load, cancellation, fade-out, handoff and exit {width}x{height}',flush=True)
+                context.close();browser.close();continue
             expect(field('student').locator('option')).to_have_count(44)
             expect(field('wear').locator('option')).to_have_count(4)
             expect(field('expression').locator('option')).to_have_count(6)
+            expect(field('mode').locator('option')).to_have_text(['指定展示','隨機連續展示','依序連續展示'])
+            expect(page.locator('[data-appearance-studio-sidebar] fieldset legend')).to_have_text(['展示方式','人物與背景'])
+            expect(page.locator('[data-appearance-studio-sidebar] button[data-appearance-studio-action=play]')).to_have_count(1)
+            expect(field('auto')).to_have_count(0)
+            for mode in ['random','continuous']:
+                field('mode').select_option(mode)
+                for scope,visible in [('student',['student']),('wear',['wear']),('expression',['expression']),('all',[])]:
+                    field('range').select_option(scope)
+                    for key in ['student','wear','expression']:
+                        (expect(field(key)).to_be_visible() if key in visible else expect(field(key)).to_be_hidden())
+            field('mode').select_option('specific')
             read_actual(0)
-            print('initial mode ready',flush=True)
             page.screenshot(path=str(args.output/f'{width}-campus-drawer.png'))
-
-            baseline=media_counts()
-            for e in range(1,6):
-                field('expression').select_option(expressions[e]);read_actual(e)
-            assert media_counts()==baseline,{'before':baseline,'after':media_counts()}
-            same_sheet_requests=0
-            drawer(False)
-            read_actual(5)
+            def position():return int(page.locator('[data-appearance-studio-position]').inner_text().split('/')[0])-1
+            def progress():return page.locator('.student-appearance__progress').evaluate('e=>e.value')
+            def reading():expect(page.locator('.student-appearance')).to_have_attribute('data-phase','reading')
+            def play():
+                click_action('play')
+                expect(page.locator('#studio-drawer')).to_be_hidden()
+                reading()
+            def draft(index):
+                a,w,e=identity(index)
+                for k,v in [('student',a),('wear',w),('expression',e)]:
+                    field(k).evaluate("(e,v)=>{if(![...e.options].some(o=>o.value===v&&!o.disabled))throw Error('missing option '+v);e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}));}",v)
+            def pause():click(page.locator('[data-student-appearance-control=pause]'))
+            def skip():click(page.locator('[data-student-appearance-control=skip]'))
+            play();read_actual(0)
             page.screenshot(path=str(args.output/f'{width}-campus.png'))
             s1=snapshot()
-            assert s1['canvases']==1 and s1['stage']>height*.55 and s1['copy']>0
-            # Stable workbench node and active audio element through selection changes.
-            page.evaluate("()=>window.__stageWitness=document.querySelector('[data-appearance-studio-stage]')")
-            click(page.locator('[data-appearance-studio-action=next]'))
-            read_actual(6)
-            drawer(True)
-            field('background').select_option('neutral')
-            selection(959)
-            drawer(False)
-            read_actual(959)
-            page.screenshot(path=str(args.output/f'{width}-neutral.png'))
-            click(page.locator('[data-appearance-studio-action=next]'))
-            read_actual(960)
-            assert page.evaluate("()=>window.__stageWitness===document.querySelector('[data-appearance-studio-stage]')")
-            drawer(True)
-            # Make an older deliberately slow request, then immediately select a newer one.
-            page.evaluate("""()=>{const x=document.querySelector('[data-appearance-studio-field=student]');for(const value of ['student-042','student-003','student-044']){x.value=value;x.dispatchEvent(new Event('change',{bubbles:true}));}}""")
-            read_actual(1032)
-            page.wait_for_timeout(400);read_actual(1032)
-            # Random uses isolated browsing choices, no save.
-            field('mode').select_option('random');read_actual(1032)
-            click_action('random')
-            page.wait_for_function("()=>document.querySelector('.student-appearance')?.dataset.phase==='reading'&&!document.querySelector('.student-appearance__content')?.hidden")
-            current=int(page.locator('[data-appearance-studio-position]').inner_text().split('/')[0])-1
-            read_actual(current)
-            field('mode').select_option('specific');field('auto').select_option('manual')
-            selection(1032)
-            click_action('play')
-            expect(page.locator('#studio-drawer')).to_be_hidden()
-            expect(page.locator('.student-appearance')).to_have_attribute('data-phase','reading')
-            page.wait_for_timeout(1000)
-            expect(page.locator('.student-appearance')).to_have_attribute('data-phase','reading')
-            assert page.locator('.student-appearance__progress').evaluate('e=>e.value')==0
-            page.screenshot(path=str(args.output/f'{width}-manual.png'))
-            click(page.locator('[data-student-appearance-control=finish]'))
+            page.wait_for_timeout(600)
+            drawer(True);p=progress();page.wait_for_timeout(800);assert progress()==p
+            # Draft never alters current art/text or requests.
+            baseline=media_counts();draft(1032)
+            assert position()==0 and media_counts()==baseline
+            drawer(False);read_actual(0);page.wait_for_timeout(700);assert progress()>p
+            pause();p=progress()
+            drawer(True);drawer(False);page.wait_for_timeout(700);assert progress()==p
+            expect(page.locator('.student-appearance')).to_have_attribute('data-paused','true')
+            pause()
+            page.evaluate("()=>{for(let i=0;i<3;i++){document.querySelector('#studio-open').click();document.querySelector('[data-action=avg-close]').click();}}")
+            if page.locator('.student-appearance').get_attribute('data-phase')=='reading':skip()
             expect(page.locator('.student-appearance')).to_have_attribute('data-phase','ended')
-            read_actual(1032)
-            drawer(True);field('auto').select_option('auto');click_action('replay')
-            expect(page.locator('.student-appearance')).to_have_attribute('data-phase','reading')
-            page.wait_for_timeout(500)
-            click(page.locator('[data-student-appearance-control=pause]'))
-            progress=page.locator('.student-appearance__progress').evaluate('e=>e.value')
-            page.wait_for_timeout(500)
-            assert page.locator('.student-appearance__progress').evaluate('e=>e.value')==progress
-            page.screenshot(path=str(args.output/f'{width}-paused.png'))
-            click(page.locator('[data-student-appearance-control=pause]'))
-            page.wait_for_timeout(300)
-            assert page.locator('.student-appearance__progress').evaluate('e=>e.value')>progress
-            click(page.locator('[data-student-appearance-control=skip]'))
-            expect(page.locator('.student-appearance')).to_have_attribute('data-phase','ended')
-            # One complete automatic timer, not just manual skip.
-            drawer(True);selection(0);click_action('play')
-            expect(page.locator('.student-appearance')).to_have_attribute('data-phase','ended',timeout=15000)
             read_actual(0)
-            print('automatic/manual/pause/skip passed',flush=True)
-            # Actual finite continuous queue, automatic next on skip, stop at last.
-            drawer(True);field('mode').select_option('continuous');field('range').select_option('student');field('auto').select_option('manual')
-            selection(0);click_action('play')
-            expect(page.locator('[data-appearance-studio-range-progress]')).to_have_text('本次範圍 1 / 24')
-            expect(page.locator('.student-appearance')).to_have_attribute('data-phase','reading')
-            click(page.locator('[data-student-appearance-control=skip]'))
-            expect(page.locator('[data-appearance-studio-range-progress]')).to_have_text('本次範圍 2 / 24')
-            read_actual(1)
+            baseline=media_counts()
+            for n in range(1,6):
+                click_action('next');reading();read_actual(n)
+            assert media_counts()==baseline
+            same_sheet_requests=0
+            page.evaluate("()=>window.__stageWitness=document.querySelector('[data-appearance-studio-stage]')")
+            drawer(True);field('background').select_option('neutral');draft(959);play();read_actual(959)
+            page.screenshot(path=str(args.output/f'{width}-neutral.png'))
+            click_action('next');reading();read_actual(960)
+            assert page.evaluate("()=>window.__stageWitness===document.querySelector('[data-appearance-studio-stage]')")
+            drawer(True);field('mode').select_option('continuous');field('range').select_option('student')
+            field('student').evaluate("e=>{e.value='student-001';e.dispatchEvent(new Event('change',{bubbles:true}));}");play();read_actual(0)
+            expect(page.locator('[data-appearance-studio-range-progress]')).to_have_text('本次播放進度 1 / 24')
+            skip();expect(page.locator('[data-appearance-studio-range-progress]')).to_have_text('本次播放進度 2 / 24');reading();read_actual(1)
             for n in range(2,24):
-                click(page.locator('[data-appearance-studio-action=next]'))
-                read_actual(n)
+                click_action('next');reading();read_actual(n)
             expect(page.locator('[data-appearance-studio-action=next]')).to_be_disabled()
-            expect(page.locator('.student-appearance')).to_have_attribute('data-phase','reading')
-            click(page.locator('[data-student-appearance-control=finish]'))
-            expect(page.locator('.student-appearance')).to_have_attribute('data-phase','ended')
+            skip();expect(page.locator('.student-appearance')).to_have_attribute('data-phase','ended')
             read_actual(23);page.wait_for_timeout(500);read_actual(23)
-            drawer(True)
-            field('range').select_option('wear')
-            expect(page.locator('[data-appearance-studio-range-description]')).to_contain_text('/ 264')
-            field('range').select_option('expression')
-            expect(page.locator('[data-appearance-studio-range-description]')).to_contain_text('/ 176')
-            field('range').select_option('all')
-            expect(page.locator('[data-appearance-studio-range-description]')).to_contain_text('/ 1056')
-            field('mode').select_option('specific')
-            print('continuous queue passed',flush=True)
-            # Browser JS heap and DOM allocations during actual rapid rendered
-            # selection pressure. This is not a GPU-memory measurement.
+            drawer(True);field('mode').select_option('random');field('range').select_option('all');play()
+            expect(page.locator('[data-appearance-studio-range-progress]')).to_have_text('本次播放進度 1 / 1056')
             cdp=None if args.webkit else context.new_cdp_session(page)
             if cdp:cdp.send('Performance.enable')
             def measure():
@@ -243,15 +238,24 @@ try:
                 cdp.send('HeapProfiler.collectGarbage')
                 values={m['name']:m['value'] for m in cdp.send('Performance.getMetrics')['metrics']}
                 return {k:values.get(k) for k in ('JSHeapUsedSize','JSHeapTotalSize','Nodes','Documents')}
-            before_heap=measure()
-            count=args.pressure if not phone else min(24,args.pressure)
+            before_heap=measure();count=args.pressure if not phone else min(24,args.pressure)
+            seen=[position()];read_actual(seen[0])
             for n in range(count):
-                # Sequentially render varied students + outfits; more than
-                # the 10-sheet decode-cache size and 4-text cache size.
-                selection((n*30)%1056)
+                click_action('next');reading();seen.append(position());read_actual(seen[-1])
                 if (n+1)%12==0:print(f'pressure {n+1}/{count}',flush=True)
+            assert len(set(seen))==len(seen)
+            click_action('previous');reading();read_actual(seen[-2])
+            click_action('next');reading();read_actual(seen[-1])
             after_heap=measure();s2=snapshot()
             assert s2['canvases']==1 and s2['scrollWidth']<=s2['visibleWidth']+1
+            assert len([k for k in media_counts() if 'full-sheet-' in k])<176
+            drawer(True);field('range').select_option('wear');play()
+            expect(page.locator('[data-appearance-studio-range-progress]')).to_have_text('本次播放進度 1 / 264')
+            drawer(True);field('range').select_option('expression');play()
+            expect(page.locator('[data-appearance-studio-range-progress]')).to_have_text('本次播放進度 1 / 176')
+            drawer(True);field('range').select_option('student');play()
+            expect(page.locator('[data-appearance-studio-range-progress]')).to_have_text('本次播放進度 1 / 24')
+            drawer(True);page.screenshot(path=str(args.output/f'{width}-random-drawer.png'));drawer(False)
             after_music=page.evaluate("()=>({count:window.__audio.length,src:window.__audio.at(-1)?.src??null,time:window.__audio.at(-1)?.currentTime??null,muted:window.__audio.at(-1)?.muted??null,volume:window.__audio.at(-1)?.volume??null})")
             assert before_music['count']==after_music['count'] and before_music['src']==after_music['src'] and (not audio_observed or before_music['time']<after_music['time']),(before_music,after_music)
             assert before_music['muted']==after_music['muted'] and before_music['volume']==after_music['volume']
@@ -277,9 +281,8 @@ try:
             click(page.locator('button[data-studio-tab=art]'))
             expect(page.locator('.student-appearance')).to_have_count(0)
             assert not errors,errors
-            assert page.evaluate('()=>window.__appearanceMismatch.length')==0,page.evaluate('()=>window.__appearanceMismatch')
             stats.append(dict(viewport=[width,height],native_focus=focus_before,simulated_headless_focus=args.simulate_headless_focus,six_tabs=True,three_modes=True,initial_media=initial_media,same_sheet_additional_requests=same_sheet_requests,
-                cross_student_outfit=True,rapid_race=True,random=True,manual=True,automatic=True,pause_resume_skip=True,finite_queue24=True,
+                cross_student_outfit=True,drawer_draft=True,random=True,manual_pause_retained=True,automatic=True,pause_resume_skip=True,finite_queue24=True,
                 range_counts=[24,264,176,1056],pressure_rendered=count,heap_before=before_heap,heap_after=after_heap,
                 layout_before=s1,layout_after=s2,music_before=before_music,music_after=after_music,audio_playback_observed=audio_observed,studio_save_keys=False,indexeddb_before=initial_databases,indexeddb_after=after_databases,
                 media_request_counts=media_counts(),page_errors=errors,mode_exit=True,

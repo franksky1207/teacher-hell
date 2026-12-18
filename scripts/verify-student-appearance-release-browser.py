@@ -83,6 +83,9 @@ try:
             sp.locator('[data-avg-mode]').select_option('student')
             expect(sp.locator('.student-appearance__text')).to_have_text(render(1),timeout=30000)
             sp.locator('[data-appearance-studio-field=expression]').select_option('happy')
+            expect(sp.locator('.student-appearance__text')).to_have_text(render(1))
+            sp.locator('[data-appearance-studio-action=play]').click()
+            expect(sp.locator('#studio-drawer')).to_be_hidden()
             expect(sp.locator('.student-appearance__text')).to_have_text(render(1,'happy'))
             assert hits['new',path(1)]==1
             # Chrome 131's Playwright native long-select option action is flaky in
@@ -93,8 +96,11 @@ try:
               options:[...s.options].map(o=>({value:o.value,disabled:o.disabled}))})""")
             assert not options['disabled'] and options['options']==[{'value':f'student-{n:03d}','disabled':False} for n in range(1,45)],options
             print(json.dumps({'sealedInitialAndHappy':True,'firstImmutableRequest':hits['new',path(1)],'enabledStudentOptions':44}),flush=True)
+            sp.locator('#studio-open').click()
             sp.locator('[data-appearance-studio-action=student-next]').click()
             expect(sp.locator('[data-appearance-studio-field=student]')).to_have_value('student-002')
+            expect(sp.locator('.student-appearance__text')).to_have_text(render(1,'happy'))
+            sp.locator('[data-appearance-studio-action=play]').click()
             expect(sp.locator('.student-appearance__text')).to_have_text(render(2,'happy'))
             assert hits['new',path(2)]==1
             assert not any(p.endswith('-narrations.json') for stage,p in hits)
